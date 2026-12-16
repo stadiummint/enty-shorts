@@ -40,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
+      fail-fast: false
       matrix:
         parte: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
@@ -55,7 +56,16 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-chatterbox-v1
-      - run: python -m enty.largo voces "${{ needs.elegir.outputs.guion }}" --parte ${{ matrix.parte }} --de 8
+      - name: Grabar voces (reintenta si Hugging Face tarda en responder)
+        env:
+          HF_HUB_ETAG_TIMEOUT: "60"
+          HF_HUB_DOWNLOAD_TIMEOUT: "120"
+        run: |
+          for i in 1 2 3 4; do
+            python -m enty.largo voces "${{ needs.elegir.outputs.guion }}" --parte ${{ matrix.parte }} --de 8 && exit 0
+            echo "Intento $i falló; reintento en $((i * 30)) s"; sleep $((i * 30))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: voces-${{ matrix.parte }}
