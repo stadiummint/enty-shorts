@@ -1,5 +1,6 @@
 """Configuración central del flujo de Enty. Todo se puede cambiar por variables de entorno."""
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +16,8 @@ HISTORY_FILE = DATA / "historial.json"
 # Modelos y proveedores
 CLAUDE_MODEL = os.getenv("ENTY_CLAUDE_MODEL", "claude-opus-5-5")
 IMAGE_MODEL = os.getenv("ENTY_IMAGE_MODEL", "gemini-2.5-flash-image")
-TTS_PROVIDER = os.getenv("ENTY_TTS", "elevenlabs")  # elevenlabs | demo
+TTS_PROVIDER = os.getenv("ENTY_TTS", "chatterbox")  # chatterbox | elevenlabs | demo
+CHATTERBOX_PYTHON = os.getenv("ENTY_CHATTERBOX_PYTHON", sys.executable)
 ELEVEN_MODEL = os.getenv("ENTY_ELEVEN_MODEL", "eleven_multilingual_v2")
 VOICE_ES = os.getenv("ENTY_VOICE_ES", "")  # id de voz de ElevenLabs para español
 VOICE_EN = os.getenv("ENTY_VOICE_EN", "")  # id de voz de ElevenLabs para inglés

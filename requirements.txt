@@ -1,7 +1,9 @@
-anthropic>=1.0
-google-genai>=1.30
+# Versión gratis: voz Chatterbox (local) + escenas vectoriales animadas
+chatterbox-tts==0.1.7
+cairosvg>=2.7
+pillow>=10.4
+requests>=2.32
 google-api-python-client>=2.150
 google-auth>=2.35
 google-auth-oauthlib>=1.2
-requests>=2.32
-pillow>=10.4
+# Opcional (versión de pago): anthropic, google-genai

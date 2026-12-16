@@ -1,0 +1,78 @@
+{
+  "slug": "kiki-y-la-fresa-mas-dulce",
+  "theme": "paciencia",
+  "setting": "el huerto",
+  "moral_es": "las cosas buenas necesitan tiempo",
+  "title_es": "Kiki y la fresa más dulce",
+  "title_en": "Kiki and the Sweetest Strawberry",
+  "description_es": "Kiki, la colibrí más rápida del jardín, quiere una fresa ¡ya! Con ayuda de Tito, Nubi, Lumi y Enty descubre que esperar también puede ser divertido. Un cuento corto sobre la paciencia.",
+  "description_en": "Kiki, the fastest hummingbird in the garden, wants a strawberry right now! With help from Tito, Nubi, Lumi and Enty, she learns that waiting can be fun too. A short story about patience.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum, zum! Kiki, la colibrí, volaba tan rápido que nadie podía alcanzarla.",
+      "narration_en": "Zoom, zoom! Kiki the hummingbird flew so fast that nobody could catch her.",
+      "escenario": {"lugar": "jardin", "hora": "dia", "clima": "despejado"},
+      "protagonista": "kiki",
+      "personajes": [
+        {"nombre": "kiki", "x": 0.62, "expresion": "risa", "accion": "volar", "mirar": "derecha"},
+        {"nombre": "enty", "x": 0.3, "expresion": "sorpresa", "accion": "saltar", "mirar": "derecha"}
+      ]
+    },
+    {
+      "narration_es": "Un día vio una fresa en el huerto. —¡La quiero ya! Pero la fresa todavía era chiquita.",
+      "narration_en": "One day she saw a strawberry in the garden. \"I want it now!\" But the strawberry was still tiny.",
+      "escenario": {"lugar": "huerto", "hora": "dia", "clima": "despejado"},
+      "protagonista": "kiki",
+      "personajes": [
+        {"nombre": "kiki", "x": 0.35, "expresion": "sorpresa", "accion": "volar", "mirar": "derecha"}
+      ],
+      "objetos": [{"nombre": "fresa", "x": 0.68, "tamano": "pequeno"}]
+    },
+    {
+      "narration_es": "Tito, el caracol sabio, sonrió despacito. —Las cosas buenas necesitan tiempo, Kiki.",
+      "narration_en": "Tito, the wise snail, smiled slowly. \"Good things need time, Kiki.\"",
+      "escenario": {"lugar": "huerto", "hora": "dia", "clima": "hojas"},
+      "protagonista": "tito",
+      "personajes": [
+        {"nombre": "tito", "x": 0.33, "expresion": "feliz", "accion": "quieto", "mirar": "derecha"},
+        {"nombre": "kiki", "x": 0.72, "expresion": "triste", "accion": "volar", "mirar": "izquierda"}
+      ],
+      "objetos": [{"nombre": "fresa", "x": 0.55, "tamano": "pequeno"}]
+    },
+    {
+      "narration_es": "Esa noche, Nubi regó la fresa con lluvia suavecita, y Lumi la alumbró con su luz.",
+      "narration_en": "That night, Nubi watered the strawberry with gentle rain, and Lumi lit it up with her glow.",
+      "escenario": {"lugar": "huerto", "hora": "noche", "clima": "lluvia"},
+      "protagonista": "lumi",
+      "personajes": [
+        {"nombre": "nubi", "x": 0.5, "expresion": "feliz", "accion": "volar"},
+        {"nombre": "lumi", "x": 0.3, "expresion": "feliz", "accion": "volar", "mirar": "derecha"}
+      ],
+      "objetos": [{"nombre": "fresa", "x": 0.58, "tamano": "normal"}]
+    },
+    {
+      "narration_es": "Mientras esperaban, Kiki y Enty jugaron, cantaron y bailaron todos los días.",
+      "narration_en": "While they waited, Kiki and Enty played, sang and danced every single day.",
+      "escenario": {"lugar": "girasoles", "hora": "atardecer", "clima": "despejado"},
+      "protagonista": "enty",
+      "personajes": [
+        {"nombre": "enty", "x": 0.35, "expresion": "risa", "accion": "bailar", "mirar": "derecha"},
+        {"nombre": "kiki", "x": 0.68, "expresion": "risa", "accion": "volar", "mirar": "izquierda"}
+      ]
+    },
+    {
+      "narration_es": "¡Por fin la fresa estaba grande y roja! Kiki la compartió con todos, y supo más dulce que nunca.",
+      "narration_en": "At last the strawberry was big and red! Kiki shared it with everyone, and it tasted sweeter than ever.",
+      "escenario": {"lugar": "huerto", "hora": "dia", "clima": "despejado"},
+      "protagonista": "kiki",
+      "personajes": [
+        {"nombre": "enty", "x": 0.26, "expresion": "risa", "accion": "saltar", "mirar": "derecha"},
+        {"nombre": "tito", "x": 0.78, "expresion": "feliz", "accion": "quieto", "mirar": "izquierda"},
+        {"nombre": "kiki", "x": 0.5, "expresion": "risa", "accion": "volar"},
+        {"nombre": "lumi", "x": 0.28, "expresion": "feliz", "accion": "volar", "tamano": "pequeno"},
+        {"nombre": "nubi", "x": 0.72, "expresion": "feliz", "accion": "volar", "tamano": "pequeno"}
+      ],
+      "objetos": [{"nombre": "fresa", "x": 0.5, "tamano": "grande"}]
+    }
+  ]
+}

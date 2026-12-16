@@ -1,0 +1,190 @@
+"""Anima cada escena: personajes que respiran, saltan, caminan, vuelan y parpadean, clima y cámara suave."""
+import math
+import random
+import subprocess
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from . import config
+from .cast import DRAW, sprite
+from .scene import BG_H, BG_W, GROUND_Y, background, prop
+
+FLYERS = {"lumi", "kiki", "nubi"}
+BASE_HEIGHT = {"enty": 680, "lumi": 480, "nubi": 520, "tito": 540, "kiki": 490}
+SIZE = {"pequeno": 0.7, "normal": 1.0, "grande": 1.3}
+FADE_S = 0.35
+
+
+def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, focus: bool,
+                ground_tops: list[tuple[float, float, float]] = ()):
+    name = ch.get("nombre", "enty").lower()
+    if name not in DRAW:
+        return
+    expr = ch.get("expresion", "feliz")
+    action = ch.get("accion", "quieto")
+    facing = ch.get("mirar", "derecha")
+    h = int(BASE_HEIGHT[name] * SIZE.get(ch.get("tamano", "normal"), 1.0))
+
+    # Parpadeo con desfase por personaje
+    period = 3.1 + idx * 0.7
+    closed = ((t + idx * 1.3) % period) < 0.13
+
+    x = float(ch.get("x", 0.5)) * BG_W
+    if name in FLYERS:
+        base_y = GROUND_Y - 260 + (0 if name != "nubi" else -420)
+        # Si hay alguien en el suelo justo debajo, vuela por encima de su cabeza.
+        for gx, gtop, gw in ground_tops:
+            if abs(gx - x) < (gw + h * 0.8) / 2:
+                base_y = min(base_y, gtop - 30)
+    else:
+        base_y = GROUND_Y + 170
+    dx = dy = 0.0
+    sx = sy = 1.0
+    rot = 0.0
+    breathe = math.sin(2 * math.pi * (t / 1.7) + idx)
+    sy += 0.025 * breathe
+    sx -= 0.012 * breathe
+
+    if action == "saltar":
+        ph = (t % 1.1) / 1.1
+        dy -= 150 * max(0.0, math.sin(math.pi * min(ph / 0.75, 1)))
+        if ph > 0.75:
+            squash = math.sin(math.pi * (ph - 0.75) / 0.25)
+            sy -= 0.10 * squash
+            sx += 0.08 * squash
+    elif action == "caminar":
+        direction = 1 if facing == "derecha" else -1
+        dx += direction * (t / max(dur, 0.1) - 0.5) * BG_W * 0.3
+        dy -= 22 * abs(math.sin(math.pi * t / 0.38))
+        rot = 4 * math.sin(math.pi * t / 0.38)
+    elif action == "volar":
+        dy += 34 * math.sin(2 * math.pi * t / 1.3 + idx)
+        dx += 24 * math.sin(2 * math.pi * t / 2.9 + idx)
+    elif action == "temblar":
+        dx += 7 * math.sin(t * 60)
+    elif action == "bailar":
+        rot = 10 * math.sin(2 * math.pi * t / 0.9)
+        dy -= 20 * abs(math.sin(2 * math.pi * t / 0.9))
+    elif action == "saludar":
+        rot = 6 * math.sin(2 * math.pi * t / 0.8)
+    if name in FLYERS and action != "volar":
+        dy += 18 * math.sin(2 * math.pi * t / 1.6 + idx)  # los voladores nunca están quietos
+    if name == "kiki":
+        sx += 0.03 * math.sin(t * 40)  # aleteo
+    if focus:
+        dy -= 10 * abs(math.sin(2 * math.pi * t / 0.6))
+
+    img = sprite(name, expr, closed, h)
+    if facing == "izquierda":
+        img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    w2, h2 = max(1, int(img.width * sx)), max(1, int(img.height * sy))
+    img = img.resize((w2, h2), Image.BILINEAR)
+    if rot:
+        img = img.rotate(rot, resample=Image.BILINEAR, expand=True)
+    # sombra en el suelo
+    if name not in FLYERS or name == "lumi":
+        shadow_y = GROUND_Y + 170 if name not in FLYERS else GROUND_Y + 200
+        lift = max(0.0, -dy) / 200
+        sw = int(w2 * (0.6 - 0.25 * lift))
+        ImageDraw.Draw(canvas, "RGBA").ellipse(
+            (x + dx - sw / 2, shadow_y - 16, x + dx + sw / 2, shadow_y + 16), fill=(31, 42, 68, int(60 * (1 - lift))))
+    canvas.paste(img, (int(x + dx - img.width / 2), int(base_y + dy - img.height)), img)
+
+
+def _props(canvas: Image.Image, props: list[dict], t: float, time: str):
+    for i, p in enumerate(props or []):
+        name = p.get("nombre", "")
+        scale = {"pequeno": 0.9, "normal": 1.15, "grande": 1.6}.get(p.get("tamano", "normal"), 1.0)
+        img = prop(name, scale, time)
+        x = float(p.get("x", 0.5)) * BG_W
+        if p.get("lugar") == "aire":
+            y = GROUND_Y - 500 + 20 * math.sin(2 * math.pi * t / 2 + i)
+        else:
+            y = GROUND_Y + 210
+        canvas.paste(img, (int(x - img.width / 2), int(y - img.height + 20)), img)
+
+
+def _weather(canvas: Image.Image, kind: str, t: float, seed: int):
+    if kind in (None, "", "despejado"):
+        return
+    d = ImageDraw.Draw(canvas, "RGBA")
+    rnd = random.Random(seed)
+    n = {"lluvia": 70, "nieve": 60, "hojas": 14, "luciernagas": 22, "burbujas": 16}.get(kind, 0)
+    for i in range(n):
+        x0, y0, sp = rnd.uniform(0, BG_W), rnd.uniform(0, BG_H), rnd.uniform(0.7, 1.3)
+        if kind == "lluvia":
+            y = (y0 + t * 1500 * sp) % BG_H; x = x0 - (y - y0) * 0.08
+            d.line((x, y, x - 6, y + 40), fill=(120, 190, 255, 170), width=5)
+        elif kind == "nieve":
+            y = (y0 + t * 160 * sp) % BG_H; x = x0 + 30 * math.sin(t * 1.5 + i)
+            r = 6 + 6 * sp
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 230))
+        elif kind == "hojas":
+            y = (y0 + t * 140 * sp) % BG_H; x = x0 + 80 * math.sin(t * 1.2 + i)
+            a = t * 2 + i
+            r1, r2 = 22, 11 + 6 * math.sin(a)
+            d.ellipse((x - r1, y - r2, x + r1, y + r2), fill=(255, 159, 67, 230), outline=(31, 42, 68, 255), width=4)
+        elif kind == "luciernagas":
+            x = x0 + 40 * math.sin(t * 0.8 + i); y = GROUND_Y - 900 + (y0 % 1100) + 30 * math.sin(t * 1.1 + i * 2)
+            glow = 0.5 + 0.5 * math.sin(t * 3 + i)
+            r = 26
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 240, 120, int(70 * glow)))
+            d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=(255, 245, 160, int(255 * (0.4 + 0.6 * glow))))
+        elif kind == "burbujas":
+            y = BG_H - ((BG_H - y0 + t * 220 * sp) % BG_H); x = x0 + 30 * math.sin(t * 2 + i)
+            r = 18 + 14 * sp
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(255, 255, 255, 220), width=5)
+            d.ellipse((x - r * .5, y - r * .6, x - r * .1, y - r * .2), fill=(255, 255, 255, 200))
+
+
+def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | None) -> Image.Image:
+    esc = spec.get("escenario", {})
+    place, time, weather = esc.get("lugar", "jardin"), esc.get("hora", "dia"), esc.get("clima", "despejado")
+    seed = 1000 + scene_idx * 17 + len(place)
+    canvas = background(place, time, seed).copy().convert("RGBA")
+    _props(canvas, spec.get("objetos", []), t, time)
+    chars = sorted(spec.get("personajes", []), key=lambda c: c.get("nombre") in FLYERS)
+    ground_tops = []
+    for c in chars:
+        n = c.get("nombre")
+        if n in DRAW and n not in FLYERS:
+            hh = BASE_HEIGHT[n] * SIZE.get(c.get("tamano", "normal"), 1.0)
+            ground_tops.append((float(c.get("x", 0.5)) * BG_W, GROUND_Y + 170 - hh, hh))
+    for i, ch in enumerate(chars):
+        _char_layer(canvas, ch, t, dur, i, focus is not None and ch.get("nombre") == focus, ground_tops)
+    _weather(canvas, weather, t, seed)
+
+    # cámara: acercamiento lento alternado
+    k0, k1 = (1.0, 1.06) if scene_idx % 2 == 0 else (1.06, 1.0)
+    k = k0 + (k1 - k0) * (t / max(dur, 0.1))
+    cw, ch_ = BG_W / k, BG_H / k
+    cx = BG_W / 2 + (BG_W - cw) / 2 * (0.4 if scene_idx % 2 else -0.4)
+    cy = BG_H / 2 + (BG_H - ch_) / 2 * 0.3
+    box = (cx - cw / 2, cy - ch_ / 2, cx + cw / 2, cy + ch_ / 2)
+    return canvas.convert("RGB").resize((config.WIDTH, config.HEIGHT), Image.BILINEAR, box=box)
+
+
+def render_scenes(story: dict, durs: list[float], out: Path) -> Path:
+    fps = config.FPS
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", f"{config.WIDTH}x{config.HEIGHT}", "-r", str(fps), "-i", "-",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", str(out)],
+        stdin=subprocess.PIPE)
+    last = None
+    fade_frames = int(FADE_S * fps)
+    for si, (spec, dur) in enumerate(zip(story["scenes"], durs)):
+        frames = int(round(dur * fps))
+        focus = spec.get("protagonista")
+        for f in range(frames):
+            frame = scene_frame(spec, f / fps, dur, si, focus)
+            if last is not None and f < fade_frames:
+                frame = Image.blend(last, frame, (f + 1) / (fade_frames + 1))
+            proc.stdin.write(frame.tobytes())
+            if f == frames - 1:
+                last = frame
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg falló al codificar la animación")
+    return out

@@ -1,0 +1,266 @@
+"""Escenarios vectoriales y objetos. Todo se dibuja en SVG con el estilo de la marca."""
+import math
+import random
+from functools import lru_cache
+from io import BytesIO
+
+from PIL import Image
+
+from .cast import INK
+
+# El fondo se dibuja un poco más grande que el video para poder mover la cámara.
+BG_W, BG_H = 1188, 2112
+GROUND_Y = 1560  # línea del suelo en coordenadas del fondo
+
+PLACES = ("jardin", "bosque", "estanque", "playa", "nieve", "girasoles", "cueva", "huerto", "colina")
+TIMES = ("dia", "atardecer", "noche")
+WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
+PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
+         "fresa", "concha", "libro", "farol", "corazon")
+
+SKIES = {
+    "dia": ("#9FDCFF", "#E8F7FF"),
+    "atardecer": ("#FF9E7A", "#FFE3B3"),
+    "noche": ("#1B2350", "#3B3F87"),
+}
+GROUNDS = {
+    "jardin": ("#7ED957", "#5CC93C"), "bosque": ("#5DBB63", "#3E9C4A"), "estanque": ("#7ED957", "#5CC93C"),
+    "playa": ("#FFE0A3", "#F6CB7A"), "nieve": ("#FFFFFF", "#DDE9FF"), "girasoles": ("#9BD86A", "#7CC24F"),
+    "cueva": ("#6B5B95", "#54477A"), "huerto": ("#B5835A", "#9A6B45"), "colina": ("#8EDB6A", "#6CC74E"),
+}
+
+
+def _night_tint(hex_color: str, time: str) -> str:
+    if time != "noche":
+        return hex_color
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    r, g, b = int(r * 0.45 + 20), int(g * 0.45 + 25), int(b * 0.55 + 60)
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+# ---------- elementos ----------
+
+def _tree(x, y, s, time, snow=False, pine=False):
+    trunk = _night_tint("#A0703E", time)
+    leaf = _night_tint("#4CB860" if not pine else "#2E8B57", time)
+    if pine:
+        tri = "".join(f'<path d="M{x - 120 * s + i * 20 * s} {y - i * 120 * s} L{x} {y - 220 * s - i * 120 * s} '
+                      f'L{x + 120 * s - i * 20 * s} {y - i * 120 * s}Z" fill="{leaf}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+                      for i in range(3))
+        cap = (f'<path d="M{x - 40 * s} {y - 400 * s} L{x} {y - 460 * s} L{x + 40 * s} {y - 400 * s} Q{x} {y - 385 * s} {x - 40 * s} {y - 400 * s}Z" fill="#fff"/>'
+               if snow else "")
+        return (f'<rect x="{x - 18 * s}" y="{y - 10}" width="{36 * s}" height="{70 * s}" fill="{trunk}" stroke="{INK}" stroke-width="8"/>'
+                + tri + cap)
+    return (f'<path d="M{x - 26 * s} {y + 40} L{x - 18 * s} {y - 200 * s} L{x + 18 * s} {y - 200 * s} L{x + 26 * s} {y + 40}Z" fill="{trunk}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+            f'<circle cx="{x}" cy="{y - 300 * s}" r="{150 * s}" fill="{leaf}" stroke="{INK}" stroke-width="9"/>'
+            f'<circle cx="{x - 110 * s}" cy="{y - 220 * s}" r="{90 * s}" fill="{leaf}" stroke="{INK}" stroke-width="9"/>'
+            f'<circle cx="{x + 110 * s}" cy="{y - 230 * s}" r="{95 * s}" fill="{leaf}" stroke="{INK}" stroke-width="9"/>'
+            f'<circle cx="{x - 40 * s}" cy="{y - 350 * s}" r="{30 * s}" fill="#fff" fill-opacity=".18"/>')
+
+
+def _flower(x, y, s, color, time):
+    c = _night_tint(color, time)
+    petals = "".join(
+        f'<circle cx="{x + math.cos(a) * 22 * s:.1f}" cy="{y - 90 * s + math.sin(a) * 22 * s:.1f}" r="{16 * s}" fill="{c}" stroke="{INK}" stroke-width="5"/>'
+        for a in [i * math.pi * 2 / 5 for i in range(5)])
+    return (f'<path d="M{x} {y} Q{x + 8 * s} {y - 45 * s} {x} {y - 90 * s}" stroke="{INK}" stroke-width="12" fill="none"/>'
+            f'<path d="M{x} {y} Q{x + 8 * s} {y - 45 * s} {x} {y - 90 * s}" stroke="{_night_tint("#5CC93C", time)}" stroke-width="5" fill="none"/>'
+            + petals + f'<circle cx="{x}" cy="{y - 90 * s}" r="{13 * s}" fill="#FFD166" stroke="{INK}" stroke-width="5"/>')
+
+
+def _sunflower(x, y, s, time):
+    petal = _night_tint("#FFC93C", time)
+    petals = "".join(
+        f'<ellipse cx="{x + math.cos(a) * 46 * s:.1f}" cy="{y - 260 * s + math.sin(a) * 46 * s:.1f}" rx="{30 * s}" ry="{13 * s}" '
+        f'transform="rotate({math.degrees(a):.0f} {x + math.cos(a) * 46 * s:.1f} {y - 260 * s + math.sin(a) * 46 * s:.1f})" fill="{petal}" stroke="{INK}" stroke-width="5"/>'
+        for a in [i * math.pi * 2 / 12 for i in range(12)])
+    return (f'<path d="M{x} {y} L{x} {y - 260 * s}" stroke="{INK}" stroke-width="16"/>'
+            f'<path d="M{x} {y} L{x} {y - 260 * s}" stroke="{_night_tint("#5CC93C", time)}" stroke-width="8"/>'
+            + petals + f'<circle cx="{x}" cy="{y - 260 * s}" r="{36 * s}" fill="{_night_tint("#8B5A2B", time)}" stroke="{INK}" stroke-width="6"/>')
+
+
+def _mushroom(x, y, s, time):
+    return (f'<rect x="{x - 22 * s}" y="{y - 70 * s}" width="{44 * s}" height="{70 * s}" rx="{14 * s}" fill="{_night_tint("#FFF4E0", time)}" stroke="{INK}" stroke-width="7"/>'
+            f'<path d="M{x - 80 * s} {y - 60 * s} Q{x} {y - 170 * s} {x + 80 * s} {y - 60 * s}Z" fill="{_night_tint("#FF6B6B", time)}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<circle cx="{x - 30 * s}" cy="{y - 95 * s}" r="{11 * s}" fill="#fff"/><circle cx="{x + 22 * s}" cy="{y - 110 * s}" r="{9 * s}" fill="#fff"/>')
+
+
+def _pumpkin(x, y, s, time):
+    c = _night_tint("#FF9F43", time)
+    return (f'<ellipse cx="{x - 30 * s}" cy="{y - 50 * s}" rx="{45 * s}" ry="{52 * s}" fill="{c}" stroke="{INK}" stroke-width="7"/>'
+            f'<ellipse cx="{x + 30 * s}" cy="{y - 50 * s}" rx="{45 * s}" ry="{52 * s}" fill="{c}" stroke="{INK}" stroke-width="7"/>'
+            f'<ellipse cx="{x}" cy="{y - 52 * s}" rx="{42 * s}" ry="{56 * s}" fill="{c}" stroke="{INK}" stroke-width="7"/>'
+            f'<path d="M{x} {y - 104 * s} q6 -24 22 -30" stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>')
+
+
+def _cloud(x, y, s, color="#FFFFFF"):
+    return (f'<path d="M{x - 90 * s} {y} C{x - 130 * s} {y} {x - 130 * s} {y - 60 * s} {x - 80 * s} {y - 62 * s} '
+            f'C{x - 70 * s} {y - 110 * s} {x + 10 * s} {y - 120 * s} {x + 30 * s} {y - 80 * s} '
+            f'C{x + 80 * s} {y - 100 * s} {x + 130 * s} {y - 60 * s} {x + 100 * s} {y}Z" fill="{color}" fill-opacity=".9"/>')
+
+
+def background_svg(place: str, time: str, seed: int) -> str:
+    rnd = random.Random(seed)
+    place = place if place in PLACES else "jardin"
+    time = time if time in TIMES else "dia"
+    top, bottom = SKIES[time]
+    if place == "cueva":
+        top, bottom = "#2A2147", "#4A3B78"
+    parts = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
+             f'<stop offset="1" stop-color="{bottom}"/></linearGradient></defs>',
+             f'<rect width="{BG_W}" height="{BG_H}" fill="url(#sky)"/>']
+
+    if place != "cueva":
+        if time == "noche":
+            for _ in range(60):
+                sx, sy, r = rnd.uniform(0, BG_W), rnd.uniform(0, GROUND_Y - 500), rnd.uniform(2, 6)
+                parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{r:.1f}" fill="#FFF7D6" opacity="{rnd.uniform(.5, 1):.2f}"/>')
+            parts.append(f'<circle cx="880" cy="330" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
+                         f'<circle cx="930" cy="300" r="100" fill="{top}"/>')
+        else:
+            sun_y = 360 if time == "dia" else 980
+            parts.append(f'<circle cx="{880 if time == "dia" else 300}" cy="{sun_y}" r="130" fill="#FFE07A" opacity=".45"/>'
+                         f'<circle cx="{880 if time == "dia" else 300}" cy="{sun_y}" r="95" fill="#FFD23F" stroke="{INK}" stroke-width="8"/>')
+            for _ in range(3):
+                parts.append(_cloud(rnd.uniform(100, 1100), rnd.uniform(220, 800), rnd.uniform(.9, 1.5)))
+
+    g1, g2 = (_night_tint(c, time) for c in GROUNDS[place])
+    # colinas del fondo
+    if place == "playa":
+        sea = _night_tint("#4CC9F0", time)
+        parts.append(f'<rect x="0" y="{GROUND_Y - 360}" width="{BG_W}" height="400" fill="{sea}"/>'
+                     f'<path d="M0 {GROUND_Y - 360} Q150 {GROUND_Y - 380} 300 {GROUND_Y - 360} T600 {GROUND_Y - 360} T900 {GROUND_Y - 360} T1200 {GROUND_Y - 360}" stroke="#fff" stroke-width="10" fill="none" opacity=".7"/>')
+    elif place == "cueva":
+        parts.append(f'<path d="M0 0 L{BG_W} 0 L{BG_W} 700 Q{BG_W - 120} 520 {BG_W - 260} 640 Q{BG_W // 2} 380 300 620 Q140 500 0 700Z" fill="#1A1430" opacity=".8"/>')
+        for _ in range(9):
+            cx, cy, h = rnd.uniform(60, BG_W - 60), rnd.uniform(GROUND_Y - 120, GROUND_Y + 60), rnd.uniform(80, 200)
+            col = rnd.choice(["#8EECF5", "#C77DFF", "#7AF7C3", "#FFB3E6"])
+            parts.append(f'<path d="M{cx - h * .3:.0f} {cy:.0f} L{cx:.0f} {cy - h:.0f} L{cx + h * .3:.0f} {cy:.0f}Z" fill="{col}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                         f'<path d="M{cx:.0f} {cy - h:.0f} L{cx + h * .3:.0f} {cy:.0f} L{cx + h * .08:.0f} {cy:.0f}Z" fill="#fff" opacity=".35"/>')
+    else:
+        far = _night_tint(g2, "dia") if time != "noche" else _night_tint(g2, time)
+        parts.append(f'<path d="M0 {GROUND_Y - 260} Q300 {GROUND_Y - 460} 620 {GROUND_Y - 280} T{BG_W} {GROUND_Y - 300} L{BG_W} {GROUND_Y} L0 {GROUND_Y}Z" fill="{far}" opacity=".75"/>')
+
+    if place in ("bosque", "jardin", "huerto", "colina"):
+        for i in range(2 if place != "bosque" else 4):
+            tx = rnd.choice([rnd.uniform(40, 260), rnd.uniform(BG_W - 260, BG_W - 40)])
+            parts.append(_tree(tx, GROUND_Y + 20, rnd.uniform(.9, 1.3) if place == "bosque" else rnd.uniform(.8, 1.1), time))
+    if place == "nieve":
+        for tx in (120, BG_W - 140, 330):
+            parts.append(_tree(tx, GROUND_Y + 10, rnd.uniform(.9, 1.2), time, snow=True, pine=True))
+
+    # suelo
+    parts.append(f'<path d="M0 {GROUND_Y} Q{BG_W / 2} {GROUND_Y - 70} {BG_W} {GROUND_Y} L{BG_W} {BG_H} L0 {BG_H}Z" fill="{g1}" stroke="{INK}" stroke-width="10"/>'
+                 f'<path d="M0 {GROUND_Y + 160} Q{BG_W / 2} {GROUND_Y + 110} {BG_W} {GROUND_Y + 170} L{BG_W} {BG_H} L0 {BG_H}Z" fill="{g2}"/>')
+
+    if place == "estanque":
+        water = _night_tint("#6FD3F7", time)
+        parts.append(f'<ellipse cx="{BG_W / 2}" cy="{GROUND_Y + 330}" rx="420" ry="110" fill="{water}" stroke="{INK}" stroke-width="9"/>'
+                     f'<ellipse cx="{BG_W / 2 - 160}" cy="{GROUND_Y + 320}" rx="70" ry="22" fill="{_night_tint("#5CC93C", time)}" stroke="{INK}" stroke-width="6"/>'
+                     f'<ellipse cx="{BG_W / 2 + 190}" cy="{GROUND_Y + 350}" rx="60" ry="18" fill="{_night_tint("#5CC93C", time)}" stroke="{INK}" stroke-width="6"/>')
+        for rx_ in (150, 1030):
+            parts.append(f'<path d="M{rx_} {GROUND_Y + 60} L{rx_} {GROUND_Y - 160}" stroke="{INK}" stroke-width="14"/>'
+                         f'<rect x="{rx_ - 14}" y="{GROUND_Y - 220}" width="28" height="80" rx="14" fill="{_night_tint("#8B5A2B", time)}" stroke="{INK}" stroke-width="7"/>')
+    if place == "playa":
+        for _ in range(4):
+            parts.append(prop_svg_inline("concha", rnd.uniform(80, BG_W - 80), rnd.uniform(GROUND_Y + 120, BG_H - 200), .6, time))
+
+    # detalles del suelo
+    if place in ("jardin", "colina", "estanque"):
+        for _ in range(7):
+            parts.append(_flower(rnd.uniform(40, BG_W - 40), rnd.uniform(GROUND_Y + 60, BG_H - 150), rnd.uniform(.7, 1.1),
+                                 rnd.choice(["#FF8FA3", "#FFD166", "#C77DFF", "#FFFFFF", "#4CC9F0"]), time))
+    if place == "girasoles":
+        for i in range(6):
+            parts.append(_sunflower(80 + i * 205 + rnd.uniform(-30, 30), GROUND_Y + rnd.uniform(40, 120), rnd.uniform(.9, 1.2), time))
+    if place == "bosque":
+        for _ in range(4):
+            parts.append(_mushroom(rnd.uniform(60, BG_W - 60), rnd.uniform(GROUND_Y + 80, BG_H - 160), rnd.uniform(.7, 1.1), time))
+    if place == "huerto":
+        for _ in range(5):
+            parts.append(_pumpkin(rnd.uniform(80, BG_W - 80), rnd.uniform(GROUND_Y + 120, BG_H - 120), rnd.uniform(.8, 1.2), time))
+    if place == "nieve":
+        for _ in range(6):
+            x = rnd.uniform(40, BG_W - 40); y = rnd.uniform(GROUND_Y + 80, BG_H - 120)
+            parts.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rnd.uniform(40, 90):.0f}" ry="14" fill="#C9DAF8" opacity=".7"/>')
+    # pasto
+    if place not in ("playa", "nieve", "cueva"):
+        for _ in range(18):
+            x, y = rnd.uniform(0, BG_W), rnd.uniform(GROUND_Y + 30, BG_H - 60)
+            parts.append(f'<path d="M{x:.0f} {y:.0f} l8 -26 l8 26 l8 -20 l6 20" stroke="{_night_tint(g2, "dia")}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{BG_W}" height="{BG_H}" viewBox="0 0 {BG_W} {BG_H}">{"".join(parts)}</svg>'
+
+
+@lru_cache(maxsize=32)
+def background(place: str, time: str, seed: int) -> Image.Image:
+    import cairosvg
+
+    png = cairosvg.svg2png(bytestring=background_svg(place, time, seed).encode())
+    return Image.open(BytesIO(png)).convert("RGB")
+
+
+# ---------- objetos que pueden aparecer en la historia ----------
+
+def prop_svg_inline(name, x, y, s, time="dia"):
+    t = lambda c: _night_tint(c, time)  # noqa: E731
+    if name == "semilla":
+        return f'<ellipse cx="{x}" cy="{y - 30 * s}" rx="{24 * s}" ry="{32 * s}" fill="{t("#C68B59")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 6 * s} {y - 48 * s} q6 -8 12 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'
+    if name == "manzana":
+        return (f'<circle cx="{x}" cy="{y - 55 * s}" r="{55 * s}" fill="{t("#FF5A5F")}" stroke="{INK}" stroke-width="8"/>'
+                f'<path d="M{x} {y - 108 * s} q4 -24 16 -30" stroke="{INK}" stroke-width="8" fill="none"/>'
+                f'<path d="M{x + 6 * s} {y - 118 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="#7ED957" stroke="{INK}" stroke-width="6"/>'
+                f'<circle cx="{x - 22 * s}" cy="{y - 74 * s}" r="{12 * s}" fill="#fff" opacity=".5"/>')
+    if name == "pelota":
+        return (f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="{t("#4CC9F0")}" stroke="{INK}" stroke-width="8"/>'
+                f'<path d="M{x - 60 * s} {y - 60 * s} Q{x} {y - 10 * s} {x + 60 * s} {y - 60 * s}" stroke="{t("#FFD166")}" stroke-width="{18 * s}" fill="none"/>'
+                f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="none" stroke="{INK}" stroke-width="8"/>')
+    if name == "regalo":
+        return (f'<rect x="{x - 60 * s}" y="{y - 110 * s}" width="{120 * s}" height="{110 * s}" rx="10" fill="{t("#C77DFF")}" stroke="{INK}" stroke-width="8"/>'
+                f'<rect x="{x - 12 * s}" y="{y - 110 * s}" width="{24 * s}" height="{110 * s}" fill="{t("#FFD166")}" stroke="{INK}" stroke-width="6"/>'
+                f'<path d="M{x} {y - 112 * s} q-50 -50 -40 -10 q10 14 40 10 q30 4 40 -10 q10 -40 -40 10Z" fill="{t("#FFD166")}" stroke="{INK}" stroke-width="6"/>')
+    if name == "estrella":
+        pts = " ".join(f"{x + math.cos(math.pi / 2 + i * math.pi / 5) * (60 if i % 2 == 0 else 26) * s:.1f},"
+                       f"{y - 70 * s - math.sin(math.pi / 2 + i * math.pi / 5) * (60 if i % 2 == 0 else 26) * s:.1f}" for i in range(10))
+        return f'<polygon points="{pts}" fill="#FFD23F" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+    if name == "flor":
+        return _flower(x, y, s * 1.6, "#FF8FA3", time)
+    if name == "hongo":
+        return _mushroom(x, y, s * 1.2, time)
+    if name == "hoja":
+        return f'<path d="M{x - 60 * s} {y - 20 * s} Q{x - 10 * s} {y - 120 * s} {x + 70 * s} {y - 80 * s} Q{x + 20 * s} {y + 10 * s} {x - 60 * s} {y - 20 * s}Z" fill="{t("#FF9F43")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 50 * s} {y - 25 * s} L{x + 60 * s} {y - 78 * s}" stroke="{INK}" stroke-width="5"/>'
+    if name == "cometa":
+        return (f'<path d="M{x} {y - 260 * s} L{x + 70 * s} {y - 170 * s} L{x} {y - 60 * s} L{x - 70 * s} {y - 170 * s}Z" fill="{t("#FF6B6B")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+                f'<path d="M{x} {y - 260 * s} L{x} {y - 60 * s} M{x - 70 * s} {y - 170 * s} L{x + 70 * s} {y - 170 * s}" stroke="{INK}" stroke-width="5"/>'
+                f'<path d="M{x} {y - 60 * s} q-30 40 0 80 q30 40 0 80" stroke="{INK}" stroke-width="5" fill="none"/>')
+    if name == "piedra":
+        return f'<path d="M{x - 80 * s} {y} Q{x - 90 * s} {y - 70 * s} {x - 20 * s} {y - 90 * s} Q{x + 70 * s} {y - 100 * s} {x + 85 * s} {y} Z" fill="{t("#A8B2C8")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+    if name == "fresa":
+        return (f'<path d="M{x - 50 * s} {y - 100 * s} Q{x} {y - 120 * s} {x + 50 * s} {y - 100 * s} Q{x + 40 * s} {y - 20 * s} {x} {y} Q{x - 40 * s} {y - 20 * s} {x - 50 * s} {y - 100 * s}Z" fill="{t("#FF4D6D")}" stroke="{INK}" stroke-width="7"/>'
+                f'<path d="M{x - 34 * s} {y - 108 * s} l17 -18 l17 14 l17 -14 l17 18Z" fill="#5CC93C" stroke="{INK}" stroke-width="5"/>'
+                + "".join(f'<ellipse cx="{x + dx * s}" cy="{y + dy * s}" rx="4" ry="6" fill="#FFE8A3"/>' for dx, dy in [(-20, -80), (10, -70), (-5, -45), (20, -40), (-25, -55)]))
+    if name == "concha":
+        return (f'<path d="M{x - 50 * s} {y} Q{x} {y - 110 * s} {x + 50 * s} {y}Z" fill="{t("#FFB3C6")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+                + "".join(f'<path d="M{x} {y} L{x + dx * s} {y - 60 * s}" stroke="{INK}" stroke-width="4"/>' for dx in (-30, -10, 10, 30)))
+    if name == "libro":
+        return (f'<path d="M{x - 80 * s} {y - 20 * s} L{x} {y} L{x + 80 * s} {y - 20 * s} L{x + 80 * s} {y - 110 * s} L{x} {y - 90 * s} L{x - 80 * s} {y - 110 * s}Z" fill="#fff" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M{x} {y} L{x} {y - 90 * s}" stroke="{INK}" stroke-width="6"/>')
+    if name == "farol":
+        return (f'<circle cx="{x}" cy="{y - 80 * s}" r="{90 * s}" fill="#FFE55C" opacity=".35"/>'
+                f'<rect x="{x - 35 * s}" y="{y - 130 * s}" width="{70 * s}" height="{100 * s}" rx="14" fill="#FFF3B0" stroke="{INK}" stroke-width="7"/>'
+                f'<path d="M{x - 25 * s} {y - 140 * s} Q{x} {y - 190 * s} {x + 25 * s} {y - 140 * s}" stroke="{INK}" stroke-width="7" fill="none"/>')
+    if name == "corazon":
+        return (f'<path d="M{x} {y - 20 * s} C{x - 90 * s} {y - 70 * s} {x - 60 * s} {y - 150 * s} {x} {y - 110 * s} '
+                f'C{x + 60 * s} {y - 150 * s} {x + 90 * s} {y - 70 * s} {x} {y - 20 * s}Z" fill="#FF6B8B" stroke="{INK}" stroke-width="8"/>')
+    return ""
+
+
+@lru_cache(maxsize=64)
+def prop(name: str, scale: float = 1.0, time: str = "dia") -> Image.Image:
+    import cairosvg
+
+    size = int(320 * scale) + 40
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
+           f'{prop_svg_inline(name, size / 2, size - 20, scale, time)}</svg>')
+    return Image.open(BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert("RGBA")

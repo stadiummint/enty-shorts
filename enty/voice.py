@@ -8,6 +8,8 @@ from . import config
 
 
 def synthesize(story: dict, out_dir: Path) -> dict[str, list[Path]]:
+    if config.TTS_PROVIDER == "chatterbox":
+        return _chatterbox(story, out_dir)
     result: dict[str, list[Path]] = {"es": [], "en": []}
     for lang in ("es", "en"):
         for i, scene in enumerate(story["scenes"], 1):
@@ -18,6 +20,23 @@ def synthesize(story: dict, out_dir: Path) -> dict[str, list[Path]]:
             else:
                 _demo_tone(text, path)
             result[lang].append(path)
+    return result
+
+
+def _chatterbox(story: dict, out_dir: Path) -> dict[str, list[Path]]:
+    import json
+
+    result: dict[str, list[Path]] = {"es": [], "en": []}
+    jobs = []
+    for lang in ("es", "en"):
+        for i, scene in enumerate(story["scenes"], 1):
+            path = out_dir / f"voz_{lang}_{i:02d}.wav"
+            jobs.append({"text": scene[f"narration_{lang}"], "lang": lang, "out": str(path)})
+            result[lang].append(path)
+    jobs_file = out_dir / "voces.json"
+    jobs_file.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+    subprocess.run([config.CHATTERBOX_PYTHON, "-m", "enty.tts_chatterbox", str(jobs_file)],
+                   cwd=config.ROOT, check=True)
     return result
 
 

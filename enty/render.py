@@ -70,10 +70,20 @@ def pick_music() -> Path | None:
     return random.choice(tracks) if tracks else None
 
 
-def render(images: list[Path], voices: dict[str, list[Path]], work: Path, final_dir: Path, slug: str) -> dict:
+def render(story: dict, images: list[Path] | None, voices: dict[str, list[Path]], work: Path,
+           final_dir: Path, slug: str) -> dict:
     durs = scene_durations(voices)
     total = sum(durs)
+    silent = work / "video_mudo.mp4"
+    if images is None:
+        from .animate import render_scenes
+        render_scenes(story, durs, silent)
+    else:
+        _ken_burns(images, durs, work, silent)
+    return _finish(silent, voices, durs, total, work, final_dir, slug)
 
+
+def _ken_burns(images: list[Path], durs: list[float], work: Path, silent: Path) -> None:
     clips = []
     for i, (img, d) in enumerate(zip(images, durs)):
         clip = work / f"clip_{i + 1:02d}.mp4"
@@ -81,9 +91,11 @@ def render(images: list[Path], voices: dict[str, list[Path]], work: Path, final_
         clips.append(clip)
     listfile = work / "clips.txt"
     listfile.write_text("".join(f"file '{c.name}'\n" for c in clips))
-    silent = work / "video_mudo.mp4"
     _run(["-f", "concat", "-safe", "0", "-i", str(listfile), "-c", "copy", str(silent)])
 
+
+def _finish(silent: Path, voices: dict[str, list[Path]], durs: list[float], total: float, work: Path,
+            final_dir: Path, slug: str) -> dict:
     music = pick_music()
     mixes = {}
     for lang in ("es", "en"):

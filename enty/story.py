@@ -92,6 +92,17 @@ def _prompt(history: list[dict], idea: str | None) -> str:
             f"Escribe un cuento nuevo de exactamente {config.SCENES} escenas.")
 
 
+def load_story(path: str) -> dict:
+    story = json.loads(open(path, encoding="utf-8").read())
+    for key in ("slug", "title_es", "title_en", "description_es", "description_en", "scenes"):
+        if key not in story:
+            raise ValueError(f"Al cuento le falta «{key}».")
+    slugs = {h["slug"] for h in load_history()}
+    if story["slug"] in slugs:
+        raise ValueError(f"Ya existe un cuento con slug «{story['slug']}».")
+    return story
+
+
 def write_story(idea: str | None = None) -> dict:
     import anthropic
 
