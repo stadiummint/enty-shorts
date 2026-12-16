@@ -1,0 +1,166 @@
+{
+  "slug": "el-eco-de-la-cueva",
+  "theme": "valentía",
+  "setting": "la cueva",
+  "moral_es": "ser valiente es dar un pasito aunque tengas miedo",
+  "title_es": "¿Quién habla dentro de la cueva? 🌙",
+  "title_en": "Who's Talking Inside the Cave? 🌙",
+  "description_es": "¿Tu peque se asusta con los ruidos de la noche? Enty descubre que la voz misteriosa de la cueva es solo su eco. Un cuento tranquilo para antes de dormir.",
+  "description_en": "Does your little one get scared of night noises? Enty discovers the mysterious voice in the cave is just his own echo. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "—¿Hola? —dijo Enty en la cueva. Y la cueva respondió: —¡Hola!",
+      "narration_en": "\"Hello?\" Enty said in the cave. And the cave answered, \"Hello!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Enty tembló un poquito. ¿Quién vivía allí dentro, en lo oscuro?",
+      "narration_en": "Enty shivered a little. Who lived in there, in the dark?",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar"
+        }
+      ]
+    },
+    {
+      "narration_es": "Lumi encendió su pancita. —Vamos juntos, un pasito a la vez.",
+      "narration_en": "Lumi lit up her tummy. \"Let's go together, one little step at a time.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.62,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "caminar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty dijo bajito: —Te quiero, cueva. Y la cueva dijo: —¡Te quiero!",
+      "narration_en": "Enty said softly, \"I love you, cave.\" And the cave said, \"I love you!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito rió despacito. —Es el eco, Enty. Repite todo lo que dices.",
+      "narration_en": "Tito laughed slowly. \"It's an echo, Enty. It repeats everything you say.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Antes de dormir, todos dijeron: —¡Buenas noches, cueva! —¡Buenas noches!",
+      "narration_en": "Before bed, they all said, \"Good night, cave!\" \"Good night!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

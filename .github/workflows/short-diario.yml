@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths: ["cuentos/**.json"]
+  schedule:
+    - cron: "5 9 * * *"   # 3:05 am Ciudad de México: sigue con los cuentos que quedaron en cola
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,7 @@ concurrency: enty-shorts
 jobs:
   producir:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,201 @@
+{
+  "slug": "kiki-y-la-pelota-de-todos",
+  "theme": "compartir",
+  "setting": "la colina",
+  "moral_es": "jugar juntos es más divertido",
+  "title_es": "¡Kiki no quiere prestar su pelota! ⚽",
+  "title_en": "Kiki Won't Share Her Ball! ⚽",
+  "description_es": "¿A tu peque le cuesta prestar sus juguetes? Kiki descubre que una pelota es más divertida cuando juegan todos. Un cuento corto sobre compartir.",
+  "description_en": "Does your little one find sharing hard? Kiki learns that a ball is way more fun when everyone plays. A short story about sharing.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing, boing! Una pelota roja rodó colina abajo hasta Kiki.",
+      "narration_en": "Boing, boing! A red ball rolled down the hill right to Kiki.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Es mía, solo mía! —dijo Kiki, y la abrazó con sus alitas.",
+      "narration_en": "\"It's mine, all mine!\" said Kiki, hugging it with her little wings.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.65,
+          "tamano": "normal"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Pero jugar sola era aburrido. La pelota no corría, ni reía.",
+      "narration_en": "But playing alone was boring. The ball didn't run, and it didn't laugh.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.68,
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "A lo lejos, Enty y Lumi la miraban con ganas de jugar.",
+      "narration_en": "Far away, Enty and Lumi watched, wishing they could play.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.62,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ]
+    },
+    {
+      "narration_es": "Kiki respiró hondo y lanzó la pelota. —¡Atrápenla! ¡Juguemos todos!",
+      "narration_en": "Kiki took a deep breath and threw the ball. \"Catch it! Let's all play!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "¡Boing, boing! Ahora la pelota rebotaba entre risas. ¿Quién la tiene?",
+      "narration_en": "Boing, boing! Now the ball bounced through giggles. Who's got it?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.84,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.55,
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "slug": "el-hongo-paraguas",
+  "theme": "compartir el refugio",
+  "setting": "el bosque",
+  "moral_es": "siempre hay lugar para uno más",
+  "title_es": "¡Un hongo para todos! 🍄",
+  "title_en": "A Mushroom for Everyone! 🍄",
+  "description_es": "¿Tu peque comparte su lugar? Cuando empieza a llover, Tito invita a todos a refugiarse bajo su hongo. Un cuento corto sobre la generosidad.",
+  "description_en": "Does your little one make room for others? When the rain starts, Tito invites everyone to shelter under his mushroom. A short story about generosity.",
+  "scenes": [
+    {
+      "narration_es": "¡Gota, gota, plas! Empezó a llover en el bosque de repente.",
+      "narration_en": "Drip, drop, splash! It suddenly started raining in the forest.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Tito se metió bajo un hongo grande, sequito y cómodo.",
+      "narration_en": "Tito crawled under a big mushroom, dry and cozy.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.6,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Entonces llegó Enty, empapado. —¿Hay lugar para mí?",
+      "narration_en": "Then Enty arrived, soaking wet. \"Is there room for me?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.62,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Claro! —dijo Tito. Y luego llegaron Kiki y Lumi, ¡también mojaditas!",
+      "narration_en": "\"Of course!\" said Tito. Then Kiki and Lumi arrived, all wet too!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.58,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.84,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.45,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Se apretaron un poquito más. ¡Siempre cabe uno más!",
+      "narration_en": "They squeezed in a little more. There's always room for one more!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.52,
+          "expresion": "risa",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¿Y quién hacía llover? ¡Nubi, riendo! —¿Hay lugar para mí?",
+      "narration_en": "And who was making the rain? Nubi, giggling! \"Is there room for me?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.42,
+          "expresion": "risa",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.32,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "nubi"
+    }
+  ]
+}

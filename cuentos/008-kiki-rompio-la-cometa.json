@@ -1,0 +1,203 @@
+{
+  "slug": "kiki-rompio-la-cometa",
+  "theme": "pedir perdón",
+  "setting": "la colina",
+  "moral_es": "pedir perdón arregla más que un pegamento",
+  "title_es": "¡Kiki rompió la cometa de Enty! 🪁",
+  "title_en": "Kiki Broke Enty's Kite! 🪁",
+  "description_es": "¿Cómo ayudar a los peques a pedir perdón? Kiki rompe la cometa de Enty por ir muy rápido y aprende a disculparse. Un cuento corto sobre el perdón.",
+  "description_en": "How can we help kids say sorry? Kiki breaks Enty's kite by rushing and learns to apologize. A short story about forgiveness.",
+  "scenes": [
+    {
+      "narration_es": "¡Whoosh! La cometa de Enty volaba altísimo sobre la colina.",
+      "narration_en": "Whoosh! Enty's kite flew super high above the hill.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Kiki pasó zumbando, chocó con la cometa y… ¡crac! Se rompió.",
+      "narration_en": "Kiki zipped past, bumped the kite and… crack! It broke.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.45,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Enty se puso muy triste. Kiki quiso irse volando a esconderse.",
+      "narration_en": "Enty felt very sad. Kiki wanted to fly away and hide.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ]
+    },
+    {
+      "narration_es": "Pero regresó. —Perdón, Enty. Iba muy rápido. ¿Te ayudo a arreglarla?",
+      "narration_en": "But she came back. \"Sorry, Enty. I was going too fast. Can I help fix it?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Con hojas y paciencia, la cometa quedó como nueva. Bueno, casi.",
+      "narration_en": "With leaves and patience, the kite was good as new. Well, almost.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Whoosh! Ahora la volaban juntos. Y Kiki iba despacito. ¡Bueno, casi!",
+      "narration_en": "Whoosh! Now they flew it together. And Kiki went slowly. Well, almost!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.55,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "whoosh"
+    }
+  ]
+}

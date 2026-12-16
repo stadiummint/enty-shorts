@@ -1,0 +1,165 @@
+{
+  "slug": "nubi-y-los-girasoles",
+  "theme": "sentirse útil",
+  "setting": "los girasoles",
+  "moral_es": "todos tenemos algo especial para dar",
+  "title_es": "Los girasoles tienen mucha sed 🌻",
+  "title_en": "The Sunflowers Are So Thirsty 🌻",
+  "description_es": "¿Tu peque sabe lo especial que es? Nubi creía que su lluvia solo molestaba, hasta que los girasoles la necesitaron. Un cuento corto sobre la autoestima.",
+  "description_en": "Does your little one know how special they are? Nubi thought her rain was a bother, until the sunflowers needed her. A short story about self-worth.",
+  "scenes": [
+    {
+      "narration_es": "¡Ay, ay! Los girasoles estaban agachados y con mucha, mucha sed.",
+      "narration_en": "Oh dear! The sunflowers were drooping and very, very thirsty.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Nubi pasaba por ahí, pero no se acercaba. —Mi lluvia siempre molesta.",
+      "narration_en": "Nubi was passing by but stayed away. \"My rain always bothers everyone.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.6,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Enty le pidió: —¡Por favor, Nubi! Solo tú puedes ayudarlos.",
+      "narration_en": "Enty asked, \"Please, Nubi! Only you can help them.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Nubi sonrió, y una lluvia suavecita cayó: gota, gota, gota.",
+      "narration_en": "Nubi smiled, and a gentle rain fell: drip, drop, drop.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "¡Brillo! Los girasoles se levantaron y giraron hacia Nubi.",
+      "narration_en": "Sparkle! The sunflowers stood up tall and turned toward Nubi.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Desde ese día, Nubi riega flores feliz. ¿Y tú qué sabes hacer?",
+      "narration_en": "Since that day, Nubi happily waters flowers. And what can you do?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.85,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

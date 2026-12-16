@@ -1,0 +1,178 @@
+{
+  "slug": "la-carrera-de-tito",
+  "theme": "esperar a los amigos",
+  "setting": "la colina",
+  "moral_es": "llegar juntos es mejor que llegar primero",
+  "title_es": "¿Un caracol puede ganar una carrera? 🐌",
+  "title_en": "Can a Snail Win a Race? 🐌",
+  "description_es": "¿Tu peque siempre quiere llegar primero? Kiki descubre que esperar a Tito hace la carrera más divertida. Un cuento corto sobre amistad y trabajo en equipo.",
+  "description_en": "Does your little one always want to be first? Kiki discovers that waiting for Tito makes the race more fun. A short story about friendship and teamwork.",
+  "scenes": [
+    {
+      "narration_es": "¡Tambor, tambor! ¡Empieza la gran carrera hasta la cima de la colina!",
+      "narration_en": "Boom, boom! The great race to the top of the hill begins!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "¡Zum! Kiki salió volando. Tito avanzó despacito, muy despacito.",
+      "narration_en": "Zoom! Kiki shot off. Tito moved slowly, very, very slowly.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Kiki llegó arriba en un segundo. —¡Gané! —gritó. Pero estaba sola.",
+      "narration_en": "Kiki reached the top in a second. \"I won!\" she shouted. But she was alone.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Miró hacia abajo. Tito seguía subiendo, con una sonrisa enorme.",
+      "narration_en": "She looked down. Tito was still climbing, with a great big smile.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha"
+        }
+      ]
+    },
+    {
+      "narration_es": "Kiki bajó y voló a su lado. —Mejor subimos juntos, ¿sí?",
+      "narration_en": "Kiki flew back down beside him. \"Let's climb together, okay?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Llegaron al atardecer, y todos los esperaban. ¿Quién ganó? ¡Todos!",
+      "narration_en": "They arrived at sunset, and everyone was waiting. Who won? Everyone!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.42,
+          "expresion": "risa",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

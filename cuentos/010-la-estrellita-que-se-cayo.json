@@ -1,0 +1,204 @@
+{
+  "slug": "la-estrellita-que-se-cayo",
+  "theme": "ayudar",
+  "setting": "la colina de noche",
+  "moral_es": "ayudar a otros a volver a casa es un gran regalo",
+  "title_es": "¡Se cayó una estrella del cielo! ⭐",
+  "title_en": "A Little Star Fell from the Sky! ⭐",
+  "description_es": "¿Qué haría tu peque si encontrara una estrella perdida? Enty y Lumi ayudan a una estrellita a volver al cielo. Un cuento tranquilo para dormir.",
+  "description_en": "What would your little one do with a lost star? Enty and Lumi help a tiny star get back to the sky. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "¡Clin! Algo brillante cayó junto a Enty. ¡Era una estrellita!",
+      "narration_en": "Clink! Something shiny landed next to Enty. It was a little star!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.68,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "La estrellita parpadeaba triste. Quería volver con su familia del cielo.",
+      "narration_en": "The little star twinkled sadly. She wanted to go back to her family in the sky.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.65,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Yo sé volar alto —susurró Lumi—. Te llevo, agárrate fuerte.",
+      "narration_en": "\"I can fly high,\" Lumi whispered. \"I'll carry you, hold on tight.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.55,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.55,
+          "tamano": "pequeno"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi se puso de escalón, y Lumi subió, subió y subió.",
+      "narration_en": "Nubi became a step, and Lumi went up, up, and up.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "volar"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.62,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.66,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¡Brillo! La estrellita volvió a su lugar y les guiñó un ojo.",
+      "narration_en": "Sparkle! The little star went back to her place and winked at them.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Ahora, cada noche, esa estrella brilla más fuerte. ¿La encuentras? Buenas noches.",
+      "narration_en": "Now, every night, that star shines brightest. Can you find it? Good night.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.85,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

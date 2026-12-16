@@ -1,0 +1,186 @@
+{
+  "slug": "nubi-y-las-hojas-de-otono",
+  "theme": "los cambios",
+  "setting": "el bosque en otoño",
+  "moral_es": "los cambios también traen cosas bonitas",
+  "title_es": "¿Por qué se caen las hojas? 🍂",
+  "title_en": "Why Do the Leaves Fall? 🍂",
+  "description_es": "¿Tu peque se preocupa cuando las cosas cambian? Nubi cree que el árbol está triste porque se le caen las hojas, y descubre la magia del otoño. Un cuento corto sobre los cambios.",
+  "description_en": "Does your little one worry when things change? Nubi thinks the tree is sad because its leaves fall, and discovers the magic of autumn. A short story about change.",
+  "scenes": [
+    {
+      "narration_es": "¡Whoosh! Las hojas del bosque bailaban y caían una por una.",
+      "narration_en": "Whoosh! The forest leaves danced and fell one by one.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Nubi se preocupó. —¡El árbol está triste! ¡Se le cae todo!",
+      "narration_en": "Nubi got worried. \"The tree is sad! Everything is falling off!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Una lagrimita de lluvia cayó. Tito se acercó, tranquilo como siempre.",
+      "narration_en": "A tiny raindrop tear fell. Tito came over, calm as always.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.68,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ]
+    },
+    {
+      "narration_es": "—No está triste, Nubi. Se prepara para dormir y despertar nuevo.",
+      "narration_en": "\"It's not sad, Nubi. It's getting ready to sleep and wake up new.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty y Kiki saltaron en un montón de hojas. ¡Crunch, crunch!",
+      "narration_en": "Enty and Kiki jumped into a pile of leaves. Crunch, crunch!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Nubi rió y saltó también. ¡El otoño era una fiesta! ¿Saltas tú?",
+      "narration_en": "Nubi laughed and jumped in too. Autumn was a party! Will you jump?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

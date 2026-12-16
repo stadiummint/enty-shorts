@@ -1,0 +1,189 @@
+{
+  "slug": "contando-estrellas-con-tito",
+  "theme": "calma",
+  "setting": "la colina de noche",
+  "moral_es": "ir despacito también tiene su magia",
+  "title_es": "¿Cuántas estrellas hay en el cielo? ✨",
+  "title_en": "How Many Stars Are in the Sky? ✨",
+  "description_es": "¿Tu peque necesita calmarse antes de dormir? Tito le enseña a Kiki a contar estrellas despacito, respirando tranquila. Un cuento relajante para la hora de dormir.",
+  "description_en": "Does your little one need to wind down before bed? Tito teaches Kiki to count stars slowly, breathing calmly. A relaxing bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "Uno, dos, tres… ¿Cuántas estrellas hay en el cielo esta noche?",
+      "narration_en": "One, two, three… How many stars are in the sky tonight?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.72,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Kiki contaba tan rápido que se mareaba. —¡Cuarenta, mil, cien!",
+      "narration_en": "Kiki counted so fast she got dizzy. \"Forty, a thousand, a hundred!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito se acercó despacito. —Así no, Kiki. Respira y cuenta conmigo.",
+      "narration_en": "Tito came over slowly. \"Not like that, Kiki. Breathe and count with me.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Uno… respiran. Dos… respiran. Las alitas de Kiki iban más lentas.",
+      "narration_en": "One… breathe. Two… breathe. Kiki's little wings grew slower.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Cada estrella parecía brillar un poquito más cuando la miraban despacio.",
+      "narration_en": "Each star seemed to shine a little brighter when they looked slowly.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        },
+        {
+          "nombre": "estrella",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "En la estrella siete, Kiki ya dormía. Cuenta tú también… uno, dos…",
+      "narration_en": "By star seven, Kiki was asleep. You count too… one, two…",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "slug": "enty-y-la-semilla-perdida",
+  "theme": "decir la verdad",
+  "setting": "el huerto",
+  "moral_es": "decir la verdad nos hace sentir más ligeros",
+  "title_es": "Enty perdió algo muy importante 🌱",
+  "title_en": "Enty Lost Something Very Important 🌱",
+  "description_es": "¿Cómo enseñar a decir la verdad? Enty pierde la semilla que le cuidaba a Tito y se anima a contarlo. Un cuento corto sobre honestidad.",
+  "description_en": "How do we teach kids to tell the truth? Enty loses the seed he was keeping for Tito and finds the courage to say so. A short story about honesty.",
+  "scenes": [
+    {
+      "narration_es": "¡Oh, no! La semilla mágica de Tito ya no estaba en su maceta.",
+      "narration_en": "Oh no! Tito's magic seed was no longer in its pot.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Enty la había llevado a jugar y la perdió entre las hojas.",
+      "narration_en": "Enty had taken it out to play and lost it among the leaves.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "caminar",
+          "mirar": "izquierda"
+        }
+      ]
+    },
+    {
+      "narration_es": "Kiki le dijo: —Nadie se dará cuenta. Pero Enty se sentía pesado.",
+      "narration_en": "Kiki said, \"Nobody will notice.\" But Enty felt heavy inside.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Fue con Tito y le contó todo. —Perdón, la perdí yo.",
+      "narration_en": "He went to Tito and told him everything. \"I'm sorry, I lost it.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito sonrió. —Gracias por decirme la verdad. ¡Vamos a buscarla juntos!",
+      "narration_en": "Tito smiled. \"Thank you for telling me the truth. Let's look for it together!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.62,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Brillo! La semilla había brotado entre las hojas. ¡Un nuevo amigo verde!",
+      "narration_en": "Sparkle! The seed had sprouted among the leaves. A new green friend!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    }
+  ]
+}

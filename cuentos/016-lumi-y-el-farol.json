@@ -1,0 +1,188 @@
+{
+  "slug": "lumi-y-el-farol",
+  "theme": "pedir ayuda",
+  "setting": "el estanque de noche",
+  "moral_es": "pedir ayuda está bien",
+  "title_es": "Lumi no se atreve a pedir ayuda 🏮",
+  "title_en": "Lumi Is Too Shy to Ask for Help 🏮",
+  "description_es": "¿A tu peque le cuesta pedir ayuda? Lumi intenta encender un farol enorme ella sola, hasta que se anima a pedirles ayuda a sus amigos. Un cuento tranquilo para dormir.",
+  "description_en": "Is it hard for your little one to ask for help? Lumi tries to light a giant lantern alone, until she dares to ask her friends. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… Esta noche Lumi quería encender el farol más grande del estanque.",
+      "narration_en": "Shh… Tonight Lumi wanted to light the biggest lantern by the pond.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Brilló y brilló, pero su lucecita era muy chiquita para el farol.",
+      "narration_en": "She glowed and glowed, but her little light was too small for the lantern.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Sus amigos estaban cerca, pero a Lumi le daba pena pedir ayuda.",
+      "narration_en": "Her friends were close by, but Lumi felt too shy to ask for help.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ]
+    },
+    {
+      "narration_es": "Respiró hondo y susurró: —¿Me ayudan, por favor?",
+      "narration_en": "She took a deep breath and whispered, \"Will you help me, please?\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "¡Claro! Todas las luciérnagas del estanque vinieron a brillar con ella.",
+      "narration_en": "Of course! All the fireflies of the pond came to glow with her.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.75,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "¡Clic! El farol iluminó toda la noche. Juntos brillamos más. Buenas noches.",
+      "narration_en": "Click! The lantern lit up the whole night. Together we shine brighter. Good night.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.86,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "slug": "el-estornudo-de-burbujas-de-nubi",
+  "theme": "ser diferente",
+  "setting": "el estanque",
+  "moral_es": "lo que nos hace distintos también puede alegrar a otros",
+  "title_es": "¡Nubi estornuda burbujas! 🫧",
+  "title_en": "Nubi Sneezes Bubbles! 🫧",
+  "description_es": "¿Tu peque alguna vez se sintió raro por ser diferente? Nubi descubre que sus estornudos de burbujas hacen reír a todos. Un cuento corto sobre aceptarse.",
+  "description_en": "Has your little one ever felt different? Nubi finds out that her bubbly sneezes make everyone smile. A short story about accepting yourself.",
+  "scenes": [
+    {
+      "narration_es": "¡Achís! Nubi estornudó y del cielo cayeron burbujas de colores.",
+      "narration_en": "Achoo! Nubi sneezed, and colorful bubbles fell from the sky.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Nubi se escondió detrás de un árbol. —Las nubes normales no hacen eso.",
+      "narration_en": "Nubi hid behind a tree. \"Normal clouds don't do that.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.62,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Pero Kiki pasó volando y explotó una burbuja con el pico. ¡Plop!",
+      "narration_en": "But Kiki zoomed by and popped a bubble with her beak. Plop!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Tito atrapó una con su antena y rió despacito. —¡Qué cosquillas!",
+      "narration_en": "Tito caught one on his antenna and laughed slowly. \"That tickles!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi sonrió y estornudó otra vez, ahora a propósito. ¡Achís, achís!",
+      "narration_en": "Nubi smiled and sneezed again, on purpose this time. Achoo, achoo!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Todos bailaron entre burbujas. Y ahora, ¿quién estornuda primero?",
+      "narration_en": "Everyone danced in the bubbles. Now, who will sneeze first?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "burbujas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.82,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

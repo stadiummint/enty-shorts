@@ -1,0 +1,203 @@
+{
+  "slug": "la-cometa-sin-viento",
+  "theme": "trabajo en equipo",
+  "setting": "la colina",
+  "moral_es": "juntos podemos lograr lo que solos no",
+  "title_es": "¡La cometa no quiere volar! 🪁",
+  "title_en": "The Kite Won't Fly! 🪁",
+  "description_es": "¿Tu peque sabe trabajar en equipo? No hay viento, pero Nubi, Kiki y Enty se unen para hacer volar la cometa. Un cuento corto sobre la cooperación.",
+  "description_en": "Does your little one know about teamwork? There's no wind, but Nubi, Kiki and Enty team up to make the kite fly. A short story about cooperation.",
+  "scenes": [
+    {
+      "narration_es": "¿Cómo vuela una cometa si no hay nada de viento? ¡Pum!",
+      "narration_en": "How does a kite fly when there's no wind at all? Thump!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Enty corrió y corrió, pero la cometa se caía. ¡Plop!",
+      "narration_en": "Enty ran and ran, but the kite kept falling. Plop!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "caminar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Kiki dijo: —Yo aleteo rapidísimo. ¡Puedo hacer un vientito!",
+      "narration_en": "Kiki said, \"I flap super fast. I can make a little breeze!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Nubi se infló y sopló fuerte. —¡Fuuu! ¡Y yo también!",
+      "narration_en": "Nubi puffed up and blew hard. \"Whoo! Me too!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Con el vientito de todos, la cometa subió, subió y subió.",
+      "narration_en": "With everyone's little breeze, the kite went up, up, and up.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Desde arriba, la cometa parecía sonreír. ¿Hacemos viento otra vez?",
+      "narration_en": "From up high, the kite seemed to smile. Shall we make wind again?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.42,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.62,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.84,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

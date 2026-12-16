@@ -1,0 +1,201 @@
+{
+  "slug": "la-manzana-mas-alta",
+  "theme": "trabajo en equipo",
+  "setting": "el huerto",
+  "moral_es": "cuando nos ayudamos llegamos más alto",
+  "title_es": "¡La manzana está altísima! 🍎",
+  "title_en": "The Apple Is Way Too High! 🍎",
+  "description_es": "¿Tu peque sabe pedir y dar ayuda? Enty no alcanza la manzana más roja, pero con sus amigos forma una torre divertida. Un cuento corto sobre la cooperación.",
+  "description_en": "Does your little one know how to ask for and give help? Enty can't reach the reddest apple, but with friends he builds a silly tower. A short story about cooperation.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing! ¡Boing! Enty saltaba y saltaba, pero la manzana seguía arriba.",
+      "narration_en": "Boing! Boing! Enty jumped and jumped, but the apple stayed up high.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Era la manzana más roja del huerto, ¡y estaba altísima!",
+      "narration_en": "It was the reddest apple in the orchard, and it was way up high!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Tito dijo: —Solo no llegas. ¡Pero juntos somos una torre!",
+      "narration_en": "Tito said, \"You can't reach it alone. But together we're a tower!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.68,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty se subió en Nubi, y Kiki revoloteó para guiarlos. ¡Más arriba!",
+      "narration_en": "Enty climbed onto Nubi, and Kiki fluttered to guide them. Higher!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¡Pop! La manzana cayó justito en las manos de Enty.",
+      "narration_en": "Pop! The apple dropped right into Enty's hands.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.6,
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "La partieron en cinco pedacitos. ¡Sabía más rica compartida! ¿Otra?",
+      "narration_en": "They cut it into five pieces. It tasted sweeter shared! Another one?",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.38,
+          "expresion": "risa",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.58,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

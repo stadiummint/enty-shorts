@@ -1,0 +1,170 @@
+{
+  "slug": "la-luz-cansada-de-lumi",
+  "theme": "descansar",
+  "setting": "el jardín de noche",
+  "moral_es": "descansar también es importante",
+  "title_es": "La pancita de Lumi ya no brilla 🌙",
+  "title_en": "Lumi's Glow Is Too Sleepy 🌙",
+  "description_es": "¿A tu peque le cuesta irse a dormir? La luz de Lumi está cansadita y sus amigos le enseñan que descansar recarga el brillo. Un cuento tranquilo para antes de dormir.",
+  "description_en": "Does your little one fight bedtime? Lumi's glow is tired, and her friends show her that rest brings the sparkle back. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "¿Qué pasa cuando una luciérnaga ya no puede brillar? Shhh, escucha.",
+      "narration_en": "What happens when a firefly can't glow anymore? Shh, listen.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Lumi había jugado todo el día y su pancita apenas parpadeaba.",
+      "narration_en": "Lumi had played all day, and her tummy was barely blinking.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Quiero seguir brillando —susurró Lumi—, pero tengo mucho sueño.",
+      "narration_en": "\"I want to keep glowing,\" Lumi whispered, \"but I'm so sleepy.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Tito le dijo bajito: —La luz también duerme para despertar fuerte.",
+      "narration_en": "Tito said softly, \"Light sleeps too, so it can wake up strong.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.33,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi se hizo almohada, y Lumi se acurrucó encima, calientita.",
+      "narration_en": "Nubi became a pillow, and Lumi snuggled on top, nice and warm.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Al amanecer, ¡clic! Su pancita brilló más que nunca. Buenas noches, Lumi.",
+      "narration_en": "At sunrise, click! Her tummy glowed brighter than ever. Good night, Lumi.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.8,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

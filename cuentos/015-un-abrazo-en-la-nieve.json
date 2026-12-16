@@ -1,0 +1,192 @@
+{
+  "slug": "un-abrazo-en-la-nieve",
+  "theme": "cuidar a los amigos",
+  "setting": "la nieve",
+  "moral_es": "un abrazo puede calentar el corazón",
+  "title_es": "¡Lumi tiene mucho frío! ❄️",
+  "title_en": "Lumi Is So Cold! ❄️",
+  "description_es": "¿Tu peque sabe cómo cuidar a un amigo? En la nieve, Lumi tiene frío y sus amigos la abrazan para darle calor. Un cuento corto sobre la amistad.",
+  "description_en": "Does your little one know how to care for a friend? In the snow, Lumi gets cold and her friends hug her warm. A short story about friendship.",
+  "scenes": [
+    {
+      "narration_es": "¡Brrr! Cayó la primera nieve y todos salieron a jugar.",
+      "narration_en": "Brrr! The first snow fell, and everyone came out to play.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Pero Lumi temblaba. Su pancita casi no brillaba del frío.",
+      "narration_en": "But Lumi was shivering. Her tummy could barely glow in the cold.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Tengo frío —dijo bajito, y una lagrimita se volvió hielo.",
+      "narration_en": "\"I'm cold,\" she said softly, and a tiny tear turned to ice.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty tuvo una idea. —¡Abrazo de grupo! ¡Todos juntos, rápido!",
+      "narration_en": "Enty had an idea. \"Group hug! Everyone together, quick!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.68,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Se apretaron calientitos, y poco a poco… ¡clic! Lumi volvió a brillar.",
+      "narration_en": "They squeezed in close, and little by little… click! Lumi glowed again.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Ahora en invierno siempre hacen el abrazo. ¿Le das uno a alguien?",
+      "narration_en": "Now every winter they do the hug. Will you give someone one?",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

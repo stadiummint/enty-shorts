@@ -1,0 +1,164 @@
+{
+  "slug": "nubi-y-la-noche-oscura",
+  "theme": "miedo a la oscuridad",
+  "setting": "el bosque de noche",
+  "moral_es": "con amigos la oscuridad da menos miedo",
+  "title_es": "Nubi le tiene miedo a la noche 🌧️",
+  "title_en": "Nubi Is Scared of the Dark 🌧️",
+  "description_es": "¿Tu peque le teme a la oscuridad? Nubi descubre que la noche está llena de lucecitas y amigos. Un cuento tranquilo para antes de dormir.",
+  "description_en": "Is your little one afraid of the dark? Nubi discovers the night is full of tiny lights and friends. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "Gota, gota… ¿Por qué llovía si el cielo estaba despejado?",
+      "narration_en": "Drip, drop… Why was it raining when the sky was clear?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Era Nubi. Cuando oscurecía, se asustaba y lloraba bajito.",
+      "narration_en": "It was Nubi. When it got dark, she got scared and cried softly.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.55,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda"
+        }
+      ]
+    },
+    {
+      "narration_es": "Lumi se acercó despacito. —¿Quieres ver un secreto de la noche?",
+      "narration_en": "Lumi came closer, slowly. \"Want to see a secret of the night?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.68,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Silbó suavito, y cientos de luciérnagas encendieron el bosque.",
+      "narration_en": "She whistled gently, and hundreds of fireflies lit up the forest.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡La noche brilla! —dijo Nubi, y dejó de llover.",
+      "narration_en": "\"The night sparkles!\" said Nubi, and the rain stopped.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Se quedaron mirando las lucecitas hasta dormirse. Buenas noches, Nubi.",
+      "narration_en": "They watched the little lights until they fell asleep. Good night, Nubi.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.55,
+          "expresion": "feliz",
+          "accion": "volar"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.2,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

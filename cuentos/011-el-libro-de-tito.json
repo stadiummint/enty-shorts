@@ -1,0 +1,188 @@
+{
+  "slug": "el-libro-de-tito",
+  "theme": "escuchar",
+  "setting": "el jardín",
+  "moral_es": "escuchar con calma nos deja descubrir cosas maravillosas",
+  "title_es": "¡Kiki no puede quedarse quieta! 📖",
+  "title_en": "Kiki Can't Sit Still! 📖",
+  "description_es": "¿A tu peque le cuesta escuchar un cuento completo? Kiki aprende a quedarse quietecita para descubrir el final del libro de Tito. Un cuento corto sobre escuchar.",
+  "description_en": "Does your little one struggle to listen to a whole story? Kiki learns to sit still to find out how Tito's book ends. A short story about listening.",
+  "scenes": [
+    {
+      "narration_es": "¡Pop! Tito abrió un libro gigante. —Hoy les leeré un cuento.",
+      "narration_en": "Pop! Tito opened a giant book. \"Today I'll read you a story.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Pero Kiki no paraba: zum para acá, zum para allá.",
+      "narration_en": "But Kiki wouldn't stop: zoom over here, zoom over there.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Se perdió el dragón amable y la montaña de pastel. ¡Oh, no!",
+      "narration_en": "She missed the kind dragon and the cake mountain. Oh no!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar"
+        }
+      ]
+    },
+    {
+      "narration_es": "Enty le dijo: —Si te sientas conmigo, lo escuchamos juntos.",
+      "narration_en": "Enty told her, \"If you sit with me, we can listen together.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Kiki se sentó quietecita. Y el cuento se volvió mágico.",
+      "narration_en": "Kiki sat very still. And the story became magical.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.55,
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Al final, Kiki gritó: —¡Otra vez, Tito! ¡Desde el principio!",
+      "narration_en": "At the end, Kiki shouted, \"Again, Tito! From the beginning!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "volar"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.88,
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

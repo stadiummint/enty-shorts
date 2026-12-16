@@ -1,0 +1,201 @@
+{
+  "slug": "buenas-noches-a-todos",
+  "theme": "gratitud",
+  "setting": "el jardín de noche",
+  "moral_es": "agradecer el día ayuda a dormir feliz",
+  "title_es": "Buenas noches, Enty 💚",
+  "title_en": "Good Night, Enty 💚",
+  "description_es": "¿Cómo terminar el día con calma? Enty da las buenas noches a cada amigo y agradece lo bonito del día. Un cuento tranquilo para antes de dormir.",
+  "description_en": "How can we end the day calmly? Enty says good night to each friend and gives thanks for the day's good things. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… El jardín se pone pijama. Es hora de dar las buenas noches.",
+      "narration_en": "Shh… The garden is putting on its pajamas. Time to say good night.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—Buenas noches, Kiki. Gracias por tus vuelos rapidísimos.",
+      "narration_en": "\"Good night, Kiki. Thank you for your super fast flights.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Buenas noches, Tito. Gracias por tus consejos lentitos y sabios.",
+      "narration_en": "\"Good night, Tito. Thank you for your slow and wise advice.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Buenas noches, Nubi. Gracias por regar las flores con cariño.",
+      "narration_en": "\"Good night, Nubi. Thank you for watering the flowers with love.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.85,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Buenas noches, Lumi. Gracias por alumbrar mis sueños.",
+      "narration_en": "\"Good night, Lumi. Thank you for lighting up my dreams.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.66,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Y buenas noches a ti también. ¿A quién le das las gracias hoy?",
+      "narration_en": "And good night to you, too. Who will you thank today?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.18,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.36,
+          "expresion": "feliz",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.54,
+          "expresion": "feliz",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.86,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.54,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

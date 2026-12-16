@@ -1,0 +1,192 @@
+{
+  "slug": "la-concha-que-canta",
+  "theme": "agradecer",
+  "setting": "la playa",
+  "moral_es": "dar las gracias hace feliz a quien da y a quien recibe",
+  "title_es": "¡Una concha que canta! 🐚",
+  "title_en": "A Seashell That Sings! 🐚",
+  "description_es": "¿Tu peque dice gracias? Enty encuentra una concha que canta y se la regala a Tito para darle las gracias. Un cuento corto sobre la gratitud.",
+  "description_en": "Does your little one say thank you? Enty finds a singing seashell and gives it to Tito to say thanks. A short story about gratitude.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… ¿Escuchas? Algo está cantando en la arena de la playa.",
+      "narration_en": "Shh… Do you hear that? Something is singing in the sand.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "¡Era una concha! Enty se la puso en el oído: ¡sonaba el mar!",
+      "narration_en": "It was a seashell! Enty held it to his ear: it sounded like the sea!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.62,
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Enty pensó en Tito, que siempre le ayudaba con todo.",
+      "narration_en": "Enty thought of Tito, who always helped him with everything.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "pequeno"
+        }
+      ]
+    },
+    {
+      "narration_es": "Corrió a buscarlo. —¡Tito, esto es para ti! Gracias por ayudarme siempre.",
+      "narration_en": "He ran to find him. \"Tito, this is for you! Thanks for always helping me.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "pequeno"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito escuchó la concha y se le aguaron los ojitos de alegría.",
+      "narration_en": "Tito listened to the shell, and his eyes got teary with joy.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.65,
+          "tamano": "pequeno"
+        }
+      ]
+    },
+    {
+      "narration_es": "Desde entonces, cuando alguien dice gracias, la concha canta. ¿La oyes?",
+      "narration_en": "Since then, whenever someone says thank you, the shell sings. Can you hear it?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "quieto"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.88,
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}
