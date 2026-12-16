@@ -62,3 +62,10 @@ Para volver a la aprobación manual: variable de Actions `ENTY_AUTO_SCHEDULE=0`.
 
 Necesita el secreto `META_PAGE_TOKEN` (token de página que no caduca, sacado del Explorador de la API Graph).
 Para publicar un video a mano: Actions → "Copiar a Facebook e Instagram" → Run workflow → escribe el slug.
+
+## Video largo educativo diario (12:00 pm)
+
+- Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Una tarea programada de Claude escribe uno al día si hay menos de 3 en cola.
+- El flujo **Producir video largo de Enty** (1:00 am, o al subir un guion) graba las voces en 8 máquinas a la vez, arma el video horizontal (Enty narrando junto a una pizarra animada) y lo programa en YouTube para las 12:00 pm (categoría Educación, hecho para niños, con capítulos y miniatura).
+- A las 12:02 pm, **Copiar a Facebook e Instagram** lo sube a la página de Facebook como video normal.
+- Probar sin voces: `python -m enty.largo voces largos/001-*.json --demo && python -m enty.largo montar largos/001-*.json --demo --limite 10`

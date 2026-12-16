@@ -1,0 +1,121 @@
+# Guía para escribir los videos largos de Enty
+
+Cada día sale un **video largo educativo** (horizontal, de 9 a 10 minutos) a las **12:00 pm** (Ciudad de México).
+Enty está a la izquierda, platicando con los niños, y a la derecha hay una **pizarra** donde los dibujos van
+apareciendo mientras habla. También puede haber partes de **cuento** con los amigos.
+
+Quién lo ve: niños de **2 a 6 años**, muchas veces con mamá o papá al lado.
+
+## Reglas
+
+1. **Duración:** al menos **1,250 palabras** en total (unos 9 a 10 minutos). Así el video pasa de 8 minutos y
+   YouTube puede ponerle anuncios a la mitad. `python -m enty.largo validar` lo revisa.
+2. **Partes cortas:** de 1 a 40 palabras por parte (lo ideal es de 12 a 28). Cada parte es una frase de Enty con su dibujo.
+3. **Lenguaje:** sencillo, cálido, en español neutro de México. Repite las ideas clave, pide al niño que participe
+   («dilo conmigo», «cuenta con tu dedito», «levanta las manos»), y celebra siempre («¡muy bien!»).
+4. **Estructura** (unas 85 a 100 partes):
+   - **Saludo** (2 o 3 partes, `titulo`): Enty saluda y dice qué vamos a aprender.
+   - **Enseñanza** (la mayor parte): un concepto a la vez, con `grande`, `contar`, `items`. Cada concepto nuevo se
+     presenta, se repite y se relaciona con la vida del niño (su cuerpo, su casa, su comida).
+   - **Un cuento corto** a la mitad (5 a 8 partes, `escena`) con los amigos, donde se usa lo aprendido.
+   - **Algo para moverse** (baile, aplaudir, saltar, respirar).
+   - **Repaso** rápido de todo.
+   - **Adivinanzas** (`pregunta` o `contar` con `"pausa": 3`, y luego la respuesta en la parte siguiente).
+   - **Despedida** (`escena` con todos los amigos) y una invitación a que **un adulto** se suscriba.
+     Nunca le pidas al niño que se suscriba, que dé like ni que comente.
+5. **Capítulos:** pon `"capitulo": "Nombre"` en la primera parte de cada sección (mínimo 3 capítulos, el primero en la
+   parte 1). Salen como capítulos en la descripción de YouTube.
+6. **Original:** nada de canciones, personajes ni marcas que existan. Nada de miedo, burlas ni peligro.
+7. **Un tema por video**, distinto de los anteriores (mira `data/historial_largos.json` y `largos/`).
+
+## Formato (`largos/NNN-slug.json`)
+
+```json
+{
+  "slug": "contamos-del-1-al-10",
+  "tema": "números del 1 al 10",
+  "title_es": "Aprende los números del 1 al 10 con Enty 🍎 | Video educativo para niños",
+  "miniatura": "¡Contamos del 1 al 10!",
+  "description_es": "2 o 3 frases para papás: qué aprende el niño y para qué edad.",
+  "tags": ["números del 1 al 10", "aprender a contar"],
+  "hashtags": ["#NúmerosParaNiños", "#AprendeConEnty", "#VideosEducativos"],
+  "escenario": {"lugar": "jardin", "hora": "dia"},
+  "partes": [
+    {"texto": "¡Hola, amiguitos! Hoy vamos a contar.", "visual": {"tipo": "titulo", "texto": "¡Contamos del 1 al 10!"},
+     "enty": {"expresion": "risa", "accion": "saludar"}, "capitulo": "¡Hola!", "sonido": "campanita"}
+  ]
+}
+```
+
+- `title_es`: máximo 100 caracteres. Empieza con lo que buscan los papás («Aprende los colores…», «Las vocales…»).
+- `miniatura`: 2 a 5 palabras que salen grandes en la portada.
+- `escenario`: fondo de todo el video. Una parte puede cambiarlo con su propio `"escenario"`.
+  - `lugar`: jardin, bosque, estanque, playa, nieve, girasoles, cueva, huerto, colina
+  - `hora`: dia, atardecer, noche
+
+### Campos de cada parte
+
+| campo | qué es |
+|---|---|
+| `texto` | lo que dice Enty (o el personaje que habla en una escena) |
+| `visual` | qué se ve (tipos abajo) |
+| `enty` | cómo está Enty junto a la pizarra: `expresion` (feliz, risa, sorpresa, triste) y `accion` (quieto, saltar, saludar, bailar) |
+| `pausa` | segundos de silencio al final (por defecto 0.5; 2.2 en `pregunta`). Úsala para que el niño piense o repita. |
+| `sonido` | efecto opcional: boing, whoosh, brillo, pop, campanita, gota, zum, tambor |
+| `capitulo` | nombre del capítulo que empieza aquí |
+| `escenario` | cambiar el fondo solo en esta parte |
+
+### Tipos de `visual`
+
+- **`titulo`**: letras grandes de colores. `{"tipo": "titulo", "texto": "¡Los colores!", "items": ["globo:rojo", "globo:azul"]}` (items opcional, máximo 6).
+- **`grande`**: un número, letra o palabra enorme, con un dibujo y una palabra abajo.
+  `{"tipo": "grande", "texto": "A", "color": "rojo", "item": "abeja", "sub": "Abeja"}`
+- **`contar`**: aparecen `n` dibujos (1 a 12), uno por uno, y un número grande va contando.
+  Si la parte anterior era `contar` con el mismo `item` y menos `n`, solo aparecen los nuevos (perfecto para contar de uno en uno).
+  `{"tipo": "contar", "item": "manzana", "n": 3}`
+- **`items`**: varios dibujos que aparecen uno por uno, con `etiquetas` opcionales y un `texto` arriba opcional.
+  Si la parte anterior tenía los mismos items al principio, solo aparecen los nuevos.
+  `{"tipo": "items", "items": ["pollito", "pato"], "etiquetas": ["Pollito", "Pato"], "texto": "En la granja"}`
+- **`pregunta`**: dibujos y, al terminar de hablar, se marca la respuesta con un círculo verde (los demás se apagan).
+  `{"tipo": "pregunta", "items": ["perro", "gato", "conejo"], "respuesta": "gato"}`
+- **`escena`**: cuento con los amigos sobre el fondo (sin pizarra).
+  `{"tipo": "escena", "personajes": [{"nombre": "tito", "x": 0.7, "expresion": "triste", "accion": "quieto", "mirar": "izquierda"}], "objetos": [{"item": "fresa", "x": 0.5}], "habla": "tito"}`
+  - personajes: enty, lumi, nubi, tito, kiki (Lumi, Nubi y Kiki vuelan). `x` de 0.1 a 0.9; máximo 5.
+  - `accion`: quieto, saltar, saludar, bailar, caminar, volar, temblar. `mirar`: derecha o izquierda. `tamano`: pequeno, normal, grande.
+  - `habla`: quién mueve la boca (si no se pone y Enty está, habla Enty).
+  - `objetos`: dibujos en el suelo (`"lugar": "aire"` para que floten).
+
+### Dibujos disponibles (`item` / `items`)
+
+Se pueden pedir con color: `"globo:azul"`, `"triangulo:verde"`, `"pez:morado"`.
+
+- **Formas:** circulo, cuadrado, rectangulo, triangulo, ovalo, rombo, estrella, corazon, hexagono
+- **Naturaleza y cielo:** sol, luna, nube, gota, arcoiris, arbol, flor, hoja, hongo, piedra, concha, semilla
+- **Animales:** pez, mariposa, abeja, mariquita, caracol, pollito, rana, gato, perro, conejo, oso, pato
+- **Comida:** manzana, fresa, platano, uva, naranja, pera, sandia, zanahoria, pastel
+- **Cosas:** globo, pelota, casa, carro, lapiz, libro, regalo, cometa, farol
+
+**Colores:** rojo, azul, amarillo, verde, naranja, morado, rosa, cafe, blanco, negro, gris, turquesa, celeste
+
+Si un tema necesita un dibujo que no está, elige otro tema; no inventes nombres (el validador los rechaza).
+
+## Ideas de temas (en este orden, saltando los ya hechos)
+
+1. Números del 1 al 10 · 2. Los colores · 3. Las formas · 4. Las vocales A E I O U · 5. Animales y sus sonidos ·
+6. Frutas y verduras · 7. Grande y pequeño (opuestos) · 8. Contar del 10 al 20 · 9. El día y la noche ·
+10. Las emociones (feliz, triste, sorpresa) con los amigos · 11. Arriba y abajo, adentro y afuera ·
+12. Colores del arcoíris · 13. Más y menos (sumas con dibujos) · 14. El clima (sol, lluvia, nubes, nieve) ·
+15. Patrones (rojo, azul, rojo, azul…) · 16. Letras M, P, S y L con palabras · 17. Animales del agua y del cielo ·
+18. Hábitos saludables (comer frutas, dormir, compartir) · 19. Contar de 2 en 2 · 20. Repaso de formas y colores.
+Después, se repite el ciclo con otros ejemplos y otra historia.
+
+## Revisar antes de subir
+
+```bash
+pip install cairosvg pillow
+python -m enty.largo validar largos/NNN-slug.json      # tiene que decir ✓
+python -m enty.largo muestra largos/NNN-slug.json      # opcional: hoja con cuadros de muestra
+```
+
+Al hacer push a `main`, GitHub Actions graba las voces, arma el video y lo programa para el siguiente
+mediodía libre (12:00 pm). A esa misma hora se copia a Facebook.
