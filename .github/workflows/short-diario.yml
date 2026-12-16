@@ -33,7 +33,7 @@ jobs:
       - name: Producir los cuentos pendientes
         env:
           ENTY_DELIVERY: ${{ vars.ENTY_DELIVERY || 'youtube' }}
-          ENTY_AUTO_SCHEDULE: ${{ vars.ENTY_AUTO_SCHEDULE || '0' }}
+          ENTY_AUTO_SCHEDULE: ${{ vars.ENTY_AUTO_SCHEDULE || '1' }}
           ENTY_DRIVE_FOLDER_ID: ${{ vars.ENTY_DRIVE_FOLDER_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}

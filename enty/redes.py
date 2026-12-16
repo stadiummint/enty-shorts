@@ -244,9 +244,15 @@ def main() -> None:
         if not todo:
             sys.exit(f"No encontré {args.slug} en el historial.")
     else:
-        pend = [e for e in hist if e.get("youtube_id") and not (e.get("facebook_id") and e.get("instagram_id"))]
-        public = public_on_youtube([e["youtube_id"] for e in pend]) if pend else set()
-        todo = [e for e in pend if e["youtube_id"] in public]
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        pend = [e for e in hist if not (e.get("facebook_id") and e.get("instagram_id"))]
+        # con horario: se publica cuando llega su hora; sin horario: cuando ya está público en YouTube
+        todo = [e for e in pend if e.get("publicar_en") and e["publicar_en"] <= now]
+        legacy = [e for e in pend if not e.get("publicar_en") and e.get("youtube_id")]
+        if legacy:
+            public = public_on_youtube([e["youtube_id"] for e in legacy])
+            todo += [e for e in legacy if e["youtube_id"] in public]
     print(f"{len(todo)} video(s) por publicar en Facebook e Instagram.")
     if todo:
         token_report()

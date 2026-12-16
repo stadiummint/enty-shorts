@@ -54,9 +54,11 @@ Pon 3 a 5 pistas sin atribución de la Biblioteca de audio de YouTube en `assets
 
 ## Facebook e Instagram
 
-El flujo **"Copiar a Facebook e Instagram"** (`.github/workflows/redes.yml`) corre a las 11:30, 15:30, 20:30 y 23:30 (Ciudad de México).
-Busca en `data/historial.json` los Shorts que ya están **públicos** en YouTube y los sube como Reel a la página de Facebook
-y a Instagram (`python -m enty.redes`). Los .mp4 se guardan en el release `videos` del repositorio.
+Todo va programado: cada Short recibe un horario libre (11:00, 15:00 o 20:00, Ciudad de México), se sube a YouTube
+programado a esa hora y se guarda como `publicar_en` en `data/historial.json`. El flujo **"Copiar a Facebook e Instagram"**
+(`.github/workflows/redes.yml`) corre a esas horas y sube como Reel a la página de Facebook y a Instagram los que ya
+llegaron a su hora (`python -m enty.redes`). Los .mp4 se guardan en el release `videos` del repositorio.
+Para volver a la aprobación manual: variable de Actions `ENTY_AUTO_SCHEDULE=0`.
 
 Necesita el secreto `META_PAGE_TOKEN` (token de página que no caduca, sacado del Explorador de la API Graph).
 Para publicar un video a mano: Actions → "Copiar a Facebook e Instagram" → Run workflow → escribe el slug.

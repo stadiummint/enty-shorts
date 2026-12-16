@@ -1,13 +1,13 @@
 name: Copiar a Facebook e Instagram
 
-# Cuando un Short ya está público en YouTube, lo sube como Reel a la página de
-# Facebook y a Instagram. Corre 4 veces al día (hora de Ciudad de México).
+# A las 11:00, 15:00 y 20:00 (Ciudad de México) sube como Reel a Facebook e Instagram
+# el Short que tiene ese horario (el mismo en que YouTube lo hace público).
 on:
   schedule:
-    - cron: "30 17 * * *"   # 11:30
-    - cron: "30 21 * * *"   # 15:30
-    - cron: "30 2 * * *"    # 20:30
-    - cron: "30 5 * * *"    # 23:30
+    - cron: "1 17 * * *"    # 11:00 Ciudad de México
+    - cron: "1 21 * * *"    # 15:00
+    - cron: "1 2 * * *"     # 20:00
+    - cron: "30 5 * * *"    # 23:30, por si alguno se atrasó
   workflow_dispatch:
     inputs:
       slug:

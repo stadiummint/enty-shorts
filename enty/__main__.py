@@ -60,10 +60,13 @@ def main() -> None:
         print("5/5 Sin publicar (modo prueba).")
     else:
         print(f"5/5 Entregando por {config.DELIVERY}…")
+        when = None
+        if config.AUTO_SCHEDULE:
+            when = publish.next_slot({h.get("publicar_en") for h in story_mod.load_history()})
+            print(f"   Horario: {when} (UTC) — YouTube, Facebook e Instagram")
         if not os.getenv("GOOGLE_REFRESH_TOKEN"):
             link = "(sin conexión con Google todavía: el video queda como artefacto de GitHub Actions)"
         elif config.DELIVERY == "youtube":
-            when = publish.next_slot(args.slot) if config.AUTO_SCHEDULE else None
             link = publish.upload_youtube(st, result["video"], when)
             if when:
                 link += f"  (programado: {when})"
@@ -72,7 +75,8 @@ def main() -> None:
         print(f"   Listo para aprobar: {link}")
         if os.getenv("GOOGLE_REFRESH_TOKEN"):
             vid = link.split("/video/")[1].split("/")[0] if "/video/" in link else None
-            story_mod.save_to_history(st, youtube_id=vid, description_es=st.get("description_es", ""))  # sin entrega real, se vuelve a intentar en la siguiente corrida
+            story_mod.save_to_history(st, youtube_id=vid, description_es=st.get("description_es", ""),
+                                    publicar_en=when)  # sin entrega real, se vuelve a intentar en la siguiente corrida
         summary = config.OUT / "ultimo.txt"
         summary.write_text(f"{st['title_es']}\n{link}\n", encoding="utf-8")
 

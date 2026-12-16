@@ -47,6 +47,16 @@ def notes_file(story: dict, result: dict, path: Path) -> Path:
 
 
 def upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> str:
+    try:
+        return _upload_youtube(story, video, publish_at)
+    except Exception as exc:
+        if not publish_at:
+            raise
+        print(f"   YouTube no aceptó la programación ({exc}); lo subo en privado sin programar.")
+        return _upload_youtube(story, video, None)
+
+
+def _upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> str:
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
 
@@ -97,16 +107,22 @@ def upload_drive(story: dict, files: list[Path]) -> str:
     return folder["webViewLink"]
 
 
-def next_slot(index: int) -> str:
-    """Horario index-ésimo del día siguiente libre, en ISO UTC para la API de YouTube."""
+def next_slot(taken: set[str] | None = None) -> str:
+    """Primer horario libre (11:00, 15:00, 20:00 de Ciudad de México) a partir de ahora + 30 min,
+    saltando los que ya ocupa otro video del historial. ISO UTC para la API de YouTube."""
     from datetime import datetime, timedelta
     from zoneinfo import ZoneInfo
 
-    tz = ZoneInfo(config.TIMEZONE)
+    tz, utc = ZoneInfo(config.TIMEZONE), ZoneInfo("UTC")
+    taken = taken or set()
     now = datetime.now(tz)
-    day = now.date() + timedelta(days=index // len(config.SCHEDULE))
-    hh, mm = map(int, config.SCHEDULE[index % len(config.SCHEDULE)].split(":"))
-    slot = datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
-    while slot <= now + timedelta(minutes=30):
-        slot += timedelta(days=1)
-    return slot.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+    day = now.date()
+    for _ in range(60):
+        for hhmm in config.SCHEDULE:
+            hh, mm = map(int, hhmm.split(":"))
+            slot = datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
+            iso = slot.astimezone(utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if slot > now + timedelta(minutes=30) and iso not in taken:
+                return iso
+        day += timedelta(days=1)
+    raise RuntimeError("No encontré horario libre")
