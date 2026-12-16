@@ -1,0 +1,226 @@
+{
+  "slug": "nubi-y-la-pelota-de-la-playa",
+  "theme": "intentarlo otra vez",
+  "setting": "la playa",
+  "moral_es": "si algo no sale a la primera, se puede intentar con calma otra vez",
+  "title_es": "¡Nubi no puede atrapar la pelota! 🏖️",
+  "title_en": "Nubi Can't Catch the Ball! 🏖️",
+  "description_es": "¿Tu peque se frustra cuando algo no le sale a la primera? Nubi aprende a intentarlo otra vez, con calma y con ayuda de sus amigos. Un cuento corto sobre la perseverancia.",
+  "description_en": "Does your little one get frustrated when something doesn't work the first time? Nubi learns to try again, calmly and with help from friends. A short story about perseverance.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing! Una pelota vuela por la playa directo hacia Nubi.",
+      "narration_en": "Boing! A ball flies across the beach, straight toward Nubi.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "¡Plop! La pelota atraviesa su pancita esponjosa y cae en la arena.",
+      "narration_en": "Plop! It goes right through her fluffy tummy and lands in the sand.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Otra vez se me escapa! —dice Nubi, y caen gotitas tristes.",
+      "narration_en": "\"It got away again!\" says Nubi, and sad little raindrops fall.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Despacito, Nubi. Abre tus brazos de algodón y espera —dice Tito.",
+      "narration_en": "\"Slowly, Nubi. Open your cotton arms and wait,\" says Tito.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty lanza suave. Nubi espera, espera… ¡y la atrapa en un abrazo!",
+      "narration_en": "Enty tosses it gently. Nubi waits, waits… and catches it in a hug!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Nubi ríe tanto que la pelota sale rebotando… ¡Boing! ¡Otra vez!",
+      "narration_en": "Nubi laughs so hard the ball bounces away… Boing! Again!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "bailar",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

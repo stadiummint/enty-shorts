@@ -1,0 +1,185 @@
+{
+  "slug": "tito-prueba-la-nieve",
+  "theme": "probar cosas nuevas",
+  "setting": "la nieve al atardecer",
+  "moral_es": "probar algo nuevo puede ser muy divertido",
+  "title_es": "¡Tito no quiere salir a la nieve! ❄️",
+  "title_en": "Tito Doesn't Want to Play in the Snow! ❄️",
+  "description_es": "¿A tu peque le da miedo probar cosas nuevas? Tito nunca ha jugado en la nieve, pero con Enty a su lado se anima a intentarlo. Un cuento corto sobre animarse a probar.",
+  "description_en": "Is your little one shy about trying new things? Tito has never played in the snow, but with Enty by his side he gives it a try. A short story about being brave enough to try.",
+  "scenes": [
+    {
+      "narration_es": "¡Whoosh! Enty y Kiki se deslizan por la nieve gritando: ¡wiii!",
+      "narration_en": "Whoosh! Enty and Kiki slide down the snow, shouting: wheee!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Pero Tito se esconde en su concha. Nunca ha probado la nieve.",
+      "narration_en": "But Tito hides in his shell. He has never tried the snow.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Está muy fría y yo soy muy lento —dice Tito bajito.",
+      "narration_en": "\"It's so cold, and I'm so slow,\" Tito says quietly.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Pruébalo una vez. Yo bajo contigo —dice Enty con una sonrisa.",
+      "narration_en": "\"Try it once. I'll slide with you,\" says Enty with a smile.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito se desliza despacito, despacito… ¡wiii! Una bajada lentísima y feliz.",
+      "narration_en": "Tito slides slowly, slowly… wheee! The slowest, happiest ride ever.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—¡Otra vez, otra vez! —pide Tito. Ahora nadie lo saca de la nieve.",
+      "narration_en": "\"Again, again!\" Tito cheers. Now nobody can get him out of the snow.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "bailar",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "tito"
+    }
+  ]
+}

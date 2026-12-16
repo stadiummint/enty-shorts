@@ -1,0 +1,194 @@
+{
+  "slug": "shhh-los-girasoles-duermen",
+  "theme": "cuidar el sueño de otros",
+  "setting": "los girasoles de noche",
+  "moral_es": "hablar bajito cuida el descanso de los demás",
+  "title_es": "¡Shhh! Los girasoles están dormidos 😴",
+  "title_en": "Shh! The Sunflowers Are Sleeping 😴",
+  "description_es": "¿Cómo enseñar a respetar el descanso de los demás? Kiki aprende a volar despacito para no despertar a los girasoles. Un cuento tranquilo para antes de dormir.",
+  "description_en": "How do we teach little ones to respect others' rest? Kiki learns to fly softly so she won't wake the sunflowers. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum, zum! Kiki llega volando rapidísimo al campo de girasoles dormidos.",
+      "narration_en": "Zoom, zoom! Kiki zips into the field of sleeping sunflowers.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Sus alitas hacen tanto ruido que un girasol bosteza y se despierta.",
+      "narration_en": "Her wings buzz so loudly that a sunflower yawns and wakes up.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Shhh… —susurra Lumi—. Los girasoles necesitan dormir para mirar al sol.",
+      "narration_en": "\"Shh…\" whispers Lumi. \"Sunflowers need sleep to face the sun.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.68,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Kiki vuela despacito, despacito, tan suave como una plumita.",
+      "narration_en": "Kiki flies slowly, slowly, as soft as a little feather.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "Lumi brilla bajito y Kiki tararea una canción de cuna: mmm, mmm.",
+      "narration_en": "Lumi glows gently, and Kiki hums a lullaby: mmm, mmm.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Los girasoles sueñan… y Kiki, la más rápida, ¡se duerme primero! Shhh…",
+      "narration_en": "The sunflowers dream… and Kiki, the fastest of all, falls asleep first! Shh…",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.55,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.82,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.4,
+          "tamano": "pequeno",
+          "lugar": "cielo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}
