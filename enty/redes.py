@@ -139,10 +139,10 @@ def facebook_reel(video: Path, text: str) -> str:
                                  data={"upload_phase": "start", "access_token": tok}, timeout=60), "fb inicio")
     vid = start["video_id"]
     size = video.stat().st_size
-    with video.open("rb") as f:
-        _check(requests.post(f"{RUPLOAD}/video-upload/v27.0/{vid}",
-                             headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                             data=f, timeout=600), "fb subir")
+    _check(requests.post(f"{RUPLOAD}/video-upload/v27.0/{vid}",
+                         headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size),
+                                  "Content-Type": "application/octet-stream"},
+                         data=video.read_bytes(), timeout=600), "fb subir")
     _check(requests.post(f"{GRAPH}/{PAGE_ID}/video_reels",
                          data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
                                "description": text, "access_token": tok}, timeout=60), "fb publicar")
@@ -174,10 +174,10 @@ def instagram_reel(video: Path, text: str, fb_video_id: str | None = None) -> st
                                       "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
-    with video.open("rb") as f:
-        _check(requests.post(cont.get("uri") or f"{RUPLOAD}/ig-api-upload/{cid}",
-                             headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                             data=f, timeout=600), "ig subir")
+    _check(requests.post(f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
+                         headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size),
+                                  "Content-Type": "application/octet-stream"},
+                         data=video.read_bytes(), timeout=600), "ig subir")
     return _ig_wait_publish(cid)
 
 
@@ -231,10 +231,11 @@ def diagnostico() -> None:
         r = requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
                           data={"media_type": "REELS", "access_token": tok, **extra}, timeout=60).json()
         print(name, "contenedor:", {k: v for k, v in r.items() if k != "uri"})
-        with video.open("rb") as f:
-            up = requests.post(r.get("uri") or f"{RUPLOAD}/ig-api-upload/{r['id']}",
-                               headers={"Authorization": f"OAuth {tok}", "offset": "0",
-                                        "file_size": str(video.stat().st_size)}, data=f, timeout=600)
+        print("archivo:", video, video.stat().st_size, "bytes", "uri:", (r.get("uri") or "")[:45])
+        up = requests.post(r.get("uri") or f"{RUPLOAD}/ig-api-upload/{r['id']}",
+                           headers={"Authorization": f"OAuth {tok}", "offset": "0",
+                                    "file_size": str(video.stat().st_size), "Content-Type": "application/octet-stream"},
+                           data=video.read_bytes(), timeout=600)
         print(name, "subida:", up.status_code, up.text[:300])
         for _ in range(30):
             st = requests.get(f"{GRAPH}/{r['id']}", params={"fields": "status_code,status,video_status",
@@ -243,7 +244,8 @@ def diagnostico() -> None:
                 break
             time.sleep(10)
         print(name, "→", st)
-    os.system(f"ffprobe -v error -show_format -show_streams {video} | grep -E 'codec_name|profile|width|height|r_frame_rate|sample_rate|duration=|bit_rate|has_b_frames|level|color|field_order'")
+    if False:
+        os.system(f"ffprobe -v error -show_format -show_streams {video} | grep -E 'codec_name|profile|width|height|r_frame_rate|sample_rate|duration=|bit_rate|has_b_frames|level|color|field_order'")
 
 
 def main() -> None:
