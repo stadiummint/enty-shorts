@@ -149,32 +149,14 @@ def facebook_reel(video: Path, text: str) -> str:
     return vid
 
 
-def facebook_source(fb_video_id: str) -> str | None:
-    """URL pública del .mp4 del Reel de Facebook (Instagram la descarga de ahí)."""
-    for _ in range(40):  # espera a que Facebook termine de procesarlo (hasta ~10 min)
-        d = requests.get(f"{GRAPH}/{fb_video_id}", params={"fields": "source,status", "access_token": _token()},
-                         timeout=60).json()
-        if d.get("status", {}).get("video_status") == "ready" and d.get("source"):
-            return d["source"]
-        time.sleep(15)
-    print(f"  (Facebook aún no termina de procesar el video: {d.get('status')})")
-    return None
-
-
-def instagram_reel(video: Path, text: str, fb_video_id: str | None = None) -> str:
+def instagram_reel(video: Path, text: str) -> str:
     tok = _token()
-    src = facebook_source(fb_video_id) if fb_video_id else None
-    if src:
-        cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media",
-                                    data={"media_type": "REELS", "video_url": src, "caption": text,
-                                          "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
-        return _ig_wait_publish(cont["id"])
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
                                 data={"media_type": "REELS", "caption": text,
                                       "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
-    _check(requests.post(f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
+    _check(requests.post(cont.get("uri") or f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
                          headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size),
                                   "Content-Type": "application/octet-stream"},
                          data=video.read_bytes(), timeout=600), "ig subir")
@@ -285,7 +267,7 @@ def main() -> None:
                 if key == "facebook_id":
                     e[key] = facebook_reel(video, text)
                 else:
-                    e[key] = instagram_reel(video, text, e.get("facebook_id"))
+                    e[key] = instagram_reel(video, text)
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
             except Exception as exc:  # seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
