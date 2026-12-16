@@ -1,0 +1,181 @@
+"""Copia a Facebook e Instagram los Shorts que ya están públicos en YouTube.
+
+Corre en GitHub Actions varias veces al día:
+  python -m enty.redes            # revisa y publica lo pendiente
+  python -m enty.redes --slug X   # fuerza un video aunque no esté público en YouTube
+
+Para cada video del historial con youtube_id:
+  1. Pregunta a YouTube si ya es público (SM lo aprobó en Studio).
+  2. Descarga el .mp4 del release "videos" del repositorio.
+  3. Lo sube como Reel a la página de Facebook y a Instagram.
+  4. Guarda en el historial que ya se publicó, para no repetirlo.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+from . import config
+from .publish import _creds
+
+GRAPH = "https://graph.facebook.com/v27.0"
+RUPLOAD = "https://rupload.facebook.com"
+PAGE_ID = os.getenv("META_PAGE_ID", "1480647461804664")
+IG_ID = os.getenv("META_IG_USER_ID", "17841422678573301")
+RELEASE_TAG = "videos"
+
+
+def _token() -> str:
+    tok = os.getenv("META_PAGE_TOKEN")
+    if not tok:
+        sys.exit("Falta el secreto META_PAGE_TOKEN.")
+    return tok
+
+
+def _check(r: requests.Response) -> dict:
+    try:
+        data = r.json()
+    except ValueError:
+        data = {"raw": r.text[:500]}
+    if r.status_code >= 400 or "error" in data:
+        err = data.get("error", data)
+        # nunca imprimimos el token: la URL de la petición no se muestra
+        raise RuntimeError(f"Meta respondió {r.status_code}: {json.dumps(err, ensure_ascii=False)[:600]}")
+    return data
+
+
+def caption(entry: dict) -> str:
+    desc = entry.get("description_es", "").strip()
+    return (f"{entry['title_es']}\n\n{desc}\n\n"
+            "🌱 Un cuento nuevo y original cada día con Enty, Lumi, Nubi, Tito y Kiki.\n\n"
+            "#CuentosInfantiles #CuentosParaNiños #CuentosCortos #Enty #Reels")
+
+
+def public_on_youtube(ids: list[str]) -> set[str]:
+    from googleapiclient.discovery import build
+
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    public = set()
+    for i in range(0, len(ids), 50):
+        res = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
+        for it in res.get("items", []):
+            if it["status"].get("privacyStatus") == "public":
+                public.add(it["id"])
+    return public
+
+
+def download_video(slug: str, dest: Path) -> Path:
+    """Busca el .mp4 en el release; si no está, en los artefactos recientes (y lo guarda en el release)."""
+    dest.mkdir(parents=True, exist_ok=True)
+    video = dest / f"{slug}.mp4"
+    got = subprocess.run(["gh", "release", "download", RELEASE_TAG, "--pattern", video.name,
+                          "--dir", str(dest), "--clobber"])
+    if got.returncode == 0 and video.exists():
+        return video
+    runs = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/artifacts?per_page=100",
+                           "--jq", '.artifacts[] | select(.name=="shorts-enty" and (.expired|not)) | .workflow_run.id'],
+                          capture_output=True, text=True, check=True).stdout.split()
+    for run in runs:
+        tmp = dest / f"run-{run}"
+        if subprocess.run(["gh", "run", "download", run, "-n", "shorts-enty", "-D", str(tmp)]).returncode:
+            continue
+        found = next(tmp.rglob(video.name), None)
+        if found:
+            found.replace(video)
+            if subprocess.run(["gh", "release", "view", RELEASE_TAG], capture_output=True).returncode:
+                subprocess.run(["gh", "release", "create", RELEASE_TAG, "--title", "Videos de Enty",
+                                "--notes", "Videos producidos, para copiarlos a Facebook e Instagram."])
+            subprocess.run(["gh", "release", "upload", RELEASE_TAG, str(video), "--clobber"])
+            return video
+    raise FileNotFoundError(video.name)
+
+
+def facebook_reel(video: Path, text: str) -> str:
+    tok = _token()
+    start = _check(requests.post(f"{GRAPH}/{PAGE_ID}/video_reels",
+                                 data={"upload_phase": "start", "access_token": tok}, timeout=60))
+    vid = start["video_id"]
+    size = video.stat().st_size
+    with video.open("rb") as f:
+        _check(requests.post(f"{RUPLOAD}/video-upload/v27.0/{vid}",
+                             headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+                             data=f, timeout=600))
+    _check(requests.post(f"{GRAPH}/{PAGE_ID}/video_reels",
+                         data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                               "description": text, "access_token": tok}, timeout=60))
+    return vid
+
+
+def instagram_reel(video: Path, text: str) -> str:
+    tok = _token()
+    cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media",
+                                data={"media_type": "REELS", "upload_type": "resumable", "caption": text,
+                                      "share_to_feed": "true", "access_token": tok}, timeout=60))
+    cid = cont["id"]
+    size = video.stat().st_size
+    with video.open("rb") as f:
+        _check(requests.post(f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
+                             headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+                             data=f, timeout=600))
+    for _ in range(60):  # hasta ~10 min procesando
+        st = _check(requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok},
+                                 timeout=60))
+        code = st.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram no pudo procesar el video: {st.get('status')}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram tardó demasiado en procesar el video.")
+    pub = _check(requests.post(f"{GRAPH}/{IG_ID}/media_publish",
+                               data={"creation_id": cid, "access_token": tok}, timeout=60))
+    return pub["id"]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="enty.redes")
+    ap.add_argument("--slug", help="publicar este video aunque no esté público en YouTube")
+    args = ap.parse_args()
+
+    hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
+    if args.slug:
+        todo = [e for e in hist if e.get("slug") == args.slug]
+        if not todo:
+            sys.exit(f"No encontré {args.slug} en el historial.")
+    else:
+        pend = [e for e in hist if e.get("youtube_id") and not (e.get("facebook_id") and e.get("instagram_id"))]
+        public = public_on_youtube([e["youtube_id"] for e in pend]) if pend else set()
+        todo = [e for e in pend if e["youtube_id"] in public]
+    print(f"{len(todo)} video(s) por publicar en Facebook e Instagram.")
+
+    failed = 0
+    for e in todo:
+        try:
+            video = download_video(e["slug"], config.OUT / "redes")
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            print(f"  ✗ {e['slug']}: no encontré el .mp4 (ni en el release ni en los artefactos).")
+            failed += 1
+            continue
+        text = caption(e)
+        for net, fn, key in (("Facebook", facebook_reel, "facebook_id"), ("Instagram", instagram_reel, "instagram_id")):
+            if e.get(key):
+                continue
+            try:
+                e[key] = fn(video, text)
+                print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
+            except Exception as exc:  # seguimos con la otra red
+                print(f"  ✗ {net}: {e['title_es']}: {exc}")
+                failed += 1
+        config.HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

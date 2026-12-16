@@ -1,0 +1,52 @@
+name: Copiar a Facebook e Instagram
+
+# Cuando un Short ya está público en YouTube, lo sube como Reel a la página de
+# Facebook y a Instagram. Corre 4 veces al día (hora de Ciudad de México).
+on:
+  schedule:
+    - cron: "30 17 * * *"   # 11:30
+    - cron: "30 21 * * *"   # 15:30
+    - cron: "30 2 * * *"    # 20:30
+    - cron: "30 5 * * *"    # 23:30
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Publicar este video aunque no esté público en YouTube (opcional)"
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: enty-shorts
+
+jobs:
+  redes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests google-api-python-client google-auth
+      - name: Publicar en Facebook e Instagram
+        env:
+          GH_TOKEN: ${{ github.token }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ vars.META_PAGE_ID || '1480647461804664' }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID || '17841422678573301' }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          SLUG: ${{ inputs.slug }}
+        run: python -m enty.redes ${SLUG:+--slug "$SLUG"}
+      - name: Guardar historial
+        if: always()
+        run: |
+          git config user.name "enty-bot"
+          git config user.email "enty-bot@users.noreply.github.com"
+          git add data/historial.json
+          git diff --cached --quiet || git commit -m "Historial: publicados en Facebook e Instagram"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
