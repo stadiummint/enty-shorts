@@ -55,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view videos >/dev/null 2>&1 || gh release create videos --title "Videos de Enty" --notes "Videos producidos, para copiarlos a Facebook e Instagram."
-          for f in out/*/final/*.mp4; do [ -e "$f" ] && gh release upload videos "$f" --clobber; done
+          for f in out/*/final/*.mp4; do if [ -e "$f" ]; then gh release upload videos "$f" --clobber; fi; done
       - name: Copia de respaldo de los videos
         if: always()
         uses: actions/upload-artifact@v4
