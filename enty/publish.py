@@ -18,8 +18,7 @@ def _creds():
         client_id=os.environ["GOOGLE_CLIENT_ID"],
         client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
         token_uri="https://oauth2.googleapis.com/token",
-        scopes=SCOPES,
-    )
+    )  # sin scopes: se usan los que se autorizaron al crear el token
 
 
 def texts(story: dict) -> dict:

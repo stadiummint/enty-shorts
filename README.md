@@ -35,12 +35,14 @@ python -m enty --cuento cuentos/001-kiki-fresa.json --no-publish
 ## Conexión con YouTube (una sola vez)
 
 1. console.cloud.google.com con la cuenta del canal → nuevo proyecto "Enty Shorts".
-2. APIs y servicios → Biblioteca → habilitar **YouTube Data API v3**.
-3. Pantalla de consentimiento OAuth → Externo → publicarla (**En producción**, si no el permiso caduca cada 7 días).
-4. Credenciales → Crear ID de cliente OAuth → tipo **App de escritorio** → descargar `client_secret.json`.
-5. En tu computadora: `pip install google-auth-oauthlib` y `python autorizar_google.py client_secret.json`.
-6. En GitHub → Settings → Secrets and variables → Actions, crea los secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y `GOOGLE_REFRESH_TOKEN`.
-7. Pide la auditoría: formulario *YouTube API Services – Audit and Quota Extension*. Hasta que la aprueben, YouTube deja bloqueados como privados los videos subidos por la API.
+2. Habilitar **YouTube Data API v3**.
+3. Google Auth Platform → app "Enty Shorts", público **Externo**, y **Publicar app** (En producción; si no, el permiso caduca cada 7 días).
+4. Clientes → Crear cliente → **Aplicación web**, con el URI de redireccionamiento `https://developers.google.com/oauthplayground`.
+5. developers.google.com/oauthplayground → ⚙️ "Use your own OAuth credentials" → scopes `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube` → Authorize APIs → Exchange → copiar el refresh token.
+6. GitHub → Settings → Secrets and variables → Actions: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`.
+7. Pedir la auditoría (formulario *YouTube API Services – Audit and Quota Extension*). Hasta que la aprueben, YouTube deja bloqueados como privados los videos subidos por la API.
+
+(`autorizar_google.py` es una alternativa al paso 5 si tienes Python en tu computadora y un cliente tipo "App de escritorio".)
 
 ## Aprobar
 
