@@ -68,11 +68,11 @@ def load_history() -> list[dict]:
     return []
 
 
-def save_to_history(story: dict) -> None:
+def save_to_history(story: dict, **extra) -> None:
     hist = load_history()
     hist.append({
         "date": date.today().isoformat(), "slug": story["slug"], "title_es": story["title_es"],
-        "theme": story["theme"], "setting": story["setting"], "moral_es": story["moral_es"],
+        "theme": story["theme"], "setting": story["setting"], "moral_es": story["moral_es"], **extra,
     })
     config.HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     config.HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")

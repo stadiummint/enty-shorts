@@ -71,7 +71,8 @@ def main() -> None:
             link = publish.upload_drive(st, [result["video"], result["audio_en"], notes])
         print(f"   Listo para aprobar: {link}")
         if os.getenv("GOOGLE_REFRESH_TOKEN"):
-            story_mod.save_to_history(st)  # sin entrega real, se vuelve a intentar en la siguiente corrida
+            vid = link.split("/video/")[1].split("/")[0] if "/video/" in link else None
+            story_mod.save_to_history(st, youtube_id=vid)  # sin entrega real, se vuelve a intentar en la siguiente corrida
         summary = config.OUT / "ultimo.txt"
         summary.write_text(f"{st['title_es']}\n{link}\n", encoding="utf-8")
 
