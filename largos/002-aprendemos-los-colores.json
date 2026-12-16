@@ -1,0 +1,1815 @@
+{
+ "slug": "aprendemos-los-colores",
+ "tema": "los colores",
+ "title_es": "Aprende los colores con Enty 🎈 | Rojo, azul, amarillo y más | Video educativo para niños",
+ "miniatura": "¡Aprendemos los colores!",
+ "description_es": "Aprende los colores con Enty y sus amigos: rojo, azul, amarillo, verde, naranja, morado, rosa y café. Buscamos colores en frutas, animales y en casa, escuchamos un cuento sobre una fiesta de colores, nos movemos y jugamos a las adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "los colores",
+  "aprender los colores",
+  "colores para niños",
+  "colores en español",
+  "video educativo preescolar"
+ ],
+ "hashtags": [
+  "#ColoresParaNiños",
+  "#AprendeLosColores",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, hola, amiguitos! Soy Enty, el brotecito más curioso del jardín. Hoy vamos a aprender los colores. ¿Están listos?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Aprendemos los colores!",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde",
+     "globo:naranja",
+     "globo:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "El mundo está lleno de colores. Las flores, las frutas, los globos y hasta tu ropa tienen colores bonitos.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor",
+     "manzana",
+     "platano",
+     "globo:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Vamos a conocer ocho colores, uno por uno. Tú repites conmigo en voz alta, y buscamos cosas de cada color. ¡Empezamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Rojo, azul, amarillo, verde…",
+    "items": [
+     "corazon:rojo",
+     "estrella:azul",
+     "sol",
+     "rana"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "Antes de empezar, piensa: ¿cuál es tu color favorito? Guárdalo en tu cabecita, porque al final del video me lo vas a decir.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Cuál es tu color favorito?",
+    "items": [
+     "corazon:rojo",
+     "corazon:azul",
+     "corazon:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color rojo. ¡Rojo! Dilo conmigo, fuerte y clarito: ¡rojo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rojo",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Manzana"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Rojo",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Mira cuántas fresas rojas. ¡Qué ricas! Vamos a contarlas juntos: uno, dos, tres, cuatro.",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son rojas la manzana, la fresa, el corazón y este globo. Señálalas con tu dedito: ¡rojo, rojo, rojo, rojo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "fresa",
+     "corazon:rojo",
+     "globo:rojo"
+    ],
+    "etiquetas": [
+     "Manzana",
+     "Fresa",
+     "Corazón",
+     "Globo"
+    ],
+    "texto": "Rojo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Ahora busca en tu casa algo de color rojo. ¿Lo encontraste? Puede ser un juguete, una camiseta o una taza.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Algo rojo en tu casa?",
+    "items": [
+     "corazon:rojo",
+     "globo:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Muy bien! Encontraste el rojo. El rojo es el color de las fresas y de los corazones. ¡Rojo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rojo",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Manzana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color azul. ¡Azul! Dilo conmigo, fuerte y clarito: ¡azul!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Azul",
+    "color": "azul",
+    "item": "pez:azul",
+    "sub": "Pez"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Azul"
+  },
+  {
+   "texto": "Estos pececitos azules nadan en el agua. Vamos a contarlos: uno, dos, tres. ¡Tres peces azules!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pez:azul",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son azules este pez, esta estrella, este carro y esta gota de agua. Dilo conmigo: ¡azul!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:azul",
+     "estrella:azul",
+     "carro:azul",
+     "gota"
+    ],
+    "etiquetas": [
+     "Pez",
+     "Estrella",
+     "Carro",
+     "Gota"
+    ],
+    "texto": "Azul"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Ahora mira por la ventana. ¿De qué color es el cielo cuando hay sol? Piénsalo un ratito…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿De qué color es el cielo?",
+    "items": [
+     "nube",
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Azul! El cielo de día es azul, y el mar también. ¡Muy bien, lo dijiste genial!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Azul",
+    "color": "azul",
+    "item": "pez:azul",
+    "sub": "Pez"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color amarillo. ¡Amarillo! Dilo conmigo, fuerte y clarito: ¡amarillo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Amarillo",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "Sol"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Amarillo"
+  },
+  {
+   "texto": "Aquí hay plátanos amarillos. ¡Ñam, ñam! Cuenta conmigo con tu dedito: uno, dos, tres, cuatro, cinco.",
+   "visual": {
+    "tipo": "contar",
+    "item": "platano",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son amarillos el sol, el plátano, el pollito y esta estrella. Repite conmigo: ¡a-ma-ri-llo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "platano",
+     "pollito",
+     "estrella:amarillo"
+    ],
+    "etiquetas": [
+     "Sol",
+     "Plátano",
+     "Pollito",
+     "Estrella"
+    ],
+    "texto": "Amarillo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué animalito pequeñito y suavecito es amarillo y dice pío, pío? Piénsalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Pío, pío?",
+    "items": [
+     "pollito"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡El pollito! El pollito es amarillo, como el sol que brilla en la mañana. ¡Amarillo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Amarillo",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "Sol"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color verde. ¡Verde! Dilo conmigo, fuerte y clarito: ¡verde!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Verde",
+    "color": "verde",
+    "item": "rana",
+    "sub": "Rana"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Verde"
+  },
+  {
+   "texto": "Mira cuántos arbolitos verdes. Vamos a contarlos juntos: uno, dos, tres, cuatro, cinco, seis.",
+   "visual": {
+    "tipo": "contar",
+    "item": "arbol",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son verdes el árbol, la rana, la pera y este globo. Dilo bien fuerte: ¡verde!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "arbol",
+     "rana",
+     "pera",
+     "globo:verde"
+    ],
+    "etiquetas": [
+     "Árbol",
+     "Rana",
+     "Pera",
+     "Globo"
+    ],
+    "texto": "Verde"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué animalito verde salta y salta y dice croac, croac? Salta tú también mientras lo piensas.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Croac, croac?",
+    "items": [
+     "rana",
+     "arbol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡La rana! La ranita es verde, igual que el pasto del jardín. ¡Verde, verde, verde!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Verde",
+    "color": "verde",
+    "item": "rana",
+    "sub": "Rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Ya conocemos cuatro colores! Vamos a decirlos juntos mientras aparecen: rojo, azul, amarillo y verde. ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "corazon:rojo",
+     "pez:azul",
+     "sol",
+     "rana"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "¡Cuatro colores ya! Ahora vamos a escuchar un cuento. Mis amigos van a hacer una fiesta de colores en el jardín.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Cuento: la fiesta de colores",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Cuento: la fiesta de colores",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Amigos! Hoy es la fiesta de colores. Cada quien trae un globo. ¿De qué color es el tuyo?",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "enty",
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.45,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Yo traje un globo rojo, rojo como una fresa. ¡Rojo!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "lumi",
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.3,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y yo traje un globo azul, azul como el cielo. ¡Azul!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.25,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.45,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.75,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "nubi",
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.25,
+      "lugar": "aire"
+     },
+     {
+      "item": "globo:azul",
+      "x": 0.45,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ay… yo no tengo globo. Se me fue volando. Ahora no tengo ningún color para la fiesta.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.6,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.3,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "derecha"
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡No estés triste, Tito! Mira, hay muchas cosas de colores en el jardín. Una flor rosa, un árbol verde y un sol amarillo.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.3,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "kiki",
+    "objetos": [
+     {
+      "item": "flor",
+      "x": 0.45
+     },
+     {
+      "item": "arbol",
+      "x": 0.58
+     },
+     {
+      "item": "sol",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Es cierto! Y yo encontré una estrellita amarilla. ¡Mi color es el amarillo! Ya puedo ir a la fiesta.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.6,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     }
+    ],
+    "habla": "tito",
+    "objetos": [
+     {
+      "item": "estrella:amarillo",
+      "x": 0.45,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y todos juntos hicieron la fiesta más bonita del jardín: rojo, azul, amarillo y verde. ¡Qué bonito es compartir los colores!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.33,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.67,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "enty",
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.33,
+      "lugar": "aire"
+     },
+     {
+      "item": "globo:azul",
+      "x": 0.5,
+      "lugar": "aire"
+     },
+     {
+      "item": "estrella:amarillo",
+      "x": 0.85,
+      "lugar": "aire"
+     },
+     {
+      "item": "arbol",
+      "x": 0.05
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡Qué buen cuento! Ahora ponte de pie, porque vamos a jugar a los colores con todo el cuerpo. ¿Listo? ¡Arriba!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "estrella:rojo",
+     "estrella:azul",
+     "estrella:amarillo",
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "¡A movernos con los colores!",
+   "sonido": "boing"
+  },
+  {
+   "texto": "Cuando veas el rojo, ¡aplaude tres veces! Uno, dos, tres. ¡Clap, clap, clap!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rojo",
+    "color": "rojo",
+    "item": "corazon:rojo",
+    "sub": "¡Aplaude!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Cuando veas el azul, ¡nada como un pececito! Mueve tus bracitos así, de un lado a otro.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Azul",
+    "color": "azul",
+    "item": "pez:azul",
+    "sub": "¡Nada!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "gota"
+  },
+  {
+   "texto": "Cuando veas el amarillo, ¡estírate bien alto, como un sol muy grande! Más alto, más alto…",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Amarillo",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "¡Estírate!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Cuando veas el verde, ¡salta como una ranita! Uno, dos, tres saltos. ¡Croac, croac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Verde",
+    "color": "verde",
+    "item": "rana",
+    "sub": "¡Salta!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "boing"
+  },
+  {
+   "texto": "Ahora más rápido. ¡Rojo! Aplaude. ¡Verde! Salta. ¡Azul! Nada. ¡Amarillo! Estírate.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "corazon:rojo",
+     "rana",
+     "pez:azul",
+     "sol"
+    ],
+    "etiquetas": [
+     "Aplaude",
+     "Salta",
+     "Nada",
+     "Estírate"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Uf, qué bien lo hiciste! Ahora respira profundo, como oliendo una flor… y suelta el aire despacito. Ahora siéntate.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor"
+    ],
+    "etiquetas": [
+     "Respira"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color naranja. ¡Naranja! Dilo conmigo, fuerte y clarito: ¡naranja!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Naranja",
+    "color": "naranja",
+    "item": "naranja",
+    "sub": "Naranja"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Naranja",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Las naranjas son de color naranja. ¡Se llaman igual! Vamos a contarlas: uno, dos, tres, cuatro.",
+   "visual": {
+    "tipo": "contar",
+    "item": "naranja",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son naranjas la naranja, la zanahoria, este gatito y este pez. Dilo conmigo: ¡na-ran-ja!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "naranja",
+     "zanahoria",
+     "gato:naranja",
+     "pez:naranja"
+    ],
+    "etiquetas": [
+     "Naranja",
+     "Zanahoria",
+     "Gato",
+     "Pez"
+    ],
+    "texto": "Naranja"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué verdura larga y naranja le encanta comer al conejito? Piénsalo… ñam, ñam.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué come el conejito?",
+    "items": [
+     "conejo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡La zanahoria! La zanahoria es naranja y crujiente. ¡Naranja! Lo hiciste muy bien.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Naranja",
+    "color": "naranja",
+    "item": "naranja",
+    "sub": "Naranja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color morado. ¡Morado! Dilo conmigo, fuerte y clarito: ¡morado!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Morado",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uvas"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Morado"
+  },
+  {
+   "texto": "Mira estas uvas moradas. Son chiquitas y dulces. Vamos a contar los racimos: uno, dos, tres.",
+   "visual": {
+    "tipo": "contar",
+    "item": "uva",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son moradas las uvas, esta mariposa, esta estrella y este globo. Repite conmigo: ¡morado!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva",
+     "mariposa",
+     "estrella:morado",
+     "globo:morado"
+    ],
+    "etiquetas": [
+     "Uvas",
+     "Mariposa",
+     "Estrella",
+     "Globo"
+    ],
+    "texto": "Morado"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Mira tu ropa. ¿Tienes algo morado? Si no, busca otro color que ya conoces. Piénsalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Tienes algo morado?",
+    "items": [
+     "mariposa:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Qué bien! El morado es el color de las uvas y de algunas mariposas. ¡Morado!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Morado",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uvas"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color rosa. ¡Rosa! Dilo conmigo, fuerte y clarito: ¡rosa!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rosa",
+    "color": "rosa",
+    "item": "flor",
+    "sub": "Flor"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Rosa"
+  },
+  {
+   "texto": "Aquí hay flores rosas en el jardín. Huelen muy rico. Cuenta conmigo: uno, dos, tres, cuatro, cinco.",
+   "visual": {
+    "tipo": "contar",
+    "item": "flor",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son rosas esta flor, este pastel, este corazón y este globo. Dilo bien fuerte: ¡rosa!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor:rosa",
+     "pastel",
+     "corazon:rosa",
+     "globo:rosa"
+    ],
+    "etiquetas": [
+     "Flor",
+     "Pastel",
+     "Corazón",
+     "Globo"
+    ],
+    "texto": "Rosa"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Toca tu lengüita con cuidado. ¿De qué color es tu lengua? Mírala en un espejo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿De qué color es tu lengua?",
+    "items": [
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Rosa! Tu lengüita es rosa, y tus cachetitos también se ponen rosas cuando te ríes. ¡Rosa!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rosa",
+    "color": "rosa",
+    "item": "flor",
+    "sub": "Flor"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos un color nuevo. Este es el color café. ¡Café! Dilo conmigo, fuerte y clarito: ¡café!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Café",
+    "color": "cafe",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Café"
+  },
+  {
+   "texto": "Mira estos ositos cafés. Son muy suavecitos. Vamos a contarlos: uno, dos, tres, cuatro, cinco, seis.",
+   "visual": {
+    "tipo": "contar",
+    "item": "oso",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son cafés el osito, el tronco del árbol, el perrito y este globo. Repite conmigo: ¡café!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "arbol",
+     "perro",
+     "globo:cafe"
+    ],
+    "etiquetas": [
+     "Oso",
+     "Árbol",
+     "Perro",
+     "Globo"
+    ],
+    "texto": "Café"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué animal grande, peludito y café duerme todo el invierno? Piénsalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Quién duerme en invierno?",
+    "items": [
+     "arbol",
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡El oso! El osito es café, como la tierra donde crecen las plantas. ¡Café! ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Café",
+    "color": "cafe",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Lo lograste! Ya conoces ocho colores. Ahora vamos a repasar con globos. Dime el color antes que yo, ¿sí?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Repaso de colores!",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Repaso",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Este globo es… ¡rojo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo"
+    ],
+    "etiquetas": [
+     "Rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡azul! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡amarillo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡verde! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡naranja! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde",
+     "globo:naranja"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde",
+     "Naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡morado! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde",
+     "globo:naranja",
+     "globo:morado"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde",
+     "Naranja",
+     "Morado"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡rosa! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde",
+     "globo:naranja",
+     "globo:morado",
+     "globo:rosa"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde",
+     "Naranja",
+     "Morado",
+     "Rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Este globo es… ¡café! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde",
+     "globo:naranja",
+     "globo:morado",
+     "globo:rosa",
+     "globo:cafe"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde",
+     "Naranja",
+     "Morado",
+     "Rosa",
+     "Café"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.4
+  },
+  {
+   "texto": "Ocho globos de ocho colores. ¡Qué fiesta tan bonita! Rojo, azul, amarillo, verde, naranja, morado, rosa y café.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul",
+     "globo:amarillo",
+     "globo:verde",
+     "globo:naranja",
+     "globo:morado",
+     "globo:rosa",
+     "globo:cafe"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Azul",
+     "Amarillo",
+     "Verde",
+     "Naranja",
+     "Morado",
+     "Rosa",
+     "Café"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Y sabes qué? Cuando la lluvia y el sol juegan juntos en el cielo, aparece el arcoíris, con muchos colores juntos. ¡Qué bonito!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "sol",
+     "arcoiris"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Y también hay otros colores en el mundo: el blanco de las nubes, el negro de la noche y el gris de las piedras.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "luna",
+     "piedra"
+    ],
+    "etiquetas": [
+     "Blanco",
+     "Negro",
+     "Gris"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¡Ahora vamos a jugar a las adivinanzas! Yo te pregunto, tú piensas, y luego lo decimos juntos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas de colores!",
+    "items": [
+     "estrella:morado",
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Primera adivinanza. ¿Cuál de estas frutas es roja? Búscala con tu dedito.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "platano",
+     "fresa",
+     "uva"
+    ],
+    "respuesta": "fresa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La fresa! La fresa es roja. ¡Lo hiciste genial!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "fresa",
+    "sub": "Fresa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estos dibujos es azul? Míralos bien…",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "sol",
+     "pez:azul",
+     "hoja"
+    ],
+    "respuesta": "pez:azul"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pececito! El pez es azul, como el agua del mar. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "pez:azul",
+    "sub": "Pez"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estos animalitos es amarillo? Piénsalo…",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "rana",
+     "pollito",
+     "oso"
+    ],
+    "respuesta": "pollito"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pollito amarillo que dice pío, pío! ¡Eres un campeón de los colores!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "pollito",
+    "sub": "Pollito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estas es verde? Una pista: es una fruta.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "platano",
+     "uva",
+     "pera"
+    ],
+    "respuesta": "pera"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La pera! La pera es verde y muy jugosa. ¡Bravo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "pera",
+    "sub": "Pera"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estas es naranja? Búscala con tus ojitos.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "zanahoria",
+     "manzana",
+     "platano"
+    ],
+    "respuesta": "zanahoria"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La zanahoria! Es naranja, como su amiga la naranja. ¡Excelente!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "zanahoria",
+    "sub": "Zanahoria"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Última adivinanza, la más difícil. Cuenta los corazones rosas con tu dedito. ¿Cuántos hay?",
+   "visual": {
+    "tipo": "contar",
+    "item": "corazon:rosa",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hay cinco! Uno, dos, tres, cuatro, cinco corazones rosas. ¡Muy bien, lo hiciste increíble!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "5",
+    "color": "rosa",
+    "item": "corazon:rosa",
+    "sub": "Cinco"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Te acuerdas de tu color favorito? ¡Dilo en voz alta! El mío es el verde, como mis hojitas. ¡Todos los colores son bonitos!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "arbol",
+     "estrella:amarillo",
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Hoy aprendimos los colores: rojo, azul, amarillo, verde, naranja, morado, rosa y café.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "pez:azul",
+     "sol",
+     "rana",
+     "naranja",
+     "uva",
+     "flor",
+     "oso"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!"
+  },
+  {
+   "texto": "Puedes seguir practicando en casa: busca los colores en tus juguetes, en tu ropa y en la comida de tu plato.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "carro:azul",
+     "platano"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Mis amigos y yo nos despedimos con todos los colores. ¡Adiós, amiguitos! Nos vemos mañana para aprender algo nuevo.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "arcoiris",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Y si te gustó, pídele a un adulto que se suscriba al canal de Enty. ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  }
+ ]
+}
