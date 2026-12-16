@@ -212,6 +212,9 @@ def diagnostico() -> None:
         "video de muestra": {"media_type": "REELS",
                              "video_url": "https://www.w3schools.com/html/mov_bbb.mp4"},
     }
+    hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8"))
+    pruebas["video de muestra + texto de Kiki"] = {**pruebas["video de muestra"], "caption": caption(hist[0])}
+    video = download_video(hist[0]["slug"], config.OUT / "redes")
     for name, data in pruebas.items():
         r = requests.post(f"{GRAPH}/{IG_ID}/media", data={**data, "access_token": tok}, timeout=60).json()
         if "id" not in r:
@@ -224,6 +227,23 @@ def diagnostico() -> None:
                 break
             time.sleep(10)
         print(name, "→", st)
+    for name, extra in (("Kiki subido directo, sin texto", {}),):
+        r = requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
+                          data={"media_type": "REELS", "access_token": tok, **extra}, timeout=60).json()
+        print(name, "contenedor:", {k: v for k, v in r.items() if k != "uri"})
+        with video.open("rb") as f:
+            up = requests.post(r.get("uri") or f"{RUPLOAD}/ig-api-upload/{r['id']}",
+                               headers={"Authorization": f"OAuth {tok}", "offset": "0",
+                                        "file_size": str(video.stat().st_size)}, data=f, timeout=600)
+        print(name, "subida:", up.status_code, up.text[:300])
+        for _ in range(30):
+            st = requests.get(f"{GRAPH}/{r['id']}", params={"fields": "status_code,status,video_status",
+                                                            "access_token": tok}, timeout=60).json()
+            if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+                break
+            time.sleep(10)
+        print(name, "→", st)
+    os.system(f"ffprobe -v error -show_format -show_streams {video} | grep -E 'codec_name|profile|width|height|r_frame_rate|sample_rate|duration=|bit_rate|has_b_frames|level|color|field_order'")
 
 
 def main() -> None:
