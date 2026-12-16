@@ -76,7 +76,7 @@ def main() -> None:
         if os.getenv("GOOGLE_REFRESH_TOKEN"):
             vid = link.split("/video/")[1].split("/")[0] if "/video/" in link else None
             story_mod.save_to_history(st, youtube_id=vid, description_es=st.get("description_es", ""),
-                                    publicar_en=when)  # sin entrega real, se vuelve a intentar en la siguiente corrida
+                                    publicar_en=when, segundos=result["seconds"])  # sin entrega real, se vuelve a intentar en la siguiente corrida
         summary = config.OUT / "ultimo.txt"
         summary.write_text(f"{st['title_es']}\n{link}\n", encoding="utf-8")
 

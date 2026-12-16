@@ -26,7 +26,7 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
         expr = TALK
     action = ch.get("accion", "quieto")
     facing = ch.get("mirar", "derecha")
-    h = int(BASE_HEIGHT[name] * SIZE.get(ch.get("tamano", "normal"), 1.0))
+    h = int(BASE_HEIGHT[name] * SIZE.get(ch.get("tamano", "normal"), 1.0) * ch.get("_k", 1.0))
 
     # Parpadeo con desfase por personaje
     period = 3.1 + idx * 0.7
@@ -107,12 +107,32 @@ def _props(canvas: Image.Image, props: list[dict], t: float, time: str):
         canvas.paste(img, (int(x - img.width / 2), int(y - img.height + 20)), img)
 
 
+AMBIENT = {"luciernagas", "burbujas"}  # van detrás de los personajes para no taparles la cara
+
+
+def _crowd(chars: list[dict]) -> list[dict]:
+    """Con 4 o 5 personajes: un poco más pequeños y repartidos para que no se encimen.
+    Los que caminan (Enty, Tito) quedan a los lados; los que vuelan se reparten arriba."""
+    if len(chars) < 4:
+        return chars
+    out = [dict(c) for c in chars]
+    ground = sorted((c for c in out if c.get("nombre") not in FLYERS), key=lambda c: float(c.get("x", 0.5)))
+    fly = sorted((c for c in out if c.get("nombre") in FLYERS), key=lambda c: float(c.get("x", 0.5)))
+    gx = {1: [0.5], 2: [0.28, 0.72]}.get(len(ground), [0.25 + 0.5 * i / max(len(ground) - 1, 1) for i in range(len(ground))])
+    for c, x in zip(ground, gx):
+        c["x"], c["_k"] = x, 0.85
+    for i, c in enumerate(fly):
+        c["x"] = 0.2 + 0.6 * i / max(len(fly) - 1, 1) if len(fly) > 1 else 0.5
+        c["_k"] = 0.8
+    return out
+
+
 def _weather(canvas: Image.Image, kind: str, t: float, seed: int):
     if kind in (None, "", "despejado"):
         return
     d = ImageDraw.Draw(canvas, "RGBA")
     rnd = random.Random(seed)
-    n = {"lluvia": 70, "nieve": 60, "hojas": 14, "luciernagas": 22, "burbujas": 16}.get(kind, 0)
+    n = {"lluvia": 70, "nieve": 60, "hojas": 14, "luciernagas": 16, "burbujas": 14}.get(kind, 0)
     for i in range(n):
         x0, y0, sp = rnd.uniform(0, BG_W), rnd.uniform(0, BG_H), rnd.uniform(0.7, 1.3)
         if kind == "lluvia":
@@ -147,17 +167,20 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     seed = 1000 + scene_idx * 17 + len(place)
     canvas = background(place, time, seed).copy().convert("RGBA")
     _props(canvas, spec.get("objetos", []), t, time)
-    chars = sorted(spec.get("personajes", []), key=lambda c: c.get("nombre") in FLYERS)
+    chars = sorted(_crowd(spec.get("personajes", [])), key=lambda c: c.get("nombre") in FLYERS)
+    if weather in AMBIENT:
+        _weather(canvas, weather, t, seed)
     ground_tops = []
     for c in chars:
         n = c.get("nombre")
         if n in DRAW and n not in FLYERS:
-            hh = BASE_HEIGHT[n] * SIZE.get(c.get("tamano", "normal"), 1.0)
+            hh = BASE_HEIGHT[n] * SIZE.get(c.get("tamano", "normal"), 1.0) * c.get("_k", 1.0)
             ground_tops.append((float(c.get("x", 0.5)) * BG_W, GROUND_Y + 170 - hh, hh))
     for i, ch in enumerate(chars):
         speaker = talking and ch.get("nombre") == spec.get("habla")
         _char_layer(canvas, ch, t, dur, i, focus is not None and ch.get("nombre") == focus, ground_tops, speaker)
-    _weather(canvas, weather, t, seed)
+    if weather not in AMBIENT:
+        _weather(canvas, weather, t, seed)
 
     # cámara: acercamiento lento alternado
     k0, k1 = (1.0, 1.06) if scene_idx % 2 == 0 else (1.06, 1.0)

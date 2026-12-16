@@ -149,10 +149,12 @@ def facebook_reel(video: Path, text: str) -> str:
     return vid
 
 
-def instagram_reel(video: Path, text: str) -> str:
+def instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
     tok = _token()
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
-                                data={"media_type": "REELS", "caption": text, "access_token": tok},
+                                data={"media_type": "REELS", "caption": text, "access_token": tok,
+                                      # portada: la escena final, con todos los amigos juntos y felices
+                                      "thumb_offset": str(int(max(1.5, (seconds or 4) - 2.5) * 1000))},
                                 timeout=60), "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
@@ -273,7 +275,7 @@ def main() -> None:
                 if key == "facebook_id":
                     e[key] = facebook_reel(video, text)
                 else:
-                    e[key] = instagram_reel(video, text)
+                    e[key] = instagram_reel(video, text, e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
             except Exception as exc:  # seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
