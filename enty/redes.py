@@ -31,10 +31,27 @@ RELEASE_TAG = "videos"
 
 
 def _token() -> str:
-    tok = os.getenv("META_PAGE_TOKEN")
+    raw = os.getenv("META_PAGE_TOKEN") or ""
+    tok = raw.strip()
+    if tok.startswith("{"):  # pegaron la respuesta completa del Explorador
+        try:
+            tok = json.loads(tok).get("access_token", "")
+        except ValueError:
+            pass
+    tok = tok.strip().strip('"').strip("'").strip()
+    if tok.lower().startswith("access_token"):
+        tok = tok.split(":", 1)[-1].split("=", 1)[-1].strip().strip('",').strip()
     if not tok:
         sys.exit("Falta el secreto META_PAGE_TOKEN.")
     return tok
+
+
+def token_report() -> None:
+    """Diagnóstico sin mostrar el token."""
+    raw = os.getenv("META_PAGE_TOKEN") or ""
+    tok = _token() if raw else ""
+    print(f"Token: largo {len(tok)}, empieza con EAA: {tok.startswith('EAA')}, "
+          f"tenía espacios/comillas extra: {raw != tok}, espacios internos: {' ' in tok}")
 
 
 def _check(r: requests.Response) -> dict:
@@ -153,6 +170,8 @@ def main() -> None:
         public = public_on_youtube([e["youtube_id"] for e in pend]) if pend else set()
         todo = [e for e in pend if e["youtube_id"] in public]
     print(f"{len(todo)} video(s) por publicar en Facebook e Instagram.")
+    if todo:
+        token_report()
 
     failed = 0
     for e in todo:
