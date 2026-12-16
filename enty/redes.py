@@ -151,8 +151,14 @@ def facebook_reel(video: Path, text: str) -> str:
 
 def facebook_source(fb_video_id: str) -> str | None:
     """URL pública del .mp4 del Reel de Facebook (Instagram la descarga de ahí)."""
-    r = requests.get(f"{GRAPH}/{fb_video_id}", params={"fields": "source", "access_token": _token()}, timeout=60)
-    return r.json().get("source")
+    for _ in range(40):  # espera a que Facebook termine de procesarlo (hasta ~10 min)
+        d = requests.get(f"{GRAPH}/{fb_video_id}", params={"fields": "source,status", "access_token": _token()},
+                         timeout=60).json()
+        if d.get("status", {}).get("video_status") == "ready" and d.get("source"):
+            return d["source"]
+        time.sleep(15)
+    print(f"  (Facebook aún no termina de procesar el video: {d.get('status')})")
+    return None
 
 
 def instagram_reel(video: Path, text: str, fb_video_id: str | None = None) -> str:
@@ -227,8 +233,6 @@ def main() -> None:
                 if key == "facebook_id":
                     e[key] = facebook_reel(video, text)
                 else:
-                    if e.get("facebook_id"):
-                        time.sleep(20)  # que Facebook termine de procesar el video
                     e[key] = instagram_reel(video, text, e.get("facebook_id"))
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
             except Exception as exc:  # seguimos con la otra red
