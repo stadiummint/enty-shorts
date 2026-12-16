@@ -30,7 +30,28 @@ IG_ID = os.getenv("META_IG_USER_ID", "17841422678573301")
 RELEASE_TAG = "videos"
 
 
+_PAGE_TOKEN: str | None = None
+
+
 def _token() -> str:
+    """Token de la página. Si el secreto trae el token de usuario, saca de ahí el de la página."""
+    global _PAGE_TOKEN
+    if _PAGE_TOKEN:
+        return _PAGE_TOKEN
+    tok = _clean_token()
+    me = requests.get(f"{GRAPH}/me", params={"fields": "id,name", "access_token": tok}, timeout=60).json()
+    if me.get("id") == PAGE_ID:
+        print("Token: es de la página (bien).")
+        _PAGE_TOKEN = tok
+    else:
+        print(f"Token: es de usuario ({me.get('name', me.get('error', {}).get('message', '?'))}); saco el de la página.")
+        page = _check(requests.get(f"{GRAPH}/{PAGE_ID}", params={"fields": "access_token", "access_token": tok},
+                                   timeout=60))
+        _PAGE_TOKEN = page["access_token"]
+    return _PAGE_TOKEN
+
+
+def _clean_token() -> str:
     raw = os.getenv("META_PAGE_TOKEN") or ""
     tok = raw.strip()
     if tok.startswith("{"):  # pegaron la respuesta completa del Explorador
@@ -49,12 +70,12 @@ def _token() -> str:
 def token_report() -> None:
     """Diagnóstico sin mostrar el token."""
     raw = os.getenv("META_PAGE_TOKEN") or ""
-    tok = _token() if raw else ""
+    tok = _clean_token() if raw else ""
     print(f"Token: largo {len(tok)}, empieza con EAA: {tok.startswith('EAA')}, "
           f"tenía espacios/comillas extra: {raw != tok}, espacios internos: {' ' in tok}")
 
 
-def _check(r: requests.Response) -> dict:
+def _check(r: requests.Response, step: str = "") -> dict:
     try:
         data = r.json()
     except ValueError:
@@ -62,7 +83,7 @@ def _check(r: requests.Response) -> dict:
     if r.status_code >= 400 or "error" in data:
         err = data.get("error", data)
         # nunca imprimimos el token: la URL de la petición no se muestra
-        raise RuntimeError(f"Meta respondió {r.status_code}: {json.dumps(err, ensure_ascii=False)[:600]}")
+        raise RuntimeError(f"[{step}] Meta respondió {r.status_code}: {json.dumps(err, ensure_ascii=False)[:600]}")
     return data
 
 
@@ -115,16 +136,16 @@ def download_video(slug: str, dest: Path) -> Path:
 def facebook_reel(video: Path, text: str) -> str:
     tok = _token()
     start = _check(requests.post(f"{GRAPH}/{PAGE_ID}/video_reels",
-                                 data={"upload_phase": "start", "access_token": tok}, timeout=60))
+                                 data={"upload_phase": "start", "access_token": tok}, timeout=60), "fb inicio")
     vid = start["video_id"]
     size = video.stat().st_size
     with video.open("rb") as f:
         _check(requests.post(f"{RUPLOAD}/video-upload/v27.0/{vid}",
                              headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                             data=f, timeout=600))
+                             data=f, timeout=600), "fb subir")
     _check(requests.post(f"{GRAPH}/{PAGE_ID}/video_reels",
                          data={"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-                               "description": text, "access_token": tok}, timeout=60))
+                               "description": text, "access_token": tok}, timeout=60), "fb publicar")
     return vid
 
 
@@ -132,16 +153,16 @@ def instagram_reel(video: Path, text: str) -> str:
     tok = _token()
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media",
                                 data={"media_type": "REELS", "upload_type": "resumable", "caption": text,
-                                      "share_to_feed": "true", "access_token": tok}, timeout=60))
+                                      "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
     with video.open("rb") as f:
         _check(requests.post(f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
                              headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                             data=f, timeout=600))
+                             data=f, timeout=600), "ig subir")
     for _ in range(60):  # hasta ~10 min procesando
         st = _check(requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok},
-                                 timeout=60))
+                                 timeout=60), "ig estado")
         code = st.get("status_code")
         if code == "FINISHED":
             break
@@ -151,7 +172,7 @@ def instagram_reel(video: Path, text: str) -> str:
     else:
         raise RuntimeError("Instagram tardó demasiado en procesar el video.")
     pub = _check(requests.post(f"{GRAPH}/{IG_ID}/media_publish",
-                               data={"creation_id": cid, "access_token": tok}, timeout=60))
+                               data={"creation_id": cid, "access_token": tok}, timeout=60), "ig publicar")
     return pub["id"]
 
 
