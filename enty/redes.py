@@ -149,6 +149,16 @@ def facebook_reel(video: Path, text: str) -> str:
     return vid
 
 
+def facebook_video(video: Path, title: str, text: str) -> str:
+    """Video normal (horizontal, largo) en la página de Facebook."""
+    tok = _token()
+    with video.open("rb") as fh:
+        r = requests.post(f"https://graph-video.facebook.com/v27.0/{PAGE_ID}/videos",
+                          data={"title": title[:250], "description": text, "published": "true", "access_token": tok},
+                          files={"source": (video.name, fh, "video/mp4")}, timeout=1800)
+    return _check(r, "fb video largo")["id"]
+
+
 def instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
     tok = _token()
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
@@ -232,6 +242,30 @@ def diagnostico() -> None:
         os.system(f"ffprobe -v error -show_format -show_streams {video} | grep -E 'codec_name|profile|width|height|r_frame_rate|sample_rate|duration=|bit_rate|has_b_frames|level|color|field_order'")
 
 
+def largos(slug: str | None = None) -> None:
+    """Videos largos: a su hora (12:00 pm) se suben a Facebook como video normal. Instagram no, porque ahí
+    solo caben Reels cortos."""
+    from datetime import datetime, timezone
+
+    path = config.DATA / "historial_largos.json"  # (sin importar enty.largo: aquí no hay Pillow)
+    hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    todo = [e for e in hist if not e.get("facebook_id") and
+            (e.get("slug") == slug if slug else (e.get("publicar_en") and e["publicar_en"] <= now))]
+    print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
+    for e in todo:
+        try:
+            video = download_video(e["slug"], config.OUT / "redes")
+            text = (f"{e['title_es']}\n\n{e.get('description_es', '').strip()}\n\n"
+                    "🌱 Aprende jugando con Enty, Lumi, Nubi, Tito y Kiki. Videos educativos para niños de 2 a 6 años.\n\n"
+                    "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty")
+            e["facebook_id"] = facebook_video(video, e["title_es"], text)
+            print(f"  ✓ Facebook (largo): {e['title_es']} ({e['facebook_id']})")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ✗ Facebook (largo): {e['title_es']}: {exc}")
+        path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.redes")
     ap.add_argument("--slug", help="publicar este video aunque no esté público en YouTube")
@@ -241,6 +275,9 @@ def main() -> None:
         return diagnostico()
 
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
+    largos(args.slug)
+    if args.slug and not any(e.get("slug") == args.slug for e in hist):
+        return
     if args.slug:
         todo = [e for e in hist if e.get("slug") == args.slug]
         if not todo:

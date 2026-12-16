@@ -16,7 +16,7 @@ from .story import load_history
 def main() -> None:
     hist = load_history()
     done = {h["slug"] for h in hist}
-    cap = int(os.getenv("ENTY_MAX_DIARIO", "6"))
+    cap = int(os.getenv("ENTY_MAX_DIARIO", "5"))
     today = date.today().isoformat()
     room = max(0, cap - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
     pending = []

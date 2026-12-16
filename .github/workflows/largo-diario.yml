@@ -1,0 +1,104 @@
+name: Producir video largo de Enty
+
+# Cada madrugada toma el siguiente guion de largos/ que no se ha producido, graba las voces en 8 máquinas
+# a la vez (para que tarde menos de una hora), arma el video horizontal y lo deja programado en YouTube
+# para las 12:00 pm (Ciudad de México). El flujo "Copiar a Facebook e Instagram" lo sube a Facebook a esa hora.
+on:
+  schedule:
+    - cron: "0 7 * * *"   # 1:00 am Ciudad de México
+  push:
+    branches: [main]
+    paths: ["largos/**.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: enty-largos
+
+jobs:
+  elegir:
+    runs-on: ubuntu-latest
+    outputs:
+      guion: ${{ steps.sig.outputs.guion }}
+      slug: ${{ steps.sig.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow cairosvg
+      - id: sig
+        run: python -m enty.largo siguiente
+      - name: Revisar el guion
+        if: steps.sig.outputs.guion != ''
+        run: python -m enty.largo validar "${{ steps.sig.outputs.guion }}" || true
+
+  voces:
+    needs: elegir
+    if: needs.elegir.outputs.guion != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2
+      - run: pip install -r requirements.txt
+      - name: Cache de modelos de voz
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-v1
+      - run: python -m enty.largo voces "${{ needs.elegir.outputs.guion }}" --parte ${{ matrix.parte }} --de 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voces-${{ matrix.parte }}
+          path: out/largos/*/voces/*.wav
+          retention-days: 3
+
+  montar:
+    needs: [elegir, voces]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2
+      - run: pip install pillow cairosvg numpy requests google-api-python-client google-auth
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voces-*
+          path: out/largos/${{ needs.elegir.outputs.slug }}/voces
+          merge-multiple: true
+      - name: Armar y programar en YouTube
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: |
+          ls out/largos/*/voces/*.wav | wc -l
+          python -m enty.largo montar "${{ needs.elegir.outputs.guion }}" --publicar
+      - name: Guardar historial
+        if: always()
+        run: |
+          git config user.name "enty-bot"
+          git config user.email "enty-bot@users.noreply.github.com"
+          git add data/historial_largos.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Historial: video largo producido"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+      - name: Guardar el video para Facebook
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view videos >/dev/null 2>&1 || gh release create videos --title "Videos de Enty" --notes "Videos producidos, para copiarlos a Facebook e Instagram."
+          for f in out/largos/*/final/*.mp4 out/largos/*/final/*.jpg; do if [ -e "$f" ]; then gh release upload videos "$f" --clobber; fi; done

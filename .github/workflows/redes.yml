@@ -5,6 +5,7 @@ name: Copiar a Facebook e Instagram
 on:
   schedule:
     - cron: "1 17 * * *"    # 11:00 Ciudad de México
+    - cron: "2 18 * * *"    # 12:00, el video largo
     - cron: "1 21 * * *"    # 15:00
     - cron: "1 2 * * *"     # 20:00
     - cron: "30 5 * * *"    # 23:30, por si alguno se atrasó
@@ -52,6 +53,6 @@ jobs:
         run: |
           git config user.name "enty-bot"
           git config user.email "enty-bot@users.noreply.github.com"
-          git add data/historial.json
+          git add data/historial.json data/historial_largos.json 2>/dev/null || git add data/historial.json
           git diff --cached --quiet || git commit -m "Historial: publicados en Facebook e Instagram"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
