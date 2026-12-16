@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import os
 from datetime import datetime
 
 from . import config, images, publish, render, story as story_mod, voice
@@ -18,6 +19,7 @@ def main() -> None:
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--voz-demo", action="store_true", help="tono de prueba en lugar de voz real")
     ap.add_argument("--no-publish", action="store_true")
+    ap.add_argument("--slot", type=int, default=0, help="posición del video en el día (0, 1, 2) para su horario")
     args = ap.parse_args()
 
     if args.voz_demo:
@@ -58,12 +60,18 @@ def main() -> None:
         print("5/5 Sin publicar (modo prueba).")
     else:
         print(f"5/5 Entregando por {config.DELIVERY}…")
-        if config.DELIVERY == "youtube":
-            link = publish.upload_youtube(st, result["video"])
+        if not os.getenv("GOOGLE_REFRESH_TOKEN"):
+            link = "(sin conexión con Google todavía: el video queda como artefacto de GitHub Actions)"
+        elif config.DELIVERY == "youtube":
+            when = publish.next_slot(args.slot) if config.AUTO_SCHEDULE else None
+            link = publish.upload_youtube(st, result["video"], when)
+            if when:
+                link += f"  (programado: {when})"
         else:
             link = publish.upload_drive(st, [result["video"], result["audio_en"], notes])
         print(f"   Listo para aprobar: {link}")
-        story_mod.save_to_history(st)
+        if os.getenv("GOOGLE_REFRESH_TOKEN"):
+            story_mod.save_to_history(st)  # sin entrega real, se vuelve a intentar en la siguiente corrida
         summary = config.OUT / "ultimo.txt"
         summary.write_text(f"{st['title_es']}\n{link}\n", encoding="utf-8")
 

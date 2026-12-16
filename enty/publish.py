@@ -45,7 +45,7 @@ def notes_file(story: dict, result: dict, path: Path) -> Path:
     return path
 
 
-def upload_youtube(story: dict, video: Path) -> str:
+def upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> str:
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
 
@@ -67,6 +67,8 @@ def upload_youtube(story: dict, video: Path) -> str:
             "embeddable": True,
         },
     }
+    if publish_at:
+        body["status"]["publishAt"] = publish_at  # queda "Programado"; se publica solo a esa hora
     req = yt.videos().insert(part="snippet,status,localizations", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
     resp = None
@@ -91,3 +93,18 @@ def upload_drive(story: dict, files: list[Path]) -> str:
         drive.files().create(body={"name": f.name, "parents": [folder["id"]]},
                              media_body=MediaFileUpload(str(f), resumable=True), fields="id").execute()
     return folder["webViewLink"]
+
+
+def next_slot(index: int) -> str:
+    """Horario index-ésimo del día siguiente libre, en ISO UTC para la API de YouTube."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo(config.TIMEZONE)
+    now = datetime.now(tz)
+    day = now.date() + timedelta(days=index // len(config.SCHEDULE))
+    hh, mm = map(int, config.SCHEDULE[index % len(config.SCHEDULE)].split(":"))
+    slot = datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
+    while slot <= now + timedelta(minutes=30):
+        slot += timedelta(days=1)
+    return slot.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")

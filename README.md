@@ -1,52 +1,51 @@
 # Enty · Cuentos y Stories: fábrica de Shorts
 
-Cada día crea un Short original y bilingüe de Enty y lo deja listo para que lo apruebes.
+Cada día salen 3 Shorts originales y animados de Enty y sus amigos, listos en YouTube Studio para que los apruebes. No hay que descargar nada.
 
 ```
-Claude (cuento ES/EN, sin repetir) → Gemini "Nano Banana" (6 escenas con Enty)
-→ ElevenLabs (voz ES y EN) → ffmpeg (video 1080x1920, movimiento suave, música, marca de agua)
-→ Drive (mientras YouTube audita la app) o YouTube como privado + hecho para niños
+6:00 AM  Claude (tarea programada) escribe 3 cuentos → cuentos/*.json → push a main
+         GitHub Actions: voz ES/EN con Chatterbox → escenas vectoriales animadas → video 1080x1920
+         → sube a YouTube como privado y marcado "hecho para niños"
+11 AM / 3 PM / 8 PM  los publicas desde Studio (o se publican solos si activas ENTY_AUTO_SCHEDULE=1)
 ```
 
-Salida de cada corrida:
-- `slug.mp4`: el Short con la voz en español.
-- `slug_audio_en.mp3`: la pista en inglés, del mismo largo, para *Studio → Idiomas → Doblaje*.
-- `slug_textos.txt`: títulos, descripciones, guion y los pasos para aprobar.
+Costo: $0. El guion lo escribe Claude con tu suscripción; voz, animación y GitHub Actions son gratis.
 
-## Probar sin llaves
+## Piezas
+
+| Archivo | Qué hace |
+|---|---|
+| `GUIONISTA.md` | Reglas y formato que sigue Claude para escribir cada cuento |
+| `enty/cast.py` | Elenco: Enty, Lumi, Nubi, Tito y Kiki, con 4 expresiones y parpadeo |
+| `enty/scene.py` | 9 escenarios × 3 horas del día, clima y 15 objetos |
+| `enty/animate.py` | Animación (respirar, saltar, caminar, volar, bailar), cámara y transiciones |
+| `enty/voice.py`, `enty/tts_chatterbox.py` | Voces Chatterbox con el timbre de `assets/voces/` |
+| `enty/render.py` | Mezcla voz y música, marca de agua; pista en inglés aparte |
+| `enty/publish.py` | Subida a YouTube (privado o programado) |
+| `enty/validar.py` | Revisa un cuento antes de subirlo |
+
+## Probar en local
 
 ```bash
 pip install -r requirements.txt
-python -m enty --demo
+python -m enty.validar cuentos/001-kiki-fresa.json
+python -m enty --cuento cuentos/001-kiki-fresa.json --no-publish
 ```
 
-## Puesta en marcha (una sola vez)
+## Conexión con YouTube (una sola vez)
 
-| Qué | Dónde | Va en GitHub como |
-|---|---|---|
-| Llave de Claude | console.anthropic.com → API Keys | secret `ANTHROPIC_API_KEY` |
-| Llave de Gemini | aistudio.google.com → Get API key (con facturación activa) | secret `GEMINI_API_KEY` |
-| Llave de ElevenLabs + 2 voces | elevenlabs.io (plan Starter o Creator) → API Keys; Voice Library | secret `ELEVENLABS_API_KEY`, variables `ENTY_VOICE_ES`, `ENTY_VOICE_EN` |
-| App de Google (YouTube + Drive) | console.cloud.google.com → nuevo proyecto → habilitar *YouTube Data API v3* y *Google Drive API* → pantalla de consentimiento (Externo, **En producción**) → credencial *OAuth client ID* tipo *Desktop* → descargar `client_secret.json` → `python autorizar_google.py client_secret.json` | secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` |
-| Carpeta de entrega | Crear una carpeta en Drive y copiar el id de su URL | variable `ENTY_DRIVE_FOLDER_ID` |
-| Auditoría de YouTube | Formulario *YouTube API Services – Audit and Quota Extension* | cuando aprueben: variable `ENTY_DELIVERY=youtube` |
+1. console.cloud.google.com con la cuenta del canal → nuevo proyecto "Enty Shorts".
+2. APIs y servicios → Biblioteca → habilitar **YouTube Data API v3**.
+3. Pantalla de consentimiento OAuth → Externo → publicarla (**En producción**, si no el permiso caduca cada 7 días).
+4. Credenciales → Crear ID de cliente OAuth → tipo **App de escritorio** → descargar `client_secret.json`.
+5. En tu computadora: `pip install google-auth-oauthlib` y `python autorizar_google.py client_secret.json`.
+6. En GitHub → Settings → Secrets and variables → Actions, crea los secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y `GOOGLE_REFRESH_TOKEN`.
+7. Pide la auditoría: formulario *YouTube API Services – Audit and Quota Extension*. Hasta que la aprueben, YouTube deja bloqueados como privados los videos subidos por la API.
 
-Importante: si la pantalla de consentimiento se queda en "Testing", el token caduca a los 7 días. Pásala a "En producción".
+## Aprobar
+
+Studio → Contenido: los videos nuevos aparecen como privados. Revisa y cambia a Público (o Programar). La pista en inglés (`_audio_en.mp3`) está en el artefacto de cada corrida de Actions por si quieres agregarla como doblaje.
 
 ## Música
 
-Pon 3 a 5 pistas en `assets/music/` (mp3 o wav) de la Biblioteca de audio de YouTube con licencia que no pida atribución. Si la carpeta está vacía, el video sale sin música.
-
-## Uso diario
-
-- Corre solo todos los días a las 12:00 UTC (`.github/workflows/short-diario.yml`).
-- Para pedir una idea concreta: GitHub → Actions → *Short diario de Enty* → *Run workflow* → escribe la idea.
-- `data/historial.json` guarda cada cuento para que Claude no repita tramas, lugares ni moralejas.
-
-## Aprobar un Short
-
-1. Abre el video en Studio (privado, ya marcado como hecho para niños).
-2. Idiomas → Agregar idioma → Inglés → Doblaje: Agregar → sube `_audio_en.mp3`.
-3. Si te gusta, cámbialo a Público o prográmalo. Si no, bórralo.
-
-Mientras la app no pase la auditoría, el flujo deja los tres archivos en Drive y tú subes el `.mp4` desde Studio o la app de YouTube (marca "Sí, es para niños").
+Pon 3 a 5 pistas sin atribución de la Biblioteca de audio de YouTube en `assets/music/`. Si la carpeta está vacía, el video sale sin música.
