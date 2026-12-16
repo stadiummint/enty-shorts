@@ -149,8 +149,20 @@ def facebook_reel(video: Path, text: str) -> str:
     return vid
 
 
-def instagram_reel(video: Path, text: str) -> str:
+def facebook_source(fb_video_id: str) -> str | None:
+    """URL pública del .mp4 del Reel de Facebook (Instagram la descarga de ahí)."""
+    r = requests.get(f"{GRAPH}/{fb_video_id}", params={"fields": "source", "access_token": _token()}, timeout=60)
+    return r.json().get("source")
+
+
+def instagram_reel(video: Path, text: str, fb_video_id: str | None = None) -> str:
     tok = _token()
+    src = facebook_source(fb_video_id) if fb_video_id else None
+    if src:
+        cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media",
+                                    data={"media_type": "REELS", "video_url": src, "caption": text,
+                                          "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
+        return _ig_wait_publish(cont["id"])
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
                                 data={"media_type": "REELS", "caption": text,
                                       "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
@@ -160,6 +172,11 @@ def instagram_reel(video: Path, text: str) -> str:
         _check(requests.post(cont.get("uri") or f"{RUPLOAD}/ig-api-upload/{cid}",
                              headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
                              data=f, timeout=600), "ig subir")
+    return _ig_wait_publish(cid)
+
+
+def _ig_wait_publish(cid: str) -> str:
+    tok = _token()
     for _ in range(60):  # hasta ~10 min procesando
         st = _check(requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok},
                                  timeout=60), "ig estado")
@@ -203,11 +220,16 @@ def main() -> None:
             failed += 1
             continue
         text = caption(e)
-        for net, fn, key in (("Facebook", facebook_reel, "facebook_id"), ("Instagram", instagram_reel, "instagram_id")):
+        for net, key in (("Facebook", "facebook_id"), ("Instagram", "instagram_id")):
             if e.get(key):
                 continue
             try:
-                e[key] = fn(video, text)
+                if key == "facebook_id":
+                    e[key] = facebook_reel(video, text)
+                else:
+                    if e.get("facebook_id"):
+                        time.sleep(20)  # que Facebook termine de procesar el video
+                    e[key] = instagram_reel(video, text, e.get("facebook_id"))
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
             except Exception as exc:  # seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
