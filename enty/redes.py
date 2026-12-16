@@ -199,10 +199,40 @@ def _ig_wait_publish(cid: str) -> str:
     return pub["id"]
 
 
+def diagnostico() -> None:
+    """Crea contenedores de prueba en Instagram SIN publicarlos (caducan solos en 24 h)."""
+    tok = _token()
+    info = requests.get(f"{GRAPH}/{IG_ID}", params={"fields": "username,account_type,media_count", "access_token": tok},
+                        timeout=60).json()
+    print("Cuenta IG:", {k: info.get(k) for k in ("username", "account_type", "media_count", "error")})
+    lim = requests.get(f"{GRAPH}/{IG_ID}/content_publishing_limit", params={"fields": "config,quota_usage",
+                       "access_token": tok}, timeout=60).json()
+    print("Límite:", lim)
+    pruebas = {
+        "video de muestra": {"media_type": "REELS",
+                             "video_url": "https://www.w3schools.com/html/mov_bbb.mp4"},
+    }
+    for name, data in pruebas.items():
+        r = requests.post(f"{GRAPH}/{IG_ID}/media", data={**data, "access_token": tok}, timeout=60).json()
+        if "id" not in r:
+            print(name, "→ contenedor:", r)
+            continue
+        for _ in range(30):
+            st = requests.get(f"{GRAPH}/{r['id']}", params={"fields": "status_code,status", "access_token": tok},
+                              timeout=60).json()
+            if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+                break
+            time.sleep(10)
+        print(name, "→", st)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.redes")
     ap.add_argument("--slug", help="publicar este video aunque no esté público en YouTube")
+    ap.add_argument("--diagnostico", action="store_true", help="prueba Instagram sin publicar nada")
     args = ap.parse_args()
+    if args.diagnostico:
+        return diagnostico()
 
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
     if args.slug:

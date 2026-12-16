@@ -13,6 +13,10 @@ on:
       slug:
         description: "Publicar este video aunque no esté público en YouTube (opcional)"
         required: false
+      diagnostico:
+        description: "Solo diagnóstico de Instagram (no publica nada)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,7 +45,8 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           SLUG: ${{ inputs.slug }}
-        run: python -m enty.redes ${SLUG:+--slug "$SLUG"}
+          DIAG: ${{ inputs.diagnostico && '1' || '' }}
+        run: python -m enty.redes ${SLUG:+--slug "$SLUG"} ${DIAG:+--diagnostico}
       - name: Guardar historial
         if: always()
         run: |
