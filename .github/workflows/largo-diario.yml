@@ -10,9 +10,14 @@ on:
     branches: [main]
     paths: ["largos/**.json"]
   workflow_dispatch:
+    inputs:
+      voces_de_run:
+        description: "Usar las voces ya grabadas en esta corrida (id) en lugar de grabarlas de nuevo"
+        required: false
 
 permissions:
   contents: write
+  actions: read
 
 concurrency: enty-largos
 
@@ -36,7 +41,7 @@ jobs:
 
   voces:
     needs: elegir
-    if: needs.elegir.outputs.guion != ''
+    if: needs.elegir.outputs.guion != '' && !inputs.voces_de_run
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -74,6 +79,7 @@ jobs:
 
   montar:
     needs: [elegir, voces]
+    if: always() && needs.elegir.outputs.guion != '' && (needs.voces.result == 'success' || inputs.voces_de_run)
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -87,8 +93,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: voces-*
-          path: out/largos/${{ needs.elegir.outputs.slug }}/voces
+          path: descargas
           merge-multiple: true
+          run-id: ${{ inputs.voces_de_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Acomodar las voces
+        run: |
+          mkdir -p "out/largos/${{ needs.elegir.outputs.slug }}/voces"
+          find descargas -name 'parte_*.wav' -exec mv -t "out/largos/${{ needs.elegir.outputs.slug }}/voces/" {} +
       - name: Armar y programar en YouTube
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
