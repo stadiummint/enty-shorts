@@ -151,13 +151,13 @@ def facebook_reel(video: Path, text: str) -> str:
 
 def instagram_reel(video: Path, text: str) -> str:
     tok = _token()
-    cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media",
-                                data={"media_type": "REELS", "upload_type": "resumable", "caption": text,
+    cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
+                                data={"media_type": "REELS", "caption": text,
                                       "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
     with video.open("rb") as f:
-        _check(requests.post(f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
+        _check(requests.post(cont.get("uri") or f"{RUPLOAD}/ig-api-upload/{cid}",
                              headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
                              data=f, timeout=600), "ig subir")
     for _ in range(60):  # hasta ~10 min procesando
