@@ -1,0 +1,111 @@
+"""Paso 4: video vertical 1080x1920 con movimiento suave, voz ES dentro del MP4 y pista EN aparte."""
+import random
+import subprocess
+from pathlib import Path
+
+from . import config
+from .voice import duration
+
+
+def _run(args: list[str]) -> None:
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args], check=True)
+
+
+def scene_durations(voices: dict[str, list[Path]]) -> list[float]:
+    durs = [max(duration(es), duration(en)) + config.SCENE_PAD_S
+            for es, en in zip(voices["es"], voices["en"])]
+    durs[0] += 0.3   # pequeño respiro al inicio
+    durs[-1] += 0.8  # y al final
+    total = sum(durs)
+    if total > config.MAX_SECONDS:
+        raise ValueError(f"El cuento dura {total:.1f} s; el máximo es {config.MAX_SECONDS} s. Pide un guion más corto.")
+    return durs
+
+
+def _scene_clip(img: Path, secs: float, idx: int, out: Path) -> None:
+    frames = int(round(secs * config.FPS))
+    step = 0.10 / max(frames, 1)
+    if idx % 2 == 0:  # acercar
+        z = f"min(1.0+{step}*on,1.10)"
+    else:             # alejar
+        z = f"max(1.10-{step}*on,1.0)"
+    # Pequeño desplazamiento lateral alternado para que no se sienta estático.
+    drift = (-1 if idx % 4 in (1, 2) else 1) * 0.04
+    x = f"(iw-iw/zoom)/2+{drift}*iw*on/{frames}"
+    y = "(ih-ih/zoom)/2"
+    vf = (f"scale={config.WIDTH * 2}:{config.HEIGHT * 2},"
+          f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={config.WIDTH}x{config.HEIGHT}:fps={config.FPS},"
+          f"format=yuv420p")
+    _run(["-loop", "1", "-i", str(img), "-vf", vf, "-frames:v", str(frames),
+          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-an", str(out)])
+
+
+def _narration_track(parts: list[Path], durs: list[float], out: Path) -> None:
+    """Cada frase empieza al inicio de su escena y se rellena con silencio hasta su duración."""
+    args, filters = [], []
+    for i, (p, d) in enumerate(zip(parts, durs)):
+        args += ["-i", str(p)]
+        lead = 0.3 if i == 0 else 0.0
+        filters.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo,"
+                       f"adelay={int(lead * 1000)}:all=1,apad,atrim=0:{d:.3f}[a{i}]")
+    concat = "".join(f"[a{i}]" for i in range(len(parts)))
+    filters.append(f"{concat}concat=n={len(parts)}:v=0:a=1[out]")
+    _run([*args, "-filter_complex", ";".join(filters), "-map", "[out]", "-c:a", "pcm_s16le", str(out)])
+
+
+def _mix_music(narration: Path, total: float, out: Path, music: Path | None) -> None:
+    if music is None:
+        _run(["-i", str(narration), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", str(out)])
+        return
+    fade_start = max(total - 1.5, 0)
+    fc = (f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={config.MUSIC_VOLUME},"
+          f"atrim=0:{total:.3f},afade=t=in:d=0.8,afade=t=out:st={fade_start:.3f}:d=1.5[m];"
+          f"[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    _run(["-i", str(narration), "-stream_loop", "-1", "-i", str(music), "-filter_complex", fc,
+          "-map", "[out]", "-ar", "44100", str(out)])
+
+
+def pick_music() -> Path | None:
+    tracks = sorted(p for p in config.MUSIC_DIR.glob("*") if p.suffix.lower() in {".mp3", ".wav", ".m4a", ".ogg"})
+    return random.choice(tracks) if tracks else None
+
+
+def render(images: list[Path], voices: dict[str, list[Path]], work: Path, final_dir: Path, slug: str) -> dict:
+    durs = scene_durations(voices)
+    total = sum(durs)
+
+    clips = []
+    for i, (img, d) in enumerate(zip(images, durs)):
+        clip = work / f"clip_{i + 1:02d}.mp4"
+        _scene_clip(img, d, i, clip)
+        clips.append(clip)
+    listfile = work / "clips.txt"
+    listfile.write_text("".join(f"file '{c.name}'\n" for c in clips))
+    silent = work / "video_mudo.mp4"
+    _run(["-f", "concat", "-safe", "0", "-i", str(listfile), "-c", "copy", str(silent)])
+
+    music = pick_music()
+    mixes = {}
+    for lang in ("es", "en"):
+        narr = work / f"narracion_{lang}.wav"
+        _narration_track(voices[lang], durs, narr)
+        mix = work / f"mezcla_{lang}.wav"
+        _mix_music(narr, total, mix, music)
+        mixes[lang] = mix
+
+    final_dir.mkdir(parents=True, exist_ok=True)
+    video = final_dir / f"{slug}.mp4"
+    wm_w = int(config.WIDTH * 0.16)
+    fc = (f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.55[wm];"
+          f"[0:v][wm]overlay=W-w-40:H-h-260[v]")
+    _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]),
+          "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
+          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(config.FPS),
+          "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)])
+
+    # Pista en inglés para "Studio → Idiomas → Doblaje". Mismo largo que el video.
+    audio_en = final_dir / f"{slug}_audio_en.mp3"
+    _run(["-i", str(mixes["en"]), "-t", f"{total:.3f}", "-c:a", "libmp3lame", "-b:a", "256k", str(audio_en)])
+
+    return {"video": video, "audio_en": audio_en, "seconds": round(total, 1),
+            "music": music.name if music else None}

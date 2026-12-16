@@ -1,0 +1,93 @@
+"""Paso 5: entrega. "youtube" sube como privado y hecho para niños; "drive" deja todo en una carpeta."""
+import os
+from pathlib import Path
+
+from . import config
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
+          "https://www.googleapis.com/auth/youtube",
+          "https://www.googleapis.com/auth/drive.file"]
+
+
+def _creds():
+    from google.oauth2.credentials import Credentials
+
+    return Credentials(
+        token=None,
+        refresh_token=os.environ["GOOGLE_REFRESH_TOKEN"],
+        client_id=os.environ["GOOGLE_CLIENT_ID"],
+        client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
+        token_uri="https://oauth2.googleapis.com/token",
+        scopes=SCOPES,
+    )
+
+
+def texts(story: dict) -> dict:
+    desc_es = f"{story['description_es']}\n\n🌱 Enty · Cuentos y Stories: cuentos cortitos y originales para niños, en español e inglés.\n#Shorts #CuentosInfantiles #Enty"
+    desc_en = f"{story['description_en']}\n\n🌱 Enty · Cuentos y Stories: short original stories for kids, in Spanish and English.\n#Shorts #KidsStories #Enty"
+    return {"title_es": story["title_es"][:95], "title_en": story["title_en"][:95],
+            "description_es": desc_es, "description_en": desc_en}
+
+
+def notes_file(story: dict, result: dict, path: Path) -> Path:
+    t = texts(story)
+    path.write_text(
+        f"TÍTULO (ES): {t['title_es']}\nTITLE (EN): {t['title_en']}\n\n"
+        f"DESCRIPCIÓN (ES):\n{t['description_es']}\n\nDESCRIPTION (EN):\n{t['description_en']}\n\n"
+        f"Duración: {result['seconds']} s · Música: {result['music'] or 'sin música'}\n\n"
+        "AL APROBAR EN STUDIO:\n"
+        "1. Revisa el video (está en privado y marcado como hecho para niños).\n"
+        "2. Idiomas → Agregar idioma → Inglés → Doblaje: Agregar → sube el archivo _audio_en.mp3.\n"
+        "3. Cambia la visibilidad a Pública (o prográmala).\n\n"
+        "GUION:\n" + "\n".join(f"{i}. {s['narration_es']}\n   {s['narration_en']}"
+                                for i, s in enumerate(story["scenes"], 1)),
+        encoding="utf-8")
+    return path
+
+
+def upload_youtube(story: dict, video: Path) -> str:
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    t = texts(story)
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    body = {
+        "snippet": {
+            "title": t["title_es"],
+            "description": t["description_es"],
+            "tags": ["cuentos infantiles", "kids stories", "Enty", "cuentos para dormir", "bilingual"],
+            "categoryId": config.YOUTUBE_CATEGORY,
+            "defaultLanguage": "es",
+            "defaultAudioLanguage": "es",
+        },
+        "localizations": {"en": {"title": t["title_en"], "description": t["description_en"]}},
+        "status": {
+            "privacyStatus": "private",          # tú lo apruebas y lo haces público
+            "selfDeclaredMadeForKids": True,     # COPPA: hecho para niños
+            "embeddable": True,
+        },
+    }
+    req = yt.videos().insert(part="snippet,status,localizations", body=body,
+                             media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    return f"https://studio.youtube.com/video/{resp['id']}/edit"
+
+
+def upload_drive(story: dict, files: list[Path]) -> str:
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    if not config.DRIVE_FOLDER_ID:
+        raise RuntimeError("Falta ENTY_DRIVE_FOLDER_ID (id de la carpeta de Drive donde dejar los videos).")
+    drive = build("drive", "v3", credentials=_creds(), cache_discovery=False)
+    folder = drive.files().create(body={
+        "name": f"{story['slug']} · {story['title_es']}",
+        "mimeType": "application/vnd.google-apps.folder",
+        "parents": [config.DRIVE_FOLDER_ID],
+    }, fields="id,webViewLink").execute()
+    for f in files:
+        drive.files().create(body={"name": f.name, "parents": [folder["id"]]},
+                             media_body=MediaFileUpload(str(f), resumable=True), fields="id").execute()
+    return folder["webViewLink"]

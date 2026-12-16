@@ -1,0 +1,33 @@
+"""Configuración central del flujo de Enty. Todo se puede cambiar por variables de entorno."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+DATA = ROOT / "data"
+OUT = ROOT / "out"
+
+MASCOT_IMAGE = ASSETS / "enty-mascota.png"
+WATERMARK_IMAGE = ASSETS / "enty-marca-agua.png"
+MUSIC_DIR = ASSETS / "music"
+HISTORY_FILE = DATA / "historial.json"
+
+# Modelos y proveedores
+CLAUDE_MODEL = os.getenv("ENTY_CLAUDE_MODEL", "claude-opus-5-5")
+IMAGE_MODEL = os.getenv("ENTY_IMAGE_MODEL", "gemini-2.5-flash-image")
+TTS_PROVIDER = os.getenv("ENTY_TTS", "elevenlabs")  # elevenlabs | demo
+ELEVEN_MODEL = os.getenv("ENTY_ELEVEN_MODEL", "eleven_multilingual_v2")
+VOICE_ES = os.getenv("ENTY_VOICE_ES", "")  # id de voz de ElevenLabs para español
+VOICE_EN = os.getenv("ENTY_VOICE_EN", "")  # id de voz de ElevenLabs para inglés
+
+# Video
+WIDTH, HEIGHT, FPS = 1080, 1920, 30
+SCENES = int(os.getenv("ENTY_SCENES", "6"))
+SCENE_PAD_S = 0.6        # silencio después de cada frase
+MAX_SECONDS = 58         # los Shorts deben durar menos de 60 s para ir seguros
+MUSIC_VOLUME = 0.12
+
+# Entrega: "drive" (mientras YouTube audita la app) o "youtube" (subida directa como privado)
+DELIVERY = os.getenv("ENTY_DELIVERY", "drive")
+DRIVE_FOLDER_ID = os.getenv("ENTY_DRIVE_FOLDER_ID", "")
+YOUTUBE_CATEGORY = "1"  # Film & Animation
