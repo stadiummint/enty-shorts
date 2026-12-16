@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from . import config
-from .cast import DRAW, sprite
+from .cast import DRAW, TALK, sprite
 from .scene import BG_H, BG_W, GROUND_Y, background, prop
 
 FLYERS = {"lumi", "kiki", "nubi"}
@@ -17,11 +17,13 @@ FADE_S = 0.35
 
 
 def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, focus: bool,
-                ground_tops: list[tuple[float, float, float]] = ()):
+                ground_tops: list[tuple[float, float, float]] = (), talking: bool = False):
     name = ch.get("nombre", "enty").lower()
     if name not in DRAW:
         return
     expr = ch.get("expresion", "feliz")
+    if talking and expr != "triste":
+        expr = TALK
     action = ch.get("accion", "quieto")
     facing = ch.get("mirar", "derecha")
     h = int(BASE_HEIGHT[name] * SIZE.get(ch.get("tamano", "normal"), 1.0))
@@ -138,7 +140,8 @@ def _weather(canvas: Image.Image, kind: str, t: float, seed: int):
             d.ellipse((x - r * .5, y - r * .6, x - r * .1, y - r * .2), fill=(255, 255, 255, 200))
 
 
-def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | None) -> Image.Image:
+def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | None,
+                talking: bool = False) -> Image.Image:
     esc = spec.get("escenario", {})
     place, time, weather = esc.get("lugar", "jardin"), esc.get("hora", "dia"), esc.get("clima", "despejado")
     seed = 1000 + scene_idx * 17 + len(place)
@@ -152,7 +155,8 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
             hh = BASE_HEIGHT[n] * SIZE.get(c.get("tamano", "normal"), 1.0)
             ground_tops.append((float(c.get("x", 0.5)) * BG_W, GROUND_Y + 170 - hh, hh))
     for i, ch in enumerate(chars):
-        _char_layer(canvas, ch, t, dur, i, focus is not None and ch.get("nombre") == focus, ground_tops)
+        speaker = talking and ch.get("nombre") == spec.get("habla")
+        _char_layer(canvas, ch, t, dur, i, focus is not None and ch.get("nombre") == focus, ground_tops, speaker)
     _weather(canvas, weather, t, seed)
 
     # cámara: acercamiento lento alternado
@@ -165,7 +169,7 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     return canvas.convert("RGB").resize((config.WIDTH, config.HEIGHT), Image.BILINEAR, box=box)
 
 
-def render_scenes(story: dict, durs: list[float], out: Path) -> Path:
+def render_scenes(story: dict, durs: list[float], out: Path, mouths: list[list[bool]] | None = None) -> Path:
     fps = config.FPS
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -178,7 +182,8 @@ def render_scenes(story: dict, durs: list[float], out: Path) -> Path:
         frames = int(round(dur * fps))
         focus = spec.get("protagonista")
         for f in range(frames):
-            frame = scene_frame(spec, f / fps, dur, si, focus)
+            talk = bool(mouths and f < len(mouths[si]) and mouths[si][f])
+            frame = scene_frame(spec, f / fps, dur, si, focus, talk)
             if last is not None and f < fade_frames:
                 frame = Image.blend(last, frame, (f + 1) / (fade_frames + 1))
             proc.stdin.write(frame.tobytes())
@@ -187,4 +192,24 @@ def render_scenes(story: dict, durs: list[float], out: Path) -> Path:
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al codificar la animación")
+    return out
+
+
+def mouth_track(voice_file: Path, lead: float, frames: int, fps: int) -> list[bool]:
+    """Abre la boca cuando hay voz: volumen por cuadro, alternando para que se vea natural."""
+    import numpy as np
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(voice_file), "-ac", "1", "-ar", "8000",
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    pcm = np.frombuffer(raw, dtype=np.int16).astype(np.float32)
+    hop = 8000 // fps
+    n = len(pcm) // hop
+    rms = np.sqrt((pcm[: n * hop].reshape(n, hop) ** 2).mean(axis=1)) if n else np.zeros(0)
+    thr = max(rms.max() * 0.12, 250) if n else 1
+    offset = int(lead * fps)
+    out = []
+    for f in range(frames):
+        k = f - offset
+        on = 0 <= k < n and rms[k] > thr
+        out.append(bool(on and (f // 3) % 2 == 0))  # abre y cierra cada 3 cuadros
     return out

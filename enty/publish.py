@@ -22,8 +22,10 @@ def _creds():
 
 
 def texts(story: dict) -> dict:
-    desc_es = f"{story['description_es']}\n\n🌱 Enty · Cuentos y Stories: cuentos cortitos y originales para niños, en español e inglés.\n#Shorts #CuentosInfantiles #Enty"
-    desc_en = f"{story['description_en']}\n\n🌱 Enty · Cuentos y Stories: short original stories for kids, in Spanish and English.\n#Shorts #KidsStories #Enty"
+    desc_es = (f"{story['description_es']}\n\n🌱 Enty · Cuentos y Stories: un cuento nuevo y original cada día con Enty, Lumi, Nubi, Tito y Kiki. "
+               "¡Suscríbete para no perderte el próximo!\n\n#Shorts #CuentosInfantiles #CuentosParaNiños #CuentosCortos #Enty")
+    desc_en = (f"{story['description_en']}\n\n🌱 Enty · Stories: a brand-new original story every day with Enty, Lumi, Nubi, Tito and Kiki. "
+               "Subscribe so you don't miss the next one!\n\n#Shorts #KidsStories #BedtimeStories #StoriesForKids #Enty")
     return {"title_es": story["title_es"][:95], "title_en": story["title_en"][:95],
             "description_es": desc_es, "description_en": desc_en}
 
@@ -54,7 +56,8 @@ def upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> s
         "snippet": {
             "title": t["title_es"],
             "description": t["description_es"],
-            "tags": ["cuentos infantiles", "kids stories", "Enty", "cuentos para dormir", "bilingual"],
+            "tags": ["cuentos infantiles", "cuentos para niños", "cuentos cortos", "cuentos para dormir",
+                     "kids stories", "bedtime stories", "Enty", story.get("theme", ""), "animación infantil"],
             "categoryId": config.YOUTUBE_CATEGORY,
             "defaultLanguage": "es",
             "defaultAudioLanguage": "es",

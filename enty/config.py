@@ -27,7 +27,7 @@ WIDTH, HEIGHT, FPS = 1080, 1920, 30
 SCENES = int(os.getenv("ENTY_SCENES", "6"))
 SCENE_PAD_S = 0.6        # silencio después de cada frase
 MAX_SECONDS = 58         # los Shorts deben durar menos de 60 s para ir seguros
-MUSIC_VOLUME = 0.12
+MUSIC_VOLUME = 0.16
 
 # Entrega: "drive" (mientras YouTube audita la app) o "youtube" (subida directa como privado)
 DELIVERY = os.getenv("ENTY_DELIVERY", "drive")

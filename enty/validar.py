@@ -2,6 +2,7 @@
 import json
 import sys
 
+from .audio_gen import SFX
 from .cast import DRAW, EXPRESSIONS
 from .scene import PLACES, PROPS, TIMES, WEATHER
 from .story import load_history
@@ -22,14 +23,18 @@ def check(path: str, seen: set[str]) -> list[str]:
         if len(st.get(t, "")) > 60:
             errs.append(f"{t} pasa de 60 caracteres")
     scenes = st.get("scenes", [])
-    if len(scenes) != 6:
-        errs.append(f"tiene {len(scenes)} escenas; deben ser 6")
+    if len(scenes) not in (5, 6):
+        errs.append(f"tiene {len(scenes)} escenas; deben ser 5 o 6")
     words = 0
     for i, sc in enumerate(scenes, 1):
         n = len(sc.get("narration_es", "").split())
         words += n
-        if not 6 <= n <= 24:
-            errs.append(f"escena {i}: {n} palabras en español (usa 12-20)")
+        if not 5 <= n <= 18:
+            errs.append(f"escena {i}: {n} palabras en español (usa 8-14)")
+        if sc.get("sonido") and sc["sonido"] not in SFX:
+            errs.append(f"escena {i}: sonido «{sc['sonido']}» no existe")
+        if sc.get("habla") and sc["habla"] not in {c.get("nombre") for c in sc.get("personajes", [])}:
+            errs.append(f"escena {i}: «habla» debe ser un personaje de la escena")
         if not sc.get("narration_en"):
             errs.append(f"escena {i}: falta narration_en")
         esc = sc.get("escenario", {})
@@ -56,8 +61,8 @@ def check(path: str, seen: set[str]) -> list[str]:
         for o in sc.get("objetos", []):
             if o.get("nombre") not in PROPS:
                 errs.append(f"escena {i}: objeto «{o.get('nombre')}» no existe")
-    if not 60 <= words <= 120:
-        errs.append(f"el cuento tiene {words} palabras en español; apunta a 75-110 para durar 40-55 s")
+    if not 45 <= words <= 90:
+        errs.append(f"el cuento tiene {words} palabras en español; apunta a 55-80 (30-38 s)")
     return errs
 
 

@@ -24,9 +24,15 @@ Puedes mencionar animalitos o personajes extra en la narración, pero en pantall
 
 ## Reglas del cuento
 
+Meta del canal: crecer rápido en Shorts. En Shorts gana el video que se ve completo y se repite, así que cada cuento debe ser corto, con gancho inmediato y un final que invite a verlo otra vez.
+
 - Para niños de 3 a 7 años. Original de verdad: nada de cuentos clásicos, películas ni personajes existentes.
-- 6 escenas. Cada escena tiene 1 o 2 frases cortas, de 12 a 20 palabras en español. El total debe quedar entre 40 y 55 segundos.
-- Estructura: gancho en la primera frase, un problema pequeño, la ayuda de un amigo o una buena acción, y un final cálido con la moraleja implícita.
+- **5 o 6 escenas** de 8 a 14 palabras en español cada una. Total: **55 a 80 palabras** (unos 30-38 segundos).
+- **Gancho en el primer segundo:** la primera escena arranca en plena acción, con un sonido o una pregunta. Ejemplos: "¡Pum! Algo cayó del cielo justo encima de Enty." / "¿Qué pasa si una nube se pone a llorar?". Nunca empieces con "Había una vez" ni presentando al personaje.
+- **Problema claro en la escena 2**, solución con ayuda de un amigo o una buena acción, y moraleja implícita (no la expliques).
+- **Final que invita a repetir:** una sorpresa tierna, un chiste suave o una frase que conecta con el inicio.
+- Usa onomatopeyas y repeticiones divertidas (¡zum!, ¡plop!, ¡achís!); a los niños les encantan.
+- Al menos una escena con diálogo de un personaje, marcada con `habla`.
 - La versión en inglés es una adaptación natural, no literal, de largo parecido.
 - Sin texto en pantalla, sin marcas comerciales, sin miedo intenso ni burlas.
 - Los diálogos se escriben con raya en español (—¡Hola!) y con comillas en inglés.
@@ -52,7 +58,9 @@ Puedes mencionar animalitos o personajes extra en la narración, pero en pantall
       "personajes": [
         {"nombre": "enty", "x": 0.35, "expresion": "feliz", "accion": "saltar", "mirar": "derecha", "tamano": "normal"}
       ],
-      "objetos": [{"nombre": "manzana", "x": 0.7, "tamano": "normal", "lugar": "suelo"}]
+      "objetos": [{"nombre": "manzana", "x": 0.7, "tamano": "normal", "lugar": "suelo"}],
+      "sonido": "boing",
+      "habla": "enty"
     }
   ]
 }
@@ -70,5 +78,13 @@ Valores permitidos:
 - `x` va de 0.15 (izquierda) a 0.85 (derecha). Separa a los personajes al menos 0.25 entre sí.
 - Máximo 3 personajes por escena, salvo en la escena final, que puede tener hasta 5.
 - `protagonista` es quien está actuando en esa escena: se mueve un poco más.
+- `sonido` (opcional): efecto al inicio de la escena. Valores: boing, whoosh, brillo, pop, campanita, gota, zum, tambor. Ponlo en la escena 1 siempre (gancho) y donde haya un momento mágico o gracioso.
+- `habla` (opcional): nombre del personaje que dice el diálogo de esa escena; su boca se mueve al ritmo de la voz. Debe estar en `personajes`.
+
+## Títulos y descripciones (importan para que YouTube los recomiende)
+
+- `title_es`: corto (máx. 50 caracteres), con curiosidad y el nombre del personaje. Ej.: "¡Nubi no puede dejar de llover! 🌧️", "Kiki y la fresa más dulce 🍓". Un emoji al final que tenga que ver.
+- `title_en`: lo mismo en inglés natural.
+- Las descripciones empiezan con una pregunta para mamás y papás y mencionan el valor del cuento (paciencia, compartir…).
 
 Consejo visual: la expresión y la acción deben contar lo que dice la narración. Si alguien está triste, usa `triste`. Si algo sorprende, usa `sorpresa` y `saltar`. Si se celebra, usa `risa` y `bailar`.

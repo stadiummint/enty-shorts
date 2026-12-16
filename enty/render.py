@@ -53,16 +53,22 @@ def _narration_track(parts: list[Path], durs: list[float], out: Path) -> None:
     _run([*args, "-filter_complex", ";".join(filters), "-map", "[out]", "-c:a", "pcm_s16le", str(out)])
 
 
-def _mix_music(narration: Path, total: float, out: Path, music: Path | None) -> None:
-    if music is None:
-        _run(["-i", str(narration), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", str(out)])
-        return
-    fade_start = max(total - 1.5, 0)
-    fc = (f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={config.MUSIC_VOLUME},"
-          f"atrim=0:{total:.3f},afade=t=in:d=0.8,afade=t=out:st={fade_start:.3f}:d=1.5[m];"
-          f"[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
-    _run(["-i", str(narration), "-stream_loop", "-1", "-i", str(music), "-filter_complex", fc,
-          "-map", "[out]", "-ar", "44100", str(out)])
+def _mix_music(narration: Path, total: float, out: Path, music: Path | None, sfx: Path | None = None) -> None:
+    inputs = ["-i", str(narration)]
+    chains, labels = [], ["[0:a]"]
+    if music is not None:
+        fade_start = max(total - 1.5, 0)
+        inputs += ["-stream_loop", "-1", "-i", str(music)]
+        chains.append(f"[{len(labels)}:a]aresample=44100,aformat=channel_layouts=stereo,volume={config.MUSIC_VOLUME},"
+                      f"atrim=0:{total:.3f},afade=t=in:d=0.8,afade=t=out:st={fade_start:.3f}:d=1.5[m]")
+        labels.append("[m]")
+    if sfx is not None:
+        inputs += ["-i", str(sfx)]
+        chains.append(f"[{len(labels)}:a]aresample=44100,aformat=channel_layouts=stereo[s]")
+        labels.append("[s]")
+    chains.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:normalize=0,"
+                  f"loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    _run([*inputs, "-filter_complex", ";".join(chains), "-map", "[out]", "-ar", "44100", str(out)])
 
 
 def pick_music() -> Path | None:
@@ -76,11 +82,14 @@ def render(story: dict, images: list[Path] | None, voices: dict[str, list[Path]]
     total = sum(durs)
     silent = work / "video_mudo.mp4"
     if images is None:
-        from .animate import render_scenes
-        render_scenes(story, durs, silent)
+        from .animate import mouth_track, render_scenes
+        mouths = [mouth_track(v, 0.3 if i == 0 else 0.0, int(round(d * config.FPS)), config.FPS)
+                  if sc.get("habla") else []
+                  for i, (sc, v, d) in enumerate(zip(story["scenes"], voices["es"], durs))]
+        render_scenes(story, durs, silent, mouths)
     else:
         _ken_burns(images, durs, work, silent)
-    return _finish(silent, voices, durs, total, work, final_dir, slug)
+    return _finish(silent, voices, durs, total, work, final_dir, slug, story)
 
 
 def _ken_burns(images: list[Path], durs: list[float], work: Path, silent: Path) -> None:
@@ -95,14 +104,20 @@ def _ken_burns(images: list[Path], durs: list[float], work: Path, silent: Path) 
 
 
 def _finish(silent: Path, voices: dict[str, list[Path]], durs: list[float], total: float, work: Path,
-            final_dir: Path, slug: str) -> dict:
+            final_dir: Path, slug: str, story: dict | None = None) -> dict:
+    from . import audio_gen
+
     music = pick_music()
+    if music is None:  # sin pistas propias: melodía original generada para este video
+        calm = bool(story) and story["scenes"][-1].get("escenario", {}).get("hora") == "noche"
+        music = audio_gen.music(slug, total + 1, work / "musica.wav", calm=calm)
+    sfx = audio_gen.sfx_track(story, durs, work / "efectos.wav") if story else None
     mixes = {}
     for lang in ("es", "en"):
         narr = work / f"narracion_{lang}.wav"
         _narration_track(voices[lang], durs, narr)
         mix = work / f"mezcla_{lang}.wav"
-        _mix_music(narr, total, mix, music)
+        _mix_music(narr, total, mix, music, sfx)
         mixes[lang] = mix
 
     final_dir.mkdir(parents=True, exist_ok=True)

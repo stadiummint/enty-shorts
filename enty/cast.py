@@ -12,6 +12,7 @@ INK = "#1F2A44"
 CHEEK = "#FF8FA3"
 MOUTH = "#FF6B6B"
 EXPRESSIONS = ("feliz", "triste", "sorpresa", "risa")
+TALK = "hablar"  # boca abierta para el lip sync (uso interno)
 
 CAST = {
     "enty": {"es": "Enty, un brotecito turquesa, curioso, amable y valiente",
@@ -46,6 +47,10 @@ def _mouth(cx, cy, w, expr, sw=8):
     if expr == "triste":
         return (f'<path d="M{cx - h * 0.8} {cy + 10} Q{cx} {cy - 12} {cx + h * 0.8} {cy + 10}" '
                 f'stroke="{INK}" stroke-width="{sw}" fill="none" stroke-linecap="round"/>')
+    if expr == "hablar":
+        return (f'<path d="M{cx - h * 0.75} {cy} Q{cx} {cy - 6} {cx + h * 0.75} {cy} Q{cx + h * 0.6} {cy + w * 0.55} {cx} {cy + w * 0.55} '
+                f'Q{cx - h * 0.6} {cy + w * 0.55} {cx - h * 0.75} {cy}Z" fill="{MOUTH}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"/>'
+                f'<ellipse cx="{cx}" cy="{cy + w * 0.38}" rx="{w * 0.18}" ry="{w * 0.1}" fill="#FF9AA8"/>')
     if expr == "sorpresa":
         return f'<ellipse cx="{cx}" cy="{cy + 6}" rx="{w * 0.16}" ry="{w * 0.22}" fill="{MOUTH}" stroke="{INK}" stroke-width="{sw}"/>'
     if expr == "risa":
@@ -184,7 +189,7 @@ DRAW = {"enty": enty, "lumi": lumi, "nubi": nubi, "tito": tito, "kiki": kiki}
 def sprite(name: str, expr: str = "feliz", closed: bool = False, height: int = 420) -> Image.Image:
     import cairosvg
 
-    if expr not in EXPRESSIONS:
+    if expr not in EXPRESSIONS and expr != TALK:
         expr = "feliz"
     svg = DRAW[name](expr, closed)
     png = cairosvg.svg2png(bytestring=svg.encode(), output_height=height)
