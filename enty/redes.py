@@ -152,8 +152,8 @@ def facebook_reel(video: Path, text: str) -> str:
 def instagram_reel(video: Path, text: str) -> str:
     tok = _token()
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
-                                data={"media_type": "REELS", "caption": text,
-                                      "share_to_feed": "true", "access_token": tok}, timeout=60), "ig contenedor")
+                                data={"media_type": "REELS", "caption": text, "access_token": tok},
+                                timeout=60), "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
     _check(requests.post(cont.get("uri") or f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
