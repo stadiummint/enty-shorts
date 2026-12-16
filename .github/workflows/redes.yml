@@ -4,6 +4,7 @@ name: Copiar a Facebook e Instagram
 # el Short que tiene ese horario (el mismo en que YouTube lo hace público).
 on:
   schedule:
+    - cron: "*/15 * * * *"  # cada 15 min revisa si ya toca publicar algo (el reloj de GitHub a veces se salta corridas)
     - cron: "1 17 * * *"    # 11:00 Ciudad de México
     - cron: "2 18 * * *"    # 12:00, el video largo
     - cron: "1 21 * * *"    # 15:00
