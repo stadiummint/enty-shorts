@@ -1,0 +1,239 @@
+{
+  "slug": "el-barquito-de-tito",
+  "theme": "incluir a todos",
+  "setting": "el estanque",
+  "moral_es": "con un poco de ingenio, todos pueden jugar",
+  "title_es": "¡Tito no puede saltar en el estanque! 🍃",
+  "title_en": "Tito Can't Hop Across the Pond! 🍃",
+  "description_es": "¿Tu peque nota cuando un amigo se queda fuera del juego? Enty inventa una forma para que Tito, el caracol más lento, juegue con todos. Un cuento corto sobre incluir a los demás.",
+  "description_en": "Does your little one notice when a friend is left out? Enty finds a clever way for Tito, the slowest snail, to join the fun. A short story about including everyone.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing, boing! Enty y Kiki saltan de piedra en piedra en el estanque.",
+      "narration_en": "Boing, boing! Enty and Kiki hop from stone to stone across the pond.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.3,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Pero Tito los mira desde la orilla, solito y con carita triste.",
+      "narration_en": "But Tito watches from the shore, all alone, with a sad little face.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Soy muy lento para saltar —suspira Tito—. Mejor me quedo aquí.",
+      "narration_en": "\"I'm too slow to hop,\" sighs Tito. \"I'll just stay here.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty piensa y piensa… ¡Pop! Pone una hoja grandota sobre el agua.",
+      "narration_en": "Enty thinks and thinks… Pop! A giant leaf goes onto the water.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.55,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Tito sube a la hoja y flota despacito, como un barquito feliz.",
+      "narration_en": "Tito climbs aboard and floats along slowly, like a happy little boat.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Ahora todos quieren subirse al barquito de Tito. ¡Plop, plop, plop!",
+      "narration_en": "Now everyone wants a ride on Tito's little boat. Plop, plop, plop!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

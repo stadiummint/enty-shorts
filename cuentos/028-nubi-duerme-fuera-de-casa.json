@@ -1,0 +1,217 @@
+{
+  "slug": "nubi-duerme-fuera-de-casa",
+  "theme": "dormir fuera de casa",
+  "setting": "la playa de noche",
+  "moral_es": "aunque estés lejos de casa, los amigos te acompañan",
+  "title_es": "¿Dónde está la camita de Nubi? 🌙",
+  "title_en": "Where Is Nubi's Little Bed? 🌙",
+  "description_es": "¿Tu peque va a dormir por primera vez fuera de casa? Nubi descubre que la misma estrellita y sus amigos la acompañan en la playa. Un cuento tranquilo para antes de dormir.",
+  "description_en": "Is your little one sleeping away from home for the first time? Nubi finds that the same little star and her friends are right there with her at the beach. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "—¿Dónde está mi camita? —pregunta Nubi en la playa oscura.",
+      "narration_en": "\"Where's my little bed?\" Nubi asks on the dark, quiet beach.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Es su primera noche lejos de casa. Plip, plip, caen gotitas.",
+      "narration_en": "It's her first night away from home. Drip, drip, fall tiny tears of rain.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Mira arriba —susurra Lumi—. Es la misma estrellita de tu jardín.",
+      "narration_en": "\"Look up,\" Lumi whispers. \"It's the same little star from your garden.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi ve la estrellita brillar y sonríe. ¡Ahí está, como en casa!",
+      "narration_en": "Nubi sees the little star twinkle and smiles. There it is, just like home!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "Tito le presta una concha suave y las olas cantan: shhh, shhh.",
+      "narration_en": "Tito lends her a soft shell, and the waves sing: shh, shh.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Encontré mi camita! —bosteza Nubi, acurrucada entre sus amigos. Shhh…",
+      "narration_en": "\"I found my little bed!\" Nubi yawns, snuggled up with her friends. Shh…",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "estrella",
+          "x": 0.35,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "nubi"
+    }
+  ]
+}

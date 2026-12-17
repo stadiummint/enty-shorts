@@ -1,0 +1,238 @@
+{
+  "slug": "kiki-respira-hondo",
+  "theme": "calmar el enojo",
+  "setting": "el huerto al atardecer",
+  "moral_es": "respirar hondo nos ayuda a calmarnos",
+  "title_es": "¡Kiki se enoja con su torre! 🍓",
+  "title_en": "Kiki Gets Mad at Her Tower! 🍓",
+  "description_es": "¿Tu peque se frustra cuando algo no le sale? Tito le enseña a Kiki un truco para calmarse: oler la flor y soplar la vela. Un cuento corto sobre manejar el enojo.",
+  "description_en": "Does your little one get frustrated when things go wrong? Tito teaches Kiki a calming trick: smell the flower, blow out the candle. A short story about handling big feelings.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum! La torre de piedritas de Kiki se cae otra vez.",
+      "narration_en": "Crash! Kiki's little stone tower tumbles down again.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.72,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Kiki se enoja tanto que sus alitas zumban: ¡bzzz, bzzz, bzzz!",
+      "narration_en": "Kiki gets so mad her wings go buzz, buzz, buzz!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.65,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—Huele la flor y sopla la vela —le dice Tito con calma.",
+      "narration_en": "\"Smell the flower, then blow out the candle,\" Tito says calmly.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki huele… mmm. Kiki sopla… fuuu. Sus alitas se quedan quietitas.",
+      "narration_en": "Kiki sniffs… mmm. Kiki blows… whoo. Her wings grow still and calm.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Pone una piedrita, luego otra, despacito, despacito… ¡la torre aguanta!",
+      "narration_en": "One stone, then another, slowly, slowly… and the tower stands!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Kiki corona la torre con una fresa… ¡y Tito se la come! ¡Ñam!",
+      "narration_en": "Kiki tops the tower with a strawberry… and Tito gobbles it up! Yum!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    }
+  ]
+}
