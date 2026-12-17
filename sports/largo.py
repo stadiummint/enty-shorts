@@ -429,17 +429,18 @@ def muestra(ep: dict, out: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(prog="sports.largo")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("siguiente")
+    sg = sub.add_parser("siguiente"); sg.add_argument("--slug", help="este guion aunque ya se haya subido (para rehacerlo)")
     v = sub.add_parser("voces"); v.add_argument("guion"); v.add_argument("--parte", type=int, default=0)
     v.add_argument("--de", type=int, default=1); v.add_argument("--demo", action="store_true")
     m = sub.add_parser("montar"); m.add_argument("guion"); m.add_argument("--publicar", action="store_true")
     m.add_argument("--demo", action="store_true"); m.add_argument("--limite", type=int)
+    m.add_argument("--rehacer", action="store_true", help="si ya estaba subido, sube la versión nueva y deja la vieja en privado")
     s = sub.add_parser("muestra"); s.add_argument("guion"); s.add_argument("--salida", default="/tmp/muestra_largo_sports.png")
     val = sub.add_parser("validar"); val.add_argument("guiones", nargs="*")
     a = ap.parse_args()
 
     if a.cmd == "siguiente":
-        p = siguiente()
+        p = next((x for x in sorted(LARGOS.glob("*.json")) if load(x).get("slug") == a.slug), None) if a.slug else siguiente()
         rel = p.relative_to(C.ROOT) if p else ""
         slug = load(p)["slug"] if p else ""
         print(rel, slug)
@@ -481,8 +482,11 @@ def main() -> None:
             print("   ⚠ Dura menos de 8 minutos: YouTube no le pondrá anuncios a la mitad.")
         if a.publicar and os.getenv("SPORTS_GOOGLE_REFRESH_TOKEN"):
             hist = load_history()
-            if any(h["slug"] == ep["slug"] for h in hist):
-                print("   Ya estaba subido; no lo vuelvo a subir.")
+            prev = next((h for h in hist if h["slug"] == ep["slug"]), None)
+            if prev and a.rehacer:
+                return reemplazar(ep, res, hist, prev)
+            if prev:
+                print("   Ya estaba subido; no lo vuelvo a subir (usa --rehacer para reemplazarlo).")
                 return
             when = next_slot({h.get("publicar_en") for h in hist})
             vid = upload(ep, res, when)
@@ -491,6 +495,30 @@ def main() -> None:
                          "youtube_id": vid, "publicar_en": when, "segundos": res["seconds"],
                          "description_es": ep["description_es"], "largo": True})
             save_history(hist)
+
+
+def reemplazar(ep: dict, res: dict, hist: list[dict], prev: dict) -> None:
+    """Sube la versión corregida a la misma hora (si todavía no pasa) y deja la anterior en privado."""
+    from datetime import timezone
+
+    from googleapiclient.discovery import build
+
+    from .publicar import _creds
+
+    now = datetime.now(timezone.utc)
+    soon = (now + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    limite = (now + timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    when = prev["publicar_en"] if prev.get("publicar_en", "") > limite else soon
+    vid = upload(ep, res, when)
+    old = prev.get("youtube_id")
+    if old:
+        yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+        yt.videos().update(part="status", body={"id": old, "status": {
+            "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+        prev.setdefault("youtube_viejos", []).append(old)
+    prev.update({"youtube_id": vid, "publicar_en": when, "segundos": res["seconds"]})
+    save_history(hist)
+    print(f"   Reemplazado: nuevo https://studio.youtube.com/video/{vid}/edit ({when} UTC); el anterior ({old}) quedó privado")
 
 
 if __name__ == "__main__":

@@ -35,6 +35,15 @@
         "contar": true
       },
       "sonido": "publico"
+    },
+    {
+      "narration_es": "Quédate hasta el final, porque el último dato es un récord olímpico que quizá nadie vuelva a romper en muchísimos años.",
+      "narration_en": "Stay until the end, because the last fact is an Olympic record that nobody may break for a very long time.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
     }
   ],
   "datos": [
@@ -45,7 +54,8 @@
       "fuentes": [
         "https://www.olympics.com/ioc/news/snapped-reflections-and-revelations-on-comaneci-s-perfect-10",
         "https://en.wikipedia.org/wiki/Perfect_10_(gymnastics)",
-        "https://www.history.com/this-day-in-history/July-18/nadia-comaneci-first-perfect-10-gymnastics-montreal-olympics"
+        "https://www.history.com/this-day-in-history/July-18/nadia-comaneci-first-perfect-10-gymnastics-montreal-olympics",
+        "https://en.wikipedia.org/wiki/Code_of_Points_(gymnastics)"
       ],
       "scenes": [
         {
@@ -115,6 +125,18 @@
             "objeto": "medalla"
           },
           "sonido": "campana"
+        },
+        {
+          "narration_es": "Hoy la gimnasia ya no tiene el diez perfecto: desde dos mil seis las calificaciones suman dificultad y ejecución, y pueden pasar de diez puntos.",
+          "narration_en": "Today gymnastics no longer has the perfect ten: since two thousand six, scores add difficulty and execution, and can go above ten points.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1976",
+              "2006"
+            ]
+          },
+          "sonido": "whoosh"
         }
       ]
     },
@@ -203,6 +225,17 @@
             "contar": false
           },
           "sonido": "campana"
+        },
+        {
+          "narration_es": "Bolt mide un metro con noventa y cinco. Gracias a sus piernas tan largas, daba menos zancadas que casi todos sus rivales en los cien metros.",
+          "narration_en": "Bolt is one meter ninety-five tall. Thanks to his very long legs, he took fewer strides than almost all his rivals over one hundred meters.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1.95",
+            "unidad": "m",
+            "contar": false
+          },
+          "sonido": "golpe"
         }
       ]
     },
@@ -265,6 +298,15 @@
             "contar": false
           },
           "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El palo de golf que usó en la Luna hoy se puede ver en el museo de la Asociación de Golf de Estados Unidos.",
+          "narration_en": "The golf club he used on the Moon can be seen today at the United States Golf Association museum.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
         },
         {
           "narration_es": "Aun así, es el único golpe de golf hecho en otro mundo. ¡Esas pelotas siguen allá arriba!",
@@ -357,6 +399,15 @@
             "goles_local": "4",
             "goles_visitante": "2",
             "extra": "1930"
+          },
+          "sonido": "campana"
+        },
+        {
+          "narration_es": "El trofeo de ese Mundial se llamaba Copa Jules Rimet, en honor al presidente de la FIFA que impulsó el torneo.",
+          "narration_en": "That World Cup's trophy was called the Jules Rimet Cup, named after the FIFA president who pushed for the tournament.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
           },
           "sonido": "campana"
         }
@@ -454,6 +505,16 @@
             "objeto": "trofeo"
           },
           "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuando por fin se jugó la última entrada, en junio, llegaron miles de aficionados y periodistas de todo el país para verla.",
+          "narration_en": "When the final inning was finally played, in June, thousands of fans and reporters from all over the country came to watch.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1981",
+            "unidad": "USA"
+          },
+          "sonido": "publico"
         }
       ]
     },
@@ -464,7 +525,8 @@
       "fuentes": [
         "https://en.wikipedia.org/wiki/Hockey_puck",
         "https://thehockeynews.com/news/frozen-pucks-key-to-better-games",
-        "https://www.nhl.com/news/professor-of-the-puck/c-308491498"
+        "https://www.nhl.com/news/professor-of-the-puck/c-308491498",
+        "https://www.guinnessworldrecords.com/world-records/fastest-ice-hockey-shot-in-nhl"
       ],
       "scenes": [
         {
@@ -514,6 +576,25 @@
             "objeto": "silbato"
           },
           "sonido": "silbato"
+        },
+        {
+          "narration_es": "Y ojo: en un tiro muy fuerte, el puck puede volar a más de ciento sesenta kilómetros por hora.",
+          "narration_en": "And watch out: on a very hard shot, the puck can fly at more than one hundred sixty kilometers per hour.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "160",
+            "unidad": "km/h"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "¡Eso es más rápido que un coche en la carretera! Por eso los porteros usan tanta protección.",
+          "narration_en": "That's faster than a car on the highway! That's why goalies wear so much protection.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
         }
       ]
     },
@@ -524,7 +605,8 @@
       "fuentes": [
         "https://en.wikipedia.org/wiki/Tennis_ball",
         "https://www.nbcnewyork.com/news/sports/tennis/why-tennis-balls-are-yellow/5561395/",
-        "https://abcnews.go.com/Sports/wireStory/david-attenboroughs-colorful-impact-wimbledon-tennis-yellow-balls-111612287"
+        "https://abcnews.go.com/Sports/wireStory/david-attenboroughs-colorful-impact-wimbledon-tennis-yellow-balls-111612287",
+        "https://www.countrylife.co.uk/out-and-about/youve-got-to-have-a-lot-of-balls-wimbledon-by-numbers"
       ],
       "scenes": [
         {
@@ -577,6 +659,16 @@
           "sonido": "golpe"
         },
         {
+          "narration_es": "En cada edición de Wimbledon se usan más de cincuenta mil pelotas. ¡Imagínate cuántas cajas hacen falta!",
+          "narration_en": "Every edition of Wimbledon uses more than fifty thousand balls. Imagine how many boxes that takes!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "50000",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
           "narration_es": "Hoy casi todas las pelotas son amarillo fosforescente. ¿Tú las ves verdes o amarillas?",
           "narration_en": "Today almost every ball is bright fluorescent yellow. Do you see them as green or yellow?",
           "visual": {
@@ -594,7 +686,8 @@
       "fuentes": [
         "https://en.wikipedia.org/wiki/1903_Tour_de_France",
         "https://www.historytoday.com/archive/months-past/first-tour-de-france",
-        "https://www.history.com/articles/the-birth-of-the-tour-de-france"
+        "https://www.history.com/articles/the-birth-of-the-tour-de-france",
+        "https://www.smithsonianmag.com/history/original-tour-de-france-yellow-jersey-was-made-wool-180972664/"
       ],
       "scenes": [
         {
@@ -667,6 +760,16 @@
             ]
           },
           "sonido": "campana"
+        },
+        {
+          "narration_es": "Al líder de la carrera se le da el famoso maillot amarillo, que se usó por primera vez en mil novecientos diecinueve.",
+          "narration_en": "The race leader wears the famous yellow jersey, which was used for the first time in nineteen nineteen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1919",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
         }
       ]
     },
@@ -739,6 +842,19 @@
             ]
           },
           "sonido": "publico"
+        },
+        {
+          "narration_es": "Del voleibol nació el voleibol de playa, que también es deporte olímpico desde Atlanta, en mil novecientos noventa y seis.",
+          "narration_en": "Volleyball gave birth to beach volleyball, which has also been an Olympic sport since Atlanta, in nineteen ninety-six.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1895",
+              "1964",
+              "1996"
+            ]
+          },
+          "sonido": "publico"
         }
       ]
     },
@@ -749,7 +865,8 @@
       "fuentes": [
         "https://olympics.com/en/news/michael-phelps-olympic-medals-record-how-many-gold-swimmer-world-record",
         "https://www.olympedia.org/athletes/93860",
-        "https://www.guinnessworldrecords.com/world-records/63395-most-medals-won-at-the-olympics-for-swimming-male"
+        "https://www.guinnessworldrecords.com/world-records/63395-most-medals-won-at-the-olympics-for-swimming-male",
+        "https://www.nbcsports.com/olympics/news/michael-phelps-milorad-cavic-beijing-2008"
       ],
       "scenes": [
         {
@@ -826,6 +943,18 @@
             ]
           },
           "sonido": "campana"
+        },
+        {
+          "narration_es": "En Pekín ganó los cien metros mariposa por solo una centésima de segundo. ¡Eso es mucho menos que un parpadeo!",
+          "narration_en": "In Beijing he won the one hundred meter butterfly by just one hundredth of a second. That's much less than a blink!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "0.01",
+            "unidad": "s",
+            "objeto": "cronometro",
+            "contar": false
+          },
+          "sonido": "redoble"
         }
       ]
     }
@@ -841,6 +970,16 @@
         "contar": false
       },
       "sonido": "publico"
+    },
+    {
+      "narration_es": "Yo me quedo con el de Nadia: un diez tan perfecto que ni el marcador estaba listo para mostrarlo. ¿Y tú, cuál elegirías?",
+      "narration_en": "My favorite is Nadia's: a ten so perfect that not even the scoreboard was ready to show it. Which one would you pick?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1.00",
+        "contar": false
+      },
+      "sonido": "punto"
     },
     {
       "narration_es": "Si aprendiste algo nuevo, suscríbete a Enty Sports. Aquí cada día hay una historia del deporte. ¡Nos vemos!",

@@ -10,6 +10,10 @@ on:
     branches: [main]
     paths: ["largos-sports/**.json"]
   workflow_dispatch:
+    inputs:
+      rehacer:
+        description: "Volver a hacer este video (slug) y reemplazar el que ya está en YouTube"
+        required: false
 
 permissions:
   contents: write
@@ -29,7 +33,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow numpy
       - id: sig
-        run: python -m sports.largo siguiente
+        run: python -m sports.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
       - name: Revisar el guion
         if: steps.sig.outputs.guion != ''
         run: python -m sports.largo validar "${{ steps.sig.outputs.guion }}" || true
@@ -102,7 +106,7 @@ jobs:
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
-        run: python -m sports.largo montar "${{ needs.elegir.outputs.guion }}" --publicar
+        run: python -m sports.largo montar "${{ needs.elegir.outputs.guion }}" --publicar ${{ inputs.rehacer && '--rehacer' || '' }}
       - name: Guardar historial
         if: always()
         run: |
