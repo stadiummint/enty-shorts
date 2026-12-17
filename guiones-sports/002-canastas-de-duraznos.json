@@ -1,0 +1,54 @@
+{
+  "slug": "canastas-de-duraznos",
+  "deporte": "basquet",
+  "tema": "orígenes",
+  "title_es": "El primer partido de básquet terminó 1 a 0 🏀",
+  "title_en": "The first basketball game ended 1 to 0 🏀",
+  "description_es": "El 21 de diciembre de 1891, en Springfield, se jugó el primer partido de básquetbol: nueve contra nueve, con un balón de fútbol y dos canastas de duraznos. Terminó 1 a 0.",
+  "description_en": "On December 21, 1891, in Springfield, the first basketball game was played: nine against nine, with a soccer ball and two peach baskets. It ended 1 to 0.",
+  "hashtags": ["Basquetbol", "Basketball", "Historia"],
+  "fuentes": [
+    "https://www.fiba.basketball/en/news/basketballs-first-game-was-125-years-ago-today",
+    "https://en.wikipedia.org/wiki/History_of_basketball",
+    "https://www.history.com/this-day-in-history/december-21/basketball-invention-james-naismith"
+  ],
+  "verificado": "2026-12-17: primer partido 21-dic-1891 en el YMCA de Springfield, 9 contra 9, balón de fútbol, canastas de duraznos cerradas (se sacaba el balón con escalera), marcador 1-0; aros metálicos y redes hacia 1906.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes cuánto quedó el primer partido de básquetbol de la historia? ¡Uno a cero!",
+      "narration_en": "Do you know the score of the very first basketball game? One to zero!",
+      "visual": {"tipo": "marcador", "local": "A", "visitante": "B", "goles_local": "1", "goles_visitante": "0", "extra": "1891"},
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue el veintiuno de diciembre de mil ochocientos noventa y uno, en Springfield, Estados Unidos.",
+      "narration_en": "It was December twenty-first, eighteen ninety-one, in Springfield, in the United States.",
+      "visual": {"tipo": "numero", "valor": "1891", "unidad": "USA"},
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Jugaron nueve contra nueve, ¡y con un balón de fútbol!",
+      "narration_en": "They played nine against nine, and with a soccer ball!",
+      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "1891", "valor": "9"}, {"etiqueta": "NBA", "valor": "5"}]},
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Las canastas eran cestas de duraznos con fondo. Cada vez que alguien anotaba, ¡había que subir por el balón con una escalera!",
+      "narration_en": "The hoops were peach baskets with bottoms. Every time someone scored, they needed a ladder to get the ball back!",
+      "visual": {"tipo": "icono", "objeto": "balon"},
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Años después llegaron los aros de metal y las redes abiertas.",
+      "narration_en": "Years later came metal rims and open nets.",
+      "visual": {"tipo": "linea_tiempo", "anios": ["1891", "1906"]},
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¿Te imaginas jugar así? Cuéntame en los comentarios.",
+      "narration_en": "Can you imagine playing like that? Tell me in the comments.",
+      "visual": {"tipo": "cierre"},
+      "sonido": "campana"
+    }
+  ]
+}

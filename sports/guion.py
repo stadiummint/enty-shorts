@@ -61,6 +61,15 @@ def check(g: dict, seen: set[str] | None = None) -> list[str]:
     words = sum(len(sc.get("narration_es", "").split()) for sc in scenes)
     if not 55 <= words <= 115:
         errs.append(f"la narración en español tiene {words} palabras; deben ser de 55 a 115")
+    errs += check_scenes(scenes)
+    if scenes and scenes[0].get("visual", {}).get("tipo") not in ("pregunta", "numero", "marcador", "icono"):
+        errs.append("la escena 1 debe ser un gancho: pregunta, numero, marcador o icono")
+    return errs
+
+
+def check_scenes(scenes: list[dict], prefix: str = "escena") -> list[str]:
+    """Revisa cada escena (narración, visual, textos en pantalla). La usan los Shorts y los videos largos."""
+    errs = []
     for i, sc in enumerate(scenes, 1):
         for k in ("narration_es", "narration_en", "visual"):
             if not sc.get(k):
@@ -90,9 +99,7 @@ def check(g: dict, seen: set[str] | None = None) -> list[str]:
             errs.append(f"escena {i}: la comparación necesita 2 o 3 items")
         if v.get("tipo") == "linea_tiempo" and not 2 <= len(v.get("anios", [])) <= 4:
             errs.append(f"escena {i}: la línea de tiempo necesita de 2 a 4 años")
-    if scenes and scenes[0].get("visual", {}).get("tipo") not in ("pregunta", "numero", "marcador", "icono"):
-        errs.append("la escena 1 debe ser un gancho: pregunta, numero, marcador o icono")
-    return errs
+    return [e.replace("escena ", f"{prefix} ", 1) if prefix != "escena" else e for e in errs]
 
 
 def load(path: str) -> dict:
