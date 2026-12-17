@@ -36,7 +36,7 @@ RED = (0.75, 0.04, 0.04)
 
 BALON = {"futbol": "futbol", "general": "futbol", "basquet": "basquet", "tenis": "tenis", "beisbol": "beisbol",
          "voleibol": "voleibol", "americano": "americano", "golf": "golf", "hockey": "hockey",
-         "atletismo": "futbol", "natacion": "voleibol", "ciclismo": "futbol"}
+         "atletismo": "medalla", "natacion": "medalla", "ciclismo": "medalla"}
 
 
 # ---------------------------------------------------------------- utilidades de Blender
@@ -185,6 +185,11 @@ def balon(deporte: str, pos, radio=0.6, nombre="balon"):
         o.scale = (1.0, 0.62, 0.62)
         o.data.materials.append(material("americano", (0.35, 0.12, 0.04), 0.6))
         forma = "CONVEX_HULL"
+    elif tipo == "medalla":
+        bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=radio * 0.18, location=pos, vertices=48)
+        o = bpy.context.object
+        o.data.materials.append(material("oro_medalla", (1.0, 0.62, 0.1), 0.22, 1.0))
+        forma = "CYLINDER"
     elif tipo == "hockey":
         bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=radio * 0.6, location=pos, vertices=48)
         o = bpy.context.object
