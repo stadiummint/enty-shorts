@@ -291,7 +291,11 @@ def porteria(pos, ancho=7.0, alto=2.6):
 
 # ---------------------------------------------------------------- escenario
 
-def escenario(deporte: str, campo_png: Path | None, vertical: bool):
+LUCES = [((1, 0.95, 0.85), (0.8, 0.9, 1)), ((1, 0.75, 0.5), (0.5, 0.6, 1)), ((0.85, 0.7, 1), (0.4, 1, 0.9)),
+         ((1, 0.6, 0.45), (1, 0.85, 0.4))]
+
+
+def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0):
     sc = bpy.context.scene
     sc.rigidbody_world is None and bpy.ops.rigidbody.world_add()
     sc.rigidbody_world.substeps_per_frame = 20
@@ -319,7 +323,8 @@ def escenario(deporte: str, campo_png: Path | None, vertical: bool):
     # luces de estadio
     w = bpy.data.worlds.new("mundo"); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*NAVY, 1); bg.inputs[1].default_value = 0.6
-    for x, z, e, col in ((-8, 12, 2500, (1, 0.95, 0.85)), (9, 10, 1600, (0.8, 0.9, 1)), (0, -6, 500, (1, 1, 1))):
+    c1, c2 = LUCES[idx % len(LUCES)]
+    for x, z, e, col in ((-8, 12, 2500, c1), (9, 10, 1600, c2), (0, -6, 500, (1, 1, 1))):
         bpy.ops.object.light_add(type="AREA", location=(x, -8, z))
         l = bpy.context.object; l.data.energy = e; l.data.size = 6; l.data.color = col
         l.rotation_euler = (Vector((0, 0, 1.5)) - l.location).to_track_quat("-Z", "Y").to_euler()
@@ -342,7 +347,14 @@ def mirar(cam, objetivo):
 def movimiento_camara(cam, frames: int, idx: int):
     """Cámara viva: arranca un poco más lejos y se acerca girando lentamente alrededor de la acción."""
     lado = 1 if idx % 2 else -1
-    for f, (dist, ang, alt) in ((1, (15.0, -0.16 * lado, 5.4)), (frames, (12.0, 0.14 * lado, 4.0))):
+    tomas = [  # (inicio, final) como (distancia, ángulo, altura): cada escena con otra toma
+        ((15.0, -0.16 * lado, 5.4), (12.0, 0.14 * lado, 4.0)),   # de frente, acercándose
+        ((12.5, 0.55 * lado, 1.6), (11.5, 0.25 * lado, 2.2)),    # desde abajo, heroica
+        ((14.0, -0.5 * lado, 10.0), (12.5, 0.1 * lado, 7.0)),    # desde arriba, girando
+        ((13.0, 0.7 * lado, 4.0), (12.0, -0.2 * lado, 3.4)),     # paneo lateral grande
+    ]
+    a, b = tomas[idx % len(tomas)]
+    for f, (dist, ang, alt) in ((1, a), (frames, b)):
         cam.location = (math.sin(ang) * dist, -math.cos(ang) * dist, alt)
         mirar(cam, OBJETIVO)
         cam.keyframe_insert("location", frame=f)
@@ -547,7 +559,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Punchy"
     sc.view_settings.exposure = 0.5
-    cam = escenario(deporte, campo_png, vertical)
+    cam = escenario(deporte, campo_png, vertical, idx)
     accion(v, deporte, frames, fps)
     movimiento_camara(cam, frames, idx)
     sc.rigidbody_world.point_cache.frame_start = 1
