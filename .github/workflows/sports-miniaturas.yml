@@ -1,0 +1,33 @@
+name: Sports · Poner miniaturas a los videos largos
+
+# YouTube solo deja miniaturas personalizadas en canales verificados. Esto le pone la portada a los largos
+# de Enty Sports que se subieron sin ella. Corre a mano y cada día después de producir el largo.
+on:
+  schedule:
+    - cron: "30 9 * * *"   # 3:30 am Ciudad de México
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: enty-sports-largos
+
+jobs:
+  miniaturas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libcairo2
+      - run: pip install pillow cairosvg numpy requests google-api-python-client google-auth
+      - name: Poner miniaturas
+        env:
+          SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
+          SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+        run: python -m sports.largo miniaturas
+      - name: Guardar historial
+        if: always()
+        run: python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial_largos.json
