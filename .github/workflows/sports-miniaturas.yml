@@ -1,7 +1,7 @@
-name: Sports · Poner miniaturas a los videos largos
+name: Sports · Poner miniaturas a los Shorts y videos largos
 
-# YouTube solo deja miniaturas personalizadas en canales verificados. Esto le pone la portada a los largos
-# de Enty Sports que se subieron sin ella. Corre a mano y cada día después de producir el largo.
+# YouTube solo deja miniaturas personalizadas en canales verificados. Esto le pone la portada a los Shorts y
+# largos de Enty Sports que se subieron sin ella. Corre a mano y cada día después de producir el largo.
 on:
   schedule:
     - cron: "30 9 * * *"   # 3:30 am Ciudad de México
@@ -27,7 +27,11 @@ jobs:
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
-        run: python -m sports.largo miniaturas
+        run: |
+          rc=0
+          python -m sports.portada || rc=1
+          python -m sports.largo miniaturas || rc=1
+          exit $rc
       - name: Guardar historial
         if: always()
-        run: python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial_largos.json
+        run: python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial.json data/sports/historial_largos.json

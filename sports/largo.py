@@ -389,6 +389,7 @@ def upload(ep: dict, res: dict, when: str | None) -> str:
     vid = resp["id"]
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()
+        res["miniatura_puesta"] = True
         print("   Miniatura puesta.")
     except Exception as exc:  # noqa: BLE001 — sin canal verificado YouTube no deja poner miniaturas; elige una sola
         print(f"   (No se pudo poner la miniatura: {exc})")
@@ -530,7 +531,8 @@ def main() -> None:
             print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when} UTC)")
             hist.append({"date": date.today().isoformat(), "slug": ep["slug"], "title_es": ep["title_es"],
                          "youtube_id": vid, "publicar_en": when, "segundos": res["seconds"],
-                         "description_es": ep["description_es"], "largo": True})
+                         "description_es": ep["description_es"], "largo": True,
+                         **({"miniatura_puesta": True} if res.get("miniatura_puesta") else {})})
             save_history(hist)
 
 
@@ -553,7 +555,8 @@ def reemplazar(ep: dict, res: dict, hist: list[dict], prev: dict) -> None:
         yt.videos().update(part="status", body={"id": old, "status": {
             "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
         prev.setdefault("youtube_viejos", []).append(old)
-    prev.update({"youtube_id": vid, "publicar_en": when, "segundos": res["seconds"]})
+    prev.update({"youtube_id": vid, "publicar_en": when, "segundos": res["seconds"],
+                 "miniatura_puesta": bool(res.get("miniatura_puesta"))})
     save_history(hist)
     print(f"   Reemplazado: nuevo https://studio.youtube.com/video/{vid}/edit ({when} UTC); el anterior ({old}) quedó privado")
 
