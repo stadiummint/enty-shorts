@@ -95,8 +95,9 @@ def errores(ep: dict) -> list[str]:
             errs.append(f"dato {k}: tiene {len(d.get('scenes', []))} escenas; deben ser de 3 a 8")
         errs += check_scenes(d.get("scenes", []), f"dato {k}, escena")
     words = palabras(ep)
-    if words < 1000:
-        errs.append(f"solo tiene {words} palabras en español; para pasar de 8 minutos necesita unas 1100 o más")
+    if words < 1350:
+        errs.append(f"solo tiene {words} palabras en español; para pasar de 8 minutos necesita 1,350 o más "
+                    "(1,083 palabras dieron 6.9 min)")
     return errs
 
 

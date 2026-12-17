@@ -84,7 +84,7 @@ La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`. La última, nor
 
 ## Video largo diario (`largos-sports/NNN-slug.json`)
 
-Un "top" horizontal de **8 a 10 minutos**: una intro, de 6 a 12 datos (cada uno con 4 a 7 escenas, igual que un Short) y un cierre. Debe tener **1,000 palabras o más** en español para pasar de 8 minutos (así YouTube puede poner anuncios a la mitad). Cada dato lleva sus propias `fuentes` (2 o más URL). No repitas datos de Shorts ni de largos anteriores (`data/sports/historial*.json`). Temas: un deporte ("10 datos del béisbol"), un tema ("Récords que parecen imposibles", "Deportes que nacieron por accidente") o una mezcla.
+Un "top" horizontal de **8 a 10 minutos**: una intro, de 6 a 12 datos (cada uno con 4 a 7 escenas, igual que un Short) y un cierre. Debe tener **1,350 palabras o más** en español para pasar de 8 minutos (1,083 palabras dieron 6.9 min); lo más fácil es 6 escenas por dato y 10 a 12 datos (así YouTube puede poner anuncios a la mitad). Cada dato lleva sus propias `fuentes` (2 o más URL). No repitas datos de Shorts ni de largos anteriores (`data/sports/historial*.json`). Temas: un deporte ("10 datos del béisbol"), un tema ("Récords que parecen imposibles", "Deportes que nacieron por accidente") o una mezcla.
 
 ```json
 {
