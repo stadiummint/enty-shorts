@@ -1,0 +1,119 @@
+"""Copia los videos de Enty Sports a su página de Facebook y a su Instagram, a la misma hora que salen en YouTube.
+
+  python -m sports.redes             # publica lo que ya llegó a su hora (Shorts como Reel en FB e IG; largos en FB)
+  python -m sports.redes --slug X    # fuerza un video
+
+Usa las mismas funciones que Enty Stories (enty/redes.py), pero con la página, el Instagram, el token,
+el historial y el release de Enty Sports. Si todavía no hay token o ids, avisa y no hace nada.
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+from enty import redes as R
+
+from . import config
+
+PAGE_ID = os.getenv("SPORTS_META_PAGE_ID", "")
+IG_ID = os.getenv("SPORTS_META_IG_USER_ID", "")
+YT_CANAL = "youtube.com/@EntySportsFacts"
+HIST_LARGOS = config.DATA / "historial_largos.json"
+ESTADO = config.DATA / "redes.json"  # {slug: {facebook_id, instagram_id}}: archivo aparte para no chocar con la producción
+
+
+def _estado() -> dict:
+    return json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
+
+
+def _guardar(st: dict) -> None:
+    ESTADO.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _setup() -> bool:
+    tok = os.getenv("SPORTS_META_PAGE_TOKEN", "")
+    if not (tok and PAGE_ID):
+        print("Enty Sports todavía no tiene Facebook configurado (falta SPORTS_META_PAGE_TOKEN o SPORTS_META_PAGE_ID).")
+        return False
+    os.environ["META_PAGE_TOKEN"] = tok
+    R.PAGE_ID, R.IG_ID, R.RELEASE_TAG, R._PAGE_TOKEN = PAGE_ID, IG_ID, "videos-sports", None
+    return True
+
+
+def caption(e: dict) -> str:
+    return (f"{e['title_es']}\n\n{e.get('description_es', '').strip()}\n\n"
+            "🏆 Un dato curioso del deporte cada día, en español e inglés.\n"
+            f"▶️ Más en YouTube: {YT_CANAL}\n\n#DatosCuriosos #Deportes #SportsFacts #EntySports #Reels")
+
+
+def _due(e: dict, now: str, slug: str | None) -> bool:
+    """Le toca si ya llegó su hora y no tiene más de 36 h (así, al conectar las redes, no se sube todo de golpe)."""
+    if slug:
+        return e.get("slug") == slug
+    desde = (datetime.strptime(now, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return bool(e.get("publicar_en") and desde <= e["publicar_en"] <= now)
+
+
+def shorts(slug: str | None, now: str) -> int:
+    hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
+    nets = [("Facebook", "facebook_id")] + ([("Instagram", "instagram_id")] if IG_ID else [])
+    st = _estado()
+    todo = [e for e in hist if _due(e, now, slug) and any(not st.get(e["slug"], {}).get(k) for _, k in nets)]
+    print(f"{len(todo)} Short(s) por publicar en {' e '.join(n for n, _ in nets)}.")
+    failed = 0
+    for e in todo:
+        try:
+            video = R.download_video(e["slug"], config.OUT / "redes")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ✗ {e['slug']}: no encontré el .mp4 ({exc})")
+            failed += 1
+            continue
+        rec = st.setdefault(e["slug"], {})
+        for net, key in nets:
+            if rec.get(key):
+                continue
+            try:
+                rec[key] = R.facebook_reel(video, caption(e)) if key == "facebook_id" else \
+                    R.instagram_reel(video, caption(e), e.get("segundos"))
+                print(f"  ✓ {net}: {e['title_es']} ({rec[key]})")
+            except Exception as exc:  # noqa: BLE001 — seguimos con la otra red
+                print(f"  ✗ {net}: {e['title_es']}: {exc}")
+                failed += 1
+            _guardar(st)
+    return failed
+
+
+def largos(slug: str | None, now: str) -> int:
+    hist = json.loads(HIST_LARGOS.read_text(encoding="utf-8")) if HIST_LARGOS.exists() else []
+    st = _estado()
+    todo = [e for e in hist if _due(e, now, slug) and not st.get(e["slug"], {}).get("facebook_id")]
+    print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
+    failed = 0
+    for e in todo:
+        try:
+            video = R.download_video(e["slug"], config.OUT / "redes")
+            fid = R.facebook_video(video, e["title_es"], caption(e).replace(" #Reels", ""))
+            st.setdefault(e["slug"], {})["facebook_id"] = fid
+            _guardar(st)
+            print(f"  ✓ Facebook (largo): {e['title_es']} ({fid})")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ✗ Facebook (largo): {e['title_es']}: {exc}")
+            failed += 1
+    return failed
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="sports.redes")
+    ap.add_argument("--slug")
+    a = ap.parse_args()
+    if not _setup():
+        return
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    failed = largos(a.slug, now) + shorts(a.slug, now)
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
