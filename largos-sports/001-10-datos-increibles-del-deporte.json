@@ -1,0 +1,855 @@
+{
+  "slug": "10-datos-increibles-del-deporte",
+  "title_es": "10 datos increíbles del deporte que casi nadie conoce 🏆",
+  "title_en": "10 amazing sports facts almost nobody knows 🏆",
+  "miniatura": "Datos increíbles del deporte",
+  "description_es": "Un 10 perfecto que el marcador no pudo mostrar, golf en la Luna, un partido de béisbol de 33 entradas y más: diez historias reales del deporte, verificadas, para aprender y sorprender a tus amigos.",
+  "description_en": "A perfect 10 the scoreboard couldn't show, golf on the Moon, a 33-inning baseball game and more: ten real, verified sports stories to learn and amaze your friends.",
+  "tags": [
+    "datos curiosos del deporte",
+    "sports facts",
+    "historias del deporte",
+    "récords deportivos"
+  ],
+  "hashtags": [
+    "Deportes",
+    "Sports",
+    "Curiosidades"
+  ],
+  "intro": [
+    {
+      "narration_es": "¿Sabías que una vez el marcador no pudo mostrar un diez perfecto? ¿O que alguien jugó golf en la Luna?",
+      "narration_en": "Did you know a scoreboard once couldn't show a perfect ten? Or that someone played golf on the Moon?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te traigo diez historias reales del deporte, verificadas, que casi nadie conoce. ¡Empezamos!",
+      "narration_en": "Today I bring you ten real, verified sports stories that almost nobody knows. Let's go!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "sonido": "publico"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El 10 que el marcador no pudo mostrar",
+      "capitulo_en": "The 10 the scoreboard couldn't show",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.olympics.com/ioc/news/snapped-reflections-and-revelations-on-comaneci-s-perfect-10",
+        "https://en.wikipedia.org/wiki/Perfect_10_(gymnastics)",
+        "https://www.history.com/this-day-in-history/July-18/nadia-comaneci-first-perfect-10-gymnastics-montreal-olympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Montreal, Juegos Olímpicos de mil novecientos setenta y seis. Una gimnasta rumana de solo catorce años sube a las barras asimétricas.",
+          "narration_en": "Montreal, the nineteen seventy-six Olympic Games. A Romanian gymnast, only fourteen years old, steps up to the uneven bars.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1976",
+            "unidad": "ROU"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Se llamaba Nadia Comăneci, y su rutina fue tan buena que los jueces le dieron algo que nunca se había visto: un diez perfecto.",
+          "narration_en": "Her name was Nadia Comăneci, and her routine was so good the judges gave her something never seen before: a perfect ten.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10.00",
+            "objeto": "medalla",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero el marcador solo tenía espacio para tres cifras. Así que en la pantalla apareció… ¡uno punto cero cero!",
+          "narration_en": "But the scoreboard only had room for three digits. So the screen showed… one point zero zero!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1.00",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Antes de los Juegos, a los organizadores les preguntaron si querían marcadores de cuatro cifras. Dijeron que no hacía falta.",
+          "narration_en": "Before the Games, organizers were asked if they wanted four-digit scoreboards. They said it wasn't necessary.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "10.00",
+                "valor": "4"
+              },
+              {
+                "etiqueta": "1.00",
+                "valor": "3"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Nadie pensaba que alguien pudiera ser perfecto. Nadia lo fue, ¡y no solo una vez en esos Juegos!",
+          "narration_en": "Nobody thought anyone could be perfect. Nadia was, and not just once at those Games!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En esos Juegos recibió siete dieces perfectos y ganó tres medallas de oro. ¡Con solo catorce años!",
+          "narration_en": "At those Games she received seven perfect tens and won three gold medals. At just fourteen!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7",
+            "objeto": "medalla"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los 9,58 segundos de Usain Bolt",
+      "capitulo_en": "Usain Bolt's 9.58 seconds",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/news/news/bolt-again-958-world-record-in-berlin-updat",
+        "https://www.guinnessworldrecords.com/world-records/fastest-run-100-metres-male-",
+        "https://www.history.com/this-day-in-history/august-16/usain-bolt-100-meter-run-world-record"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Berlín, dieciséis de agosto de dos mil nueve. Final de los cien metros del Campeonato Mundial de Atletismo.",
+          "narration_en": "Berlin, August sixteenth, two thousand nine. The one hundred meter final at the World Athletics Championships.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100",
+            "unidad": "m",
+            "etiqueta": "2009"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El jamaicano Usain Bolt cruzó la meta en nueve segundos con cincuenta y ocho centésimas.",
+          "narration_en": "Jamaica's Usain Bolt crossed the line in nine point five eight seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9.58",
+            "unidad": "s",
+            "objeto": "cronometro",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Era su propio récord mundial, y lo mejoró por más de una décima. En los cien metros, eso es muchísimo.",
+          "narration_en": "It was his own world record, and he beat it by more than a tenth of a second. In the hundred meters, that's huge.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "2008",
+                "valor": "9.69"
+              },
+              {
+                "etiqueta": "2009",
+                "valor": "9.58"
+              }
+            ],
+            "unidad": "s"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En su punto más rápido, Bolt iba a más de cuarenta y cuatro kilómetros por hora. ¡Como un coche en la ciudad!",
+          "narration_en": "At his fastest point, Bolt was going over forty-four kilometers per hour. Like a car in the city!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "44",
+            "unidad": "km/h"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Más de quince años después, ese récord sigue sin romperse.",
+          "narration_en": "More than fifteen years later, that record still hasn't been broken.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "2009",
+              "2026"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y unos días después, en el mismo Mundial, también rompió el récord de doscientos metros: diecinueve segundos con diecinueve.",
+          "narration_en": "And a few days later, at the same Championships, he also broke the two hundred meter record: nineteen point one nine seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "19.19",
+            "unidad": "s",
+            "objeto": "cronometro",
+            "contar": false
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Golf en la Luna",
+      "capitulo_en": "Golf on the Moon",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.usga.org/content/usga/home-page/articles/2021/02/shepard-moon-club-50th-anniversary-usga-museum.html",
+        "https://www.aps.org/apsnews/2017/02/alan-shepard-golf-ball-moon",
+        "https://www.space.com/apollo-14-moon-landing-golf-shot-analysis"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seis de febrero de mil novecientos setenta y uno. El astronauta Alan Shepard está en la Luna, en la misión Apolo catorce.",
+          "narration_en": "February sixth, nineteen seventy-one. Astronaut Alan Shepard is on the Moon, on the Apollo fourteen mission.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1971",
+            "unidad": "USA"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Antes de irse, sacó una sorpresa: la cabeza de un palo de golf, que pegó a una herramienta para recoger rocas.",
+          "narration_en": "Before leaving, he pulled out a surprise: a golf club head, which he attached to a tool for collecting rocks.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con su traje espacial casi no podía moverse, así que golpeó con una sola mano. ¡Y llevaba dos pelotas!",
+          "narration_en": "In his spacesuit he could barely move, so he swung with one hand. And he had brought two balls!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "objeto": "balon",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Él dijo en broma que la pelota voló millas y millas. En realidad, la segunda llegó a unas cuarenta yardas.",
+          "narration_en": "He joked that the ball flew for miles and miles. Actually, the second one went about forty yards.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "40",
+            "unidad": "yd"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En la Luna la gravedad es como seis veces más débil. ¡Un buen golpe podría volar muchísimo más lejos que aquí!",
+          "narration_en": "On the Moon, gravity is about six times weaker. A good swing could fly much farther than here!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1/6",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Aun así, es el único golpe de golf hecho en otro mundo. ¡Esas pelotas siguen allá arriba!",
+          "narration_en": "Even so, it's the only golf shot ever hit on another world. Those balls are still up there!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El primer Mundial de fútbol",
+      "capitulo_en": "The first soccer World Cup",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+        "https://www.aljazeera.com/sports/2022/10/11/fifa-world-cup-1930",
+        "https://www.espn.co.uk/football/story/_/id/37363905/1930"
+      ],
+      "scenes": [
+        {
+          "narration_es": "El primer Mundial de fútbol se jugó en mil novecientos treinta, en Uruguay.",
+          "narration_en": "The first soccer World Cup was played in nineteen thirty, in Uruguay.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930",
+            "unidad": "URU"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Solo participaron trece selecciones. Hoy, ¡el Mundial tiene cuarenta y ocho!",
+          "narration_en": "Only thirteen national teams took part. Today, the World Cup has forty-eight!",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1930",
+                "valor": "13"
+              },
+              {
+                "etiqueta": "2026",
+                "valor": "48"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Muchos equipos de Europa no fueron, porque el viaje en barco hasta Sudamérica duraba casi dos semanas.",
+          "narration_en": "Many European teams didn't go, because the boat trip to South America took almost two weeks.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La final fue entre vecinos: Uruguay contra Argentina, en Montevideo.",
+          "narration_en": "The final was between neighbors: Uruguay against Argentina, in Montevideo.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "URU",
+            "visitante": "ARG",
+            "goles_local": "0",
+            "goles_visitante": "0",
+            "extra": "1930"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La final se jugó en el Estadio Centenario, construido para ese Mundial y para celebrar los cien años de la primera Constitución de Uruguay.",
+          "narration_en": "The final was played at the Centenario Stadium, built for that World Cup to celebrate one hundred years of Uruguay's first Constitution.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100",
+            "unidad": "URU"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Uruguay ganó cuatro a dos y se convirtió en el primer campeón del mundo.",
+          "narration_en": "Uruguay won four to two and became the first world champion.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "URU",
+            "visitante": "ARG",
+            "goles_local": "4",
+            "goles_visitante": "2",
+            "extra": "1930"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El partido de béisbol de 33 entradas",
+      "capitulo_en": "The 33-inning baseball game",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://baseballhall.org/discover/short-stops/33-inning-game",
+        "https://www.mlb.com/milb/news/the-longest-professional-baseball-game-ever-played",
+        "https://en.wikipedia.org/wiki/Longest_professional_baseball_game",
+        "https://www.nbcnews.com/news/amp/wbna12362953"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Un partido de béisbol normal tiene nueve entradas. Pero en mil novecientos ochenta y uno, uno tuvo… ¡treinta y tres!",
+          "narration_en": "A normal baseball game has nine innings. But in nineteen eighty-one, one had… thirty-three!",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "MLB",
+                "valor": "9"
+              },
+              {
+                "etiqueta": "1981",
+                "valor": "33"
+              }
+            ]
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en ligas menores de Estados Unidos: Pawtucket contra Rochester. Empezó un sábado a las ocho de la noche.",
+          "narration_en": "It was in the U.S. minor leagues: Pawtucket against Rochester. It started on a Saturday at eight at night.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "PAW",
+            "visitante": "ROC",
+            "goles_local": "1",
+            "goles_visitante": "1"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "A las cuatro de la mañana seguían empatados, y lo suspendieron. Habían jugado más de ocho horas.",
+          "narration_en": "At four in the morning they were still tied, so it was suspended. They had played for more than eight hours.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8 h",
+            "objeto": "cronometro",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "De casi mil ochocientos aficionados, al final solo quedaban unos veinte. ¡Los más valientes!",
+          "narration_en": "Out of almost eighteen hundred fans, only about twenty were left at the end. The bravest ones!",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "20:00",
+                "valor": "1740"
+              },
+              {
+                "etiqueta": "04:00",
+                "valor": "20"
+              }
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo terminaron dos meses después. La entrada treinta y tres duró dieciocho minutos, y ganó Pawtucket tres a dos.",
+          "narration_en": "They finished it two months later. The thirty-third inning lasted eighteen minutes, and Pawtucket won three to two.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "PAW",
+            "visitante": "ROC",
+            "goles_local": "3",
+            "goles_visitante": "2",
+            "extra": "33"
+          },
+          "sonido": "campana"
+        },
+        {
+          "narration_es": "En ese partido jugaron dos futuros miembros del Salón de la Fama: Wade Boggs y Cal Ripken Junior.",
+          "narration_en": "Two future Hall of Famers played in that game: Wade Boggs and Cal Ripken Junior.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Por qué congelan los discos de hockey",
+      "capitulo_en": "Why hockey pucks are frozen",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Hockey_puck",
+        "https://thehockeynews.com/news/frozen-pucks-key-to-better-games",
+        "https://www.nhl.com/news/professor-of-the-puck/c-308491498"
+      ],
+      "scenes": [
+        {
+          "narration_es": "En el hockey sobre hielo, el disco se llama puck. Y antes de cada partido profesional… ¡lo meten al congelador!",
+          "narration_en": "In ice hockey, the disc is called a puck. And before every pro game… it goes in the freezer!",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El puck es de goma dura. Mide unos siete centímetros y medio de ancho, y pesa más o menos lo que una manzana.",
+          "narration_en": "The puck is made of hard rubber. It's about three inches wide and weighs about as much as an apple.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "156-170",
+            "unidad": "g",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La goma caliente rebota mucho, como una pelota saltarina. Eso haría el juego un caos.",
+          "narration_en": "Warm rubber bounces a lot, like a bouncy ball. That would make the game chaos.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Congelado, el puck rebota menos y se desliza mejor sobre el hielo.",
+          "narration_en": "Frozen, the puck bounces less and slides better across the ice.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "-10",
+            "unidad": "°",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por eso, durante el partido, los árbitros cambian el puck seguido por uno recién salido del frío.",
+          "narration_en": "That's why, during the game, officials often swap the puck for a fresh one straight from the cold.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Por qué las pelotas de tenis son amarillas",
+      "capitulo_en": "Why tennis balls are yellow",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Tennis_ball",
+        "https://www.nbcnewyork.com/news/sports/tennis/why-tennis-balls-are-yellow/5561395/",
+        "https://abcnews.go.com/Sports/wireStory/david-attenboroughs-colorful-impact-wimbledon-tennis-yellow-balls-111612287"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Durante casi cien años, las pelotas de tenis fueron blancas o negras. ¿Entonces por qué hoy son amarillas?",
+          "narration_en": "For almost a hundred years, tennis balls were white or black. So why are they yellow today?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Por la televisión a color. En la pantalla, una pelota blanca casi no se veía.",
+          "narration_en": "Because of color television. On screen, a white ball was hard to see.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos setenta y dos, la Federación Internacional de Tenis aprobó las pelotas amarillas, mucho más fáciles de seguir.",
+          "narration_en": "In nineteen seventy-two, the International Tennis Federation approved yellow balls, which are much easier to follow.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1972",
+            "unidad": "ITF"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero Wimbledon, el torneo más tradicional, siguió con pelotas blancas hasta mil novecientos ochenta y seis.",
+          "narration_en": "But Wimbledon, the most traditional tournament, kept white balls until nineteen eighty-six.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1972",
+              "1986"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En Wimbledon cambian las pelotas a los siete juegos y luego cada nueve, para que siempre boten igual.",
+          "narration_en": "At Wimbledon, balls are changed after seven games and then every nine, so they always bounce the same.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7/9",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy casi todas las pelotas son amarillo fosforescente. ¿Tú las ves verdes o amarillas?",
+          "narration_en": "Today almost every ball is bright fluorescent yellow. Do you see them as green or yellow?",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El primer Tour de Francia",
+      "capitulo_en": "The first Tour de France",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1903_Tour_de_France",
+        "https://www.historytoday.com/archive/months-past/first-tour-de-france",
+        "https://www.history.com/articles/the-birth-of-the-tour-de-france"
+      ],
+      "scenes": [
+        {
+          "narration_es": "El primer Tour de Francia fue en mil novecientos tres. Lo inventó un periódico para vender más ejemplares.",
+          "narration_en": "The first Tour de France was in nineteen-oh-three. A newspaper created it to sell more copies.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1903",
+            "unidad": "FRA"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Tuvo solo seis etapas, pero en total eran dos mil cuatrocientos veintiocho kilómetros.",
+          "narration_en": "It had only six stages, but altogether they covered two thousand four hundred twenty-eight kilometers.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2428",
+            "unidad": "km",
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La etapa más larga medía cuatrocientos setenta y un kilómetros. Los ciclistas pedaleaban de noche y de día.",
+          "narration_en": "The longest stage was four hundred seventy-one kilometers. The riders pedaled through the night and day.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "471",
+            "unidad": "km"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Empezaron sesenta ciclistas, y solo veintiuno lograron terminar.",
+          "narration_en": "Sixty riders started, and only twenty-one managed to finish.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "21/60",
+            "objeto": "rueda",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ganó el francés Maurice Garin, después de más de noventa y cuatro horas sobre la bici.",
+          "narration_en": "Frenchman Maurice Garin won, after more than ninety-four hours on the bike.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "94 h",
+            "objeto": "trofeo",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hoy el Tour tiene unas veintiuna etapas, dura tres semanas y lo ven millones de personas en todo el mundo.",
+          "narration_en": "Today the Tour has about twenty-one stages, lasts three weeks, and is watched by millions of people around the world.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1903",
+                "valor": "6"
+              },
+              {
+                "etiqueta": "2025",
+                "valor": "21"
+              }
+            ]
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El voleibol se llamaba mintonette",
+      "capitulo_en": "Volleyball was called mintonette",
+      "deporte": "voleibol",
+      "fuentes": [
+        "https://www.olympics.com/ioc/news/what-history-volleyball-game-origin-mintonette-ymca-fivb-olympics",
+        "https://en.wikipedia.org/wiki/William_G._Morgan",
+        "https://www.fivb.com/volleyball/the-game/history/",
+        "https://newenglandhistoricalsociety.com/1895-william-morgan-invents-mintonette/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "El voleibol nació en mil ochocientos noventa y cinco, en Holyoke, Estados Unidos.",
+          "narration_en": "Volleyball was born in eighteen ninety-five, in Holyoke, in the United States.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1895",
+            "unidad": "USA"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo inventó William Morgan, un profesor de educación física, para que la gente jugara algo menos brusco que el básquetbol.",
+          "narration_en": "William Morgan, a physical education teacher, invented it so people could play something less rough than basketball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero no se llamaba voleibol. Su primer nombre fue… ¡mintonette!",
+          "narration_en": "But it wasn't called volleyball. Its first name was… mintonette!",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Al verlo, alguien notó que la pelota iba y venía por el aire, como una volea. Y así se quedó: voleibol.",
+          "narration_en": "Watching it, someone noticed the ball flew back and forth in the air, like a volley. And the name stuck: volleyball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La primera red se colgó a casi dos metros de altura, más o menos la estatura de una persona muy alta.",
+          "narration_en": "The first net was hung almost two meters high, about the height of a very tall person.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1.98",
+            "unidad": "m",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Casi setenta años después, en Tokio mil novecientos sesenta y cuatro, ya era deporte olímpico.",
+          "narration_en": "Almost seventy years later, at Tokyo nineteen sixty-four, it was already an Olympic sport.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1895",
+              "1964"
+            ]
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las 23 medallas de oro de Michael Phelps",
+      "capitulo_en": "Michael Phelps's 23 gold medals",
+      "deporte": "natacion",
+      "fuentes": [
+        "https://olympics.com/en/news/michael-phelps-olympic-medals-record-how-many-gold-swimmer-world-record",
+        "https://www.olympedia.org/athletes/93860",
+        "https://www.guinnessworldrecords.com/world-records/63395-most-medals-won-at-the-olympics-for-swimming-male"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuántas medallas de oro olímpicas crees que puede ganar una sola persona?",
+          "narration_en": "How many Olympic gold medals do you think one single person can win?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El nadador estadounidense Michael Phelps ganó veintitrés. ¡Más que nadie en la historia!",
+          "narration_en": "American swimmer Michael Phelps won twenty-three. More than anyone in history!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "23",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Contando platas y bronces, sumó veintiocho medallas olímpicas en cinco Juegos.",
+          "narration_en": "Counting silvers and bronzes, he earned twenty-eight Olympic medals over five Games.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "AU",
+                "valor": "23"
+              },
+              {
+                "etiqueta": "AG",
+                "valor": "3"
+              },
+              {
+                "etiqueta": "CU",
+                "valor": "2"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En Pekín dos mil ocho ganó ocho medallas de oro en unos mismos Juegos. Nadie lo ha igualado.",
+          "narration_en": "At Beijing two thousand eight, he won eight gold medals at a single Games. Nobody has matched it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "unidad": "2008",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Su envergadura, de la punta de una mano a la otra con los brazos abiertos, mide unos dos metros y un centímetro.",
+          "narration_en": "His wingspan, from fingertip to fingertip with arms spread, is about two meters and one centimeter.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "201",
+            "unidad": "cm"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su carrera olímpica fue de dos mil cuatro a dos mil dieciséis. ¡Doce años de puro esfuerzo en el agua!",
+          "narration_en": "His Olympic career ran from two thousand four to two thousand sixteen. Twelve years of hard work in the water!",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "2004",
+              "2008",
+              "2012",
+              "2016"
+            ]
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Y ahora dime: ¿cuál de estos diez datos te sorprendió más? Escríbelo en los comentarios.",
+      "narration_en": "Now tell me: which of these ten facts surprised you the most? Write it in the comments.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": false
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Si aprendiste algo nuevo, suscríbete a Enty Sports. Aquí cada día hay una historia del deporte. ¡Nos vemos!",
+      "narration_en": "If you learned something new, subscribe to Enty Sports. Every day there's a new sports story here. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ],
+  "verificado": "2026-12-17: cada dato confirmado en 2+ fuentes (olympics.com, World Athletics, USGA, Baseball Hall of Fame, Wikipedia, History, ITF)."
+}

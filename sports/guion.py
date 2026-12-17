@@ -11,7 +11,7 @@ from . import config
 from .graficos import DEPORTES, OBJETOS, TIPOS
 from .musica import SFX
 
-UNITS = {"h", "min", "s", "m", "km", "kg", "g", "cm", "mm", "km/h", "m/s", "%", "x", "vs", "°"}
+UNITS = {"h", "min", "s", "m", "km", "yd", "ft", "kg", "g", "cm", "mm", "km/h", "m/s", "%", "x", "vs", "°"}
 ON_SCREEN = ("valor", "unidad", "etiqueta", "texto", "local", "visitante", "goles_local", "goles_visitante", "extra")
 NEUTRAL_TOKEN = re.compile(r"^([0-9.,:'\"%+\-–x×/°]+|[A-Z0-9]{1,4}|[0-9]+(h|min|s|m|km|kg|cm|mm|°)|\?)$")
 
