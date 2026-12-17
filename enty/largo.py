@@ -416,6 +416,13 @@ def voice_path(ep: dict, i: int) -> Path:
 
 
 def make_voices(ep: dict, parte: int = 0, de: int = 1, demo: bool = False) -> None:
+    from .voice import duration
+
+    for i, p in enumerate(ep["partes"]):  # voces viejas que se "trabaron": se borran y se vuelven a grabar
+        vp = voice_path(ep, i)
+        if i % de == parte and vp.exists() and duration(vp) > len(p["texto"].split()) / 1.7 + 2.05:
+            print(f"   parte {i + 1}: la voz guardada dura de más; la vuelvo a grabar", flush=True)
+            vp.unlink()
     jobs = [{"text": p["texto"], "lang": "es", "out": str(voice_path(ep, i))}
             for i, p in enumerate(ep["partes"]) if i % de == parte and not voice_path(ep, i).exists()]
     print(f"Voces por grabar en esta parte: {len(jobs)}", flush=True)
@@ -717,7 +724,7 @@ def siguiente() -> Path | None:
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.largo")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("siguiente")
+    sg = sub.add_parser("siguiente"); sg.add_argument("--slug")
     v = sub.add_parser("voces"); v.add_argument("guion"); v.add_argument("--parte", type=int, default=0)
     v.add_argument("--de", type=int, default=1); v.add_argument("--demo", action="store_true")
     m = sub.add_parser("montar"); m.add_argument("guion"); m.add_argument("--publicar", action="store_true")
@@ -727,7 +734,7 @@ def main() -> None:
     a = ap.parse_args()
 
     if a.cmd == "siguiente":
-        p = siguiente()
+        p = next((x for x in sorted(LARGOS.glob("*.json")) if load(x)["slug"] == a.slug), None) if a.slug else siguiente()
         rel = p.relative_to(config.ROOT) if p else ""
         slug = load(p)["slug"] if p else ""
         print(rel, slug)
@@ -768,6 +775,9 @@ def main() -> None:
             print("   ⚠ Dura menos de 8 minutos: YouTube no le pondrá anuncios a la mitad.")
         if a.publicar and os.getenv("GOOGLE_REFRESH_TOKEN"):
             hist = load_history()
+            prev = next((h for h in hist if h["slug"] == ep["slug"]), None)
+            if prev:
+                return reemplazar(ep, res, hist, prev)
             when = next_slot({h.get("publicar_en") for h in hist})
             vid = upload(ep, res, when)
             print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when} UTC)")
@@ -775,6 +785,32 @@ def main() -> None:
                          "tema": ep.get("tema", ""), "youtube_id": vid, "publicar_en": when,
                          "segundos": res["seconds"], "description_es": ep["description_es"], "largo": True})
             save_history(hist)
+
+
+def reemplazar(ep: dict, res: dict, hist: list[dict], prev: dict) -> None:
+    """Sube la versión corregida y deja la anterior en privado (se puede volver a hacer pública en Studio)."""
+    from datetime import datetime, timedelta, timezone
+
+    from googleapiclient.discovery import build
+
+    from .publish import _creds
+
+    now = datetime.now(timezone.utc)
+    soon = (now + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    when = prev["publicar_en"] if prev.get("publicar_en", "") > (now + timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M:%SZ") else soon
+    vid = upload(ep, res, when)
+    old = prev.get("youtube_id")
+    if old:
+        yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+        yt.videos().update(part="status", body={"id": old, "status": {
+            "privacyStatus": "private", "selfDeclaredMadeForKids": True}}).execute()
+        prev.setdefault("youtube_viejos", []).append(old)
+    if prev.get("facebook_id"):
+        prev.setdefault("facebook_viejos", []).append(prev.pop("facebook_id"))
+    prev.pop("en_lista", None)
+    prev.update({"youtube_id": vid, "publicar_en": when, "segundos": res["seconds"]})
+    save_history(hist)
+    print(f"   Reemplazado: nuevo https://studio.youtube.com/video/{vid}/edit ({when} UTC); el anterior ({old}) quedó privado")
 
 
 def muestra(ep: dict, out: str) -> None:

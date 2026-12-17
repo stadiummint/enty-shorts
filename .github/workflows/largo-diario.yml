@@ -11,8 +11,11 @@ on:
     paths: ["largos/**.json"]
   workflow_dispatch:
     inputs:
-      voces_de_run:
-        description: "Usar las voces ya grabadas en esta corrida (id) en lugar de grabarlas de nuevo"
+      rehacer:
+        description: "Volver a hacer este video (slug) y reemplazar el que ya está en YouTube"
+        required: false
+      voces_previas:
+        description: "Reusar las voces buenas de esta corrida (id); las que salieron mal se graban de nuevo"
         required: false
 
 permissions:
@@ -34,14 +37,14 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow cairosvg
       - id: sig
-        run: python -m enty.largo siguiente
+        run: python -m enty.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
       - name: Revisar el guion
         if: steps.sig.outputs.guion != ''
         run: python -m enty.largo validar "${{ steps.sig.outputs.guion }}" || true
 
   voces:
     needs: elegir
-    if: needs.elegir.outputs.guion != '' && !inputs.voces_de_run
+    if: needs.elegir.outputs.guion != ''
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -61,6 +64,19 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-chatterbox-v1
+      - name: Traer las voces ya grabadas
+        if: inputs.voces_previas
+        uses: actions/download-artifact@v4
+        with:
+          name: voces-${{ matrix.parte }}
+          path: previas
+          run-id: ${{ inputs.voces_previas }}
+          github-token: ${{ github.token }}
+      - name: Acomodar las voces ya grabadas
+        if: inputs.voces_previas
+        run: |
+          mkdir -p "out/largos/${{ needs.elegir.outputs.slug }}/voces"
+          find previas -name 'parte_*.wav' -exec mv -t "out/largos/${{ needs.elegir.outputs.slug }}/voces/" {} + || true
       - name: Grabar voces (reintenta si Hugging Face tarda en responder)
         env:
           HF_HUB_ETAG_TIMEOUT: "60"
@@ -79,7 +95,7 @@ jobs:
 
   montar:
     needs: [elegir, voces]
-    if: always() && needs.elegir.outputs.guion != '' && (needs.voces.result == 'success' || inputs.voces_de_run)
+    if: needs.elegir.outputs.guion != '' && needs.voces.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -95,8 +111,6 @@ jobs:
           pattern: voces-*
           path: descargas
           merge-multiple: true
-          run-id: ${{ inputs.voces_de_run || github.run_id }}
-          github-token: ${{ github.token }}
       - name: Acomodar las voces
         run: |
           mkdir -p "out/largos/${{ needs.elegir.outputs.slug }}/voces"
