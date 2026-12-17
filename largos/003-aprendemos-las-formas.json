@@ -1,0 +1,1928 @@
+{
+ "slug": "aprendemos-las-formas",
+ "tema": "las formas",
+ "title_es": "Aprende las formas con Enty ⭐ | Círculo, cuadrado, triángulo y más | Video educativo para niños",
+ "miniatura": "¡Aprendemos las formas!",
+ "description_es": "Aprende las formas con Enty y sus amigos: círculo, cuadrado, triángulo, rectángulo, estrella, corazón, óvalo y rombo. Dibujamos formas en el aire, las buscamos en casa, escuchamos un cuento sobre una casita hecha de formas, nos movemos y jugamos a las adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "las formas",
+  "formas geométricas para niños",
+  "aprender las formas",
+  "figuras geométricas",
+  "video educativo preescolar"
+ ],
+ "hashtags": [
+  "#FormasParaNiños",
+  "#AprendeLasFormas",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, hola, amiguitos! Soy Enty, el brotecito más curioso del jardín. Hoy vamos a aprender las formas. ¿Están listos?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Aprendemos las formas!",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "estrella:verde",
+     "corazon:rosa",
+     "rombo:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Todo lo que ves tiene una forma. La pelota, la ventana, el pastel y hasta las galletas tienen formas muy divertidas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "casa",
+     "pastel",
+     "libro"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Vamos a conocer ocho formas, una por una. Tú las dibujas en el aire con tu dedito y repites conmigo. ¡Empezamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Círculo, cuadrado, triángulo…",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "Prepara tu dedito mágico. Levántalo bien alto… ¡así! Con él vamos a dibujar todas las formas de hoy.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Dedito mágico listo!",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saludar"
+   },
+   "pausa": 1.5,
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama círculo. ¡Círculo! Dilo conmigo, fuerte y clarito: ¡círculo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Círculo",
+    "color": "rojo",
+    "item": "circulo:rojo",
+    "sub": "Redondo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Círculo",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "El círculo es redondito, redondito, y no tiene esquinas. Dibújalo en el aire conmigo: damos una vuelta completa… ¡y listo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Círculo",
+    "color": "rojo",
+    "item": "circulo:rojo",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos círculos rojos. Vamos a contarlos juntos con tu dedito: uno, dos, tres, cuatro.",
+   "visual": {
+    "tipo": "contar",
+    "item": "circulo:rojo",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "El sol es redondo, la pelota es redonda, la naranja es redonda y la luna llena también. ¡Todos son círculos!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "pelota",
+     "naranja",
+     "luna"
+    ],
+    "etiquetas": [
+     "Sol",
+     "Pelota",
+     "Naranja",
+     "Luna"
+    ],
+    "texto": "Círculo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Ahora toca tu carita. ¿Qué parte de tu cara es redonda como un círculo? Piénsalo un ratito…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué es redondo en tu cara?",
+    "items": [
+     "circulo:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Tus ojitos! Tus ojos son redonditos, y tu boquita hace un círculo cuando dices ¡oh! Dilo conmigo: ¡oh! ¡Círculo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Círculo",
+    "color": "rojo",
+    "item": "circulo:rojo",
+    "sub": "Redondo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama cuadrado. ¡Cuadrado! Dilo conmigo, fuerte y clarito: ¡cuadrado!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Cuadrado",
+    "color": "azul",
+    "item": "cuadrado:azul",
+    "sub": "Cuatro lados"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Cuadrado"
+  },
+  {
+   "texto": "El cuadrado tiene cuatro lados iguales y cuatro esquinas. Dibújalo conmigo: arriba, al lado, abajo, al otro lado. ¡Uno, dos, tres, cuatro!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Cuadrado",
+    "color": "azul",
+    "item": "cuadrado:azul",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos cuadrados azules. Vamos a contarlos juntos con tu dedito: uno, dos, tres, cuatro.",
+   "visual": {
+    "tipo": "contar",
+    "item": "cuadrado:azul",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son cuadrados este regalo, esta ventana de la casa, este libro y este cuadrito azul. ¡Cuadrado!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "regalo",
+     "casa",
+     "libro",
+     "cuadrado:azul"
+    ],
+    "etiquetas": [
+     "Regalo",
+     "Casa",
+     "Libro",
+     "Cuadrado"
+    ],
+    "texto": "Cuadrado"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Busca en tu casa algo cuadrado. Puede ser una ventana, una caja o un cojín. ¿Lo encontraste?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Algo cuadrado en tu casa?",
+    "items": [
+     "regalo",
+     "cuadrado:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Muy bien! Encontraste un cuadrado. Cuatro lados iguales, igualitos. ¡Cuadrado!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Cuadrado",
+    "color": "azul",
+    "item": "cuadrado:azul",
+    "sub": "Cuatro lados"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama triángulo. ¡Triángulo! Dilo conmigo, fuerte y clarito: ¡triángulo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Triángulo",
+    "color": "amarillo",
+    "item": "triangulo:amarillo",
+    "sub": "Tres lados"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Triángulo"
+  },
+  {
+   "texto": "El triángulo tiene tres lados y tres puntitas. Dibújalo conmigo: subimos, bajamos y regresamos. ¡Uno, dos, tres!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Triángulo",
+    "color": "amarillo",
+    "item": "triangulo:amarillo",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos triángulos amarillos. Vamos a contarlos juntos con tu dedito: uno, dos, tres.",
+   "visual": {
+    "tipo": "contar",
+    "item": "triangulo:amarillo",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Tienen forma de triángulo el techo de la casa, la cometa, un pedazo de pastel y esta montañita. ¡Triángulo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "cometa",
+     "pastel",
+     "triangulo:verde"
+    ],
+    "etiquetas": [
+     "Techo",
+     "Cometa",
+     "Pastel",
+     "Montaña"
+    ],
+    "texto": "Triángulo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Puedes hacer un triángulo con tus manos? Junta tus deditos arriba, así, como un techito. Inténtalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Haz un triángulo con tus manos!",
+    "items": [
+     "triangulo:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Qué bien te quedó! Hiciste un triángulo con tus manitas. ¡Tres lados, tres puntitas! ¡Triángulo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Triángulo",
+    "color": "amarillo",
+    "item": "triangulo:amarillo",
+    "sub": "Tres lados"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama rectángulo. ¡Rectángulo! Dilo conmigo, fuerte y clarito: ¡rectángulo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rectángulo",
+    "color": "verde",
+    "item": "rectangulo:verde",
+    "sub": "Largo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Rectángulo"
+  },
+  {
+   "texto": "El rectángulo se parece al cuadrado, pero es más largo, como estirado. Dos lados largos y dos lados cortitos. ¡Dibújalo conmigo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rectángulo",
+    "color": "verde",
+    "item": "rectangulo:verde",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos rectángulos verdes. Vamos a contarlos juntos con tu dedito: uno, dos, tres, cuatro, cinco.",
+   "visual": {
+    "tipo": "contar",
+    "item": "rectangulo:verde",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son rectángulos este libro, este lápiz, la puerta de tu casa y este carrito. ¡Rectángulo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "libro",
+     "lapiz",
+     "casa",
+     "carro"
+    ],
+    "etiquetas": [
+     "Libro",
+     "Lápiz",
+     "Puerta",
+     "Carro"
+    ],
+    "texto": "Rectángulo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué cosa con forma de rectángulo tiene muchas páginas y dibujos, y te lo leen antes de dormir? Piénsalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué tiene páginas?",
+    "items": [
+     "luna",
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Un libro! El libro es un rectángulo lleno de cuentos. ¡Rectángulo! Lo dijiste genial.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rectángulo",
+    "color": "verde",
+    "item": "rectangulo:verde",
+    "sub": "Largo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Ya conocemos cuatro formas! Vamos a decirlas juntos mientras aparecen: círculo, cuadrado, triángulo y rectángulo. ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Cuatro formas ya! Ahora vamos a escuchar un cuento. Mis amigos y yo vamos a construir una casita con formas para Tito.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Cuento: la casita de formas",
+    "items": [
+     "cuadrado:rojo",
+     "triangulo:azul",
+     "rectangulo:cafe",
+     "circulo:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Cuento: la casita de formas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Amigos! Tito quiere una casita para jugar. ¿Lo ayudamos? Tenemos muchas formas de colores aquí en el pasto.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "enty",
+    "objetos": [
+     {
+      "item": "cuadrado:rojo",
+      "x": 0.42
+     },
+     {
+      "item": "triangulo:azul",
+      "x": 0.52
+     },
+     {
+      "item": "rectangulo:cafe",
+      "x": 0.6
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Primero la pared! Yo traigo este cuadrado rojo, grandote. Cuatro lados iguales para que la casa sea fuerte.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "lumi",
+    "objetos": [
+     {
+      "item": "cuadrado:rojo",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Y yo traigo el techo! Un triángulo azul, con su puntita para arriba. Así no le entra la lluvia.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "nubi",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "nubi",
+    "objetos": [
+     {
+      "item": "cuadrado:rojo",
+      "x": 0.5
+     },
+     {
+      "item": "triangulo:azul",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mmm… pero no tiene puerta. ¿Cómo voy a entrar a mi casita? ¡No puedo pasar por la pared!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.65,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.3,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "derecha"
+     }
+    ],
+    "habla": "tito",
+    "objetos": [
+     {
+      "item": "cuadrado:rojo",
+      "x": 0.45
+     },
+     {
+      "item": "triangulo:azul",
+      "x": 0.45,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Yo sé, yo sé! Una puerta es larga, como un rectángulo. Aquí tienes un rectángulo café. ¡Ya puedes entrar!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "kiki",
+    "objetos": [
+     {
+      "item": "rectangulo:cafe",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "¡Gracias, Kiki! Y para ver el sol, ponemos una ventana redonda. ¡Un círculo amarillo! Ahora sí, mi casita está completa.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.6,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "feliz",
+      "accion": "saludar",
+      "mirar": "derecha"
+     }
+    ],
+    "habla": "tito",
+    "objetos": [
+     {
+      "item": "casa",
+      "x": 0.42
+     },
+     {
+      "item": "circulo:amarillo",
+      "x": 0.42,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Cuadrado, triángulo, rectángulo y círculo. ¡Con las formas, y trabajando juntos, hicimos la casita más bonita del jardín!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.33,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.67,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "enty",
+    "objetos": [
+     {
+      "item": "casa",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡Qué buen cuento! Ahora ponte de pie, porque vamos a hacer las formas con todo el cuerpo. ¿Listo? ¡Arriba!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos con las formas!",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "¡A movernos con las formas!",
+   "sonido": "boing"
+  },
+  {
+   "texto": "¡Círculo! Haz un círculo grandote con tus brazos arriba de tu cabeza, y da una vueltita. ¡Redondo, redondo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Círculo",
+    "color": "rojo",
+    "item": "circulo:rojo",
+    "sub": "¡Da una vuelta!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "¡Triángulo! Junta tus manos arriba como un techito, y abre tus piernas. ¡Eres un triángulo gigante!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Triángulo",
+    "color": "amarillo",
+    "item": "triangulo:amarillo",
+    "sub": "¡Haz un techito!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "pop"
+  },
+  {
+   "texto": "¡Cuadrado! Camina dando cuatro pasos: uno hacia adelante, uno al lado, uno hacia atrás y otro al lado. ¡Uno, dos, tres, cuatro!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Cuadrado",
+    "color": "azul",
+    "item": "cuadrado:azul",
+    "sub": "¡Cuatro pasos!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡Estrella! Salta y abre bien tus brazos y tus piernas, como una estrella brillante. ¡Salta, estrellita!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Estrella",
+    "color": "amarillo",
+    "item": "estrella:amarillo",
+    "sub": "¡Salta!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "boing"
+  },
+  {
+   "texto": "Ahora más rápido. ¡Círculo! Vuelta. ¡Estrella! Salta. ¡Triángulo! Techito. ¡Cuadrado! Cuatro pasos.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "estrella:amarillo",
+     "triangulo:amarillo",
+     "cuadrado:azul"
+    ],
+    "etiquetas": [
+     "Vuelta",
+     "Salta",
+     "Techito",
+     "Pasos"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Uf, qué bien lo hiciste! Ahora respira profundo, como inflando un globo redondo… y suelta el aire despacito. Ahora siéntate.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo"
+    ],
+    "etiquetas": [
+     "Respira"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama estrella. ¡Estrella! Dilo conmigo, fuerte y clarito: ¡estrella!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Estrella",
+    "color": "amarillo",
+    "item": "estrella:amarillo",
+    "sub": "Cinco puntas"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Estrella",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "La estrella tiene cinco puntitas. Abre tu manita y cuenta tus deditos: ¡cinco! Igual que las puntas de la estrella.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Estrella",
+    "color": "amarillo",
+    "item": "estrella:amarillo",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántas estrellas amarillas. Vamos a contarlos juntos con tu dedito: uno, dos, tres, cuatro, cinco.",
+   "visual": {
+    "tipo": "contar",
+    "item": "estrella:amarillo",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Mira estas estrellas de colores: amarilla, azul, roja y morada. Todas tienen cinco puntitas. ¡Estrella!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "estrella:amarillo",
+     "estrella:azul",
+     "estrella:rojo",
+     "estrella:morado"
+    ],
+    "etiquetas": [
+     "Amarilla",
+     "Azul",
+     "Roja",
+     "Morada"
+    ],
+    "texto": "Estrella"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Dónde vemos las estrellas brillar cuando ya es de noche y nos vamos a dormir? Piénsalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Dónde brillan las estrellas?",
+    "items": [
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡En el cielo! De noche, el cielo se llena de estrellitas que brillan junto a la luna. ¡Estrella!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Estrella",
+    "color": "amarillo",
+    "item": "estrella:amarillo",
+    "sub": "Cinco puntas"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama corazón. ¡Corazón! Dilo conmigo, fuerte y clarito: ¡corazón!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Corazón",
+    "color": "rosa",
+    "item": "corazon:rosa",
+    "sub": "Cariño"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Corazón"
+  },
+  {
+   "texto": "El corazón tiene dos curvitas arriba y una puntita abajo. Dibújalo conmigo: curvita, curvita y bajamos a la puntita.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Corazón",
+    "color": "rosa",
+    "item": "corazon:rosa",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos corazones rojos. Vamos a contarlos juntos con tu dedito: uno, dos, tres, cuatro, cinco, seis.",
+   "visual": {
+    "tipo": "contar",
+    "item": "corazon:rojo",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Hay corazones de muchos colores: rojo, rosa, morado y naranja. El corazón es la forma del cariño. ¡Corazón!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "corazon:rojo",
+     "corazon:rosa",
+     "corazon:morado",
+     "corazon:naranja"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Rosa",
+     "Morado",
+     "Naranja"
+    ],
+    "texto": "Corazón"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Haz un corazón con tus manitas y mándaselo a alguien que quieres mucho. ¿A quién se lo vas a mandar?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿A quién le mandas un corazón?",
+    "items": [
+     "corazon:rosa",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Qué bonito! Ese corazón está lleno de cariño. Yo también te mando uno a ti. ¡Corazón!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Corazón",
+    "color": "rosa",
+    "item": "corazon:rosa",
+    "sub": "Cariño"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama óvalo. ¡Óvalo! Dilo conmigo, fuerte y clarito: ¡óvalo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Óvalo",
+    "color": "morado",
+    "item": "ovalo:morado",
+    "sub": "Como un huevo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Óvalo"
+  },
+  {
+   "texto": "El óvalo es como un círculo estiradito, como un huevo. Dibújalo conmigo: una vuelta larga y suavecita. ¡Óvalo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Óvalo",
+    "color": "morado",
+    "item": "ovalo:morado",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos óvalos morados. Vamos a contarlos juntos con tu dedito: uno, dos, tres, cuatro.",
+   "visual": {
+    "tipo": "contar",
+    "item": "ovalo:morado",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Tienen forma de óvalo el huevito, la uva, este pececito y este globo. ¡Óvalo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "ovalo:blanco",
+     "uva",
+     "pez:azul",
+     "globo:verde"
+    ],
+    "etiquetas": [
+     "Huevo",
+     "Uva",
+     "Pez",
+     "Globo"
+    ],
+    "texto": "Óvalo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué cosa con forma de óvalo pone la gallina y de ahí sale un pollito? Piénsalo… pío, pío.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿De dónde sale el pollito?",
+    "items": [
+     "pollito"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Un huevo! El huevo tiene forma de óvalo, y de él sale el pollito. ¡Óvalo! ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Óvalo",
+    "color": "morado",
+    "item": "ovalo:morado",
+    "sub": "Como un huevo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora conocemos una forma nueva. Esta forma se llama rombo. ¡Rombo! Dilo conmigo, fuerte y clarito: ¡rombo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rombo",
+    "color": "naranja",
+    "item": "rombo:naranja",
+    "sub": "Como una cometa"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Rombo"
+  },
+  {
+   "texto": "El rombo es como un cuadrado que se inclinó para bailar. Tiene una puntita arriba, una abajo y dos a los lados. ¡Dibújalo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rombo",
+    "color": "naranja",
+    "item": "rombo:naranja",
+    "sub": "¡Dibújalo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Mira cuántos rombos naranjas. Vamos a contarlos juntos con tu dedito: uno, dos, tres.",
+   "visual": {
+    "tipo": "contar",
+    "item": "rombo:naranja",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Tienen forma de rombo esta cometa que vuela, este rombo verde y este rombo azul. ¡Rombo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "cometa",
+     "rombo:verde",
+     "rombo:azul"
+    ],
+    "etiquetas": [
+     "Cometa",
+     "Verde",
+     "Azul"
+    ],
+    "texto": "Rombo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Qué juguete con forma de rombo vuela muy alto en el cielo cuando hace viento? Piénsalo…",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué vuela con el viento?",
+    "items": [
+     "nube",
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡La cometa! La cometa tiene forma de rombo y baila con el viento. ¡Rombo! ¡Eres genial!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rombo",
+    "color": "naranja",
+    "item": "rombo:naranja",
+    "sub": "Como una cometa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Lo lograste! Ya conoces ocho formas. Ahora vamos a repasar. Dime el nombre de la forma antes que yo, ¿sí?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Repaso de formas!",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo",
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Repaso",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Esta forma es… ¡círculo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo"
+    ],
+    "etiquetas": [
+     "Círculo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡cuadrado! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡triángulo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡rectángulo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡estrella! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo",
+     "Estrella"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡corazón! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo",
+     "corazon:rosa"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo",
+     "Estrella",
+     "Corazón"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡óvalo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo",
+     "corazon:rosa",
+     "ovalo:morado"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo",
+     "Estrella",
+     "Corazón",
+     "Óvalo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Esta forma es… ¡rombo! ¡Muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo",
+     "corazon:rosa",
+     "ovalo:morado",
+     "rombo:naranja"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo",
+     "Estrella",
+     "Corazón",
+     "Óvalo",
+     "Rombo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 0.8
+  },
+  {
+   "texto": "Ocho formas. ¡Qué bonitas! Círculo, cuadrado, triángulo, rectángulo, estrella, corazón, óvalo y rombo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo",
+     "corazon:rosa",
+     "ovalo:morado",
+     "rombo:naranja"
+    ],
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado",
+     "Triángulo",
+     "Rectángulo",
+     "Estrella",
+     "Corazón",
+     "Óvalo",
+     "Rombo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Y hay una forma más, para los más grandes: el hexágono, con seis lados. ¡Las abejitas hacen sus casitas con hexágonos!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hexagono:amarillo",
+     "abeja"
+    ],
+    "etiquetas": [
+     "Hexágono",
+     "Abeja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "zum"
+  },
+  {
+   "texto": "¡Ahora vamos a jugar a las adivinanzas! Yo te pregunto, tú piensas, y luego lo decimos juntos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas de formas!",
+    "items": [
+     "estrella:morado",
+     "corazon:rosa",
+     "triangulo:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Primera adivinanza. ¿Cuál de estas formas es redonda, sin esquinas? Búscala con tu dedito.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "triangulo:azul",
+     "circulo:rojo",
+     "cuadrado:verde"
+    ],
+    "respuesta": "circulo:rojo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El círculo! Es redondito y no tiene esquinas. ¡Lo hiciste genial!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "circulo:rojo",
+    "sub": "Círculo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estas formas tiene tres lados y tres puntitas? Míralas bien…",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "rombo:naranja",
+     "corazon:rosa",
+     "triangulo:amarillo"
+    ],
+    "respuesta": "triangulo:amarillo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El triángulo! Uno, dos, tres lados. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "triangulo:amarillo",
+    "sub": "Triángulo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estas formas tiene cinco puntitas y brilla de noche? Piénsalo…",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "ovalo:morado",
+     "estrella:amarillo",
+     "rectangulo:verde"
+    ],
+    "respuesta": "estrella:amarillo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La estrella! Cinco puntitas brillantes. ¡Eres un campeón de las formas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "estrella:amarillo",
+    "sub": "Estrella"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estas formas es la del cariño, con dos curvitas arriba? Una pista: está en el centro de los abrazos.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "cuadrado:azul",
+     "corazon:rojo",
+     "circulo:amarillo"
+    ],
+    "respuesta": "corazon:rojo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El corazón! La forma del cariño. ¡Bravo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "corazon:rojo",
+    "sub": "Corazón"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¿Cuál de estos dibujos tiene forma de rectángulo, largo y con páginas? Búscalo con tus ojitos.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pelota",
+     "libro",
+     "naranja"
+    ],
+    "respuesta": "libro"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El libro! Es un rectángulo lleno de cuentos. ¡Excelente!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sí!",
+    "color": "verde",
+    "item": "libro",
+    "sub": "Libro"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Última adivinanza, la más difícil. Cuenta los triángulos con tu dedito. ¿Cuántos hay?",
+   "visual": {
+    "tipo": "contar",
+    "item": "triangulo:azul",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hay seis! Uno, dos, tres, cuatro, cinco, seis triángulos azules. ¡Muy bien, lo hiciste increíble!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "6",
+    "color": "azul",
+    "item": "triangulo:azul",
+    "sub": "Seis"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Hoy aprendimos las formas: círculo, cuadrado, triángulo, rectángulo, estrella, corazón, óvalo y rombo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "cuadrado:azul",
+     "triangulo:amarillo",
+     "rectangulo:verde",
+     "estrella:amarillo",
+     "corazon:rosa",
+     "ovalo:morado",
+     "rombo:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!"
+  },
+  {
+   "texto": "Puedes seguir jugando en casa: busca formas en tus juguetes, en la ventana, en las galletas y en el plato de tu comida.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "regalo",
+     "pastel",
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "¿Cuál fue tu forma favorita? ¡Dilo en voz alta! La mía es la estrella, porque brilla como tú. ¡Todas las formas son bonitas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rosa",
+     "circulo:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Mis amigos y yo nos despedimos con una gran fiesta de formas. ¡Adiós, amiguitos! Nos vemos mañana para aprender algo nuevo.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "estrella:amarillo",
+      "x": 0.3,
+      "lugar": "aire"
+     },
+     {
+      "item": "corazon:rosa",
+      "x": 0.5,
+      "lugar": "aire"
+     },
+     {
+      "item": "circulo:rojo",
+      "x": 0.7,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Y si te gustó, pídele a un adulto que se suscriba al canal de Enty. ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  }
+ ]
+}
