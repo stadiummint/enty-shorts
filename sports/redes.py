@@ -16,8 +16,8 @@ from enty import redes as R
 
 from . import config
 
-PAGE_ID = os.getenv("SPORTS_META_PAGE_ID", "")
-IG_ID = os.getenv("SPORTS_META_IG_USER_ID", "")
+PAGE_ID = os.getenv("SPORTS_META_PAGE_ID") or "1505959255937461"  # página de Facebook "Enty Sports"
+IG_ID = os.getenv("SPORTS_META_IG_USER_ID") or ""  # sin Instagram por ahora
 YT_CANAL = "youtube.com/@EntySportsFacts"
 HIST_LARGOS = config.DATA / "historial_largos.json"
 ESTADO = config.DATA / "redes.json"  # {slug: {facebook_id, instagram_id}}: archivo aparte para no chocar con la producción
@@ -106,8 +106,18 @@ def largos(slug: str | None, now: str) -> int:
 def main() -> None:
     ap = argparse.ArgumentParser(prog="sports.redes")
     ap.add_argument("--slug")
+    ap.add_argument("--verificar", action="store_true", help="solo revisa que el token sirva (no publica nada)")
     a = ap.parse_args()
     if not _setup():
+        return
+    if a.verificar:
+        R.token_report()
+        info = R._check(R.requests.get(f"{R.GRAPH}/{PAGE_ID}", params={"fields": "name", "access_token": R._token()},
+                                       timeout=60), "verificar")
+        dbg = R.requests.get(f"{R.GRAPH}/debug_token", params={"input_token": R._token(), "access_token": R._token()},
+                             timeout=60).json().get("data", {})
+        exp = dbg.get("expires_at")
+        print(f"Token OK para la página «{info.get('name')}». Caduca: {'nunca' if exp == 0 else exp}")
         return
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     failed = largos(a.slug, now) + shorts(a.slug, now)
