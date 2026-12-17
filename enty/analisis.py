@@ -29,7 +29,8 @@ def youtube(ids: list[str]) -> dict:
         for it in res.get("items", []):
             s = it.get("statistics", {})
             out[it["id"]] = {"vistas": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
-                             "estado": it["status"].get("privacyStatus")}
+                             "estado": it["status"].get("privacyStatus"),
+                             "programado": it["status"].get("publishAt")}
     ch = yt.channels().list(part="statistics,snippet", mine=True).execute().get("items", [{}])[0]
     out["_canal"] = {k: ch.get("statistics", {}).get(k) for k in ("subscriberCount", "viewCount", "videoCount")}
     # Analytics (retención, minutos vistos): solo si el permiso lo deja
@@ -86,8 +87,9 @@ def cuentas() -> dict:
 def main() -> None:
     entries = [dict(e, tipo="short") for e in _hist("historial.json")] + \
               [dict(e, tipo="largo") for e in _hist("historial_largos.json")]
-    yt = youtube([e["youtube_id"] for e in entries if e.get("youtube_id")])
-    rep = {"fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": cuentas(),
+    viejos = [v for e in entries for v in e.get("youtube_viejos", [])]
+    yt = youtube([e["youtube_id"] for e in entries if e.get("youtube_id")] + viejos)
+    rep = {"viejos": {v: yt.get(v) for v in viejos}, "fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": cuentas(),
            "analytics_error": yt.get("_analytics_error"), "videos": []}
     for e in entries:
         row = {"slug": e["slug"], "titulo": e["title_es"], "tipo": e["tipo"], "publicar_en": e.get("publicar_en"),

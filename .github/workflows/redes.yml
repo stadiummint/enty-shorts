@@ -15,6 +15,9 @@ on:
       slug:
         description: "Publicar este video aunque no esté público en YouTube (opcional)"
         required: false
+      borrar_facebook:
+        description: "Borrar este video de la página de Facebook (id)"
+        required: false
       diagnostico:
         description: "Solo diagnóstico de Instagram (no publica nada)"
         type: boolean
@@ -48,7 +51,8 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           SLUG: ${{ inputs.slug }}
           DIAG: ${{ inputs.diagnostico && '1' || '' }}
-        run: python -m enty.redes ${SLUG:+--slug "$SLUG"} ${DIAG:+--diagnostico}
+          BORRAR: ${{ inputs.borrar_facebook }}
+        run: python -m enty.redes ${SLUG:+--slug "$SLUG"} ${DIAG:+--diagnostico} ${BORRAR:+--borrar-facebook "$BORRAR"}
       - name: Meter los videos publicados en sus listas de YouTube
         if: always() && !inputs.diagnostico
         env:

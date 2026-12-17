@@ -274,7 +274,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.redes")
     ap.add_argument("--slug", help="publicar este video aunque no esté público en YouTube")
     ap.add_argument("--diagnostico", action="store_true", help="prueba Instagram sin publicar nada")
+    ap.add_argument("--borrar-facebook", help="id de un video de la página que hay que borrar (p. ej. una versión con error)")
     args = ap.parse_args()
+    if args.borrar_facebook:
+        r = requests.delete(f"{GRAPH}/{args.borrar_facebook}", params={"access_token": _token()}, timeout=60)
+        print("Borrado de Facebook:", _check(r, "fb borrar"))
+        return
     if args.diagnostico:
         return diagnostico()
 
