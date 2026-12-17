@@ -50,7 +50,8 @@ def upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> s
     try:
         return _upload_youtube(story, video, publish_at)
     except Exception as exc:
-        if not publish_at:
+        # solo si YouTube rechazó la fecha (error 400); si fue la red o la cuota, no se reintenta aquí
+        if not publish_at or getattr(getattr(exc, "resp", None), "status", None) != 400:
             raise
         print(f"   YouTube no aceptó la programación ({exc}); lo subo en privado sin programar.")
         return _upload_youtube(story, video, None)
@@ -85,7 +86,7 @@ def _upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> 
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
     resp = None
     while resp is None:
-        _, resp = req.next_chunk()
+        _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     return f"https://studio.youtube.com/video/{resp['id']}/edit"
 
 

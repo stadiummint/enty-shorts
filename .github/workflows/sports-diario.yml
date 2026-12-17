@@ -49,18 +49,14 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          git config user.name "enty-bot"
-          git config user.email "enty-bot@users.noreply.github.com"
-          git add data/sports/historial.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "Historial Sports: Shorts producidos"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          python -m salud.guardar "Historial Sports: Shorts producidos" data/sports/historial.json
       - name: Guardar los videos (para Facebook e Instagram)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view videos-sports >/dev/null 2>&1 || gh release create videos-sports --title "Videos de Enty Sports" --notes "Videos producidos de Enty Sports."
-          for f in out-sports/*/final/*.mp4; do if [ -e "$f" ]; then gh release upload videos-sports "$f" --clobber; fi; done
+          for f in out-sports/*/final/*.mp4; do if [ -e "$f" ]; then for i in 1 2 3 4; do gh release upload videos-sports "$f" --clobber && break; echo "reintento subir $f"; sleep $((i * 15)); done; fi; done
       - name: Copia de respaldo de los videos
         if: always()
         uses: actions/upload-artifact@v4
