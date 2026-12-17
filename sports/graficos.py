@@ -686,7 +686,8 @@ TRANS_S = 0.28
 
 USAR_3D = os.getenv("SPORTS_3D", "0") == "1"
 BLENDER_PY = os.getenv("ENTY_BLENDER_PYTHON", "python3.11")
-FPS_3D = 15
+FPS_3D = 30
+TROZO_3D = 45            # cuadros por pedazo de trabajo (se reparten entre muchas máquinas)
 
 
 class Escena3D:
@@ -712,26 +713,90 @@ class Escena3D:
         return a.copy() if k < 0.25 or i + 1 >= len(self.files) else Image.blend(a, self._get(i + 1), 0.5)
 
 
+def _campo_png(deporte: str, horizontal: bool, out: Path) -> Path:
+    """Cancha al doble de resolución (suavizada) para que las líneas no se vean pixeleadas en 3D."""
+    im = _campo(deporte, 2884, 1544) if horizontal else _campo(deporte, 1220, 1920)
+    im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)).save(out)
+    return out
+
+
+def blender_cmd(visual: dict, deporte: str, dur: float, idx: int, campo: Path, salida: Path, horizontal: bool,
+                cuadros: str | None = None) -> list[str]:
+    escala = os.getenv("SPORTS_3D_ESCALA_LARGO" if horizontal else "SPORTS_3D_ESCALA", "75" if horizontal else "100")
+    cmd = [BLENDER_PY, "-m", "sports.escena3d", json.dumps(visual, ensure_ascii=False), "--deporte", deporte,
+           "--segundos", f"{dur:.3f}", "--fps", str(FPS_3D), "--salida", str(salida), "--idx", str(idx),
+           "--campo", str(campo), "--escala", escala, "--muestras", os.getenv("SPORTS_3D_MUESTRAS", "8")]
+    if horizontal:
+        cmd.append("--horizontal")
+    if cuadros:
+        cmd += ["--cuadros", cuadros]
+    return cmd
+
+
+def unidades_3d(escenas: list[dict]) -> list[dict]:
+    """Parte cada escena en pedazos de TROZO_3D cuadros. escenas: [{carpeta, visual, deporte, dur, idx, horizontal}]."""
+    out = []
+    for e in escenas:
+        n = max(2, int(round(e["dur"] * FPS_3D)))
+        for a in range(1, n + 1, TROZO_3D):
+            out.append({**e, "desde": a, "hasta": min(n, a + TROZO_3D - 1)})
+    return out
+
+
+def render_unidad(u: dict) -> bool:
+    """Renderiza un pedazo (cuadros desde-hasta) y lo deja como <carpeta>/trozos/NNNNN.mp4."""
+    carpeta = Path(u["carpeta"])
+    trozo = carpeta / "trozos" / f"{u['desde']:05d}.mp4"
+    if trozo.exists():
+        return True
+    tmp = carpeta / f"tmp_{u['desde']:05d}"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    campo = _campo_png(u["deporte"], u["horizontal"], carpeta / "campo.png") if not (carpeta / "campo.png").exists() \
+        else carpeta / "campo.png"
+    r = subprocess.run(blender_cmd(u["visual"], u["deporte"], u["dur"], u["idx"], campo, tmp, u["horizontal"],
+                                   f"{u['desde']}-{u['hasta']}"), cwd=str(C.ROOT), capture_output=True, text=True)
+    pngs = sorted(tmp.glob("*.png"))
+    if r.returncode != 0 or len(pngs) != u["hasta"] - u["desde"] + 1:
+        print(f"   (falló el pedazo {u['desde']}-{u['hasta']} de {carpeta.name}) {r.stderr[-300:]}", flush=True)
+        return False
+    trozo.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", str(FPS_3D), "-start_number",
+                    str(u["desde"]), "-i", str(tmp / "%05d.png"), "-c:v", "libx264", "-preset", "medium", "-crf", "12",
+                    "-pix_fmt", "yuv420p", str(trozo)], check=True)
+    for p in tmp.iterdir():
+        p.unlink()
+    tmp.rmdir()
+    return True
+
+
+def carpeta_3d(slug: str, idx: int) -> Path:
+    return C.OUT / "prep" / slug / "3d" / f"{idx:03d}"
+
+
 def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, size: tuple[int, int],
               horizontal: bool = False, solo_existente: bool = False) -> "Escena3D | None":
-    """Cuadros 3D con físicas de una escena. Usa los ya hechos (cuadros/ o escena.mp4) o los renderiza con Blender.
-    Si Blender falla, regresa None y se usa la versión 2D."""
-    cuadros, mp4 = carpeta / "cuadros", carpeta / "escena.mp4"
-    if not any(cuadros.glob("*.png")) and mp4.exists():
+    """Cuadros 3D con físicas de una escena: une los pedazos ya hechos en otras máquinas (trozos/*.mp4) o, si no
+    hay y se permite, la renderiza aquí. Si falta algo o Blender falla regresa None y la escena va en 2D."""
+    cuadros = carpeta / "cuadros"
+    n = max(2, int(round(dur * FPS_3D)))
+    trozos = sorted((carpeta / "trozos").glob("*.mp4"))
+    if not any(cuadros.glob("*.png")) and trozos:
+        esperados = len(range(1, n + 1, TROZO_3D))
+        if len(trozos) < esperados:
+            print(f"   (faltan pedazos 3D de la escena {idx + 1}: {len(trozos)}/{esperados}; va en 2D)", flush=True)
+            return None
         cuadros.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp4), str(cuadros / "%05d.png")],
-                       check=True)
+        lst = carpeta / "trozos.txt"
+        lst.write_text("".join(f"file '{t.resolve()}'\n" for t in trozos))
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                        str(cuadros / "%05d.png")], check=True)
     if not any(cuadros.glob("*.png")):
         if solo_existente:
             return None
         carpeta.mkdir(parents=True, exist_ok=True)
-        campo = carpeta / "campo.png"
-        (_campo(deporte, 2884, 1544) if horizontal else _campo(deporte, 1220, 1920)).save(campo)
-        cmd = [BLENDER_PY, "-m", "sports.escena3d", json.dumps(visual, ensure_ascii=False), "--deporte", deporte,
-               "--segundos", f"{dur:.3f}", "--fps", str(FPS_3D), "--salida", str(cuadros),
-               "--idx", str(idx), "--campo", str(campo), "--escala", os.getenv("SPORTS_3D_ESCALA", "60"),
-               "--muestras", os.getenv("SPORTS_3D_MUESTRAS", "8")] + (["--horizontal"] if horizontal else [])
-        r = subprocess.run(cmd, cwd=str(C.ROOT), capture_output=True, text=True)
+        campo = _campo_png(deporte, horizontal, carpeta / "campo.png")
+        r = subprocess.run(blender_cmd(visual, deporte, dur, idx, campo, cuadros, horizontal), cwd=str(C.ROOT),
+                           capture_output=True, text=True)
         if r.returncode != 0:
             print(f"   (3D falló en la escena {idx + 1}; uso 2D) {r.stderr[-400:]}", flush=True)
             return None
@@ -755,7 +820,8 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
         dep = sc.get("deporte", deporte)
         bg = background(dep, idx)  # cada escena con otro fondo
         frames = int(round(dur * C.FPS))
-        e3d = escena_3d(sc.get("visual", {}), dep, dur, idx, out.parent / "3d" / f"{idx:03d}", (W, H)) if USAR_3D else None
+        e3d = escena_3d(sc.get("visual", {}), dep, dur, idx, carpeta_3d(guion["slug"], idx), (W, H),
+                        solo_existente=os.getenv("SPORTS_3D_LOCAL", "0") != "1") if USAR_3D else None
         last = None
         for f in range(frames):
             t = f / C.FPS

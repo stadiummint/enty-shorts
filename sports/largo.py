@@ -244,8 +244,8 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
         frames = int(round(dur * FPS))
         nxt = scs[idx + 1] if idx + 1 < len(scs) else None
         st_from = dur - STINGER_S if nxt is not None and nxt.get("_inicio") else None
-        e3d = G.escena_3d(sc.get("visual", {}), dep, dur, idx, work_dir(ep) / "3d" / f"{idx:03d}", (W, H),
-                          horizontal=True, solo_existente=True)
+        e3d = G.escena_3d(sc.get("visual", {}), dep, dur - (STINGER_S if st_from is not None else 0), idx,
+                          work_dir(ep) / "3d" / f"{idx:03d}", (W, H), horizontal=True, solo_existente=True)
         tipo = 2 if sc.get("_inicio") else G.tipo_transicion(idx)
         last = None
         for f in range(frames):
@@ -281,24 +281,20 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
 
 
 def tresd(ep: dict, parte: int, de: int) -> None:
-    """Renderiza en 3D las escenas que le tocan a esta máquina (idx % de == parte) y las guarda como escena.mp4."""
+    """Renderiza en 3D los pedazos que le tocan a esta máquina (pedazo % de == parte)."""
     scs = escenas(ep)
     durs = duraciones(ep, scs)
+    lista = []
     for idx, (sc, dur) in enumerate(zip(scs, durs)):
-        if idx % de != parte:
-            continue
         nxt = scs[idx + 1] if idx + 1 < len(scs) else None
-        largo = dur - (STINGER_S if nxt is not None and nxt.get("_inicio") else 0)
-        carpeta = work_dir(ep) / "3d" / f"{idx:03d}"
-        e = G.escena_3d(sc.get("visual", {}), sc["deporte"], largo, idx, carpeta, (W, H), horizontal=True)
-        if e is None:
-            continue
-        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", str(G.FPS_3D), "-i",
-                        str(carpeta / "cuadros" / "%05d.png"), "-c:v", "libx264", "-crf", "15", "-pix_fmt", "yuv444p",
-                        str(carpeta / "escena.mp4")], check=True)
-        for f in (carpeta / "cuadros").glob("*.png"):
-            f.unlink()
-        print(f"   3D escena {idx + 1}/{len(scs)} lista", flush=True)
+        lista.append({"carpeta": str(work_dir(ep) / "3d" / f"{idx:03d}"), "visual": sc.get("visual", {}),
+                      "deporte": sc["deporte"], "idx": idx, "horizontal": True,
+                      "dur": dur - (STINGER_S if nxt is not None and nxt.get("_inicio") else 0)})
+    mias = [u for k, u in enumerate(G.unidades_3d(lista)) if k % de == parte]
+    print(f"Pedazos 3D para esta máquina: {len(mias)}", flush=True)
+    for k, u in enumerate(mias, 1):
+        ok = G.render_unidad(u)
+        print(f"   {k}/{len(mias)} escena {u['idx'] + 1} cuadros {u['desde']}-{u['hasta']} {'✓' if ok else '✗'}", flush=True)
 
 
 def efectos_extra(scs: list[dict], durs: list[float]) -> list[tuple[str, float, float]]:

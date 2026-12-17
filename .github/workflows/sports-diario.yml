@@ -17,25 +17,87 @@ permissions:
 concurrency: enty-sports
 
 env:
-  SPORTS_3D: "0"   # "1" = escenas en 3D con físicas (Blender)
+  SPORTS_3D: "1"   # "1" = escenas en 3D con físicas (Blender), repartidas en 20 máquinas
 
 jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      hay: ${{ steps.prep.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: env.SPORTS_3D == '1'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: env.SPORTS_3D == '1'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 && pip install -r requirements.txt
+      - name: Cache de modelos de voz
+        if: env.SPORTS_3D == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-v1
+      - name: Elegir guiones y grabar voces
+        id: prep
+        if: env.SPORTS_3D == '1'
+        env:
+          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '3' }}
+        run: python -m sports.preparar
+      - uses: actions/upload-artifact@v4
+        if: steps.prep.outputs.hay == '1'
+        with:
+          name: prep-sports
+          path: out-sports/prep/
+          retention-days: 2
+
+  tresd:
+    needs: preparar
+    if: needs.preparar.outputs.hay == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - id: py311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Blender (bpy)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep-sports
+          path: out-sports/prep
+      - name: Escenas 3D de esta parte
+        env:
+          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+        run: python -m sports.tresd --parte ${{ matrix.parte }} --de 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tresd-shorts-${{ matrix.parte }}
+          path: out-sports/prep/*/3d/*/trozos/*.mp4
+          if-no-files-found: ignore
+          retention-days: 2
+
   producir:
+    needs: [preparar, tresd]
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
-      - id: py311
-        if: env.SPORTS_3D == '1'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Blender (bpy) para las escenas 3D
-        if: env.SPORTS_3D == '1'
-        run: |
-          sudo apt-get update && sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
-          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
-          echo "ENTY_BLENDER_PYTHON=${{ steps.py311.outputs.python-path }}" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,6 +109,20 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-chatterbox-v1
+      - name: Traer voces preparadas
+        if: needs.preparar.outputs.hay == '1'
+        uses: actions/download-artifact@v4
+        with:
+          name: prep-sports
+          path: out-sports/prep
+      - name: Traer escenas 3D
+        if: needs.preparar.outputs.hay == '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tresd-shorts-*
+          path: out-sports/prep
+          merge-multiple: true
       - name: Validar guiones
         run: python -m sports.guion guiones-sports/*.json || true
       - name: Producir los guiones pendientes
