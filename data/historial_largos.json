@@ -17,10 +17,13 @@
     "slug": "aprendemos-los-colores",
     "title_es": "Aprende los colores con Enty 🎈 | Rojo, azul, amarillo y más | Video educativo para niños",
     "tema": "los colores",
-    "youtube_id": "rPUkmMSDWh8",
+    "youtube_id": "VoBRcB0cQKM",
     "publicar_en": "2026-12-17T18:00:00Z",
     "segundos": 574.6,
     "description_es": "Aprende los colores con Enty y sus amigos: rojo, azul, amarillo, verde, naranja, morado, rosa y café. Buscamos colores en frutas, animales y en casa, escuchamos un cuento sobre una fiesta de colores, nos movemos y jugamos a las adivinanzas. Ideal para niños de 2 a 6 años.",
-    "largo": true
+    "largo": true,
+    "youtube_viejos": [
+      "rPUkmMSDWh8"
+    ]
   }
 ]
