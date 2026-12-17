@@ -83,7 +83,17 @@ def main() -> None:
     print(f"4/4 Subiendo a YouTube{' programado ' + when + ' UTC' if when else ''}…", flush=True)
     link = publicar.upload_youtube(g, res["video"], when)
     vid = link.split("/video/")[1].split("/")[0]
-    guion_mod.save_to_history(g, youtube_id=vid, publicar_en=when, segundos=res["seconds"])
+    extra = {}
+    try:
+        from googleapiclient.discovery import build
+
+        from . import portada
+        yt = build("youtube", "v3", credentials=publicar._creds(), cache_discovery=False)
+        if portada.poner(yt, vid, g["title_es"], g.get("deporte") or "futbol"):
+            extra["miniatura_puesta"] = True
+    except Exception as exc:  # noqa: BLE001 — la miniatura nunca debe tumbar la subida
+        print(f"   (sin miniatura: {str(exc)[:200]})")
+    guion_mod.save_to_history(g, youtube_id=vid, publicar_en=when, segundos=res["seconds"], **extra)
     print(f"   Listo para aprobar: {link}")
     shutil.copy(notes, config.OUT / "ultimo.txt")
 
