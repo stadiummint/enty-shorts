@@ -1,0 +1,40 @@
+"""Configuración de Enty Sports. Todo vive aparte de Enty Stories (carpeta enty/)."""
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets" / "sports"
+DATA = ROOT / "data" / "sports"
+GUIONES = ROOT / "guiones-sports"
+OUT = ROOT / "out-sports"
+
+FONT = ASSETS / "fonts" / "Anton-Regular.ttf"
+WATERMARK_IMAGE = ASSETS / "enty-sports-marca-agua.png"
+VOICES_DIR = ASSETS / "voces"
+HISTORY_FILE = DATA / "historial.json"
+
+TTS_PROVIDER = os.getenv("SPORTS_TTS", "chatterbox")  # chatterbox | demo
+CHATTERBOX_PYTHON = os.getenv("ENTY_CHATTERBOX_PYTHON", sys.executable)
+TTS_EXAGGERATION = os.getenv("SPORTS_TTS_EXAGGERATION", "0.75")
+
+# Video
+WIDTH, HEIGHT, FPS = 1080, 1920, 30
+SCENE_PAD_S = 0.35       # ritmo más rápido que en Stories
+MAX_SECONDS = 58
+MUSIC_VOLUME = 0.13
+
+# Colores de la marca
+NAVY = (9, 22, 48)
+NAVY_2 = (18, 40, 82)
+TURQUOISE = (25, 200, 180)
+YELLOW = (255, 201, 60)
+ORANGE = (255, 122, 48)
+WHITE = (255, 255, 255)
+
+# Publicación (canal propio, con su propio token de Google)
+YOUTUBE_CATEGORY = "17"  # Sports
+SCHEDULE = [h.strip() for h in os.getenv("SPORTS_SCHEDULE", "13:00,19:00").split(",") if h.strip()]
+TIMEZONE = os.getenv("SPORTS_TZ", "America/Mexico_City")
+AUTO_SCHEDULE = os.getenv("SPORTS_AUTO_SCHEDULE", "1") == "1"
+MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "1"))  # 1 mientras comparte cuota de YouTube con Stories

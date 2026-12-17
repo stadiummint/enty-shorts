@@ -1,4 +1,4 @@
-name: Producir Shorts de Enty
+name: Stories · Producir Shorts de Enty
 
 # Claude escribe los cuentos (cuentos/*.json) y los sube al repositorio.
 # Este flujo convierte cada cuento nuevo en un Short y lo entrega para aprobación.

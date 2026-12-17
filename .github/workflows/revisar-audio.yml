@@ -1,4 +1,4 @@
-name: Revisar audio de un video
+name: Stories · Revisar audio de un video
 
 # Transcribe el inicio de un video del release "videos" para revisar que la voz diga lo que debe.
 on:

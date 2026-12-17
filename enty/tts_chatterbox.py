@@ -4,6 +4,7 @@ Uso interno: python -m enty.tts_chatterbox trabajos.json
 trabajos.json = [{"text": ..., "lang": "es"|"en", "out": "ruta.wav"}, ...]
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,10 @@ if perth.PerthImplicitWatermarker is None:  # el marcador de agua opcional no si
 import torchaudio as ta  # noqa: E402
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS  # noqa: E402
 
-VOICES = Path(__file__).resolve().parent.parent / "assets" / "voces"
+# Enty Sports usa sus propias voces de referencia y más energía (ver sports/voz.py).
+VOICES = Path(os.getenv("ENTY_VOCES_DIR") or Path(__file__).resolve().parent.parent / "assets" / "voces")
+EXAGGERATION = float(os.getenv("ENTY_TTS_EXAGGERATION", "0.65"))
+CFG_WEIGHT = float(os.getenv("ENTY_TTS_CFG", "0.45"))
 
 
 def max_seconds(text: str) -> float:
@@ -33,9 +37,10 @@ def main(jobs_file: str) -> None:
         best = None
         for intento in range(4):
             torch.manual_seed(1234 + intento * 7919)
+            ref = VOICES / f"{job['lang']}_ref.wav"
             wav = model.generate(job["text"], language_id=job["lang"],
-                                 audio_prompt_path=str(VOICES / f"{job['lang']}_ref.wav"),
-                                 exaggeration=0.65, cfg_weight=0.45)
+                                 audio_prompt_path=str(ref) if ref.exists() else None,
+                                 exaggeration=EXAGGERATION, cfg_weight=CFG_WEIGHT)
             secs = wav.shape[-1] / model.sr
             if best is None or secs < best[1]:
                 best = (wav, secs)

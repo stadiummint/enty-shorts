@@ -1,4 +1,29 @@
-# Enty · Cuentos y Stories: fábrica de Shorts
+# Enty: dos canales, una fábrica de Shorts
+
+| | **Enty Stories** | **Enty Sports** |
+|---|---|---|
+| Qué es | Cuentos originales para niños de 3 a 7 años | Datos e historias curiosas del deporte, para toda la familia |
+| Código | `enty/` | `sports/` |
+| Guiones | `cuentos/` (guía: `GUIONISTA.md`) | `guiones-sports/` (guía: `GUIONISTA-SPORTS.md`) |
+| Historial | `data/historial.json` | `data/sports/historial.json` |
+| Arte y voces | `assets/` | `assets/sports/` |
+| Flujos de GitHub Actions | los que empiezan con **Stories ·** | los que empiezan con **Sports ·** |
+| YouTube | hecho para niños, categoría Film & Animation | no es para niños, categoría Deportes |
+| Token de Google | `GOOGLE_REFRESH_TOKEN` | `SPORTS_GOOGLE_REFRESH_TOKEN` |
+
+Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el mismo método: audio en español dentro del video y pista en inglés para *Studio → Idiomas → Doblaje*.
+
+## Enty Sports: puesta en marcha
+
+1. Crea el canal **Enty Sports** en YouTube (puede ser un canal de marca en la misma cuenta de Google).
+2. En tu computadora: `python autorizar_google.py client_secret.json` y, al elegir cuenta, **elige el canal Enty Sports**. Guarda el token que imprime como secret `SPORTS_GOOGLE_REFRESH_TOKEN` en GitHub.
+3. Cuota de YouTube: los dos canales comparten la misma app de Google (10,000 unidades al día, 1,600 por video). Stories usa hasta 5 subidas diarias, así que Sports sube **1 al día** (`SPORTS_MAX_DIARIO`). Para subir más, pide aumento de cuota en el formulario de auditoría, o crea otra app de Google para Sports y guarda sus llaves como `SPORTS_GOOGLE_CLIENT_ID` y `SPORTS_GOOGLE_CLIENT_SECRET`.
+4. Probar sin subir: `python -m sports --guion guiones-sports/001-el-partido-de-tres-dias.json --no-publish` (con `--voz-demo` para no cargar el modelo de voz).
+5. La marca (logo, perfil, banner, marca de agua) se genera con `python -m sports.marca`.
+
+---
+
+# Enty Stories · fábrica de Shorts de cuentos
 
 Cada día salen 3 Shorts originales y animados de Enty y sus amigos, listos en YouTube Studio para que los apruebes. No hay que descargar nada.
 

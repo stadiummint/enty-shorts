@@ -1,0 +1,70 @@
+name: Sports · Producir Shorts de Enty Sports
+
+# Claude escribe los guiones (guiones-sports/*.json, con sus fuentes) y los sube a main.
+# Este flujo convierte cada guion nuevo en un Short y lo sube programado al canal de Enty Sports.
+# Todo lo de Sports está separado de Enty Stories: carpeta sports/, guiones-sports/, data/sports/ y su propio token.
+on:
+  push:
+    branches: [main]
+    paths: ["guiones-sports/**.json"]
+  schedule:
+    - cron: "20 10 * * *"   # 4:20 am Ciudad de México: sigue con los guiones que quedaron en cola
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: enty-sports
+
+jobs:
+  producir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2
+      - run: pip install -r requirements.txt
+      - name: Cache de modelos de voz
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-v1
+      - name: Validar guiones
+        run: python -m sports.guion guiones-sports/*.json || true
+      - name: Producir los guiones pendientes
+        env:
+          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '1' }}
+          SPORTS_AUTO_SCHEDULE: ${{ vars.SPORTS_AUTO_SCHEDULE || '1' }}
+          SPORTS_SCHEDULE: ${{ vars.SPORTS_SCHEDULE || '13:00,19:00' }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
+          SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+        run: python -m sports.pendientes
+      - name: Guardar historial
+        if: always()
+        run: |
+          git config user.name "enty-bot"
+          git config user.email "enty-bot@users.noreply.github.com"
+          git add data/sports/historial.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Historial Sports: Shorts producidos"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+      - name: Guardar los videos (para Facebook e Instagram)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view videos-sports >/dev/null 2>&1 || gh release create videos-sports --title "Videos de Enty Sports" --notes "Videos producidos de Enty Sports."
+          for f in out-sports/*/final/*.mp4; do if [ -e "$f" ]; then gh release upload videos-sports "$f" --clobber; fi; done
+      - name: Copia de respaldo de los videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-enty-sports
+          path: out-sports/*/final/
+          retention-days: 14
