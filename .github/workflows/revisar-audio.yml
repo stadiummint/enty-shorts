@@ -1,0 +1,35 @@
+name: Revisar audio de un video
+
+# Transcribe el inicio de un video del release "videos" para revisar que la voz diga lo que debe.
+on:
+  workflow_dispatch:
+    inputs:
+      archivo:
+        description: "Nombre del .mp4 en el release videos"
+        required: true
+      segundos:
+        description: "Segundos a transcribir"
+        default: "90"
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install faster-whisper
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download videos -p "${{ inputs.archivo }}" -D /tmp
+          ffmpeg -loglevel error -t ${{ inputs.segundos }} -i "/tmp/${{ inputs.archivo }}" -ac 1 -ar 16000 /tmp/a.wav
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          segs, _ = m.transcribe("/tmp/a.wav", language="es")
+          for s in segs:
+              print(f"{s.start:6.1f}-{s.end:6.1f} {s.text}")
+          PY
