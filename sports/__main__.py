@@ -1,0 +1,92 @@
+"""Enty Sports: convierte un guion en Short.
+
+  python -m sports --guion guiones-sports/001-x.json             # produce y sube (si hay token)
+  python -m sports --guion ... --no-publish                       # solo produce
+  python -m sports --guion ... --voz-demo --no-publish            # prueba rápida sin modelo de voz
+"""
+import argparse
+import json
+import os
+import shutil
+from datetime import datetime
+
+from enty.render import _mix_music, _narration_track, _run
+from enty.voice import duration
+
+from . import config, graficos, guion as guion_mod, musica, publicar, voz
+
+
+def durations(g: dict, voices: dict) -> list[float]:
+    durs = [max(duration(es), duration(en)) + config.SCENE_PAD_S for es, en in zip(voices["es"], voices["en"])]
+    durs[0] += 0.3
+    durs[-1] += 1.0
+    if sum(durs) > config.MAX_SECONDS:
+        raise ValueError(f"El Short dura {sum(durs):.1f} s; el máximo es {config.MAX_SECONDS} s. Acorta el guion.")
+    return durs
+
+
+def produce(g: dict, work, final) -> dict:
+    print("1/4 Grabando voces ES/EN…", flush=True)
+    voices = voz.synthesize(g, work)
+    durs = durations(g, voices)
+    total = sum(durs)
+    print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)
+    silent = work / "video_mudo.mp4"
+    graficos.render_video(g, durs, silent)
+    print("3/4 Música, efectos y mezcla…", flush=True)
+    music = musica.music(g["slug"], total + 1, work / "musica.wav")
+    sfx = musica.sfx_track(g, durs, work / "efectos.wav")
+    from enty import config as enty_cfg
+    enty_cfg.MUSIC_VOLUME = config.MUSIC_VOLUME
+    mixes = {}
+    for lang in ("es", "en"):
+        narr = work / f"narracion_{lang}.wav"
+        _narration_track(voices[lang], durs, narr)
+        mixes[lang] = work / f"mezcla_{lang}.wav"
+        _mix_music(narr, total, mixes[lang], music, sfx)
+    final.mkdir(parents=True, exist_ok=True)
+    video = final / f"{g['slug']}.mp4"
+    wm_w = int(config.WIDTH * 0.2)
+    fc = f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.7[wm];[0:v][wm]overlay=W-w-40:H-h-300[v]"
+    _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]), "-filter_complex", fc,
+          "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+          "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)])
+    audio_en = final / f"{g['slug']}_audio_en.mp3"
+    _run(["-i", str(mixes["en"]), "-t", f"{total:.3f}", "-c:a", "libmp3lame", "-b:a", "256k", str(audio_en)])
+    # Versión en inglés completa (video + voz EN), útil para Facebook/Instagram en inglés o para revisar
+    video_en = final / f"{g['slug']}_en.mp4"
+    _run(["-i", str(video), "-i", str(mixes["en"]), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+          "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video_en)])
+    return {"video": video, "video_en": video_en, "audio_en": audio_en, "seconds": round(total, 1)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="sports")
+    ap.add_argument("--guion", required=True)
+    ap.add_argument("--voz-demo", action="store_true")
+    ap.add_argument("--no-publish", action="store_true")
+    args = ap.parse_args()
+    if args.voz_demo:
+        config.TTS_PROVIDER = "demo"
+    g = guion_mod.load(args.guion)
+    print(f"«{g['title_es']}» / «{g['title_en']}»", flush=True)
+    run = config.OUT / f"{datetime.now():%Y%m%d-%H%M}-{g['slug']}"
+    work, final = run / "trabajo", run / "final"
+    work.mkdir(parents=True, exist_ok=True)
+    res = produce(g, work, final)
+    notes = publicar.notes_file(g, res, final / f"{g['slug']}_textos.txt")
+    print(f"   {res['video']} ({res['seconds']} s)")
+    if args.no_publish or not os.getenv("SPORTS_GOOGLE_REFRESH_TOKEN"):
+        print("4/4 Sin publicar (modo prueba o falta SPORTS_GOOGLE_REFRESH_TOKEN).")
+        return
+    when = publicar.next_slot({h.get("publicar_en") for h in guion_mod.load_history()}) if config.AUTO_SCHEDULE else None
+    print(f"4/4 Subiendo a YouTube{' programado ' + when + ' UTC' if when else ''}…", flush=True)
+    link = publicar.upload_youtube(g, res["video"], when)
+    vid = link.split("/video/")[1].split("/")[0]
+    guion_mod.save_to_history(g, youtube_id=vid, publicar_en=when, segundos=res["seconds"])
+    print(f"   Listo para aprobar: {link}")
+    shutil.copy(notes, config.OUT / "ultimo.txt")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-name: Reloj de Enty
+name: Stories · Reloj de Enty
 
 # El reloj interno de GitHub ("schedule") a veces no lanza las corridas a su hora, o no las lanza.
 # Este flujo hace de reloj: espera hasta el siguiente horario, lanza el flujo que toca y se vuelve a lanzar

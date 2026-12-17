@@ -1,0 +1,60 @@
+{
+  "slug": "el-partido-de-tres-dias",
+  "deporte": "tenis",
+  "tema": "récords",
+  "title_es": "El partido de tenis que duró 3 días 🎾",
+  "title_en": "The tennis match that lasted 3 days 🎾",
+  "description_es": "En Wimbledon 2010, John Isner y Nicolas Mahut jugaron el partido más largo de la historia: 11 horas y 5 minutos en tres días. Hasta el marcador se rindió.",
+  "description_en": "At Wimbledon 2010, John Isner and Nicolas Mahut played the longest match in tennis history: 11 hours and 5 minutes over three days. Even the scoreboard gave up.",
+  "hashtags": ["Tenis", "Wimbledon", "Tennis"],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships",
+    "https://guinnessworldrecords.com/world-records/longest-professional-tennis-match",
+    "https://www.tennismajors.com/wimbledon-news/when-isner-beat-mahut-fifth-wimbledons-11-hour-epic-defies-belief-decade-266996.html"
+  ],
+  "verificado": "2026-12-17: duración 11 h 5 min, 22-24 de junio de 2010, quinto set 70-68, 183 juegos, marcador congelado en 47-47; desempate en el último set desde 2019.",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas un partido de tenis que dura tres días?",
+      "narration_en": "Can you imagine a tennis match that lasts three whole days?",
+      "visual": {"tipo": "pregunta"},
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Wimbledon, 2010. John Isner, de Estados Unidos, contra Nicolas Mahut, de Francia.",
+      "narration_en": "Wimbledon, 2010. John Isner from the United States against Nicolas Mahut from France.",
+      "visual": {"tipo": "numero", "valor": "2010", "unidad": "USA vs FRA"},
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Jugaron once horas y cinco minutos. ¡El partido más largo de la historia!",
+      "narration_en": "They played for eleven hours and five minutes. The longest match in history!",
+      "visual": {"tipo": "numero", "valor": "11 h 5 min", "objeto": "cronometro"},
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En el último set, el marcador electrónico se quedó congelado en cuarenta y siete a cuarenta y siete.",
+      "narration_en": "In the final set, the electronic scoreboard froze at forty-seven all.",
+      "visual": {"tipo": "marcador", "local": "USA", "visitante": "FRA", "goles_local": "47", "goles_visitante": "47"},
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Al final ganó Isner: setenta a sesenta y ocho en ese set.",
+      "narration_en": "In the end, Isner won that set seventy to sixty-eight.",
+      "visual": {"tipo": "marcador", "local": "USA", "visitante": "FRA", "goles_local": "70", "goles_visitante": "68", "extra": "2010"},
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En total jugaron ciento ochenta y tres juegos.",
+      "narration_en": "Altogether, they played one hundred eighty-three games.",
+      "visual": {"tipo": "numero", "valor": "183", "contar": true},
+      "sonido": "campana"
+    },
+    {
+      "narration_es": "Años después, Wimbledon agregó un desempate en el último set. ¿Tú lo habrías aguantado?",
+      "narration_en": "Years later, Wimbledon added a final-set tiebreak. Could you have lasted that long?",
+      "visual": {"tipo": "cierre"},
+      "sonido": "silbato"
+    }
+  ]
+}

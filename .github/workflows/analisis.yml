@@ -1,4 +1,4 @@
-name: Analisis de redes
+name: Stories · Analisis de redes
 
 # Lee las estadísticas de YouTube, Facebook e Instagram (no publica nada) y las guarda en data/analisis/.
 on:
