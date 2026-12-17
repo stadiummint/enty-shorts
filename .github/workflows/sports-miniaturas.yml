@@ -34,4 +34,5 @@ jobs:
           exit $rc
       - name: Guardar historial
         if: always()
-        run: python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial.json data/sports/historial_largos.json
+        run: >-
+          python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial.json data/sports/historial_largos.json
