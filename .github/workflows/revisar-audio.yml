@@ -27,9 +27,12 @@ jobs:
           gh release download videos -p "${{ inputs.archivo }}" -D /tmp
           ffmpeg -loglevel error -t ${{ inputs.segundos }} -i "/tmp/${{ inputs.archivo }}" -ac 1 -ar 16000 /tmp/a.wav
           python - <<'PY'
+          import wave, numpy as np
           from faster_whisper import WhisperModel
+          w = wave.open("/tmp/a.wav")
+          audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
           m = WhisperModel("small", device="cpu", compute_type="int8")
-          segs, _ = m.transcribe("/tmp/a.wav", language="es")
+          segs, _ = m.transcribe(audio, language="es")
           for s in segs:
               print(f"{s.start:6.1f}-{s.end:6.1f} {s.text}")
           PY
