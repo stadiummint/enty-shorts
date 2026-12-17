@@ -28,6 +28,7 @@ RUPLOAD = "https://rupload.facebook.com"
 PAGE_ID = os.getenv("META_PAGE_ID", "1480647461804664")
 IG_ID = os.getenv("META_IG_USER_ID", "17841422678573301")
 RELEASE_TAG = "videos"
+YT_CANAL = "youtube.com/@EntyStories"
 
 
 _PAGE_TOKEN: str | None = None
@@ -90,7 +91,8 @@ def _check(r: requests.Response, step: str = "") -> dict:
 def caption(entry: dict) -> str:
     desc = entry.get("description_es", "").strip()
     return (f"{entry['title_es']}\n\n{desc}\n\n"
-            "🌱 Un cuento nuevo y original cada día con Enty, Lumi, Nubi, Tito y Kiki.\n\n"
+            "🌱 Un cuento nuevo y original cada día con Enty, Lumi, Nubi, Tito y Kiki.\n"
+            f"▶️ Más cuentos y videos para aprender en YouTube: {YT_CANAL}\n\n"
             "#CuentosInfantiles #CuentosParaNiños #CuentosCortos #Enty #Reels")
 
 
@@ -257,8 +259,10 @@ def largos(slug: str | None = None) -> None:
         try:
             video = download_video(e["slug"], config.OUT / "redes")
             text = (f"{e['title_es']}\n\n{e.get('description_es', '').strip()}\n\n"
-                    "🌱 Aprende jugando con Enty, Lumi, Nubi, Tito y Kiki. Videos educativos para niños de 2 a 6 años.\n\n"
-                    "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty")
+                    "🌱 Cuentos y videos educativos de Enty, Lumi, Nubi, Tito y Kiki para niños de 2 a 7 años.\n"
+                    f"▶️ Más videos en YouTube: {YT_CANAL}\n\n"
+                    + ("#CuentosInfantiles #CuentosParaDormir #Enty" if e.get("compilacion")
+                       else "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty"))
             e["facebook_id"] = facebook_video(video, e["title_es"], text)
             print(f"  ✓ Facebook (largo): {e['title_es']} ({e['facebook_id']})")
         except Exception as exc:  # noqa: BLE001

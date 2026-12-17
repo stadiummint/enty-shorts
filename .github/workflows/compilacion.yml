@@ -1,0 +1,44 @@
+name: Compilación diaria de cuentos
+
+# Junta 10 a 18 Shorts ya publicados en un video horizontal de 10 a 12 minutos (suma horas de visualización)
+# y lo programa en YouTube para las 6:00 pm. A esa hora también se copia a Facebook.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: enty-compilacion
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2
+      - run: pip install pillow cairosvg numpy requests google-api-python-client google-auth
+      - name: Armar y programar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python -m enty.compilacion --publicar
+      - name: Guardar historial
+        if: always()
+        run: |
+          git config user.name "enty-bot"
+          git config user.email "enty-bot@users.noreply.github.com"
+          git add data/historial_largos.json
+          git diff --cached --quiet || git commit -m "Historial: compilación de cuentos"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+      - name: Guardar el video para Facebook
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for f in out/compilacion/final/*.mp4; do if [ -e "$f" ]; then gh release upload videos "$f" --clobber; fi; done

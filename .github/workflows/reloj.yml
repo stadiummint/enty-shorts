@@ -3,7 +3,7 @@ name: Reloj de Enty
 # El reloj interno de GitHub ("schedule") a veces no lanza las corridas a su hora, o no las lanza.
 # Este flujo hace de reloj: espera hasta el siguiente horario, lanza el flujo que toca y se vuelve a lanzar
 # a sí mismo. Horarios (Ciudad de México):
-#   1:00 video largo · 3:05 Shorts en cola · 11:00, 12:00, 15:00, 20:00 Facebook e Instagram · 23:30 repaso
+#   1:00 video largo · 2:10 compilación · 3:05 Shorts en cola · 11:00, 12:00, 15:00, 20:00 Facebook e Instagram · 23:30 repaso
 # Para arrancarlo (o si alguna vez se detiene): Actions → Reloj de Enty → Run workflow.
 on:
   workflow_dispatch:
@@ -32,8 +32,8 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("America/Mexico_City")
           now = datetime.now(tz)
-          plan = [("01:00", "largo-diario.yml"), ("03:05", "short-diario.yml"), ("11:01", "redes.yml"),
-                  ("12:02", "redes.yml"), ("15:01", "redes.yml"), ("20:01", "redes.yml"), ("23:30", "redes.yml")]
+          plan = [("01:00", "largo-diario.yml"), ("02:10", "compilacion.yml"), ("03:05", "short-diario.yml"), ("11:01", "redes.yml"),
+                  ("12:02", "redes.yml"), ("15:01", "redes.yml"), ("18:02", "redes.yml"), ("20:01", "redes.yml"), ("23:30", "redes.yml")]
           best = None
           for d in (0, 1):
               for hhmm, wf in plan:

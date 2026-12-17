@@ -1,7 +1,7 @@
 """Produce y entrega los cuentos de cuentos/ que todavía no están en el historial.
 
 YouTube deja subir unos 6 videos al día con la cuota gratis (10,000 unidades, 1,600 por video),
-así que cada día se producen como máximo ENTY_MAX_DIARIO (6). Los demás esperan al día siguiente.
+y cada día también sube 1 video largo y 1 compilación, así que se producen máximo 3 Shorts al día (ENTY_MAX_DIARIO). Los demás esperan al día siguiente.
 """
 import json
 import os
@@ -16,7 +16,7 @@ from .story import load_history
 def main() -> None:
     hist = load_history()
     done = {h["slug"] for h in hist}
-    cap = int(os.getenv("ENTY_MAX_DIARIO", "5"))
+    cap = int(os.getenv("ENTY_MAX_DIARIO", "3"))
     today = date.today().isoformat()
     room = max(0, cap - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
     pending = []
