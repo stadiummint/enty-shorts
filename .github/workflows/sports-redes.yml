@@ -14,6 +14,10 @@ on:
       slug:
         description: "Publicar este video ya (opcional)"
         required: false
+      verificar:
+        description: "Solo revisar que el token de Meta sirva (no publica nada)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,7 +42,8 @@ jobs:
           SPORTS_META_PAGE_ID: ${{ vars.SPORTS_META_PAGE_ID }}
           SPORTS_META_IG_USER_ID: ${{ vars.SPORTS_META_IG_USER_ID }}
           SLUG: ${{ inputs.slug }}
-        run: python -m sports.redes ${SLUG:+--slug "$SLUG"}
+          VERIFICAR: ${{ inputs.verificar && '1' || '' }}
+        run: python -m sports.redes ${SLUG:+--slug "$SLUG"} ${VERIFICAR:+--verificar}
       - name: Guardar historial
         if: always()
         run: |
