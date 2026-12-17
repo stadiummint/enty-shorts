@@ -1,4 +1,18 @@
 {
+  "viejos": {
+    "E1CAHNCFDX4": {
+      "vistas": 3,
+      "likes": 2,
+      "estado": "private",
+      "programado": null
+    },
+    "rPUkmMSDWh8": {
+      "vistas": 0,
+      "likes": 0,
+      "estado": "private",
+      "programado": null
+    }
+  },
   "fecha": "2026-12-17",
   "canal_youtube": {
     "subscriberCount": "1",
@@ -7,8 +21,8 @@
   },
   "cuentas": {
     "facebook": {
-      "followers_count": 1,
-      "fan_count": 1
+      "followers_count": 2,
+      "fan_count": 2
     },
     "instagram": {
       "followers_count": 1,
@@ -24,12 +38,13 @@
       "publicar_en": null,
       "segundos": null,
       "youtube": {
-        "vistas": 9,
+        "vistas": 11,
         "likes": 3,
-        "estado": "public"
+        "estado": "public",
+        "programado": null
       },
       "facebook": {
-        "vistas": 226,
+        "vistas": 228,
         "likes": 0,
         "comentarios": 0,
         "metricas": {},
@@ -52,10 +67,11 @@
       "youtube": {
         "vistas": 3,
         "likes": 2,
-        "estado": "public"
+        "estado": "public",
+        "programado": null
       },
       "facebook": {
-        "vistas": 230,
+        "vistas": 235,
         "likes": 1,
         "comentarios": 0,
         "metricas": {},
@@ -78,10 +94,11 @@
       "youtube": {
         "vistas": 3,
         "likes": 2,
-        "estado": "public"
+        "estado": "public",
+        "programado": null
       },
       "facebook": {
-        "vistas": 217,
+        "vistas": 231,
         "likes": 0,
         "comentarios": 0,
         "metricas": {},
@@ -102,9 +119,17 @@
       "publicar_en": "2026-12-17T02:00:00Z",
       "segundos": 36.0,
       "youtube": {
-        "vistas": 0,
-        "likes": 0,
-        "estado": "private"
+        "vistas": 4,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 96,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
       }
     },
     {
@@ -116,7 +141,8 @@
       "youtube": {
         "vistas": 0,
         "likes": 0,
-        "estado": "private"
+        "estado": "private",
+        "programado": "2026-12-17T17:00:00Z"
       }
     },
     {
@@ -128,26 +154,21 @@
       "youtube": {
         "vistas": 0,
         "likes": 0,
-        "estado": "private"
+        "estado": "private",
+        "programado": "2026-12-17T21:00:00Z"
       }
     },
     {
       "slug": "contamos-del-1-al-10",
       "titulo": "Aprende los números del 1 al 10 con Enty 🍎 | Video educativo para niños",
       "tipo": "largo",
-      "publicar_en": "2026-12-16T18:00:00Z",
-      "segundos": 564.0,
+      "publicar_en": "2026-12-17T03:31:12Z",
+      "segundos": 540.9,
       "youtube": {
-        "vistas": 2,
-        "likes": 2,
-        "estado": "public"
-      },
-      "facebook": {
-        "vistas": 207,
-        "likes": 2,
-        "comentarios": 0,
-        "metricas": {},
-        "error": null
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-17T03:31:12Z"
       }
     },
     {
@@ -159,7 +180,8 @@
       "youtube": {
         "vistas": 0,
         "likes": 0,
-        "estado": "private"
+        "estado": "private",
+        "programado": "2026-12-17T18:00:00Z"
       }
     }
   ]
