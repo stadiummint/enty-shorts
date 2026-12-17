@@ -49,6 +49,9 @@ def main() -> None:
             continue
         yt = yt or build("youtube", "v3", credentials=_creds(), cache_discovery=False)
         pid = _playlist(yt, *LISTAS[tipo])
+        import time
+
+        time.sleep(5)  # una lista recién creada tarda unos segundos en aceptar videos
         for e in todo:
             try:
                 yt.playlistItems().insert(part="snippet", body={"snippet": {
@@ -57,6 +60,11 @@ def main() -> None:
                 e["en_lista"] = True
                 print(f"  ✓ en la lista: {e['title_es']}")
             except Exception as exc:  # noqa: BLE001
+                if "409" in str(exc) and e.get("_intento_lista"):
+                    e["en_lista"] = True  # YouTube dice que ya está
+                    e.pop("_intento_lista", None)
+                    continue
+                e["_intento_lista"] = True
                 print(f"  ✗ lista: {e['title_es']}: {str(exc)[:200]}")
         path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
 
