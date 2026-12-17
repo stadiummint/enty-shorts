@@ -16,12 +16,26 @@ permissions:
 
 concurrency: enty-sports
 
+env:
+  SPORTS_3D: "0"   # "1" = escenas en 3D con físicas (Blender)
+
 jobs:
   producir:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - id: py311
+        if: env.SPORTS_3D == '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Blender (bpy) para las escenas 3D
+        if: env.SPORTS_3D == '1'
+        run: |
+          sudo apt-get update && sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+          echo "ENTY_BLENDER_PYTHON=${{ steps.py311.outputs.python-path }}" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

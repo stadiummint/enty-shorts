@@ -713,24 +713,29 @@ class Escena3D:
 
 
 def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, size: tuple[int, int],
-              horizontal: bool = False) -> "Escena3D | None":
-    """Renderiza la escena en 3D con físicas. Si Blender falla, regresa None y se usa la versión 2D."""
-    carpeta.mkdir(parents=True, exist_ok=True)
-    if not any(carpeta.glob("*.png")):
+              horizontal: bool = False, solo_existente: bool = False) -> "Escena3D | None":
+    """Cuadros 3D con físicas de una escena. Usa los ya hechos (cuadros/ o escena.mp4) o los renderiza con Blender.
+    Si Blender falla, regresa None y se usa la versión 2D."""
+    cuadros, mp4 = carpeta / "cuadros", carpeta / "escena.mp4"
+    if not any(cuadros.glob("*.png")) and mp4.exists():
+        cuadros.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp4), str(cuadros / "%05d.png")],
+                       check=True)
+    if not any(cuadros.glob("*.png")):
+        if solo_existente:
+            return None
+        carpeta.mkdir(parents=True, exist_ok=True)
         campo = carpeta / "campo.png"
-        _campo(deporte, 1220, 1920).save(campo) if not horizontal else _campo(deporte, 2884, 1544).save(campo)
+        (_campo(deporte, 2884, 1544) if horizontal else _campo(deporte, 1220, 1920)).save(campo)
         cmd = [BLENDER_PY, "-m", "sports.escena3d", json.dumps(visual, ensure_ascii=False), "--deporte", deporte,
-               "--segundos", f"{dur:.3f}", "--fps", str(FPS_3D), "--salida", str(carpeta / "cuadros"),
+               "--segundos", f"{dur:.3f}", "--fps", str(FPS_3D), "--salida", str(cuadros),
                "--idx", str(idx), "--campo", str(campo), "--escala", os.getenv("SPORTS_3D_ESCALA", "60"),
                "--muestras", os.getenv("SPORTS_3D_MUESTRAS", "8")] + (["--horizontal"] if horizontal else [])
         r = subprocess.run(cmd, cwd=str(C.ROOT), capture_output=True, text=True)
         if r.returncode != 0:
             print(f"   (3D falló en la escena {idx + 1}; uso 2D) {r.stderr[-400:]}", flush=True)
             return None
-        carpeta = carpeta / "cuadros"
-    elif (carpeta / "cuadros").exists():
-        carpeta = carpeta / "cuadros"
-    e = Escena3D(carpeta, size)
+    e = Escena3D(cuadros, size)
     return e if e.files else None
 
 

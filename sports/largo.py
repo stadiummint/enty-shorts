@@ -244,6 +244,8 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
         frames = int(round(dur * FPS))
         nxt = scs[idx + 1] if idx + 1 < len(scs) else None
         st_from = dur - STINGER_S if nxt is not None and nxt.get("_inicio") else None
+        e3d = G.escena_3d(sc.get("visual", {}), dep, dur, idx, work_dir(ep) / "3d" / f"{idx:03d}", (W, H),
+                          horizontal=True, solo_existente=True)
         tipo = 2 if sc.get("_inicio") else G.tipo_transicion(idx)
         last = None
         for f in range(frames):
@@ -252,12 +254,15 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
                 canvas = _stinger(nxt["_dato"], n_datos, nxt["deporte"], t - st_from)
                 badge = False
             else:
-                off = int(G.DRIFT * (f / max(frames - 1, 1)))
-                if idx % 2:
-                    off = G.DRIFT - off
-                canvas = bg.crop((off, 0, off + VW, VH)).convert("RGBA")
-                G.draw_scene(canvas, v, dep, t, dur, idx)
-                canvas = G.camara(canvas, t, dur, idx, (W, H))
+                if e3d is not None:
+                    canvas = e3d.frame(t)
+                else:
+                    off = int(G.DRIFT * (f / max(frames - 1, 1)))
+                    if idx % 2:
+                        off = G.DRIFT - off
+                    canvas = bg.crop((off, 0, off + VW, VH)).convert("RGBA")
+                    G.draw_scene(canvas, v, dep, t, dur, idx)
+                    canvas = G.camara(canvas, t, dur, idx, (W, H))
                 if prev_last is not None and t < TRANS_S:
                     canvas = G.transicion(prev_last, canvas, G.ease_out(t / TRANS_S), tipo)
                 badge = True
@@ -273,6 +278,27 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al armar el video largo")
+
+
+def tresd(ep: dict, parte: int, de: int) -> None:
+    """Renderiza en 3D las escenas que le tocan a esta máquina (idx % de == parte) y las guarda como escena.mp4."""
+    scs = escenas(ep)
+    durs = duraciones(ep, scs)
+    for idx, (sc, dur) in enumerate(zip(scs, durs)):
+        if idx % de != parte:
+            continue
+        nxt = scs[idx + 1] if idx + 1 < len(scs) else None
+        largo = dur - (STINGER_S if nxt is not None and nxt.get("_inicio") else 0)
+        carpeta = work_dir(ep) / "3d" / f"{idx:03d}"
+        e = G.escena_3d(sc.get("visual", {}), sc["deporte"], largo, idx, carpeta, (W, H), horizontal=True)
+        if e is None:
+            continue
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", str(G.FPS_3D), "-i",
+                        str(carpeta / "cuadros" / "%05d.png"), "-c:v", "libx264", "-crf", "15", "-pix_fmt", "yuv444p",
+                        str(carpeta / "escena.mp4")], check=True)
+        for f in (carpeta / "cuadros").glob("*.png"):
+            f.unlink()
+        print(f"   3D escena {idx + 1}/{len(scs)} lista", flush=True)
 
 
 def efectos_extra(scs: list[dict], durs: list[float]) -> list[tuple[str, float, float]]:
@@ -535,6 +561,8 @@ def main() -> None:
     m.add_argument("--rehacer", action="store_true", help="si ya estaba subido, sube la versión nueva y deja la vieja en privado")
     s = sub.add_parser("muestra"); s.add_argument("guion"); s.add_argument("--salida", default="/tmp/muestra_largo_sports.png")
     val = sub.add_parser("validar"); val.add_argument("guiones", nargs="*")
+    td = sub.add_parser("tresd"); td.add_argument("guion"); td.add_argument("--parte", type=int, default=0)
+    td.add_argument("--de", type=int, default=1)
     sub.add_parser("miniaturas", help="pone la miniatura a los largos ya subidos que aún no la tienen")
     a = ap.parse_args()
 
@@ -564,6 +592,9 @@ def main() -> None:
         sys.exit(1 if bad else 0)
 
     ep = load(a.guion)
+    if a.cmd == "tresd":
+        tresd(ep, a.parte, a.de)
+        return
     if a.cmd == "voces":
         make_voices(ep, a.parte, a.de, a.demo)
     elif a.cmd == "muestra":

@@ -20,18 +20,24 @@ permissions:
 
 concurrency: enty-sports-largos
 
+env:
+  SPORTS_3D: "0"   # "1" = escenas en 3D con físicas (Blender) en 16 máquinas a la vez
+
 jobs:
   elegir:
     runs-on: ubuntu-latest
     outputs:
       guion: ${{ steps.sig.outputs.guion }}
       slug: ${{ steps.sig.outputs.slug }}
+      tres_d: ${{ steps.td.outputs.tres_d }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pillow numpy
+      - id: td
+        run: echo "tres_d=$SPORTS_3D" >> "$GITHUB_OUTPUT"
       - id: sig
         run: python -m sports.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
       - name: Revisar el guion
@@ -76,9 +82,52 @@ jobs:
           path: out-sports/largos/*/voces/*.wav
           retention-days: 3
 
-  montar:
+  tresd:
     needs: [elegir, voces]
-    if: needs.elegir.outputs.guion != '' && needs.voces.result == 'success'
+    if: needs.elegir.outputs.guion != '' && needs.elegir.outputs.tres_d == '1' && needs.voces.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - id: py311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Blender (bpy)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy requests scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voces-sports-*
+          path: descargas
+          merge-multiple: true
+      - name: Acomodar las voces
+        run: |
+          mkdir -p "out-sports/largos/${{ needs.elegir.outputs.slug }}/voces"
+          find descargas -name '*.wav' -exec mv -t "out-sports/largos/${{ needs.elegir.outputs.slug }}/voces/" {} +
+      - name: Escenas 3D de esta parte
+        env:
+          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+        run: python -m sports.largo tresd "${{ needs.elegir.outputs.guion }}" --parte ${{ matrix.parte }} --de 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tresd-sports-${{ matrix.parte }}
+          path: out-sports/largos/*/3d/*/escena.mp4
+          if-no-files-found: ignore
+          retention-days: 3
+
+  montar:
+    needs: [elegir, voces, tresd]
+    if: always() && needs.elegir.outputs.guion != '' && needs.voces.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -99,6 +148,13 @@ jobs:
           mkdir -p "out-sports/largos/${{ needs.elegir.outputs.slug }}/voces"
           find descargas -name '*.wav' -exec mv -t "out-sports/largos/${{ needs.elegir.outputs.slug }}/voces/" {} +
           ls out-sports/largos/*/voces/*.wav | wc -l
+      - name: Traer las escenas 3D (si se hicieron)
+        if: needs.tresd.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tresd-sports-*
+          path: out-sports/largos
+          merge-multiple: true
       - name: Armar y programar en YouTube
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
