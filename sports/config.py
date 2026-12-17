@@ -34,7 +34,7 @@ WHITE = (255, 255, 255)
 
 # Publicación (canal propio, con su propio token de Google)
 YOUTUBE_CATEGORY = "17"  # Sports
-SCHEDULE = [h.strip() for h in os.getenv("SPORTS_SCHEDULE", "13:00,19:00").split(",") if h.strip()]
+SCHEDULE = [h.strip() for h in os.getenv("SPORTS_SCHEDULE", "11:00,15:00,20:00").split(",") if h.strip()]
 TIMEZONE = os.getenv("SPORTS_TZ", "America/Mexico_City")
 AUTO_SCHEDULE = os.getenv("SPORTS_AUTO_SCHEDULE", "1") == "1"
-MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "1"))  # 1 mientras comparte cuota de YouTube con Stories
+MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "3"))  # 3 Shorts al día (el canal tiene su propia cuota de YouTube)
