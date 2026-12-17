@@ -1,0 +1,166 @@
+{
+  "fecha": "2026-12-17",
+  "canal_youtube": {
+    "subscriberCount": "1",
+    "viewCount": "0",
+    "videoCount": "4"
+  },
+  "cuentas": {
+    "facebook": {
+      "followers_count": 1,
+      "fan_count": 1
+    },
+    "instagram": {
+      "followers_count": 1,
+      "media_count": 3
+    }
+  },
+  "analytics_error": "<HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-01&endDate=2026-12-17&metrics=views%2CestimatedMinutesWatched%2CaverageViewDur",
+  "videos": [
+    {
+      "slug": "kiki-y-la-fresa-mas-dulce",
+      "titulo": "Kiki y la fresa más dulce",
+      "tipo": "short",
+      "publicar_en": null,
+      "segundos": null,
+      "youtube": {
+        "vistas": 9,
+        "likes": 3,
+        "estado": "public"
+      },
+      "facebook": {
+        "vistas": 226,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-estornudo-de-burbujas-de-nubi",
+      "titulo": "¡Nubi estornuda burbujas! 🫧",
+      "tipo": "short",
+      "publicar_en": "2026-12-16T17:00:00Z",
+      "segundos": 33.3,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public"
+      },
+      "facebook": {
+        "vistas": 230,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-y-la-pelota-de-todos",
+      "titulo": "¡Kiki no quiere prestar su pelota! ⚽",
+      "tipo": "short",
+      "publicar_en": "2026-12-16T21:00:00Z",
+      "segundos": 33.7,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public"
+      },
+      "facebook": {
+        "vistas": 217,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-luz-cansada-de-lumi",
+      "titulo": "La pancita de Lumi ya no brilla 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T02:00:00Z",
+      "segundos": 36.0,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private"
+      }
+    },
+    {
+      "slug": "la-carrera-de-tito",
+      "titulo": "¿Un caracol puede ganar una carrera? 🐌",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T17:00:00Z",
+      "segundos": 34.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private"
+      }
+    },
+    {
+      "slug": "enty-y-la-semilla-perdida",
+      "titulo": "Enty perdió algo muy importante 🌱",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T21:00:00Z",
+      "segundos": 30.9,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private"
+      }
+    },
+    {
+      "slug": "contamos-del-1-al-10",
+      "titulo": "Aprende los números del 1 al 10 con Enty 🍎 | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-16T18:00:00Z",
+      "segundos": 564.0,
+      "youtube": {
+        "vistas": 2,
+        "likes": 2,
+        "estado": "public"
+      },
+      "facebook": {
+        "vistas": 207,
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      }
+    },
+    {
+      "slug": "aprendemos-los-colores",
+      "titulo": "Aprende los colores con Enty 🎈 | Rojo, azul, amarillo y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-17T18:00:00Z",
+      "segundos": 574.6,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private"
+      }
+    }
+  ]
+}
