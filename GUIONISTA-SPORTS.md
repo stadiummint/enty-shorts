@@ -2,7 +2,7 @@
 
 Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas del deporte**, en español (audio principal) e inglés (doblaje). Sano, positivo y educativo, para toda la familia.
 
-Esta guía la sigue Claude en la tarea diaria: escribe los guiones del día, los guarda en `guiones-sports/` y los sube a `main`. GitHub Actions (*Sports · Producir Shorts de Enty Sports*) los convierte en Shorts.
+Esta guía la sigue Claude en la tarea diaria: escribe **3 guiones de Short** (salen a las 11:00, 15:00 y 20:00) y **1 guion de video largo** (sale a las 12:00), los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa.
 
 ## Pasos de la tarea diaria
 
@@ -80,3 +80,27 @@ La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`. La última, nor
 
 - Curiosidad + dato concreto + emoji: "El partido de tenis que duró 3 días 🎾", "¿Por qué el maratón mide 42 km? 🏃".
 - Nada de clickbait falso: el título tiene que cumplirse en el video.
+
+
+## Video largo diario (`largos-sports/NNN-slug.json`)
+
+Un "top" horizontal de **8 a 10 minutos**: una intro, de 6 a 12 datos (cada uno con 4 a 7 escenas, igual que un Short) y un cierre. Debe tener **1,000 palabras o más** en español para pasar de 8 minutos (así YouTube puede poner anuncios a la mitad). Cada dato lleva sus propias `fuentes` (2 o más URL). No repitas datos de Shorts ni de largos anteriores (`data/sports/historial*.json`). Temas: un deporte ("10 datos del béisbol"), un tema ("Récords que parecen imposibles", "Deportes que nacieron por accidente") o una mezcla.
+
+```json
+{
+  "slug": "10-datos-increibles-del-deporte",
+  "title_es": "10 datos increíbles del deporte que casi nadie conoce 🏆",
+  "title_en": "10 amazing sports facts almost nobody knows 🏆",
+  "miniatura": "Datos increíbles del deporte",
+  "description_es": "...", "description_en": "...",
+  "tags": ["datos curiosos del deporte"], "hashtags": ["Deportes"],
+  "intro": [ {escena}, {escena} ],
+  "datos": [
+    {"capitulo_es": "El 10 que el marcador no pudo mostrar", "capitulo_en": "The 10 the scoreboard couldn't show",
+     "deporte": "general", "fuentes": ["https://...", "https://..."], "scenes": [ {escena}, ... ]}
+  ],
+  "cierre": [ {escena}, {"narration_es": "...suscríbete...", "narration_en": "...", "visual": {"tipo": "cierre"}} ]
+}
+```
+
+Las escenas usan los mismos tipos de `visual`, `sonido` y reglas de texto en pantalla que los Shorts. Los capítulos de la descripción se arman solos con `capitulo_es` / `capitulo_en`. Valida con `python -m sports.largo validar largos-sports/NNN-slug.json` y revisa el diseño con `python -m sports.largo muestra largos-sports/NNN-slug.json`.
