@@ -1,0 +1,96 @@
+{
+  "slug": "por-que-el-golf-tiene-18-hoyos",
+  "deporte": "golf",
+  "tema": "orígenes",
+  "title_es": "¿Por qué un campo de golf tiene 18 hoyos? ⛳",
+  "title_en": "Why does a golf course have 18 holes? ⛳",
+  "description_es": "En 1764, el campo de St Andrews, en Escocia, tenía 22 hoyos. Ese año juntaron cuatro hoyos cortos en dos y quedaron 18, el número que hoy usa casi todo el mundo. Y no, no tiene nada que ver con una botella de whisky.",
+  "description_en": "In 1764, the St Andrews course in Scotland had 22 holes. That year four short holes were merged into two, leaving 18, the number almost everyone uses today. And no, it has nothing to do with a bottle of whisky.",
+  "hashtags": [
+    "Golf",
+    "StAndrews",
+    "Historia"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Old_Course_at_St_Andrews",
+    "https://www.golfdigest.com/story/did-you-know-why-does-a-golf-course-have-18-holes"
+  ],
+  "verificado": "2026-12-17: el Old Course de St Andrews tenía 22 hoyos; el 4-oct-1764 se juntaron los primeros cuatro y los últimos cuatro hoyos (muy cortos) en cuatro, y quedaron 18; así nació el estándar. Golf Digest y Snopes desmienten el mito del whisky. Wikipedia y Golf Digest.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué un campo de golf tiene dieciocho hoyos y no veinte, o diez?",
+      "narration_en": "Why does a golf course have eighteen holes, and not twenty, or ten?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La respuesta está en Escocia, en el campo de St Andrews, uno de los más antiguos del mundo.",
+      "narration_en": "The answer is in Scotland, at St Andrews, one of the oldest golf courses in the world.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Allí, hace mucho, se jugaban veintidós hoyos en cada ronda.",
+      "narration_en": "Long ago, a round there had twenty-two holes.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "22",
+        "objeto": "balon"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "En mil setecientos sesenta y cuatro decidieron que cuatro hoyos eran demasiado cortos, y los juntaron en solo dos.",
+      "narration_en": "In seventeen sixty-four, they decided four holes were too short, and merged them into just two.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "22",
+            "valor": "22"
+          },
+          {
+            "etiqueta": "18",
+            "valor": "18"
+          }
+        ]
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Así quedaron dieciocho hoyos, y con el tiempo casi todos los campos copiaron ese número.",
+      "narration_en": "That left eighteen holes, and over time almost every course copied that number.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "18",
+        "objeto": "trofeo"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y no, no tiene nada que ver con los tragos de una botella. ¡Ese es un mito!",
+      "narration_en": "And no, it has nothing to do with the sips in a bottle. That's a myth!",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1764",
+          "2026"
+        ]
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuántos hoyos aguantarías tú jugando? Escríbelo en los comentarios.",
+      "narration_en": "How many holes could you play? Write it in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

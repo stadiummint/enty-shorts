@@ -1,0 +1,877 @@
+{
+  "slug": "10-inventos-geniales-del-deporte",
+  "title_es": "10 inventos del deporte que nacieron de una idea genial 💡",
+  "title_en": "10 sports inventions born from a brilliant idea 💡",
+  "miniatura": "Inventos geniales del deporte",
+  "description_es": "Las tarjetas que nacieron en un semáforo, una copa de hockey que costó diez guineas, un perro que encontró la Copa del Mundo y más: diez reglas e inventos del deporte con su historia real, verificada.",
+  "description_en": "Cards born at a traffic light, a hockey cup that cost ten guineas, a dog who found the World Cup and more: ten sports rules and inventions with their real, verified stories.",
+  "tags": [
+    "inventos del deporte",
+    "historia del deporte",
+    "sports inventions",
+    "datos curiosos del deporte",
+    "reglas del deporte"
+  ],
+  "hashtags": [
+    "Deportes",
+    "Sports",
+    "Historia"
+  ],
+  "verificado": "2026-12-17: cada dato confirmado en 2+ fuentes (Wikipedia, Smithsonian, NHL, Canadian Encyclopedia, MLB, History, SABR, NBA, NBC Olympics, Mental Floss, Swim England, World Athletics, olympics.com, tennis.com, SI). Se evitaron cifras donde las fuentes no coinciden (año exacto del líbero, asistencia de 1935, año del día con la copa).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que las tarjetas del fútbol nacieron en un semáforo? ¿O que un perro encontró la Copa del Mundo?",
+      "narration_en": "Did you know soccer's cards were born at a traffic light? Or that a dog found the World Cup?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te traigo diez reglas e inventos del deporte que nacieron de una idea genial. Todas son historias reales y verificadas.",
+      "narration_en": "Today I bring you ten sports rules and inventions born from a brilliant idea. They're all real, verified stories.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Quédate hasta el final, porque el último invento cambió para siempre cómo termina un partido de tenis.",
+      "narration_en": "Stay until the end, because the last invention changed forever how a tennis match ends.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Las tarjetas que nacieron en un semáforo",
+      "capitulo_en": "The cards born at a traffic light",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Penalty_card",
+        "https://www.smithsonianmag.com/arts-culture/who-invented-yellow-card-180951915/",
+        "https://en.wikipedia.org/wiki/Ken_Aston"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Empezamos con el fútbol. ¿Sabes de dónde salieron la tarjeta amarilla y la tarjeta roja? De un semáforo.",
+          "narration_en": "We start with soccer. Do you know where the yellow card and the red card came from? From a traffic light.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En el Mundial de mil novecientos sesenta y seis, en Inglaterra, en un partido muy reñido hubo amonestaciones y una expulsión.",
+          "narration_en": "At the nineteen sixty-six World Cup in England, during a very tense match, there were cautions and a sending-off.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "unidad": "ENG"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pero el árbitro hablaba otro idioma, y varios jugadores no entendieron bien qué había decidido. Después del partido, nadie estaba seguro.",
+          "narration_en": "But the referee spoke another language, and several players didn't clearly understand what he had decided. After the game, nobody was sure.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Un árbitro inglés llamado Ken Aston se quedó pensando en el problema mientras manejaba su coche por Londres.",
+          "narration_en": "An English referee named Ken Aston kept thinking about the problem while he was driving his car through London.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Entonces vio un semáforo cambiar de color. Amarillo: cuidado. Rojo: alto. ¡Un idioma que todo el mundo entiende!",
+          "narration_en": "Then he saw a traffic light change color. Yellow: careful. Red: stop. A language everyone in the world understands!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así nacieron las tarjetas. Se usaron por primera vez en un Mundial en mil novecientos setenta, aquí en México.",
+          "narration_en": "That's how the cards were born. They were first used at a World Cup in nineteen seventy, right here in Mexico.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1966",
+              "1970"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hoy otros deportes, como el voleibol, el hockey sobre pasto y el waterpolo, también usan tarjetas de colores.",
+          "narration_en": "Today other sports, like volleyball, field hockey and water polo, also use colored cards.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1970",
+            "unidad": "MEX"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La copa que costó diez guineas",
+      "capitulo_en": "The cup that cost ten guineas",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://www.nhl.com/news/how-stanley-cup-came-to-be-287700534",
+        "https://en.wikipedia.org/wiki/Stanley_Cup",
+        "https://thecanadianencyclopedia.ca/en/article/stanley-cup",
+        "https://www.si.com/nhl/2020/03/18/this-day-in-sports-stanley-cup-born"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos al hockey sobre hielo. Su trofeo más famoso, la Copa Stanley, empezó siendo un tazón de plata bastante pequeño.",
+          "narration_en": "Let's go to ice hockey. Its most famous trophy, the Stanley Cup, started out as a fairly small silver bowl.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa y dos, Lord Stanley, gobernador general de Canadá, decidió regalar una copa al mejor equipo de hockey del país.",
+          "narration_en": "In eighteen ninety-two, Lord Stanley, Canada's Governor General, decided to give a cup to the best hockey team in the country.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1892",
+            "unidad": "CAN"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La compraron en Londres por diez guineas, que en ese tiempo eran unos cincuenta dólares.",
+          "narration_en": "It was bought in London for ten guineas, which back then was about fifty dollars.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El tazón original medía apenas unos dieciocho centímetros de alto. ¡Cabía en tus manos!",
+          "narration_en": "The original bowl was only about eighteen centimeters tall. It fit in your hands!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "18",
+            "unidad": "cm"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El primer campeón fue el club de hockey de Montreal, en mil ochocientos noventa y tres.",
+          "narration_en": "The first champion was the Montreal Hockey Club, in eighteen ninety-three.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1892",
+              "1893"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Con los años, a la copa le fueron agregando anillos con los nombres de los jugadores campeones grabados en la plata.",
+          "narration_en": "Over the years, rings were added to the cup, with the names of the champion players engraved in the silver.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y hoy hay una tradición muy bonita: cada jugador campeón puede pasar un día entero con la copa durante el verano.",
+          "narration_en": "And today there's a lovely tradition: every champion player gets to spend a whole day with the cup during the summer.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1",
+            "unidad": "CAN",
+            "contar": false
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La noche que se encendió el béisbol",
+      "capitulo_en": "The night baseball lit up",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/first-night-game-in-al-nl-history",
+        "https://www.history.com/this-day-in-history/May-24/mlb-holds-first-night-game",
+        "https://sabr.org/gamesproj/game/may-24-1935-reds-fans-see-the-lights-in-first-night-game-in-mlb-history/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora béisbol. Durante décadas, todos los partidos de Grandes Ligas se jugaban de día. ¿Cuándo se encendieron las luces?",
+          "narration_en": "Now baseball. For decades, every Major League game was played during the day. When did the lights come on?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue el veinticuatro de mayo de mil novecientos treinta y cinco, en Cincinnati, Estados Unidos.",
+          "narration_en": "It was May twenty-fourth, nineteen thirty-five, in Cincinnati, in the United States.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1935",
+            "unidad": "USA"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Jugaban los Rojos de Cincinnati contra los Filis de Filadelfia, y el estadio tenía seiscientos treinta y dos reflectores nuevos.",
+          "narration_en": "The Cincinnati Reds were playing the Philadelphia Phillies, and the stadium had six hundred thirty-two brand-new floodlights.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "632",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Lo más curioso: el presidente Franklin Roosevelt dio la señal para encenderlas desde Washington, a cientos de kilómetros.",
+          "narration_en": "The most curious part: President Franklin Roosevelt gave the signal to turn them on from Washington, hundreds of kilometers away.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Presionó una llave de telégrafo dorada, la señal viajó hasta el estadio y, de pronto, ¡se hizo la luz!",
+          "narration_en": "He pressed a golden telegraph key, the signal traveled to the stadium and, suddenly, there was light!",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los Rojos ganaron dos a uno. Y desde entonces, los partidos de noche dejaron que mucha más gente pudiera ir después del trabajo.",
+          "narration_en": "The Reds won two to one. And since then, night games let many more people go after work.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "CIN",
+            "visitante": "PHI",
+            "goles_local": "2",
+            "goles_visitante": "1",
+            "extra": "1935"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los 24 segundos del básquet",
+      "capitulo_en": "Basketball's 24 seconds",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Shot_clock",
+        "https://www.nba.com/news/history-season-review-1954-55",
+        "https://en.wikipedia.org/wiki/Danny_Biasone"
+      ],
+      "scenes": [
+        {
+          "narration_es": "En el básquet profesional, cada equipo tiene veinticuatro segundos para tirar. ¿Por qué justo veinticuatro?",
+          "narration_en": "In pro basketball, each team has twenty-four seconds to shoot. Why exactly twenty-four?",
+          "visual": {
+            "tipo": "numero",
+            "valor": "24",
+            "unidad": "s",
+            "objeto": "cronometro"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes no había límite. Un equipo podía quedarse con el balón y no tirar, y algunos partidos se volvían muy aburridos.",
+          "narration_en": "Before, there was no limit. A team could keep the ball and not shoot, and some games got really boring.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta, un partido terminó diecinueve a dieciocho. ¡El equipo ganador tiró solo trece veces!",
+          "narration_en": "In nineteen fifty, one game ended nineteen to eighteen. The winning team shot only thirteen times!",
+          "visual": {
+            "tipo": "marcador",
+            "local": "FTW",
+            "visitante": "MIN",
+            "goles_local": "19",
+            "goles_visitante": "18",
+            "extra": "1950"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Danny Biasone, dueño de los Nacionales de Syracuse, hizo una cuenta sencilla con los partidos que le gustaban.",
+          "narration_en": "Danny Biasone, owner of the Syracuse Nationals, did some simple math using the games he enjoyed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Un partido dura cuarenta y ocho minutos, o sea dos mil ochocientos ochenta segundos, y en uno bueno se tiraba unas ciento veinte veces.",
+          "narration_en": "A game lasts forty-eight minutes, that's two thousand eight hundred eighty seconds, and a good one had about one hundred twenty shots.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "2880",
+                "valor": "2880"
+              },
+              {
+                "etiqueta": "120",
+                "valor": "120"
+              }
+            ],
+            "unidad": "s"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Dos mil ochocientos ochenta entre ciento veinte da... ¡veinticuatro! La regla empezó en la temporada de mil novecientos cincuenta y cuatro.",
+          "narration_en": "Two thousand eight hundred eighty divided by one hundred twenty equals... twenty-four! The rule started in the nineteen fifty-four season.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "24",
+            "unidad": "s",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El promedio de puntos por equipo subió de unos setenta y nueve a más de noventa y tres en un solo año.",
+          "narration_en": "The average points per team jumped from about seventy-nine to over ninety-three in a single year.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1954",
+                "valor": "79.5"
+              },
+              {
+                "etiqueta": "1955",
+                "valor": "93.1"
+              }
+            ]
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El perro que encontró la Copa del Mundo",
+      "capitulo_en": "The dog who found the World Cup",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Pickles_(dog)",
+        "https://www.si.com/soccer/dog-saved-1966-world-cup-pickles-stolen-trophy",
+        "https://en.wikipedia.org/wiki/1966_theft_of_the_Jules_Rimet_Trophy"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Volvemos al fútbol con una historia de película. En mil novecientos sesenta y seis, a cuatro meses del Mundial, el trofeo desapareció.",
+          "narration_en": "Back to soccer with a movie-like story. In nineteen sixty-six, four months before the World Cup, the trophy disappeared.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "unidad": "ENG"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La copa Jules Rimet estaba en una exhibición en Londres, y un día alguien se la llevó. ¡Nadie sabía dónde estaba!",
+          "narration_en": "The Jules Rimet trophy was on display in London, and one day someone took it. Nobody knew where it was!",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Siete días después, un hombre llamado David Corbett salió a pasear con su perro, un collie llamado Pickles.",
+          "narration_en": "Seven days later, a man named David Corbett went for a walk with his dog, a collie named Pickles.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pickles se puso a olfatear junto a un coche estacionado y encontró un paquete envuelto en periódico y amarrado con cordón.",
+          "narration_en": "Pickles started sniffing next to a parked car and found a package wrapped in newspaper and tied with string.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Corbett lo abrió... ¡y adentro estaba la Copa del Mundo! El perro había salvado el trofeo.",
+          "narration_en": "Corbett opened it... and inside was the World Cup! The dog had saved the trophy.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pickles recibió una medalla y hasta lo invitaron a la fiesta de los campeones cuando Inglaterra ganó ese Mundial.",
+          "narration_en": "Pickles received a medal and was even invited to the champions' party when England won that World Cup.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El jugador de otro color en el voleibol",
+      "capitulo_en": "Volleyball's different-colored player",
+      "deporte": "voleibol",
+      "fuentes": [
+        "https://nbcolympics.com/news/can-you-dig-it-role-volleyballs-libero",
+        "https://www.mentalfloss.com/article/649026/why-does-one-volleyball-player-wear-different-color-team",
+        "https://www.cev.eu/articles/features/celebrating-25-years-of-liberos-reign/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te has fijado que en voleibol un jugador lleva una camiseta de otro color? No es un error: es el líbero.",
+          "narration_en": "Have you noticed that in volleyball one player wears a different-colored shirt? It's not a mistake: it's the libero.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El líbero es un especialista en defensa. Su trabajo es recibir los saques más difíciles y salvar balones imposibles.",
+          "narration_en": "The libero is a defense specialist. Their job is to receive the toughest serves and save impossible balls.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Esta posición llegó a finales de los años noventa, y en los Juegos Olímpicos de Sídney dos mil ya era parte del juego.",
+          "narration_en": "This position arrived in the late nineties, and by the Sydney two thousand Olympic Games it was already part of the game.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1998",
+              "2000"
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Tiene reglas especiales: solo juega atrás, no puede bloquear y no puede rematar si el balón está por encima de la red.",
+          "narration_en": "It has special rules: the libero only plays in the back row, can't block, and can't spike if the ball is above the net.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6",
+            "objeto": "balon",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Además puede entrar y salir muchas veces, sin contar como uno de los cambios normales del equipo.",
+          "narration_en": "The libero can also come in and out many times, without counting as one of the team's normal substitutions.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "6",
+                "valor": "6"
+              },
+              {
+                "etiqueta": "1",
+                "valor": "1"
+              }
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Y por qué otro color? Para que los árbitros lo vean de inmediato cada vez que entra o sale de la cancha.",
+          "narration_en": "And why a different color? So the referees can spot the libero right away every time they enter or leave the court.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La mariposa que nació del pecho",
+      "capitulo_en": "The butterfly born from breaststroke",
+      "deporte": "natacion",
+      "fuentes": [
+        "https://swimming.org/sport/history-of-butterfly",
+        "https://en.wikipedia.org/wiki/Swimming_at_the_1956_Summer_Olympics_%E2%80%93_Men%27s_200_metre_butterfly",
+        "https://swimmingworldmagazine.com/news/stroke-warsstroke-wars-how-breaststroke-and-butterfly-emerged-as-separate-strokes"
+      ],
+      "scenes": [
+        {
+          "narration_es": "En natación hay cuatro estilos, pero el estilo mariposa es el más joven. ¿Sabes cómo nació?",
+          "narration_en": "Swimming has four strokes, but butterfly is the youngest. Do you know how it was born?",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4",
+            "objeto": "cronometro"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En los años treinta, algunos nadadores de pecho descubrieron que podían sacar los dos brazos del agua al mismo tiempo, y eran más rápidos.",
+          "narration_en": "In the nineteen thirties, some breaststroke swimmers discovered they could bring both arms out of the water at once, and they went faster.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1933",
+              "1935"
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las reglas de pecho lo permitían, así que en las carreras de pecho se veían brazos de mariposa. ¡Era un lío!",
+          "narration_en": "Breaststroke rules allowed it, so butterfly arms showed up in breaststroke races. It was a mess!",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un entrenador estadounidense, David Armbruster, ayudó a crear la patada de delfín, con las dos piernas juntas.",
+          "narration_en": "An American coach, David Armbruster, helped create the dolphin kick, with both legs together.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y dos, la federación internacional decidió separarlos: la mariposa sería un estilo propio.",
+          "narration_en": "In nineteen fifty-two, the international federation decided to separate them: butterfly would be its own stroke.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1952",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y en los Juegos Olímpicos de Melbourne, en mil novecientos cincuenta y seis, se nadó la primera prueba olímpica de mariposa.",
+          "narration_en": "And at the Melbourne Olympic Games, in nineteen fifty-six, the first Olympic butterfly race was swum.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1956",
+            "unidad": "AUS"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primer campeón olímpico de doscientos metros mariposa fue el estadounidense Bill Yorzyk.",
+          "narration_en": "The first Olympic champion in the two hundred meter butterfly was American Bill Yorzyk.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "200",
+            "unidad": "m",
+            "objeto": "medalla"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El salto de espaldas que ganó en México",
+      "capitulo_en": "The backwards jump that won in Mexico",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/heritage/news/dick-fosbury-flop",
+        "https://olympics.com/en/news/when-high-jumper-dick-fosbury-changed-the-game-forever",
+        "https://en.wikipedia.org/wiki/Dick_Fosbury"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora atletismo, y otra vez en México. En los Juegos Olímpicos de mil novecientos sesenta y ocho, un saltador hizo algo que nadie había visto.",
+          "narration_en": "Now athletics, and Mexico again. At the nineteen sixty-eight Olympic Games, a high jumper did something nobody had seen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968",
+            "unidad": "MEX"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Casi todos saltaban de frente o de lado. Pero Dick Fosbury, de Estados Unidos, saltaba de espaldas a la barra.",
+          "narration_en": "Almost everyone jumped facing the bar or sideways. But Dick Fosbury, from the United States, jumped with his back to the bar.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Corría en curva, giraba el cuerpo, pasaba primero la cabeza y la espalda, y caía sobre los hombros.",
+          "narration_en": "He ran in a curve, turned his body, went over head and back first, and landed on his shoulders.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Mucha gente se rió al principio. Pero en la final pasó dos metros con veinticuatro y ganó el oro, ¡con récord olímpico!",
+          "narration_en": "Many people laughed at first. But in the final he cleared two meters twenty-four and won gold, with an Olympic record!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2.24",
+            "unidad": "m",
+            "objeto": "medalla",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Su estilo fue posible gracias a los nuevos colchones de espuma, que hacían seguro caer de espaldas.",
+          "narration_en": "His style was possible thanks to new foam landing mats, which made falling on your back safe.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Cuatro años después, en Múnich, veintiocho de los cuarenta saltadores ya usaban su técnica.",
+          "narration_en": "Four years later, in Munich, twenty-eight of the forty jumpers were already using his technique.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1972",
+                "valor": "28"
+              },
+              {
+                "etiqueta": "TOT",
+                "valor": "40"
+              }
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy se llama el salto Fosbury, y prácticamente todos los saltadores de altura del mundo lo usan.",
+          "narration_en": "Today it's called the Fosbury Flop, and practically every high jumper in the world uses it.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1968",
+              "1972"
+            ]
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El círculo que inventó un equipo de sordos",
+      "capitulo_en": "The circle a deaf team invented",
+      "deporte": "americano",
+      "fuentes": [
+        "https://www.smithsonianmag.com/innovation/deaf-quarterback-changed-sports-forever-inventing-huddle-180987178/",
+        "https://en.wikipedia.org/wiki/Huddle",
+        "https://en.wikipedia.org/wiki/Paul_D._Hubbard"
+      ],
+      "scenes": [
+        {
+          "narration_es": "En el fútbol americano, antes de cada jugada, el equipo se junta en un círculo para planear. ¿Sabes quién inventó eso?",
+          "narration_en": "In American football, before each play, the team gathers in a circle to plan. Do you know who invented that?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en mil ochocientos noventa y cuatro, en la Universidad Gallaudet, en Washington, una universidad para personas sordas.",
+          "narration_en": "It was in eighteen ninety-four, at Gallaudet University, in Washington, a university for deaf people.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1894",
+            "unidad": "USA"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Su mariscal de campo, Paul Hubbard, le daba las jugadas a su equipo en lengua de señas.",
+          "narration_en": "Their quarterback, Paul Hubbard, called the plays to his team in sign language.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero había un problema: el otro equipo podía ver sus manos desde lejos y adivinar lo que iban a hacer.",
+          "narration_en": "But there was a problem: the other team could see his hands from far away and guess what they were going to do.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que Hubbard tuvo una idea: pidió a sus compañeros que formaran un círculo a su alrededor para tapar las señas.",
+          "narration_en": "So Hubbard had an idea: he asked his teammates to form a circle around him to hide the signs.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ese círculo se volvió una tradición, y hoy todos los equipos de fútbol americano lo hacen antes de cada jugada.",
+          "narration_en": "That circle became a tradition, and today every American football team does it before each play.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1894",
+              "2026"
+            ]
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La muerte súbita del tenis",
+      "capitulo_en": "Tennis's sudden death",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Jimmy_Van_Alen",
+        "https://tennis.com/news/articles/1970-the-tiebreaker-is-introduced",
+        "https://www.tennismajors.com/our-features/on-this-day/july-25-1970-the-day-the-usta-announced-the-introduction-of-a-tie-break-277200.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Terminamos con tenis. Antes, un set podía seguir y seguir sin fin, porque había que ganarlo por dos juegos de diferencia.",
+          "narration_en": "We finish with tennis. Before, a set could go on and on, because you had to win it by two games.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "A un señor llamado Jimmy Van Alen le parecía que los partidos eran demasiado largos, y propuso una solución: el desempate.",
+          "narration_en": "A man named Jimmy Van Alen thought matches were too long, and he proposed a solution: the tiebreak.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Van Alen también ayudó a fundar el Salón de la Fama del Tenis, en Newport, Estados Unidos.",
+          "narration_en": "Van Alen also helped found the Tennis Hall of Fame, in Newport, in the United States.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil novecientos setenta, el Abierto de Estados Unidos fue el primer Grand Slam en probar su desempate.",
+          "narration_en": "In nineteen seventy, the US Open became the first Grand Slam to try his tiebreak.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1970",
+            "unidad": "USA"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuando un set llegaba a seis juegos iguales, levantaban una bandera roja para avisar al público: ¡llegó el desempate!",
+          "narration_en": "When a set reached six games all, they raised a red flag to tell the crowd: tiebreak time!",
+          "visual": {
+            "tipo": "marcador",
+            "local": "A",
+            "visitante": "B",
+            "goles_local": "6",
+            "goles_visitante": "6",
+            "extra": "1970"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Era a muerte súbita: si llegaban a cuatro puntos iguales, el siguiente punto decidía el set para los dos jugadores.",
+          "narration_en": "It was sudden death: if they reached four points all, the next point decided the set for both players.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "A",
+            "visitante": "B",
+            "goles_local": "4",
+            "goles_visitante": "4",
+            "extra": "1970"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con el tiempo cambió a la versión de hoy: gana quien llegue a siete puntos con dos de diferencia.",
+          "narration_en": "Over time it changed to today's version: the winner is the first to seven points, by two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7",
+            "objeto": "cronometro"
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Y ahora dime: ¿cuál de estos diez inventos te pareció más genial? Escríbelo en los comentarios.",
+      "narration_en": "Now tell me: which of these ten inventions did you think was the most brilliant? Write it in the comments.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": false
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Si aprendiste algo nuevo, suscríbete a Enty Sports. Aquí cada día hay una historia del deporte. ¡Nos vemos!",
+      "narration_en": "If you learned something new, subscribe to Enty Sports. Every day there's a new sports story here. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

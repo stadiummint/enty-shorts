@@ -1,0 +1,85 @@
+{
+  "slug": "las-108-puntadas-de-la-pelota",
+  "deporte": "beisbol",
+  "tema": "ciencia",
+  "title_es": "Una pelota de béisbol tiene 108 puntadas cosidas a mano ⚾",
+  "title_en": "A baseball has 108 stitches sewn by hand ⚾",
+  "description_es": "Cada pelota oficial de las Grandes Ligas lleva 108 puntadas de hilo rojo encerado, cosidas a mano en una fábrica de Turrialba, Costa Rica. Por dentro tiene un centro de corcho y hule envuelto en hilo de lana.",
+  "description_en": "Every official Major League baseball has 108 stitches of red waxed thread, sewn by hand at a factory in Turrialba, Costa Rica. Inside is a cork and rubber center wrapped in wool yarn.",
+  "hashtags": [
+    "Beisbol",
+    "Baseball",
+    "CostaRica"
+  ],
+  "fuentes": [
+    "https://www.baseball-reference.com/bullpen/Baseball_(equipment)",
+    "https://www.nbcnews.com/id/wbna35780548"
+  ],
+  "verificado": "2026-12-17: 108 puntadas de hilo rojo encerado; centro de corcho con hule, envuelto en hilo de lana y forro de cuero; peso reglamentario de 5 a 5 1/4 onzas; las pelotas de Grandes Ligas se cosen a mano en Turrialba, Costa Rica. Baseball-Reference y NBC News.",
+  "scenes": [
+    {
+      "narration_es": "¿Cuántas puntadas tiene una pelota de béisbol de Grandes Ligas? ¡Ciento ocho!",
+      "narration_en": "How many stitches does a Major League baseball have? One hundred eight!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "108",
+        "objeto": "balon"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y todas se cosen a mano, una por una, con hilo rojo encerado.",
+      "narration_en": "And every one is sewn by hand, one by one, with red waxed thread.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Las pelotas oficiales se hacen en una fábrica de Turrialba, en Costa Rica.",
+      "narration_en": "The official balls are made at a factory in Turrialba, Costa Rica.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "CRI",
+        "contar": false
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por dentro tienen un centro de corcho y hule, envuelto en muchísimo hilo de lana.",
+      "narration_en": "Inside, they have a cork and rubber center, wrapped in lots of wool yarn.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Encima van dos piezas de cuero blanco, unidas por esas famosas costuras rojas.",
+      "narration_en": "On top go two pieces of white leather, joined by those famous red seams.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Y según el reglamento, debe pesar entre cinco y cinco onzas y cuarto: unos ciento cuarenta y cinco gramos.",
+      "narration_en": "And by the rules, it must weigh between five and five and a quarter ounces: about one hundred forty-five grams.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "145",
+        "unidad": "g"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "¿Te animarías a coser una? Cuéntame en los comentarios.",
+      "narration_en": "Would you dare to sew one? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

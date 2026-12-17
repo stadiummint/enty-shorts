@@ -1,0 +1,59 @@
+{
+  "slug": "el-balon-estrella-de-la-tele",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "Por qué el balón de fútbol era blanco y negro ⚽",
+  "title_en": "Why the soccer ball was black and white ⚽",
+  "description_es": "En el Mundial de México 1970 debutó el Telstar: 32 gajos, 12 negros y 20 blancos, pensado para verse bien en las televisiones en blanco y negro. Su nombre significa 'estrella de la televisión'.",
+  "description_en": "The Telstar made its debut at the 1970 World Cup in Mexico: 32 panels, 12 black and 20 white, designed to stand out on black-and-white TVs. Its name means 'star of television'.",
+  "hashtags": ["Futbol", "Mundial", "Mexico1970"],
+  "fuentes": [
+    "https://inside.fifa.com/en/news/telstar-story-fifa-world-cup-ball-3073424",
+    "https://en.wikipedia.org/wiki/Adidas_Telstar"
+  ],
+  "verificado": "2026-12-17: Telstar, balón del Mundial México 1970 (primer balón de adidas en un Mundial); 32 paneles: 12 pentágonos negros y 20 hexágonos blancos; diseño para verse en TV en blanco y negro; nombre por 'star of television' y el satélite Telstar. Confirmado en FIFA y Wikipedia.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el balón de fútbol clásico tiene manchas negras? La respuesta está en la tele.",
+      "narration_en": "Why does the classic soccer ball have black patches? The answer is on TV.",
+      "visual": {"tipo": "pregunta"},
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Mundial de México, mil novecientos setenta. Millones de personas lo veían en televisores en blanco y negro.",
+      "narration_en": "The nineteen seventy World Cup in Mexico. Millions of people watched it on black-and-white TVs.",
+      "visual": {"tipo": "numero", "valor": "1970", "unidad": "MEX"},
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Un balón todo blanco o café casi no se veía en la pantalla. Así que crearon uno nuevo.",
+      "narration_en": "An all-white or brown ball was hard to see on screen. So they made a new one.",
+      "visual": {"tipo": "icono", "objeto": "balon"},
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Tenía treinta y dos gajos: doce pentágonos negros y veinte hexágonos blancos.",
+      "narration_en": "It had thirty-two panels: twelve black pentagons and twenty white hexagons.",
+      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "12", "valor": "12"}, {"etiqueta": "20", "valor": "20"}]},
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Se llamó Telstar, como un satélite, y porque era la estrella de la televisión.",
+      "narration_en": "It was called Telstar, like a satellite, and because it was the star of television.",
+      "visual": {"tipo": "numero", "valor": "32", "objeto": "balon"},
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Desde entonces, ese balón blanco y negro se volvió el dibujo del fútbol en todo el mundo.",
+      "narration_en": "Since then, that black-and-white ball became the symbol of soccer all over the world.",
+      "visual": {"tipo": "icono", "objeto": "trofeo"},
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Cuál es tu balón de Mundial favorito? Cuéntame en los comentarios.",
+      "narration_en": "What's your favorite World Cup ball? Tell me in the comments.",
+      "visual": {"tipo": "cierre"},
+      "sonido": "campana"
+    }
+  ]
+}

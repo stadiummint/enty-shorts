@@ -1,0 +1,54 @@
+{
+  "slug": "la-nadadora-que-cruzo-el-canal",
+  "deporte": "natacion",
+  "tema": "superación",
+  "title_es": "La nadadora que cruzó el mar y venció a los hombres 🏊‍♀️",
+  "title_en": "The swimmer who crossed the sea and beat the men 🏊‍♀️",
+  "description_es": "El 6 de agosto de 1926, Gertrude Ederle, de 20 años, se convirtió en la primera mujer en cruzar a nado el Canal de la Mancha, de Francia a Inglaterra, y lo hizo casi dos horas más rápido que el récord masculino.",
+  "description_en": "On August 6, 1926, twenty-year-old Gertrude Ederle became the first woman to swim across the English Channel, from France to England, almost two hours faster than the men's record.",
+  "hashtags": ["Natacion", "Swimming", "Historia"],
+  "fuentes": [
+    "https://www.guinnessworldrecords.com/world-records/first-crossing-of-the-english-channel-swimming-female",
+    "https://www.history.com/articles/gertrude-ederle-first-woman-swim-english-channel",
+    "https://en.wikipedia.org/wiki/Gertrude_Ederle"
+  ],
+  "verificado": "2026-12-17: 6-ago-1926, Gertrude Ederle (USA, 20 años) primera mujer en cruzar el Canal de la Mancha a nado, de Cap Gris-Nez (Francia) a Kingsdown/Deal (Inglaterra); tiempo de unas 14 h y media (las fuentes dan entre 14:31 y 14:39); récord previo de Enrique Tirabocchi 16:33, lo mejoró por casi 2 h; desfile en Nueva York con unos 2 millones de personas. Guinness, History y Wikipedia.",
+  "scenes": [
+    {
+      "narration_es": "En mil novecientos veintiséis, una joven de veinte años se lanzó al mar para cruzar de Francia a Inglaterra.",
+      "narration_en": "In nineteen twenty-six, a twenty-year-old woman jumped into the sea to swim from France to England.",
+      "visual": {"tipo": "numero", "valor": "1926", "unidad": "USA"},
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Se llamaba Gertrude Ederle. Ninguna mujer había logrado cruzar nadando el Canal de la Mancha.",
+      "narration_en": "Her name was Gertrude Ederle. No woman had ever swum across the English Channel.",
+      "visual": {"tipo": "pregunta"},
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Nadó entre olas y agua fría durante unas catorce horas y media.",
+      "narration_en": "She swam through waves and cold water for about fourteen and a half hours.",
+      "visual": {"tipo": "numero", "valor": "14", "unidad": "h", "objeto": "cronometro"},
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "¡Y llegó casi dos horas antes que el récord de los hombres! Fue la más rápida de todos.",
+      "narration_en": "And she finished almost two hours faster than the men's record! She was the fastest of all.",
+      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "1923", "valor": "16"}, {"etiqueta": "1926", "valor": "14"}], "unidad": "h"},
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Al volver a Nueva York, unos dos millones de personas salieron a la calle a celebrarla.",
+      "narration_en": "Back in New York, about two million people filled the streets to celebrate her.",
+      "visual": {"tipo": "icono", "objeto": "medalla"},
+      "sonido": "campana"
+    },
+    {
+      "narration_es": "¿Tú cuánto tiempo aguantas nadando? Cuéntamelo en los comentarios.",
+      "narration_en": "How long can you keep swimming? Tell me in the comments.",
+      "visual": {"tipo": "cierre"},
+      "sonido": "punto"
+    }
+  ]
+}
