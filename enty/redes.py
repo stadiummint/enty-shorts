@@ -162,6 +162,18 @@ def facebook_video(video: Path, title: str, text: str) -> str:
 
 
 def instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
+    """Instagram a veces falla al recibir el archivo ("ProcessingFailedError"); se reintenta con un contenedor nuevo."""
+    for intento in range(3):
+        try:
+            return _instagram_reel(video, text, seconds)
+        except RuntimeError as exc:
+            if intento == 2 or "ProcessingFailedError" not in str(exc) and "ig subir" not in str(exc):
+                raise
+            print(f"   Instagram falló al recibir el video; reintento en {30 * (intento + 1)} s", flush=True)
+            time.sleep(30 * (intento + 1))
+
+
+def _instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
     tok = _token()
     cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
                                 data={"media_type": "REELS", "caption": text, "access_token": tok,
