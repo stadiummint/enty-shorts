@@ -17,6 +17,7 @@ import os
 import subprocess
 import sys
 from datetime import date, datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,6 +35,8 @@ HISTORY = C.DATA / "historial_largos.json"
 HORA_LARGO = os.getenv("SPORTS_HORA_LARGO", "12:00")
 PAD_S = 0.45
 DATO_PAUSA_S = 0.5               # respiro extra al terminar cada dato
+STINGER_S = 1.7                  # cortinilla "#3" con el balón antes de cada dato (en silencio, con efectos)
+TRANS_S = G.TRANS_S              # duración de las transiciones entre escenas
 
 
 def _horizontal() -> None:
@@ -151,7 +154,9 @@ def duraciones(ep: dict, scs: list[dict]) -> list[float]:
     for i, sc in enumerate(scs):
         d = max(duration(voice_path(ep, "es", i)), duration(voice_path(ep, "en", i))) + PAD_S
         nxt = scs[i + 1] if i + 1 < len(scs) else None
-        if nxt is not None and (nxt.get("_inicio") or nxt["_dato"] != sc["_dato"]):
+        if nxt is not None and nxt.get("_inicio"):
+            d += STINGER_S
+        elif nxt is not None and nxt["_dato"] != sc["_dato"]:
             d += DATO_PAUSA_S
         durs.append(d)
     durs[0] += 0.3
@@ -171,12 +176,55 @@ def _badge(n: int, total: int) -> Image.Image:
     return img
 
 
-def _overlay(frame: Image.Image, sc: dict, n_datos: int, t_abs: float, total: float, t: float) -> None:
-    if sc["_dato"]:
+def _overlay(frame: Image.Image, sc: dict, n_datos: int, t_abs: float, total: float, t: float,
+             badge: bool = True) -> None:
+    if sc["_dato"] and badge:
         G.paste_center(frame, _badge(sc["_dato"], n_datos), 170, 105, G.pop(t) if sc.get("_inicio") else 1.0)
     d = ImageDraw.Draw(frame)
     d.rectangle((0, H - 10, W, H), fill=(*C.NAVY, 255))
     d.rectangle((0, H - 10, int(W * t_abs / total), H), fill=C.TURQUOISE)
+
+
+def _ease_back(x: float) -> float:
+    """Entra pasándose un poquito y regresa (efecto rebote)."""
+    x = min(max(x, 0.0), 1.0)
+    c = 1.9
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+
+@lru_cache(maxsize=4)
+def _rayos(color_a: tuple, color_b: tuple) -> Image.Image:
+    """Rayos de fondo de la cortinilla, en grande para poder girarlos."""
+    s = int(math.hypot(W, H)) + 40
+    img = Image.new("RGB", (s, s), color_a)
+    d = ImageDraw.Draw(img)
+    c = s / 2
+    for k in range(16):
+        a0, a1 = 2 * math.pi * k / 16, 2 * math.pi * (k + 0.5) / 16
+        d.polygon([(c, c), (c + s * math.cos(a0), c + s * math.sin(a0)), (c + s * math.cos(a1), c + s * math.sin(a1))],
+                  fill=color_b)
+    return img
+
+
+def _stinger(k: int, total: int, deporte: str, t: float) -> Image.Image:
+    """Cortinilla antes de cada dato: rayos girando, el balón entra girando y el número rebota. Sin texto."""
+    pal = [(C.NAVY, (18, 52, 96)), ((60, 20, 70), (98, 34, 104)), ((10, 60, 66), (16, 96, 100))][k % 3]
+    rays = _rayos(*pal).rotate(t * 40 * (1 if k % 2 else -1), resample=Image.BILINEAR)
+    s = rays.width
+    frame = rays.crop(((s - W) // 2, (s - H) // 2, (s - W) // 2 + W, (s - H) // 2 + H)).convert("RGBA")
+    ico = deporte if deporte in G.DEPORTES else "futbol"
+    ki = _ease_back(t / 0.45)
+    G.paste_center(frame, G.icon(ico, 520), W / 2 - 330 + (1 - ki) * -900, H / 2, ki if ki > 0 else 0.01,
+                   angle=(1 - min(t / 0.45, 1)) * 360 + t * 25)
+    kn = _ease_back((t - 0.2) / 0.4)
+    if t > 0.2:
+        G.paste_center(frame, G.text_sprite(f"#{k}", 380, C.YELLOW, 14), W / 2 + 260, H / 2 - 20, max(kn, 0.01))
+        G.paste_center(frame, G.text_sprite(f"/{total}", 120, C.WHITE, 6), W / 2 + 560, H / 2 + 150, max(kn, 0.01))
+    # destello blanco al arrancar
+    if t < 0.16:
+        flash = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - t / 0.16))))
+        frame.alpha_composite(flash)
+    return frame
 
 
 def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> None:
@@ -192,26 +240,31 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
         v = dict(sc.get("visual", {}))
         dep = sc["deporte"]
         v["_deporte"] = dep
-        bg = G.background(dep)
+        bg = G.background(dep, idx)  # cada escena con otro fondo
         frames = int(round(dur * FPS))
+        nxt = scs[idx + 1] if idx + 1 < len(scs) else None
+        st_from = dur - STINGER_S if nxt is not None and nxt.get("_inicio") else None
+        tipo = 2 if sc.get("_inicio") else G.tipo_transicion(idx)
         last = None
         for f in range(frames):
             t = f / FPS
-            off = int(G.DRIFT * (f / max(frames - 1, 1)))
-            if idx % 2:
-                off = G.DRIFT - off
-            canvas = bg.crop((off, 0, off + VW, VH)).convert("RGBA")
-            G.draw_scene(canvas, v, dep, t, dur, idx)
-            canvas = canvas.resize((W, H), Image.BILINEAR)
-            if prev_last is not None and t < G.SLIDE_S:
-                k = G.ease_out(t / G.SLIDE_S)
-                frame = Image.new("RGBA", (W, H))
-                frame.paste(prev_last, (int(-W * k), 0))
-                frame.paste(canvas, (int(W * (1 - k)), 0))
-                canvas = frame
+            if st_from is not None and t >= st_from:
+                canvas = _stinger(nxt["_dato"], n_datos, nxt["deporte"], t - st_from)
+                badge = False
+            else:
+                off = int(G.DRIFT * (f / max(frames - 1, 1)))
+                if idx % 2:
+                    off = G.DRIFT - off
+                canvas = bg.crop((off, 0, off + VW, VH)).convert("RGBA")
+                G.draw_scene(canvas, v, dep, t, dur, idx)
+                canvas = G.camara(canvas, t, dur, idx, (W, H))
+                if prev_last is not None and t < TRANS_S:
+                    canvas = G.transicion(prev_last, canvas, G.ease_out(t / TRANS_S), tipo)
+                badge = True
             last = canvas
             out_f = canvas.copy()
-            _overlay(out_f, sc, n_datos, t0 + t, total, t)
+            G.particulas(out_f, t0 + t)
+            _overlay(out_f, sc, n_datos, t0 + t, total, t, badge)
             proc.stdin.write(out_f.convert("RGB").tobytes())
         prev_last = last
         t0 += dur
@@ -220,6 +273,18 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al armar el video largo")
+
+
+def efectos_extra(scs: list[dict], durs: list[float]) -> list[tuple[str, float, float]]:
+    """Sonidos de la cortinilla: redoble mientras entra el balón y golpe cuando rebota el número."""
+    out, t0 = [], 0.0
+    for i, d in enumerate(durs):
+        nxt = scs[i + 1] if i + 1 < len(scs) else None
+        if nxt is not None and nxt.get("_inicio"):
+            st = t0 + d - STINGER_S
+            out += [("whoosh", st - 0.05, 0.35), ("golpe", st + 0.22, 0.5), ("publico", st + 0.3, 0.18)]
+        t0 += d
+    return out
 
 
 def _narration(voices: list[Path], durs: list[float], out: Path) -> None:
@@ -286,7 +351,7 @@ def montar(ep: dict, limit: int | None = None) -> dict:
     render_video(ep, durs, silent, scs)
     print("Música, efectos y mezcla…", flush=True)
     music = musica.music(ep["slug"], 64, work / "musica.wav")
-    sfx = musica.sfx_track({"scenes": scs}, durs, work / "efectos.wav")
+    sfx = musica.sfx_track({"scenes": scs}, durs, work / "efectos.wav", extra=efectos_extra(scs, durs))
     old = enty_cfg.MUSIC_VOLUME
     enty_cfg.MUSIC_VOLUME = 0.09  # en el largo la música va más bajita
     mixes = {}
@@ -447,7 +512,7 @@ def muestra(ep: dict, out: str) -> None:
     for idx, sc in enumerate(scs[:24]):
         v = dict(sc.get("visual", {}))
         v["_deporte"] = sc["deporte"]
-        canvas = G.background(sc["deporte"]).crop((0, 0, VW, VH)).convert("RGBA")
+        canvas = G.background(sc["deporte"], idx).crop((0, 0, VW, VH)).convert("RGBA")
         G.draw_scene(canvas, v, sc["deporte"], 2.5, 3.0, idx)
         fr = canvas.resize((W, H), Image.BILINEAR)
         _overlay(fr, sc, len(ep["datos"]), idx, len(scs), 2.5)

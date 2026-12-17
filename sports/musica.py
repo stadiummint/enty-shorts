@@ -158,7 +158,7 @@ def sfx(name: str) -> np.ndarray:
     return np.zeros(1)
 
 
-def sfx_track(guion: dict, durs: list[float], out: Path) -> Path:
+def sfx_track(guion: dict, durs: list[float], out: Path, extra: list | None = None) -> Path:
     total = sum(durs)
     mix = np.zeros(int((total + 2) * SR))
 
@@ -176,4 +176,6 @@ def sfx_track(guion: dict, durs: list[float], out: Path) -> Path:
         if name in SFX:
             put(sfx(name), start + 0.12, 0.45 if name != "publico" else 0.3)
         start += d
+    for name, at, vol in extra or []:
+        put(sfx(name), at, vol)
     return _write(out, mix[: int(total * SR)])

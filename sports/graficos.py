@@ -240,9 +240,103 @@ def _vgrad(w: int, h: int, top, bottom) -> Image.Image:
     return col.resize((w, h))
 
 
-@lru_cache(maxsize=16)
-def background(deporte: str) -> Image.Image:
+@lru_cache(maxsize=48)
+def background(deporte: str, variante: int = 0) -> Image.Image:
+    """Fondo de una escena. Cada escena usa otra variante para que el video no se vea igual de principio a fin:
+    0 cancha vista desde arriba, 1 estadio de noche con reflectores, 2 cancha de cerca y en diagonal, 3 patrón de marca."""
     bw, bh = W + DRIFT, H
+    variante %= 4
+    if variante == 0:
+        return _acabado(_campo(deporte, bw, bh), bw, bh)
+    if variante == 1:
+        return _acabado(_estadio(deporte, bw, bh), bw, bh, oscuro=0.25)
+    if variante == 2:
+        f = _campo(deporte, bw, bh)
+        big = f.resize((int(bw * 1.9), int(bh * 1.9)), Image.BILINEAR).rotate(28, resample=Image.BILINEAR, expand=False)
+        x0, y0 = (big.width - bw) // 2, (big.height - bh) // 2
+        f = big.crop((x0, y0, x0 + bw, y0 + bh))
+        tint = Image.new("RGB", (bw, bh), _ACENTO.get(deporte, C.TURQUOISE))
+        return _acabado(Image.blend(f, tint, 0.18), bw, bh, oscuro=0.5)
+    return _acabado(_patron(deporte, bw, bh), bw, bh, oscuro=0.2)
+
+
+_ACENTO = {"futbol": (30, 190, 90), "basquet": (255, 122, 48), "beisbol": (220, 60, 60), "tenis": (200, 230, 60),
+           "atletismo": (230, 70, 60), "natacion": (40, 160, 240), "americano": (150, 90, 40), "ciclismo": (255, 201, 60),
+           "golf": (80, 200, 110), "voleibol": (255, 170, 40), "hockey": (90, 160, 255), "general": (25, 200, 180)}
+
+
+def _estadio(deporte: str, bw: int, bh: int) -> Image.Image:
+    """Estadio de noche: cielo, reflectores, tribuna llena y la cancha abajo."""
+    acc = _ACENTO.get(deporte, C.TURQUOISE)
+    img = _vgrad(bw, bh, (8, 10, 40), (40, 18, 70)).convert("RGBA")
+    luz = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(luz)
+    for k, x in enumerate((bw * 0.12, bw * 0.5, bw * 0.88)):
+        ld.polygon([(x - 30, 60), (x + 30, 60), (x + 420 - k * 300, bh * 0.62), (x - 420 - k * 300 + 600, bh * 0.62)],
+                   fill=(255, 250, 220, 60))
+        ld.ellipse((x - 70, 20, x + 70, 110), fill=(255, 255, 235, 230))
+    img.alpha_composite(luz.filter(ImageFilter.GaussianBlur(28)))
+    d = ImageDraw.Draw(img)
+    top = int(bh * 0.42)
+    d.rectangle((0, top, bw, int(bh * 0.66)), fill=(22, 24, 44))
+    import random
+    rnd = random.Random(deporte)
+    for row in range(9):
+        y = top + 20 + row * 52
+        for x in range(-20, bw + 40, 46):
+            col = rnd.choice([(60, 64, 96), (80, 70, 110), (*acc,), (230, 230, 240), (50, 54, 80)])
+            d.ellipse((x + rnd.randint(-8, 8), y, x + 34, y + 34), fill=col)
+    campo = _campo(deporte, bw, bh).resize((bw, int(bh * 0.36)), Image.BILINEAR)
+    img.paste(campo, (0, int(bh * 0.66)))
+    d.rectangle((0, int(bh * 0.655), bw, int(bh * 0.67)), fill=(*acc, 255))
+    return img.convert("RGB")
+
+
+def _patron(deporte: str, bw: int, bh: int) -> Image.Image:
+    """Degradado de marca con rayos y el balón del deporte repetido de fondo."""
+    acc = _ACENTO.get(deporte, C.TURQUOISE)
+    img = _vgrad(bw, bh, tuple(int(c * 0.55) for c in acc), (10, 16, 46)).convert("RGBA")
+    rays = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    cx, cy = bw / 2, bh * 0.45
+    R = bw + bh
+    for k in range(14):
+        a0, a1 = 2 * math.pi * k / 14, 2 * math.pi * (k + 0.45) / 14
+        rd.polygon([(cx, cy), (cx + R * math.cos(a0), cy + R * math.sin(a0)), (cx + R * math.cos(a1), cy + R * math.sin(a1))],
+                   fill=(255, 255, 255, 22))
+    img.alpha_composite(rays)
+    ico = icon(deporte if deporte in DEPORTES else "futbol", 200).copy()
+    ico.putalpha(ico.getchannel("A").point(lambda a: a * 0.22))
+    for row, y in enumerate(range(-60, bh + 200, 300)):
+        for x in range(-100 + (row % 2) * 170, bw + 200, 340):
+            r = ico.rotate((x + y) % 360, resample=Image.BILINEAR, expand=True)
+            img.alpha_composite(r, (x, y))
+    return img.convert("RGB")
+
+
+def _acabado(field: Image.Image, bw: int, bh: int, oscuro: float = 0.55) -> Image.Image:
+    """Oscurece, viñeta y franjas de marca para que el texto siempre resalte."""
+    field = field.filter(ImageFilter.GaussianBlur(3))
+    shade = Image.new("RGB", (bw, bh), (6, 14, 34))
+    field = Image.blend(field, shade, oscuro)
+    vign = Image.new("L", (bw, bh), 0)
+    vd = ImageDraw.Draw(vign)
+    vd.ellipse((-bw * 0.35, -bh * 0.15, bw * 1.35, bh * 1.15), fill=255)
+    vign = vign.filter(ImageFilter.GaussianBlur(160))
+    dark = Image.new("RGB", (bw, bh), (4, 9, 22))
+    field = Image.composite(field, dark, vign)
+    fx = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fx)
+    for k, col in enumerate((C.TURQUOISE, C.YELLOW)):
+        o = k * 70
+        fd.polygon([(bw - 420 + o, 0), (bw - 360 + o, 0), (bw - 760 + o, 400), (bw - 820 + o, 400)], fill=(*col, 120))
+        fd.polygon([(420 - o, bh), (360 - o, bh), (760 - o, bh - 400), (820 - o, bh - 400)], fill=(*col, 120))
+    return Image.alpha_composite(field.convert("RGBA"), fx)
+
+
+@lru_cache(maxsize=24)
+def _campo(deporte: str, bw: int, bh: int) -> Image.Image:
+    """La cancha de cada deporte, vista desde arriba (sin oscurecer)."""
     field = Image.new("RGB", (bw, bh), C.NAVY)
     d = ImageDraw.Draw(field)
     white = (235, 240, 245)
@@ -334,24 +428,7 @@ def background(deporte: str) -> Image.Image:
         d.ellipse((cx - 230, cy - 230, cx + 230, cy + 230), outline=(40, 80, 190), width=lw)
         for y in (cy - 800, cy + 800):
             d.ellipse((cx - 230, y - 230, cx + 230, y + 230), outline=(210, 50, 50), width=lw)
-    # Oscurecer y dar profundidad para que el texto resalte
-    field = field.filter(ImageFilter.GaussianBlur(3))
-    shade = _vgrad(bw, bh, (6, 14, 34), (6, 14, 34))
-    field = Image.blend(field, shade, 0.55)
-    vign = Image.new("L", (bw, bh), 0)
-    vd = ImageDraw.Draw(vign)
-    vd.ellipse((-bw * 0.35, -bh * 0.15, bw * 1.35, bh * 1.15), fill=255)
-    vign = vign.filter(ImageFilter.GaussianBlur(160))
-    dark = Image.new("RGB", (bw, bh), (4, 9, 22))
-    field = Image.composite(field, dark, vign)
-    # Franjas diagonales de la marca
-    fx = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-    fd = ImageDraw.Draw(fx)
-    for k, col in enumerate((C.TURQUOISE, C.YELLOW)):
-        o = k * 70
-        fd.polygon([(bw - 420 + o, 0), (bw - 360 + o, 0), (bw - 760 + o, 400), (bw - 820 + o, 400)], fill=(*col, 120))
-        fd.polygon([(420 - o, bh), (360 - o, bh), (760 - o, bh - 400), (820 - o, bh - 400)], fill=(*col, 120))
-    return Image.alpha_composite(field.convert("RGBA"), fx)
+    return field
 
 
 # ---------------- escenas ----------------
@@ -550,6 +627,61 @@ def _wordmark() -> Image.Image:
 
 # ---------------- render de todo el video ----------------
 
+def camara(canvas: Image.Image, t: float, dur: float, idx: int, out_size: tuple[int, int]) -> Image.Image:
+    """Cámara viva: "golpe" de zoom al entrar, acercamiento lento durante la escena y un leve vaivén."""
+    cw0, ch0 = canvas.size
+    punch = 0.06 * (1 - ease_out(min(t / 0.4, 1.0)))
+    z = 1.0 + 0.045 * (t / max(dur, 0.1)) + punch
+    cw, ch = cw0 / z, ch0 / z
+    x0 = (cw0 - cw) / 2 + math.sin(t * 0.9 + idx) * (cw0 - cw) * 0.25
+    y0 = (ch0 - ch) / 2 + math.cos(t * 0.7 + idx) * (ch0 - ch) * 0.2
+    return canvas.resize(out_size, Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+
+
+def particulas(frame: Image.Image, t_abs: float, n: int = 22) -> None:
+    """Chispitas de colores que flotan hacia arriba."""
+    w, h = frame.size
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for i in range(n):
+        sp = 40 + (i * 37) % 70
+        x = (i * 263 + 90 * math.sin(t_abs * 0.5 + i)) % w
+        y = h - ((t_abs * sp + i * 149) % (h + 60)) + 30
+        r = 3 + (i % 4) * 2
+        col = (C.YELLOW, C.TURQUOISE, C.WHITE)[i % 3]
+        a = int(70 + 60 * math.sin(t_abs * 2 + i))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(*col, a))
+    frame.alpha_composite(layer)
+
+
+def transicion(prev: Image.Image, cur: Image.Image, k: float, tipo: int) -> Image.Image:
+    """0 barrido a la izquierda, 1 barrido hacia arriba, 2 zoom con destello, 3 barrido a la derecha."""
+    w, h = cur.size
+    frame = Image.new("RGBA", (w, h), (*C.NAVY, 255))
+    if tipo == 0:
+        frame.paste(prev, (int(-w * k), 0)); frame.paste(cur, (int(w * (1 - k)), 0))
+    elif tipo == 3:
+        frame.paste(prev, (int(w * k), 0)); frame.paste(cur, (int(-w * (1 - k)), 0))
+    elif tipo == 1:
+        frame.paste(prev, (0, int(-h * k))); frame.paste(cur, (0, int(h * (1 - k))))
+    else:
+        if k < 0.5:
+            z = 1 + 0.5 * k
+            p = prev.resize((int(w * z), int(h * z)), Image.BILINEAR)
+            frame.paste(p, (-(p.width - w) // 2, -(p.height - h) // 2))
+        else:
+            frame = cur.copy().convert("RGBA")
+        frame.alpha_composite(Image.new("RGBA", (w, h), (255, 255, 255, int(255 * (1 - abs(k - 0.5) * 2)))))
+    return frame
+
+
+def tipo_transicion(idx: int) -> int:
+    return (0, 1, 3, 2)[idx % 4]
+
+
+TRANS_S = 0.28
+
+
 def render_video(guion: dict, durs: list[float], out: Path) -> None:
     deporte = guion.get("deporte", "general")
     total_frames = sum(int(round(d * C.FPS)) for d in durs)
@@ -559,11 +691,12 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
          "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
     prev_last = None
     done = 0
+    t_abs = 0.0
     for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
         v = dict(sc.get("visual", {}))
         v["_deporte"] = deporte
         dep = sc.get("deporte", deporte)
-        bg = background(dep)
+        bg = background(dep, idx)  # cada escena con otro fondo
         frames = int(round(dur * C.FPS))
         last = None
         for f in range(frames):
@@ -573,16 +706,16 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
                 off = DRIFT - off
             canvas = bg.crop((off, 0, off + W, H))
             draw_scene(canvas, v, dep, t, dur, idx)
-            if prev_last is not None and t < SLIDE_S:
-                k = ease_out(t / SLIDE_S)
-                frame = Image.new("RGBA", (W, H))
-                frame.paste(prev_last, (int(-W * k), 0))
-                frame.paste(canvas, (int(W * (1 - k)), 0))
-                canvas = frame
+            canvas = camara(canvas, t, dur, idx, (W, H))
+            if prev_last is not None and t < TRANS_S:
+                canvas = transicion(prev_last, canvas, ease_out(t / TRANS_S), tipo_transicion(idx))
             last = canvas
-            proc.stdin.write(canvas.convert("RGB").tobytes())
+            out_f = canvas.copy()
+            particulas(out_f, t_abs + t, 18)
+            proc.stdin.write(out_f.convert("RGB").tobytes())
             done += 1
         prev_last = last
+        t_abs += dur
         print(f"   escena {idx + 1}: {frames} cuadros", flush=True)
     proc.stdin.close()
     if proc.wait() != 0:
