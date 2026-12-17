@@ -3,7 +3,9 @@
 Nada de fotos de atletas, logos de equipos ni marcas. El texto en pantalla es neutral al idioma
 (números, años, siglas de 3 letras), así el mismo video sirve con el audio en español y el doblaje en inglés.
 """
+import json
 import math
+import os
 import re
 import subprocess
 from functools import lru_cache
@@ -682,6 +684,56 @@ def tipo_transicion(idx: int) -> int:
 TRANS_S = 0.28
 
 
+USAR_3D = os.getenv("SPORTS_3D", "0") == "1"
+BLENDER_PY = os.getenv("ENTY_BLENDER_PYTHON", "python3.11")
+FPS_3D = 15
+
+
+class Escena3D:
+    """Cuadros 3D (Blender) de una escena, ya escalados al tamaño del video y a 30 fps (mezclando cuadros vecinos)."""
+
+    def __init__(self, carpeta: Path, size: tuple[int, int]):
+        self.files = sorted(carpeta.glob("*.png"))
+        self.size = size
+        self._cache: dict[int, Image.Image] = {}
+
+    def _get(self, i: int) -> Image.Image:
+        i = max(0, min(i, len(self.files) - 1))
+        if i not in self._cache:
+            if len(self._cache) > 4:
+                self._cache.pop(min(self._cache))
+            self._cache[i] = Image.open(self.files[i]).convert("RGBA").resize(self.size, Image.BICUBIC)
+        return self._cache[i]
+
+    def frame(self, t: float) -> Image.Image:
+        x = t * FPS_3D
+        i, k = int(x), x - int(x)
+        a = self._get(i)
+        return a.copy() if k < 0.25 or i + 1 >= len(self.files) else Image.blend(a, self._get(i + 1), 0.5)
+
+
+def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, size: tuple[int, int],
+              horizontal: bool = False) -> "Escena3D | None":
+    """Renderiza la escena en 3D con físicas. Si Blender falla, regresa None y se usa la versión 2D."""
+    carpeta.mkdir(parents=True, exist_ok=True)
+    if not any(carpeta.glob("*.png")):
+        campo = carpeta / "campo.png"
+        _campo(deporte, 1220, 1920).save(campo) if not horizontal else _campo(deporte, 2884, 1544).save(campo)
+        cmd = [BLENDER_PY, "-m", "sports.escena3d", json.dumps(visual, ensure_ascii=False), "--deporte", deporte,
+               "--segundos", f"{dur:.3f}", "--fps", str(FPS_3D), "--salida", str(carpeta / "cuadros"),
+               "--idx", str(idx), "--campo", str(campo), "--escala", os.getenv("SPORTS_3D_ESCALA", "60"),
+               "--muestras", os.getenv("SPORTS_3D_MUESTRAS", "8")] + (["--horizontal"] if horizontal else [])
+        r = subprocess.run(cmd, cwd=str(C.ROOT), capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"   (3D falló en la escena {idx + 1}; uso 2D) {r.stderr[-400:]}", flush=True)
+            return None
+        carpeta = carpeta / "cuadros"
+    elif (carpeta / "cuadros").exists():
+        carpeta = carpeta / "cuadros"
+    e = Escena3D(carpeta, size)
+    return e if e.files else None
+
+
 def render_video(guion: dict, durs: list[float], out: Path) -> None:
     deporte = guion.get("deporte", "general")
     total_frames = sum(int(round(d * C.FPS)) for d in durs)
@@ -698,15 +750,19 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
         dep = sc.get("deporte", deporte)
         bg = background(dep, idx)  # cada escena con otro fondo
         frames = int(round(dur * C.FPS))
+        e3d = escena_3d(sc.get("visual", {}), dep, dur, idx, out.parent / "3d" / f"{idx:03d}", (W, H)) if USAR_3D else None
         last = None
         for f in range(frames):
             t = f / C.FPS
-            off = int(DRIFT * (f / max(frames - 1, 1)))
-            if idx % 2:
-                off = DRIFT - off
-            canvas = bg.crop((off, 0, off + W, H))
-            draw_scene(canvas, v, dep, t, dur, idx)
-            canvas = camara(canvas, t, dur, idx, (W, H))
+            if e3d is not None:
+                canvas = e3d.frame(t)  # la cámara ya se mueve dentro de la escena 3D
+            else:
+                off = int(DRIFT * (f / max(frames - 1, 1)))
+                if idx % 2:
+                    off = DRIFT - off
+                canvas = bg.crop((off, 0, off + W, H))
+                draw_scene(canvas, v, dep, t, dur, idx)
+                canvas = camara(canvas, t, dur, idx, (W, H))
             if prev_last is not None and t < TRANS_S:
                 canvas = transicion(prev_last, canvas, ease_out(t / TRANS_S), tipo_transicion(idx))
             last = canvas

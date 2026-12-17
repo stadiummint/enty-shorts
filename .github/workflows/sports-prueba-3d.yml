@@ -1,0 +1,51 @@
+name: Sports · Prueba de Short en 3D (no publica)
+
+# Arma un Short con las animaciones 3D con físicas (Blender) y lo deja en el release "pruebas-sports"
+# para revisarlo. No sube nada a YouTube ni a Facebook.
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion a probar (ruta)"
+        required: true
+        default: guiones-sports/002-canastas-de-duraznos.json
+
+permissions:
+  contents: write
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - id: py311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Blender (bpy) para las escenas 3D
+        run: |
+          sudo apt-get update && sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get install -y ffmpeg libcairo2
+      - run: pip install -r requirements.txt
+      - name: Cache de modelos de voz
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-v1
+      - name: Armar el Short en 3D
+        env:
+          SPORTS_3D: "1"
+          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+        run: python -m sports --guion "${{ inputs.guion }}" --no-publish
+      - name: Dejarlo en el release de pruebas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view pruebas-sports >/dev/null 2>&1 || gh release create pruebas-sports --title "Pruebas de Enty Sports" --notes "Videos de prueba (no publicados)." --prerelease
+          for f in out-sports/*/final/*.mp4; do cp "$f" "/tmp/3d-$(basename "$f")"; gh release upload pruebas-sports "/tmp/3d-$(basename "$f")" --clobber; done
