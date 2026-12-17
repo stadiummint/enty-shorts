@@ -395,6 +395,38 @@ def upload(ep: dict, res: dict, when: str | None) -> str:
     return vid
 
 
+def poner_miniaturas() -> None:
+    """Para cuando el canal se verifica después: pone la portada a los largos que se subieron sin ella."""
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    from .publicar import _creds
+
+    hist = load_history()
+    pend = [h for h in hist if h.get("youtube_id") and not h.get("miniatura_puesta")]
+    if not pend:
+        print("Todos los largos ya tienen miniatura.")
+        return
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    guiones = {load(p).get("slug"): p for p in LARGOS.glob("*.json")}
+    fallos = 0
+    for h in pend:
+        if h["slug"] not in guiones:
+            print(f"   Sin guion para {h['slug']}; lo salto.")
+            continue
+        thumb = miniatura(load(guiones[h["slug"]]), Path("/tmp") / f"{h['slug']}_miniatura.jpg")
+        try:
+            yt.thumbnails().set(videoId=h["youtube_id"], media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+            h["miniatura_puesta"] = True
+            print(f"   Miniatura puesta a {h['youtube_id']} ({h['slug']}).")
+        except Exception as exc:  # noqa: BLE001
+            fallos += 1
+            print(f"   (No se pudo poner la miniatura a {h['youtube_id']}: {exc})")
+    save_history(hist)
+    if fallos:
+        sys.exit(1)
+
+
 def siguiente() -> Path | None:
     done = {h["slug"] for h in load_history()}
     for path in sorted(LARGOS.glob("*.json")):
@@ -437,7 +469,12 @@ def main() -> None:
     m.add_argument("--rehacer", action="store_true", help="si ya estaba subido, sube la versión nueva y deja la vieja en privado")
     s = sub.add_parser("muestra"); s.add_argument("guion"); s.add_argument("--salida", default="/tmp/muestra_largo_sports.png")
     val = sub.add_parser("validar"); val.add_argument("guiones", nargs="*")
+    sub.add_parser("miniaturas", help="pone la miniatura a los largos ya subidos que aún no la tienen")
     a = ap.parse_args()
+
+    if a.cmd == "miniaturas":
+        poner_miniaturas()
+        return
 
     if a.cmd == "siguiente":
         p = next((x for x in sorted(LARGOS.glob("*.json")) if load(x).get("slug") == a.slug), None) if a.slug else siguiente()
