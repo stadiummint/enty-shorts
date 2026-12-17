@@ -25,7 +25,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "assets" / "sports" / "fonts" / "Anton-Regular.ttf"
-TEX = Path("/tmp/enty3d_tex")
+TEX = Path(f"/tmp/enty3d_tex_{os.getpid()}")
 
 NAVY = (0.012, 0.03, 0.09)
 TURQ = (0.01, 0.58, 0.46)
@@ -324,7 +324,7 @@ def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0
     w = bpy.data.worlds.new("mundo"); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*NAVY, 1); bg.inputs[1].default_value = 0.6
     c1, c2 = LUCES[idx % len(LUCES)]
-    for x, z, e, col in ((-8, 12, 2500, c1), (9, 10, 1600, c2), (0, -6, 500, (1, 1, 1))):
+    for x, z, e, col in ((-8, 12, 2500, c1), (9, 10, 1600, c2), (0, 4, 1300, (1, 1, 1))):
         bpy.ops.object.light_add(type="AREA", location=(x, -8, z))
         l = bpy.context.object; l.data.energy = e; l.data.size = 6; l.data.color = col
         l.rotation_euler = (Vector((0, 0, 1.5)) - l.location).to_track_quat("-Z", "Y").to_euler()
@@ -542,6 +542,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.cycles.samples = muestras
     sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 3
+    sc.render.use_motion_blur = os.getenv("ENTY3D_MBLUR", "1") == "1"
+    sc.render.motion_blur_shutter = 0.5
     sc.cycles.diffuse_bounces = sc.cycles.glossy_bounces = 2
     sc.cycles.transmission_bounces = 2
     sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
@@ -566,8 +568,9 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
     quiero = set(cuadros) if cuadros else None
-    for f in range(1, frames + 1):
-        sc.frame_set(f)  # avanza las físicas en orden
+    ultimo = max(quiero) if quiero else frames
+    for f in range(1, min(frames, ultimo) + 1):
+        sc.frame_set(f)  # avanza las físicas en orden (también los cuadros que no se renderizan)
         if quiero is None or f in quiero:
             sc.render.filepath = str(salida / f"{f:05d}.png")
             bpy.ops.render.render(write_still=True)
@@ -585,11 +588,18 @@ def main() -> None:
     ap.add_argument("--muestras", type=int, default=24)
     ap.add_argument("--escala", type=int, default=100)
     ap.add_argument("--campo")
-    ap.add_argument("--cuadros", help="solo estos cuadros, p. ej. 1,30,60")
+    ap.add_argument("--cuadros", help="solo estos cuadros: 1,30,60 o un rango 31-75")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else None)
     render(json.loads(a.visual), a.deporte, a.segundos, Path(a.salida), a.idx, not a.horizontal, a.fps, a.muestras,
            Path(a.campo) if a.campo else None, a.escala,
-           [int(x) for x in a.cuadros.split(",")] if a.cuadros else None)
+           _lista(a.cuadros) if a.cuadros else None)
+
+
+def _lista(txt: str) -> list[int]:
+    if "-" in txt:
+        a, b = map(int, txt.split("-"))
+        return list(range(a, b + 1))
+    return [int(x) for x in txt.split(",")]
 
 
 if __name__ == "__main__":

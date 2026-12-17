@@ -26,8 +26,14 @@ def durations(g: dict, voices: dict) -> list[float]:
 
 
 def produce(g: dict, work, final) -> dict:
-    print("1/4 Grabando voces ES/EN…", flush=True)
-    voices = voz.synthesize(g, work)
+    prep = config.OUT / "prep" / g["slug"] / "plan.json"
+    if prep.exists():  # las voces ya se grabaron en el paso de preparación (Shorts en 3D)
+        plan = json.loads(prep.read_text(encoding="utf-8"))
+        voices = {k: [prep.parent / n for n in v] for k, v in plan["voces"].items()}
+        print("1/4 Voces ya grabadas en la preparación.", flush=True)
+    else:
+        print("1/4 Grabando voces ES/EN…", flush=True)
+        voices = voz.synthesize(g, work)
     durs = durations(g, voices)
     total = sum(durs)
     print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)

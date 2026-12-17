@@ -21,7 +21,7 @@ permissions:
 concurrency: enty-sports-largos
 
 env:
-  SPORTS_3D: "0"   # "1" = escenas en 3D con físicas (Blender) en 16 máquinas a la vez
+  SPORTS_3D: "1"   # "1" = escenas en 3D con físicas (Blender), repartidas en 40 pedazos de trabajo
 
 jobs:
   elegir:
@@ -90,7 +90,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+                20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     steps:
       - uses: actions/checkout@v4
       - id: py311
@@ -117,11 +118,11 @@ jobs:
       - name: Escenas 3D de esta parte
         env:
           ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
-        run: python -m sports.largo tresd "${{ needs.elegir.outputs.guion }}" --parte ${{ matrix.parte }} --de 16
+        run: python -m sports.largo tresd "${{ needs.elegir.outputs.guion }}" --parte ${{ matrix.parte }} --de 40
       - uses: actions/upload-artifact@v4
         with:
           name: tresd-sports-${{ matrix.parte }}
-          path: out-sports/largos/*/3d/*/escena.mp4
+          path: out-sports/largos/*/3d/*/trozos/*.mp4
           if-no-files-found: ignore
           retention-days: 3
 
@@ -149,7 +150,8 @@ jobs:
           find descargas -name '*.wav' -exec mv -t "out-sports/largos/${{ needs.elegir.outputs.slug }}/voces/" {} +
           ls out-sports/largos/*/voces/*.wav | wc -l
       - name: Traer las escenas 3D (si se hicieron)
-        if: needs.tresd.result == 'success'
+        if: needs.tresd.result != 'skipped'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           pattern: tresd-sports-*

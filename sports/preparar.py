@@ -1,0 +1,52 @@
+"""Primer paso de los Shorts en 3D: elige los guiones que se van a subir hoy, graba sus voces y calcula cuánto dura
+cada escena. Deja todo en out-sports/prep/<slug>/ para que muchas máquinas rendericen el 3D en paralelo."""
+import json
+import os
+
+from . import config, voz
+from .guion import load, load_history
+
+
+def elegidos() -> list:
+    hist = load_history()
+    done = {h["slug"] for h in hist}
+    from datetime import date
+    today = date.today().isoformat()
+    room = max(0, config.MAX_DIARIO - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
+    pending = [p for p in sorted(config.GUIONES.glob("*.json"))
+               if json.loads(p.read_text(encoding="utf-8")).get("slug") not in done]
+    return pending[: room + 1]  # uno de más por si alguno falla
+
+
+def main() -> None:
+    import argparse
+    import sys
+
+    from .__main__ import durations
+
+    ap = argparse.ArgumentParser(prog="sports.preparar")
+    ap.add_argument("--guion", help="solo este guion (para pruebas)")
+    a = ap.parse_args()
+    listos = []
+    for path in ([config.ROOT / a.guion] if a.guion else elegidos()):
+        g = load(path)
+        d = config.OUT / "prep" / g["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        try:
+            voices = voz.synthesize(g, d)
+            durs = durations(g, voices)
+        except Exception as exc:  # noqa: BLE001 — ese guion se hace sin 3D en el paso final
+            print(f"   {path.name}: no se pudo preparar ({exc})", flush=True)
+            continue
+        (d / "plan.json").write_text(json.dumps({"guion": str(path.relative_to(config.ROOT)), "durs": durs,
+                                                  "voces": {k: [p.name for p in v] for k, v in voices.items()}},
+                                                 ensure_ascii=False, indent=2), encoding="utf-8")
+        listos.append(g["slug"])
+        print(f"   {path.name}: {sum(durs):.1f} s listo para 3D", flush=True)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"hay={'1' if listos else '0'}\n")
+
+
+if __name__ == "__main__":
+    main()
