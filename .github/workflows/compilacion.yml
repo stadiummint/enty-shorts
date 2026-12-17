@@ -32,13 +32,9 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          git config user.name "enty-bot"
-          git config user.email "enty-bot@users.noreply.github.com"
-          git add data/historial_largos.json
-          git diff --cached --quiet || git commit -m "Historial: compilación de cuentos"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          python -m salud.guardar "Historial: compilación de cuentos" data/historial_largos.json
       - name: Guardar el video para Facebook
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: for f in out/compilacion/final/*.mp4; do if [ -e "$f" ]; then gh release upload videos "$f" --clobber; fi; done
+        run: for f in out/compilacion/final/*.mp4; do if [ -e "$f" ]; then for i in 1 2 3 4; do gh release upload videos "$f" --clobber && break; echo "reintento subir $f"; sleep $((i * 15)); done; fi; done

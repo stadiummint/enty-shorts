@@ -47,8 +47,4 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          git config user.name "enty-bot"
-          git config user.email "enty-bot@users.noreply.github.com"
-          git add data/sports/redes.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "Historial Sports: publicados en Facebook e Instagram"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          python -m salud.guardar "Historial Sports: publicados en Facebook e Instagram" data/sports/redes.json

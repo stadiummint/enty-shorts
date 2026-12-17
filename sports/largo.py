@@ -384,7 +384,7 @@ def upload(ep: dict, res: dict, when: str | None) -> str:
                              media_body=MediaFileUpload(str(res["video"]), chunksize=-1, resumable=True))
     resp = None
     while resp is None:
-        _, resp = req.next_chunk()
+        _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     vid = resp["id"]
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()

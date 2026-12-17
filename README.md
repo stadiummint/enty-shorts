@@ -13,6 +13,16 @@
 
 Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el mismo método: audio en español dentro del video y pista en inglés para *Studio → Idiomas → Doblaje*.
 
+## Funciona solo: reloj, reintentos y chequeo de salud
+
+- **Reloj de Enty** (`reloj.yml`): lanza a su hora los flujos de los dos canales (el reloj de GitHub se salta corridas). Si la cadena se rompe, la retoma un respaldo cada hora y el chequeo de salud.
+- **Reintentos**: la subida a YouTube reintenta sola si YouTube o la red fallan un momento; si un guion falla al producirse se reintenta y, si vuelve a fallar, se pasa al siguiente para no dejar un horario vacío; las subidas al release y los relanzamientos del reloj también reintentan.
+- **Historial sin choques** (`salud/guardar.py`): cuando dos flujos guardan el historial al mismo tiempo, se fusiona por video en lugar de fallar. Así nunca se pierde el registro de lo subido (evita videos duplicados y cuota gastada).
+- **Chequeo de salud** (`salud.yml`, 6 veces al día): revisa que el reloj siga vivo, que las llaves de YouTube y Meta sirvan y no estén por caducar, que cada horario de hoy tenga su video, que YouTube los haya aceptado y que lo publicado esté en Facebook e Instagram. Lo que puede, lo repara solo (vuelve a lanzar el flujo que toca). Si algo necesita a SM, abre el issue **"⚠️ Enty necesita tu ayuda"** asignado al dueño (GitHub manda correo) y lo cierra solo cuando todo vuelve a estar bien.
+- Probar sin tocar nada: Actions → Chequeo de salud de Enty → Run workflow → marcar "Solo revisar".
+
+---
+
 ## Enty Sports: puesta en marcha
 
 1. Crea el canal **Enty Sports** en YouTube (puede ser un canal de marca en la misma cuenta de Google).

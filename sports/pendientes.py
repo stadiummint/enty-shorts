@@ -8,6 +8,11 @@ from . import config
 from .guion import load_history
 
 
+def _ya_subido(path) -> bool:
+    slug = json.loads(path.read_text(encoding="utf-8")).get("slug")
+    return any(h.get("slug") == slug and h.get("youtube_id") for h in load_history())
+
+
 def main() -> None:
     hist = load_history()
     done = {h["slug"] for h in hist}
@@ -16,12 +21,24 @@ def main() -> None:
     pending = [p for p in sorted(config.GUIONES.glob("*.json"))
                if json.loads(p.read_text(encoding="utf-8")).get("slug") not in done]
     print(f"Guiones pendientes: {len(pending)} · hoy se pueden subir {room} más")
-    failed = 0
-    for path in pending[:room]:
-        print(f"\n=== {path.name} ===", flush=True)
-        failed += subprocess.run([sys.executable, "-m", "sports", "--guion", str(path)], cwd=config.ROOT).returncode != 0
+    # Si un guion falla se reintenta una vez y, si vuelve a fallar, se pasa al siguiente para no dejar
+    # vacío su horario (el que falló se vuelve a intentar en la siguiente corrida).
+    ok = failed = 0
+    for path in pending:
+        if ok >= room or failed >= room + 2:
+            break
+        for intento in (1, 2):
+            if intento == 2 and _ya_subido(path):  # falló después de subir: no lo repito
+                ok += 1
+                break
+            print(f"\n=== {path.name} (intento {intento}) ===", flush=True)
+            if subprocess.run([sys.executable, "-m", "sports", "--guion", str(path)], cwd=config.ROOT).returncode == 0:
+                ok += 1
+                break
+        else:
+            failed += 1
     if failed:
-        sys.exit(f"{failed} guion(es) fallaron")
+        sys.exit(f"{failed} guion(es) fallaron; se subieron {ok}")
 
 
 if __name__ == "__main__":

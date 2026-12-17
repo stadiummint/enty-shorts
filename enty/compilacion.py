@@ -158,7 +158,7 @@ def subir(title: str, desc: str, res: dict, when: str) -> str:
                              media_body=MediaFileUpload(str(res["video"]), chunksize=-1, resumable=True))
     resp = None
     while resp is None:
-        _, resp = req.next_chunk()
+        _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     try:
         yt.thumbnails().set(videoId=resp["id"], media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()
     except Exception as exc:  # noqa: BLE001

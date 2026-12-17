@@ -62,7 +62,7 @@ def upload_youtube(g: dict, video: Path, publish_at: str | None = None) -> str:
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
     resp = None
     while resp is None:
-        _, resp = req.next_chunk()
+        _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     return f"https://studio.youtube.com/video/{resp['id']}/edit"
 
 

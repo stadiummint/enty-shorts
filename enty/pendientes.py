@@ -13,6 +13,11 @@ from . import config
 from .story import load_history
 
 
+def _ya_subido(path) -> bool:
+    slug = json.loads(path.read_text(encoding="utf-8")).get("slug")
+    return any(h.get("slug") == slug and h.get("youtube_id") for h in load_history())
+
+
 def main() -> None:
     hist = load_history()
     done = {h["slug"] for h in hist}
@@ -25,15 +30,26 @@ def main() -> None:
         if slug and slug not in done:
             pending.append(path)
     print(f"Cuentos pendientes: {len(pending)} · hoy se pueden subir {room} más")
-    pending = pending[:room]
-    failed = 0
-    for slot, path in enumerate(pending):
-        print(f"\n=== {path.name} ===", flush=True)
-        r = subprocess.run([sys.executable, "-m", "enty", "--cuento", str(path), "--slot", str(slot)],
-                           cwd=config.ROOT)
-        failed += r.returncode != 0
+    # Si un cuento falla se reintenta una vez y, si vuelve a fallar, se pasa al siguiente para no dejar
+    # vacío su horario (el que falló se vuelve a intentar mañana).
+    ok = failed = 0
+    for path in pending:
+        if ok >= room or failed >= room + 2:
+            break
+        for intento in (1, 2):
+            if intento == 2 and _ya_subido(path):  # falló después de subir: no lo repito
+                ok += 1
+                break
+            print(f"\n=== {path.name} (intento {intento}) ===", flush=True)
+            r = subprocess.run([sys.executable, "-m", "enty", "--cuento", str(path), "--slot", str(ok)],
+                               cwd=config.ROOT)
+            if r.returncode == 0:
+                ok += 1
+                break
+        else:
+            failed += 1
     if failed:
-        sys.exit(f"{failed} cuento(s) fallaron")
+        sys.exit(f"{failed} cuento(s) fallaron; se subieron {ok}")
 
 
 if __name__ == "__main__":

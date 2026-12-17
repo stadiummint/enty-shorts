@@ -1,0 +1,450 @@
+"""Chequeo de salud de Enty Stories y Enty Sports: revisa, repara solo lo que puede y avisa solo si hace falta SM.
+
+Corre varias veces al día (lo lanza el Reloj de Enty y, de respaldo, el reloj de GitHub). No publica nada por sí
+mismo: para reparar vuelve a lanzar el flujo que corresponde (producir, copiar a redes, el reloj).
+
+Revisa:
+  1. Que el Reloj de Enty siga vivo (si se detuvo, lo arranca).
+  2. Que las llaves de YouTube (de cada canal) y de Meta sigan sirviendo y no estén por caducar.
+  3. Que cada horario de hoy (Shorts 11:00, 15:00, 20:00 y largo 12:00) ya tenga su video programado.
+     Si falta y hay guiones en cola, vuelve a lanzar la producción. Si no hay guiones, avisa.
+  4. Que YouTube haya aceptado los videos programados (que no estén rechazados ni con error de proceso).
+  5. Que lo que ya llegó a su hora esté en Facebook e Instagram. Si no, vuelve a lanzar la copia a redes.
+  6. Que haya guiones en cola para los próximos días.
+
+Si algo necesita a SM, abre (o actualiza) un issue "Enty necesita tu ayuda" asignado al dueño del repositorio:
+GitHub le manda un correo y un aviso en la app. Cuando todo vuelve a estar bien, el issue se cierra solo.
+
+  python -m salud.chequeo              # revisa y repara
+  python -m salud.chequeo --solo-ver   # revisa sin lanzar nada ni tocar issues
+"""
+import argparse
+import json
+import os
+import subprocess
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+TZ = ZoneInfo("America/Mexico_City")
+UTC = timezone.utc
+GRAPH = "https://graph.facebook.com/v27.0"
+ETIQUETA = "salud-enty"
+TITULO_ISSUE = "⚠️ Enty necesita tu ayuda"
+ISO = "%Y-%m-%dT%H:%M:%SZ"
+
+# Cada línea de producción: qué historial lee, dónde están los guiones, qué flujo la produce, sus horarios
+# y a partir de qué hora del día (Ciudad de México) ya deberían estar programados los videos de hoy.
+LINEAS = [
+    {"nombre": "Enty Stories · Shorts", "canal": "stories", "hist": "data/historial.json", "guiones": "cuentos",
+     "flujo": "short-diario.yml", "horas": ["11:00", "15:00", "20:00"], "listo_desde": "05:00", "colchon": 3,
+     "tarea": "Cuentos diarios de Enty (3 Shorts)"},
+    {"nombre": "Enty Stories · video largo", "canal": "stories", "hist": "data/historial_largos.json",
+     "guiones": "largos", "flujo": "largo-diario.yml", "horas": ["12:00"], "listo_desde": "04:00", "colchon": 1,
+     "tarea": "Guion diario del video largo de Enty"},
+    {"nombre": "Enty Sports · Shorts", "canal": "sports", "hist": "data/sports/historial.json",
+     "guiones": "guiones-sports", "flujo": "sports-diario.yml", "horas": ["11:00", "15:00", "20:00"],
+     "listo_desde": "07:00", "colchon": 0, "tarea": "Guiones diarios de Enty Sports (3 Shorts + 1 largo)"},
+    {"nombre": "Enty Sports · video largo", "canal": "sports", "hist": "data/sports/historial_largos.json",
+     "guiones": "largos-sports", "flujo": "sports-largo.yml", "horas": ["12:00"], "listo_desde": "08:30",
+     "colchon": 0, "tarea": "Guiones diarios de Enty Sports (3 Shorts + 1 largo)"},
+]
+
+
+class Reporte:
+    def __init__(self) -> None:
+        self.ok: list[str] = []
+        self.reparado: list[str] = []
+        self.alertas: list[str] = []
+        self.info: list[str] = []
+
+    def markdown(self) -> str:
+        partes = []
+        for titulo, items in (("🚨 Necesita tu ayuda", self.alertas), ("🔧 Reparado solo", self.reparado),
+                              ("ℹ️ Para saber", self.info), ("✅ Bien", self.ok)):
+            if items:
+                partes.append(f"### {titulo}\n" + "\n".join(f"- {x}" for x in items))
+        return "\n\n".join(partes)
+
+
+# ---------------------------------------------------------------- utilidades
+
+def leer_json(rel: str, defecto):
+    p = ROOT / rel
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else defecto
+    except ValueError:
+        return defecto
+
+
+def gh_api(path: str, *args: str) -> dict | list | None:
+    r = subprocess.run(["gh", "api", path, *args], capture_output=True, text=True)
+    if r.returncode:
+        print(f"   gh api {path} falló: {r.stderr.strip()[:300]}")
+        return None
+    return json.loads(r.stdout) if r.stdout.strip() else {}
+
+
+def repo() -> str:
+    return os.environ.get("GITHUB_REPOSITORY", "stadiummint/enty-shorts")
+
+
+def flujo_activo(flujo: str) -> bool:
+    for estado in ("in_progress", "queued", "waiting", "pending", "requested"):
+        res = gh_api(f"repos/{repo()}/actions/workflows/{flujo}/runs?status={estado}&per_page=5")
+        if res and res.get("total_count"):
+            return True
+    return False
+
+
+def lanzar(flujo: str, rep: Reporte, motivo: str, solo_ver: bool, inputs: dict | None = None) -> bool:
+    if flujo_activo(flujo):
+        rep.info.append(f"{motivo}: «{flujo}» ya está corriendo, no lo lanzo otra vez.")
+        return True
+    if solo_ver:
+        rep.reparado.append(f"{motivo} → lanzaría «{flujo}» (modo solo ver).")
+        return True
+    args = ["gh", "workflow", "run", flujo, "-R", repo(), "--ref", "main"]
+    for k, v in (inputs or {}).items():
+        args += ["-f", f"{k}={v}"]
+    r = subprocess.run(args, capture_output=True, text=True)
+    if r.returncode:
+        rep.alertas.append(f"{motivo}, y no pude lanzar «{flujo}»: {r.stderr.strip()[:200]}")
+        return False
+    rep.reparado.append(f"{motivo} → lancé «{flujo}».")
+    return True
+
+
+def ahora() -> datetime:
+    return datetime.now(UTC)
+
+
+def local(iso: str) -> str:
+    return datetime.strptime(iso, ISO).replace(tzinfo=UTC).astimezone(TZ).strftime("%d/%m %H:%M")
+
+
+# ---------------------------------------------------------------- 1. reloj
+
+def revisar_reloj(rep: Reporte, solo_ver: bool) -> None:
+    if flujo_activo("reloj.yml"):
+        rep.ok.append("El Reloj de Enty está corriendo.")
+    else:
+        lanzar("reloj.yml", rep, "El Reloj de Enty se había detenido", solo_ver)
+
+
+# ---------------------------------------------------------------- 2. llaves
+
+def youtube(canal: str):
+    """Cliente de YouTube del canal, o None si no hay llaves."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    if canal == "sports":
+        tok = os.getenv("SPORTS_GOOGLE_REFRESH_TOKEN")
+        cid = os.getenv("SPORTS_GOOGLE_CLIENT_ID") or os.getenv("GOOGLE_CLIENT_ID")
+        sec = os.getenv("SPORTS_GOOGLE_CLIENT_SECRET") or os.getenv("GOOGLE_CLIENT_SECRET")
+    else:
+        tok, cid, sec = (os.getenv(k) for k in ("GOOGLE_REFRESH_TOKEN", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"))
+    if not (tok and cid and sec):
+        return None
+    cred = Credentials(token=None, refresh_token=tok, client_id=cid, client_secret=sec,
+                       token_uri="https://oauth2.googleapis.com/token")
+    return build("youtube", "v3", credentials=cred, cache_discovery=False)
+
+
+def revisar_google(canal: str, rep: Reporte) -> object | None:
+    nombre = "Enty Sports" if canal == "sports" else "Enty Stories"
+    secreto = "SPORTS_GOOGLE_REFRESH_TOKEN" if canal == "sports" else "GOOGLE_REFRESH_TOKEN"
+    yt = youtube(canal)
+    if yt is None:
+        rep.alertas.append(f"Falta la llave de YouTube de {nombre} (secreto `{secreto}`): no se puede subir nada.")
+        return None
+    try:
+        res = yt.channels().list(part="snippet", mine=True).execute(num_retries=3)
+        titulo = (res.get("items") or [{}])[0].get("snippet", {}).get("title", "?")
+        rep.ok.append(f"Llave de YouTube de {nombre} funciona (canal «{titulo}»).")
+        return yt
+    except Exception as exc:  # noqa: BLE001
+        txt = str(exc)
+        if "invalid_grant" in txt or "RefreshError" in type(exc).__name__:
+            rep.alertas.append(
+                f"La conexión de {nombre} con YouTube caducó o fue revocada (`invalid_grant`). Hay que volver a "
+                f"autorizarla: README → «Conexión con YouTube», paso 5, y guardar el token nuevo en el secreto "
+                f"`{secreto}`. Revisa también que la app de Google esté «En producción» (si está en «Prueba», "
+                "caduca cada 7 días).")
+        elif "quota" in txt.lower():
+            rep.info.append(f"La cuota de YouTube de {nombre} está agotada por hoy (se reinicia a la 1-2 am).")
+            return yt
+        else:
+            rep.info.append(f"No pude revisar la llave de YouTube de {nombre}: {txt[:200]}")
+            return yt
+    return None
+
+
+def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool) -> None:
+    tok = (os.getenv(env) or "").strip().strip('"').strip("'")
+    if tok.startswith("{"):
+        try:
+            tok = json.loads(tok).get("access_token", "")
+        except ValueError:
+            pass
+    if not tok:
+        (rep.alertas if obligatorio else rep.info).append(
+            f"No está el token de Meta de {nombre} (secreto `{env}`): no se copia a Facebook/Instagram.")
+        return
+    try:
+        d = requests.get(f"{GRAPH}/debug_token", params={"input_token": tok, "access_token": tok},
+                         timeout=60).json().get("data", {})
+    except Exception as exc:  # noqa: BLE001
+        rep.info.append(f"No pude revisar el token de Meta de {nombre}: {exc}")
+        return
+    if not d.get("is_valid"):
+        msg = d.get("error", {}).get("message", "no es válido")
+        rep.alertas.append(
+            f"El token de Meta de {nombre} ya no sirve ({msg}). Saca uno nuevo de página en el Explorador de la "
+            f"API Graph y guárdalo en el secreto `{env}` (README → «Facebook e Instagram»).")
+        return
+    lim = ahora() + timedelta(days=10)
+    exp = d.get("expires_at") or 0
+    datos = d.get("data_access_expires_at") or 0
+    if exp and datetime.fromtimestamp(exp, UTC) < lim:
+        rep.alertas.append(
+            f"El token de Meta de {nombre} caduca el {datetime.fromtimestamp(exp, TZ):%d/%m}. Cámbialo por el "
+            f"token de la página que no caduca (secreto `{env}`).")
+    elif datos and datetime.fromtimestamp(datos, UTC) < lim:
+        rep.alertas.append(
+            f"Meta pide renovar el permiso de datos de {nombre} antes del {datetime.fromtimestamp(datos, TZ):%d/%m}: "
+            f"abre el Explorador de la API Graph con tu cuenta, vuelve a generar el token de la página y guárdalo "
+            f"en `{env}`.")
+    else:
+        rep.ok.append(f"Token de Meta de {nombre} válido ({'no caduca' if not exp else 'caduca ' + datetime.fromtimestamp(exp, TZ).strftime('%d/%m')}).")
+
+
+# ---------------------------------------------------------------- 3 y 6. horarios y cola de guiones
+
+def pendientes(linea: dict, hist: list[dict]) -> int:
+    hechos = {h.get("slug") for h in hist if h.get("youtube_id")}
+    n = 0
+    for p in sorted((ROOT / linea["guiones"]).glob("*.json")):
+        try:
+            slug = json.loads(p.read_text(encoding="utf-8")).get("slug")
+        except ValueError:
+            continue
+        n += bool(slug) and slug not in hechos
+    return n
+
+
+def horarios_de_hoy(linea: dict, now: datetime) -> list[str]:
+    hoy = now.astimezone(TZ).date()
+    out = []
+    for hhmm in linea["horas"]:
+        h, m = map(int, hhmm.split(":"))
+        t = datetime(hoy.year, hoy.month, hoy.day, h, m, tzinfo=TZ)
+        if t > now + timedelta(minutes=35):  # el que ya casi sale no se puede volver a programar
+            out.append(t.astimezone(UTC).strftime(ISO))
+    return out
+
+
+def revisar_horarios(linea: dict, rep: Reporte, solo_ver: bool) -> None:
+    now = ahora()
+    hist = leer_json(linea["hist"], [])
+    cola = pendientes(linea, hist)
+    h, m = map(int, linea["listo_desde"].split(":"))
+    loc = now.astimezone(TZ)
+    if (loc.hour, loc.minute) < (h, m):
+        rep.ok.append(f"{linea['nombre']}: todavía es temprano para revisar los horarios de hoy ({cola} guion(es) en cola).")
+        return
+    programados = {e.get("publicar_en") for e in hist if e.get("youtube_id")}
+    faltan = [t for t in horarios_de_hoy(linea, now) if t not in programados]
+    if not faltan:
+        rep.ok.append(f"{linea['nombre']}: los horarios de hoy ya tienen video · {cola} guion(es) en cola.")
+    elif cola:
+        motivo = f"{linea['nombre']}: faltaba video para {', '.join(local(t) for t in faltan)}"
+        lanzar(linea["flujo"], rep, motivo, solo_ver)
+        urgentes = [t for t in faltan if datetime.strptime(t, ISO).replace(tzinfo=UTC) < now + timedelta(minutes=75)]
+        if urgentes:
+            rep.alertas.append(f"{linea['nombre']}: el video de las {', '.join(local(t) for t in urgentes)} no está "
+                               "listo y quizá no alcance a salir a su hora (ya lancé la producción; si sale, se "
+                               "programa en el siguiente horario libre).")
+    else:
+        rep.alertas.append(
+            f"{linea['nombre']}: no hay guiones en cola y falta video para {', '.join(local(t) for t in faltan)}. "
+            f"La tarea programada de Claude «{linea['tarea']}» no escribió los guiones; ábrela en Claude y pulsa "
+            "«Ejecutar ahora».")
+    if cola < linea["colchon"] and not faltan:
+        rep.info.append(f"{linea['nombre']}: quedan {cola} guion(es) en cola (lo normal es {linea['colchon']} o más).")
+
+
+# ---------------------------------------------------------------- 4. estado en YouTube
+
+def revisar_youtube(linea: dict, yt, rep: Reporte) -> None:
+    if yt is None:
+        return
+    now = ahora()
+    desde, hasta = (now - timedelta(hours=30)).strftime(ISO), (now + timedelta(hours=40)).strftime(ISO)
+    hist = [e for e in leer_json(linea["hist"], []) if e.get("youtube_id") and desde <= (e.get("publicar_en") or "") <= hasta]
+    if not hist:
+        return
+    try:
+        items = {}
+        ids = [e["youtube_id"] for e in hist]
+        for i in range(0, len(ids), 50):
+            res = yt.videos().list(part="status,processingDetails", id=",".join(ids[i:i + 50])).execute(num_retries=3)
+            items.update({it["id"]: it for it in res.get("items", [])})
+    except Exception as exc:  # noqa: BLE001
+        rep.info.append(f"{linea['nombre']}: no pude consultar YouTube ({str(exc)[:150]}).")
+        return
+    malos = 0
+    for e in hist:
+        it = items.get(e["youtube_id"])
+        cuando = local(e["publicar_en"])
+        if not it:
+            rep.info.append(f"{linea['nombre']}: «{e.get('title_es', e['slug'])}» ({cuando}) ya no está en YouTube "
+                            "(¿lo borraste tú?).")
+            continue
+        st = it.get("status", {})
+        if st.get("uploadStatus") in ("failed", "rejected"):
+            malos += 1
+            rep.alertas.append(
+                f"{linea['nombre']}: YouTube {('rechazó' if st['uploadStatus'] == 'rejected' else 'no pudo procesar')} "
+                f"«{e.get('title_es', e['slug'])}» ({cuando}): {st.get('rejectionReason') or st.get('failureReason') or ''}. "
+                f"Revísalo en https://studio.youtube.com/video/{e['youtube_id']}/edit")
+            continue
+        salio = e["publicar_en"] <= now.strftime(ISO)
+        if salio and st.get("privacyStatus") != "public" and e["publicar_en"] <= (now - timedelta(minutes=20)).strftime(ISO):
+            if not st.get("publishAt"):
+                rep.info.append(f"{linea['nombre']}: «{e.get('title_es', e['slug'])}» ({cuando}) sigue en "
+                                f"{st.get('privacyStatus')} y sin programar (si lo quitaste tú, todo bien).")
+            elif st["publishAt"] > now.strftime(ISO):
+                rep.info.append(f"{linea['nombre']}: «{e.get('title_es', e['slug'])}» se reprogramó para "
+                                f"{local(st['publishAt'][:19] + 'Z')}.")
+            else:
+                malos += 1
+                rep.alertas.append(
+                    f"{linea['nombre']}: «{e.get('title_es', e['slug'])}» debía salir el {cuando} y YouTube lo dejó en "
+                    f"privado. Ábrelo en Studio y ponlo en público: https://studio.youtube.com/video/{e['youtube_id']}/edit "
+                    "(si pasa con todos, YouTube todavía no aprueba la auditoría de la app).")
+        elif not salio and st.get("privacyStatus") == "private" and not st.get("publishAt"):
+            rep.info.append(f"{linea['nombre']}: «{e.get('title_es', e['slug'])}» ({cuando}) está en privado sin "
+                            "programar (si lo quitaste tú, todo bien).")
+    if not malos:
+        rep.ok.append(f"{linea['nombre']}: YouTube tiene bien los {len(hist)} video(s) de ayer, hoy y mañana.")
+
+
+# ---------------------------------------------------------------- 5. Facebook e Instagram
+
+def revisar_redes(rep: Reporte, solo_ver: bool) -> None:
+    now = ahora()
+    reciente = (now - timedelta(hours=30)).strftime(ISO)
+    ya = (now - timedelta(minutes=20)).strftime(ISO)
+    tarde = (now - timedelta(hours=3)).strftime(ISO)
+
+    def huecos(entradas, falta):
+        pend = [e for e in entradas if reciente <= (e.get("publicar_en") or "") <= ya and falta(e)]
+        return pend, [e for e in pend if e["publicar_en"] <= tarde]
+
+    # Stories: los ids de Facebook e Instagram se guardan en el mismo historial
+    hay_meta = bool(os.getenv("META_PAGE_TOKEN"))
+    if hay_meta:
+        cortos = leer_json("data/historial.json", [])
+        largos = leer_json("data/historial_largos.json", [])
+        p1, t1 = huecos(cortos, lambda e: not (e.get("facebook_id") and e.get("instagram_id")))
+        p2, t2 = huecos(largos, lambda e: not e.get("facebook_id"))
+        if p1 or p2:
+            lanzar("redes.yml", rep, f"Enty Stories: {len(p1) + len(p2)} video(s) ya salieron en YouTube y faltan en "
+                                     "Facebook/Instagram", solo_ver)
+        for e in t1 + t2:
+            redes = [n for n, k in (("Facebook", "facebook_id"), ("Instagram", "instagram_id"))
+                     if not e.get(k) and (k == "facebook_id" or e in t1)]
+            rep.alertas.append(f"Enty Stories: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de "
+                               f"3 h sin poder subirse a {' ni '.join(redes)}. Mira el último «Stories · Copiar a "
+                               "Facebook e Instagram» en Actions.")
+        if not (p1 or p2):
+            rep.ok.append("Enty Stories: todo lo que ya salió está en Facebook e Instagram.")
+
+    # Sports: los ids se guardan aparte en data/sports/redes.json
+    if os.getenv("SPORTS_META_PAGE_TOKEN"):
+        st = leer_json("data/sports/redes.json", {})
+        con_ig = bool(os.getenv("SPORTS_META_IG_USER_ID"))
+        cortos = leer_json("data/sports/historial.json", [])
+        largos = leer_json("data/sports/historial_largos.json", [])
+        p1, t1 = huecos(cortos, lambda e: not st.get(e["slug"], {}).get("facebook_id")
+                        or (con_ig and not st.get(e["slug"], {}).get("instagram_id")))
+        p2, t2 = huecos(largos, lambda e: not st.get(e["slug"], {}).get("facebook_id"))
+        if p1 or p2:
+            lanzar("sports-redes.yml", rep, f"Enty Sports: {len(p1) + len(p2)} video(s) ya salieron en YouTube y "
+                                            "faltan en Facebook/Instagram", solo_ver)
+        for e in t1 + t2:
+            rep.alertas.append(f"Enty Sports: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de "
+                               "3 h sin poder subirse a Facebook/Instagram. Mira el último «Sports · Copiar a "
+                               "Facebook e Instagram» en Actions.")
+        if not (p1 or p2):
+            rep.ok.append("Enty Sports: todo lo que ya salió está en Facebook.")
+
+
+# ---------------------------------------------------------------- avisos
+
+def avisar(rep: Reporte, solo_ver: bool) -> None:
+    abiertos = gh_api(f"repos/{repo()}/issues?labels={ETIQUETA}&state=open&per_page=5") or []
+    issue = abiertos[0] if abiertos else None
+    if solo_ver:
+        return
+    if rep.alertas:
+        cuerpo = ("Hola 👋 El chequeo automático encontró algo que no puedo arreglar solo:\n\n"
+                  + "\n".join(f"- [ ] {a}" for a in rep.alertas)
+                  + "\n\nCuando lo arregles no tienes que hacer nada más: en el siguiente chequeo este aviso se "
+                    "cierra solo.\n\n<details><summary>Reporte completo</summary>\n\n" + rep.markdown() + "\n</details>")
+        if not issue:
+            subprocess.run(["gh", "label", "create", ETIQUETA, "-R", repo(), "--color", "E11D48",
+                            "--description", "Avisos del chequeo de salud de Enty"], capture_output=True)
+            dueno = os.getenv("GITHUB_REPOSITORY_OWNER", repo().split("/")[0])
+            subprocess.run(["gh", "issue", "create", "-R", repo(), "--title", TITULO_ISSUE, "--body", cuerpo,
+                            "--label", ETIQUETA, "--assignee", dueno], check=False)
+            print("Abrí un aviso para SM.")
+        else:
+            previas = issue.get("body") or ""
+            nuevas = [a for a in rep.alertas if a not in previas]
+            subprocess.run(["gh", "issue", "edit", str(issue["number"]), "-R", repo(), "--body", cuerpo], check=False)
+            if nuevas:  # solo se comenta (y llega aviso) si hay algo nuevo
+                subprocess.run(["gh", "issue", "comment", str(issue["number"]), "-R", repo(), "--body",
+                                "Algo nuevo:\n\n" + "\n".join(f"- {a}" for a in nuevas)], check=False)
+    elif issue:
+        subprocess.run(["gh", "issue", "close", str(issue["number"]), "-R", repo(), "--comment",
+                        "✅ Todo volvió a la normalidad. Cierro el aviso."], check=False)
+        print("Todo bien otra vez: cerré el aviso.")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="salud.chequeo")
+    ap.add_argument("--solo-ver", action="store_true", help="no lanza flujos ni abre avisos")
+    a = ap.parse_args()
+    rep = Reporte()
+
+    revisar_reloj(rep, a.solo_ver)
+    yts = {c: revisar_google(c, rep) for c in ("stories", "sports")}
+    revisar_meta("META_PAGE_TOKEN", "Enty Stories", rep, obligatorio=True)
+    revisar_meta("SPORTS_META_PAGE_TOKEN", "Enty Sports", rep, obligatorio=False)
+    for linea in LINEAS:
+        try:
+            revisar_horarios(linea, rep, a.solo_ver)
+            revisar_youtube(linea, yts.get(linea["canal"]), rep)
+        except Exception as exc:  # noqa: BLE001 — un error del chequeo no debe tapar lo demás
+            rep.info.append(f"{linea['nombre']}: el chequeo tuvo un error ({exc}).")
+    try:
+        revisar_redes(rep, a.solo_ver)
+    except Exception as exc:  # noqa: BLE001
+        rep.info.append(f"Redes: el chequeo tuvo un error ({exc}).")
+
+    md = f"## Chequeo de Enty · {ahora().astimezone(TZ):%d/%m %H:%M} (Ciudad de México)\n\n" + rep.markdown()
+    print(md)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(md + "\n")
+    avisar(rep, a.solo_ver)
+
+
+if __name__ == "__main__":
+    main()
