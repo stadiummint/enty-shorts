@@ -1,0 +1,33 @@
+name: Analisis de redes
+
+# Lee las estadísticas de YouTube, Facebook e Instagram (no publica nada) y las guarda en data/analisis/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analisis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests google-api-python-client google-auth
+      - name: Reporte
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python -m enty.analisis
+      - name: Guardar
+        run: |
+          git config user.name "enty-bot"
+          git config user.email "enty-bot@users.noreply.github.com"
+          git add data/analisis
+          git diff --cached --quiet || git commit -m "Análisis de redes"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
