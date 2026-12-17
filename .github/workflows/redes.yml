@@ -49,6 +49,13 @@ jobs:
           SLUG: ${{ inputs.slug }}
           DIAG: ${{ inputs.diagnostico && '1' || '' }}
         run: python -m enty.redes ${SLUG:+--slug "$SLUG"} ${DIAG:+--diagnostico}
+      - name: Meter los videos publicados en sus listas de YouTube
+        if: always() && !inputs.diagnostico
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python -m enty.listas || echo "No se pudieron actualizar las listas (se reintenta en la siguiente corrida)"
       - name: Guardar historial
         if: always()
         run: |
