@@ -1,0 +1,49 @@
+name: Sports · Copiar a Facebook e Instagram
+
+# A la hora en que cada video de Enty Sports se hace público en YouTube, lo sube a la página de Facebook de
+# Enty Sports (Shorts como Reel, el largo como video normal) y los Shorts también a su Instagram.
+on:
+  schedule:
+    - cron: "*/15 * * * *"  # cada 15 min revisa si ya toca publicar algo
+    - cron: "3 17 * * *"    # 11:00 Ciudad de México
+    - cron: "4 18 * * *"    # 12:00, el video largo
+    - cron: "3 21 * * *"    # 15:00
+    - cron: "3 2 * * *"     # 20:00
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Publicar este video ya (opcional)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: enty-sports-redes
+
+jobs:
+  redes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests google-api-python-client google-auth
+      - name: Publicar en Facebook e Instagram
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPORTS_META_PAGE_TOKEN: ${{ secrets.SPORTS_META_PAGE_TOKEN }}
+          SPORTS_META_PAGE_ID: ${{ vars.SPORTS_META_PAGE_ID }}
+          SPORTS_META_IG_USER_ID: ${{ vars.SPORTS_META_IG_USER_ID }}
+          SLUG: ${{ inputs.slug }}
+        run: python -m sports.redes ${SLUG:+--slug "$SLUG"}
+      - name: Guardar historial
+        if: always()
+        run: |
+          git config user.name "enty-bot"
+          git config user.email "enty-bot@users.noreply.github.com"
+          git add data/sports/redes.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Historial Sports: publicados en Facebook e Instagram"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
