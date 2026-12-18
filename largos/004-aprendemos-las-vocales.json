@@ -1,0 +1,1929 @@
+{
+ "slug": "aprendemos-las-vocales",
+ "tema": "las vocales A E I O U",
+ "title_es": "Las vocales A E I O U con Enty 🐝 | Aprende las vocales | Video educativo para niños",
+ "miniatura": "¡A E I O U!",
+ "description_es": "Aprende las vocales A, E, I, O y U con Enty y sus amigos: cada vocal con su sonido, palabras que empiezan con ella y movimientos con todo el cuerpo. Incluye un cuento corto sobre un picnic, juegos de sonidos, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "las vocales",
+  "vocales para niños",
+  "aprender las vocales",
+  "a e i o u",
+  "video educativo preescolar"
+ ],
+ "hashtags": [
+  "#VocalesParaNiños",
+  "#AprendeLasVocales",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, hola, amiguitos! Soy Enty, el brotecito más curioso del jardín. Hoy vamos a aprender las vocales. ¿Están listos?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Las vocales!",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Las vocales son cinco letras muy especiales: A, E, I, O, U. Están escondidas en casi todas las palabras que decimos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "A E I O U"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Vamos a conocerlas una por una. Tú abres bien la boca y repites conmigo, muy fuerte. ¿Me ayudas? ¡Sí! ¡Empezamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Dilo conmigo!",
+    "items": [
+     "abeja",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "La primera vocal es la A. Abre la boca muy, muy grande, como cuando el doctor te revisa: ¡Aaaa! Dilo conmigo: ¡A!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "sub": "¡Aaaa!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La A",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "A de abeja. La abeja vuela de flor en flor y dice bzzz. ¡Abeja! Escucha cómo empieza: Aaa-beja. Dilo conmigo: ¡abeja!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "sonido": "zum"
+  },
+  {
+   "texto": "A de árbol. El árbol es alto, tiene hojas verdes y da sombrita. ¡Aaa-rbol! Estira tus brazos como ramas de árbol.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "arbol",
+    "sub": "Árbol"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Y A de arcoíris, con muchos colores en el cielo después de la lluvia. ¡Aaa-rcoíris! Dibuja un arcoíris en el aire con tu dedito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "arcoiris",
+    "sub": "Arcoíris"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Abeja, árbol, arcoíris. Las tres empiezan con A. Repite conmigo: ¡abeja! ¡árbol! ¡arcoíris! ¡Muy bien, lo dijiste perfecto!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "arbol",
+     "arcoiris"
+    ],
+    "etiquetas": [
+     "Abeja",
+     "Árbol",
+     "Arcoíris"
+    ],
+    "texto": "Empiezan con A"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "La A también se esconde en tu casa. Cuando comes, ¿qué abres? ¡La boca! Y cuando tienes sueño, haces un gran bostezo: ¡aaaah!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "sub": "¡Aaaah!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Cuenta conmigo con tu dedito cuántas abejitas vienen a saludarte. Una…",
+   "visual": {
+    "tipo": "contar",
+    "item": "abeja",
+    "n": 1
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Dos… tres. ¡Tres abejitas! Las tres dicen A de abeja. ¡Aplaude tres veces para las abejitas! Uno, dos, tres.",
+   "visual": {
+    "tipo": "contar",
+    "item": "abeja",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "tambor"
+  },
+  {
+   "texto": "La segunda vocal es la E. Sonríe un poquito y di: ¡Eeee! Parece que estás feliz. Dilo conmigo: ¡E!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "sub": "¡Eeee!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La E",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "E de estrella. La estrella brilla en el cielo de la noche, chiquita y bonita. ¡Eee-strella! Dilo conmigo: ¡estrella!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "Estrella"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Haz manitas de estrella: abre y cierra tus dedos, abre y cierra, como estrellas que hacen chispitas en el cielo. ¡Qué bonito!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "¡Brilla!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Y sabes quién más empieza con E? ¡Yo! Enty. Eee-nty. Mi nombre empieza con E, como estrella. ¡Qué sorpresa tan bonita!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "sub": "Enty"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "pausa": 1.0,
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Vamos a contar estrellas en el cielo. Cuenta con tu dedito. Una, dos…",
+   "visual": {
+    "tipo": "contar",
+    "item": "estrella:amarillo",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Tres, cuatro, cinco. ¡Cinco estrellas! Cinco estrellas con E. ¡Muy bien, contaste como una estrella brillante!",
+   "visual": {
+    "tipo": "contar",
+    "item": "estrella:amarillo",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Ahora juntamos la A y la E. Dilo conmigo: ¡A! ¡E! Otra vez, más fuerte: ¡A! ¡E! ¡Excelente! Excelente también empieza con E.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo"
+    ],
+    "etiquetas": [
+     "A",
+     "E"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "La tercera vocal es la I. Estira tu sonrisa hacia los lados y di: ¡Iiii! Suena como un ratoncito chiquito. Dilo conmigo: ¡I!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "¡Iiii!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La I",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La I es flaquita y derechita, como un lápiz. Párate muy derechito, con los brazos pegados, como la letra I. ¡Qué alto estás!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "item": "lapiz:verde",
+    "sub": "¡Como un lápiz!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y la I lleva un puntito arriba, como un sombrerito. Toca tu cabeza con tu dedito: ¡ese es tu puntito de la I!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "i",
+    "color": "verde",
+    "sub": "¡Su puntito!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2,
+   "sonido": "gota"
+  },
+  {
+   "texto": "Escucha bien: isla, iglú, iguana. Todas empiezan con I. Iii-sla, iii-glú, iii-guana. Repite conmigo: ¡isla! ¡iglú! ¡iguana!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "Isla · Iglú"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 1.8
+  },
+  {
+   "texto": "¿Sabes qué? Tres de mis amigos tienen la I al final de su nombre. Escucha: Lumi, Nubi y Kiki. ¡Iii!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Hola, soy Lumi! Lu-mi. Mi nombre termina con I. ¡Iii! ¿Puedes decir mi nombre? ¡Lumi!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.6,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.8,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "lumi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "¡Y yo soy Kiki! Ki-ki. ¡Tengo dos íes! Una aquí y otra allá. ¡Iii, iii! Qué divertido, ¿verdad?",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.25,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.45,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.0,
+   "sonido": "boing"
+  },
+  {
+   "texto": "La cuarta vocal es la O. Pon tu boca redondita, redondita, como una pelota, y di: ¡Oooo! Dilo conmigo: ¡O!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "sub": "¡Oooo!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "La O",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "O de oso. El oso es grandote, peludito y muy abrazador. ¡Ooo-so! Dale un abrazo de oso a alguien que quieras.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.8
+  },
+  {
+   "texto": "O de óvalo, una forma como un huevito. ¡Óvalo! Mira, la O también es redonda como un óvalo. Dibújala en el aire con tu dedito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "item": "ovalo:naranja",
+    "sub": "Óvalo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando algo te sorprende dices: ¡Oh! Cuando ves algo muy rico dices: ¡Ooooh! Haz tu cara de sorpresa conmigo: ¡Oh!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "sub": "¡Oh!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "pausa": 1.2,
+   "sonido": "boing"
+  },
+  {
+   "texto": "Vamos a contar ositos. Uno, dos…",
+   "visual": {
+    "tipo": "contar",
+    "item": "oso",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Tres, cuatro. ¡Cuatro ositos! Ooo-sitos. Los cuatro dicen O de oso. ¡Dales un gran abrazo! Muy bien.",
+   "visual": {
+    "tipo": "contar",
+    "item": "oso",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Y la última vocal es la U. Pon tu boquita como si fueras a dar un besito y di: ¡Uuuu! Dilo conmigo: ¡U!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "sub": "¡Uuuu!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La U",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "U de uva. Las uvas son chiquitas, redonditas y muy jugosas. ¡Uuu-va! Dilo conmigo: ¡uva! Mmm, qué rica.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uva"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "La U parece una tacita. Junta tus manos así, como una tacita, y guarda adentro una uva imaginaria. ¡Qué bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "uva",
+    "sub": "¡Una tacita!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y U de uno. Levanta un dedito: ¡uno! Uuu-no. El número uno también empieza con U. ¡Qué lista es la U!",
+   "visual": {
+    "tipo": "contar",
+    "item": "uva",
+    "n": 1
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Cuenta las uvas conmigo. Dos, tres, cuatro, cinco, seis. ¡Seis uvas! Seis uvas moradas con U.",
+   "visual": {
+    "tipo": "contar",
+    "item": "uva",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "¡Ya conocemos las cinco vocales! Vamos a decirlas juntos, despacito: A… E… I… O… U.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ],
+    "etiquetas": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ],
+    "texto": "Las cinco vocales"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0,
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Ahora más rápido: ¡A, E, I, O, U! ¡Otra vez! ¡A, E, I, O, U! ¡Lo hiciste increíble, amiguito!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ],
+    "etiquetas": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Ahora, un cuento con mis amigos. Se llama: El picnic de las vocales. Una mañana soleada, todos se juntaron en el jardín.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.4,
+      "expresion": "feliz",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.55,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "arbol",
+      "x": 0.06
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Cuento: el picnic de las vocales",
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Hagamos un picnic! —dijo Tito—. Pero cada quien trae algo que empiece con una vocal. ¡Es un juego!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.8,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Lumi llegó volando con una abeja amiga. —¡Yo traigo la A! A de abeja. ¡Bzzz! —Todos aplaudieron. Aplaude tú también.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.7,
+      "expresion": "feliz",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "abeja",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "lumi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.2,
+   "sonido": "zum",
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Nubi trajo algo brillante. —¡Yo traigo la E! E de estrella. —¡Ooooh! —dijeron todos. ¡Qué estrella tan bonita!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "nubi",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.7,
+      "expresion": "sorpresa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "estrella:amarillo",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "nubi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Kiki no traía nada. Se puso un poquito triste. —Yo no encontré nada con I —dijo bajito.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.5,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Enty sonrió. —¡Kiki, tú eres la I! Ki-ki, tu nombre tiene dos íes. ¡Tú eres nuestra I del picnic! —Kiki dio un saltito feliz.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.65,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "boing",
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Tito trajo la O: ¡un osito de peluche para abrazar! Y Enty trajo la U: ¡un montón de uvas jugosas para todos!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "oso",
+      "x": 0.15
+     },
+     {
+      "item": "uva",
+      "x": 0.5
+     },
+     {
+      "item": "uva",
+      "x": 0.85
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Y así, con la A, la E, la I, la O y la U, hicieron el picnic más divertido del jardín. Dilo con ellos: ¡A, E, I, O, U!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.65,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "abeja",
+      "x": 0.25,
+      "lugar": "aire"
+     },
+     {
+      "item": "estrella:amarillo",
+      "x": 0.75,
+      "lugar": "aire"
+     },
+     {
+      "item": "uva",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Qué bonito cuento! Kiki aprendió que todos tenemos algo especial. ¿Cuál vocal te gustó más del picnic? ¡Dímela!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ],
+    "etiquetas": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Ahora a movernos! Vamos a hacer las vocales con todo el cuerpo. Párate, mueve tus manos y tus pies. ¿Listo? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos con las vocales!",
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡A! Abre tus piernas y junta tus manos arriba, como un techito. Eres una A grandota. ¡Aaaa!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "¡Techito!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.0,
+   "sonido": "pop"
+  },
+  {
+   "texto": "¡E! Estira un brazo hacia adelante y salta como estrella. ¡Eeee! Salta, salta, estrellita.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "¡Salta!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.0,
+   "sonido": "boing"
+  },
+  {
+   "texto": "¡I! Párate derechito, derechito, con los brazos pegados al cuerpo. Ahora estírate hasta el cielo. ¡Iiii!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "¡Derechito!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0,
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "¡O! Haz un círculo grande con tus brazos sobre tu cabeza. Eres una O redondita. ¡Oooo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "item": "oso",
+    "sub": "¡Redondita!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0,
+   "sonido": "pop"
+  },
+  {
+   "texto": "¡U! Levanta los dos brazos, abiertos como una tacita, y mueve las caderas. ¡Uuuu! Qué bien bailas.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "uva",
+    "sub": "¡Tacita!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0,
+   "sonido": "pop"
+  },
+  {
+   "texto": "Ahora todo junto y más rápido: ¡A, techito! ¡E, salta! ¡I, derechito! ¡O, redondita! ¡U, tacita!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ],
+    "etiquetas": [
+     "Techito",
+     "Salta",
+     "Derechito",
+     "Redondita",
+     "Tacita"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0,
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡Otra vez, más rápido! ¡A, E, I, O, U! ¡Bravo! ¡Eres un campeón de las vocales! Date un aplauso muy fuerte.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ],
+    "etiquetas": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Uf, qué cansancio. Ahora respira profundo, como oliendo una flor… y suelta el aire despacito: ¡Aaaah! Otra vez: inhala… ¡aaaah!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor"
+    ],
+    "etiquetas": [
+     "Respira"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Muy bien. Siéntate cómodo, porque ahora vamos a jugar con los sonidos de las vocales. ¡Abre bien las orejitas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Escucha bien!",
+    "items": [
+     "abeja",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Te digo una palabra y tú me dices con qué vocal empieza. ¿Listo? Escucha: ooo-so. ¿Con qué vocal empieza oso?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "?",
+    "color": "naranja",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Juego de los sonidos",
+   "pausa": 3
+  },
+  {
+   "texto": "¡Con la O! Oso empieza con O. ¡Muy bien, lo sabías! Haz tu boca redondita: ¡O!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Otra palabra. Escucha: aaa-beja. ¿Con qué vocal empieza abeja? Piensa, piensa…",
+   "visual": {
+    "tipo": "grande",
+    "texto": "?",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Con la A! A de abeja. ¡Bravo! Abre la boca grandota: ¡A!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Una más. Escucha: uuu-va. ¿Con qué vocal empieza uva?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "?",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uva"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Con la U! U de uva. ¡Eres muy listo! Haz tu boquita de besito: ¡U!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uva"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Y la última: eee-strella. ¿Con qué vocal empieza estrella? Tú puedes.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "?",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "Estrella"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Con la E! E de estrella. ¡Lo hiciste perfecto! Sonríe y di: ¡E!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "Estrella"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Las vocales también están en tu casa. En la mesa hay una manzana roja. ¿Escuchas la A? Man-za-na. ¡Tiene tres A!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Manzana"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y en tu cuarto hay una pelota. Pe-lo-ta. Escucha: tiene E, tiene O y tiene A. ¡Tres vocales en una pelota!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota"
+    ],
+    "etiquetas": [
+     "Pelota"
+    ],
+    "texto": "E · O · A"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5,
+   "sonido": "boing"
+  },
+  {
+   "texto": "Hasta en tu nombre hay vocales. Di tu nombre en voz alta, despacito, y escucha qué vocales tiene. ¡Seguro tienes muchas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Tu nombre!",
+    "items": [
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Vamos a hacer un repaso rapidito de todo lo que aprendimos hoy. ¿Me ayudas? ¡Sí! Dilo conmigo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Repaso!",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Repaso",
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "A de abeja, árbol y arcoíris. Abre la boca grandota: ¡A!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "arbol",
+     "arcoiris"
+    ],
+    "etiquetas": [
+     "Abeja",
+     "Árbol",
+     "Arcoíris"
+    ],
+    "texto": "A"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "E de estrella y de Enty. Sonríe un poquito: ¡E!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "estrella:amarillo"
+    ],
+    "etiquetas": [
+     "Estrella"
+    ],
+    "texto": "E"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "I de isla, de iglú y del final de Lumi, Nubi y Kiki. Estira la sonrisa: ¡I!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "Lumi · Nubi · Kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "O de oso y de óvalo. Boca redondita: ¡O!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "ovalo:naranja"
+    ],
+    "etiquetas": [
+     "Oso",
+     "Óvalo"
+    ],
+    "texto": "O"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "U de uva y de uno. Boquita de besito: ¡U!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva"
+    ],
+    "etiquetas": [
+     "Uva"
+    ],
+    "texto": "U"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "¡Ya te sabes las cinco vocales! A, E, I, O, U. ¡Eres increíble! Dale un abrazo de oso a quien está contigo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "lapiz:verde",
+     "oso",
+     "uva"
+    ],
+    "etiquetas": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5,
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Hora de las adivinanzas! Mira los dibujos, piensa bien y dime la respuesta antes que yo. ¿Listo? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas!",
+    "items": [
+     "abeja",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Primera adivinanza: ¿cuál de estos empieza con O? Señálalo con tu dedito.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "abeja",
+     "oso",
+     "uva"
+    ],
+    "respuesta": "oso"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El oso! Ooo-so empieza con O. ¡Muy bien, adivinaste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Segunda adivinanza: ¿cuál de estos empieza con U? Mira bien.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "estrella:amarillo",
+     "uva",
+     "arbol"
+    ],
+    "respuesta": "uva"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La uva! Uuu-va empieza con U. ¡Qué inteligente eres!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uva"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Tercera adivinanza: ¿cuál de estos empieza con A? Piensa, piensa…",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "oso",
+     "uva",
+     "abeja"
+    ],
+    "respuesta": "abeja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La abeja! Aaa-beja empieza con A. ¡Bzzz, bravo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum"
+  },
+  {
+   "texto": "Cuarta adivinanza: ¿cuál de estos empieza con E? Señálalo.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "arbol",
+     "estrella:amarillo",
+     "oso"
+    ],
+    "respuesta": "estrella:amarillo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La estrella! Eee-strella empieza con E. ¡Brillas como una estrella!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "Estrella"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Última adivinanza, la más difícil. Soy flaquita y derechita, y llevo un puntito arriba como sombrero. ¿Qué vocal soy?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "?",
+    "color": "verde",
+    "sub": "¿Quién soy?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Soy la I! Flaquita, derechita y con su puntito. ¡Adivinaste todas! Eres un campeón de las vocales.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "¡La I!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Qué día tan divertido! Hoy aprendimos las cinco vocales: A, E, I, O, U. Dilas una última vez con todos mis amigos.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "abeja",
+      "x": 0.3,
+      "lugar": "aire"
+     },
+     {
+      "item": "estrella:amarillo",
+      "x": 0.5,
+      "lugar": "aire"
+     },
+     {
+      "item": "uva",
+      "x": 0.7
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!",
+   "pausa": 2.0,
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Ahora busca vocales en tu casa con tu familia: en tus juguetes, en tu comida y en tu nombre. ¡Te van a sorprender!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Mis amigos y yo nos despedimos con un abrazo de oso. ¡Adiós, amiguitos! Nos vemos pronto para aprender algo nuevo.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "oso",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Y si te gustó, pídele a un adulto que se suscriba al canal de Enty. ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  }
+ ]
+}
