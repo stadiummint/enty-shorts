@@ -1,0 +1,75 @@
+{
+  "slug": "la-antorcha-que-se-enciende-con-el-sol",
+  "deporte": "general",
+  "tema": "orígenes",
+  "title_es": "La antorcha olímpica se enciende con el sol y un espejo 🔥",
+  "title_en": "The Olympic torch is lit with the sun and a mirror 🔥",
+  "miniatura": "Encendida con el sol",
+  "description_es": "La llama olímpica se enciende en Olimpia, Grecia, con los rayos del sol concentrados por un espejo curvo, como en la antigüedad. El relevo de la antorcha empezó en 1936 y en el 2000 hasta pasó bajo el agua.",
+  "description_en": "The Olympic flame is lit in Olympia, Greece, with sunlight focused by a curved mirror, as in ancient times. The torch relay began in 1936, and in 2000 it even went underwater.",
+  "hashtags": [
+    "Olimpicos",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://olympics.com/en/news/the-amazing-story-of-the-olympic-flame",
+    "https://en.wikipedia.org/wiki/Olympic_fire"
+  ],
+  "verificado": "2026-12-18: Se enciende en Olimpia con un espejo parabólico que concentra los rayos del sol (Olympics.com, Wikipedia); el relevo empezó en Berlín 1936, idea de Carl Diem (Olympics.com, Wikipedia); en 2000 una bengala submarina cruzó la Gran Barrera de Coral rumbo a Sídney (Olympics.com, Wikipedia). No se muestran los anillos olímpicos.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes cómo se enciende la antorcha de los Juegos Olímpicos? ¡Sin cerillos, con la luz del sol!",
+      "narration_en": "Do you know how the Olympic torch is lit? No matches, just sunlight!",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Se hace en Olimpia, en Grecia, el lugar donde empezaron los Juegos Olímpicos de la antigüedad.",
+      "narration_en": "It happens in Olympia, Greece, the place where the ancient Olympic Games began.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "GRE",
+        "contar": false
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Usan un espejo curvo que junta los rayos del sol en un solo punto. Ahí se calienta tanto que la antorcha prende.",
+      "narration_en": "They use a curved mirror that gathers the sun's rays into one spot. It gets so hot there that the torch catches fire.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Luego la llama viaja de mano en mano hasta la ciudad de los Juegos. Ese relevo empezó en mil novecientos treinta y seis.",
+      "narration_en": "Then the flame travels from hand to hand to the host city. That relay started in nineteen thirty-six.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1936"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y en el año dos mil, un buzo llevó una llama especial bajo el agua, entre los corales de Australia. ¡Sin apagarse!",
+      "narration_en": "And in the year two thousand, a diver carried a special flame underwater, among the corals of Australia. Without going out!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2000"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te gustaría cargar la antorcha olímpica? Cuéntame en los comentarios.",
+      "narration_en": "Would you like to carry the Olympic torch? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
