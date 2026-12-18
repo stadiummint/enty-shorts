@@ -397,7 +397,7 @@ def red_voleibol(x: float, y0: float, y1: float, abajo=2.8, arriba=5.0, sesgo=0.
     banda.data.materials.append(material("banda_voleibol", (0.96, 0.96, 0.96), 0.6))
 
 
-Y_RED_TENIS = 3.0     # la red de tenis cruza la cancha a esta distancia (el protagonista juega de este lado)
+Y_RED_TENIS = T.Y_RED_TENIS   # la red de tenis cruza la cancha ahí (la línea pintada del piso va en el mismo sitio)
 
 
 def red_tenis(y: float = Y_RED_TENIS, ancho: float = 24.0, alto: float = 2.0) -> None:
@@ -662,8 +662,6 @@ def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0
         piso = bpy.context.object
         piso.scale = (30, 30 * (1920 / 1220 if vertical else 1544 / 2884), 1) if campo_png else (40, 40, 1)
         piso.data.materials.append(material("cancha", (0.1, 0.3, 0.2), 0.7, imagen=campo_png))
-        if deporte == "tenis":   # la línea de la red, pintada al centro de la cancha, queda bajo la red 3D
-            piso.location.y = Y_RED_TENIS
         cuerpo(piso, "PASSIVE", forma="BOX", rebote=0.85, friccion=0.7)
         # pared invisible al fondo para que nada se pierda
         bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 9, 5))

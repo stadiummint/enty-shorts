@@ -104,6 +104,7 @@ def f_swing(fps: int, f0: int = 1) -> tuple[int, int]:
 
 
 VUELO_TENIS = 0.8        # peloteo de tenis: lo que tarda la pelota de una raqueta a la otra
+Y_RED_TENIS = 3.0        # en 3D la red de tenis cruza la cancha a esta distancia: el protagonista juega de este lado
 
 
 def golpes_tenis(dur: float, fps: int = 30, f0: int = 1) -> list[tuple[int, int]]:

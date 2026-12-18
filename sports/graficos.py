@@ -380,6 +380,9 @@ def _campo(deporte: str, bw: int, bh: int, piso: bool = False) -> Image.Image:
                 d.ellipse((x - 16, y, x + 16, y + 50), fill=(255, 210, 60) if (y // 70) % 4 else (230, 60, 60))
             d.rectangle((x - bw / 16 - 12, 200, x - bw / 16 + 12, bh - 200), fill=(20, 60, 110))
     elif deporte == "tenis":
+        if piso:   # en 3D la red va más al fondo que el centro (el protagonista juega de este lado): la línea
+            from .tiempos import Y_RED_TENIS   # de la red y las de saque se pintan donde va la red (30 unidades = bw)
+            cy -= Y_RED_TENIS * bw / 30
         d.rectangle((0, 0, bw, bh), fill=(40, 120, 90))
         d.rectangle((150, 120, bw - 150, bh - 120), fill=(40, 90, 170), outline=white, width=lw)
         d.line((260, 120, 260, bh - 120), fill=white, width=lw)
