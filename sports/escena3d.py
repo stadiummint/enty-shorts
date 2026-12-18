@@ -943,7 +943,7 @@ def travelling(deporte: str, frames: int, fps: int, meta: bool = False) -> None:
         meta_movil(dist[min(frames, int(tm * fps) + 1)] + x_l + 0.35)
     rumbo = math.pi / 2
     for i, (y, x0, dv) in enumerate(plan):
-        p = P.Personaje(f"atleta{i}", (x0, y, 0), s, equipo=i, seed=i + 3, mira=rumbo)
+        p = P.Personaje(f"atleta{i}", (x0, y, 0), s, mira=rumbo, **(P.prota() if i == 0 else P.otro(i)))
         if deporte == "ciclismo":
             bici, ruedas = P.bicicleta([(0.85, 0.1, 0.1), (0.1, 0.3, 0.9)][i % 2])
         if deporte == "natacion":
@@ -1129,9 +1129,10 @@ def _peloteo_tenis(deporte: str, frames: int, fps: int, f0: int, x0: float) -> l
     dura = int(1.4 * fps)                                    # cuadros que ocupa cada swing
     gana = golpes[-1][0]
     donde = []                                               # el punto dulce de cada raqueta en su golpe
-    for quien, (sitio, rumbo, equipo, seed) in enumerate((((x0 - 1.1, Y_RED_TENIS - 3.6), math.pi, 2, 11),
-                                                          ((x0 + 2.3, Y_RED_TENIS + 3.5), 0.0, 0, 5))):
-        p = P.Personaje("rival" if quien else "jugador", (*sitio, 0), 2.3, equipo=equipo, seed=seed, mira=rumbo)
+    for quien, (sitio, rumbo) in enumerate((((x0 - 1.1, Y_RED_TENIS - 3.6), math.pi),
+                                            ((x0 + 2.3, Y_RED_TENIS + 3.5), 0.0))):
+        p = P.Personaje("rival" if quien else "jugador", (*sitio, 0), 2.3, mira=rumbo,
+                        **(P.otro(1) if quien else P.prota()))
         dulce = P.raqueta(p)
         mios = [f for f, q in golpes if q == quien]
         if mios[0] - arma > f0:
@@ -1168,7 +1169,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         # el balón es el protagonista: el jugador lo bota casi de frente a la cámara, con la canasta al fondo
         canasta((x0 + 0.9, 3.4, 5.2))
         sitio = (x0 + 0.25, -0.3)
-        p = P.Personaje("botador", (*sitio, 0), 2.3, equipo=1, seed=7, mira=0.3)
+        p = P.Personaje("botador", (*sitio, 0), 2.3, mira=0.3, **P.prota())
         cuadros = [f0 + int(round(t * fps)) for t in T.botes(frames / fps)]
         ruta = P.botar(p, f0, frames, fps, sitio, cuadros, 0.42, mira=0.3)
         o, _ = balon(deporte, tuple(ruta[f0][0]), 0.42)
@@ -1179,7 +1180,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         return [(f0, (0, -0.3, 0.0))]
     if tipo == "basquet":
         canasta((x0, 2.6, 5.2))
-        p = P.Personaje("tirador", (x0 - 0.8, -1.2, 0), 2.3, equipo=1, seed=7, mira=math.pi)
+        p = P.Personaje("tirador", (x0 - 0.8, -1.2, 0), 2.3, mira=math.pi, **P.prota())
         ini, suelta = T.f_canasta(fps, f0)
         P.parado(p, f0, ini, fps, mira=math.pi + 0.25)
         P.tirar_canasta(p, ini, fps, (x0 - 0.8, -1.2), mira=math.pi + 0.25)
@@ -1194,7 +1195,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
     if variante == "pelota":
         # la pelota es la protagonista: el jugador la avienta y la atrapa de cerca, casi de frente a la cámara
         sitio = (x0 + 0.3, 0.2)
-        p = P.Personaje("pelotero", (*sitio, 0), 2.3, equipo=2, seed=11, mira=0.18)
+        p = P.Personaje("pelotero", (*sitio, 0), 2.3, mira=0.18, **P.prota())
         radio = RADIO_BALON[tipo]
         sueltas = [f0 + int(round(t * fps)) for t in T.sueltas_pelota(frames / fps)]
         ruta = P.lanzar_y_atrapar(p, f0, frames, fps, sitio, sueltas, radio, mira=0.18)
@@ -1216,7 +1217,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         de_frente = tipo in ("golf", "beisbol")              # con el pecho a la cámara y el objetivo a su izquierda
         rumbo = 0.0 if de_frente else math.pi / 2
         sitio = (x0 - 0.9, 0.9, 0) if de_frente else (x0 - 1.1, -0.9, 0)
-        p = P.Personaje("jugador", sitio, 2.3, equipo=2, seed=11, mira=rumbo)
+        p = P.Personaje("jugador", sitio, 2.3, mira=rumbo, **P.prota())
         ini, golpe = T.f_swing(fps, f0)
         if tipo == "golf":                                    # swing completo, con su propio palo
             palo, dulce = P.palo_golf(p)
@@ -1262,7 +1263,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         # remate de perfil: el balón le llega en globo, salta, le pega arriba de la red y cae del otro lado
         sitio = (x0 - 1.5, 0.4)
         red_voleibol(x0 + 0.45, -1.6, 3.4)
-        p = P.Personaje("rematador", (*sitio, 0), 2.3, equipo=0, seed=4, mira=math.pi / 2)
+        p = P.Personaje("rematador", (*sitio, 0), 2.3, mira=math.pi / 2, **P.prota())
         ini, golpe = T.f_remate(fps, f0)
         P.parado(p, f0, ini, fps, mira=math.pi / 2)
         P.rematar(p, ini, fps, sitio, mira=math.pi / 2)
@@ -1290,7 +1291,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
     if variante == "dominadas":
         # el balón es el protagonista: el jugador lo domina de frente a la cámara, con la portería al fondo
         porteria((x0, 4.6, 0))
-        p = P.Personaje("dominador", (x0 - 0.2, -0.3, 0), 2.3, equipo=0, seed=4, mira=0.5)
+        p = P.Personaje("dominador", (x0 - 0.2, -0.3, 0), 2.3, mira=0.5, **P.prota())
         toques = [f0 + int(round(t * fps)) for t in T.toques_dominadas(frames / fps)]
         ruta = P.dominadas(p, f0, frames, fps, (x0 - 0.2, -0.3), toques, 0.42, mira=0.5)
         o, _ = balon(deporte, tuple(ruta[f0][0]), 0.42)
@@ -1305,7 +1306,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         postes_americano((x0 + 0.4, 6.2, 0))
     else:
         porteria((x0, 4.6, 0))
-    p = P.Personaje("pateador", sale, 2.3, equipo=0, seed=4)
+    p = P.Personaje("pateador", sale, 2.3, **P.prota())
     o, fo = balon(deporte, pelota, 0.42)
     contacto = P.patear(p, f0, fps, sale, (pelota[0], pelota[1], 0), 0.0)
     P.parado(p, contacto + int(0.8 * fps), frames, fps, animo=1.0, mira=0.0)
@@ -1366,7 +1367,7 @@ def podio(frames: int, fps: int) -> dict:
         c = bpy.context.object; c.scale = (2.0, 1.7, h); c.data.materials.append(blanco)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x, -0.26, h / 2))
         fr = bpy.context.object; fr.scale = (1.7, 0.04, max(0.2, h - 0.3)); fr.data.materials.append(frente)
-        p = P.Personaje(f"podio{lugar}", (x, 0.5, h), 2.0, equipo=lugar, seed=40 + lugar)
+        p = P.Personaje(f"podio{lugar}", (x, 0.5, h), 2.0, **(P.otro(lugar) if lugar else P.prota()))
         P.parado(p, 1, frames, fps, mira=0.0, animo=(0.75, 0.0, 0.0)[lugar])
         medalla_al_cuello(p, lugar, int((0.9, 0.5, 0.15)[lugar] * fps), fps)
         puntos += _orillas(p, (0.75, 0.0, 0.0)[lugar])
@@ -1528,7 +1529,10 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                     c.scale = (lado, lado, z); c.location.z = z / 2
                     c.keyframe_insert("scale", frame=f); c.keyframe_insert("location", frame=f)
                 # al frente de su columna (con dos, un poco hacia el centro para que la columna se vea completa)
-                p = P.Personaje(f"ve{k}", (x if tres else sg * 1.05, -1.3, 0), 1.5 if tres else 1.8, equipo=tono[k], seed=k)
+                # el protagonista es quien gana (o, si nadie gana, quien presenta la primera cifra)
+                es_prota = festeja if (mejor is not None and nums.count(mejor) == 1) else k == 0
+                p = P.Personaje(f"ve{k}", (x if tres else sg * 1.05, -1.3, 0), 1.5 if tres else 1.8,
+                                **(P.prota() if es_prota else P.otro(k + 1)))
                 P.parado(p, 1, frames, fps, mira=0.0, animo=0.8 if festeja else 0.0)
                 puntos += _orillas(p, 0.8 if festeja else 0.0)
             # textos encima de su grupo (o de su columna): primero la etiqueta y arriba el valor
@@ -1552,7 +1556,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         xs = [(i - (n - 1) / 2) * paso for i in range(n)]
         xa, xb = T.recorrido_linea(n, paso)
         llega = max(2, int(T.LLEGA_LINEA * frames))
-        p = P.Personaje("viajero", (xa, -1.2, 0), 2.0, equipo=1, seed=2)
+        p = P.Personaje("viajero", (xa, -1.2, 0), 2.0, **P.prota())
         P.correr(p, 1, llega, fps, (xa, -1.2, 0), (xb, -1.2, 0), frenar=True)
         P.parado(p, llega + 1, frames, fps, mira=0.0, animo=0.5)   # se queda en cuadro, presentando el último año
         puntos = _orillas(p, 0.5)
@@ -1572,14 +1576,14 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
     if tipo == "cierre":
         puntos = []
         for i, x in enumerate((-2.1, 0, 2.1)):
-            p = P.Personaje(f"fest{i}", (x, 0.5, 0), 2.1, equipo=i, seed=20 + i)
+            p = P.Personaje(f"fest{i}", (x, 0.5, 0), 2.1, **(P.prota() if i == 1 else P.otro(i + 1)))   # al centro, el protagonista
             P.parado(p, 1 + i * 4, frames, fps, mira=0.0, animo=1.0)   # no brincan todos al mismo tiempo
             puntos += _orillas(p, 1.0)
         _texto_pop("ENTY SPORTS", (0, 0.6, 7.6), 1.9, YELLOW, int(0.3 * fps), fps, "marca")
         return {"ancho": 3.0, "puntos": puntos}
     # icono / pregunta
     if tipo == "pregunta":
-        p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, equipo=0, seed=1)
+        p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, **P.prota())
         P.pensar(p, 1, frames, fps)
         _texto_pop("?", (1.5, 1.0, 5.6), 4.2, YELLOW, int(0.3 * fps), fps, "pregunta")
         if not T.es_travelling({"tipo": "icono"}, deporte):
@@ -1587,14 +1591,14 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             balon(deporte, (1.0, -1.5, rb), rb)
         r = {"ancho": 2.6}
     elif obj == "trofeo":
-        p = P.Personaje("campeon", (0, 0, 0), 2.4, equipo=0, seed=9)
+        p = P.Personaje("campeon", (0, 0, 0), 2.4, **P.prota())
         P.parado(p, 1, frames, fps, mira=0.0, animo=0.8)
         o = trofeo((0, 0, 0), 0.55)
         _pegar_a_mano(o, p, 1, frames, "r", (0.25, 0, 0.2))
         puntos = _orillas(p, 0.8)
         puntos.append((0.25, 0.0, max(z for _, _, z in puntos) + 1.5))   # la copa, en lo más alto del brinco
         for i, x in enumerate((-2.2, 2.2)):
-            q = P.Personaje(f"apl{i}", (x, 1.5, 0), 1.9, equipo=1, seed=30 + i)
+            q = P.Personaje(f"apl{i}", (x, 1.5, 0), 1.9, **P.otro(i + 1))
             P.parado(q, 1 + 5 * (i + 1), frames, fps, mira=0.0, animo=0.6)
             puntos += _orillas(q, 0.6)
         r = {"ancho": 2.8, "puntos": puntos}
@@ -1705,6 +1709,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     avance = T.VEL_REAL[dep_viaje] * ESCALA_ATLETA[dep_viaje] * segundos if viaje else None
     cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance,
                     noche=v.get("tipo") == "cierre")
+    import sports.personaje3d as P
+    P.vestir(dep_viaje if viaje else deporte)    # calzado, medias y traje del deporte; y quién es el protagonista
     r = accion(v, deporte, frames, fps)
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo

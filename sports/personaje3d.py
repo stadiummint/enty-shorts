@@ -47,22 +47,25 @@ def _vacio(nombre, padre=None, loc=(0, 0, 0)):
     return e
 
 
-def _capsula(nombre, padre, largo, radio, mat, abajo=True, offset=(0, 0, 0)):
-    """Cápsula que cuelga de la articulación (hacia abajo) o sube (abajo=False)."""
-    bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=largo, vertices=20)
+def _capsula(nombre, padre, largo, radio, mat, abajo=True, offset=(0, 0, 0), radio2=None, escala=(1, 1, 1)):
+    """Cápsula de verdad: un tubo con media esfera en cada punta, centradas en las dos articulaciones que une
+    (cuelga de la suya hacia abajo, o sube con abajo=False). Así dos segmentos seguidos se traslapan en la
+    articulación y no queda hueco al doblar. `radio2` es el radio en la punta lejana (para afinar el segmento)."""
+    r2 = radio if radio2 is None else radio2
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=20, ring_count=12)
     c = bpy.context.object
     c.name = nombre
-    for v in c.data.vertices:  # redondear las puntas
-        z = v.co.z
-        if abs(z) > largo / 2 - 1e-4:
-            pass
-    sub = c.modifiers.new("suave", "SUBSURF")
-    sub.levels = sub.render_levels = 2
+    sg = -1.0 if abajo else 1.0
+    for v in c.data.vertices:
+        lejos = v.co.z * sg > 1e-6                     # la mitad que mira hacia la otra articulación
+        r = r2 if lejos else radio
+        v.co = Vector((v.co.x * r, v.co.y * r, v.co.z * r + (sg * largo if lejos else 0.0)))
     for p in c.data.polygons:
         p.use_smooth = True
     c.data.materials.append(mat)
     c.parent = padre
-    c.location = Vector(offset) + Vector((0, 0, -largo / 2 if abajo else largo / 2))
+    c.location = Vector(offset)
+    c.scale = escala
     return c
 
 
@@ -79,18 +82,82 @@ def _esfera(nombre, padre, radio, mat, loc=(0, 0, 0), escala=(1, 1, 1)):
     return s
 
 
+CABEZA = 1.16
+PANTALON_LARGO = ("golf", "beisbol", "hockey")
+CALZADO_OSCURO = ("futbol", "general", "beisbol", "americano", "hockey")
+ROPA = "general"   # deporte de la escena: decide calzado, medias y traje (lo fija `vestir` antes de crear personajes)
+
+
+def vestir(deporte: str) -> None:
+    global ROPA
+    ROPA = deporte
+
+
+# El protagonista de cada deporte, como (equipo, seed): la misma camiseta, piel y pelo en la pregunta, la jugada,
+# la comparación, la línea del tiempo y el cierre. Nadie cambia de cara ni de uniforme de una escena a otra.
+PROTA = {"futbol": (0, 3), "general": (0, 3), "americano": (0, 3), "voleibol": (0, 4), "basquet": (1, 7),
+         "golf": (2, 11), "beisbol": (2, 11), "hockey": (2, 11), "tenis": (2, 11),
+         "atletismo": (0, 3), "ciclismo": (0, 3), "natacion": (0, 14)}
+
+
+def prota(deporte: str | None = None) -> dict:
+    """Cómo se construye el protagonista del deporte (el de la escena, si no se dice otro)."""
+    equipo, seed = PROTA.get(deporte or ROPA, PROTA["general"])
+    return {"equipo": equipo, "seed": seed}
+
+
+def otro(i: int = 1, deporte: str | None = None) -> dict:
+    """El acompañante o rival número `i` (1, 2…): nunca lleva la camiseta del protagonista."""
+    mio = prota(deporte)["equipo"]
+    libres = [e for e in range(len(EQUIPOS)) if e != mio]
+    return {"equipo": libres[(i - 1) % len(libres)], "seed": 50 + i}
+
+
+def _casquete(nombre, padre, radio, mat, centro, escala, frente=0.5, nuca=-0.5):
+    """Pelo (o gorro) como un casquete pegado a la cabeza, cortado en diagonal: deja libre la cara desde la
+    frente (`frente` = altura del corte adelante, en radios) y baja por detrás hasta la nuca."""
+    import bmesh
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=radio, segments=28, ring_count=16)
+    o = bpy.context.object
+    o.name = nombre
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    medio, cae = (frente + nuca) / 2 * radio, (frente - nuca) / 2      # z del corte = medio - cae·y
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, medio),
+                           plane_no=Vector((0, cae, 1)).normalized(), clear_inner=True)
+    bm.to_mesh(o.data)
+    bm.free()
+    for p in o.data.polygons:
+        p.use_smooth = True
+    o.data.materials.append(mat)
+    o.parent = padre
+    o.location = centro
+    o.scale = escala
+    return o
+
+
 class Personaje:
-    """Un muñeco con articulaciones. `escala` 1 = 1.8 m de alto."""
+    """Un muñeco con articulaciones. `escala` 1 = 1.8 m de alto. Tiene cara (ojos, cejas, nariz, boca y orejas),
+    cuello, manos con pulgar y calzado; brazos y piernas son cápsulas que se traslapan en cada articulación."""
 
     def __init__(self, nombre="p", pos=(0, 0, 0), escala=1.8, equipo=0, seed=0, mira=0.0):
         rnd = random.Random(seed)
         s = self.s = escala
         cam, sho = EQUIPOS[equipo % len(EQUIPOS)]
-        piel = _mat("piel", rnd.choice(PIELES), 0.55)
+        tono_piel = rnd.choice(PIELES)
+        piel = _mat("piel", tono_piel, 0.55)
         playera = _mat("playera", cam, 0.6)
         short = _mat("short", sho, 0.6)
-        pelo = _mat("pelo", rnd.choice(PELO), 0.7)
-        tenis = _mat("tenis", (0.95, 0.95, 0.95), 0.4)
+        tono_pelo = rnd.choice(PELO)
+        pelo = _mat("pelo", tono_pelo, 0.7)
+        nado = ROPA == "natacion"
+        futbol = ROPA in ("futbol", "general")
+        largo = ROPA in PANTALON_LARGO
+        # calzado, medias y traje según el deporte
+        zapato = (piel if nado else _mat("botin", (0.05, 0.05, 0.06), 0.45) if ROPA in CALZADO_OSCURO
+                  else _mat("tenis", (0.95, 0.95, 0.95), 0.4))
+        media = _mat("media", (0.93, 0.9, 0.8), 0.7) if futbol else short if largo else piel
+        cadera = playera if nado else short            # traje de baño de una pieza
         self.muslo_l, self.pierna_l = 0.44 * s, 0.43 * s
         self.alto_cadera = self.muslo_l + self.pierna_l + 0.07 * s
         self.base = Vector(pos)
@@ -98,32 +165,58 @@ class Personaje:
         self.raiz.rotation_euler = (0, 0, mira)
         self.mira0 = mira
         self.torso = _vacio(f"{nombre}_torso", self.raiz)
-        _capsula(f"{nombre}_tronco", self.torso, 0.5 * s, 0.17 * s, playera, abajo=False, offset=(0, 0, 0.02 * s))
-        _esfera(f"{nombre}_pelvis", self.raiz, 0.16 * s, short, (0, 0, -0.02 * s), (1.05, 0.8, 0.7))
+        # tronco: de la cintura a los hombros, más ancho que hondo, y ensanchando hacia arriba
+        _capsula(f"{nombre}_tronco", self.torso, 0.27 * s, 0.14 * s, playera, abajo=False, offset=(0, 0, 0.12 * s),
+                 radio2=0.158 * s, escala=(1.2, 0.82, 1))
+        _esfera(f"{nombre}_pelvis", self.raiz, 0.16 * s, cadera, (0, 0, -0.02 * s), (1.05, 0.8, 0.7))
         self.cabeza = _vacio(f"{nombre}_cuello", self.torso, (0, 0, 0.58 * s))
+        self.cabeza.scale = (CABEZA,) * 3              # cabeza un poco grande: la cara se lee a tamaño de teléfono
+        _capsula(f"{nombre}_cuellopiel", self.torso, 0.1 * s, 0.058 * s, piel, abajo=False, offset=(0, 0, 0.5 * s))
         _esfera(f"{nombre}_cabeza", self.cabeza, 0.12 * s, piel, (0, 0, 0.1 * s), (0.95, 1.0, 1.08))
-        _esfera(f"{nombre}_pelo", self.cabeza, 0.125 * s, pelo, (0, 0.012 * s, 0.135 * s), (1, 1.02, 0.75))
+        gorro = _mat("gorro", (0.93, 0.93, 0.9), 0.5)
+        _casquete(f"{nombre}_pelo", self.cabeza, 0.126 * s, gorro if nado else pelo, (0, 0.004 * s, 0.104 * s),
+                  (0.97, 1.03, 1.1), frente=0.62 if nado else 0.44, nuca=-0.35 if nado else -0.55)
+        if not nado:                                   # copete: le da volumen y silueta al peinado
+            cp = _esfera(f"{nombre}_copete", self.cabeza, 0.07 * s, pelo, (0.02 * s, -0.06 * s, 0.205 * s), (1.35, 0.95, 0.5))
+            cp.rotation_euler = (math.radians(-18), math.radians(8), 0)
+        # cara: ojos con pupila, cejas, nariz, boca y orejas (se leen a tamaño de teléfono; miran hacia -y)
+        blanco = _mat("ojo", (0.97, 0.97, 0.95), 0.3)
+        pupila = _mat("pupila", (0.05, 0.035, 0.03), 0.25)
+        ceja = _mat("ceja", tuple(c * 0.6 for c in tono_pelo), 0.7)
+        boca = _mat("boca", (0.42, 0.1, 0.09), 0.5)
+        self.ojos = []
+        for sx in (1, -1):
+            self.ojos.append(_esfera(f"{nombre}_ojo{sx}", self.cabeza, 0.031 * s, blanco,
+                                     (sx * 0.044 * s, -0.098 * s, 0.092 * s), (0.85, 0.5, 1.12)))
+            self.ojos.append(_esfera(f"{nombre}_pupila{sx}", self.cabeza, 0.0185 * s, pupila,
+                                     (sx * 0.042 * s, -0.111 * s, 0.09 * s), (0.9, 0.5, 1.1)))
+            cj = _esfera(f"{nombre}_ceja{sx}", self.cabeza, 0.03 * s, ceja, (sx * 0.046 * s, -0.106 * s, 0.14 * s),
+                         (1.0, 0.35, 0.24))
+            cj.rotation_euler = (0, math.radians(-sx * 7), 0)
+            _esfera(f"{nombre}_oreja{sx}", self.cabeza, 0.03 * s, piel, (sx * 0.112 * s, 0.008 * s, 0.092 * s), (0.45, 0.8, 1.0))
+        _esfera(f"{nombre}_nariz", self.cabeza, 0.019 * s, piel, (0, -0.122 * s, 0.068 * s), (0.9, 1.0, 1.0))
+        _esfera(f"{nombre}_boca", self.cabeza, 0.03 * s, boca, (0, -0.105 * s, 0.03 * s), (1.0, 0.4, 0.28))
         self.j = {}
         for lado, sx in (("l", 1), ("r", -1)):
             h = self.j[f"hombro_{lado}"] = _vacio(f"{nombre}_hombro_{lado}", self.torso, (sx * 0.22 * s, 0, 0.47 * s))
-            _esfera(f"{nombre}_manga_{lado}", h, 0.075 * s, playera, (0, 0, -0.03 * s))
-            _capsula(f"{nombre}_brazo_{lado}", h, 0.28 * s, 0.055 * s, piel)
+            _esfera(f"{nombre}_manga_{lado}", h, 0.074 * s, playera, (0, 0, -0.025 * s), (1, 1, 1.3))
+            _capsula(f"{nombre}_brazo_{lado}", h, 0.28 * s, 0.056 * s, piel, radio2=0.048 * s)
             c = self.j[f"codo_{lado}"] = _vacio(f"{nombre}_codo_{lado}", h, (0, 0, -0.28 * s))
-            _capsula(f"{nombre}_antebrazo_{lado}", c, 0.26 * s, 0.048 * s, piel)
-            self.j[f"mano_{lado}"] = _vacio(f"{nombre}_mano_{lado}", c, (0, 0, -0.29 * s))
-            _esfera(f"{nombre}_manoesf_{lado}", self.j[f"mano_{lado}"], 0.055 * s, piel)
+            _capsula(f"{nombre}_antebrazo_{lado}", c, 0.27 * s, 0.044 * s, piel, radio2=0.04 * s)
+            m = self.j[f"mano_{lado}"] = _vacio(f"{nombre}_mano_{lado}", c, (0, 0, -0.29 * s))
+            _esfera(f"{nombre}_manoesf_{lado}", m, 0.055 * s, piel, (0, 0, -0.005 * s), (0.8, 1.0, 1.15))
+            _esfera(f"{nombre}_pulgar_{lado}", m, 0.024 * s, piel, (-sx * 0.012 * s, -0.05 * s, 0.012 * s), (0.9, 1.3, 0.9))
             k = self.j[f"cadera_{lado}"] = _vacio(f"{nombre}_cadera_{lado}", self.raiz, (sx * 0.1 * s, 0, -0.04 * s))
-            _capsula(f"{nombre}_muslo_{lado}", k, self.muslo_l, 0.085 * s, short if True else piel)
+            _capsula(f"{nombre}_muslo_{lado}", k, self.muslo_l, 0.086 * s, short if largo else piel, radio2=0.07 * s)
+            if not nado and not largo:                 # short: cubre el muslo hasta arriba de la rodilla
+                _capsula(f"{nombre}_pernera_{lado}", k, self.muslo_l * 0.5, 0.094 * s, short, radio2=0.088 * s)
             r = self.j[f"rodilla_{lado}"] = _vacio(f"{nombre}_rodilla_{lado}", k, (0, 0, -self.muslo_l))
-            _capsula(f"{nombre}_pierna_{lado}", r, self.pierna_l, 0.06 * s, piel)
+            _capsula(f"{nombre}_pierna_{lado}", r, self.pierna_l, 0.06 * s, media, radio2=0.044 * s)
             t = self.j[f"tobillo_{lado}"] = _vacio(f"{nombre}_tobillo_{lado}", r, (0, 0, -self.pierna_l))
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            pie = bpy.context.object
-            pie.scale = (0.09 * s, 0.22 * s, 0.07 * s)
-            pie.data.materials.append(tenis)
-            sb = pie.modifiers.new("suave", "SUBSURF"); sb.levels = sb.render_levels = 2
-            pie.parent = t
-            pie.location = (0, -0.06 * s, -0.035 * s)
+            # zapato: el tobillo queda dentro, a la altura del talón; suela casi plana a ras del piso
+            pie = _esfera(f"{nombre}_pie_{lado}", t, 1.0, zapato, (0, -0.055 * s, 0.008 * s))
+            for v in pie.data.vertices:
+                v.co = Vector((v.co.x * 0.058 * s, v.co.y * 0.1 * s, v.co.z * (0.048 if v.co.z > 0 else 0.034) * s))
         self.todos = [self.raiz, self.torso, self.cabeza, *self.j.values()]
 
     # ------------------------------------------------------------ pose
@@ -492,6 +585,8 @@ def gafas_de_nado(p: Personaje) -> None:
     """Goggles de natación: dos lentes oscuros y su banda. Los muñecos no tienen cara, así que sin ellos no se
     nota hacia dónde mira el nadador; con los goggles se ve cuando gira la cabeza para respirar."""
     s = p.s
+    for o in getattr(p, "ojos", []):     # los lentes van encima de los ojos
+        o.hide_render = o.hide_viewport = True
     oscuro = _mat("goggles", (0.04, 0.06, 0.16), 0.22)
     for sx in (-1, 1):
         _esfera(f"{p.raiz.name}_lente{sx}", p.cabeza, 0.036 * s, oscuro, (sx * 0.045 * s, -0.106 * s, 0.085 * s),
