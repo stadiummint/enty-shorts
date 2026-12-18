@@ -6,6 +6,15 @@ apareciendo mientras habla. También puede haber partes de **cuento** con los am
 
 Quién lo ve: niños de **2 a 6 años**, muchas veces con mamá o papá al lado.
 
+## Antes de escribir y al terminar
+
+No leas conversaciones anteriores del proyecto: todo lo que hace falta está en este repositorio y en los documentos. Con el conector Claude Docs lee solo estas secciones, con búsqueda o por sección, nunca el documento entero:
+
+- En [Parámetros de edición](https://claude.ai/artifact/SsZcspwGPw7AzLEu8W2Tyf): «Reglas de dirección que pidió SM». Mandan sobre cualquier costumbre de esta guía.
+- En [Análisis y plan hacia la meta](https://claude.ai/artifact/BEe1DW9kKyaZETmZK5x4c1): «Lo que dicen los números» y «Plan para seguir mejorando». Elige temas, ganchos y títulos hacia lo que ahí funciona.
+
+Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact/KPowv2oVb2F8aS9ANcqmTJ): una fila por guion en la tabla «Videos largos», con el mismo formato de las filas que ya hay (los que aún no tienen hora van como «Sin horario») con sus capítulos. No reescribas lo que ya está. Si el conector no está disponible, trabaja solo con el repositorio y dilo en el resumen: la actualización diaria de las 11:23 PM lo registra desde aquí.
+
 ## Reglas
 
 1. **Duración:** al menos **1,250 palabras** en total (unos 9 a 10 minutos). Así el video pasa de 8 minutos y
@@ -26,7 +35,7 @@ Quién lo ve: niños de **2 a 6 años**, muchas veces con mamá o papá al lado.
 5. **Capítulos:** pon `"capitulo": "Nombre"` en la primera parte de cada sección (mínimo 3 capítulos, el primero en la
    parte 1). Salen como capítulos en la descripción de YouTube.
 6. **Original:** nada de canciones, personajes ni marcas que existan. Nada de miedo, burlas ni peligro.
-7. **Un tema por video**, distinto de los anteriores (mira `data/historial_largos.json` y `largos/`).
+7. **Un tema por video**, distinto de los anteriores (mira `python -m enty.indice largos`, que da la cola y el tema de cada largo sin abrir los archivos).
 
 ## Formato (`largos/NNN-slug.json`)
 
