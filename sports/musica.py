@@ -216,10 +216,11 @@ def sfx_track(guion: dict, durs: list[float], out: Path, extra: list | None = No
     start = 0.0
     for i, (sc, d) in enumerate(zip(guion["scenes"], durs)):
         if i > 0:
-            put(sfx("whoosh"), start - 0.1, 0.22)  # transición rápida entre escenas
+            put(sfx("whoosh"), start - 0.1, 0.11)  # transición entre escenas: 6 dB abajo, que no tape la voz
         name = sc.get("sonido")
         if name in SFX:
-            put(sfx(name), start + 0.12, 0.45 if name != "publico" else 0.3)
+            # el sonido de entrada de la escena cae donde empieza a hablar la voz: va unos 6 dB abajo
+            put(sfx(name), start + 0.12, {"publico": 0.3, "silbato": 0.2, "whoosh": 0.12}.get(name, 0.25))
         start += d
     for name, at, vol in extra or []:
         put(sfx(name), at, vol)
