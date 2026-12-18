@@ -55,6 +55,24 @@ def es_travelling(v: dict, deporte: str) -> bool:
     return False
 
 
+BRAZADAS_S = 0.85   # ciclos de crol por segundo (cada ciclo son dos entradas de mano al agua)
+Z_NADO = 0.30       # altura de la cadera del nadador: medio cuerpo queda bajo el agua (la superficie está en 0.34)
+
+
+def entradas_mano(dur: float, fase0: float = 0.0) -> list[tuple[float, str]]:
+    """(segundo, mano) de cada vez que una mano del nadador entra al agua. La fase avanza 2π por ciclo desde
+    `fase0`: la derecha entra en cada vuelta completa y la izquierda media vuelta después. La animación y el
+    sonido usan esta misma cuenta, así que el chapoteo cae justo en la brazada."""
+    ciclo = 1.0 / BRAZADAS_S
+    ev = []
+    for mano, desfase in (("r", 0.0), ("l", math.pi)):
+        t = ((desfase - fase0) % (2 * math.pi)) / (2 * math.pi) * ciclo
+        while t < dur:
+            ev.append((round(t, 4), mano))
+            t += ciclo
+    return sorted(ev)
+
+
 def con_meta(v: dict, deporte: str) -> bool:
     """¿Los corredores cruzan una meta y frenan dentro de la escena?"""
     obj = v.get("objeto") or v.get("icono") or ""
@@ -120,6 +138,8 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
     tipo = v.get("tipo", "icono")
     obj = v.get("objeto") or v.get("icono") or "balon"
     ev: list[tuple[str, float, float]] = []
+    if deporte == "natacion" and es_travelling(v, deporte):   # la mano de la protagonista entrando al agua
+        ev += [("chapoteo", t, 0.16 if mano == "r" else 0.12) for t, mano in entradas_mano(dur) if t > 0.15]
     if tipo == "numero":
         ev.append(("pop", 0.2 + 0.28, 0.3))
         if con_meta(v, deporte):

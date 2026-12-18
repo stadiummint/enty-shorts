@@ -10,7 +10,7 @@ import math
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from sports import tiempos as T
 
@@ -134,8 +134,9 @@ class Personaje:
         self.torso.rotation_euler = (r(a.get("inclina", 0)), r(a.get("ladea", 0)), r(a.get("gira", 0)))
         self.cabeza.rotation_euler = (r(a.get("cabeza", 0)), 0, r(a.get("cabeza_gira", 0)))
         for lado, sx in (("l", 1), ("r", -1)):
-            self.j[f"hombro_{lado}"].rotation_euler = (r(-a.get(f"brazo_{lado}", 0)), r(sx * a.get(f"abre_{lado}", 8)), 0)
-            self.j[f"codo_{lado}"].rotation_euler = (r(-a.get(f"codo_{lado}", 10)), 0, 0)
+            self.j[f"hombro_{lado}"].rotation_euler = a.get(f"eul_hombro_{lado}") or (
+                r(-a.get(f"brazo_{lado}", 0)), r(sx * a.get(f"abre_{lado}", 8)), 0)
+            self.j[f"codo_{lado}"].rotation_euler = a.get(f"eul_codo_{lado}") or (r(-a.get(f"codo_{lado}", 10)), 0, 0)
             self.j[f"cadera_{lado}"].rotation_euler = (r(-a.get(f"pierna_{lado}", 0)), r(sx * a.get(f"abrep_{lado}", 0)), 0)
             self.j[f"rodilla_{lado}"].rotation_euler = (r(a.get(f"rodilla_{lado}", 0)), 0, 0)
             self.j[f"tobillo_{lado}"].rotation_euler = (r(-a.get(f"tobillo_{lado}", 0)), 0, 0)
@@ -303,15 +304,140 @@ def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira):
     return contacto
 
 
+def gafas_de_nado(p: Personaje) -> None:
+    """Goggles de natación: dos lentes oscuros y su banda. Los muñecos no tienen cara, así que sin ellos no se
+    nota hacia dónde mira el nadador; con los goggles se ve cuando gira la cabeza para respirar."""
+    s = p.s
+    oscuro = _mat("goggles", (0.04, 0.06, 0.16), 0.22)
+    for sx in (-1, 1):
+        _esfera(f"{p.raiz.name}_lente{sx}", p.cabeza, 0.036 * s, oscuro, (sx * 0.045 * s, -0.106 * s, 0.085 * s),
+                (1.0, 0.5, 0.8))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.119 * s, minor_radius=0.011 * s, major_segments=32, minor_segments=8)
+    banda = bpy.context.object
+    banda.name = f"{p.raiz.name}_banda"
+    for cara in banda.data.polygons:
+        cara.use_smooth = True
+    banda.data.materials.append(oscuro)
+    banda.parent = p.cabeza
+    banda.location = (0, 0.002 * s, 0.088 * s)
+    banda.scale = (0.97, 1.02, 1.0)
+
+
+def _avance_brazo(vueltas: float) -> float:
+    """Avance del brazo de crol (en vueltas) cuando el ciclo lleva `vueltas`: va lento al entrar y deslizar
+    estirado al frente, y rápido al terminar el jalón y sacar la mano. Es continuo: nunca salta de una vuelta
+    a la siguiente, así el desenfoque de movimiento no dibuja un giro completo en un solo cuadro."""
+    n = math.floor(vueltas)
+    u = vueltas - n
+    return n + u - 0.5 * math.sin(2 * math.pi * u) / (2 * math.pi)
+
+
+# Por dónde pasa la mano en un ciclo de crol: (momento del ciclo, hacia afuera, hacia arriba, hacia adelante),
+# medido desde el hombro en tallas del muñeco. 0 = la mano entra al agua; 0.5 = sale junto a la cadera.
+_MANO_CROL = [
+    (0.00, 0.02, -0.02, 0.545),   # entra al frente, casi estirada
+    (0.10, 0.02, -0.06, 0.555),   # desliza
+    (0.22, 0.04, -0.24, 0.36),    # agarra el agua
+    (0.34, -0.10, -0.40, 0.02),   # jala por debajo del cuerpo
+    (0.44, 0.00, -0.25, -0.36),   # empuja hacia la cadera
+    (0.50, 0.08, -0.03, -0.50),   # sale junto a la cadera
+    (0.60, 0.20, 0.10, -0.40),    # se levanta: el codo va por delante
+    (0.75, 0.36, 0.13, 0.00),     # regresa por fuera, baja, con el codo arriba
+    (0.90, 0.16, 0.12, 0.40),     # se estira hacia el frente
+]
+
+
+def _mano_crol(k: float) -> Vector:
+    """Posición de la mano en el momento k del ciclo (curva suave y cerrada que pasa por `_MANO_CROL`)."""
+    n = len(_MANO_CROL)
+    i = max(j for j in range(n) if _MANO_CROL[j][0] <= k)
+
+    def punto(j):
+        q = _MANO_CROL[j % n]
+        return q[0] + j // n, Vector(q[1:])
+
+    (k0, p0), (k1, p1), (k2, p2), (k3, p3) = punto(i - 1), punto(i), punto(i + 1), punto(i + 2)
+    t = (k - k1) / (k2 - k1)
+    m1, m2 = (p2 - p0) * ((k2 - k1) / (k2 - k0)), (p3 - p1) * ((k2 - k1) / (k3 - k1))
+    return ((2 * t ** 3 - 3 * t ** 2 + 1) * p1 + (t ** 3 - 2 * t ** 2 + t) * m1
+            + (-2 * t ** 3 + 3 * t ** 2) * p2 + (t ** 3 - t ** 2) * m2)
+
+
+def _cerca(x: float, ref: float) -> float:
+    """El mismo ángulo `x`, sumándole las vueltas que hagan falta para quedar junto a `ref`."""
+    return x + 2 * math.pi * round((ref - x) / (2 * math.pi))
+
+
+def _angulos_brazo(u: Vector, f: Vector, previo: tuple | None) -> tuple:
+    """Giros de hombro (a, c) y de codo (dobla, tuerce) para que el brazo apunte hacia `u` y el antebrazo hacia
+    `f` (direcciones en el torso). Cada dirección tiene dos soluciones; se toma la más cercana a la del cuadro
+    anterior para que ningún ángulo dé un salto (un salto se vería como un giro completo en el desenfoque)."""
+    def elige(x, y, i):
+        if previo is None:
+            return x, y
+        return min(((_cerca(x, previo[i]), _cerca(y, previo[i + 1])), (_cerca(-x, previo[i]), _cerca(y + math.pi, previo[i + 1]))),
+                   key=lambda o: abs(o[0] - previo[i]) + abs(o[1] - previo[i + 1]))
+
+    a = math.acos(max(-1.0, min(1.0, -u.z)))
+    c = math.atan2(-u.x, u.y) if math.hypot(u.x, u.y) > 1e-4 else (previo[1] if previo else 0.0)
+    a, c = elige(a, c, 0)
+    fl = (Matrix.Rotation(c, 3, "Z") @ Matrix.Rotation(a, 3, "X")).transposed() @ f
+    dobla = math.acos(max(-1.0, min(1.0, -fl.z)))
+    tuerce = math.atan2(fl.x, -fl.y) if math.hypot(fl.x, fl.y) > 1e-4 else (previo[3] if previo else 0.0)
+    dobla, tuerce = elige(dobla, tuerce, 2)
+    return a, c, dobla, tuerce
+
+
 def brazada(p: Personaje, f: int, pos, mira: float, fase: float) -> None:
-    """Un cuadro de crol: cuerpo acostado boca abajo, brazos en molino, rolido de hombros y patada corta."""
-    z = pos[2] + 0.03 * p.s * math.sin(fase * 2)
-    # boca abajo y con la cabeza por delante; el brazo entra al agua al frente, jala hacia atrás por abajo y
-    # regresa por fuera del agua (por eso el ángulo va disminuyendo)
-    p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, acostado=90 + 4 * math.sin(fase * 2),
-           brazo_l=-math.degrees(fase) % 360, brazo_r=(180 - math.degrees(fase)) % 360, codo_l=20, codo_r=20,
-           pierna_l=12 * math.sin(fase * 3), pierna_r=-12 * math.sin(fase * 3), rodilla_l=10, rodilla_r=10,
-           cabeza=-30, gira=15 * math.sin(fase))
+    """Un cuadro de crol. `fase` avanza 2π por ciclo; la mano derecha entra al agua en cada vuelta completa y
+    la izquierda media vuelta después (ver `tiempos.entradas_mano`).
+    - Brazos: cada mano sigue el recorrido de `_MANO_CROL` (entra al frente y desliza, jala por debajo del
+      cuerpo hasta la cadera, sale y regresa por fuera, baja, con el codo arriba). El codo y el hombro se
+      resuelven a partir de la mano, así que el brazo nunca queda tieso ni apuntando al cielo.
+    - Cuerpo: los hombros ruedan hacia el brazo que jala; la cadera casi no. Medio cuerpo va bajo el agua.
+    - Cabeza: mira al fondo y, un ciclo sí y uno no, gira a la derecha para respirar mientras ese brazo regresa.
+    - Piernas: patada de seis tiempos, corta, con la rodilla suelta y las puntas estiradas."""
+    s = p.s
+    v = fase / (2 * math.pi)
+    ur = v - math.floor(v)
+    rueda = -26 * math.sin(2 * math.pi * (ur - 0.5))           # hombro derecho arriba cuando ese brazo regresa
+    g = math.radians(rueda)
+    al_torso = Matrix.Rotation(-g, 3, "Z")
+    l1, l2 = 0.28 * s, 0.29 * s
+    estado = p.__dict__.setdefault("_crol", {})
+    eul = {}
+    for lado, sx, vl in (("r", -1, v), ("l", 1, v + 0.5)):
+        w = _avance_brazo(vl)
+        k = w - math.floor(w)                       # 0 entra · 0.5 sale por la cadera · 1 vuelve a entrar
+        hombro = Matrix.Rotation(g, 3, "Z") @ Vector((sx * 0.22 * s, 0, 0.47 * s))
+        d = _mano_crol(k) * s
+        mano = hombro + Vector((sx * d.x, d.y, d.z))
+        # el codo: afuera durante el jalón y arriba durante el regreso
+        fuera = 0.5 - 0.5 * math.cos(2 * math.pi * (k - 0.25))
+        polo = Vector((sx * (1.0 - 0.65 * fuera), 0.25 + 0.75 * fuera, 0.0))
+        linea = mano - hombro
+        largo = max(abs(l1 - l2) + 1e-4, min(linea.length, (l1 + l2) * 0.999))
+        n = linea.normalized()
+        m = (polo - n * polo.dot(n)).normalized()
+        ca = (l1 * l1 + largo * largo - l2 * l2) / (2 * l1 * largo)
+        codo = hombro + n * (l1 * ca) + m * (l1 * math.sqrt(max(0.0, 1 - ca * ca)))
+        mano = hombro + n * largo
+        ang = _angulos_brazo(al_torso @ (codo - hombro).normalized(), al_torso @ (mano - codo).normalized(),
+                             estado.get(lado))
+        estado[lado] = ang
+        eul[lado] = ((ang[0], 0.0, ang[1]), (-ang[2], 0.0, ang[3]))
+    respira = 0.0
+    if math.floor(v) % 2 == 0 and 0.46 < ur < 0.98:              # gira la cara a la derecha, toma aire y regresa
+        respira = math.sin(math.pi * (ur - 0.46) / 0.52) ** 0.8
+    pat = math.sin(fase * 3)
+    z = pos[2] + 0.02 * s * math.sin(fase * 2)
+    x = pos[0] + 0.035 * s * math.sin(fase * 2 - 0.7)            # cada jalón lo empuja un poco hacia adelante
+    p.pose(f, pos=Vector((x, pos[1], z)), mira=mira, acostado=90 + 3 * math.sin(fase * 2),
+           eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1],
+           pierna_l=13 * pat, pierna_r=-13 * pat, abrep_l=4, abrep_r=4,
+           rodilla_l=6 + 15 * max(0.0, math.sin(fase * 3 + 2.2)), rodilla_r=6 + 15 * max(0.0, -math.sin(fase * 3 + 2.2)),
+           tobillo_l=-32, tobillo_r=-32,
+           cabeza=-6 + 4 * respira, cabeza_gira=0.35 * rueda - 62 * respira, gira=rueda)
 
 
 def nadar(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, z_agua=0.5):

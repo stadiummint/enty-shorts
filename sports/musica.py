@@ -177,6 +177,12 @@ def sfx(name: str) -> np.ndarray:
         y = np.sin(2 * np.pi * 820 * t) * np.exp(-t * 55) + 0.5 * np.sin(2 * np.pi * 1730 * t) * np.exp(-t * 80)
         y[: int(0.004 * SR)] += _hp(_noise(int(0.004 * SR), rng)) * 0.6
         return y * 0.8
+    if name == "chapoteo":   # una mano entrando al agua: soplo corto de agua, sin golpe
+        n = int(0.34 * SR)
+        t = np.arange(n) / SR
+        x = _hp(_lp(_noise(n, rng), 0.72)) + 0.5 * _lp(_noise(n, rng), 0.9)
+        env = np.minimum(t / 0.018, 1) * np.exp(-t * 13)
+        return x * env * 1.4
     return np.zeros(1)
 
 

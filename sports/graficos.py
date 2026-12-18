@@ -714,9 +714,52 @@ class Escena3D:
         return a.copy() if k < 0.25 or i + 1 >= len(self.files) else Image.blend(a, self._get(i + 1), 0.5)
 
 
+ORILLA_ALBERCA = 3.4   # hasta dónde llega el piso junto a la alberca en las escenas 3D de pie (y del mundo)
+
+
+def _orilla_alberca(bw: int, bh: int) -> Image.Image:
+    """Piso de las escenas 3D de natación donde los personajes están de pie: están en la orilla, sobre losetas,
+    y la alberca queda detrás con sus carriles alejándose. (Nadie se para sobre el agua.) El piso 3D mide 30
+    unidades de ancho y va centrado, así que aquí se dibuja a esa escala."""
+    u = bw / 30.0                                     # pixeles por unidad del mundo
+    alto = bh / u
+
+    def px(x: float) -> float:
+        return (x + 15.0) * u
+
+    def py(y: float) -> float:
+        return (alto / 2 - y) * u
+
+    im = Image.new("RGB", (bw, bh), (128, 146, 160))  # losetas
+    d = ImageDraw.Draw(im)
+    junta = (98, 116, 130)
+    x = -15.0
+    while x <= 15.0:
+        d.line((px(x), py(ORILLA_ALBERCA), px(x), bh), fill=junta, width=max(2, int(0.04 * u)))
+        x += 0.9
+    y = ORILLA_ALBERCA - 0.9
+    while y > -alto / 2:
+        d.line((0, py(y), bw, py(y)), fill=junta, width=max(2, int(0.04 * u)))
+        y -= 0.9
+    d.rectangle((0, 0, bw, py(ORILLA_ALBERCA)), fill=(30, 130, 200))                               # agua
+    for n in range(-7, 8):                                                                          # carriles
+        xc = n * 2.2
+        d.rectangle((px(xc - 0.13), 0, px(xc + 0.13), py(ORILLA_ALBERCA + 1.2)), fill=(20, 70, 125))   # línea del fondo
+        d.rectangle((px(xc - 0.45), py(ORILLA_ALBERCA + 1.2), px(xc + 0.45), py(ORILLA_ALBERCA + 0.95)), fill=(20, 70, 125))
+        xr, k, y = xc + 1.1, 0, ORILLA_ALBERCA + 0.25                                               # corchera
+        while y < alto / 2:
+            d.ellipse((px(xr - 0.11), py(y + 0.3), px(xr + 0.11), py(y)), fill=(230, 60, 60) if k % 4 == 0 else (255, 210, 60))
+            y += 0.36
+            k += 1
+    d.rectangle((0, py(ORILLA_ALBERCA), bw, py(ORILLA_ALBERCA - 0.4)), fill=(214, 222, 230))        # borde de la alberca
+    d.line((0, py(ORILLA_ALBERCA - 0.4), bw, py(ORILLA_ALBERCA - 0.4)), fill=junta, width=max(2, int(0.05 * u)))
+    return im
+
+
 def _campo_png(deporte: str, horizontal: bool, out: Path) -> Path:
     """Cancha al doble de resolución (suavizada) para que las líneas no se vean pixeleadas en 3D."""
-    im = _campo(deporte, 2884, 1544) if horizontal else _campo(deporte, 1220, 1920)
+    bw, bh = (2884, 1544) if horizontal else (1220, 1920)
+    im = _orilla_alberca(bw, bh) if deporte == "natacion" else _campo(deporte, bw, bh)
     im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)).save(out)
     return out
 
