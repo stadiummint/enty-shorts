@@ -1,0 +1,50 @@
+# Catálogo de errores de Enty Sports
+
+Cada error que SM (o la revisión diaria) ve en un video entra aquí con una regla que lo mide sola. La regla se
+revisa en cada pull request (`.github/workflows/sports-calidad.yml`) sobre los 11 deportes × 7 tipos de escena y
+los guiones en cola, así que un error corregido no puede regresar sin que la prueba salga en rojo.
+
+El control **nunca detiene ni retrasa una publicación**: el video sale a su hora; lo que el control encuentre se
+corrige en el código para los siguientes.
+
+```bash
+python -m sports.calidad --matriz          # todos los deportes × tipos de escena (unos minutos, sin renderizar)
+python -m sports.calidad --cola            # los guiones que siguen
+python -m sports.calidad guiones-sports/007-*.json
+```
+
+## Cómo se agrega un error nuevo
+
+1. Ver el error en el video (cuadro y segundo) y describirlo como SM lo diría.
+2. Si se puede medir, agregar la regla en `sports/calidad3d.py` y comprobar que la prueba lo encuentra.
+3. Corregir el código hasta que `--matriz` y `--cola` salgan en 0.
+4. Anotar aquí la fila y en *Parámetros de edición* el cambio.
+
+## Reglas que se miden solas
+
+| Regla | Qué mide | Visto en | Corrección |
+|---|---|---|---|
+| `CUERPOS_SE_ATRAVIESAN` | dos personajes se meten uno en el otro más de 4% de su altura | cierre: manos de vecinos encimadas | festejo en V más cerrado y personajes a 2.5 de distancia |
+| `OBJETO_ATRAVIESA` | un personaje atraviesa un sólido (columna, texto, poste, copa, podio) más de 5% | copa que crecía dentro del campeón | la copa ya está en alto desde el primer cuadro, la mano agarra el tallo |
+| `BALON_ATRAVIESA` | el balón entra en el cuerpo más de un tercio de su radio (45% en manos y pies) | dominadas de fútbol (balón dentro de la pierna); básquet (balón en la cabeza al tirar); americano (regresaba rodando por los pies) | pie más al frente y balón delante del empeine; balón entre las dos manos y por delante de la cara; el ovoide se frena tras los postes |
+| `BRAZO_ATRAVIESA_CUERPO` | mano o antebrazo dentro del propio tronco o cadera | al correr y al festejar | `Personaje._abre_sin_choque`: toda pose abre el brazo lo justo para no entrar al cuerpo |
+| `CODO_AL_REVES` | el codo apunta hacia el otro lado del cuerpo (brazo «chueco») | pregunta de fútbol (SM: «el brazo al principio chueco»); bateo | pose de pensador con cinemática inversa; codo del brazo de adelante por delante del pecho |
+| `RODILLA_AL_REVES` | la rodilla dobla hacia adelante | — | — |
+| `PIERNAS_SE_CRUZAN` | una pierna atraviesa la otra | dominadas, patada de crol | piernas un poco abiertas |
+| `PIE_BAJO_EL_PISO` | un pie se hunde más de 5% de la altura | festejo, tiro de básquet, remate de voleibol, carrera | piernas plantadas con cinemática inversa al agacharse y caer; la carrera sube el cuerpo si un pie se hunde |
+| `SALTO_MECANICO` | 3 o más brincos con el mismo ritmo exacto | festejos (SM: «saltan muy robóticamente») | `festejar`: anticipación, vuelo con gravedad, caída que amortigua, brazos que llegan tarde, y luego festejo en su lugar; cada personaje con su estilo y ritmo |
+
+## Errores que se corrigieron y todavía no tienen regla automática
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Voz: «Mundial de México, 1970. Millones de personas» sonaba «1970 millones de personas» | fútbol, 18 dic | `enty/tts_chatterbox.py` graba cada oración aparte y deja 0.38 s después del punto y 0.45 s después de una pregunta |
+| La portería no reaccionaba al gol (el balón rebotaba en una pared invisible) | fútbol, 18 dic | `porteria()` tiene red de hilos (fondo, techo y lados) y `gol_en_red()` la estira donde pega el balón, la regresa con vaivén y deja caer el balón dentro |
+| Letras de «ENTY SPORTS» y de los números encimadas | cierre, 18 dic | espacio entre letras 1.1 y entre palabras 1.7 |
+
+## Lo que sigue (para llegar a calidad de película)
+
+- La escena tiene que mostrar lo que dice la voz: hoy hay jugadas, números y festejos genéricos. Faltan objetos
+  y lugares del guion (televisor antiguo, satélite, mar abierto para la nadadora del Canal, etc.).
+- Personaje con piel continua (malla con huesos) en lugar de cápsulas: codos, hombros y rodillas sin costuras.
+- Expresiones de cara (parpadeo, cejas, sonrisa, boca que habla) y mirada que sigue la acción.

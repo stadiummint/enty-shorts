@@ -279,6 +279,8 @@ def texto3d(txt: str, pos, tam=2.5, color=YELLOW, grosor=0.35, nombre="texto"):
     curve.bevel_depth = 0.04
     curve.align_x = "CENTER"
     curve.align_y = "CENTER"
+    curve.space_character = 1.1   # con el grosor y la perspectiva, las letras de Anton se encimaban
+    curve.space_word = 1.7
     o = bpy.data.objects.new(nombre, curve)
     bpy.context.collection.objects.link(o)
     o.location = pos
@@ -342,7 +344,9 @@ def canasta(pos):
     return aro
 
 
-def porteria(pos, ancho=7.0, alto=2.6):
+def porteria(pos, ancho=7.0, alto=2.6, fondo=1.2):
+    """Portería con postes, travesaño y una red de verdad: malla de hilos (fondo y techo) que se deforma cuando
+    entra el balón (ver `gol_en_red`). Regresa lo que necesita el gol: la red de fondo y su gancho."""
     poste = material("poste", (0.95, 0.95, 0.95), 0.3)
     for x in (-ancho / 2, ancho / 2):
         bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=alto, location=(pos[0] + x, pos[1], pos[2] + alto / 2))
@@ -350,16 +354,119 @@ def porteria(pos, ancho=7.0, alto=2.6):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=ancho, location=(pos[0], pos[1], pos[2] + alto),
                                         rotation=(0, math.radians(90), 0))
     p = bpy.context.object; p.data.materials.append(poste); cuerpo(p, "PASSIVE", forma="CYLINDER")
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(pos[0], pos[1] + 1.2, pos[2] + alto / 2), rotation=(math.radians(90), 0, 0))
-    r = bpy.context.object; r.scale = (ancho, alto, 1)
-    r.data.materials.append(material("redp", (1, 1, 1), 0.9))
-    w = r.modifiers.new("red", "WIREFRAME"); w.thickness = 0.02
-    sub = r.modifiers.new("sub", "SUBSURF"); sub.subdivision_type = "SIMPLE"
-    r.modifiers.move(1, 0)
-    sub.levels = sub.render_levels = 4
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(pos[0], pos[1] + 1.3, pos[2] + alto / 2))
+    hilo = material("redp", (1, 1, 1), 0.9)
+
+    def malla(nombre, loc, rot, sx, sy, nx, ny):
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=nx, y_subdivisions=ny, size=1, location=loc, rotation=rot)
+        r = bpy.context.object
+        r.name = nombre
+        r.scale = (sx, sy, 1)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        r.data.materials.append(hilo)
+        r["sin_choque"] = 1
+        return r
+
+    red = malla("red_fondo", (pos[0], pos[1] + fondo, pos[2] + alto / 2), (math.radians(90), 0, 0), ancho, alto,
+                int(ancho / 0.16), int(alto / 0.16))
+    techo = malla("red_techo", (pos[0], pos[1] + fondo / 2, pos[2] + alto), (0, 0, 0), ancho, fondo,
+                  int(ancho / 0.16), int(fondo / 0.16))
+    lados = [malla(f"red_lado{k}", (pos[0] + sx * ancho / 2, pos[1] + fondo / 2, pos[2] + alto / 2),
+                   (0, math.radians(90), 0), alto, fondo, int(alto / 0.16), int(fondo / 0.16)) for k, sx in ((0, -1), (1, 1))]
+    # gancho: arrastra la red alrededor del punto donde pega el balón (se anima en gol_en_red)
+    gancho = bpy.data.objects.new("red_gancho", None)
+    bpy.context.collection.objects.link(gancho)
+    gancho.location = red.location.copy()
+    h = red.modifiers.new("gancho", "HOOK")
+    h.object = gancho
+    h.falloff_type = "SMOOTH"
+    h.falloff_radius = 1.5
+    h.vertex_indices_set(list(range(len(red.data.vertices))))
+    h.center = red.location.copy()
+    for r in (red, techo, *lados):
+        w = r.modifiers.new("hilos", "WIREFRAME")
+        w.thickness = 0.022
+        w.use_even_offset = False
+    # la física de los demás tiros sigue usando un fondo invisible
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(pos[0], pos[1] + fondo + 0.1, pos[2] + alto / 2))
     back = bpy.context.object; back.scale = (ancho, 0.1, alto); back.hide_render = True
     cuerpo(back, "PASSIVE", forma="BOX", rebote=0.1)
+    return {"red": red, "gancho": gancho, "y_red": pos[1] + fondo, "y_linea": pos[1], "pos": pos, "ancho": ancho,
+            "alto": alto}
+
+
+def gol_en_red(o, info: dict, desde, hasta, f0: int, vuelo: float, fps: int, frames: int, radio: float) -> int:
+    """Gol que se ve real, sin física que lo atraviese: el balón vuela en parábola hasta la línea, entra, empuja la
+    red (que se estira y frena el balón), la red regresa con un vaivén que se apaga, y el balón cae dentro de la
+    portería y bota hasta quedarse quieto. Regresa el cuadro en que el balón toca la red."""
+    n = max(2, int(round(vuelo * fps)))
+    f1 = f0 + n
+    for f in range(f0, f1 + 1):
+        k = (f - f0) / n
+        o.location = T.balistica(desde, hasta, (f - f0) / fps, n / fps)
+        o.rotation_euler = (k * 9, k * 4, 0)
+        o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+    # velocidad al cruzar la línea
+    a = Vector(T.balistica(desde, hasta, (n - 1) / fps, n / fps))
+    b = Vector(hasta)
+    v = (b - a) * fps
+    y_toca = info["y_red"] - radio
+    t_toca = max(1, int(round(max(0.0, y_toca - b.y) / max(v.y, 1.0) * fps)))
+    pos = b.copy()
+    gancho, red = info["gancho"], info["red"]
+    centro0 = gancho.location.copy()
+    gancho.keyframe_insert("location", frame=1)
+    gancho.keyframe_insert("location", frame=f1 + t_toca)
+    f = f1
+    for k in range(1, t_toca + 1):                       # de la línea a la red, con la velocidad que traía
+        f = f1 + k
+        pos = b + v * (k / fps)
+        pos.y = min(pos.y, y_toca)
+        pos.z = max(radio, pos.z)
+        o.location = pos; o.rotation_euler = (9 + k * 0.4, 4, 0)
+        o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+    toca = f
+    impacto = Vector((pos.x, info["y_red"], pos.z))
+    h = red.modifiers["gancho"]
+    h.center = impacto                                   # la red se estira alrededor de donde pegó
+    gancho.location = centro0
+    estira = min(1.1, 0.12 * v.length)                   # cuánto se embolsa la red
+    dur_frena, dur_vaiven = 0.16, 0.9
+    nf = int(dur_frena * fps)
+    for k in range(1, nf + 1):                           # la red frena el balón (desaceleración suave)
+        u = k / nf
+        d = estira * (1 - (1 - u) ** 2)
+        gancho.location = centro0 + Vector((0, d, 0))
+        gancho.keyframe_insert("location", frame=toca + k)
+        o.location = Vector((impacto.x, y_toca + d, pos.z - 0.1 * u))
+        o.keyframe_insert("location", frame=toca + k)
+    fr = toca + nf
+    z0, y0 = pos.z - 0.1, y_toca + estira
+    vz, vy = 0.0, -0.8 * estira / dur_frena * 0.35       # la red lo devuelve un poco hacia afuera
+    z, y = z0, y0
+    nv = int(dur_vaiven * fps)
+    for k in range(1, frames - fr + 1):                  # la red regresa con vaivén y el balón cae y bota
+        ff = fr + k
+        if k <= nv:
+            u = k / fps
+            gancho.location = centro0 + Vector((0, estira * math.exp(-5.0 * u) * math.cos(2 * math.pi * 2.2 * u), 0))
+            gancho.keyframe_insert("location", frame=ff)
+        vz -= T.G / fps
+        z += vz / fps
+        y += vy / fps
+        vy *= 0.94
+        y = max(info["y_linea"] + radio + 0.3, min(y, info["y_red"] - radio * 0.6))
+        if z < radio:
+            z = radio
+            vz = -vz * 0.45 if abs(vz) > 0.6 else 0.0
+        o.location = Vector((impacto.x, y, z))
+        o.rotation_euler = (9 + 0.4 * t_toca + (ff - toca) * 0.08 * (1 if vz else 0.2), 4, 0)
+        o.keyframe_insert("location", frame=ff); o.keyframe_insert("rotation_euler", frame=ff)
+        if ff >= frames:
+            break
+    if fr + nv <= frames:
+        gancho.location = centro0
+        gancho.keyframe_insert("location", frame=fr + nv + 1)
+    return toca
 
 
 def postes_americano(pos, ancho=5.0, travesano=3.0, alto=7.6):
@@ -897,6 +1004,25 @@ def _pegar_a_mano(obj, p, f0: int, f1: int, lado="r", desfase=(0, 0, 0)):
     sc.frame_set(1)
 
 
+def _entre_manos(obj, p, f0: int, f1: int, radio: float):
+    """El balón va entre las dos manos (no dentro de una): en el punto medio, un poco al frente del cuerpo."""
+    sc = bpy.context.scene
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        a, b = p.j["mano_l"].matrix_world.translation, p.j["mano_r"].matrix_world.translation
+        frente = p.torso.matrix_world.to_3x3() @ Vector((0, -1, 0))
+        loc = (a + b) / 2 + frente.normalized() * radio * 0.35 + Vector((0, 0, radio * 0.25))
+        cabeza = p.cabeza.matrix_world.translation + Vector((0, 0, 0.12 * p.s))
+        for _ in range(20):                    # al subir para tirar, el balón pasa por delante de la cara
+            if (loc - cabeza).length > radio + 0.17 * p.s:
+                break
+            loc += frente.normalized() * 0.04 * p.s
+        obj.location = loc
+        obj.keyframe_insert("location", frame=f)
+    sc.frame_set(f1)
+
+
 ESCALA_ATLETA = {"atletismo": 2.3, "natacion": 2.3, "ciclismo": 2.0}
 
 
@@ -1050,6 +1176,7 @@ def _mancha(nombre: str, forma: str = "mancha"):
     o.name = nombre
     o.data.materials.append(_espuma(forma))
     o.visible_shadow = False
+    o["sin_choque"] = 1          # espuma: el agua sí se atraviesa
     _CAPA[0] = (_CAPA[0] + 1) % 24
     o["capa"] = 0.0 if forma == "copo" else _CAPA[0] * 0.0012
     return o
@@ -1182,13 +1309,17 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         canasta((x0, 2.6, 5.2))
         p = P.Personaje("tirador", (x0 - 0.8, -1.2, 0), 2.3, mira=math.pi, **P.prota())
         ini, suelta = T.f_canasta(fps, f0)
-        P.parado(p, f0, ini, fps, mira=math.pi + 0.25)
+        for f in range(f0, ini + 1):     # espera con el balón en las dos manos, frente al pecho
+            b = math.sin(2 * math.pi * 0.8 * (f - f0) / fps)
+            zr = p.alto_cadera - 0.02 * p.s * (1 + b)
+            p.pose(f, pos=Vector((x0 - 0.8, -1.2, zr)), mira=math.pi + 0.25,
+                   brazo_l=55, brazo_r=55, codo_l=80, codo_r=80, abre_l=6, abre_r=6, cabeza=-6,
+                   **P._piernas_plantadas(p, zr, 0.02 * p.s))
         P.tirar_canasta(p, ini, fps, (x0 - 0.8, -1.2), mira=math.pi + 0.25)
         P.parado(p, suelta + int(1.2 * fps), frames, fps, mira=0.0, animo=1.0)
         o, fo = balon(deporte, (0, 0, 0), 0.42)
-        _pegar_a_mano(o, p, 1, suelta, "r", (0.0, -0.1, 0.35))
-        sc.frame_set(suelta)
-        mano = tuple(p.j["mano_r"].matrix_world.translation + Vector((0, -0.1, 0.35)))
+        _entre_manos(o, p, 1, suelta, 0.42)
+        mano = tuple(o.location)
         sc.frame_set(1)
         llega = tiro(o, fo, mano, (x0, 2.6, 5.75), suelta, T.VUELO_CANASTA, fps)
         return [(suelta, (0, 0, 0)), (llega, (0, 0.5, 1.0)), (llega + int(0.9 * fps), (0, 0.2, 0.2))]
@@ -1302,10 +1433,11 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         return [(f0, (0, -0.3, 0.0))]
     # fútbol, americano y general: patada (a gol o, en americano, entre los postes)
     sale, pelota = (x0 - 1.9, -3.4, 0), (x0 - 0.3, -0.4, 0.42)
+    arco = None
     if tipo == "americano":
         postes_americano((x0 + 0.4, 6.2, 0))
     else:
-        porteria((x0, 4.6, 0))
+        arco = porteria((x0, 4.6, 0))
     p = P.Personaje("pateador", sale, 2.3, **P.prota())
     o, fo = balon(deporte, pelota, 0.42)
     contacto = P.patear(p, f0, fps, sale, (pelota[0], pelota[1], 0), 0.0)
@@ -1316,8 +1448,10 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         o.rotation_euler = parado
         o.keyframe_insert("rotation_euler", frame=1)
         pasa = tiro(o, fo, pelota, (x0 + 0.7, 6.2, 5.0), contacto, T.VUELO_GOL_CAMPO, fps, rebote=0.5, giro0=parado)
+        o.rigid_body.linear_damping = 0.55    # cae, bota y se frena atrás de los postes (no regresa rodando al pateador)
+        o.rigid_body.angular_damping = 0.5
         return [(contacto, (0, 0, 0)), (pasa, (0.3, 0.8, 1.4)), (pasa + int(1.0 * fps), (0, 0, 0.4))]
-    gol = tiro(o, fo, pelota, (x0 + 1.5, 4.4, 1.9), contacto, T.VUELO_GOL, fps, rebote=0.6)
+    gol = gol_en_red(o, arco, pelota, (x0 + 1.5, 4.6, 1.9), contacto, T.VUELO_GOL, fps, frames, 0.42)
     return [(contacto, (0, 0, 0)), (gol, (0.5, 0.6, 0.0)), (gol + int(1.0 * fps), (0, 0, 0))]
 
 
@@ -1575,7 +1709,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         return {"ancho": (n - 1) / 2 * paso + 1.3, "puntos": puntos}
     if tipo == "cierre":
         puntos = []
-        for i, x in enumerate((-2.1, 0, 2.1)):
+        for i, x in enumerate((-2.5, 0, 2.5)):
             p = P.Personaje(f"fest{i}", (x, 0.5, 0), 2.1, **(P.prota() if i == 1 else P.otro(i + 1)))   # al centro, el protagonista
             P.parado(p, 1 + i * 4, frames, fps, mira=0.0, animo=1.0)   # no brincan todos al mismo tiempo
             puntos += _orillas(p, 1.0)
@@ -1606,9 +1740,10 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
              "puntos": [(-1.1, -0.2, 2.0), (1.1, -0.2, 2.0), (0.0, -0.2, 4.9)]}
     elif obj == "trofeo":
         p = P.Personaje("campeon", (0, 0, 0), 2.4, **P.prota())
-        P.parado(p, 1, frames, fps, mira=0.0, animo=0.8)
+        P.festejar(p, 1, frames, fps, 0.0, 0.8, estilo="trofeo")
         o = trofeo((0, 0, 0), 0.55)
-        _pegar_a_mano(o, p, 1, frames, "r", (0.25, 0, 0.2))
+        o["en_mano"] = "campeon"       # la mano agarra el tallo: ahí sí se tocan
+        _pegar_a_mano(o, p, 1, frames, "r", (0.0, 0, -0.5))
         puntos = _orillas(p, 0.8)
         puntos.append((0.25, 0.0, max(z for _, _, z in puntos) + 1.5))   # la copa, en lo más alto del brinco
         for i, x in enumerate((-2.2, 2.2)):
@@ -1682,7 +1817,8 @@ def _fmt(x) -> str:
 # ---------------------------------------------------------------- render
 
 def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, vertical=True, fps=30,
-           muestras=24, campo_png: Path | None = None, escala=100, cuadros: list[int] | None = None) -> None:
+           muestras=24, campo_png: Path | None = None, escala=100, cuadros: list[int] | None = None,
+           revisar: bool = False) -> None:
     global _TEX
     limpiar()
     _TEX = _texturas()
@@ -1739,6 +1875,11 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
+    if revisar:   # control de calidad: no renderiza, mide cuadro por cuadro (ver sports/calidad3d.py)
+        from sports import calidad3d
+        r = calidad3d.guardar(calidad3d.revisar(frames), salida / "calidad.json")
+        print(json.dumps(r, ensure_ascii=False))
+        return
     quiero = set(cuadros) if cuadros else None
     ultimo = max(quiero) if quiero else frames
     for f in range(1, min(frames, ultimo) + 1):
@@ -1761,10 +1902,11 @@ def main() -> None:
     ap.add_argument("--escala", type=int, default=100)
     ap.add_argument("--campo")
     ap.add_argument("--cuadros", help="solo estos cuadros: 1,30,60 o un rango 31-75")
+    ap.add_argument("--revisar", action="store_true", help="control de calidad sin renderizar")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else None)
     render(json.loads(a.visual), a.deporte, a.segundos, Path(a.salida), a.idx, not a.horizontal, a.fps, a.muestras,
            Path(a.campo) if a.campo else None, a.escala,
-           _lista(a.cuadros) if a.cuadros else None)
+           _lista(a.cuadros) if a.cuadros else None, a.revisar)
 
 
 def _lista(txt: str) -> list[int]:

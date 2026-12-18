@@ -85,6 +85,7 @@ def _esfera(nombre, padre, radio, mat, loc=(0, 0, 0), escala=(1, 1, 1)):
 CABEZA = 1.16
 PANTALON_LARGO = ("golf", "beisbol", "hockey")
 CALZADO_OSCURO = ("futbol", "general", "beisbol", "americano", "hockey")
+CREADOS: list = []   # (nombre, raíz, escala, nada) de cada personaje: el control de calidad los revisa
 ROPA = "general"   # deporte de la escena: decide calzado, medias y traje (lo fija `vestir` antes de crear personajes)
 
 
@@ -218,6 +219,7 @@ class Personaje:
             for v in pie.data.vertices:
                 v.co = Vector((v.co.x * 0.058 * s, v.co.y * 0.1 * s, v.co.z * (0.048 if v.co.z > 0 else 0.034) * s))
         self.todos = [self.raiz, self.torso, self.cabeza, *self.j.values()]
+        CREADOS.append((nombre, self.raiz, s, nado))
 
     # ------------------------------------------------------------ pose
     def pose(self, f: int, **a):
@@ -228,8 +230,12 @@ class Personaje:
         self.torso.rotation_euler = (r(a.get("inclina", 0)), r(a.get("ladea", 0)), r(a.get("gira", 0)))
         self.cabeza.rotation_euler = (r(a.get("cabeza", 0)), 0, r(a.get("cabeza_gira", 0)))
         for lado, sx in (("l", 1), ("r", -1)):
+            abre = a.get(f"abre_{lado}", 8)
+            if not a.get(f"eul_hombro_{lado}"):    # el brazo nunca entra en el cuerpo: se abre lo justo
+                abre = self._abre_sin_choque(sx, a.get(f"brazo_{lado}", 0), abre, a.get(f"codo_{lado}", 10),
+                                             a.get("inclina", 0), a.get("ladea", 0), a.get("gira", 0))
             self.j[f"hombro_{lado}"].rotation_euler = a.get(f"eul_hombro_{lado}") or (
-                r(-a.get(f"brazo_{lado}", 0)), r(sx * a.get(f"abre_{lado}", 8)), 0)
+                r(-a.get(f"brazo_{lado}", 0)), r(sx * abre), 0)
             self.j[f"codo_{lado}"].rotation_euler = a.get(f"eul_codo_{lado}") or (r(-a.get(f"codo_{lado}", 10)), 0, 0)
             self.j[f"cadera_{lado}"].rotation_euler = (r(-a.get(f"pierna_{lado}", 0)), r(sx * a.get(f"abrep_{lado}", 0)), 0)
             self.j[f"rodilla_{lado}"].rotation_euler = (r(a.get(f"rodilla_{lado}", 0)), 0, 0)
@@ -241,6 +247,41 @@ class Personaje:
         for o in self.todos:
             o.keyframe_insert("rotation_euler", frame=f)
         self.raiz.keyframe_insert("location", frame=f)
+
+    def _dentro(self, q: Vector, margen: float) -> bool:
+        """¿El punto q (en coordenadas del torso) entra en el tronco? margen = grosor de lo que se revisa."""
+        s = self.s
+        z = min(max(q.z, 0.12 * s), 0.39 * s)
+        k = (z - 0.12 * s) / (0.27 * s)
+        rad = 0.14 * s + (0.158 * s - 0.14 * s) * k
+        d = Vector((q.x / 1.2, q.y / 0.82, (q.z - z)))
+        return d.length < rad + margen * 0.85
+
+    def _en_cadera(self, q: Vector, torso_m, margen: float) -> bool:
+        s = self.s
+        w = torso_m @ q                                  # del torso a la raíz (la pelvis cuelga de la raíz)
+        d = Vector((w.x / 1.05, w.y / 0.8, (w.z + 0.02 * s) / 0.7))
+        return d.length < 0.16 * s + margen * 0.85
+
+    def _abre_sin_choque(self, sx: int, brazo: float, abre: float, codo: float, inclina: float, ladea: float,
+                         gira: float) -> float:
+        """Si con esta pose el antebrazo o la mano quedan dentro del tronco o la cadera, abre el brazo de 3 en 3
+        grados hacia el lado que salgan antes (máximo 45). Así ninguna animación mete el brazo en el cuerpo."""
+        from mathutils import Euler
+        s = self.s
+        r = math.radians
+        torso_m = Euler((r(inclina), r(ladea), r(gira)), "XYZ").to_matrix()
+        h = Vector((sx * 0.22 * s, 0, 0.47 * s))
+        for paso_ in range(31):     # 0, +3, -3, +6, -6...: lo más cerca de la pose pedida que no choque
+            ab = abre + 3 * ((paso_ + 1) // 2) * (1 if paso_ % 2 else -1)
+            m1 = Euler((r(-brazo), r(sx * ab), 0), "XYZ").to_matrix()
+            m2 = m1 @ Euler((r(-codo), 0, 0), "XYZ").to_matrix()
+            codo_p = h + m1 @ Vector((0, 0, -0.28 * s))
+            mano_p = codo_p + m2 @ Vector((0, 0, -0.29 * s))
+            puntos = [(codo_p.lerp(mano_p, t), 0.046 * s) for t in (0.35, 0.65)] + [(mano_p, 0.055 * s)]
+            if not any(self._dentro(q, g) or self._en_cadera(q, torso_m, g) for q, g in puntos):
+                return ab
+        return abre
 
     def mano(self, lado="r") -> Vector:
         bpy.context.view_layer.update()
@@ -272,13 +313,29 @@ def paso(p: Personaje, f: int, pos, mira: float, fase: float, amp: float, corre:
         z += 0.07 * p.s * min(1.0, amp / 0.55) * abs(sn) ** 3   # vuelo en la máxima zancada
     brazo = (1.15 if corre else 0.8) * g
     inc = (5 + 9 * min(1.0, amp / 0.55)) if corre else 3    # el cuerpo se echa hacia adelante al correr
+    pl, pr_ = g * sn, -g * sn
+    rl, rr = k0 + flex * max(0.0, cs) ** 1.2, k0 + flex * max(0.0, -cs) ** 1.2
+    # el pie de apoyo va plano en el piso (sin hundir la punta); el que va en el aire lleva la punta un poco abajo
+    apoyo_l = 1.0 if cs > 0 else 0.0
+    tl = apoyo_l * (rl - pl) + (1 - apoyo_l) * 8
+    tr = (1 - apoyo_l) * (rr - pr_) + apoyo_l * 8
     p.pose(f, pos=Vector((pos[0], pos[1], pos[2] + z)), mira=mira,
            inclina=inc, cabeza=-inc * 0.6,                    # la mirada sigue al frente
            gira=6 * sn * min(1.0, amp / 0.5),
-           pierna_l=g * sn, pierna_r=-g * sn,
-           rodilla_l=k0 + flex * max(0.0, cs) ** 1.2, rodilla_r=k0 + flex * max(0.0, -cs) ** 1.2,
+           pierna_l=pl, pierna_r=pr_, rodilla_l=rl, rodilla_r=rr,
            brazo_l=inc - brazo * sn, brazo_r=inc + brazo * sn, codo_l=85 if corre else 20, codo_r=85 if corre else 20,
-           tobillo_l=8, tobillo_r=8)
+           tobillo_l=tl, tobillo_r=tr)
+    _no_hundir(p, f, pos[2])
+
+
+def _no_hundir(p: Personaje, f: int, piso: float) -> None:
+    """Si en este cuadro algún pie queda por debajo del piso, sube todo el cuerpo lo justo (nunca lo hunde)."""
+    bpy.context.view_layer.update()
+    bajo = min((p.j[f"tobillo_{l}"].matrix_world @ Vector((0, d, -0.03 * p.s))).z
+               for l in ("l", "r") for d in (-0.15 * p.s, -0.05 * p.s, 0.04 * p.s))
+    if bajo < piso:
+        p.raiz.location.z += piso - bajo
+        p.raiz.keyframe_insert("location", frame=f)
 
 
 def correr(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, cadencia=None, mira=None, frenar=False,
@@ -310,6 +367,9 @@ def parado(p: Personaje, f0: int, f1: int, fps: int, mira=None, animo=0.0):
     pos0 = p.raiz.location.copy()
     m0 = p.raiz.rotation_euler.z
     m1 = mira if mira is not None else p.mira0
+    if animo and FESTEJO_NUEVO:
+        festejar(p, f0, f1, fps, m1, animo)
+        return
     vuelta = abs((m1 - m0 + math.pi) % (2 * math.pi) - math.pi)
     giro = max(1, int((0.3 + 0.3 * vuelta / math.pi) * fps))   # media vuelta tarda un poco más
     for f in range(f0, f1 + 1):
@@ -340,14 +400,150 @@ def parado(p: Personaje, f0: int, f1: int, fps: int, mira=None, animo=0.0):
                    brazo_l=5 + 3 * b, brazo_r=5 - 3 * b, codo_l=15, codo_r=15, inclina=2 * b)
 
 
-def pensar(p: Personaje, f0: int, f1: int, fps: int):
-    """Se rasca la cabeza (para las preguntas)."""
+FESTEJO_NUEVO = True
+
+
+def _piernas_plantadas(p: Personaje, z_raiz: float, adelante: float = 0.0) -> dict:
+    """Ángulos de cadera, rodilla y tobillo para que, con la raíz a `z_raiz` sobre el piso, los pies sigan
+    plantados (planos) debajo de la cadera: al agacharse se doblan las rodillas, no se hunden los pies."""
+    s = p.s
+    hip = z_raiz - 0.04 * s - p.base.z
+    linea, ab, dob = _ik(p.muslo_l, p.pierna_l, adelante, max(0.3 * s, hip - 0.07 * s))
+    pr, rr = math.degrees(linea + ab), math.degrees(dob)
+    return {"pierna_l": pr, "pierna_r": pr, "rodilla_l": rr, "rodilla_r": rr, "tobillo_l": rr - pr, "tobillo_r": rr - pr}
+
+
+def festejar(p: Personaje, f0: int, f1: int, fps: int, mira: float, animo: float = 1.0, estilo: str | None = None):
+    """Festejo actuado, no mecánico: cada personaje tiene su manera (brinco con impulso, puño arriba, aplauso,
+    brazos en V) y su propio ritmo. Los brincos llevan anticipación (se agacha y echa los brazos atrás), vuelo
+    con la gravedad del mundo, caída que amortigua con las rodillas y brazos que llegan un instante después del
+    cuerpo. Después de uno o dos brincos ya no salta en bucle: festeja en su lugar con el peso de un pie al otro."""
+    s = p.s
+    rnd = random.Random(hash((p.raiz.name, f0)) & 0xFFFF)
+    estilos = ["brinco", "puno", "aplauso", "brazos"]
+    if estilo is None:
+        estilo = estilos[sum(map(ord, p.raiz.name)) % 4] if animo < 0.9 else rnd.choice(["brinco", "brinco", "puno"])
     pos0 = p.raiz.location.copy()
+    m0 = p.raiz.rotation_euler.z
+    alto = p.alto_cadera + p.base.z
+    vel = 0.85 + 0.3 * rnd.random()                # cada quien a su ritmo
+    claves: list = []                              # (segundo, pose) del tren superior
+    cuerpo: list = []                              # (segundo, caída de la raíz o altura de brinco, aire?)
+    t = 0.0
+
+    def brinco(alt):
+        nonlocal t
+        an, imp = 0.24 / vel, 0.08
+        aire = 2 * math.sqrt(2 * alt / T.G)
+        claves.extend([(t, dict(brazo_l=10, brazo_r=10, codo_l=20, codo_r=20, inclina=2)),
+                       (t + an, dict(brazo_l=-38, brazo_r=-38, codo_l=25, codo_r=25, inclina=20, cabeza=8)),
+                       (t + an + imp + aire * 0.45, dict(brazo_l=168, brazo_r=158, abre_l=18, abre_r=20, codo_l=12,
+                                                       codo_r=18, inclina=-6, cabeza=-14)),
+                       (t + an + imp + aire + 0.1, dict(brazo_l=132, brazo_r=140, abre_l=22, abre_r=20, codo_l=35,
+                                                      codo_r=30, inclina=10, cabeza=-4))])
+        cuerpo.extend([(t, 0.0, 0), (t + an, -0.16 * s, 0), (t + an + imp, 0.0, 0), ("aire", t + an + imp, aire, alt),
+                       (t + an + imp + aire, 0.0, 0), (t + an + imp + aire + 0.1, -0.13 * s, 0),
+                       (t + an + imp + aire + 0.38, -0.01 * s, 0)])
+        t += an + imp + aire + 0.38
+
+    alt = 0.32 * s * min(1.0, animo) * (0.85 + 0.3 * rnd.random())
+    if estilo == "brinco":
+        brinco(alt)
+        if animo >= 0.9 and rnd.random() < 0.6:
+            t += 0.12 + 0.2 * rnd.random()
+            brinco(alt * 0.7)
+    elif estilo == "puno":
+        brinco(alt * 0.6)
+    elif estilo == "trofeo":                       # levanta la copa con el brazo estirado al lado de la cabeza
+        claves.extend([(0.0, dict(brazo_r=150, abre_r=24, codo_r=30, brazo_l=30, abre_l=-6, codo_l=90, cabeza=-8)),
+                       (0.45 / vel, dict(brazo_r=170, abre_r=24, codo_r=8, brazo_l=40, abre_l=-6, codo_l=100,
+                                         cabeza=-16, inclina=-4))])
+        cuerpo.extend([(0.0, -0.02 * s, 0), (0.25, -0.08 * s, 0), (0.45 / vel, 0.0, 0)])
+        t = 0.45 / vel + 0.2
+    # festejo en su lugar, sin brincos: puños, aplauso o brazos en V, con el peso de un pie al otro
+    fin = (f1 - f0) / fps
+    k = 0
+    while t < fin + 0.5:
+        d = (0.36 + 0.12 * rnd.random()) / vel
+        if estilo in ("brinco", "brazos"):
+            a = dict(brazo_l=150 + 10 * rnd.random(), brazo_r=150 + 10 * rnd.random(), abre_l=22 + 6 * (k % 2),
+                     abre_r=22 + 6 * ((k + 1) % 2), codo_l=18, codo_r=18, ladea=4 * (1 if k % 2 else -1),
+                     cabeza=-10, cabeza_gira=6 * (1 if k % 2 else -1))
+        elif estilo == "trofeo":                   # copa en alto, se balancea con el peso de un pie al otro
+            a = dict(brazo_r=165 + 6 * (k % 2), abre_r=22 + 4 * (k % 2), codo_r=10, brazo_l=45 + 10 * (k % 2),
+                     abre_l=-6, codo_l=100, cabeza=-16, ladea=3 * (1 if k % 2 else -1), cabeza_gira=8 * (1 if k % 2 else -1))
+        elif estilo == "puno":                     # puño derecho que sube y baja, el otro brazo cerrado
+            arriba_ = k % 2 == 0
+            a = dict(brazo_r=165 if arriba_ else 110, abre_r=18, codo_r=10 if arriba_ else 95, brazo_l=35, abre_l=-12,
+                     codo_l=110, inclina=-4 if arriba_ else 6, cabeza=-12 if arriba_ else 0, ladea=-5)
+        else:                                      # aplauso a la altura del pecho
+            junta = k % 2 == 0
+            a = dict(brazo_l=75, brazo_r=75, abre_l=-28 if junta else -8, abre_r=-28 if junta else -8,
+                     codo_l=55 if junta else 70, codo_r=55 if junta else 70, inclina=8 if junta else 3, cabeza=-6)
+        claves.append((t, a))
+        cuerpo.append((t, -0.03 * s if k % 2 else -0.06 * s, 0))
+        t += d
+        k += 1
+    claves.sort(key=lambda c: c[0])
+    aires = [c for c in cuerpo if c[0] == "aire"]
+    suelo = sorted([c for c in cuerpo if c[0] != "aire"], key=lambda c: c[0])
+    for f in range(f0, f1 + 1):
+        tt = (f - f0) / fps
+        entra = min(1.0, (f - f0) / max(1, int(0.3 * fps))) if estilo != "trofeo" else 1.0   # la copa ya está en alto
+        entra = entra * entra * (3 - 2 * entra)
+        z = None
+        for _, ta, dur, h in aires:                 # en el aire: parábola con la gravedad del mundo
+            if ta <= tt <= ta + dur:
+                u = tt - ta
+                z = alto + (0.5 * T.G * dur * u - 0.5 * T.G * u * u)
+                break
+        sup = _entre([(c[0], {"z": c[1]}) for c in suelo], tt)
+        pose = _entre(claves, tt)
+        # los brazos llegan un instante tarde (se arrastran con el cuerpo)
+        tarde = _entre(claves, max(0.0, tt - 0.05))
+        for n in ("brazo_l", "brazo_r", "abre_l", "abre_r"):
+            if n in tarde:
+                pose[n] = 0.6 * pose.get(n, 0) + 0.4 * tarde[n]
+        if z is None:
+            zr = alto + sup["z"]
+            pose.update(_piernas_plantadas(p, zr, 0.02 * s))
+        else:
+            zr = z
+            punta = min(1.0, max(0.0, (z - alto) / (0.12 * s)))   # estira las puntas solo ya en el aire
+            pose.update(dict(pierna_l=6 * punta, pierna_r=10 * punta, rodilla_l=12 * punta, rodilla_r=18 * punta,
+                             tobillo_l=-28 * punta, tobillo_r=-24 * punta))
+        for n, v_ in list(pose.items()):
+            if n not in ("pierna_l", "pierna_r", "rodilla_l", "rodilla_r", "tobillo_l", "tobillo_r"):
+                pose[n] = v_ * entra + (8 if n.startswith("abre") else 0) * (1 - entra)
+        m = _giro_corto(m0, mira, entra)
+        p.pose(f, pos=Vector((pos0.x, pos0.y, zr)), mira=m, **pose)
+
+
+def pensar(p: Personaje, f0: int, f1: int, fps: int):
+    """Pose de pensador (para las preguntas): la mano derecha en la barbilla, el brazo izquierdo cruzado
+    sosteniendo el codo, la cabeza que se ladea y mira arriba buscando la respuesta, y el peso que pasa de un
+    pie al otro. Las manos se colocan con cinemática inversa: llegan justo a la barbilla y al codo."""
+    s = p.s
+    pos0 = p.raiz.location.copy()
+    entra_f = max(1, int(0.45 * fps))
+    pr = pl = None
     for f in range(f0, f1 + 1):
         t = (f - f0) / fps
-        w = math.sin(2 * math.pi * 1.5 * t)
-        p.pose(f, pos=Vector((pos0.x, pos0.y, p.alto_cadera)), brazo_r=150, abre_r=35, codo_r=120 + 15 * w,
-               brazo_l=10, codo_l=60, cabeza=12, cabeza_gira=10 * w, ladea=4)
+        e = min(1.0, (f - f0) / entra_f)
+        e = e * e * (3 - 2 * e)
+        golpe = 0.008 * s * max(0.0, math.sin(2 * math.pi * 2.6 * t)) if 0.9 < t < 1.9 else 0.0   # tamborilea
+        reposo_r = Vector((-0.27 * s, -0.02 * s, 0.03 * s))
+        reposo_l = Vector((0.27 * s, -0.02 * s, 0.03 * s))
+        barbilla = Vector((-0.015 * s, -0.215 * s, 0.53 * s + golpe))
+        codo_der = Vector((-0.12 * s, -0.24 * s, 0.29 * s))
+        pr, (hr, cr) = _brazo_hacia(s, -1, reposo_r.lerp(barbilla, e), pr, polo=(-0.25, -0.75, -0.6))
+        pl, (hl, cl) = _brazo_hacia(s, 1, reposo_l.lerp(codo_der, e), pl, polo=(0.6, -0.3, -0.75))
+        busca = math.sin(2 * math.pi * 0.35 * t)
+        peso = math.sin(2 * math.pi * 0.25 * t)
+        p.pose(f, pos=Vector((pos0.x + 0.012 * s * peso, pos0.y, p.base.z + p.alto_cadera - 0.006 * s)),
+               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
+               cabeza=(-12 - 6 * busca) * e, cabeza_gira=14 * busca * e, ladea=(3 + 2 * peso) * e, inclina=3 * e,
+               pierna_l=2, pierna_r=-2, abrep_l=-4, abrep_r=-4, rodilla_l=4 + 4 * max(0, peso), rodilla_r=4 + 4 * max(0, -peso))
 
 
 def tirar_canasta(p: Personaje, f0: int, fps: int, pos, mira=0.0):
@@ -359,8 +555,8 @@ def tirar_canasta(p: Personaje, f0: int, fps: int, pos, mira=0.0):
         if t < 0.35:      # agacharse
             k = t / 0.35
             z = p.alto_cadera - 0.18 * p.s * k
-            pose = dict(rodilla_l=55 * k, rodilla_r=55 * k, pierna_l=30 * k, pierna_r=30 * k, brazo_l=60 + 40 * k,
-                        brazo_r=60 + 40 * k, codo_l=110, codo_r=110)
+            pose = dict(brazo_l=60 + 40 * k, brazo_r=60 + 40 * k, codo_l=110, codo_r=110, inclina=8 * k,
+                        **_piernas_plantadas(p, z, 0.02 * p.s))
         elif t < 0.95:    # salto y tiro (parábola real: 0.6 s en el aire)
             k = (t - 0.35) / 0.6
             u = t - 0.35
@@ -371,8 +567,8 @@ def tirar_canasta(p: Personaje, f0: int, fps: int, pos, mira=0.0):
         else:             # aterriza amortiguando con las rodillas y sigue el balón con la mirada
             a = math.sin(math.pi * min(1.0, (t - 0.95) / 0.35))
             z = p.alto_cadera - 0.07 * p.s * a
-            pose = dict(brazo_l=150, brazo_r=150, codo_l=10, codo_r=10, cabeza=-15, rodilla_l=8 + 38 * a,
-                        rodilla_r=8 + 38 * a, pierna_l=4 + 18 * a, pierna_r=4 + 18 * a)
+            pose = dict(brazo_l=150, brazo_r=150, codo_l=10, codo_r=10, cabeza=-15,
+                        **_piernas_plantadas(p, z, 0.02 * p.s))
         p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, **pose)
     return suelta
 
@@ -420,7 +616,10 @@ def rematar(p: Personaje, f0: int, fps: int, pos, mira=0.0) -> int:
             z = p.alto_cadera - 0.2 * p.s * max(0.0, 1 - u / 0.08) + 0.5 * T.G * aire * u - 0.5 * T.G * u * u
         else:
             z = p.alto_cadera - 0.09 * p.s * math.sin(math.pi * min(1.0, (t - agacha - aire) / 0.42))
-        p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, **_entre(claves, t))
+        pose = _entre(claves, t)
+        if z <= p.alto_cadera + 0.02 * p.s:          # con los pies en el piso: plantados, no hundidos
+            pose.update(_piernas_plantadas(p, z, 0.02 * p.s))
+        p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, **pose)
     return golpe
 
 
@@ -536,7 +735,7 @@ def dominadas(p: Personaje, f0: int, f1: int, fps: int, pos, toques: list, radio
     while toques[-1] < f1 + paso:
         toques.append(toques[-1] + paso)
     sube, baja = 0.2, 0.22                                     # lo que tarda el pie en subir y en regresar al piso
-    arriba = (0.24 * s, 0.25 * s)                              # tobillo en el toque: (al frente, altura)
+    arriba = (0.38 * s, 0.15 * s)                              # tobillo en el toque: (al frente, altura)
     cad_z = p.alto_cadera - 0.04 * s
     alto = T.G * (paso / fps) ** 2 / 8                         # lo que sube el balón entre dos toques
     frente, izq = Vector((math.sin(mira), -math.cos(mira), 0)), Vector((math.cos(mira), math.sin(mira), 0))
@@ -544,7 +743,7 @@ def dominadas(p: Personaje, f0: int, f1: int, fps: int, pos, toques: list, radio
 
     def punto(k: int) -> Vector:                               # dónde está el balón en el toque k
         sx = -1 if k % 2 == 1 else 1                           # el toque 1 (el primero que se ve) es con la derecha
-        return aqui + izq * (sx * 0.1 * s) + frente * (arriba[0] + 0.09 * s) + Vector((0, 0, arriba[1] + radio + 0.02 * s))
+        return aqui + izq * (sx * 0.1 * s) + frente * (arriba[0] + 0.17 * s) + Vector((0, 0, arriba[1] + radio + 0.02 * s))
 
     def pierna(lado: str, f: int) -> tuple:
         mios = [(k, t) for k, t in enumerate(toques) if (k % 2 == 1) == (lado == "r")]
@@ -576,7 +775,7 @@ def dominadas(p: Personaje, f0: int, f1: int, fps: int, pos, toques: list, radio
         raiz = aqui + izq * (0.035 * s * carga) + Vector((0, 0, p.alto_cadera - 0.012 * s * (ar_ + al_)))
         p.pose(f, pos=raiz, mira=mira, inclina=7, ladea=3 * carga, cabeza=26, gira=4 * carga,
                pierna_r=pr, rodilla_r=rr + 6 * (1 - ar_), tobillo_r=tr, pierna_l=pl, rodilla_l=rl + 6 * (1 - al_), tobillo_l=tl,
-               abrep_r=5, abrep_l=5, brazo_l=8 + 10 * vaiven, brazo_r=8 - 10 * vaiven, abre_l=-(32 + 10 * al_),
+               abrep_r=-7, abrep_l=-7, brazo_l=8 + 10 * vaiven, brazo_r=8 - 10 * vaiven, abre_l=-(32 + 10 * al_),
                abre_r=-(32 + 10 * ar_), codo_l=28, codo_r=28)   # brazos abiertos (con el brazo abajo, abrir es negativo)
     return ruta
 
@@ -713,7 +912,7 @@ def brazada(p: Personaje, f: int, pos, mira: float, fase: float) -> None:
     x = pos[0] + 0.035 * s * math.sin(fase * 2 - 0.7)            # cada jalón lo empuja un poco hacia adelante
     p.pose(f, pos=Vector((x, pos[1], z)), mira=mira, acostado=90 + 3 * math.sin(fase * 2),
            eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1],
-           pierna_l=13 * pat, pierna_r=-13 * pat, abrep_l=4, abrep_r=4,
+           pierna_l=13 * pat, pierna_r=-13 * pat, abrep_l=-3, abrep_r=-3,   # pies juntos pero sin chocar
            rodilla_l=6 + 15 * max(0.0, math.sin(fase * 3 + 2.2)), rodilla_r=6 + 15 * max(0.0, -math.sin(fase * 3 + 2.2)),
            tobillo_l=-32, tobillo_r=-32,
            cabeza=-6 + 4 * respira, cabeza_gira=0.35 * rueda - 62 * respira, gira=rueda)
@@ -772,7 +971,7 @@ def bicicleta(color=(0.85, 0.1, 0.1)):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.96, location=(MANUBRIO[0], 0, MANUBRIO[1]), vertices=12,
                                         rotation=(math.radians(90), 0, 0))
     m = bpy.context.object; m.data.materials.append(negro); m.parent = padre
-    _esfera("asiento", padre, 1.0, negro, (ASIENTO[0], 0, ASIENTO[1] + 0.03), (0.3, 0.13, 0.06))
+    _esfera("asiento", padre, 1.0, negro, (ASIENTO[0], 0, ASIENTO[1] + 0.03), (0.3, 0.13, 0.06))["sin_choque"] = 1
     eje = _vacio("eje_pedales", padre, (EJE_PEDALES[0], 0, EJE_PEDALES[1]))
     pedales = []
     for y, sg in ((-0.13, 1), (0.13, -1)):   # el del lado de la cámara empieza arriba
@@ -1343,6 +1542,11 @@ def swing_bate(p: Personaje, f0: int, fps: int, pos, mira: float, bate) -> int:
                 v = obj - h
                 if v.length > alcance:
                     agarre = agarre + v.normalized() * (alcance - v.length)
+        for _ in range(12):                           # las manos y el antebrazo van por delante del pecho, no dentro
+            pts = [agarre, agarre.lerp(hombros["l"], 0.3), agarre.lerp(hombros["r"], 0.3)]
+            if not any(p._dentro(q, 0.05 * s) for q in pts):
+                break
+            agarre = agarre + Vector((0, -0.025 * s, 0))
         eul = {}
         for lado, sx in (("l", 1), ("r", -1)):
             obj = agarre - d_t * (0.07 * s if lado == "l" else 0.0)      # la izquierda agarra junto al pomo
@@ -1352,7 +1556,8 @@ def swing_bate(p: Personaje, f0: int, fps: int, pos, mira: float, bate) -> int:
             linea = obj - h
             largo = max(abs(l1 - l2) + 1e-4, min(linea.length, alcance))
             n = linea.normalized()
-            polo = Vector((sx * 0.45, 0.45, -0.75))                       # codos hacia abajo y un poco atrás
+            # codos hacia abajo; el de adelante (izquierdo) cruza por delante del pecho, no por dentro
+            polo = Vector((sx * 0.45, 0.45, -0.75)) if lado == "r" else Vector((0.3, -0.7, -0.65))
             m = polo - n * polo.dot(n)
             m = m.normalized() if m.length > 1e-4 else Vector((sx, 0, 0))
             ca = (l1 * l1 + largo * largo - l2 * l2) / (2 * l1 * largo)
