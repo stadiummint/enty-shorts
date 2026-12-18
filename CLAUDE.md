@@ -22,6 +22,20 @@ Los documentos se leen y editan con el conector Claude Docs, no con un navegador
 - Las reglas de dirección de SM (documento de parámetros de edición) mandan sobre cualquier valor del código. Un cambio que las contradiga se le pregunta primero.
 - Di siempre qué comprobaste de verdad: si revisaste cuadros fijos y mediste el audio, no digas que viste o escuchaste el video.
 
+## Cómo trabaja cada conversación
+
+Ninguna conversación depende del historial de otra. Se empieza por este archivo, se lee de los documentos solo lo que pide el trabajo (con búsqueda o por sección, no el documento entero) y lo que se decide o se cambia se escribe el mismo día en el documento que toca. La actualización diaria de las 11:23 PM repasa los chats del día y pasa a los documentos lo esencial que falte.
+
+| Trabajo | Qué leer antes | Dónde registrar al terminar |
+|---|---|---|
+| Guiones diarios (Shorts y largos de los dos canales) | La guía de guion del repo; «Reglas de dirección que pidió SM» en Parámetros de edición; «Lo que dicen los números» y «Plan para seguir mejorando» en Análisis y plan | Guiones por canal: fila y texto de cada guion nuevo |
+| Edición, render, sonido o revisión diaria de videos | Parámetros de edición: valores del canal, reglas de dirección y últimas filas del registro | Parámetros de edición: fila en «Registro de cambios» y valor corregido en su tabla |
+| Números, crecimiento y monetización | Análisis y plan hacia la meta | Análisis y plan: «Registro diario», tablas y plan |
+| Cuentas, perfiles, flujos, horarios o un canal nuevo | Documento maestro | Documento maestro: la sección que cambie y «Pendientes» |
+| Cualquier otro | Documento maestro, sección «Empieza aquí» | El documento que toque |
+
+Las contraseñas, llaves y tokens nunca se copian a un documento, aunque aparezcan en un chat.
+
 ## Dónde está cada cosa
 
 | | Enty Stories | Enty Sports |

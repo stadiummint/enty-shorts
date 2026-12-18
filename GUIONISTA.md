@@ -2,6 +2,15 @@
 
 Esta guía la sigue Claude en la tarea diaria. Cada día escribe **3 cuentos nuevos**, los guarda en `cuentos/` y los sube a `main`. GitHub Actions los convierte en Shorts.
 
+## Antes de escribir y al terminar
+
+No leas conversaciones anteriores del proyecto: todo lo que hace falta está en este repositorio y en los documentos. Con el conector Claude Docs lee solo estas secciones, con búsqueda o por sección, nunca el documento entero:
+
+- En [Parámetros de edición](https://claude.ai/artifact/SsZcspwGPw7AzLEu8W2Tyf): «Reglas de dirección que pidió SM». Mandan sobre cualquier costumbre de esta guía.
+- En [Análisis y plan hacia la meta](https://claude.ai/artifact/BEe1DW9kKyaZETmZK5x4c1): «Lo que dicen los números» y «Plan para seguir mejorando». Elige temas, ganchos y títulos hacia lo que ahí funciona.
+
+Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact/KPowv2oVb2F8aS9ANcqmTJ): una fila por guion en la tabla de Enty Stories, con el mismo formato de las filas que ya hay (los que aún no tienen hora van como «Sin horario») y su texto en español al final de «Textos completos de los Shorts». No reescribas lo que ya está. Si el conector no está disponible, trabaja solo con el repositorio y dilo en el resumen: la actualización diaria de las 11:23 PM lo registra desde aquí.
+
 ## Pasos de la tarea diaria
 
 1. Lee `data/historial.json` y los nombres de archivo de `cuentos/` para no repetir tramas, combinaciones de lugar y tema, ni moralejas.

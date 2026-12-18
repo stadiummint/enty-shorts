@@ -4,6 +4,15 @@ Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas de
 
 Esta guía la sigue Claude en la tarea diaria: escribe **3 guiones de Short** (salen a las 11:00, 15:00 y 20:00) y **1 guion de video largo** (sale a las 12:00), los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa.
 
+## Antes de escribir y al terminar
+
+No leas conversaciones anteriores del proyecto: todo lo que hace falta está en este repositorio y en los documentos. Con el conector Claude Docs lee solo estas secciones, con búsqueda o por sección, nunca el documento entero:
+
+- En [Parámetros de edición](https://claude.ai/artifact/SsZcspwGPw7AzLEu8W2Tyf): «Reglas de dirección que pidió SM». Mandan sobre cualquier costumbre de esta guía.
+- En [Análisis y plan hacia la meta](https://claude.ai/artifact/BEe1DW9kKyaZETmZK5x4c1): «Lo que dicen los números» y «Plan para seguir mejorando». Elige temas, ganchos y títulos hacia lo que ahí funciona.
+
+Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact/KPowv2oVb2F8aS9ANcqmTJ): una fila por guion en la tabla de Enty Sports (los largos, en «Videos largos»), con el mismo formato de las filas que ya hay (los que aún no tienen hora van como «Sin horario») y el texto en español de cada Short al final de «Textos completos de los Shorts». No reescribas lo que ya está. Si el conector no está disponible, trabaja solo con el repositorio y dilo en el resumen: la actualización diaria de las 11:23 PM lo registra desde aquí.
+
 ## Pasos de la tarea diaria
 
 1. Lee `data/sports/historial.json` y los nombres de `guiones-sports/` para no repetir datos, atletas ni deportes seguidos.
