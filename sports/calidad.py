@@ -85,7 +85,9 @@ def main() -> None:
     if a.matriz:
         trabajos += _matriz(base)
     rutas = [Path(x) for x in a.guiones]
-    if a.cola:
+    if a.cola and config.ESTILO == "ilustrado":
+        print("Los Shorts salen en 2D ilustrado: la cola de Shorts no se revisa en 3D.")
+    elif a.cola:
         from .guion import load_history
         hechos = {h["slug"] for h in load_history()}
         rutas += [p for p in sorted(config.GUIONES.glob("*.json"))

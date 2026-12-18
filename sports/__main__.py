@@ -38,7 +38,7 @@ def produce(g: dict, work, final) -> dict:
     total = sum(durs)
     print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)
     silent = work / "video_mudo.mp4"
-    if os.getenv("SPORTS_ESTILO", "") == "ilustrado":   # 2D ilustrado: cada escena dibuja lo que dice la voz
+    if config.ESTILO == "ilustrado":   # 2D ilustrado: cada escena dibuja lo que dice la voz
         from . import ilustrado
         ilustrado.render_video(g, durs, silent)
         en_3d = [False] * len(durs)
@@ -73,7 +73,7 @@ def produce(g: dict, work, final) -> dict:
     _run(["-i", str(mixes["en"]), "-t", f"{total:.3f}", "-c:a", "libmp3lame", "-b:a", "256k", str(audio_en)])
     # Versión en inglés completa (video + voz EN), útil para Facebook/Instagram en inglés o para revisar
     video_en = final / f"{g['slug']}_en.mp4"
-    if os.getenv("SPORTS_ESTILO", "") == "ilustrado":   # los subtítulos van dibujados: la versión EN lleva los suyos
+    if config.ESTILO == "ilustrado":   # los subtítulos van dibujados: la versión EN lleva los suyos
         from . import ilustrado
         silent_en = work / "video_mudo_en.mp4"
         ilustrado.render_video(g, durs, silent_en, idioma="en")

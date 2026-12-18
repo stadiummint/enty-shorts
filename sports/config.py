@@ -43,4 +43,7 @@ MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "7"))  # 7 Shorts al día (7:00,
 # GitHub. Por eso se producen en dos tandas (4:20 y 7:30 am, Ciudad de México): 4 y luego 3.
 MAX_CORRIDA = int(os.getenv("SPORTS_MAX_CORRIDA", "4"))
 # Crédito que pide la licencia CC-BY 4.0 del personaje 3D (Blender Studio); va al final de cada descripción.
+# Estilo de los Shorts: "ilustrado" = 2D ilustrado (desde el 19 dic, pedido de SM); "" = 3D con físicas
+ESTILO = os.getenv("SPORTS_ESTILO", "ilustrado")
+
 CREDITO_3D = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"
