@@ -283,6 +283,53 @@ def tirar_canasta(p: Personaje, f0: int, fps: int, pos, mira=0.0):
     return suelta
 
 
+def _entre(claves: list, t: float) -> dict:
+    """Pose en el instante t a partir de poses clave [(segundo, pose)], pasando suave de una a otra."""
+    if t <= claves[0][0]:
+        return dict(claves[0][1])
+    for (t0, a), (t1, b) in zip(claves, claves[1:]):
+        if t <= t1:
+            k = (t - t0) / (t1 - t0)
+            k = k * k * (3 - 2 * k)
+            return {n: a.get(n, 0.0) + (b.get(n, 0.0) - a.get(n, 0.0)) * k for n in set(a) | set(b)}
+    return dict(claves[-1][1])
+
+
+def rematar(p: Personaje, f0: int, fps: int, pos, mira=0.0) -> int:
+    """Remate de voleibol: se agacha con los brazos atrás, salta, arma el brazo derecho detrás de la cabeza y,
+    en lo más alto del salto, le pega al balón hacia abajo. Cae amortiguando con las rodillas. El salto es una
+    parábola real (0.80 s en el aire, unos 80 cm de salto: la mano pasa bien por encima de la red). Regresa el cuadro del golpe (el mismo de `T.f_remate`)."""
+    aire, agacha = 0.80, 0.30
+    golpe = f0 + int((agacha + aire / 2) * fps)
+    claves = [
+        (0.00, dict(codo_l=10, codo_r=10)),
+        (agacha, dict(rodilla_l=60, rodilla_r=60, pierna_l=32, pierna_r=32, brazo_l=-45, brazo_r=-45, codo_l=15,
+                      codo_r=15, inclina=14)),
+        (0.56, dict(rodilla_l=14, rodilla_r=30, pierna_l=4, pierna_r=-8, brazo_l=150, brazo_r=172, codo_l=10,
+                    codo_r=100, inclina=-12, tobillo_l=-30, tobillo_r=-30, cabeza=-18)),
+        (agacha + aire / 2, dict(rodilla_l=12, rodilla_r=18, pierna_l=6, pierna_r=-4, brazo_l=70, brazo_r=152,
+                                 codo_l=30, codo_r=4, inclina=6, tobillo_l=-30, tobillo_r=-30, cabeza=-8)),
+        (0.86, dict(rodilla_l=10, rodilla_r=10, pierna_l=8, pierna_r=8, brazo_l=15, brazo_r=35, codo_l=25, codo_r=20,
+                    inclina=14, tobillo_l=-25, tobillo_r=-25)),
+        (agacha + aire, dict(rodilla_l=20, rodilla_r=20, pierna_l=10, pierna_r=10, brazo_l=15, brazo_r=20, codo_l=25,
+                             codo_r=25, inclina=10)),
+        (agacha + aire + 0.16, dict(rodilla_l=48, rodilla_r=48, pierna_l=24, pierna_r=24, brazo_l=25, brazo_r=25,
+                                    codo_l=30, codo_r=30, inclina=12)),
+        (agacha + aire + 0.42, dict(rodilla_l=4, rodilla_r=4, codo_l=10, codo_r=10)),
+    ]
+    for f in range(f0, f0 + int((agacha + aire + 0.45) * fps) + 1):
+        t = (f - f0) / fps
+        if t < agacha:
+            z = p.alto_cadera - 0.2 * p.s * (t / agacha) ** 2
+        elif t < agacha + aire:
+            u = t - agacha
+            z = p.alto_cadera - 0.2 * p.s * max(0.0, 1 - u / 0.08) + 0.5 * T.G * aire * u - 0.5 * T.G * u * u
+        else:
+            z = p.alto_cadera - 0.09 * p.s * math.sin(math.pi * min(1.0, (t - agacha - aire) / 0.42))
+        p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, **_entre(claves, t))
+    return golpe
+
+
 def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira):
     """Carrera corta hacia el balón y patada con la derecha. Regresa el cuadro del contacto."""
     f_llega, contacto = T.f_patada(fps, f0)
@@ -613,12 +660,20 @@ def raqueta(p: Personaje, lado="r"):
     return red
 
 
-def bate(p: Personaje, lado="r", golf=False):
+def bate(p: Personaje, lado="r", golf=False, hockey=False):
+    """Bate de béisbol, palo de golf (`golf`) o palo de hockey (`golf` y `hockey`: mango recto y hoja abajo)."""
     m = _mat("bate", (0.75, 0.55, 0.3) if not golf else (0.7, 0.72, 0.75), 0.4, 0.0 if not golf else 0.8)
+    if hockey:
+        m = _mat("palo_hockey", (0.12, 0.1, 0.1), 0.5)
     h = p.j[f"mano_{lado}"]
-    bpy.ops.mesh.primitive_cone_add(radius1=0.025 * p.s, radius2=0.05 * p.s if not golf else 0.012 * p.s,
+    bpy.ops.mesh.primitive_cone_add(radius1=0.025 * p.s, radius2=0.05 * p.s if not golf else (0.02 if hockey else 0.012) * p.s,
                                     depth=0.8 * p.s)
     b = bpy.context.object; b.data.materials.append(m); b.parent = h
     b.location = (0, 0, -0.4 * p.s)
+    if hockey:
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        hoja = bpy.context.object; hoja.data.materials.append(m); hoja.parent = h
+        hoja.scale = (0.2 * p.s, 0.035 * p.s, 0.07 * p.s)
+        hoja.location = (0.08 * p.s, 0, -0.79 * p.s)
     dulce = _vacio("punto_dulce", h, (0, 0, (-0.76 if golf else -0.62) * p.s))
     return dulce

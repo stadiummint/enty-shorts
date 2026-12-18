@@ -40,7 +40,7 @@ ORANGE = (1.0, 0.2, 0.03)
 RED = (0.75, 0.04, 0.04)
 
 BALON = T.BALON
-RADIO_BALON = {"tenis": 0.19, "beisbol": 0.19, "golf": 0.14}   # las pelotas chicas, de su tamaño (el resto 0.42-0.45)
+RADIO_BALON = {"tenis": 0.19, "beisbol": 0.19, "golf": 0.14, "hockey": 0.2}   # las chicas, de su tamaño (el resto 0.42-0.45)
 
 
 # ---------------------------------------------------------------- utilidades de Blender
@@ -359,6 +359,42 @@ def porteria(pos, ancho=7.0, alto=2.6):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(pos[0], pos[1] + 1.3, pos[2] + alto / 2))
     back = bpy.context.object; back.scale = (ancho, 0.1, alto); back.hide_render = True
     cuerpo(back, "PASSIVE", forma="BOX", rebote=0.1)
+
+
+def postes_americano(pos, ancho=5.0, travesano=3.0, alto=7.6):
+    """Postes de gol de campo: un pie, el travesaño y dos postes altos. El balón pasa entre ellos, sin red."""
+    m = material("postes_americano", (0.93, 0.93, 0.96), 0.3)
+    piezas = [((pos[0], pos[1], travesano / 2), travesano, (0, 0, 0), 0.13),
+              ((pos[0], pos[1], travesano), ancho, (0, math.radians(90), 0), 0.11)]
+    piezas += [((pos[0] + x, pos[1], (travesano + alto) / 2), alto - travesano, (0, 0, 0), 0.1) for x in (-ancho / 2, ancho / 2)]
+    for loc, largo, rot, radio in piezas:
+        bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=largo, location=loc, rotation=rot)
+        bpy.context.object.data.materials.append(m)
+
+
+def red_voleibol(x: float, y0: float, y1: float, abajo=2.8, arriba=5.0, sesgo=0.9):
+    """Red de voleibol casi de perfil: se aleja de la cámara a lo largo de y, un poco sesgada (la punta de cerca
+    más a la izquierda) para que se vea la malla y no solo dos postes. Banda blanca arriba y un poste en cada
+    punta. El jugador remata desde la izquierda hacia la derecha."""
+    poste = material("poste_voleibol", (0.2, 0.25, 0.4), 0.4)
+    puntas = ((x - sesgo, y0), (x + sesgo, y1))
+    for px, py in puntas:
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.09, depth=arriba + 0.15, location=(px, py, (arriba + 0.15) / 2))
+        bpy.context.object.data.materials.append(poste)
+    largo = math.hypot(2 * sesgo, y1 - y0)
+    giro = math.atan2(y1 - y0, 2 * sesgo)
+    centro = (x, (y0 + y1) / 2)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(*centro, (abajo + arriba) / 2), rotation=(math.radians(90), 0, giro))
+    r = bpy.context.object
+    r.scale = (largo, arriba - abajo, 1)
+    r.data.materials.append(material("red_voleibol", (1, 1, 1), 0.9))
+    sub = r.modifiers.new("sub", "SUBSURF"); sub.subdivision_type = "SIMPLE"
+    sub.levels = sub.render_levels = 4
+    w = r.modifiers.new("red", "WIREFRAME"); w.thickness = 0.03
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(*centro, arriba), rotation=(0, 0, giro))
+    banda = bpy.context.object
+    banda.scale = (largo, 0.05, 0.16)
+    banda.data.materials.append(material("banda_voleibol", (0.96, 0.96, 0.96), 0.6))
 
 
 # ---------------------------------------------------------------- escenario
@@ -759,7 +795,7 @@ def _caja(o) -> tuple:
 
 # ---------------------------------------------------------------- acciones según el visual
 
-def tiro(obj, forma, desde, hasta, f0: int, vuelo: float, fps: int, rebote=0.9) -> int:
+def tiro(obj, forma, desde, hasta, f0: int, vuelo: float, fps: int, rebote=0.9, giro0=(0.0, 0.0, 0.0)) -> int:
     """Tiro parabólico real: el balón sale de `desde` en el cuadro f0 y llega a `hasta` tras `vuelo` segundos con
     la gravedad del mundo; ahí lo toma la física (con la velocidad que traía). Regresa el cuadro de llegada."""
     rb = cuerpo(obj, masa=0.6, rebote=rebote, forma=forma)
@@ -770,7 +806,7 @@ def tiro(obj, forma, desde, hasta, f0: int, vuelo: float, fps: int, rebote=0.9) 
     for f in range(f0, f1 + 1):
         k = (f - f0) / n
         obj.location = T.balistica(desde, hasta, (f - f0) / fps, n / fps)
-        obj.rotation_euler = (k * 9, k * 4, 0)
+        obj.rotation_euler = (giro0[0] + k * 9, giro0[1] + k * 4, giro0[2])
         obj.keyframe_insert("location", frame=f)
         obj.keyframe_insert("rotation_euler", frame=f)
     rb.kinematic = False
@@ -1066,16 +1102,19 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         sc.frame_set(1)
         llega = tiro(o, fo, mano, (x0, 2.6, 5.75), suelta, T.VUELO_CANASTA, fps)
         return [(suelta, (0, 0, 0)), (llega, (0, 0.5, 1.0)), (llega + int(0.9 * fps), (0, 0.2, 0.2))]
-    if tipo in ("tenis", "beisbol", "golf"):
+    if tipo in ("tenis", "beisbol", "golf", "hockey"):
         # la pelota viaja a lo largo de x. Tenis y béisbol: de perfil a la cámara, mirando hacia donde viene.
         # Golf: de frente a la cámara, con la línea de tiro hacia la derecha (como se para un golfista).
+        # Hockey: el mismo swing bajo del golf pero de perfil, así el disco sale hacia la portería del fondo.
         frente = Vector((1, 0, 0))
+        bajo = tipo in ("golf", "hockey")
         rumbo = 0.0 if tipo == "golf" else math.pi / 2
-        p = P.Personaje("jugador", (x0 - 0.9, 0.9 if tipo == "golf" else 0.2, 0), 2.3, equipo=2, seed=11, mira=rumbo)
-        dulce = P.raqueta(p) if tipo == "tenis" else P.bate(p, golf=tipo == "golf")
+        sitio = (x0 - 0.9, 0.9, 0) if tipo == "golf" else (x0 - 1.1, -0.9, 0) if tipo == "hockey" else (x0 - 0.9, 0.2, 0)
+        p = P.Personaje("jugador", sitio, 2.3, equipo=2, seed=11, mira=rumbo)
+        dulce = P.raqueta(p) if tipo == "tenis" else P.bate(p, golf=bajo, hockey=tipo == "hockey")
         ini, golpe = T.f_swing(fps, f0)
         P.parado(p, f0, ini, fps, mira=rumbo)
-        P.batear(p, ini, fps, (x0 - 0.9, 0.9 if tipo == "golf" else 0.2), rumbo, golf=tipo == "golf")
+        P.batear(p, ini, fps, sitio[:2], rumbo, golf=bajo)
         P.parado(p, golpe + int(0.9 * fps), frames, fps, mira=0.0, animo=0.7)
         sc.frame_set(golpe)
         bpy.context.view_layer.update()
@@ -1083,6 +1122,13 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         sc.frame_set(1)
         radio = RADIO_BALON[tipo]
         o, fo = balon(deporte, (0, 0, 0), radio)
+        if tipo == "hockey":                                  # el disco espera en el hielo y sale raso a la red
+            punto.z = radio * 0.3
+            o.location = punto
+            o.keyframe_insert("location", frame=1)
+            porteria((punto.x + 0.3, 4.6, 0), ancho=4.4, alto=2.8)
+            llega = tiro(o, fo, tuple(punto), (punto.x + 0.9, 4.5, 0.9), golpe, T.VUELO_DISCO, fps, rebote=0.05)
+            return [(golpe, (0, 0, 0)), (llega, (0.3, 0.8, 0.0)), (llega + int(1.0 * fps), (0, 0, 0))]
         if tipo == "golf":
             punto.z = radio
             o.location = punto
@@ -1099,13 +1145,52 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
             bandera_hoyo((x0 + 3.6, 3.2, 0))
         tiro(o, fo, tuple(punto), (destino.x, destino.y, radio + 0.4), golpe, 0.85, fps, rebote=0.7)
         return [(golpe, (0, 0, 0)), (golpe + int(0.5 * fps), (0.9, 0, 0.5)), (golpe + int(1.3 * fps), (0, 0, 0))]
-    # fútbol, americano, hockey, voleibol y general: tiro a gol
-    porteria((x0, 4.6, 0))
+    if tipo == "voleibol":
+        # remate de perfil: el balón le llega en globo, salta, le pega arriba de la red y cae del otro lado
+        sitio = (x0 - 1.5, 0.4)
+        red_voleibol(x0 + 0.45, -1.6, 3.4)
+        p = P.Personaje("rematador", (*sitio, 0), 2.3, equipo=0, seed=4, mira=math.pi / 2)
+        ini, golpe = T.f_remate(fps, f0)
+        P.parado(p, f0, ini, fps, mira=math.pi / 2)
+        P.rematar(p, ini, fps, sitio, mira=math.pi / 2)
+        P.parado(p, ini + int(1.66 * fps), frames, fps, mira=0.0, animo=1.0)
+        sc.frame_set(golpe)
+        bpy.context.view_layer.update()
+        punto = p.j["mano_r"].matrix_world.translation + Vector((0.42, 0, 0.12))   # el balón, pegado a la mano
+        sc.frame_set(1)
+        o, fo = balon(deporte, tuple(punto), 0.42)
+        rb = cuerpo(o, masa=0.6, rebote=0.7, forma=fo)
+        rb.kinematic = True
+        viene = min(golpe - 1, int(0.7 * fps))
+        desde = punto + Vector((-4.3, 0.2, -1.0))   # le llega desde fuera de cuadro, como un pase
+        for f in range(golpe - viene, golpe + 1):               # la colocación: sube y baja con la gravedad
+            o.location = T.balistica(tuple(desde), tuple(punto), (f - (golpe - viene)) / fps, viene / fps)
+            o.keyframe_insert("location", frame=f)
+        cae = golpe + max(2, int(round(T.VUELO_REMATE * fps)))
+        for f in range(golpe, cae + 1):                         # el remate: rápido y hacia abajo
+            o.location = T.balistica(tuple(punto), (x0 + 4.0, 0.9, 0.45), (f - golpe) / fps, (cae - golpe) / fps)
+            o.keyframe_insert("location", frame=f)
+        rb.keyframe_insert("kinematic", frame=cae)
+        rb.kinematic = False
+        rb.keyframe_insert("kinematic", frame=cae + 1)           # desde el piso sigue la física (rebota)
+        return [(golpe, (0, 0, 1.0)), (cae, (1.3, 0, -0.4)), (cae + int(1.0 * fps), (0, 0, 0))]
+    # fútbol, americano y general: patada (a gol o, en americano, entre los postes)
     sale, pelota = (x0 - 1.9, -3.4, 0), (x0 - 0.3, -0.4, 0.42)
+    if tipo == "americano":
+        postes_americano((x0 + 0.4, 6.2, 0))
+    else:
+        porteria((x0, 4.6, 0))
     p = P.Personaje("pateador", sale, 2.3, equipo=0, seed=4)
     o, fo = balon(deporte, pelota, 0.42)
     contacto = P.patear(p, f0, fps, sale, (pelota[0], pelota[1], 0), 0.0)
     P.parado(p, contacto + int(0.8 * fps), frames, fps, animo=1.0, mira=0.0)
+    if tipo == "americano":   # gol de campo: el balón espera parado, sube girando de punta a punta y pasa los postes
+        o.rotation_mode = "YXZ"
+        parado = (0.0, math.radians(82), 0.0)
+        o.rotation_euler = parado
+        o.keyframe_insert("rotation_euler", frame=1)
+        pasa = tiro(o, fo, pelota, (x0 + 0.7, 6.2, 5.0), contacto, T.VUELO_GOL_CAMPO, fps, rebote=0.5, giro0=parado)
+        return [(contacto, (0, 0, 0)), (pasa, (0.3, 0.8, 1.4)), (pasa + int(1.0 * fps), (0, 0, 0.4))]
     gol = tiro(o, fo, pelota, (x0 + 1.5, 4.4, 1.9), contacto, T.VUELO_GOL, fps, rebote=0.6)
     return [(contacto, (0, 0, 0)), (gol, (0.5, 0.6, 0.0)), (gol + int(1.0 * fps), (0, 0, 0))]
 
@@ -1182,11 +1267,13 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
     tipo = v.get("tipo", "icono")
     obj = v.get("objeto") or v.get("icono") or "balon"
     ancho_dep = ANCHO_DEPORTE.get(deporte, ANCHO_DEPORTE.get(BALON.get(deporte, ""), 3.0))
-    con_aro = BALON.get(deporte) == "basquet" and tipo in ("numero", "marcador", "icono") and obj not in ("trofeo", "medalla")
+    # básquet, voleibol y americano juegan arriba (el aro, la red, los postes): los textos suben para dejarles el centro
+    con_aro = (BALON.get(deporte) in ("basquet", "voleibol", "americano") and tipo in ("numero", "marcador", "icono")
+               and obj not in ("trofeo", "medalla"))
     # En vertical los textos suben por encima del tablero. En horizontal sobra ancho y falta alto: los textos van
     # a un lado de la canasta (o a los dos, en el marcador) y así la cámara puede quedarse cerca del jugador.
     lateral = con_aro and not VERTICAL
-    SUBE_TEXTO, FONDO_TEXTO = (1.8, 2.0) if con_aro and VERTICAL else (0.0, 0.6)
+    SUBE_TEXTO, FONDO_TEXTO = (2.5 if BALON.get(deporte) == "voleibol" else 1.8, 2.0) if con_aro and VERTICAL else (0.0, 0.6)
     nado = deporte == "natacion" and T.es_travelling(v, deporte)
     if nado and VERTICAL:   # los nadadores van acostados: las cifras bajan para quedar cerca de ellos
         SUBE_TEXTO, FONDO_TEXTO = -1.3, 0.6

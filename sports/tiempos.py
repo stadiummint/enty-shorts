@@ -94,13 +94,24 @@ def f_patada(fps: int, f0: int = 1) -> tuple[int, int]:
 def f_canasta(fps: int, f0: int = 1) -> tuple[int, int]:
     """(empieza el tiro, suelta el balón)."""
     ini = f0 + int(0.3 * fps)
-    return ini, ini + int(0.62 * fps)
+    return ini, ini + int(0.70 * fps)
 
 
 def f_swing(fps: int, f0: int = 1) -> tuple[int, int]:
     """(empieza el swing, golpe)."""
     ini = f0 + int(0.4 * fps)
     return ini, ini + int(0.55 * fps)
+
+
+VUELO_REMATE = 0.38      # remate de voleibol: del golpe al piso del otro lado
+VUELO_DISCO = 0.30       # disparo de hockey: del golpe a la red
+VUELO_GOL_CAMPO = 0.85   # patada de fútbol americano: del pie a los postes
+
+
+def f_remate(fps: int, f0: int = 1) -> tuple[int, int]:
+    """(empieza a agacharse, le pega al balón en lo más alto del salto)."""
+    ini = f0 + int(0.35 * fps)
+    return ini, ini + int(0.70 * fps)
 
 
 PASO_LINEA = (2.0, 2.8)   # separación entre pilares de la línea del tiempo (vertical, horizontal)
@@ -129,7 +140,15 @@ def _jugada(deporte: str, fps: int) -> list[tuple[str, float, float]]:
         return [("red", suelta + VUELO_CANASTA, 0.5), ("publico", suelta + VUELO_CANASTA + 0.1, 0.22)]
     if tipo in ("tenis", "beisbol", "golf"):
         return [("toc", f_swing(fps)[1] / fps, 0.55)]
+    if tipo == "hockey":       # golpe del palo, el disco entra a la red
+        g = f_swing(fps)[1] / fps
+        return [("toc", g, 0.55), ("red", g + VUELO_DISCO, 0.4), ("publico", g + VUELO_DISCO + 0.1, 0.22)]
+    if tipo == "voleibol":     # remate: suena la mano en el balón y el público cuando cae del otro lado
+        g = f_remate(fps)[1] / fps
+        return [("patada", g, 0.6), ("publico", g + VUELO_REMATE + 0.15, 0.22)]
     contacto = f_patada(fps)[1] / fps
+    if tipo == "americano":    # gol de campo: no hay red, el balón pasa entre los postes
+        return [("patada", contacto, 0.6), ("publico", contacto + VUELO_GOL_CAMPO, 0.22)]
     return [("patada", contacto, 0.6), ("red", contacto + VUELO_GOL, 0.4), ("publico", contacto + VUELO_GOL + 0.1, 0.22)]
 
 
