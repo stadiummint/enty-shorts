@@ -1887,6 +1887,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
+    if not revisar:
+        doblar_con_actores(deporte, frames)
     if revisar:   # control de calidad: no renderiza, mide cuadro por cuadro (ver sports/calidad3d.py)
         from sports import calidad3d
         r = calidad3d.guardar(calidad3d.revisar(frames), salida / "calidad.json")
@@ -1899,6 +1901,26 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
         if quiero is None or f in quiero:
             sc.render.filepath = str(salida / f"{f:05d}.png")
             bpy.ops.render.render(write_still=True)
+
+
+def doblar_con_actores(deporte: str, frames: int) -> None:
+    """En los deportes de ENTY_ACTOR_JUGADAS («futbol,basquet» o «todos»), cada muñeco lo actúa el personaje
+    profesional con la ropa de su equipo. Si el actor no está (Blender viejo, sin internet), se ven los muñecos."""
+    pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")
+    if not pedidos or (pedidos != "todos" and deporte not in pedidos.split(",")):
+        return
+    from sports import actor3d
+    import sports.personaje3d as P
+    nombre = os.getenv("ENTY_ACTOR", "rain")
+    if not P.PERSONAJES or not actor3d.disponible(nombre):
+        return
+    for i, p in enumerate(P.PERSONAJES):
+        act = actor3d.Actor(nombre, (0, 0, 0), 1.65)
+        playera, short = P.EQUIPOS[p.equipo % len(P.EQUIPOS)]
+        act.ropa(playera, short)
+        act.quitar_bufanda()
+        act.doblar(p, frames, "sonrisa")
+        print(f"   actor {nombre} dobla a {p.raiz.name}", flush=True)
 
 
 def cara_de_asombro(p) -> None:

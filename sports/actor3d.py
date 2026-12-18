@@ -8,11 +8,10 @@ from __future__ import annotations
 
 import math
 import os
-import urllib.request
 from pathlib import Path
 
 import bpy
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
 CREDITO = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"  # igual que config.CREDITO_3D
 ACTORES = {
@@ -31,9 +30,11 @@ def descargar(nombre: str = "rain") -> Path | None:
     try:
         CACHE.mkdir(parents=True, exist_ok=True)
         tmp = destino.with_suffix(".tmp")
-        import socket
-        socket.setdefaulttimeout(120)
-        urllib.request.urlretrieve(a["url"], tmp)
+        # con curl: el servidor de Blender Studio rechaza al cliente de Python (403)
+        import subprocess
+        subprocess.run(["curl", "-sSfL", "--retry", "3", "--max-time", "600", "-o", str(tmp), a["url"]], check=True)
+        if tmp.stat().st_size < 1_000_000:
+            raise RuntimeError("archivo incompleto")
         tmp.rename(destino)
         return destino
     except Exception as exc:  # noqa: BLE001
@@ -62,8 +63,9 @@ class Actor:
         self.pb = self.rig.pose.bones
         self.mallas = [o for o in col.all_objects if o.type == "MESH"]
         props = self.pb["Properties_IKFK"]
-        for k in ("ik_arm_left", "ik_arm_right"):
-            props[k] = 0.0          # brazos en FK: se apuntan hueso por hueso
+        for k in list(props.keys()):
+            if k.startswith("ik_") and isinstance(props[k], (int, float)):
+                props[k] = 0.0      # brazos, piernas y espalda en FK: se apuntan hueso por hueso
         self._upd()
 
     def _upd(self):
@@ -130,6 +132,100 @@ class Actor:
             self.pb[f"ACT-Lips_Corner.{s}"].location = (0, comisura, 0)
             self.pb[f"MSTR-Eyebrow.{s}"].location = (0, 0, ceja)
         self._upd()
+
+    # ------------------------------------------------------------ doblaje de un muñeco animado
+    # Cada hueso del actor copia el giro (en el mundo) de la articulación equivalente del muñeco de
+    # sports/personaje3d.py. Así todas las jugadas ya hechas (y revisadas por el control de calidad) mueven al actor.
+    MAPA = [("FK-Spine", "torso"), ("FK-Head", "cabeza"),
+            ("FK-Upperarm.L", "hombro_l"), ("FK-Forearm.L", "codo_l"), ("FK-Hand.L", "mano_l"),
+            ("FK-Upperarm.R", "hombro_r"), ("FK-Forearm.R", "codo_r"), ("FK-Hand.R", "mano_r"),
+            ("FK-Thigh.L", "cadera_l"), ("FK-Shin.L", "rodilla_l"), ("FK-Foot.L", "tobillo_l"),
+            ("FK-Thigh.R", "cadera_r"), ("FK-Shin.R", "rodilla_r"), ("FK-Foot.R", "tobillo_r")]
+
+    NIVELES = [["FK-Spine", "FK-Thigh.L", "FK-Thigh.R"],
+               ["FK-Head", "FK-Upperarm.L", "FK-Upperarm.R", "FK-Shin.L", "FK-Shin.R"],
+               ["FK-Forearm.L", "FK-Forearm.R", "FK-Foot.L", "FK-Foot.R"],
+               ["FK-Hand.L", "FK-Hand.R"]]
+
+    def _reposo_muneco(self) -> dict:
+        """El actor en la pose de reposo del muñeco (brazos y piernas rectos hacia abajo, espalda y cabeza
+        derechas, pies al frente). Regresa el giro de cada hueso en el mundo, con el rig sin girar."""
+        self.rig.rotation_euler = (0, 0, 0)
+        self._upd()
+        abajo, arriba = Vector((0, 0, -10)), Vector((0, 0, 10))
+        for h in ("FK-Spine", "FK-RibCage", "FK-Chest", "FK-Neck", "FK-Head"):
+            if h in self.pb:
+                self.apuntar(h, self.mundo(h) + arriba)
+        for L, sx in (("L", 1), ("R", -1)):
+            for h in (f"FK-Upperarm.{L}", f"FK-Forearm.{L}", f"FK-Hand.{L}", f"FK-Thigh.{L}", f"FK-Shin.{L}"):
+                self.apuntar(h, self.mundo(h) + abajo + Vector((sx * 0.4 if "arm" in h or "Hand" in h else 0, 0, 0)))
+        return {h: (self.rig.matrix_world.to_3x3().normalized() @ self.pb[h].matrix.to_3x3().normalized()).to_quaternion()
+                for h, _ in self.MAPA}
+
+    def doblar(self, p, frames: int, cara: str = "sonrisa") -> None:
+        """El actor hace todo lo que hace el muñeco `p` (sports/personaje3d.Personaje) en los cuadros 1..frames.
+        El muñeco sigue en la escena (las físicas y el control de calidad lo usan) pero ya no se ve."""
+        sc = bpy.context.scene
+        sc.frame_set(1)
+        reposo = self._reposo_muneco()
+        # hacia dónde mira la cara, en las coordenadas del hueso de la cabeza (en reposo ve hacia -y)
+        reposo_frente = (self.pb["FK-Head"].matrix.to_3x3().normalized().inverted() @ Vector((0, -1, 0))).normalized()
+        piezas = {"torso": p.torso, "cabeza": p.cabeza, **p.j}
+        # el actor se escala para que sus piernas midan lo mismo que las del muñeco: los pies quedan en el piso
+        pierna = ((self.mundo("FK-Thigh.L") - self.mundo("FK-Shin.L")).length
+                  + (self.mundo("FK-Shin.L") - self.mundo("FK-Foot.L")).length)
+        self.s *= (p.muslo_l + p.pierna_l) / pierna
+        self.rig.scale = (self.s,) * 3
+        self.rig.location = (0, 0, 0)
+        self._upd()
+        cadera0 = (self.mundo("FK-Thigh.L") + self.mundo("FK-Thigh.R")) / 2   # con el rig en el origen y sin girar
+        self.cara(cara)
+        for o in p.raiz.children_recursive:
+            if o.type == "MESH":
+                o.hide_render = True
+        # los ojos miran a un blanco que el rig deja fijo en el mundo: si la cabeza se mueve, las pupilas se
+        # voltean hacia atrás (ojos en blanco). El blanco se lleva frente a la cara en cada cuadro.
+        mira = self.pb.get("TGT-Eyes")
+        if mira is not None:
+            for k in mira.constraints:
+                k.mute = True
+        import time
+        t0 = time.time()
+        # mientras se calcula, las mallas del actor no se evalúan (solo los huesos): mucho más rápido
+        escondidas = [(o, o.hide_viewport) for o in self.mallas]
+        for o, _ in escondidas:
+            o.hide_viewport = True
+        for f in range(1, frames + 1):
+            sc.frame_set(f)
+            giro_raiz = p.raiz.matrix_world.to_3x3().normalized()
+            cadera = (piezas["cadera_l"].matrix_world.translation + piezas["cadera_r"].matrix_world.translation) / 2
+            self.rig.rotation_mode = "QUATERNION"
+            self.rig.rotation_quaternion = giro_raiz.to_quaternion()
+            self.rig.location = cadera - giro_raiz @ cadera0
+            self.rig.keyframe_insert("location", frame=f)
+            self.rig.keyframe_insert("rotation_quaternion", frame=f)
+            self._upd()
+            inv = self.rig.matrix_world.to_3x3().normalized().inverted()
+            for nivel in self.NIVELES:      # un nivel a la vez: cada hueso necesita a su papá ya acomodado
+                for h in nivel:
+                    b = self.pb[h]
+                    quiero = piezas[dict(self.MAPA)[h]].matrix_world.to_3x3().normalized().to_quaternion() @ reposo[h]
+                    b.rotation_mode = "QUATERNION"
+                    m = b.matrix.copy()
+                    nueva = (inv @ quiero.to_matrix()).to_4x4()
+                    nueva.translation = m.translation
+                    b.matrix = nueva
+                    b.keyframe_insert("rotation_quaternion", frame=f)
+                self._upd()
+            if mira is not None:
+                cab = self.pb["FK-Head"]
+                frente = cab.matrix.to_3x3().normalized() @ reposo_frente
+                mira.matrix = Matrix.Translation(cab.head + frente * 1.2)
+                mira.keyframe_insert("location", frame=f)
+        for o, antes in escondidas:
+            o.hide_viewport = antes
+        self._upd()
+        print(f"   doblaje de {frames} cuadros: {time.time() - t0:.0f} s", flush=True)
 
     def quitar_bufanda(self) -> None:
         # La bufanda la esconde un driver del rig: hay que apagar la propiedad, no solo el objeto.

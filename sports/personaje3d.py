@@ -88,6 +88,7 @@ CABEZA = 1.16
 PANTALON_LARGO = ("golf", "beisbol", "hockey")
 CALZADO_OSCURO = ("futbol", "general", "beisbol", "americano", "hockey")
 CREADOS: list = []   # (nombre, raíz, escala, nada) de cada personaje: el control de calidad los revisa
+PERSONAJES: list = []   # los muñecos mismos: el actor profesional (sports/actor3d.py) los dobla al final
 ROPA = "general"   # deporte de la escena: decide calzado, medias y traje (lo fija `vestir` antes de crear personajes)
 
 
@@ -222,6 +223,8 @@ class Personaje:
                 v.co = Vector((v.co.x * 0.058 * s, v.co.y * 0.1 * s, v.co.z * (0.048 if v.co.z > 0 else 0.034) * s))
         self.todos = [self.raiz, self.torso, self.cabeza, *self.j.values()]
         CREADOS.append((nombre, self.raiz, s, nado))
+        PERSONAJES.append(self)
+        self.equipo = equipo
 
     # ------------------------------------------------------------ pose
     def pose(self, f: int, **a):
