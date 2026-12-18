@@ -694,6 +694,8 @@ DESTELLO = 110           # opacidad máxima (0-255) del destello de la transici�
 
 USAR_3D = os.getenv("SPORTS_3D", "0") == "1"
 BLENDER_PY = os.getenv("ENTY_BLENDER_PYTHON", "python3.11")
+# La miniatura usa el actor profesional (sports/actor3d.py), que pide Blender 5.2; si no hay, sale con el muñeco.
+BLENDER_PY_PORTADA = os.getenv("ENTY_BLENDER_PYTHON_PORTADA") or BLENDER_PY
 FPS_3D = 30
 TROZO_3D = 45            # cuadros por pedazo de trabajo (se reparten entre muchas máquinas)
 
@@ -905,3 +907,31 @@ def render_video(guion: dict, durs: list[float], out: Path) -> list[bool]:
         raise RuntimeError("ffmpeg falló al armar el video")
     assert done == total_frames
     return en_3d
+
+
+# ---------- arte 3D de las miniaturas ----------
+
+def ruta_arte_portada(base: Path) -> Path:
+    """Dónde queda el arte 3D de la miniatura de un video (base = carpeta de prep del Short o del largo). Va junto
+    a los pedazos 3D para que suba y baje con ellos entre máquinas."""
+    return base / "3d" / "portada" / "trozos" / "portada3d.png"
+
+
+def render_arte_portada(deporte: str, horizontal: bool, out: Path) -> bool:
+    """Renderiza en Blender el arte de la miniatura (sin letras). Nunca tumba nada: si falla, la miniatura sale
+    con el diseño 2D de siempre."""
+    from .tiempos import BALON
+    dep = deporte if deporte in BALON and deporte != "general" else "futbol"
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        campo = _campo_png(dep, horizontal, out.parent / "campo_portada.png")
+        cmd = [BLENDER_PY_PORTADA, "-m", "sports.escena3d", "{}", "--deporte", dep, "--portada", "--salida", str(out),
+               "--muestras", os.getenv("SPORTS_PORTADA_MUESTRAS", "64"), "--campo", str(campo)]
+        if horizontal:
+            cmd.append("--horizontal")
+        subprocess.run(cmd, check=True, timeout=1500, stdout=subprocess.DEVNULL)
+        (out.parent / "campo_portada.png").unlink(missing_ok=True)
+        return out.exists()
+    except Exception as exc:  # noqa: BLE001
+        print(f"   (sin arte 3D de miniatura: {str(exc)[:200]})", flush=True)
+        return False

@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 
 from . import config as C
 from . import graficos as G
@@ -17,8 +17,89 @@ from . import graficos as G
 _SIN_EMOJI = re.compile(r"[^\u0000-\u24FF\u2C00-\uFFFF]|[\u2600-\u27BF\uFE0F]")
 
 
-def portada(titulo: str, deporte: str, out: Path) -> Path:
+def _lineas_que_caben(texto: str, base: int, ancho: int, maximo: int) -> tuple[list[str], int]:
+    """Parte el título en renglones sin cortar nunca palabras del final: si no cabe en `maximo` renglones,
+    baja el tamaño de letra hasta que quepa entero."""
+    size = base
+    while True:
+        lines = _lineas(texto, size, ancho, 99)
+        if len(lines) <= maximo or size <= 70:
+            return lines, size
+        size -= 8
+
+
+def _lineas(texto: str, base: int, ancho: int, maximo: int) -> list[str]:
+    lines, cur = [], ""
+    for w in texto.split():
+        test = f"{cur} {w}".strip()
+        if G.text_sprite(test, base, C.WHITE, 8).width <= ancho or not cur:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = w
+    return (lines + [cur])[:maximo]
+
+
+def _degradado(W: int, H: int, desde: float, hasta: float, alfa: int, vertical: bool = True) -> Image.Image:
+    """Sombra que va de `alfa` (en `desde`) a nada (en `hasta`), como fracción del alto (o del ancho)."""
+    largo = H if vertical else W
+    tira = Image.new("L", (1, largo) if vertical else (largo, 1))
+    for i in range(largo):
+        u = (i / largo - desde) / (hasta - desde)
+        tira.putpixel((0, i) if vertical else (i, 0), int(alfa * max(0.0, min(1.0, 1 - u)) ** 1.6))
+    capa = Image.new("RGBA", (W, H), (*C.NAVY, 0))
+    capa.putalpha(tira.resize((W, H)))
+    return capa
+
+
+def componer(arte: Image.Image, titulo: str, vertical: bool, numero: str | None = None) -> Image.Image:
+    """Miniatura de cine: el arte 3D de fondo con color más vivo, sombra donde van las letras, el título en
+    letras enormes con contorno (la última línea en amarillo) y la marca."""
+    W, H = (1080, 1920) if vertical else (1920, 1080)
+    im = arte.convert("RGB").resize((W, H), Image.LANCZOS)
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.15)).enhance(1.06).convert("RGBA")
+    texto = " ".join(_SIN_EMOJI.sub("", titulo).split()).upper()
+    if vertical:
+        im.alpha_composite(_degradado(W, H, 0.0, 0.42, 225))
+        im.alpha_composite(_degradado(W, H, 1.0, 0.86, 200))
+        lines, size = _lineas_que_caben(texto, 150, 960, 3)
+        y = 120
+        for li, line in enumerate(lines):
+            col = C.YELLOW if li == len(lines) - 1 and len(lines) > 1 else C.WHITE
+            sp = G.text_sprite(line, G._fit_size(line, size, 960), col, 10)
+            im.alpha_composite(sp, (int((W - sp.width) / 2), int(y)))
+            y += sp.height - 14
+        wm = G._wordmark()
+        G.paste_center(im, wm.resize((wm.width * 2 // 3, wm.height * 2 // 3)), W / 2, H - 140)
+    else:
+        im.alpha_composite(_degradado(W, H, 0.0, 0.62, 235, vertical=False))
+        wm = G._wordmark()
+        wm = wm.resize((wm.width // 2, wm.height // 2))
+        tope = H - wm.height - 50                      # las letras nunca pisan la marca
+        top = G.text_sprite(f"TOP {numero}", 130, C.TURQUOISE, 12) if numero else None
+        lines, size = _lineas_que_caben(texto, 160, 1050, 3)
+        sprites = [G.text_sprite(line, G._fit_size(line, size, 1050),
+                                 C.YELLOW if li == len(lines) - 1 and len(lines) > 1 else C.WHITE, 12)
+                   for li, line in enumerate(lines)]
+        alto = sum(sp.height - 16 for sp in sprites) + (top.height - 10 if top else 0)
+        y = max(40, min(100, (tope - alto) / 2))
+        for sp in sprites:
+            im.alpha_composite(sp, (60, int(y)))
+            y += sp.height - 16
+        if top:
+            im.alpha_composite(top, (60, int(y)))
+        im.alpha_composite(wm, (80, H - wm.height - 30))
+    return im.convert("RGB")
+
+
+def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> Path:
     W, H = 1080, 1920
+    if arte and arte.exists():
+        try:
+            componer(Image.open(arte), titulo, True).save(out, quality=92)
+            return out
+        except Exception as exc:  # noqa: BLE001 — si algo falla, sale la de siempre
+            print(f"   (miniatura 3D falló, va la 2D: {str(exc)[:160]})")
     dep = deporte if deporte in G.DEPORTES else "futbol"
     im = G.background(deporte or "futbol").crop((0, 0, W, H)).convert("RGBA")
     im.alpha_composite(Image.new("RGBA", (W, H), (*C.NAVY, 140)))
@@ -44,10 +125,11 @@ def portada(titulo: str, deporte: str, out: Path) -> Path:
     return out
 
 
-def poner(yt, video_id: str, titulo: str, deporte: str) -> bool:
+def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None) -> bool:
     from googleapiclient.http import MediaFileUpload
 
-    thumb = portada(titulo, deporte, Path("/tmp") / f"portada_{video_id}.jpg")
+    arte = G.ruta_arte_portada(C.OUT / "prep" / slug) if slug else None
+    thumb = portada(titulo, deporte, Path("/tmp") / f"portada_{video_id}.jpg", arte)
     try:
         yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
         print(f"   Miniatura puesta a {video_id}.")
@@ -80,13 +162,41 @@ def pendientes() -> None:
         sys.exit(1)
 
 
+def ya(slug: str) -> None:
+    """Hace el arte 3D y pone (o reemplaza) la miniatura de un Short ya subido, por su slug."""
+    from googleapiclient.discovery import build
+
+    from .publicar import _creds
+
+    path = C.HISTORY_FILE
+    hist = json.loads(path.read_text(encoding="utf-8"))
+    h = next(x for x in hist if x["slug"] == slug and x.get("youtube_id"))
+    gp = next(p for p in (C.ROOT / "guiones-sports").glob("*.json")
+              if json.loads(p.read_text(encoding="utf-8")).get("slug") == slug)
+    g = json.loads(gp.read_text(encoding="utf-8"))
+    dep = g.get("deporte") or "futbol"
+    G.render_arte_portada(dep, False, G.ruta_arte_portada(C.OUT / "prep" / slug))
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    if not poner(yt, h["youtube_id"], g.get("miniatura") or g["title_es"], dep, slug):
+        sys.exit(1)
+    h["miniatura_puesta"] = True
+    path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="sports.portada")
+    ap.add_argument("--ya", help="slug de un Short ya subido: le pone ahora la miniatura 3D")
     ap.add_argument("--muestra", action="store_true")
+    ap.add_argument("--arte", help="con --muestra: PNG del arte 3D")
+    ap.add_argument("--guion", help="con --muestra: guion a usar")
     a = ap.parse_args()
-    if a.muestra:
-        g = json.loads(sorted((C.ROOT / "guiones-sports").glob("*.json"))[0].read_text(encoding="utf-8"))
-        print(portada(g["title_es"], g.get("deporte", "futbol"), Path("/tmp/portada_short.jpg")))
+    if a.ya:
+        ya(a.ya)
+    elif a.muestra:
+        gp = Path(a.guion) if a.guion else sorted((C.ROOT / "guiones-sports").glob("*.json"))[0]
+        g = json.loads(gp.read_text(encoding="utf-8"))
+        print(portada(g["title_es"], g.get("deporte", "futbol"), Path("/tmp/portada_short.jpg"),
+                      Path(a.arte) if a.arte else None))
     else:
         pendientes()
 

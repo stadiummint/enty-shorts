@@ -72,6 +72,16 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
           ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - id: py313
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender 5.2 y actor de la miniatura
+        run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/enty-actores
+          key: enty-actores-rain-v1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -82,12 +92,18 @@ jobs:
           path: out-sports/prep
       - name: Escenas 3D de esta parte
         env:
-          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+          # Blender 5.2 en todas las escenas: así actúa el personaje profesional (Rain) en los deportes de
+          # ENTY_ACTOR_JUGADAS; en los demás sigue el muñeco. Se agregan deportes uno a la vez, con prueba.
+          ENTY_BLENDER_PYTHON: ${{ steps.py313.outputs.python-path }}
+          ENTY_BLENDER_PYTHON_PORTADA: ${{ steps.py313.outputs.python-path }}
+          ENTY_ACTOR_JUGADAS: futbol
         run: python -m sports.tresd --parte ${{ matrix.parte }} --de 20
       - uses: actions/upload-artifact@v4
         with:
           name: tresd-shorts-${{ matrix.parte }}
-          path: out-sports/prep/*/3d/*/trozos/*.mp4
+          path: |
+            out-sports/prep/*/3d/*/trozos/*.mp4
+            out-sports/prep/*/3d/*/trozos/*.png
           if-no-files-found: ignore
           retention-days: 2
 

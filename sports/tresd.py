@@ -14,10 +14,11 @@ def main() -> None:
     ap.add_argument("--parte", type=int, default=0)
     ap.add_argument("--de", type=int, default=1)
     a = ap.parse_args()
-    lista = []
+    lista, portadas = [], []
     for plan_p in sorted((config.OUT / "prep").glob("*/plan.json")):
         plan = json.loads(plan_p.read_text(encoding="utf-8"))
         g = load(config.ROOT / plan["guion"])
+        portadas.append((g["slug"], g.get("deporte", "futbol")))
         for idx, (sc, dur) in enumerate(zip(g["scenes"], plan["durs"])):
             lista.append({"carpeta": str(G.carpeta_3d(g["slug"], idx)), "visual": sc.get("visual", {}),
                           "deporte": sc.get("deporte", g.get("deporte", "general")), "idx": idx,
@@ -27,6 +28,11 @@ def main() -> None:
     for k, u in enumerate(mias, 1):
         ok = G.render_unidad(u)
         print(f"   {k}/{len(mias)} {u['carpeta']} {u['desde']}-{u['hasta']} {'✓' if ok else '✗'}", flush=True)
+    # el arte 3D de cada miniatura lo hacen las últimas máquinas (son las que reciben menos pedazos)
+    for j, (slug, deporte) in enumerate(portadas):
+        if (a.de - 1 - j) % a.de == a.parte:
+            ok = G.render_arte_portada(deporte, False, G.ruta_arte_portada(config.OUT / "prep" / slug))
+            print(f"   miniatura 3D de {slug} {'✓' if ok else '✗'}", flush=True)
 
 
 if __name__ == "__main__":

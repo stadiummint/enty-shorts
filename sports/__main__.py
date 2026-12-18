@@ -101,7 +101,7 @@ def main() -> None:
 
         from . import portada
         yt = build("youtube", "v3", credentials=publicar._creds(), cache_discovery=False)
-        if portada.poner(yt, vid, g["title_es"], g.get("deporte") or "futbol"):
+        if portada.poner(yt, vid, g.get("miniatura") or g["title_es"], g.get("deporte") or "futbol", g["slug"]):
             extra["miniatura_puesta"] = True
     except Exception as exc:  # noqa: BLE001 — la miniatura nunca debe tumbar la subida
         print(f"   (sin miniatura: {str(exc)[:200]})")

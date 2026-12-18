@@ -88,6 +88,8 @@ CABEZA = 1.16
 PANTALON_LARGO = ("golf", "beisbol", "hockey")
 CALZADO_OSCURO = ("futbol", "general", "beisbol", "americano", "hockey")
 CREADOS: list = []   # (nombre, raíz, escala, nada) de cada personaje: el control de calidad los revisa
+CON_ACTOR = False   # True si el actor profesional va a doblar a los muñecos (su cuello queda más abajo)
+PERSONAJES: list = []   # los muñecos mismos: el actor profesional (sports/actor3d.py) los dobla al final
 ROPA = "general"   # deporte de la escena: decide calzado, medias y traje (lo fija `vestir` antes de crear personajes)
 
 
@@ -222,6 +224,8 @@ class Personaje:
                 v.co = Vector((v.co.x * 0.058 * s, v.co.y * 0.1 * s, v.co.z * (0.048 if v.co.z > 0 else 0.034) * s))
         self.todos = [self.raiz, self.torso, self.cabeza, *self.j.values()]
         CREADOS.append((nombre, self.raiz, s, nado))
+        PERSONAJES.append(self)
+        self.equipo = equipo
 
     # ------------------------------------------------------------ pose
     def pose(self, f: int, **a):
@@ -1357,7 +1361,8 @@ def presentar(p: Personaje, f0: int, f1: int, fps: int, pos, radio: float = 0.42
     def centro(f: int) -> Vector:                     # el balón, en coordenadas del torso
         ofrece = suave((f - (f1 - int(1.3 * fps))) / (0.9 * fps))
         sube = 0.012 * s * math.sin(2 * math.pi * 0.35 * (f - f0) / fps)
-        return Vector((0.0, -(0.25 * s + radio) - 0.16 * s * ofrece, 0.32 * s + sube - 0.03 * s * ofrece))  # lo baja un poco: no tapa la cara
+        alto = 0.17 * s if CON_ACTOR else 0.32 * s     # el actor tiene el cuello más bajo: el balón no le tapa la cara
+        return Vector((0.0, -(0.25 * s + radio) - 0.16 * s * ofrece, alto + sube - 0.03 * s * ofrece))
 
     pr = pl = None
     for f in range(f0, f1 + 1):

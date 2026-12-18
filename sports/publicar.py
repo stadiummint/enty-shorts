@@ -22,9 +22,9 @@ def _creds():
 def texts(g: dict) -> dict:
     tags = " ".join(f"#{t}" for t in g.get("hashtags", []))
     desc_es = (f"{g['description_es']}\n\n🏆 Enty Sports: datos e historias curiosas del deporte, en español e inglés. "
-               f"¡Suscríbete para aprender algo nuevo cada día!\n\n#Shorts #DatosCuriosos #Deportes {tags}").strip()
+               f"¡Suscríbete para aprender algo nuevo cada día!\n\n#Shorts #DatosCuriosos #Deportes {tags}\n\n{config.CREDITO_3D}").strip()
     desc_en = (f"{g['description_en']}\n\n🏆 Enty Sports: fun sports facts and stories, in English and Spanish. "
-               f"Subscribe to learn something new every day!\n\n#Shorts #SportsFacts #DidYouKnow {tags}").strip()
+               f"Subscribe to learn something new every day!\n\n#Shorts #SportsFacts #DidYouKnow {tags}\n\n{config.CREDITO_3D}").strip()
     return {"title_es": g["title_es"][:95], "title_en": g["title_en"][:95], "description_es": desc_es,
             "description_en": desc_en}
 

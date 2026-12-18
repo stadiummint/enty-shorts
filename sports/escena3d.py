@@ -45,6 +45,18 @@ RADIO_BALON = {"tenis": 0.19, "beisbol": 0.19, "golf": 0.14, "hockey": 0.2}   # 
 
 # ---------------------------------------------------------------- utilidades de Blender
 
+def curvas(obj) -> list:
+    """Las curvas de animación de un objeto, en Blender 4.2 y en 5.x (que guarda las curvas por «slot»)."""
+    ad = obj.animation_data
+    if not ad or not ad.action:
+        return []
+    if hasattr(ad.action, "fcurves") and bpy.app.version < (5, 0, 0):
+        return list(ad.action.fcurves)
+    from bpy_extras import anim_utils
+    cb = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+    return list(cb.fcurves) if cb else []
+
+
 def limpiar() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -911,7 +923,7 @@ def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list
     for f, pos in ((1, pa), (frames, pb)):
         cam.location = pos
         cam.keyframe_insert("location", frame=f)
-    for fc in cam.animation_data.action.fcurves:
+    for fc in curvas(cam):
         for k in fc.keyframe_points:
             k.interpolation, k.easing = "SINE", "EASE_IN_OUT"
 
@@ -1048,7 +1060,7 @@ def travelling(deporte: str, frames: int, fps: int, meta: bool = False) -> None:
     for f in range(1, frames + 1):
         mundo.location = (-dist[f], 0, 0)
         mundo.keyframe_insert("location", frame=f)
-    for fc in mundo.animation_data.action.fcurves:
+    for fc in curvas(mundo):
         for k in fc.keyframe_points:
             k.interpolation = "LINEAR"
     f_para = frames + 1 if tm is None else min(frames + 1, int((tm + T.FRENADO_S) * fps) + 1)
@@ -1726,7 +1738,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         r = {"ancho": 2.6}
     elif T.presenta(v, deporte):
         # el protagonista enseña el balón de cerca, con las dos manos, y al final lo ofrece a la cámara
-        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
+        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45) * (0.75 if P.CON_ACTOR else 1.0)  # con el actor se ven las manos
         sitio = (0.0, -0.2)
         p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
         ruta = P.presentar(p, 1, frames, fps, sitio, rb, mira=0.0)
@@ -1861,6 +1873,9 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
                     noche=v.get("tipo") == "cierre")
     import sports.personaje3d as P
     P.vestir(dep_viaje if viaje else deporte)    # calzado, medias y traje del deporte; y quién es el protagonista
+    pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")
+    P.CON_ACTOR = bool(pedidos and (pedidos == "todos" or deporte in pedidos.split(","))
+                       and bpy.app.version >= (5, 2, 0))
     r = accion(v, deporte, frames, fps)
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
@@ -1875,6 +1890,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
+    if not revisar:
+        doblar_con_actores(deporte, [f for f in (cuadros or range(1, frames + 1)) if 1 <= f <= frames])
     if revisar:   # control de calidad: no renderiza, mide cuadro por cuadro (ver sports/calidad3d.py)
         from sports import calidad3d
         r = calidad3d.guardar(calidad3d.revisar(frames), salida / "calidad.json")
@@ -1887,6 +1904,209 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
         if quiero is None or f in quiero:
             sc.render.filepath = str(salida / f"{f:05d}.png")
             bpy.ops.render.render(write_still=True)
+
+
+def doblar_con_actores(deporte: str, frames: list) -> None:
+    """En los deportes de ENTY_ACTOR_JUGADAS («futbol,basquet» o «todos»), cada muñeco lo actúa el personaje
+    profesional con la ropa de su equipo. Si el actor no está (Blender viejo, sin internet), se ven los muñecos."""
+    pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")
+    if not pedidos or (pedidos != "todos" and deporte not in pedidos.split(",")):
+        return
+    from sports import actor3d
+    import sports.personaje3d as P
+    nombre = os.getenv("ENTY_ACTOR", "rain")
+    if not P.PERSONAJES or not actor3d.disponible(nombre):
+        return
+    mio = P.prota(deporte)["equipo"]
+    otros = 0
+    for i, p in enumerate(P.PERSONAJES):
+        act = actor3d.Actor(nombre, (0, 0, 0), 1.65)
+        playera, short = P.EQUIPOS[p.equipo % len(P.EQUIPOS)]
+        act.ropa(playera, short)
+        act.quitar_bufanda()
+        if p.equipo != mio or i > 0:     # el protagonista es siempre el mismo; los demás, otras personas
+            otros += 1
+            act.variar(otros)
+        act.doblar(p, frames, "sonrisa")
+        print(f"   actor {nombre} dobla a {p.raiz.name}", flush=True)
+
+
+def cara_de_asombro(p) -> None:
+    """Ojos grandes, cejas arriba y boca abierta en «O»: la cara que hace que alguien se detenga en una miniatura."""
+    s = p.s
+    nombre = p.raiz.name[:-5]
+    for sx in (1, -1):
+        ojo, pup, ceja = (bpy.data.objects[f"{nombre}_{k}{sx}"] for k in ("ojo", "pupila", "ceja"))
+        ojo.scale = (0.95, 0.5, 1.3)
+        pup.scale = (1.0, 0.5, 1.12)
+        pup.location.y -= 0.004 * s
+        brillo = bpy.data.objects.new(f"{nombre}_brillo{sx}", bpy.data.objects[f"{nombre}_pupila{sx}"].data.copy())
+        bpy.context.collection.objects.link(brillo)
+        brillo.data.materials.clear()
+        brillo.data.materials.append(material("brillo_ojo", (1, 1, 1), 0.2, emision=6.0))
+        brillo.parent = p.cabeza
+        brillo.location = pup.location + Vector((sx * 0.009 * s, -0.008 * s, 0.012 * s))
+        brillo.scale = (0.3, 0.3, 0.3)
+        ceja.location.z += 0.022 * s
+        ceja.rotation_euler = (0, math.radians(sx * 9), 0)
+    boca = bpy.data.objects[f"{nombre}_boca"]
+    boca.scale = (0.72, 0.42, 0.95)
+    boca.location.z -= 0.004 * s
+
+
+def portada(deporte: str, salida: Path, vertical: bool = True, muestras: int = 96, escala: int = 100,
+            campo_png: Path | None = None, revisar: bool = False) -> Path:
+    """Arte 3D de la miniatura (sin letras): el protagonista del deporte de cerca, con cara de asombro, enseñando
+    el balón (o con la medalla de oro en los deportes sin balón), contraluz de color y la tribuna desenfocada.
+    En vertical deja libre el tercio de arriba para el título; en horizontal, la mitad izquierda."""
+    global _TEX, VERTICAL
+    limpiar()
+    _TEX = _texturas()
+    _tribuna(deporte)
+    VERTICAL = vertical
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = muestras
+    sc.cycles.use_denoising = True
+    sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.cycles.max_bounces = 4
+    sc.render.resolution_x, sc.render.resolution_y = (1080, 1920) if vertical else (1920, 1080)
+    sc.render.resolution_percentage = escala
+    sc.render.image_settings.file_format = "PNG"
+    sc.view_settings.view_transform = os.getenv("PORTADA_VISTA", "Standard")
+    sc.view_settings.look = "AgX - Punchy" if sc.view_settings.view_transform == "AgX" else "None"
+    sc.view_settings.exposure = float(os.getenv('PORTADA_EXPO', '-1.1'))
+    cam = escenario(deporte, campo_png, vertical, idx=1)
+    import sports.personaje3d as P
+    P.vestir(deporte)
+    fps, fin = 30, 60
+    from sports import actor3d
+    if not revisar and os.getenv("ENTY_ACTOR", "rain") and actor3d.disponible(os.getenv("ENTY_ACTOR", "rain")):
+        print(f"   portada con actor: {os.getenv('ENTY_ACTOR', 'rain')}", flush=True)
+        cabeza = _portada_actor(deporte, os.getenv("ENTY_ACTOR", "rain"), fps)
+        return _portada_toma(cam, cabeza, vertical, salida, actor=True)
+    p = P.Personaje("estrella", (0, -0.2, 0), 2.3, mira=0.0, **P.prota())
+    if BALON.get(deporte) == "medalla":
+        r = math.radians
+        # puños de festejo a la altura de la cabeza (en vertical las manos no deben subir hasta el título)
+        p.pose(fin, pos=Vector((0, -0.2, p.alto_cadera)), inclina=-4, cabeza=-6, brazo_l=150, abre_l=30, codo_l=28,
+               brazo_r=150, abre_r=30, codo_r=28, pierna_l=2, pierna_r=2, abrep_l=-7, abrep_r=-7)
+        medalla_al_cuello(p, 0, 1, fps)
+        oro = bpy.data.materials["medalla_oro"].node_tree.nodes["Principled BSDF"]
+        oro.inputs["Base Color"].default_value = (1.0, 0.5, 0.02, 1)
+        oro.inputs["Roughness"].default_value = 0.3
+        oro.inputs["Emission Color"].default_value = (1.0, 0.45, 0.0, 1)
+        oro.inputs["Emission Strength"].default_value = 0.15
+        oro.inputs["Metallic"].default_value = 0.6
+    else:
+        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45) * (1.3 if deporte in RADIO_BALON else 0.85)
+        ruta = P.presentar(p, 1, fin, fps, (0, -0.2), rb, mira=0.0)
+        o, _ = balon(deporte, tuple(ruta[fin][0]), rb)
+        o.rotation_mode = "XYZ"
+        o.location, o.rotation_euler = ruta[fin]
+    cara_de_asombro(p)
+    if revisar:   # el mismo control de calidad que las escenas (brazos, balón y cuerpo que no se atraviesen)
+        from sports import calidad3d
+        salida.parent.mkdir(parents=True, exist_ok=True)
+        print(json.dumps(calidad3d.guardar(calidad3d.revisar(fin), salida.parent / "calidad.json"), ensure_ascii=False))
+        return salida
+    sc.frame_set(fin)
+    bpy.context.view_layer.update()
+    return _portada_toma(cam, p.cabeza.matrix_world.translation.copy(), vertical, salida)
+
+
+def _portada_actor(deporte: str, nombre: str, fps: int) -> Vector:
+    """El actor profesional (ver sports/actor3d.py) con la ropa del equipo: enseña el balón con las dos manos y
+    sonríe; en los deportes sin balón festeja con los puños arriba y la medalla de oro. Regresa dónde quedó la cabeza."""
+    from sports import actor3d
+    import sports.personaje3d as P
+    act = actor3d.Actor(nombre, (0, -0.2, 0), 2.3)
+    playera, short = P.EQUIPOS[P.prota(deporte)["equipo"] % len(P.EQUIPOS)]
+    act.ropa(playera, short)
+    act.quitar_bufanda()
+    s = act.s
+    pecho = act.mundo("FK-Chest")
+    if BALON.get(deporte) == "medalla":
+        for L, sx in (("L", 1), ("R", -1)):
+            hombro = act.mundo(f"FK-Upperarm.{L}")
+            act.brazo_ik(L, hombro + Vector((sx * 0.30 * s, -0.08 * s, 0.30 * s)), polo=(sx, 0.2, -0.3),
+                         dedos=hombro + Vector((sx * 0.42 * s, -0.12 * s, 0.55 * s)))
+        act.girar("FK-Head", -8, 0, 4)
+        act.cara("feliz")
+        medalla_actor(act, pecho, s)
+    else:
+        rb = {"tenis": 0.035, "beisbol": 0.037, "golf": 0.03, "hockey": 0.04}.get(BALON.get(deporte, ""), 0.11) * s * 1.25
+        rb = max(rb, 0.06 * s)                       # las pelotas chicas, un poco más grandes para que se lean
+        bola = Vector((0, pecho.y - 0.30 * s, pecho.z - 0.12 * s))
+        for L, sx in (("L", 1), ("R", -1)):
+            act.brazo_ik(L, bola + Vector((sx * (rb + 0.045 * s), 0.05 * s, -0.03 * s)), polo=(sx * 0.8, 0.2, -1),
+                         dedos=bola + Vector((sx * rb * 0.6, -0.06 * s, 0.02 * s)))
+        balon(deporte, tuple(bola), rb)
+        act.girar("FK-Head", -4, 0, 5)
+        act.cara("sonrisa")
+    return act.mundo("FK-Head")
+
+
+def medalla_actor(act, pecho: Vector, s: float) -> None:
+    """Medalla de oro con su listón, colgada del cuello del actor."""
+    cuello = act.mundo("FK-Neck")
+    centro = Vector((pecho.x, pecho.y - 0.16 * s, pecho.z - 0.16 * s))
+    oro = material("medalla_oro", (1.0, 0.55, 0.08), 0.22, 1.0)
+    liston = material("medalla_liston", (0.45, 0.0, 0.01), 0.55)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.075 * s, depth=0.014 * s, vertices=64, location=centro,
+                                        rotation=(math.radians(90), 0, 0))
+    disco = bpy.context.object
+    disco.data.materials.append(oro)
+    bisel = disco.modifiers.new("bisel", "BEVEL")
+    bisel.width, bisel.segments = 0.004 * s, 3
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.06 * s, minor_radius=0.006 * s,
+                                     location=(centro.x, centro.y - 0.008 * s, centro.z), rotation=(math.radians(90), 0, 0))
+    bpy.context.object.data.materials.append(oro)
+    for sx in (1, -1):   # dos tiras del listón, del aro de la medalla a los lados del cuello
+        arriba = Vector((cuello.x + sx * 0.075 * s, cuello.y - 0.06 * s, cuello.z - 0.02 * s))
+        abajo = Vector((centro.x + sx * 0.012 * s, centro.y + 0.004 * s, centro.z + 0.07 * s))
+        d = arriba - abajo
+        bpy.ops.mesh.primitive_cube_add(location=(abajo + arriba) / 2)
+        t = bpy.context.object
+        t.scale = (0.022 * s, 0.003 * s, d.length / 2)
+        t.rotation_mode = "QUATERNION"
+        t.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+        t.data.materials.append(liston)
+
+
+def _portada_toma(cam, cabeza: Vector, vertical: bool, salida: Path, actor: bool = False) -> Path:
+    sc = bpy.context.scene
+    if actor:   # el actor tiene piel y tela de verdad: luz de cine (AgX) y la cámara a la altura de la cara
+        sc.view_settings.view_transform, sc.view_settings.look = "AgX", "AgX - Punchy"
+        sc.view_settings.exposure = -0.3
+        if vertical:
+            cam.location, cam.data.lens = (0.45, -3.0, cabeza.z - 0.1), 42
+            mirar(cam, (0.0, 0.0, cabeza.z + 0.2))   # la cabeza baja a media altura: el título va arriba
+        else:
+            cam.location, cam.data.lens = (-0.75, -2.3, cabeza.z - 0.15), 35
+            mirar(cam, (-0.6, 0.0, cabeza.z - 0.12))
+    # cámara: de cerca, un poco desde abajo (heroico) y con el fondo muy desenfocado
+    elif vertical:
+        cam.location = (0.7, -4.6, cabeza.z - 0.5)
+        cam.data.lens = 40
+        mirar(cam, (0.0, 0.0, cabeza.z + 0.4))
+    else:
+        cam.location = (-1.8, -6.2, cabeza.z - 0.45)
+        cam.data.lens = 34
+        mirar(cam, (-1.4, 0.0, cabeza.z - 0.5))
+    if cam.animation_data:
+        cam.animation_data.action = None
+    cam.data.dof.aperture_fstop = 1.8 if actor else 1.6
+    bpy.data.objects["foco"].location = (0, -0.45 if actor else -0.55, cabeza.z)
+    # contraluz doble que recorta la silueta y luz suave en la cara
+    _luz((-2.6, 2.2, cabeza.z + 2.0), 2600, (0.25, 0.85, 1.0), tam=2.0, hacia=tuple(cabeza))
+    _luz((2.6, 2.2, cabeza.z + 2.0), 2600, (1.0, 0.55, 0.15), tam=2.0, hacia=tuple(cabeza))
+    _luz((0.8, -3.0, cabeza.z + 0.8), 300 if actor else 160, (1, 0.95, 0.88), tam=2.5, hacia=tuple(cabeza))
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    sc.render.filepath = str(salida)
+    bpy.ops.render.render(write_still=True)
+    return salida
 
 
 def main() -> None:
@@ -1903,7 +2123,12 @@ def main() -> None:
     ap.add_argument("--campo")
     ap.add_argument("--cuadros", help="solo estos cuadros: 1,30,60 o un rango 31-75")
     ap.add_argument("--revisar", action="store_true", help="control de calidad sin renderizar")
+    ap.add_argument("--portada", action="store_true", help="arte 3D de la miniatura en --salida (un PNG)")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else None)
+    if a.portada:
+        portada(a.deporte, Path(a.salida), not a.horizontal, a.muestras, a.escala, Path(a.campo) if a.campo else None,
+                a.revisar)
+        return
     render(json.loads(a.visual), a.deporte, a.segundos, Path(a.salida), a.idx, not a.horizontal, a.fps, a.muestras,
            Path(a.campo) if a.campo else None, a.escala,
            _lista(a.cuadros) if a.cuadros else None, a.revisar)
