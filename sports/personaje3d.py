@@ -12,6 +12,8 @@ import random
 import bpy
 from mathutils import Vector
 
+from sports import tiempos as T
+
 PIELES = [(0.93, 0.72, 0.56), (0.78, 0.55, 0.38), (0.55, 0.36, 0.22), (0.36, 0.22, 0.13), (0.98, 0.82, 0.68)]
 PELO = [(0.05, 0.04, 0.03), (0.25, 0.14, 0.06), (0.6, 0.42, 0.18), (0.02, 0.02, 0.02)]
 EQUIPOS = [((0.01, 0.58, 0.46), (0.02, 0.05, 0.15)), ((1.0, 0.58, 0.05), (0.02, 0.05, 0.15)),
@@ -155,39 +157,89 @@ class Personaje:
 
 # ---------------------------------------------------------------- ciclos de movimiento
 
-def correr(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, cadencia=2.6, mira=None):
-    """Corre en línea recta de `desde` a `hasta` (en el piso)."""
+def _giro_corto(a0: float, a1: float, k: float) -> float:
+    """Interpola un ángulo por el camino más corto."""
+    d = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+    return a0 + d * k
+
+
+def paso(p: Personaje, f: int, pos, mira: float, fase: float, amp: float, corre: bool) -> None:
+    """Un cuadro del ciclo de zancada, a la velocidad que toque. El pie de apoyo se queda en el piso: la cadera
+    baja cuando la pierna se inclina y, al correr, hay un momento de vuelo entre apoyos."""
+    sn, cs = math.sin(fase), math.cos(fase)
+    g = math.degrees(amp)
+    k0 = 14.0 if corre else 6.0                       # rodilla de la pierna de apoyo
+    flex = (95.0 if corre else 45.0) * min(1.15, amp / (0.55 if corre else 0.3))
+    th = amp * sn if cs < 0 else -amp * sn            # la pierna que va hacia atrás es la de apoyo
+    z = p.muslo_l * math.cos(th) + p.pierna_l * math.cos(th - math.radians(k0)) + 0.07 * p.s
+    if corre:
+        z += 0.07 * p.s * min(1.0, amp / 0.55) * abs(sn) ** 3   # vuelo en la máxima zancada
+    brazo = (1.15 if corre else 0.8) * g
+    p.pose(f, pos=Vector((pos[0], pos[1], pos[2] + z)), mira=mira,
+           inclina=(6 + 12 * min(1.0, amp / 0.55)) if corre else 3, cabeza=-6 if corre else -2,
+           gira=6 * sn * min(1.0, amp / 0.5),
+           pierna_l=g * sn, pierna_r=-g * sn,
+           rodilla_l=k0 + flex * max(0.0, cs) ** 1.2, rodilla_r=k0 + flex * max(0.0, -cs) ** 1.2,
+           brazo_l=-brazo * sn, brazo_r=brazo * sn, codo_l=85 if corre else 20, codo_r=85 if corre else 20,
+           tobillo_l=8, tobillo_r=8)
+
+
+def correr(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, cadencia=None, mira=None, frenar=False,
+           fase: float = 0.0) -> float:
+    """Va en línea recta de `desde` a `hasta`. La zancada se calcula con la velocidad real (camina si va despacio,
+    corre si va rápido) para que los pies no patinen; con `frenar` llega desacelerando. Regresa la fase final."""
     d = Vector(hasta) - Vector(desde)
-    ang = math.atan2(d.y, d.x) - math.pi / 2 if mira is None else mira
+    ang = (math.atan2(d.y, d.x) + math.pi / 2) if mira is None else mira
+    n = max(f1 - f0, 1)
+    dist, dur = d.length, n / fps
     for f in range(f0, f1 + 1):
-        k = (f - f0) / max(f1 - f0, 1)
-        ph = 2 * math.pi * cadencia * (f - f0) / fps
-        sn = math.sin(ph)
-        pos = Vector(desde).lerp(Vector(hasta), k)
-        pos.z = pos.z + p.alto_cadera + 0.05 * p.s * abs(math.cos(ph))
-        p.pose(f, pos=pos, mira=ang + math.pi, inclina=14, cabeza=-8,
-               pierna_l=40 * sn, pierna_r=-40 * sn,
-               rodilla_l=20 + 55 * max(0, -sn), rodilla_r=20 + 55 * max(0, sn),
-               brazo_l=-45 * sn, brazo_r=45 * sn, codo_l=85, codo_r=85, tobillo_l=10, tobillo_r=10)
+        k = (f - f0) / n
+        if frenar:
+            s_, v = 1 - (1 - k) ** 2, 2 * (1 - k) * dist / dur
+        else:
+            s_, v = k, dist / dur
+        c, amp, corre_ = T.zancada(max(v, 0.05), p.s)
+        fase += 2 * math.pi * c / fps
+        if frenar and k > 0.85:                      # últimos pasos: se va irguiendo
+            amp *= max(0.0, (1 - k) / 0.15)
+        paso(p, f, Vector(desde).lerp(Vector(hasta), s_), ang, fase, amp, corre_)
     p.base = Vector(hasta)  # queda parado donde llegó (puede ser un escalón)
+    return fase
 
 
 def parado(p: Personaje, f0: int, f1: int, fps: int, mira=None, animo=0.0):
-    """De pie respirando; con `animo` salta y festeja con los brazos arriba."""
+    """De pie respirando; con `animo` salta y festeja con los brazos arriba. Si venía mirando a otro lado,
+    gira hacia `mira` en un momento (sin brincos de un cuadro a otro)."""
     pos0 = p.raiz.location.copy()
+    m0 = p.raiz.rotation_euler.z
+    m1 = mira if mira is not None else p.mira0
+    vuelta = abs((m1 - m0 + math.pi) % (2 * math.pi) - math.pi)
+    giro = max(1, int((0.3 + 0.3 * vuelta / math.pi) * fps))   # media vuelta tarda un poco más
     for f in range(f0, f1 + 1):
         t = (f - f0) / fps
+        entra = min(1.0, (f - f0) / giro)             # entra poco a poco a la pose
+        entra = entra * entra * (3 - 2 * entra)
+        m = _giro_corto(m0, m1, entra)
         if animo:
-            ph = 2 * math.pi * 1.6 * t
-            salto = max(0.0, math.sin(ph)) * 0.35 * p.s * animo
-            pos = Vector((pos0.x, pos0.y, p.base.z + p.alto_cadera + salto))
-            arr = 150 + 15 * math.sin(ph * 2)
-            p.pose(f, pos=pos, mira=mira if mira is not None else p.mira0, brazo_l=arr, brazo_r=arr, abre_l=25, abre_r=25,
-                   codo_l=15, codo_r=15, rodilla_l=10 + 25 * (1 - max(0, math.sin(ph))),
-                   rodilla_r=10 + 25 * (1 - max(0, math.sin(ph))), pierna_l=8, pierna_r=8, cabeza=-10)
+            # brinco con la gravedad del mundo: sube y baja en parábola y flexiona las piernas al caer
+            ciclo = 0.91
+            aire_s = ciclo * 0.5 * math.sqrt(min(animo, 1.0))
+            u = t % ciclo
+            if u < aire_s:
+                salto = (0.5 * T.G * aire_s * u - 0.5 * T.G * u * u) * entra
+                flex, aire = 0.0, 1.0
+            else:
+                salto, aire = 0.0, 0.0
+                flex = math.sin(math.pi * (u - aire_s) / (ciclo - aire_s))
+            pos = Vector((pos0.x, pos0.y, p.base.z + p.alto_cadera + salto - 0.07 * p.s * flex * entra))
+            arr = (150 + 12 * math.sin(2 * math.pi * t / ciclo)) * entra
+            p.pose(f, pos=pos, mira=m, brazo_l=arr, brazo_r=arr, abre_l=25, abre_r=25,
+                   codo_l=15, codo_r=15, rodilla_l=8 + 38 * flex * entra, rodilla_r=8 + 38 * flex * entra,
+                   pierna_l=4 + 18 * flex * entra, pierna_r=4 + 18 * flex * entra, cabeza=-10 * entra,
+                   tobillo_l=-25 * aire, tobillo_r=-25 * aire)
         else:
             b = math.sin(2 * math.pi * 0.5 * t)
-            p.pose(f, pos=Vector((pos0.x, pos0.y, p.base.z + p.alto_cadera)), mira=mira if mira is not None else p.mira0,
+            p.pose(f, pos=Vector((pos0.x, pos0.y, p.base.z + p.alto_cadera)), mira=m,
                    brazo_l=5 + 3 * b, brazo_r=5 - 3 * b, codo_l=15, codo_r=15, inclina=2 * b)
 
 
@@ -204,7 +256,7 @@ def pensar(p: Personaje, f0: int, f1: int, fps: int):
 def tirar_canasta(p: Personaje, f0: int, fps: int, pos, mira=0.0):
     """Agacharse, saltar y soltar el balón con los brazos arriba. Regresa el cuadro en que suelta el balón."""
     dur = int(1.1 * fps)
-    suelta = f0 + int(0.62 * fps)
+    suelta = f0 + int(0.62 * fps)   # igual que T.f_canasta
     for f in range(f0, f0 + dur + int(0.8 * fps)):
         t = (f - f0) / fps
         if t < 0.35:      # agacharse
@@ -212,26 +264,27 @@ def tirar_canasta(p: Personaje, f0: int, fps: int, pos, mira=0.0):
             z = p.alto_cadera - 0.18 * p.s * k
             pose = dict(rodilla_l=55 * k, rodilla_r=55 * k, pierna_l=30 * k, pierna_r=30 * k, brazo_l=60 + 40 * k,
                         brazo_r=60 + 40 * k, codo_l=110, codo_r=110)
-        elif t < 1.1:     # salto y tiro
-            k = (t - 0.35) / 0.75
-            z = p.alto_cadera + 0.45 * p.s * math.sin(math.pi * k)
+        elif t < 0.95:    # salto y tiro (parábola real: 0.6 s en el aire)
+            k = (t - 0.35) / 0.6
+            u = t - 0.35
+            z = p.alto_cadera + 0.5 * T.G * 0.6 * u - 0.5 * T.G * u * u
             arr = 100 + 70 * min(1, k * 2)
             pose = dict(rodilla_l=15, rodilla_r=15, pierna_l=5, pierna_r=5, brazo_l=arr, brazo_r=arr,
                         codo_l=max(5, 110 - 200 * k), codo_r=max(5, 110 - 200 * k), tobillo_l=-30, tobillo_r=-30)
-        else:             # aterriza y mira
-            z = p.alto_cadera
-            pose = dict(brazo_l=150, brazo_r=150, codo_l=10, codo_r=10, cabeza=-15)
+        else:             # aterriza amortiguando con las rodillas y sigue el balón con la mirada
+            a = math.sin(math.pi * min(1.0, (t - 0.95) / 0.35))
+            z = p.alto_cadera - 0.07 * p.s * a
+            pose = dict(brazo_l=150, brazo_r=150, codo_l=10, codo_r=10, cabeza=-15, rodilla_l=8 + 38 * a,
+                        rodilla_r=8 + 38 * a, pierna_l=4 + 18 * a, pierna_r=4 + 18 * a)
         p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, **pose)
     return suelta
 
 
 def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira):
     """Carrera corta hacia el balón y patada con la derecha. Regresa el cuadro del contacto."""
-    f_llega = f0 + int(0.75 * fps)
-    plant = Vector(balon_pos) + Vector((0.35 * p.s * math.cos(mira), 0.35 * p.s * math.sin(mira), 0)) * 0
+    f_llega, contacto = T.f_patada(fps, f0)
     llega = Vector(balon_pos) - (Vector(balon_pos) - Vector(desde)).normalized() * 0.55 * p.s
-    correr(p, f0, f_llega, fps, desde, (llega.x, llega.y, 0), cadencia=2.4)
-    contacto = f_llega + int(0.25 * fps)
+    correr(p, f0, f_llega, fps, desde, (llega.x, llega.y, 0))
     for f in range(f_llega, f_llega + int(1.0 * fps)):
         t = (f - f_llega) / fps
         if t < 0.25:      # pierna atrás
@@ -248,19 +301,23 @@ def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira):
     return contacto
 
 
+def brazada(p: Personaje, f: int, pos, mira: float, fase: float) -> None:
+    """Un cuadro de crol: cuerpo acostado boca abajo, brazos en molino, rolido de hombros y patada corta."""
+    z = pos[2] + 0.03 * p.s * math.sin(fase * 2)
+    p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, acostado=-90 + 4 * math.sin(fase * 2),
+           brazo_l=math.degrees(fase) % 360, brazo_r=(math.degrees(fase) + 180) % 360, codo_l=20, codo_r=20,
+           pierna_l=12 * math.sin(fase * 3), pierna_r=-12 * math.sin(fase * 3), rodilla_l=10, rodilla_r=10,
+           cabeza=-30, gira=15 * math.sin(fase))
+
+
 def nadar(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, z_agua=0.5):
-    """Crol: cuerpo acostado boca abajo, brazos en molino y patada corta."""
+    """Crol en línea recta (mundo fijo)."""
+    d = Vector(hasta) - Vector(desde)
+    ang = math.atan2(d.y, d.x) + math.pi / 2
     for f in range(f0, f1 + 1):
         k = (f - f0) / max(f1 - f0, 1)
-        ph = 2 * math.pi * 0.9 * (f - f0) / fps
         pos = Vector(desde).lerp(Vector(hasta), k)
-        d = Vector(hasta) - Vector(desde)
-        ang = math.atan2(d.y, d.x) - math.pi / 2
-        pos.z = z_agua + 0.03 * p.s * math.sin(ph * 2)
-        p.pose(f, pos=pos, mira=ang + math.pi, acostado=-90 + 4 * math.sin(ph * 2),
-               brazo_l=(math.degrees(ph) % 360) + 0, brazo_r=(math.degrees(ph) + 180) % 360, codo_l=20, codo_r=20,
-               pierna_l=12 * math.sin(ph * 3), pierna_r=-12 * math.sin(ph * 3), rodilla_l=10, rodilla_r=10,
-               cabeza=-30, gira=15 * math.sin(ph))
+        brazada(p, f, (pos.x, pos.y, z_agua), ang, 2 * math.pi * 0.9 * (f - f0) / fps)
 
 
 def bicicleta(color=(0.85, 0.1, 0.1)):
@@ -275,6 +332,11 @@ def bicicleta(color=(0.85, 0.1, 0.1)):
         r = bpy.context.object; r.data.materials.append(negro); r.parent = padre
         r.rotation_mode = "XYZ"
         ruedas.append(r)
+        metal = _mat("rayos", (0.75, 0.77, 0.8), 0.3, 0.9)
+        for k in range(4):   # rayos: hijos de la rueda, giran con ella
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.014, depth=1.2, vertices=8,
+                                                rotation=(math.radians(90), 0, math.radians(45 * k)))
+            ry = bpy.context.object; ry.data.materials.append(metal); ry.parent = r
     for a, b in (((-1.0, 0.68), (-0.05, 1.45)), ((-0.05, 1.45), (0.85, 1.55)), ((0.85, 1.55), (1.0, 0.68)),
                  ((-1.0, 0.68), (0.0, 0.7)), ((0.0, 0.7), (-0.05, 1.45)), ((0.0, 0.7), (0.85, 1.55))):
         va, vb = Vector((a[0], 0, a[1])), Vector((b[0], 0, b[1]))
@@ -286,28 +348,39 @@ def bicicleta(color=(0.85, 0.1, 0.1)):
     return padre, ruedas
 
 
+RADIO_RUEDA = 0.68
+
+
+def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, giro: float) -> None:
+    """Un cuadro en la bici: `giro` es el ángulo de las ruedas (distancia recorrida / radio: ruedan sin patinar)
+    y `fase` el de los pedales."""
+    base = Vector(base)
+    bici.location = base
+    bici.rotation_euler = (0, 0, ang)
+    bici.keyframe_insert("location", frame=f)
+    bici.keyframe_insert("rotation_euler", frame=f)
+    for r in ruedas:
+        r.rotation_euler = (math.radians(90), giro, 0)
+        r.keyframe_insert("rotation_euler", frame=f)
+    asiento = base + Vector((-0.05 * math.cos(ang), -0.05 * math.sin(ang), 1.5))
+    p.pose(f, pos=Vector((asiento.x, asiento.y, asiento.z + 0.05)), mira=ang + math.pi / 2, inclina=35,
+           pierna_l=65 + 25 * math.sin(fase), pierna_r=65 - 25 * math.sin(fase),
+           rodilla_l=70 + 30 * math.cos(fase), rodilla_r=70 - 30 * math.cos(fase),
+           brazo_l=70, brazo_r=70, codo_l=25, codo_r=25, cabeza=-25, ladea=2.5 * math.sin(fase))
+
+
 def pedalear(p: Personaje, bici, ruedas, f0: int, f1: int, fps: int, desde, hasta):
+    """Recorre una recta en bici (mundo fijo)."""
     d = Vector(hasta) - Vector(desde)
     ang = math.atan2(d.y, d.x)
     for f in range(f0, f1 + 1):
         k = (f - f0) / max(f1 - f0, 1)
-        ph = 2 * math.pi * 1.4 * (f - f0) / fps
-        base = Vector(desde).lerp(Vector(hasta), k)
-        bici.location = base
-        bici.rotation_euler = (0, 0, ang)
-        bici.keyframe_insert("location", frame=f)
-        bici.keyframe_insert("rotation_euler", frame=f)
-        for r in ruedas:
-            r.rotation_euler = (math.radians(90), -ph * 1.6, 0)
-            r.keyframe_insert("rotation_euler", frame=f)
-        asiento = base + Vector((-0.05 * math.cos(ang), -0.05 * math.sin(ang), 1.5))
-        p.pose(f, pos=Vector((asiento.x, asiento.y, asiento.z + 0.05)), mira=ang - math.pi / 2 + math.pi, inclina=35,
-               pierna_l=65 + 25 * math.sin(ph), pierna_r=65 - 25 * math.sin(ph),
-               rodilla_l=70 + 30 * math.cos(ph), rodilla_r=70 - 30 * math.cos(ph),
-               brazo_l=70, brazo_r=70, codo_l=25, codo_r=25, cabeza=-25)
+        dist = d.length * k
+        pedalada(p, bici, ruedas, f, Vector(desde).lerp(Vector(hasta), k), ang, dist / RADIO_RUEDA / 2.6,
+                 dist / RADIO_RUEDA)
 
 
-def batear(p: Personaje, f0: int, fps: int, pos, mira, objeto=None):
+def batear(p: Personaje, f0: int, fps: int, pos, mira, objeto=None, golf=False):
     """Swing (béisbol / golf / tenis): gira el torso con los brazos juntos. Regresa el cuadro del golpe."""
     golpe = f0 + int(0.55 * fps)
     for f in range(f0, f0 + int(1.4 * fps)):
@@ -318,9 +391,11 @@ def batear(p: Personaje, f0: int, fps: int, pos, mira, objeto=None):
             g = -70 + 200 * ((t - 0.4) / 0.3)
         else:
             g = 130
-        p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - 0.05 * p.s)), mira=mira, gira=g, brazo_l=80, brazo_r=80,
-               abre_l=-25, abre_r=-25, codo_l=20, codo_r=20, rodilla_l=20, rodilla_r=20, pierna_l=10, pierna_r=10,
-               abrep_l=12, abrep_r=12, inclina=15)
+        p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - 0.05 * p.s)), mira=mira, gira=g,
+               brazo_l=2 if golf else 80, brazo_r=2 if golf else 80,
+               abre_l=-25, abre_r=-25, codo_l=6 if golf else 20, codo_r=6 if golf else 20, rodilla_l=20, rodilla_r=20,
+               pierna_l=10, pierna_r=10, abrep_l=12, abrep_r=12, inclina=40 if golf else 15,
+               cabeza=20 if golf else 0)
     return golpe
 
 
@@ -337,6 +412,7 @@ def raqueta(p: Personaje, lado="r"):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.14 * p.s, depth=0.005, location=(0, 0, -0.45 * p.s),
                                         rotation=(0, math.radians(90), 0))
     red = bpy.context.object; red.data.materials.append(cuerdas); red.parent = h
+    return red
 
 
 def bate(p: Personaje, lado="r", golf=False):
@@ -346,3 +422,5 @@ def bate(p: Personaje, lado="r", golf=False):
                                     depth=0.8 * p.s)
     b = bpy.context.object; b.data.materials.append(m); b.parent = h
     b.location = (0, 0, -0.4 * p.s)
+    dulce = _vacio("punto_dulce", h, (0, 0, (-0.76 if golf else -0.62) * p.s))
+    return dulce

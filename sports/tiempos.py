@@ -1,0 +1,135 @@
+"""Tiempos y físicas que comparten la animación 3D (Blender) y el montaje de sonido. No usa bpy.
+
+Los personajes miden unas 2.3 veces lo que una persona, así que el mundo entero está a esa escala: la gravedad
+y las velocidades se multiplican igual para que una caída, un tiro o una zancada duren lo mismo que en la vida
+real (si no, todo se ve flotando o patinando).
+"""
+import math
+
+ESCALA_MUNDO = 2.3
+G = 9.81 * ESCALA_MUNDO           # unidades/s²
+
+# Velocidad de crucero "de la vida real" (m/s) en las escenas de travelling
+VEL_REAL = {"atletismo": 4.6, "natacion": 1.7, "ciclismo": 7.5}
+TRAVELLING = tuple(VEL_REAL)
+
+# Qué se usa en cada deporte (balón o, donde no hay balón, medalla)
+BALON = {"futbol": "futbol", "general": "futbol", "basquet": "basquet", "tenis": "tenis", "beisbol": "beisbol",
+         "voleibol": "voleibol", "americano": "americano", "golf": "golf", "hockey": "hockey",
+         "atletismo": "medalla", "natacion": "medalla", "ciclismo": "medalla"}
+
+VUELO_CANASTA = 0.8               # segundos que el balón va en el aire hasta el aro
+VUELO_GOL = 0.36                  # disparo a puerta
+FRENADO_S = 1.3                   # lo que tarda un corredor en frenar tras la meta
+
+
+def zancada(v: float, s: float) -> tuple[float, float, bool]:
+    """Cadencia (ciclos/s), amplitud del muslo (rad) y si corre o camina, para avanzar a `v` unidades/s sin
+    patinar: el pie de apoyo retrocede respecto a la cadera justo a la velocidad del cuerpo."""
+    vl = v / s                     # velocidad equivalente de una persona
+    corre = vl > 2.0
+    c = (0.9 + 0.13 * vl) if corre else (0.5 + 0.28 * vl)
+    largo = 0.87 * s               # cadera → tobillo
+    a = v / (largo * 2 * math.pi * c)
+    return c, max(0.08, min(a, 0.8)), corre
+
+
+def balistica(desde, hasta, t: float, vuelo: float) -> tuple[float, float, float]:
+    """Punto de un tiro parabólico real (con la gravedad del mundo) que sale de `desde` y llega a `hasta`
+    exactamente en `vuelo` segundos."""
+    vx = (hasta[0] - desde[0]) / vuelo
+    vy = (hasta[1] - desde[1]) / vuelo
+    vz = (hasta[2] - desde[2] + 0.5 * G * vuelo * vuelo) / vuelo
+    return desde[0] + vx * t, desde[1] + vy * t, desde[2] + vz * t - 0.5 * G * t * t
+
+
+def es_travelling(v: dict, deporte: str) -> bool:
+    """¿La escena es una carrera (a pie, en bici o nadando) que se filma siguiendo a los atletas?"""
+    tipo = v.get("tipo", "icono")
+    obj = v.get("objeto") or v.get("icono") or "balon"
+    if tipo in ("numero", "marcador"):
+        return deporte in TRAVELLING
+    if tipo in ("icono",) and obj != "trofeo":
+        return deporte in TRAVELLING or obj == "bandera_meta"
+    return False
+
+
+def con_meta(v: dict, deporte: str) -> bool:
+    """¿Los corredores cruzan una meta y frenan dentro de la escena?"""
+    obj = v.get("objeto") or v.get("icono") or ""
+    return obj == "bandera_meta" and v.get("tipo") in ("icono", "numero")
+
+
+def t_meta(dur: float) -> float:
+    return max(0.8, min(0.58 * dur, dur - FRENADO_S - 0.5))
+
+
+# Cuadros clave de cada jugada (los usa la animación y, para el sonido, `eventos`)
+
+def f_patada(fps: int, f0: int = 1) -> tuple[int, int]:
+    """(llega al balón, contacto)."""
+    llega = f0 + int(0.75 * fps)
+    return llega, llega + int(0.25 * fps)
+
+
+def f_canasta(fps: int, f0: int = 1) -> tuple[int, int]:
+    """(empieza el tiro, suelta el balón)."""
+    ini = f0 + int(0.3 * fps)
+    return ini, ini + int(0.62 * fps)
+
+
+def f_swing(fps: int, f0: int = 1) -> tuple[int, int]:
+    """(empieza el swing, golpe)."""
+    ini = f0 + int(0.4 * fps)
+    return ini, ini + int(0.55 * fps)
+
+
+def k_pilar(i: int, n: int, paso: float) -> float:
+    """Fracción de la escena en la que el caminante llega al pilar `i` de la línea del tiempo."""
+    x0, x1 = -(n - 1) / 2 * paso - 4.5, (n - 1) / 2 * paso + 2.5
+    return ((i - (n - 1) / 2) * paso - x0) / (x1 - x0)
+
+
+def _jugada(deporte: str, fps: int) -> list[tuple[str, float, float]]:
+    tipo = BALON.get(deporte, "futbol")
+    if deporte in TRAVELLING:
+        return []
+    if tipo == "basquet":
+        suelta = f_canasta(fps)[1] / fps
+        return [("red", suelta + VUELO_CANASTA, 0.5), ("publico", suelta + VUELO_CANASTA + 0.1, 0.22)]
+    if tipo in ("tenis", "beisbol", "golf"):
+        return [("toc", f_swing(fps)[1] / fps, 0.55)]
+    contacto = f_patada(fps)[1] / fps
+    return [("patada", contacto, 0.6), ("red", contacto + VUELO_GOL, 0.4), ("publico", contacto + VUELO_GOL + 0.1, 0.22)]
+
+
+def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = True) -> list[tuple[str, float, float]]:
+    """Sonidos que deben caer justo cuando pasa algo en la escena 3D: (efecto, segundo, volumen)."""
+    tipo = v.get("tipo", "icono")
+    obj = v.get("objeto") or v.get("icono") or "balon"
+    ev: list[tuple[str, float, float]] = []
+    if tipo == "numero":
+        ev.append(("pop", 0.2 + 0.28, 0.3))
+        if con_meta(v, deporte):
+            ev.append(("publico", t_meta(dur), 0.25))
+        elif not es_travelling(v, deporte):
+            ev += _jugada(deporte, fps)
+    elif tipo == "marcador":
+        ev.append(("pop", 0.2 + 0.28, 0.3))
+        ev += _jugada(deporte, fps)
+    elif tipo == "comparacion":
+        ev += [("pop", 0.9 + 0.28, 0.3), ("pop", 0.9 + 0.2 + 0.28, 0.3)]
+    elif tipo == "linea_tiempo":
+        n = max(1, len(v.get("anios", [])))
+        ev += [("pop", k_pilar(i, n, 2.3 if vertical else 2.8) * dur + 0.1, 0.3) for i in range(n)]
+    elif tipo == "cierre":
+        ev.append(("publico", 0.25, 0.22))
+    elif tipo == "pregunta":
+        ev.append(("pop", 0.3 + 0.28, 0.3))
+    elif obj == "trofeo":
+        ev.append(("publico", 0.3, 0.25))
+    elif con_meta(v, deporte):
+        ev.append(("publico", t_meta(dur), 0.25))
+    elif not es_travelling(v, deporte):
+        ev += _jugada(deporte, fps)
+    return [(n, t, vol) for n, t, vol in ev if 0 <= t < dur - 0.25]
