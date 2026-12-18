@@ -1590,6 +1590,20 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
             balon(deporte, (1.0, -1.5, rb), rb)
         r = {"ancho": 2.6}
+    elif T.presenta(v, deporte):
+        # el protagonista enseña el balón de cerca, con las dos manos, y al final lo ofrece a la cámara
+        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
+        sitio = (0.0, -0.2)
+        p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
+        ruta = P.presentar(p, 1, frames, fps, sitio, rb, mira=0.0)
+        o, _ = balon(deporte, tuple(ruta[1][0]), rb)
+        o.rotation_mode = "XYZ"
+        for f in range(1, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        r = {"ancho": 1.3, "mira_z": 3.4, "mira_fija": True, "toma": 4, "cerca": 4.5,
+             "puntos": [(-1.1, -0.2, 2.0), (1.1, -0.2, 2.0), (0.0, -0.2, 4.9)]}
     elif obj == "trofeo":
         p = P.Personaje("campeon", (0, 0, 0), 2.4, **P.prota())
         P.parado(p, 1, frames, fps, mira=0.0, animo=0.8)

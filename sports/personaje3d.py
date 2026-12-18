@@ -1139,6 +1139,47 @@ def lanzar_y_atrapar(p: Personaje, f0: int, f1: int, fps: int, pos, sueltas: lis
     return ruta
 
 
+def presentar(p: Personaje, f0: int, f1: int, fps: int, pos, radio: float = 0.42, mira: float = 0.0) -> dict:
+    """De frente a la cámara, sostiene el balón con las dos manos a la altura del pecho y lo gira despacio para
+    enseñar su dibujo; primero lo mira, luego mira a la cámara, y al final lo ofrece hacia el frente.
+    Regresa {cuadro: (posición del balón, giro del balón)}."""
+    s = p.s
+    sc = bpy.context.scene
+    r = math.radians
+    dur = max(1, f1 - f0)
+
+    def suave(x):
+        x = max(0.0, min(1.0, x))
+        return x * x * (3 - 2 * x)
+
+    def centro(f: int) -> Vector:                     # el balón, en coordenadas del torso
+        ofrece = suave((f - (f1 - int(1.3 * fps))) / (0.9 * fps))
+        sube = 0.012 * s * math.sin(2 * math.pi * 0.35 * (f - f0) / fps)
+        return Vector((0.0, -(0.25 * s + radio) - 0.16 * s * ofrece, 0.32 * s + sube - 0.03 * s * ofrece))  # lo baja un poco: no tapa la cara
+
+    pr = pl = None
+    for f in range(f0, f1 + 1):
+        c = centro(f)
+        lado = radio * 0.92 + 0.03 * s
+        pr, (hr, cr) = _brazo_hacia(s, -1, c + Vector((-lado, 0.02 * s, -0.01 * s)), pr, polo=(-0.6, 0.3, -0.7))
+        pl, (hl, cl) = _brazo_hacia(s, 1, c + Vector((lado, 0.02 * s, -0.01 * s)), pl, polo=(0.6, 0.3, -0.7))
+        t = (f - f0) / dur
+        mira_bal = 1 - suave((t - 0.3) / 0.2)               # al principio mira el balón; luego, a la cámara
+        p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera)), mira=mira, inclina=4,
+               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
+               cabeza=26 * mira_bal - 4 * (1 - mira_bal), cabeza_gira=8 * mira_bal,
+               pierna_l=2, pierna_r=2, rodilla_l=5, rodilla_r=5, abrep_l=-5, abrep_r=-5, tobillo_l=3, tobillo_r=3)
+    ruta = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        mundo = p.torso.matrix_world @ centro(f)
+        t = (f - f0) / fps
+        ruta[f] = (mundo, (0.25 * math.sin(t * 0.9), t * 0.55, t * 0.35))   # gira despacio: se ven los gajos
+    sc.frame_set(1)
+    return ruta
+
+
 def botar(p: Personaje, f0: int, f1: int, fps: int, pos, botes: list, radio: float = 0.42, mira: float = 0.0) -> dict:
     """De pie, casi de frente a la cámara, bota el balón con la mano derecha. La mano lo empuja hacia el piso y lo
     sigue un tramo; el balón baja, toca el piso justo en su cuadro de `botes` (ahí suena) y sube frenándose con la

@@ -129,10 +129,16 @@ VUELO_GOL_CAMPO = 0.85   # patada de fútbol americano: del pie a los postes
 PASO_DOMINADA = 0.55     # segundos entre un toque y el siguiente
 
 
+def presenta(v: dict, deporte: str) -> bool:
+    """El guion pide que el protagonista enseñe el balón de cerca, con las dos manos (`"accion": "presentar"`):
+    para hablar del balón mismo (su dibujo, su historia), sin jugada."""
+    return v.get("accion") == "presentar" and v.get("tipo", "icono") in ("icono", "pregunta")
+
+
 def dominadas(v: dict, deporte: str) -> bool:
     """En fútbol, cuando la escena es el balón solo (icono, sin texto), el jugador hace dominadas en vez de volver
     a tirar a gol: así dos escenas de balón en el mismo video no se ven iguales y el balón se ve de cerca."""
-    return (BALON.get(deporte) == "futbol" and v.get("tipo", "icono") == "icono"
+    return (BALON.get(deporte) == "futbol" and v.get("tipo", "icono") == "icono" and not presenta(v, deporte)
             and (v.get("objeto") or v.get("icono") or "balon") == "balon" and not v.get("texto"))
 
 
@@ -249,6 +255,8 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
         ev.append(("publico", 0.3, 0.25))
     elif con_meta(v, deporte):
         ev.append(("publico", t_meta(dur), 0.25))
+    elif presenta(v, deporte):
+        pass                                      # lo sostiene: no hay golpe que suene
     elif not es_travelling(v, deporte):
         if dominadas(v, deporte):
             ev += [("patada", t, 0.3) for t in toques_dominadas(dur)]

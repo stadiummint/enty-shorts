@@ -46,7 +46,7 @@
     {
       "narration_es": "Desde entonces, ese balón blanco y negro se volvió el dibujo del fútbol en todo el mundo.",
       "narration_en": "Since then, that black-and-white ball became the symbol of soccer all over the world.",
-      "visual": {"tipo": "icono", "objeto": "trofeo"},
+      "visual": {"tipo": "icono", "objeto": "balon", "accion": "presentar"},
       "sonido": "publico"
     },
     {
