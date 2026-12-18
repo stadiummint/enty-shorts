@@ -1738,7 +1738,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         r = {"ancho": 2.6}
     elif T.presenta(v, deporte):
         # el protagonista enseña el balón de cerca, con las dos manos, y al final lo ofrece a la cámara
-        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
+        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45) * (0.75 if P.CON_ACTOR else 1.0)  # con el actor se ven las manos
         sitio = (0.0, -0.2)
         p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
         ruta = P.presentar(p, 1, frames, fps, sitio, rb, mira=0.0)
@@ -1873,6 +1873,9 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
                     noche=v.get("tipo") == "cierre")
     import sports.personaje3d as P
     P.vestir(dep_viaje if viaje else deporte)    # calzado, medias y traje del deporte; y quién es el protagonista
+    pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")
+    P.CON_ACTOR = bool(pedidos and (pedidos == "todos" or deporte in pedidos.split(","))
+                       and bpy.app.version >= (5, 2, 0))
     r = accion(v, deporte, frames, fps)
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo

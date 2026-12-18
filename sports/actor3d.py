@@ -82,7 +82,7 @@ class Actor:
         b = self.pb[hueso]
         return self.rig.matrix_world @ (b.tail if cola else b.head)
 
-    def apuntar(self, hueso: str, punto) -> None:
+    def apuntar(self, hueso: str, punto, actualizar: bool = True) -> None:
         """Gira el hueso (FK) para que apunte de su raíz hacia `punto` (coordenadas del mundo)."""
         b = self.pb[hueso]
         m = b.matrix.copy()
@@ -92,7 +92,8 @@ class Actor:
         nueva = giro @ m.normalized()
         nueva.translation = m.translation
         b.matrix = nueva
-        self._upd()
+        if actualizar:
+            self._upd()
 
     def brazo(self, lado: str, codo, mano) -> None:
         """Brazo en dos tramos: el hombro apunta al codo y el antebrazo a la mano (puntos del mundo)."""
@@ -152,6 +153,48 @@ class Actor:
                ["FK-Head", "FK-Upperarm.L", "FK-Upperarm.R", "FK-Shin.L", "FK-Shin.R"],
                ["FK-Forearm.L", "FK-Forearm.R", "FK-Foot.L", "FK-Foot.R"],
                ["FK-Hand.L", "FK-Hand.R"]]
+
+    MIEMBROS = [("FK-Upperarm.L", "FK-Forearm.L", "FK-Hand.L", "codo_l", "mano_l"),
+                ("FK-Upperarm.R", "FK-Forearm.R", "FK-Hand.R", "codo_r", "mano_r"),
+                ("FK-Thigh.L", "FK-Shin.L", "FK-Foot.L", "rodilla_l", "tobillo_l"),
+                ("FK-Thigh.R", "FK-Shin.R", "FK-Foot.R", "rodilla_r", "tobillo_r")]
+
+    def _contactos(self, piezas: dict, reposo: dict, inv, f: int) -> None:
+        """Muñecas y tobillos del actor exactamente donde los tiene el muñeco (ahí toca el balón, el piso, la
+        copa): cinemática inversa de dos tramos, con el codo o la rodilla hacia donde los dobla el muñeco."""
+        codos = {}
+        for alto, bajo, punta, medio, fin in self.MIEMBROS:
+            S = self.mundo(alto)
+            l1 = (self.mundo(alto, True) - S).length
+            l2 = (self.mundo(bajo, True) - self.mundo(bajo)).length
+            W = piezas[fin].matrix_world.translation.copy()
+            d = W - S
+            dist = max(1e-4, min(d.length, (l1 + l2) * 0.999))
+            d.normalize()
+            a = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+            h = math.sqrt(max(0.0, 1 - a * a)) * l1 if abs(a) <= 1 else 0.0
+            polo = piezas[medio].matrix_world.translation - S
+            polo = polo - d * polo.dot(d)
+            if polo.length < 1e-5:
+                polo = self.mundo(bajo) - S - d * (self.mundo(bajo) - S).dot(d)
+            codos[alto] = (S + d * (a * l1) + polo.normalized() * h, S + d * dist)
+        for alto, *_ in self.MIEMBROS:
+            self.apuntar(alto, codos[alto][0], actualizar=False)
+            self.pb[alto].keyframe_insert("rotation_quaternion", frame=f)
+        self._upd()
+        for alto, bajo, *_ in self.MIEMBROS:
+            self.apuntar(bajo, codos[alto][1], actualizar=False)
+            self.pb[bajo].keyframe_insert("rotation_quaternion", frame=f)
+        self._upd()
+        for _, _, punta, _, _ in self.MIEMBROS:        # la mano y el pie conservan el giro del muñeco
+            b = self.pb[punta]
+            quiero = piezas[dict(self.MAPA)[punta]].matrix_world.to_3x3().normalized().to_quaternion() @ reposo[punta]
+            m = b.matrix.copy()
+            nueva = (inv @ quiero.to_matrix()).to_4x4()
+            nueva.translation = m.translation
+            b.matrix = nueva
+            b.keyframe_insert("rotation_quaternion", frame=f)
+        self._upd()
 
     def _reposo_muneco(self) -> dict:
         """El actor en la pose de reposo del muñeco (brazos y piernas rectos hacia abajo, espalda y cabeza
@@ -224,6 +267,7 @@ class Actor:
                     b.matrix = nueva
                     b.keyframe_insert("rotation_quaternion", frame=f)
                 self._upd()
+            self._contactos(piezas, reposo, inv, f)
             if mira is not None:
                 cab = self.pb["FK-Head"]
                 frente = cab.matrix.to_3x3().normalized() @ reposo_frente
