@@ -46,13 +46,20 @@ python -m sports.calidad guiones-sports/007-*.json
 | Título de la miniatura cortado a media frase («…Y VENCIÓ A») | miniatura de natación, 18 dic | `_lineas_que_caben()` baja el tamaño de letra hasta que cabe el título entero; nunca se cortan palabras. El guion puede traer `miniatura` (3 a 6 palabras) |
 | Manos del festejo encima del título de la miniatura | miniatura de natación, 18 dic | en la miniatura los brazos suben en V a la altura de la cabeza, no hasta arriba |
 | «TOP 10» encimado con la marca en la miniatura del largo | miniatura del largo, 18 dic | el bloque de letras se acomoda arriba de la marca y nunca baja de ella |
+| Personajes de muñeco (cápsulas) que no se ven profesionales (SM: «muy lejos de ser algo profesional») | videos y miniaturas, 18 dic | `sports/actor3d.py`: personaje profesional Rain (Blender Studio, CC-BY) con Blender 5.2. En la miniatura posa con el balón o la medalla; en las jugadas dobla al muñeco hueso por hueso (`Actor.doblar`), así que todo lo que el control revisa en el muñeco vale para el actor. Si falta Blender 5.2 o no se baja el actor, sale el muñeco |
+| Bufanda del actor visible aunque se escondía | miniatura, 18 dic | la esconde un driver del rig: se apaga la propiedad `Scarf` y se quitan los drivers (`quitar_bufanda`) |
+| Ojos en blanco (pupilas volteadas) cuando el actor se mueve | jugada de fútbol, 18 dic | el rig apunta los ojos a un blanco fijo en el mundo; `doblar` lo lleva frente a la cara en cada cuadro |
+| Todos los personajes iguales (mismo pelo, misma playera blanca) | cierre con tres personajes, 18 dic | Blender agrega «.001» al nombre del material en cada copia del actor: `_base()` lo quita antes de teñir; `variar()` cambia pelo y piel de rivales y compañeros |
+| El actor no se bajaba en GitHub (HTTP 403) | prueba de miniaturas, 18 dic | Blender Studio rechaza al cliente de Python: se baja con curl y queda en caché (`enty-actores-rain-v1`). El trabajo `portadas` del control sale en rojo si el actor no cargó |
 
 ## Lo que sigue (para llegar a calidad de película)
 
 - La escena tiene que mostrar lo que dice la voz: hoy hay jugadas, números y festejos genéricos. Faltan objetos
   y lugares del guion (televisor antiguo, satélite, mar abierto para la nadadora del Canal, etc.).
-- Personaje con piel continua (malla con huesos) en lugar de cápsulas: codos, hombros y rodillas sin costuras.
-- Expresiones de cara (parpadeo, cejas, sonrisa, boca que habla) y mirada que sigue la acción.
+- Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
+  niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
+- Expresiones de cara: hay sonrisa, alegría y asombro fijos por escena y la mirada sigue la cabeza. Falta parpadeo y
+  que la mirada siga al balón.
 - Texto grande que no se entiende: en la prueba de béisbol (guion 007) la escena de Costa Rica muestra «CRI». Un niño no
   lee siglas; el número grande debe ser una cifra o una palabra completa corta (o una bandera). Falta la regla que lo
   detecte en el guion antes de producirlo.
