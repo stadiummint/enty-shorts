@@ -1,0 +1,85 @@
+{
+  "slug": "el-perro-que-encontro-la-copa",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "El perro que encontró la copa del Mundial robada ⚽",
+  "title_en": "The dog who found the stolen World Cup trophy ⚽",
+  "miniatura": "Un perro salvó el Mundial",
+  "description_es": "En marzo de 1966, la copa Jules Rimet fue robada de una exhibición en Londres, meses antes del Mundial de Inglaterra. Siete días después, un perro llamado Pickles la encontró envuelta en periódico mientras paseaba con su dueño, David Corbett.",
+  "description_en": "In March 1966, the Jules Rimet trophy was stolen from an exhibition in London, months before the World Cup in England. Seven days later, a dog named Pickles found it wrapped in newspaper while out for a walk with his owner, David Corbett.",
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "Pickles"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/1966_theft_of_the_Jules_Rimet_Trophy",
+    "https://www.si.com/soccer/dog-saved-1966-world-cup-pickles-stolen-trophy"
+  ],
+  "verificado": "2026-12-18: robada el 20 de marzo de 1966 de la exhibición Stampex en el Westminster Central Hall de Londres; hallada el 27 de marzo (7 días después) por el perro Pickles y su dueño David Corbett, envuelta en periódico y atada con cuerda, junto a unos arbustos; Corbett recibió recompensa; Pickles fue invitado al banquete de los campeones. Wikipedia y Sports Illustrated.",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas que un perrito encuentre la copa del Mundial que alguien robó?",
+      "narration_en": "Can you imagine a little dog finding the World Cup trophy that someone stole?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En marzo de mil novecientos sesenta y seis, la copa se exhibía en Londres, ¡y desapareció!",
+      "narration_en": "In March nineteen sixty-six, the trophy was on display in London, and it vanished!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1966"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Faltaban pocos meses para el Mundial en Inglaterra, ¡y no había trofeo!",
+      "narration_en": "The World Cup in England was only a few months away, and there was no trophy!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "ENG",
+        "contar": false
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Siete días después, un perro llamado Pickles olfateó un paquete envuelto en periódico.",
+      "narration_en": "Seven days later, a dog named Pickles sniffed out a package wrapped in newspaper.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¡Adentro estaba la copa! Su dueño, David Corbett, recibió una recompensa.",
+      "narration_en": "Inside was the trophy! His owner, David Corbett, got a reward.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y Pickles fue invitado a la fiesta de los campeones del Mundial.",
+      "narration_en": "And Pickles was invited to the World Cup champions' party.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "¿Cómo se llamaría tu perro detective? Cuéntame en los comentarios.",
+      "narration_en": "What would your detective dog be called? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

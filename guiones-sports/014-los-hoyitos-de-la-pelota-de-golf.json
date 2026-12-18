@@ -1,0 +1,76 @@
+{
+  "slug": "los-hoyitos-de-la-pelota-de-golf",
+  "deporte": "golf",
+  "tema": "ciencia",
+  "title_es": "¿Por qué la pelota de golf tiene hoyitos? ⛳",
+  "title_en": "Why does a golf ball have dimples? ⛳",
+  "miniatura": "Vuela el doble",
+  "description_es": "La mayoría de las pelotas de golf tienen entre 300 y 500 hoyuelos. Los hoyuelos reducen el arrastre del aire y le dan sustentación, así que una pelota con hoyuelos vuela cerca del doble que una lisa.",
+  "description_en": "Most golf balls have between 300 and 500 dimples. Dimples cut air drag and add lift, so a dimpled ball flies about twice as far as a smooth one.",
+  "hashtags": [
+    "Golf",
+    "Ciencia",
+    "Science"
+  ],
+  "fuentes": [
+    "https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/",
+    "https://golf.com/gear/golf-balls/how-many-dimples-on-a-golf-ball/"
+  ],
+  "verificado": "2026-12-18: de 300 a 500 hoyuelos (Scientific American y Golf.com); una pelota lisa vuela cerca de la mitad que una con hoyuelos (Scientific American); los hoyuelos reducen el arrastre y aportan hasta la mitad de la sustentación (ambas).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las pelotas de golf están llenas de hoyitos?",
+      "narration_en": "Why are golf balls covered in little dimples?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Casi todas tienen entre trescientos y quinientos hoyuelos.",
+      "narration_en": "Almost all of them have between three hundred and five hundred dimples.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "500"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Esos hoyitos hacen que el aire se pegue a la pelota y la frene menos.",
+      "narration_en": "Those dimples make the air hug the ball and slow it down less.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Además, junto con el efecto del golpe, la ayudan a elevarse.",
+      "narration_en": "Plus, together with the spin from the hit, they help it rise.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¡Por eso una pelota con hoyuelos vuela casi el doble que una lisa!",
+      "narration_en": "That's why a dimpled ball flies almost twice as far as a smooth one!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "x2",
+        "contar": false
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Cuántos hoyitos crees que tiene la tuya? Cuéntame en los comentarios.",
+      "narration_en": "How many dimples do you think yours has? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "los-958-segundos-de-bolt",
+  "deporte": "atletismo",
+  "tema": "récords",
+  "title_es": "Los 100 metros más rápidos de la historia: 9.58 segundos 🏃",
+  "title_en": "The fastest 100 meters in history: 9.58 seconds 🏃",
+  "miniatura": "100 metros en 9.58",
+  "description_es": "El 16 de agosto de 2009, en el Mundial de Atletismo de Berlín, Usain Bolt corrió los 100 metros en 9.58 segundos y mejoró su propio récord de 9.69 de Pekín 2008. En su punto más rápido iba a unos 43 km/h.",
+  "description_en": "On August 16, 2009, at the World Championships in Berlin, Usain Bolt ran the 100 meters in 9.58 seconds, beating his own 9.69 record from Beijing 2008. At his fastest he was going about 43 km/h.",
+  "hashtags": [
+    "Atletismo",
+    "Athletics",
+    "Records"
+  ],
+  "fuentes": [
+    "https://www.guinnessworldrecords.com/world-records/fastest-run-100-metres-male-",
+    "https://www.history.com/this-day-in-history/august-16/usain-bolt-100-meter-run-world-record",
+    "https://physicstoday.aip.org/news/the-physics-of-usain-bolts-world-record-sprint"
+  ],
+  "verificado": "2026-12-18: 9.58 s, Usain Bolt (Jamaica), 16 de agosto de 2009, Mundial de Berlín (Guinness y History.com); récord anterior suyo de 9.69 en Pekín 2008 y ganó por más de un metro (History.com); velocidad máxima de unos 43.5 km/h (Physics Today).",
+  "scenes": [
+    {
+      "narration_es": "¿Cuánto tarda el humano más rápido en correr cien metros? ¡Nueve segundos y cincuenta y ocho centésimas!",
+      "narration_en": "How long does the fastest human take to run one hundred meters? Nine point five eight seconds!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9.58",
+        "unidad": "s",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Lo logró Usain Bolt, de Jamaica, en Berlín, en dos mil nueve.",
+      "narration_en": "Usain Bolt, from Jamaica, did it in Berlin in two thousand nine.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "JAM",
+        "contar": false
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Un año antes, en Pekín, ya había puesto el récord en nueve segundos sesenta y nueve.",
+      "narration_en": "A year earlier, in Beijing, he had already set the record at nine point six nine.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "2008",
+            "valor": "9.69"
+          },
+          {
+            "etiqueta": "2009",
+            "valor": "9.58"
+          }
+        ],
+        "unidad": "s",
+        "gana": "menor"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "En lo más rápido de la carrera iba a unos cuarenta y tres kilómetros por hora.",
+      "narration_en": "At the fastest point of the race he was going about forty-three kilometers per hour.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "43",
+        "unidad": "km/h"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y le ganó al segundo lugar por más de un metro.",
+      "narration_en": "And he beat the runner-up by more than a meter.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Cuánto tardas tú en correr cien metros? Cuéntame en los comentarios.",
+      "narration_en": "How long does it take you to run one hundred meters? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
