@@ -129,7 +129,8 @@ class Personaje:
     # ------------------------------------------------------------ pose
     def pose(self, f: int, **a):
         """Ángulos en grados. brazo/pierna>0 los mueve hacia el frente; rodilla>0 dobla hacia atrás; inclina>0
-        echa el torso hacia adelante (los brazos van respecto al torso); cabeza>0 mira hacia abajo y <0 hacia arriba."""
+        echa el torso hacia adelante (los brazos van respecto al torso); cabeza>0 mira hacia abajo y <0 hacia arriba.
+        abrep<0 separa las piernas y abrep>0 las junta hasta cruzarlas (igual que `abre` con el brazo colgando)."""
         r = math.radians
         self.torso.rotation_euler = (r(a.get("inclina", 0)), r(a.get("ladea", 0)), r(a.get("gira", 0)))
         self.cabeza.rotation_euler = (r(a.get("cabeza", 0)), 0, r(a.get("cabeza_gira", 0)))
@@ -775,7 +776,7 @@ def batear(p: Personaje, f0: int, fps: int, pos, mira, objeto=None, golf=False):
         p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - 0.05 * p.s)), mira=mira, gira=g,
                brazo_l=64 if golf else 95, brazo_r=64 if golf else 95,
                abre_l=-25, abre_r=-25, codo_l=6 if golf else 20, codo_r=6 if golf else 20, rodilla_l=20, rodilla_r=20,
-               pierna_l=10, pierna_r=10, abrep_l=12, abrep_r=12, inclina=40 if golf else 15,
+               pierna_l=10, pierna_r=10, abrep_l=-12, abrep_r=-12, inclina=40 if golf else 15,
                cabeza=20 if golf else 0)
     return golpe
 
@@ -862,7 +863,9 @@ def swing_golf(p: Personaje, f0: int, fps: int, pos, mira: float, palo) -> int:
     alcance = (l1 + l2) * 0.985
     centro = Vector((0, 0, 0.47 * s))
     ap, ar = 9.0, 18.0                                # muslo y rodilla en la postura
-    z_post = p.muslo_l * math.cos(math.radians(ap)) + p.pierna_l * math.cos(math.radians(ap - ar)) + 0.07 * s
+    abre = 11.0                                       # cada pierna, hacia afuera: pies al ancho de un swing
+    z_post = (p.muslo_l * math.cos(math.radians(ap)) + p.pierna_l * math.cos(math.radians(ap - ar))) \
+        * math.cos(math.radians(abre)) + 0.07 * s
     estado: dict = {}
     dirs = {}
 
@@ -915,9 +918,9 @@ def swing_golf(p: Personaje, f0: int, fps: int, pos, mira: float, palo) -> int:
         raiz += Vector((math.cos(mira) * lado_x, math.sin(mira) * lado_x, 0))
         p.pose(f, pos=raiz, mira=mira, inclina=inc, gira=giro,
                eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1],
-               pierna_l=(ap - 5 * fin) * de_pie, rodilla_l=(ar - 12 * fin) * de_pie + 4 * rec, abrep_l=17 * de_pie + 4 * rec,
+               pierna_l=(ap - 5 * fin) * de_pie, rodilla_l=(ar - 12 * fin) * de_pie + 4 * rec, abrep_l=-abre * de_pie,
                pierna_r=(ap - 3 * fin) * de_pie, rodilla_r=(ar + 26 * fin) * de_pie + 4 * rec,
-               abrep_r=(17 - 11 * fin) * de_pie + 4 * rec, tobillo_r=-42 * fin * de_pie,
+               abrep_r=-(abre - 4 * fin) * de_pie, tobillo_r=-42 * fin * de_pie,
                cabeza=(24 * mira_pelota - 4 * (1 - mira_pelota)) * de_pie, cabeza_gira=-0.8 * giro * mira_pelota)
     # el palo: del mango (la mano derecha) hacia donde toca en cada cuadro
     sc = bpy.context.scene
@@ -943,6 +946,166 @@ def swing_golf(p: Personaje, f0: int, fps: int, pos, mira: float, palo) -> int:
         previo = q.copy()
         palo.rotation_quaternion = q
         palo.keyframe_insert("rotation_quaternion", frame=f)
+    sc.frame_set(1)
+    return golpe
+
+
+# ---------------------------------------------------------------- béisbol
+
+# El bateo, clave por clave: (segundos respecto al golpe, manos vistas desde la cadera [x hacia el lanzador,
+# -y hacia el plato, z arriba desde la cintura; en tamaños del muñeco], giro de hombros en grados [negativo se
+# aleja del lanzador], hacia dónde apunta el bate [mismos ejes]). El bate da casi vuelta y media: arriba junto al
+# hombro de atrás, se acuesta, cruza el plato de lleno en el golpe y termina envuelto en la espalda.
+_BATEO = [
+    (-0.60, (-0.20, -0.22, 0.40), -12.0, (-0.28, 0.22, 0.93)),    # postura: bate arriba, junto al hombro de atrás
+    (-0.36, (-0.27, -0.20, 0.43), -24.0, (-0.10, 0.42, 0.90)),    # carga: manos atrás, el peso al pie de atrás
+    (-0.18, (-0.25, -0.22, 0.38), -20.0, (-0.45, 0.55, 0.70)),    # arranca: el bate se acuesta
+    (-0.10, (-0.14, -0.30, 0.27), 5.0, (-0.85, 0.42, 0.32)),      # las manos por delante, el bate retrasado
+    (-0.045, (0.02, -0.35, 0.18), 30.0, (-0.80, -0.58, 0.06)),
+    (0.0, (0.14, -0.32, 0.14), 52.0, (0.12, -0.99, -0.06)),       # contacto: brazos casi estirados, bate atravesado
+    (0.06, (0.26, -0.25, 0.20), 75.0, (0.90, -0.42, 0.06)),       # el bate sigue de largo hacia el lanzador
+    (0.14, (0.26, -0.10, 0.34), 95.0, (0.70, 0.62, 0.35)),
+    (0.30, (0.16, -0.08, 0.50), 105.0, (-0.60, 0.65, -0.45)),     # final: manos al hombro de adelante, bate a la espalda
+]
+
+
+def bate_beisbol(p: Personaje):
+    """Bate de béisbol con su pomo, el mango delgado y el barril grueso en la punta. Va en la mano derecha, pero
+    su postura la anima `swing_bate` cuadro por cuadro. Regresa (bate, punto dulce)."""
+    s = p.s
+    largo = 0.8 * s
+    m = _mat("bate", (0.75, 0.55, 0.3), 0.4)
+    b = _vacio(f"{p.raiz.name}_bate", p.j["mano_r"])
+    b.rotation_mode = "QUATERNION"
+    bpy.ops.mesh.primitive_cone_add(radius1=0.05 * s, radius2=0.02 * s, depth=largo, vertices=24)
+    palo = bpy.context.object; palo.data.materials.append(m); palo.parent = b
+    bpy.ops.object.shade_smooth()
+    palo.location = (0, 0, -largo / 2 + 0.07 * s)
+    _esfera(f"{p.raiz.name}_pomo", b, 0.03 * s, m, (0, 0, 0.07 * s), (1, 1, 0.6))
+    _esfera(f"{p.raiz.name}_punta", b, 0.05 * s, m, (0, 0, -largo + 0.07 * s), (1, 1, 0.5))
+    dulce = _vacio("punto_dulce", b, (0, 0, -0.60 * s))
+    return b, dulce
+
+
+def swing_bate(p: Personaje, f0: int, fps: int, pos, mira: float, bate) -> int:
+    """Bateo completo de béisbol (diestro, con el pecho hacia el plato y el lanzador a su izquierda):
+    espera con las rodillas dobladas, los pies bien separados y el bate arriba; carga el peso atrás y da un paso
+    corto hacia el lanzador; gira la cadera y los hombros con las manos por delante y el bate retrasado; pega con
+    los brazos casi estirados y el bate atravesado sobre el plato; y termina con el pecho hacia el lanzador, el
+    bate envuelto en la espalda y el pie de atrás girado sobre la punta. Mira la pelota hasta el golpe.
+    Las dos manos van en el mango (`_BATEO`) y los brazos se resuelven a partir de ellas; cada pie tiene su
+    sitio en el piso y las piernas se resuelven hacia él (no resbalan ni se hunden).
+    Regresa el cuadro del golpe (el mismo de `T.f_swing`)."""
+    s = p.s
+    _, golpe = T.f_swing(fps, f0)
+    f_fin = golpe + int(0.9 * fps)
+    p.torso.rotation_mode = "ZYX"                     # primero gira sobre la espalda y luego se inclina
+    l1, l2 = 0.28 * s, 0.29 * s
+    alcance = (l1 + l2) * 0.985
+    estado: dict = {}
+
+    def pierna(sx, raiz_x, raiz_z, pie):
+        """Ángulos de una pierna para que su tobillo quede en `pie` (x a su izquierda, y atrás, z arriba; todo
+        respecto a su sitio en el piso): (muslo, rodilla, apertura)."""
+        vx, vy, vz = pie[0] - (raiz_x + sx * 0.1 * s), pie[1], pie[2] - (raiz_z - 0.04 * s)
+        linea, ang, dob = _ik(p.muslo_l, p.pierna_l, -vy, math.hypot(vx, vz))
+        return math.degrees(linea + ang), math.degrees(dob), -math.degrees(math.atan2(sx * vx, -vz))   # negativo abre
+    dirs = {}
+
+    def suave(x):
+        x = max(0.0, min(1.0, x))
+        return x * x * (3 - 2 * x)
+
+    for f in range(f0, f_fin + 1):
+        t = (f - golpe) / fps
+        manos, giro, d = _curva(_BATEO, t)
+        gira = suave((t + 0.14) / 0.26)               # la cadera abre: 0 antes de arrancar, 1 justo después del golpe
+        rec = suave((t - 0.62) / 0.26)                # al final se endereza y baja el bate
+        paso = math.sin(math.pi * suave((t + 0.44) / 0.28)) if t < -0.16 else 0.0   # el pie de adelante se levanta y pisa
+        dado = suave((t + 0.44) / 0.28)               # 0 antes del paso, 1 con el pie ya plantado
+        espera = t < -0.60
+        vaiven = math.sin(2 * math.pi * 1.5 * (f - f0) / fps) if espera else 0.0     # menea el bate mientras espera
+        inc = (14.0 - 6.0 * gira) * (1 - rec)
+        giro *= 1 - rec
+        rt = Euler((math.radians(inc), 0.0, math.radians(giro)), "ZYX").to_matrix()
+        d = Vector(d)
+        if espera:
+            d = d + Vector((0.07 * vaiven, 0.05 * math.cos(2 * math.pi * 1.5 * (f - f0) / fps), 0))
+        d = d.normalized()
+        dirs[f] = (d, rec)
+        agarre = rt.transposed() @ (Vector(manos) * s + Vector((0.006 * s * vaiven, 0, 0)))   # en el torso
+        d_t = rt.transposed() @ d
+        hombros = {"l": Vector((0.22 * s, 0, 0.47 * s)), "r": Vector((-0.22 * s, 0, 0.47 * s))}
+        for _ in range(4):                            # que las dos manos alcancen el mango
+            for lado, h in hombros.items():
+                obj = agarre - d_t * (0.07 * s if lado == "l" else 0.0)
+                v = obj - h
+                if v.length > alcance:
+                    agarre = agarre + v.normalized() * (alcance - v.length)
+        eul = {}
+        for lado, sx in (("l", 1), ("r", -1)):
+            obj = agarre - d_t * (0.07 * s if lado == "l" else 0.0)      # la izquierda agarra junto al pomo
+            reposo = Vector((sx * 0.25 * s, -0.04 * s, (0.47 - 0.55) * s))
+            obj = obj.lerp(reposo, rec if lado == "l" else rec * 0.85)
+            h = hombros[lado]
+            linea = obj - h
+            largo = max(abs(l1 - l2) + 1e-4, min(linea.length, alcance))
+            n = linea.normalized()
+            polo = Vector((sx * 0.45, 0.45, -0.75))                       # codos hacia abajo y un poco atrás
+            m = polo - n * polo.dot(n)
+            m = m.normalized() if m.length > 1e-4 else Vector((sx, 0, 0))
+            ca = (l1 * l1 + largo * largo - l2 * l2) / (2 * l1 * largo)
+            codo = h + n * (l1 * ca) + m * (l1 * math.sqrt(max(0.0, 1 - ca * ca)))
+            mano = h + n * largo
+            ang = _angulos_brazo((codo - h).normalized(), (mano - codo).normalized(), estado.get(lado))
+            estado[lado] = ang
+            eul[lado] = ((ang[0], 0.0, ang[1]), (-ang[2], 0.0, ang[3]))
+        ve = 1 - suave((t - 0.02) / 0.22)             # los ojos en la pelota hasta el golpe; luego la siguen
+        de_pie = 1 - rec
+        carga = math.sin(math.pi * suave((t + 0.60) / 0.50)) if t < -0.10 else 0.0   # el peso va atrás y regresa
+        # los pies no resbalan: cada tobillo tiene su sitio en el piso y las piernas se resuelven hacia él.
+        # Al terminar junta los pies con dos pasos cortos (primero el de atrás) y queda de pie.
+        piso = 0.03 * s                               # altura del tobillo con el pie apoyado (la de estar de pie)
+        ur, ul = suave(rec / 0.55), suave((rec - 0.45) / 0.55)
+        raiz_x = (0.04 * gira - 0.04 * carga) * s * (1 - rec)
+        raiz_z = (0.85 - 0.02 * gira) * s
+        raiz_z += (p.alto_cadera - raiz_z) * rec
+        pie_l = Vector(((0.34 + 0.16 * dado) * s, 0.0, piso + 0.10 * s * paso)).lerp(Vector((0.1 * s, 0, piso)), ul)
+        pie_r = Vector(((-0.34 + 0.04 * gira) * s, 0.0, piso + 0.14 * s * gira)).lerp(Vector((-0.1 * s, 0, piso)), ur)
+        pie_l.z += 0.05 * s * math.sin(math.pi * ul)
+        pie_r.z += 0.05 * s * math.sin(math.pi * ur)
+        ml, rl, al = pierna(1, raiz_x, raiz_z, pie_l)
+        mr, rr, ar = pierna(-1, raiz_x, raiz_z, pie_r)
+        raiz = Vector((pos[0] + math.cos(mira) * raiz_x, pos[1] + math.sin(mira) * raiz_x, raiz_z))
+        p.pose(f, pos=raiz, mira=mira, inclina=inc, gira=giro,
+               eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1],
+               pierna_l=ml, rodilla_l=rl, abrep_l=al, tobillo_l=rl - ml,
+               pierna_r=mr, rodilla_r=rr, abrep_r=ar, tobillo_r=rr - mr - 50 * gira * (1 - ur),
+               cabeza=(8 * ve - 2) * de_pie, cabeza_gira=max(-80.0, min(80.0, 66.0 - giro)) * ve * de_pie)
+    # segunda pasada, ya con la pose puesta: el bate, del mango (la mano derecha) hacia donde toca en cada cuadro
+    sc = bpy.context.scene
+    previo = None
+    plano = Vector((0, 0, 1))
+    for f in range(f0, f_fin + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        d, rec = dirs[f]
+        mano = p.j["mano_r"].matrix_world
+        dm = (p.raiz.matrix_world.to_3x3() @ d).normalized()
+        ez = -dm
+        ex = plano.cross(ez)
+        ex = ex.normalized() if ex.length > 1e-3 else Vector((1, 0, 0))
+        ey = ez.cross(ex)
+        giro_m = Matrix((ex, ey, ez)).transposed().to_4x4()
+        local = mano.inverted() @ (Matrix.Translation(mano.translation) @ giro_m)
+        q = local.to_quaternion()
+        if rec > 0:
+            q = q.slerp(Quaternion(), rec)
+        if previo is not None and previo.dot(q) < 0:
+            q.negate()
+        previo = q.copy()
+        bate.rotation_quaternion = q
+        bate.keyframe_insert("rotation_quaternion", frame=f)
     sc.frame_set(1)
     return golpe
 

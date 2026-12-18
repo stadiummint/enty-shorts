@@ -1104,18 +1104,23 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         llega = tiro(o, fo, mano, (x0, 2.6, 5.75), suelta, T.VUELO_CANASTA, fps)
         return [(suelta, (0, 0, 0)), (llega, (0, 0.5, 1.0)), (llega + int(0.9 * fps), (0, 0.2, 0.2))]
     if tipo in ("tenis", "beisbol", "golf", "hockey"):
-        # la pelota viaja a lo largo de x. Tenis y béisbol: de perfil a la cámara, mirando hacia donde viene.
-        # Golf: de frente a la cámara, con la línea de tiro hacia la derecha (como se para un golfista).
+        # la pelota viaja a lo largo de x. Tenis: de perfil a la cámara, mirando hacia donde viene.
+        # Golf y béisbol: de frente a la cámara, con la línea de tiro hacia la derecha (como se paran el golfista
+        # y el bateador: de lado a la pelota).
         # Hockey: el mismo swing bajo del golf pero de perfil, así el disco sale hacia la portería del fondo.
         frente = Vector((1, 0, 0))
         bajo = tipo in ("golf", "hockey")
-        rumbo = 0.0 if tipo == "golf" else math.pi / 2
-        sitio = (x0 - 0.9, 0.9, 0) if tipo == "golf" else (x0 - 1.1, -0.9, 0) if tipo == "hockey" else (x0 - 0.9, 0.2, 0)
+        de_frente = tipo in ("golf", "beisbol")              # con el pecho a la cámara y el objetivo a su izquierda
+        rumbo = 0.0 if de_frente else math.pi / 2
+        sitio = (x0 - 0.9, 0.9, 0) if de_frente else (x0 - 1.1, -0.9, 0) if tipo == "hockey" else (x0 - 0.9, 0.2, 0)
         p = P.Personaje("jugador", sitio, 2.3, equipo=2, seed=11, mira=rumbo)
         ini, golpe = T.f_swing(fps, f0)
         if tipo == "golf":                                    # swing completo, con su propio palo
             palo, dulce = P.palo_golf(p)
             P.swing_golf(p, f0, fps, sitio[:2], rumbo, palo)
+        elif tipo == "beisbol":                               # bateo completo, con las dos manos en el bate
+            madero, dulce = P.bate_beisbol(p)
+            P.swing_bate(p, f0, fps, sitio[:2], rumbo, madero)
         else:
             dulce = P.raqueta(p) if tipo == "tenis" else P.bate(p, golf=bajo, hockey=tipo == "hockey")
             P.parado(p, f0, ini, fps, mira=rumbo)
