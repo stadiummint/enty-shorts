@@ -1,0 +1,831 @@
+"""Enty Sports en 2D ilustrado: cada escena dibuja lo que cuenta la voz.
+
+Estilo (pedido de SM el 18 dic, con un Short de ejemplo): ilustración plana con contorno oscuro, personajes
+sencillos de cabeza grande, un lugar distinto por escena (sala con tele, estadio, taller, espacio…), cifras grandes
+con su etiqueta y subtítulos arriba que siguen la voz palabra por palabra.
+
+Cada escena del guion trae `dibujo` (ver GUIONISTA-SPORTS.md):
+  {"lugar": "sala_tv", "accion": "mirar_tele", "cifra": {"valor": "1970", "etiqueta": "MUNDIAL"},
+   "objeto": "balon_clasico", "camiseta": "verde", "numero": "10"}
+Sin `dibujo`, la escena se arma con lo que ya trae `visual` (número, comparación, pregunta, cierre).
+
+Se dibuja con cairo (vectores, antialias) y los textos con Pillow (las fuentes del repo).
+Prueba local:  python -m sports.ilustrado guiones-sports/004-...json --salida /tmp/x.mp4
+"""
+from __future__ import annotations
+
+import math
+import random
+import re
+import subprocess
+from functools import lru_cache
+from pathlib import Path
+
+try:
+    import cairocffi as cairo   # ya viene con cairosvg (requirements): no hay que compilar pycairo
+except ImportError:
+    import cairo
+from PIL import Image, ImageDraw, ImageFont
+
+from . import config
+
+W, H, FPS = config.WIDTH, config.HEIGHT, config.FPS
+TINTA = (0.11, 0.10, 0.18)          # contorno de todo
+ROOT = Path(__file__).resolve().parent.parent
+FUENTE_TITULO = ROOT / "assets/sports/fonts/Anton-Regular.ttf"
+FUENTE_TEXTO = ROOT / "assets/fonts/Baloo2.ttf"
+
+PIELES = [(0.98, 0.80, 0.65), (0.87, 0.64, 0.45), (0.65, 0.43, 0.28), (0.45, 0.29, 0.19), (0.94, 0.72, 0.55)]
+PELOS = [(0.16, 0.11, 0.08), (0.42, 0.25, 0.12), (0.08, 0.07, 0.07), (0.80, 0.58, 0.25), (0.30, 0.18, 0.10)]
+CAMISETAS = {"verde": (0.13, 0.66, 0.42), "rojo": (0.88, 0.20, 0.22), "azul": (0.18, 0.42, 0.85),
+             "amarillo": (0.99, 0.78, 0.15), "blanco": (0.96, 0.96, 0.96), "morado": (0.50, 0.30, 0.75),
+             "naranja": (0.98, 0.52, 0.16)}
+
+
+def hx(c: str) -> tuple:
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def ease(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def pop(t: float, t0: float, dur: float = 0.35) -> float:
+    """0→1 con un pequeño rebote (para que las cosas aparezcan con vida)."""
+    x = (t - t0) / dur
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
+
+
+# ---------------------------------------------------------------- primitivas
+
+def relleno(ctx, color, contorno: float = 6.0):
+    ctx.set_source_rgb(*color)
+    if contorno:
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(contorno)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke()
+    else:
+        ctx.fill()
+
+
+def rect_r(ctx, x, y, w, h, r):
+    r = min(r, w / 2, h / 2)
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+
+def circulo(ctx, x, y, r, color, contorno=6.0):
+    ctx.new_path()
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    relleno(ctx, color, contorno)
+
+
+def miembro(ctx, x0, y0, x1, y1, grosor, color, contorno=6.0):
+    """Brazo o pierna: trazo grueso redondeado con su contorno."""
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(x0, y0)
+    ctx.line_to(x1, y1)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(grosor + 2 * contorno)
+    ctx.stroke()
+    ctx.move_to(x0, y0)
+    ctx.line_to(x1, y1)
+    ctx.set_source_rgb(*color)
+    ctx.set_line_width(grosor)
+    ctx.stroke()
+
+
+def miembro2(ctx, a, b, c, grosor, color, contorno=6.0):
+    """Dos segmentos (hombro-codo-mano) dibujados como uno solo."""
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for ancho, col in ((grosor + 2 * contorno, TINTA), (grosor, color)):
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+        ctx.line_to(*c)
+        ctx.set_source_rgb(*col)
+        ctx.set_line_width(ancho)
+        ctx.stroke()
+
+
+def gradiente_v(ctx, x, y, w, h, arriba, abajo):
+    g = cairo.LinearGradient(0, y, 0, y + h)
+    g.add_color_stop_rgb(0, *arriba)
+    g.add_color_stop_rgb(1, *abajo)
+    ctx.rectangle(x, y, w, h)
+    ctx.set_source(g)
+    ctx.fill()
+
+
+# ---------------------------------------------------------------- personaje
+
+class Persona:
+    """Personaje plano de cabeza grande. Todo se mide con `s` (alto aproximado = 5.2 s)."""
+
+    def __init__(self, semilla: int, camiseta=(0.13, 0.66, 0.42), numero: str = "", pelo: str | None = None,
+                 nina: bool | None = None, pantalon=None):
+        r = random.Random(semilla)
+        self.piel = r.choice(PIELES)
+        self.color_pelo = r.choice(PELOS)
+        self.nina = r.random() < 0.45 if nina is None else nina
+        self.pelo = pelo or (r.choice(["coleta", "chongo", "largo"]) if self.nina else r.choice(["corto", "rizado", "pico"]))
+        self.camiseta = camiseta
+        self.pantalon = pantalon or (0.12, 0.14, 0.25)
+        self.numero = numero
+        self.fase = r.random() * 6.28
+        self.parpadeo = r.random() * 3
+
+    def dibujar(self, ctx, x, piso, s, t, pose: dict | None = None):
+        """`x`, `piso`: dónde pisa. pose: brazos ('arriba', 'senala', 'cadera', 'pensar', 'abajo', 'aplaude',
+        'sostiene'), 'mira' (-1 izquierda, 0 frente, 1 derecha), 'salto' (0..1), 'boca' ('sonrisa','o','abierta'),
+        'paso' (caminar: fase), 'patada' (0..1), 'sentado' (bool)."""
+        p = pose or {}
+        resp = math.sin(t * 2.4 + self.fase) * 0.035 * s          # respira
+        salto = p.get("salto", 0.0) * s * 1.1
+        sentado = p.get("sentado", False)
+        cadera_y = piso - (1.0 if sentado else 2.0) * s - salto
+        hombro_y = cadera_y - 1.55 * s + resp
+        cuello_y = hombro_y - 0.12 * s
+        cab_r = 1.02 * s
+        cab_y = cuello_y - cab_r * 0.92
+        mira = p.get("mira", 0)
+        ropa = self.camiseta
+        # piernas
+        paso = p.get("paso")
+        for lado in (-1, 1):
+            hx_ = x + lado * 0.34 * s
+            if sentado:
+                rod = (hx_ + 0.95 * s * (1 if mira >= 0 else -1) * 0 + lado * 0.1 * s, cadera_y + 0.05 * s)
+                rod = (hx_ + 0.9 * s * (-1 if mira < 0 else 1) if False else hx_, cadera_y)
+                pie = (hx_ + lado * 0.05 * s, piso - 0.12 * s)
+                miembro2(ctx, (hx_, cadera_y), (hx_ + 0.75 * s * (1 if lado > 0 else -1) * 0.2, cadera_y + 0.1 * s),
+                         pie, 0.5 * s, self.pantalon)
+                self._zapato(ctx, pie[0], piso, s, lado)
+                continue
+            dx = 0.0
+            if paso is not None:
+                dx = math.sin(paso + (0 if lado < 0 else math.pi)) * 0.45 * s
+            if p.get("patada") and lado > 0:
+                k = p["patada"]
+                ang = -0.6 + 1.9 * k
+                pie = (hx_ + math.sin(ang) * 1.9 * s, cadera_y + math.cos(ang) * 1.9 * s)
+            else:
+                pie = (hx_ + dx, piso - 0.12 * s + (salto * 0.15))
+            rod = ((hx_ + pie[0]) / 2 + 0.06 * s, (cadera_y + pie[1]) / 2)
+            miembro2(ctx, (hx_, cadera_y), rod, pie, 0.42 * s, self.piel)
+            # short
+            miembro(ctx, hx_, cadera_y, hx_ + (rod[0] - hx_) * 0.45, cadera_y + (rod[1] - cadera_y) * 0.45,
+                    0.62 * s, self.pantalon)
+            # calceta
+            miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * 0.42,
+                    pie[1] + (rod[1] - pie[1]) * 0.42, 0.44 * s, (0.97, 0.97, 0.97), 5)
+            self._zapato(ctx, pie[0], pie[1] + 0.12 * s, s, lado)
+        # torso (camiseta)
+        ctx.new_path()
+        ctx.move_to(x - 0.78 * s, hombro_y + 0.1 * s)
+        ctx.curve_to(x - 0.9 * s, hombro_y - 0.1 * s, x - 0.4 * s, hombro_y - 0.15 * s, x, hombro_y - 0.15 * s)
+        ctx.curve_to(x + 0.4 * s, hombro_y - 0.15 * s, x + 0.9 * s, hombro_y - 0.1 * s, x + 0.78 * s, hombro_y + 0.1 * s)
+        ctx.line_to(x + 0.68 * s, cadera_y + 0.15 * s)
+        ctx.line_to(x - 0.68 * s, cadera_y + 0.15 * s)
+        ctx.close_path()
+        relleno(ctx, ropa)
+        if self.numero:
+            _texto_cairo(ctx, self.numero, x, (hombro_y + cadera_y) / 2 + 0.05 * s, 0.85 * s,
+                         (1, 1, 1) if sum(ropa) < 2.4 else TINTA)
+        # brazos
+        brazos = p.get("brazos", "abajo")
+        for lado in (-1, 1):
+            hom = (x + lado * 0.72 * s, hombro_y + 0.15 * s)
+            codo, mano = self._brazo(brazos, lado, hom, s, t, cab_y, x)
+            miembro2(ctx, hom, codo, mano, 0.36 * s, self.piel)
+            miembro(ctx, hom[0], hom[1], hom[0] + (codo[0] - hom[0]) * 0.35, hom[1] + (codo[1] - hom[1]) * 0.35,
+                    0.5 * s, ropa)
+            circulo(ctx, mano[0], mano[1], 0.24 * s, self.piel, 5)
+        self.manos = [self._brazo(brazos, lado, (x + lado * 0.72 * s, hombro_y + 0.15 * s), s, t, cab_y, x)[1]
+                      for lado in (-1, 1)]
+        # cuello y cabeza
+        miembro(ctx, x, cuello_y + 0.15 * s, x, cab_y + cab_r * 0.6, 0.42 * s, self.piel)
+        self._pelo_atras(ctx, x, cab_y, cab_r)
+        circulo(ctx, x, cab_y, cab_r, self.piel)
+        for lado in (-1, 1):   # orejas
+            circulo(ctx, x + lado * cab_r * 0.97, cab_y + cab_r * 0.1, cab_r * 0.2, self.piel, 5)
+        circulo(ctx, x, cab_y, cab_r, self.piel)
+        self._cara(ctx, x + mira * cab_r * 0.22, cab_y, cab_r, t, p.get("boca", "sonrisa"))
+        self._pelo_frente(ctx, x, cab_y, cab_r)
+        self.cabeza = (x, cab_y, cab_r)
+
+    def _brazo(self, brazos, lado, hom, s, t, cab_y, x):
+        ola = math.sin(t * 7 + self.fase) * 0.18
+        if brazos == "arriba":
+            codo = (hom[0] + lado * 0.45 * s, hom[1] - 0.9 * s)
+            mano = (hom[0] + lado * (0.75 + ola * lado) * s, hom[1] - 1.9 * s)
+        elif brazos == "senala" and lado > 0:
+            codo = (hom[0] + 0.7 * s, hom[1] - 0.3 * s)
+            mano = (hom[0] + 1.5 * s, hom[1] - 0.75 * s)
+        elif brazos == "pensar" and lado > 0:
+            codo = (hom[0] + 0.25 * s, hom[1] + 0.9 * s)
+            mano = (x + 0.35 * s, cab_y + 0.95 * s)
+        elif brazos == "cadera":
+            codo = (hom[0] + lado * 0.6 * s, hom[1] + 0.55 * s)
+            mano = (hom[0] + lado * 0.05 * s, hom[1] + 1.25 * s)
+        elif brazos == "aplaude":
+            k = abs(math.sin(t * 9 + self.fase))
+            codo = (hom[0] + lado * 0.35 * s, hom[1] + 0.85 * s)
+            mano = (x + lado * (0.12 + 0.35 * k) * s, hom[1] + 0.55 * s)
+        elif brazos == "sostiene":
+            codo = (hom[0] + lado * 0.25 * s, hom[1] + 0.95 * s)
+            mano = (x + lado * 0.55 * s, hom[1] + 0.85 * s)
+        else:
+            codo = (hom[0] + lado * 0.12 * s, hom[1] + 0.85 * s)
+            mano = (hom[0] + lado * 0.2 * s, hom[1] + 1.65 * s + math.sin(t * 2.4 + self.fase) * 0.03 * s)
+        return codo, mano
+
+    def _zapato(self, ctx, x, y, s, lado):
+        ctx.new_path()
+        rect_r(ctx, x - 0.32 * s, y - 0.22 * s, 0.7 * s, 0.26 * s, 0.12 * s)
+        relleno(ctx, (0.15, 0.15, 0.18), 5)
+
+    def _cara(self, ctx, x, y, r, t, boca):
+        parp = (t + self.parpadeo) % 3.4 < 0.12
+        for lado in (-1, 1):
+            ex, ey = x + lado * r * 0.36, y - r * 0.02
+            if parp:
+                ctx.move_to(ex - r * 0.14, ey)
+                ctx.line_to(ex + r * 0.14, ey)
+                ctx.set_source_rgb(*TINTA)
+                ctx.set_line_width(r * 0.07)
+                ctx.stroke()
+            else:
+                circulo(ctx, ex, ey, r * 0.17, (1, 1, 1), r * 0.045)
+                circulo(ctx, ex + r * 0.03, ey + r * 0.02, r * 0.09, TINTA, 0)
+                circulo(ctx, ex + r * 0.06, ey - r * 0.02, r * 0.03, (1, 1, 1), 0)
+            # ceja
+            ctx.move_to(ex - r * 0.16, ey - r * 0.28)
+            ctx.curve_to(ex - r * 0.05, ey - r * 0.35, ex + r * 0.08, ey - r * 0.35, ex + r * 0.17, ey - r * 0.27)
+            ctx.set_source_rgb(*TINTA)
+            ctx.set_line_width(r * 0.07)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.stroke()
+        # mejillas
+        for lado in (-1, 1):
+            ctx.arc(x + lado * r * 0.55, y + r * 0.3, r * 0.12, 0, 2 * math.pi)
+            ctx.set_source_rgba(0.95, 0.45, 0.45, 0.35)
+            ctx.fill()
+        by = y + r * 0.45
+        if boca == "o":
+            ctx.new_path()
+            ctx.save()
+            ctx.translate(x, by)
+            ctx.scale(1, 1.25)
+            ctx.arc(0, 0, r * 0.12, 0, 2 * math.pi)
+            ctx.restore()
+            relleno(ctx, (0.45, 0.12, 0.15), r * 0.05)
+        elif boca == "abierta":
+            ctx.new_path()
+            ctx.move_to(x - r * 0.25, by - r * 0.05)
+            ctx.curve_to(x - r * 0.2, by + r * 0.3, x + r * 0.2, by + r * 0.3, x + r * 0.25, by - r * 0.05)
+            ctx.close_path()
+            relleno(ctx, (0.45, 0.12, 0.15), r * 0.05)
+        else:
+            ctx.new_path()
+            ctx.arc(x, by - r * 0.12, r * 0.22, 0.2 * math.pi, 0.8 * math.pi)
+            ctx.set_source_rgb(*TINTA)
+            ctx.set_line_width(r * 0.07)
+            ctx.stroke()
+
+    def _pelo_atras(self, ctx, x, y, r):
+        c = self.color_pelo
+        if self.pelo == "largo":
+            ctx.new_path()
+            rect_r(ctx, x - r * 1.05, y - r * 0.4, r * 2.1, r * 1.9, r * 0.5)
+            relleno(ctx, c)
+        elif self.pelo == "coleta":
+            circulo(ctx, x + r * 1.05, y - r * 0.2, r * 0.42, c)
+            circulo(ctx, x + r * 1.25, y + r * 0.35, r * 0.32, c)
+
+    def _pelo_frente(self, ctx, x, y, r):
+        c = self.color_pelo
+        ctx.new_path()
+        if self.pelo == "rizado":
+            for i in range(9):
+                a = math.pi * (1.05 + i * 0.112)
+                circulo(ctx, x + math.cos(a) * r * 0.92, y + math.sin(a) * r * 0.92, r * 0.3, c, 5)
+            return
+        ctx.arc(x, y, r * 1.03, math.pi * 1.02, math.pi * 1.98)
+        if self.pelo == "pico":
+            ctx.line_to(x + r * 0.75, y - r * 0.45)
+            ctx.line_to(x + r * 0.35, y - r * 0.75)
+            ctx.line_to(x + r * 0.1, y - r * 0.5)
+            ctx.line_to(x - r * 0.25, y - r * 0.8)
+            ctx.line_to(x - r * 0.75, y - r * 0.4)
+        else:
+            ctx.curve_to(x + r * 0.6, y - r * 0.45, x - r * 0.2, y - r * 0.7, x - r * 1.02, y - r * 0.1)
+        ctx.close_path()
+        relleno(ctx, c, 5)
+        if self.pelo == "chongo":
+            circulo(ctx, x, y - r * 1.15, r * 0.36, c, 5)
+
+
+def _texto_cairo(ctx, txt, x, y, alto, color):
+    ctx.select_font_face("DejaVu Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(alto)
+    e = ctx.text_extents(txt)
+    ctx.move_to(x - e.width / 2 - e.x_bearing, y - e.height / 2 - e.y_bearing)
+    ctx.set_source_rgb(*color)
+    ctx.show_text(txt)
+
+
+# ---------------------------------------------------------------- objetos
+
+def balon_clasico(ctx, x, y, r, giro=0.0):
+    """El balón de 32 gajos, visto de frente: pentágono central y cinco a su alrededor."""
+    circulo(ctx, x, y, r, (0.98, 0.98, 0.98), max(4, r * 0.07))
+    ctx.save()
+    ctx.arc(x, y, r * 0.96, 0, 2 * math.pi)
+    ctx.clip()
+
+    def penta(cx, cy, rr, rot):
+        ctx.new_path()
+        for k in range(5):
+            a = rot + k * 2 * math.pi / 5 - math.pi / 2
+            ctx.line_to(cx + math.cos(a) * rr, cy + math.sin(a) * rr)
+        ctx.close_path()
+        ctx.set_source_rgb(*TINTA)
+        ctx.fill()
+
+    penta(x, y, r * 0.33, giro)
+    for k in range(5):
+        a = giro + k * 2 * math.pi / 5 - math.pi / 2
+        penta(x + math.cos(a) * r * 0.86, y + math.sin(a) * r * 0.86, r * 0.3, giro + math.pi / 5)
+        ctx.move_to(x + math.cos(a) * r * 0.33, y + math.sin(a) * r * 0.33)
+        ctx.line_to(x + math.cos(a) * r * 0.6, y + math.sin(a) * r * 0.6)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(r * 0.04)
+        ctx.stroke()
+    ctx.restore()
+    ctx.new_path()
+    ctx.arc(x - r * 0.35, y - r * 0.4, r * 0.18, 0, 2 * math.pi)
+    ctx.set_source_rgba(1, 1, 1, 0.6)
+    ctx.fill()
+
+
+def balon_cafe(ctx, x, y, r):
+    circulo(ctx, x, y, r, (0.62, 0.40, 0.22), max(4, r * 0.07))
+    for k in (-1, 0, 1):
+        ctx.move_to(x - r * 0.9, y + k * r * 0.45)
+        ctx.curve_to(x - r * 0.3, y + k * r * 0.6, x + r * 0.3, y + k * r * 0.6, x + r * 0.9, y + k * r * 0.45)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(r * 0.05)
+        ctx.stroke()
+
+
+def tele_antigua(ctx, x, y, w, t, pantalla="bn_partido"):
+    """Televisor de los 70 con patas y antena; en la pantalla un partido en blanco y negro."""
+    h = w * 0.78
+    for lado in (-1, 1):   # antena
+        miembro(ctx, x, y - h / 2, x + lado * w * 0.32, y - h / 2 - w * 0.38, w * 0.018, (0.5, 0.5, 0.55), 3)
+        circulo(ctx, x + lado * w * 0.32, y - h / 2 - w * 0.38, w * 0.025, (0.5, 0.5, 0.55), 3)
+    for lado in (-1, 1):   # patas
+        miembro(ctx, x + lado * w * 0.3, y + h / 2, x + lado * w * 0.36, y + h / 2 + w * 0.22, w * 0.03, (0.35, 0.22, 0.12), 4)
+    ctx.new_path()
+    rect_r(ctx, x - w / 2, y - h / 2, w, h, w * 0.08)
+    relleno(ctx, (0.55, 0.34, 0.18), 7)
+    sx, sy, sw, sh = x - w * 0.42, y - h * 0.38, w * 0.62, h * 0.76
+    ctx.new_path()
+    rect_r(ctx, sx, sy, sw, sh, w * 0.07)
+    relleno(ctx, (0.62, 0.64, 0.62), 6)
+    ctx.save()
+    rect_r(ctx, sx, sy, sw, sh, w * 0.07)
+    ctx.clip()
+    if pantalla == "bn_partido":
+        gradiente_v(ctx, sx, sy, sw, sh, (0.55, 0.56, 0.55), (0.42, 0.43, 0.42))
+        for k in range(1, 4):  # líneas de la cancha
+            ctx.move_to(sx, sy + sh * k / 4)
+            ctx.line_to(sx + sw, sy + sh * k / 4)
+            ctx.set_source_rgba(0.75, 0.75, 0.75, 0.5)
+            ctx.set_line_width(2)
+            ctx.stroke()
+        bx = sx + sw * (0.5 + 0.3 * math.sin(t * 1.3))
+        by = sy + sh * (0.55 + 0.15 * math.cos(t * 1.9))
+        circulo(ctx, bx, by, w * 0.025, (0.6, 0.6, 0.6), 0)   # el balón casi no se ve: ¡ese era el problema!
+        for k in range(4):  # jugadores grises
+            px = sx + sw * ((0.2 + k * 0.22 + 0.05 * math.sin(t * 2 + k)) % 1)
+            circulo(ctx, px, sy + sh * (0.4 + 0.1 * (k % 2)), w * 0.022, (0.25, 0.25, 0.25), 0)
+    elif pantalla == "bn_telstar":
+        gradiente_v(ctx, sx, sy, sw, sh, (0.55, 0.56, 0.55), (0.42, 0.43, 0.42))
+        balon_clasico(ctx, sx + sw / 2, sy + sh / 2, sh * 0.3, t * 1.5)
+    # ruido de tele
+    r = random.Random(int(t * 24))
+    for _ in range(60):
+        ctx.rectangle(sx + r.random() * sw, sy + r.random() * sh, 3, 2)
+        ctx.set_source_rgba(1, 1, 1, 0.25)
+        ctx.fill()
+    ctx.restore()
+    for k in range(2):  # perillas
+        circulo(ctx, x + w * 0.34, y - h * 0.2 + k * h * 0.3, w * 0.045, (0.85, 0.75, 0.5), 4)
+
+
+def sofa(ctx, x, piso, w):
+    h = w * 0.42
+    ctx.new_path()
+    rect_r(ctx, x - w / 2, piso - h, w, h * 0.75, w * 0.06)
+    relleno(ctx, (0.80, 0.42, 0.22))
+    ctx.new_path()
+    rect_r(ctx, x - w / 2 - w * 0.06, piso - h * 0.75, w * 0.14, h * 0.75, w * 0.05)
+    relleno(ctx, (0.74, 0.37, 0.19))
+    ctx.new_path()
+    rect_r(ctx, x + w / 2 - w * 0.08, piso - h * 0.75, w * 0.14, h * 0.75, w * 0.05)
+    relleno(ctx, (0.74, 0.37, 0.19))
+
+
+def satelite(ctx, x, y, s, t):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.sin(t * 0.8) * 0.15)
+    for lado in (-1, 1):
+        ctx.new_path()
+        ctx.rectangle(lado * s * 0.55 - (s * 0.9 if lado < 0 else 0), -s * 0.22, s * 0.9, s * 0.44)
+        relleno(ctx, (0.22, 0.35, 0.75), 5)
+        for k in range(1, 4):
+            xx = lado * s * 0.55 + (-1 if lado < 0 else 1) * s * 0.9 * k / 4 - (0 if lado > 0 else 0)
+            ctx.move_to(xx, -s * 0.22)
+            ctx.line_to(xx, s * 0.22)
+            ctx.set_source_rgb(*TINTA)
+            ctx.set_line_width(3)
+            ctx.stroke()
+    balon_clasico(ctx, 0, 0, s * 0.5, t * 0.6)   # Telstar se parecía a un balón (de ahí el nombre)
+    ctx.restore()
+
+
+# ---------------------------------------------------------------- lugares
+
+def fondo_sala(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.68, (0.96, 0.86, 0.62), (0.93, 0.78, 0.52))
+    for k in range(0, W, 90):   # papel tapiz de los 70
+        ctx.new_path()
+        for j in range(0, int(H * 0.68), 120):
+            ctx.arc(k + 45, j + 60, 22, 0, 2 * math.pi)
+            ctx.set_source_rgba(0.85, 0.55, 0.25, 0.25)
+            ctx.fill()
+    gradiente_v(ctx, 0, H * 0.68, W, H * 0.32, (0.55, 0.35, 0.2), (0.45, 0.28, 0.16))
+    ctx.move_to(0, H * 0.68)
+    ctx.line_to(W, H * 0.68)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+    # ventana
+    ctx.new_path()
+    rect_r(ctx, 70, 560, 220, 300, 14)
+    relleno(ctx, (0.55, 0.78, 0.95))
+    ctx.move_to(180, 560)
+    ctx.line_to(180, 860)
+    ctx.move_to(70, 710)
+    ctx.line_to(290, 710)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+
+
+def fondo_estadio(ctx, t, noche=True, gente=True):
+    if noche:
+        gradiente_v(ctx, 0, 0, W, H * 0.55, (0.07, 0.08, 0.22), (0.17, 0.16, 0.38))
+    else:
+        gradiente_v(ctx, 0, 0, W, H * 0.55, (0.45, 0.72, 0.95), (0.75, 0.88, 0.98))
+    for lx in (160, W - 160):   # torres de luz
+        miembro(ctx, lx, H * 0.36, lx, 150, 16, (0.55, 0.55, 0.6), 4)
+        ctx.new_path()
+        rect_r(ctx, lx - 80, 90, 160, 80, 10)
+        relleno(ctx, (0.9, 0.9, 0.85), 5)
+        if noche:
+            g = cairo.RadialGradient(lx, 130, 10, lx, 130, 260)
+            g.add_color_stop_rgba(0, 1, 1, 0.85, 0.45)
+            g.add_color_stop_rgba(1, 1, 1, 0.85, 0)
+            ctx.arc(lx, 130, 260, 0, 2 * math.pi)
+            ctx.set_source(g)
+            ctx.fill()
+    # gradas con público
+    gradiente_v(ctx, 0, H * 0.33, W, H * 0.25, (0.30, 0.22, 0.45), (0.22, 0.16, 0.35))
+    if gente:
+        r = random.Random(7)
+        for fila in range(6):
+            yy = H * 0.355 + fila * 70
+            for k in range(-1, W // 62 + 2):
+                xx = k * 62 + (31 if fila % 2 else 0)
+                brinco = max(0.0, math.sin(t * 6 + k * 0.7 + fila)) * 10
+                col = r.choice([(0.95, 0.4, 0.35), (0.3, 0.6, 0.95), (0.98, 0.8, 0.2), (0.4, 0.8, 0.5),
+                                (0.95, 0.95, 0.95), (0.7, 0.45, 0.85)])
+                piel = r.choice(PIELES)
+                ctx.new_path()
+                rect_r(ctx, xx - 22, yy + 20 - brinco, 44, 50, 14)
+                relleno(ctx, col, 4)
+                circulo(ctx, xx, yy - brinco, 19, piel, 4)
+    # cancha
+    gradiente_v(ctx, 0, H * 0.58, W, H * 0.42, (0.30, 0.68, 0.35), (0.22, 0.55, 0.28))
+    for k in range(8):
+        if k % 2:
+            ctx.rectangle(0, H * 0.58 + k * H * 0.0525, W, H * 0.0525)
+            ctx.set_source_rgba(1, 1, 1, 0.05)
+            ctx.fill()
+    ctx.move_to(0, H * 0.58)
+    ctx.line_to(W, H * 0.58)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+
+
+def fondo_espacio(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H, (0.03, 0.03, 0.12), (0.08, 0.06, 0.25))
+    r = random.Random(3)
+    for _ in range(160):
+        x, y, rr = r.random() * W, r.random() * H, r.random() * 3 + 1
+        brillo = 0.5 + 0.5 * math.sin(t * 3 + x)
+        ctx.arc(x, y, rr, 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 1, 1, 0.3 + 0.6 * brillo)
+        ctx.fill()
+    # la Tierra abajo
+    ctx.new_path()
+    ctx.arc(W / 2, H * 1.25, H * 0.55, 0, 2 * math.pi)
+    relleno(ctx, (0.2, 0.45, 0.9), 8)
+    ctx.save()
+    ctx.arc(W / 2, H * 1.25, H * 0.55, 0, 2 * math.pi)
+    ctx.clip()
+    for cx, cy, rr in ((W * 0.3, H * 0.78, 160), (W * 0.75, H * 0.84, 210), (W * 0.5, H * 0.95, 180)):
+        ctx.arc(cx, cy, rr, 0, 2 * math.pi)
+        ctx.set_source_rgb(0.3, 0.7, 0.35)
+        ctx.fill()
+    ctx.restore()
+
+
+def fondo_taller(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.66, (0.80, 0.88, 0.92), (0.70, 0.80, 0.86))
+    gradiente_v(ctx, 0, H * 0.66, W, H * 0.34, (0.55, 0.55, 0.6), (0.45, 0.45, 0.5))
+    ctx.move_to(0, H * 0.66)
+    ctx.line_to(W, H * 0.66)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+    # pizarrón con el dibujo del balón
+    ctx.new_path()
+    rect_r(ctx, 120, 520, W - 240, 520, 18)
+    relleno(ctx, (0.18, 0.32, 0.28), 8)
+
+
+def fondo_pregunta(ctx, t):
+    g = cairo.RadialGradient(W / 2, H * 0.45, 50, W / 2, H * 0.45, H * 0.8)
+    g.add_color_stop_rgb(0, 0.20, 0.55, 0.40)
+    g.add_color_stop_rgb(1, 0.06, 0.22, 0.18)
+    ctx.rectangle(0, 0, W, H)
+    ctx.set_source(g)
+    ctx.fill()
+    ctx.save()   # rayos que giran
+    ctx.translate(W / 2, H * 0.45)
+    ctx.rotate(t * 0.15)
+    for k in range(16):
+        ctx.move_to(0, 0)
+        ctx.arc(0, 0, H, k * math.pi / 8, k * math.pi / 8 + math.pi / 16)
+        ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, 0.05)
+        ctx.fill()
+    ctx.restore()
+
+
+# ---------------------------------------------------------------- textos (Pillow)
+
+@lru_cache(maxsize=64)
+def _fuente(ruta: str, tam: int):
+    return ImageFont.truetype(ruta, tam)
+
+
+def texto_con_borde(img: Image.Image, txt: str, cx: float, cy: float, tam: int, color, borde=(28, 26, 46),
+                    grosor: int = 10, fuente=FUENTE_TITULO, escala: float = 1.0):
+    if escala <= 0.01:
+        return
+    tam = max(8, int(tam * escala))
+    f = _fuente(str(fuente), tam)
+    d = ImageDraw.Draw(img)
+    box = d.textbbox((0, 0), txt, font=f, stroke_width=grosor)
+    w, h = box[2] - box[0], box[3] - box[1]
+    d.text((cx - w / 2 - box[0], cy - h / 2 - box[1]), txt, font=f, fill=color, stroke_width=grosor,
+           stroke_fill=borde)
+
+
+def cifra(img: Image.Image, valor: str, etiqueta: str, t: float, t0: float, cy: float, cx: float = W / 2):
+    """Número grande con su etiqueta debajo (PUNTOS 38 al revés: aquí la etiqueta dice qué es el número)."""
+    k = pop(t, t0, 0.4)
+    texto_con_borde(img, valor, cx, cy, 260, (255, 205, 40), grosor=14, escala=k)
+    if etiqueta:
+        k2 = pop(t, t0 + 0.15, 0.35)
+        texto_con_borde(img, etiqueta.upper(), cx, cy + 175, 96, (255, 255, 255), grosor=10, escala=k2)
+
+
+SUBT_Y = 285            # debajo de la marca de agua (arriba a la izquierda, y = 150)
+
+
+@lru_cache(maxsize=1)
+def _fuente_subt():
+    f = ImageFont.truetype(str(FUENTE_TEXTO), 74)
+    try:
+        f.set_variation_by_name("ExtraBold")
+    except Exception:
+        pass
+    return f
+
+
+def _silabas(p: str) -> int:
+    return max(1, len(re.findall(r"[aeiouáéíóúü]+", p.lower())))
+
+
+def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: float = 0.0):
+    """Subtítulos arriba que siguen la voz: grupos de 4 palabras, la palabra que se dice va resaltada.
+    El tiempo de cada palabra se reparte por sílabas a lo largo de lo que dura la voz (`habla`)."""
+    palabras = frase.split()
+    if not palabras:
+        return
+    pesos = [_silabas(p) + (1.5 if p[-1] in ",.?!¿:" else 0) for p in palabras]
+    total = sum(pesos)
+    tiempos, acc = [], 0.0
+    for p_ in pesos:
+        tiempos.append(inicio + habla * acc / total)
+        acc += p_
+    tt = max(inicio, min(t, inicio + habla - 0.01))
+    actual = max(i for i, t0 in enumerate(tiempos) if t0 <= tt) if tt >= tiempos[0] else 0
+    grupo = actual // 4
+    linea = palabras[grupo * 4:(grupo + 1) * 4]
+    f = _fuente_subt()
+    d = ImageDraw.Draw(img)
+    espacio = d.textlength(" ", font=f)
+    anchos = [d.textlength(p, font=f) for p in linea]
+    renglones, ren, ancho = [], [], 0.0     # dos renglones si no cabe
+    for i, a in enumerate(anchos):
+        if ren and ancho + espacio + a > W * 0.84:
+            renglones.append(ren)
+            ren, ancho = [], 0.0
+        ren.append(i)
+        ancho += a + (espacio if len(ren) > 1 else 0)
+    renglones.append(ren)
+    y = SUBT_Y
+    for ren in renglones:
+        tot = sum(anchos[i] for i in ren) + espacio * (len(ren) - 1)
+        x = W / 2 - tot / 2
+        for i in ren:
+            idx = grupo * 4 + i
+            if idx == actual:
+                b = d.textbbox((x, y), linea[i], font=f)
+                d.rounded_rectangle((b[0] - 14, b[1] - 10, b[2] + 14, b[3] + 12), radius=16, fill=(255, 205, 40),
+                                    outline=(28, 26, 46), width=5)
+                d.text((x, y), linea[i], font=f, fill=(28, 26, 46))
+            else:
+                d.text((x, y), linea[i], font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=(28, 26, 46))
+            x += anchos[i] + espacio
+        y += 96
+
+
+# ---------------------------------------------------------------- escenas
+
+def _plan(sc: dict, idx: int) -> dict:
+    """El `dibujo` de la escena; si el guion no lo trae, se arma uno con lo que dice `visual`."""
+    if sc.get("dibujo"):
+        return dict(sc["dibujo"])
+    v = sc.get("visual") or {}
+    tipo = v.get("tipo")
+    if tipo == "pregunta":
+        return {"lugar": "pregunta", "accion": "pensar", "objeto": v.get("objeto", "balon_clasico")}
+    if tipo == "cierre":
+        return {"lugar": "estadio", "accion": "festejar", "grupo": 3}
+    if tipo == "numero":
+        return {"lugar": "estadio", "accion": "senalar", "cifra": {"valor": str(v.get("valor", "")),
+                                                                  "etiqueta": str(v.get("unidad") or "")}}
+    return {"lugar": "estadio", "accion": "presentar", "objeto": "balon_clasico"}
+
+
+def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int) -> Image.Image:
+    sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    ctx = cairo.Context(sup)
+    # cámara: un acercamiento lento (y en escenas pares se aleja) para que nada esté quieto
+    k = ease(t / max(dur, 0.1))
+    zoom = 1.0 + (0.07 * k if idx % 2 == 0 else 0.07 * (1 - k))
+    ctx.translate(W / 2, H * 0.55)
+    ctx.scale(zoom, zoom)
+    ctx.translate(-W / 2, -H * 0.55)
+    lugar = plan.get("lugar", "estadio")
+    accion = plan.get("accion", "")
+    cam = CAMISETAS.get(plan.get("camiseta", "verde"), CAMISETAS["verde"])
+    num = str(plan.get("numero", ""))
+    gente = [Persona(semilla + i, cam if i == 0 else list(CAMISETAS.values())[(semilla + i) % 7], num if i == 0 else "")
+             for i in range(4)]
+    piso = H * 0.86
+    cifra_y, cifra_x = H * 0.36, W / 2
+    if lugar == "sala_tv":
+        fondo_sala(ctx, t)
+        tele_antigua(ctx, W * 0.5, H * 0.62, 520, t, plan.get("pantalla", "bn_partido"))
+        sofa(ctx, W * 0.5, H * 0.93, 820)
+        for i, (x, pose) in enumerate(((W * 0.3, {"brazos": "aplaude", "boca": "abierta", "sentado": True}),
+                                       (W * 0.52, {"brazos": "abajo", "sentado": True, "boca": "o"}),
+                                       (W * 0.73, {"brazos": "arriba" if math.sin(t * 2) > 0 else "abajo",
+                                                    "sentado": True}))):
+            Persona(semilla + 10 + i, list(CAMISETAS.values())[i + 2]).dibujar(ctx, x, H * 0.95, 74, t, pose)
+        cifra_y = H * 0.33
+    elif lugar == "espacio":
+        fondo_espacio(ctx, t)
+        satelite(ctx, W * 0.5 + math.sin(t * 0.5) * 60, H * 0.5, 360, t)
+        cifra_y = H * 0.34
+    elif lugar == "taller":
+        fondo_taller(ctx, t)
+        balon_clasico(ctx, W * 0.66, 780, 170 * pop(t, 0.2, 0.5), t * 0.3)
+        p = gente[0]
+        p.dibujar(ctx, W * 0.28, piso, 135, t, {"brazos": "senala", "mira": 1, "boca": "sonrisa"})
+        balon_cafe(ctx, W * 0.78, H * 0.79, 85)
+        cifra_y, cifra_x = H * 0.36, W * 0.33
+    elif lugar == "pregunta":
+        fondo_pregunta(ctx, t)
+        gente[0].dibujar(ctx, W * 0.34, piso, 150, t, {"brazos": "pensar", "mira": 1, "boca": "o"})
+        rebote = abs(math.sin(t * 3.2)) * 60
+        balon_clasico(ctx, W * 0.74, H * 0.62 - rebote, 130, t * 2)
+    else:   # estadio
+        fondo_estadio(ctx, t, noche=plan.get("noche", True))
+        if accion == "patear":
+            ciclo = (t % 2.2) / 2.2
+            gente[0].dibujar(ctx, W * 0.3, piso, 135, t, {"patada": ease(min(1, ciclo * 2.5)), "mira": 1,
+                                                          "brazos": "abajo", "boca": "abierta"})
+            bx = W * 0.5 + max(0, ciclo - 0.4) * W * 1.2
+            balon_clasico(ctx, bx, piso - 60 - max(0, ciclo - 0.4) * 500, 68, t * 8)
+        elif accion == "festejar":
+            n = int(plan.get("grupo", 3))
+            for i in range(n):
+                x = W * (0.5 + (i - (n - 1) / 2) * 0.31)
+                gente[i].dibujar(ctx, x, piso - (i % 2) * 20, 105, t + i * 0.3,
+                                 {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
+        else:
+            p = gente[0]
+            pose = {"brazos": "sostiene" if accion == "presentar" else "senala", "mira": 0, "boca": "sonrisa"}
+            p.dibujar(ctx, W * 0.5 if accion == "presentar" else W * 0.32, piso, 140, t, pose)
+            if accion == "presentar":
+                mx = sum(m[0] for m in p.manos) / 2
+                my = sum(m[1] for m in p.manos) / 2
+                balon_clasico(ctx, mx, my - 60, 95, t * 0.8)
+    sup.flush()
+    img = Image.frombuffer("RGBA", (W, H), bytes(sup.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
+    if plan.get("cifra"):
+        c = plan["cifra"]
+        cifra(img, str(c.get("valor", "")), str(c.get("etiqueta", "")), t, 0.35, cifra_y, cifra_x)
+    if lugar == "pregunta":
+        texto_con_borde(img, "?", W * 0.72, H * 0.4, 330, (255, 205, 40), grosor=14, escala=pop(t, 0.3, 0.4))
+    if plan.get("titulo"):
+        texto_con_borde(img, plan["titulo"], W / 2, cifra_y, 150, (255, 255, 255), grosor=12, escala=pop(t, 0.25))
+    return img
+
+
+def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es", subt: bool = True) -> None:
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+         "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    semilla = sum(map(ord, guion.get("slug", "x")))
+    for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
+        plan = _plan(sc, idx)
+        frase = sc.get(f"narration_{idioma}", "")
+        inicio = 0.3 if idx == 0 else 0.0
+        habla = max(0.5, dur - config.SCENE_PAD_S - inicio)
+        for f in range(int(round(dur * FPS))):
+            t = f / FPS
+            img = dibujar_escena(plan, t, dur, idx, semilla + idx * 7)
+            if subt:
+                subtitulos(img, frase, t, habla, inicio)
+            proc.stdin.write(img.tobytes())
+        print(f"   escena {idx + 1} ({plan.get('lugar')}): {dur:.1f} s", flush=True)
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg falló al armar el video ilustrado")
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    ap = argparse.ArgumentParser()
+    ap.add_argument("guion")
+    ap.add_argument("--salida", default="/tmp/ilustrado.mp4")
+    ap.add_argument("--cuadro", type=float, help="solo un cuadro (segundo) de cada escena, en PNG")
+    a = ap.parse_args()
+    g = json.loads(Path(a.guion).read_text(encoding="utf-8"))
+    durs = [max(2.5, len(s.get("narration_es", "").split()) * 0.36 + config.SCENE_PAD_S) for s in g["scenes"]]
+    if a.cuadro is not None:
+        base = Path(a.salida).with_suffix("")
+        for i, s in enumerate(g["scenes"]):
+            img = dibujar_escena(_plan(s, i), a.cuadro, durs[i], i, 11 + i * 7)
+            subtitulos(img, s.get("narration_es", ""), a.cuadro, durs[i] - 0.4)
+            img.save(f"{base}_{i}.png")
+        print("listo")
+    else:
+        render_video(g, durs, Path(a.salida))

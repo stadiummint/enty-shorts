@@ -38,7 +38,12 @@ def produce(g: dict, work, final) -> dict:
     total = sum(durs)
     print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)
     silent = work / "video_mudo.mp4"
-    en_3d = graficos.render_video(g, durs, silent)
+    if os.getenv("SPORTS_ESTILO", "") == "ilustrado":   # 2D ilustrado: cada escena dibuja lo que dice la voz
+        from . import ilustrado
+        ilustrado.render_video(g, durs, silent)
+        en_3d = [False] * len(durs)
+    else:
+        en_3d = graficos.render_video(g, durs, silent)
     print("3/4 Música, efectos y mezcla…", flush=True)
     music = musica.music(g["slug"], total + 1, work / "musica.wav")
     # los efectos de la acción 3D (patada, red, golpe, textos) caen en el cuadro exacto en que pasan
