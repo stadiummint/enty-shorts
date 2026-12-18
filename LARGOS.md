@@ -35,7 +35,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 5. **Capítulos:** pon `"capitulo": "Nombre"` en la primera parte de cada sección (mínimo 3 capítulos, el primero en la
    parte 1). Salen como capítulos en la descripción de YouTube.
 6. **Original:** nada de canciones, personajes ni marcas que existan. Nada de miedo, burlas ni peligro.
-7. **Un tema por video**, distinto de los anteriores (mira `data/historial_largos.json` y `largos/`).
+7. **Un tema por video**, distinto de los anteriores (mira `python -m enty.indice largos`, que da la cola y el tema de cada largo sin abrir los archivos).
 
 ## Formato (`largos/NNN-slug.json`)
 

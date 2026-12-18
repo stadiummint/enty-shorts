@@ -15,7 +15,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 
 ## Pasos de la tarea diaria
 
-1. Lee `data/sports/historial.json` y los nombres de `guiones-sports/` para no repetir datos, atletas ni deportes seguidos.
+1. Corre `python -m enty.indice sports` y `python -m enty.indice largos-sports`: dicen cuántos guiones hay en cola y dan una línea por guion (título, deporte, tema y, en los largos, cada dato) para no repetir datos, atletas ni deportes seguidos. No abras los guiones ni los historiales uno por uno: el índice trae lo necesario. Abre un guion solo si necesitas comparar un dato concreto.
 2. Elige un dato o historia **verificable**. Búscalo en la web y confírmalo en **al menos 2 fuentes confiables** (sitio oficial de la liga, federación o torneo, Guinness, enciclopedias, medios serios). Si las fuentes no coinciden en un número, usa el que dan las oficiales o descarta el dato. Si es una leyenda sin pruebas, no la uses (o dila claramente como leyenda).
 3. Escribe el guion y guárdalo como `guiones-sports/NNN-slug.json` (NNN = siguiente número libre).
 4. Valida: `python -m sports.guion guiones-sports/NNN-slug.json` y corrige lo que marque.
