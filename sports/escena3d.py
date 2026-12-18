@@ -213,7 +213,8 @@ def _atardecer(deporte: str, idx: int) -> Path:
     if out.exists():
         return out
     W, H = 1600, 900
-    cielos = [((255, 140, 60), (90, 40, 120)), ((255, 190, 90), (40, 90, 170)),
+    # ningún cielo es amarillo claro: ahí se perdían los textos amarillos y blancos
+    cielos = [((255, 140, 60), (90, 40, 120)), ((232, 118, 70), (38, 66, 150)),
               ((250, 110, 120), (50, 30, 90)), ((120, 200, 255), (30, 70, 160))]
     abajo, arriba = cielos[idx % 4]
     im = Image.new("RGB", (W, H))
@@ -619,7 +620,7 @@ def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0
             nt = b.data.materials[0].node_tree
             bsdf = nt.nodes["Principled BSDF"]
             nt.links.new(nt.nodes["Image Texture"].outputs["Color"], bsdf.inputs["Emission Color"])
-            bsdf.inputs["Emission Strength"].default_value = 0.55 if variante != 2 else 0.9
+            bsdf.inputs["Emission Strength"].default_value = 0.55 if variante != 2 else 0.72
             if variante == 1:  # la misma tribuna con otra luz de color
                 tinte = nt.nodes.new("ShaderNodeMix"); tinte.data_type = "RGBA"; tinte.blend_type = "MULTIPLY"
                 tinte.inputs["Factor"].default_value = 0.55
