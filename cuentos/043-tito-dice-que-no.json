@@ -1,0 +1,181 @@
+{
+  "slug": "tito-dice-que-no",
+  "theme": "respetar un no",
+  "setting": "la colina",
+  "moral_es": "cuando un amigo dice que no, se respeta",
+  "title_es": "¡Tito no quiere jugar carreras! 🐌",
+  "title_en": "Tito Doesn't Want to Race! 🐌",
+  "description_es": "¿Tu peque sabe escuchar un «no» de un amigo? Kiki quiere jugar carreras con Tito, pero Tito quiere descansar. Kiki aprende a respetarlo, y juntos encuentran otro juego.",
+  "description_en": "Does your little one know how to accept a friend's no? Kiki wants to race Tito, but Tito wants to rest. Kiki learns to respect it, and together they find another game.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum, zum, zum! —¡Tito, juguemos carreras! ¡Ahorita, ahorita!",
+      "narration_en": "Zoom, zoom, zoom! \"Tito, let's race! Right now, right now!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—No, gracias, Kiki —dice Tito—. Ahora quiero descansar un ratito.",
+      "narration_en": "\"No, thank you, Kiki,\" says Tito. \"Right now I want to rest a bit.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.55,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Ándale, ándale! —insiste Kiki, dando vueltas y vueltas alrededor.",
+      "narration_en": "\"Come on, come on!\" Kiki insists, flying around and around him.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito se mete un poquito en su concha. Kiki se detiene y piensa.",
+      "narration_en": "Tito tucks a little into his shell. Kiki stops and thinks.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Está bien, Tito. Si dices que no, es no. ¿Descanso contigo?",
+      "narration_en": "\"Okay, Tito. If you say no, it's no. Can I rest with you?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Juntos miran las nubes. —¡Esa parece un caracol veloz! —ríe Tito.",
+      "narration_en": "Together they watch the clouds. \"That one looks like a speedy snail!\" Tito laughs.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    }
+  ]
+}

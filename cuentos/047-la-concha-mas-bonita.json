@@ -1,0 +1,212 @@
+{
+  "slug": "la-concha-mas-bonita",
+  "theme": "generosidad",
+  "setting": "la playa al atardecer",
+  "moral_es": "dar lo más bonito hace feliz el corazón",
+  "title_es": "Nubi encontró la concha más bonita 🐚",
+  "title_en": "Nubi Found the Prettiest Shell 🐚",
+  "description_es": "¿Tu peque comparte lo que más le gusta? Nubi encuentra dos conchas y le regala la más bonita a Lumi. Un cuento tierno sobre la generosidad.",
+  "description_en": "Does your little one share their favorite things? Nubi finds two shells and gives the prettiest one to Lumi. A sweet story about generosity.",
+  "scenes": [
+    {
+      "narration_es": "¡Plop! Una ola deja dos conchas a los pies de Nubi.",
+      "narration_en": "Plop! A wave leaves two shells at Nubi's feet.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Una es chiquita y gris. La otra es grande y brilla como el atardecer.",
+      "narration_en": "One is tiny and gray. The other is big and shines like the sunset.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.78,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Lumi pasa volando, triste. —Yo no encontré ninguna concha hoy.",
+      "narration_en": "Lumi flies by, sad. \"I didn't find any shells today.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi mira la concha brillante. La quiere mucho… pero quiere más a Lumi.",
+      "narration_en": "Nubi looks at the shiny shell. She loves it so much… but she loves Lumi more.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.65,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Toma, Lumi. ¡La más bonita es para ti! —dice Nubi.",
+      "narration_en": "\"Here, Lumi. The prettiest one is for you!\" says Nubi.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Lumi brilla de alegría. Y Nubi siente el corazón calientito, calientito.",
+      "narration_en": "Lumi glows with joy. And Nubi's heart feels warm, so warm.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    }
+  ]
+}

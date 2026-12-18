@@ -1,0 +1,186 @@
+{
+  "slug": "la-luna-escondida",
+  "theme": "las cosas siguen ahí aunque no las veas",
+  "setting": "el jardín de noche",
+  "moral_es": "lo que no vemos sigue ahí, esperando",
+  "title_es": "¡Se perdió la luna! 🌙",
+  "title_en": "The Moon Is Missing! 🌙",
+  "description_es": "¿Tu peque se preocupa cuando algo desaparece de su vista? Enty cree que la luna se perdió, pero solo está escondida detrás de una nube. Un cuento tranquilo para dormir.",
+  "description_en": "Does your little one worry when something disappears from sight? Enty thinks the moon is lost, but it's only hiding behind a cloud. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "—¿Dónde está la luna? —pregunta Enty, mirando el cielo del jardín.",
+      "narration_en": "\"Where's the moon?\" Enty asks, looking up at the garden sky.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Anoche estaba ahí, redonda y brillante. Hoy no se ve por ningún lado.",
+      "narration_en": "Last night it was right there, round and bright. Tonight it's nowhere to be seen.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "Lumi se acerca con su luz suave. —Shhh… está jugando a las escondidas.",
+      "narration_en": "Lumi comes close with her soft light. \"Shh… it's playing hide-and-seek.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Una nube grandota se mueve despacito, despacito, por el cielo.",
+      "narration_en": "A great big cloud moves slowly, slowly across the sky.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Y ahí está la luna, sonriendo! Nunca se fue: solo estaba escondida.",
+      "narration_en": "And there's the moon, smiling! It never left: it was only hiding.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—Hasta mañana, luna —susurra Enty, ya con los ojitos cerrados. Shhh…",
+      "narration_en": "\"See you tomorrow, moon,\" Enty whispers, eyes already closed. Shh…",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "habla": "enty"
+    }
+  ]
+}

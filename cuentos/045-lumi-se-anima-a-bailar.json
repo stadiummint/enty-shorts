@@ -1,0 +1,202 @@
+{
+  "slug": "lumi-se-anima-a-bailar",
+  "theme": "vergüenza",
+  "setting": "los girasoles al atardecer",
+  "moral_es": "bailar con amigos es más divertido que mirar",
+  "title_es": "¡Lumi tiene vergüenza de bailar! 💃",
+  "title_en": "Lumi Is Too Shy to Dance! 💃",
+  "description_es": "¿Tu peque siente vergüenza de bailar frente a otros? Todos bailan entre los girasoles, pero Lumi solo mira. Tito, con sus pasitos lentos, la anima a unirse.",
+  "description_en": "Does your little one feel shy about dancing in front of others? Everyone dances among the sunflowers, but Lumi just watches. Tito, with his slow little steps, encourages her to join in.",
+  "scenes": [
+    {
+      "narration_es": "¡Tum, tum, tum! Hay fiesta entre los girasoles y todos bailan.",
+      "narration_en": "Boom, boom, boom! There's a party among the sunflowers and everyone is dancing.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Lumi mira escondida detrás de una flor. Su pancita brilla nerviosa.",
+      "narration_en": "Lumi watches, hiding behind a flower. Her tummy glows nervously.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.45,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Me da vergüenza —susurra—. ¿Y si bailo feo?",
+      "narration_en": "\"I feel shy,\" she whispers. \"What if I dance badly?\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Tito se acerca bailando… ¡lentísimo! Un pasito… y otro… y otro.",
+      "narration_en": "Tito comes over dancing… super slowly! One little step… and another… and another.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Lumi se ríe tanto que empieza a moverse. ¡Y su pancita brilla al ritmo!",
+      "narration_en": "Lumi laughs so much that she starts to move. And her tummy glows to the beat!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡No hay baile feo, hay baile feliz! —dice Tito. ¡Y bailan todos!",
+      "narration_en": "\"There's no bad dancing, just happy dancing!\" says Tito. And everyone dances!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.55,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.88,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "tito"
+    }
+  ]
+}
