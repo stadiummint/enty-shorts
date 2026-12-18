@@ -20,6 +20,7 @@ def main() -> None:
     done = {h["slug"] for h in hist}
     today = date.today().isoformat()
     room = max(0, config.MAX_DIARIO - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
+    room = min(room, config.MAX_CORRIDA)  # el día se produce en dos tandas (ver config.MAX_CORRIDA)
     pending = [p for p in sorted(config.GUIONES.glob("*.json"))
                if json.loads(p.read_text(encoding="utf-8")).get("slug") not in done]
     print(f"Guiones pendientes: {len(pending)} · hoy se pueden subir {room} más")

@@ -35,9 +35,12 @@ WHITE = (255, 255, 255)
 
 # Publicación (canal propio, con su propio token de Google)
 YOUTUBE_CATEGORY = "17"  # Sports
-SCHEDULE = [h.strip() for h in os.getenv("SPORTS_SCHEDULE", "11:00,15:00,20:00").split(",") if h.strip()]
+SCHEDULE = [h.strip() for h in os.getenv("SPORTS_SCHEDULE", "07:00,09:00,11:00,15:00,17:00,19:00,21:00").split(",") if h.strip()]
 TIMEZONE = os.getenv("SPORTS_TZ", "America/Mexico_City")
 AUTO_SCHEDULE = os.getenv("SPORTS_AUTO_SCHEDULE", "1") == "1"
-MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "3"))  # 3 Shorts al día (el canal tiene su propia cuota de YouTube)
+MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "7"))  # 7 Shorts al día (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00)
+# Shorts por corrida: el 3D de 3 Shorts tarda unas 2 h 20 min por máquina; con 7 pasaría el límite de 5 h de
+# GitHub. Por eso se producen en dos tandas (4:20 y 7:30 am, Ciudad de México): 4 y luego 3.
+MAX_CORRIDA = int(os.getenv("SPORTS_MAX_CORRIDA", "4"))
 # Crédito que pide la licencia CC-BY 4.0 del personaje 3D (Blender Studio); va al final de cada descripción.
 CREDITO_3D = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"
