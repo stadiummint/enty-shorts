@@ -1888,7 +1888,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
     if not revisar:
-        doblar_con_actores(deporte, frames)
+        doblar_con_actores(deporte, [f for f in (cuadros or range(1, frames + 1)) if 1 <= f <= frames])
     if revisar:   # control de calidad: no renderiza, mide cuadro por cuadro (ver sports/calidad3d.py)
         from sports import calidad3d
         r = calidad3d.guardar(calidad3d.revisar(frames), salida / "calidad.json")
@@ -1903,7 +1903,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
             bpy.ops.render.render(write_still=True)
 
 
-def doblar_con_actores(deporte: str, frames: int) -> None:
+def doblar_con_actores(deporte: str, frames: list) -> None:
     """En los deportes de ENTY_ACTOR_JUGADAS («futbol,basquet» o «todos»), cada muñeco lo actúa el personaje
     profesional con la ropa de su equipo. Si el actor no está (Blender viejo, sin internet), se ven los muñecos."""
     pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")

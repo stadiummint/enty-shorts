@@ -162,8 +162,9 @@ class Actor:
         return {h: (self.rig.matrix_world.to_3x3().normalized() @ self.pb[h].matrix.to_3x3().normalized()).to_quaternion()
                 for h, _ in self.MAPA}
 
-    def doblar(self, p, frames: int, cara: str = "sonrisa") -> None:
-        """El actor hace todo lo que hace el muñeco `p` (sports/personaje3d.Personaje) en los cuadros 1..frames.
+    def doblar(self, p, frames, cara: str = "sonrisa") -> None:
+        """El actor hace todo lo que hace el muñeco `p` (sports/personaje3d.Personaje) en los cuadros `frames`
+        (un número = 1..frames; o la lista de cuadros que se van a renderizar).
         El muñeco sigue en la escena (las físicas y el control de calidad lo usan) pero ya no se ve."""
         sc = bpy.context.scene
         sc.frame_set(1)
@@ -192,10 +193,10 @@ class Actor:
         import time
         t0 = time.time()
         # mientras se calcula, las mallas del actor no se evalúan (solo los huesos): mucho más rápido
-        escondidas = [(o, o.hide_viewport) for o in self.mallas]
-        for o, _ in escondidas:
+        for o in self.mallas:
             o.hide_viewport = True
-        for f in range(1, frames + 1):
+        lista = sorted(frames) if not isinstance(frames, int) else range(1, frames + 1)
+        for f in lista:
             sc.frame_set(f)
             giro_raiz = p.raiz.matrix_world.to_3x3().normalized()
             cadera = (piezas["cadera_l"].matrix_world.translation + piezas["cadera_r"].matrix_world.translation) / 2
@@ -222,10 +223,8 @@ class Actor:
                 frente = cab.matrix.to_3x3().normalized() @ reposo_frente
                 mira.matrix = Matrix.Translation(cab.head + frente * 1.2)
                 mira.keyframe_insert("location", frame=f)
-        for o, antes in escondidas:
-            o.hide_viewport = antes
-        self._upd()
-        print(f"   doblaje de {frames} cuadros: {time.time() - t0:.0f} s", flush=True)
+        # las mallas se quedan fuera de la vista (no del render): avanzar cuadros no las evalúa de balde
+        print(f"   doblaje de {len(lista)} cuadros: {time.time() - t0:.0f} s", flush=True)
 
     def quitar_bufanda(self) -> None:
         # La bufanda la esconde un driver del rig: hay que apagar la propiedad, no solo el objeto.
