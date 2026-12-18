@@ -162,13 +162,37 @@ def pendientes() -> None:
         sys.exit(1)
 
 
+def ya(slug: str) -> None:
+    """Hace el arte 3D y pone (o reemplaza) la miniatura de un Short ya subido, por su slug."""
+    from googleapiclient.discovery import build
+
+    from .publicar import _creds
+
+    path = C.HISTORY_FILE
+    hist = json.loads(path.read_text(encoding="utf-8"))
+    h = next(x for x in hist if x["slug"] == slug and x.get("youtube_id"))
+    gp = next(p for p in (C.ROOT / "guiones-sports").glob("*.json")
+              if json.loads(p.read_text(encoding="utf-8")).get("slug") == slug)
+    g = json.loads(gp.read_text(encoding="utf-8"))
+    dep = g.get("deporte") or "futbol"
+    G.render_arte_portada(dep, False, G.ruta_arte_portada(C.OUT / "prep" / slug))
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    if not poner(yt, h["youtube_id"], g.get("miniatura") or g["title_es"], dep, slug):
+        sys.exit(1)
+    h["miniatura_puesta"] = True
+    path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="sports.portada")
+    ap.add_argument("--ya", help="slug de un Short ya subido: le pone ahora la miniatura 3D")
     ap.add_argument("--muestra", action="store_true")
     ap.add_argument("--arte", help="con --muestra: PNG del arte 3D")
     ap.add_argument("--guion", help="con --muestra: guion a usar")
     a = ap.parse_args()
-    if a.muestra:
+    if a.ya:
+        ya(a.ya)
+    elif a.muestra:
         gp = Path(a.guion) if a.guion else sorted((C.ROOT / "guiones-sports").glob("*.json"))[0]
         g = json.loads(gp.read_text(encoding="utf-8"))
         print(portada(g["title_es"], g.get("deporte", "futbol"), Path("/tmp/portada_short.jpg"),
