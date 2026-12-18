@@ -1,0 +1,90 @@
+{
+  "slug": "el-primer-partido-de-americano",
+  "deporte": "americano",
+  "tema": "orígenes",
+  "title_es": "El primer partido de fútbol americano tenía 25 por equipo 🏈",
+  "title_en": "The first American football game had 25 players a side 🏈",
+  "miniatura": "25 jugadores por equipo",
+  "description_es": "El 6 de noviembre de 1869, las universidades de Rutgers y Princeton jugaron en Nueva Jersey el partido que se considera el primero del fútbol americano universitario. Cada equipo tenía 25 jugadores, se usó un balón redondo y Rutgers ganó 6 a 4 ante unas 100 personas.",
+  "description_en": "On November 6, 1869, Rutgers and Princeton played in New Jersey the game considered the first in college football. Each team had 25 players, they used a round ball, and Rutgers won 6-4 in front of about 100 people.",
+  "hashtags": [
+    "FutbolAmericano",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.rutgers.edu/news/birthplace-college-football",
+    "https://www.history.com/this-day-in-history/november-6/first-college-football-game-rutgers-princeton"
+  ],
+  "verificado": "2026-12-18: 6 de noviembre de 1869, New Brunswick, Nueva Jersey; 25 jugadores por lado; Rutgers ganó 6-4; unas 100 personas (Rutgers, History.com); se golpeaba el balón con pies, puños o manos y no se podía agarrar ni hacer tropezar al rival (Rutgers); se jugó con un balón de fútbol y se parecía más al rugby (History.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que en el primer partido de fútbol americano cada equipo tenía veinticinco jugadores en la cancha?",
+      "narration_en": "Did you know that in the first American football game each team had twenty-five players on the field?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "25",
+        "contar": true
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue el seis de noviembre de mil ochocientos sesenta y nueve, entre dos universidades: Rutgers y Princeton.",
+      "narration_en": "It was November sixth, eighteen sixty-nine, between two universities: Rutgers and Princeton.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1869"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Se parecía más al fútbol que al americano de hoy: el balón era redondo y se golpeaba con los pies, las manos o los puños.",
+      "narration_en": "It looked more like soccer than today's football: the ball was round and you hit it with your feet, hands or fists.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Unas cien personas lo vieron, y Rutgers ganó seis a cuatro.",
+      "narration_en": "About a hundred people watched, and Rutgers won six to four.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "RUT",
+        "visitante": "PRI",
+        "goles_local": "6",
+        "goles_visitante": "4",
+        "extra": "1869"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Hoy cada equipo juega con once en la cancha, el balón es ovalado… ¡y los estadios se llenan con decenas de miles!",
+      "narration_en": "Today each team plays eleven on the field, the ball is oval… and stadiums fill up with tens of thousands!",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1869",
+            "valor": "25"
+          },
+          {
+            "etiqueta": "2026",
+            "valor": "11"
+          }
+        ]
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te imaginas jugar con veinticinco por equipo? Cuéntame en los comentarios.",
+      "narration_en": "Can you imagine playing twenty-five a side? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
