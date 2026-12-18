@@ -103,6 +103,23 @@ def f_swing(fps: int, f0: int = 1) -> tuple[int, int]:
     return ini, ini + int(0.55 * fps)
 
 
+VUELO_TENIS = 0.8        # peloteo de tenis: lo que tarda la pelota de una raqueta a la otra
+
+
+def golpes_tenis(dur: float, fps: int = 30, f0: int = 1) -> list[tuple[int, int]]:
+    """Peloteo de tenis: (cuadro del golpe, quién), con 0 = el protagonista y 1 = el rival, del otro lado de la red.
+    La escena abre con la pelota ya en el aire (el rival le pegó justo antes) y el último golpe, del protagonista,
+    es el punto ganador: después le queda tiempo para festejar."""
+    g = f_swing(fps, f0)[1]
+    paso = int(round(VUELO_TENIS * fps))
+    fin = f0 + int(dur * fps)
+    out = [(g - paso, 1), (g, 0)]
+    while g + 2 * paso + int(1.2 * fps) <= fin:      # cabe otra ida y vuelta, y el festejo
+        out += [(g + paso, 1), (g + 2 * paso, 0)]
+        g += 2 * paso
+    return out
+
+
 VUELO_REMATE = 0.38      # remate de voleibol: del golpe al piso del otro lado
 VUELO_DISCO = 0.30       # disparo de hockey: del golpe a la red
 VUELO_GOL_CAMPO = 0.85   # patada de fútbol americano: del pie a los postes
@@ -162,14 +179,18 @@ def k_pilar(i: int, n: int, paso: float) -> float:
     return LLEGA_LINEA * (1 - math.sqrt(max(0.0, 1 - u)))
 
 
-def _jugada(deporte: str, fps: int) -> list[tuple[str, float, float]]:
+def _jugada(deporte: str, fps: int, dur: float = 4.5) -> list[tuple[str, float, float]]:
     tipo = BALON.get(deporte, "futbol")
     if deporte in TRAVELLING:
         return []
     if tipo == "basquet":
         suelta = f_canasta(fps)[1] / fps
         return [("red", suelta + VUELO_CANASTA, 0.5), ("publico", suelta + VUELO_CANASTA + 0.1, 0.22)]
-    if tipo in ("tenis", "beisbol", "golf"):
+    if tipo == "tenis":        # cada raquetazo del peloteo (el del rival suena más lejos) y el público con el punto
+        golpes = golpes_tenis(dur, fps)
+        return ([("toc", f / fps, 0.55 if quien == 0 else 0.3) for f, quien in golpes if f / fps > 0.3]
+                + [("publico", golpes[-1][0] / fps + 0.55, 0.22)])
+    if tipo in ("beisbol", "golf"):
         return [("toc", f_swing(fps)[1] / fps, 0.55)]
     if tipo == "hockey":       # golpe del palo, el disco entra a la red
         g = f_swing(fps)[1] / fps
@@ -195,10 +216,10 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
         if con_meta(v, deporte):
             ev.append(("publico", t_meta(dur), 0.25))
         elif not es_travelling(v, deporte):
-            ev += _jugada(deporte, fps)
+            ev += _jugada(deporte, fps, dur)
     elif tipo == "marcador":
         ev.append(("pop", 0.2 + 0.28, 0.3))
-        ev += _jugada(deporte, fps)
+        ev += _jugada(deporte, fps, dur)
     elif tipo == "comparacion":
         ev += [("pop", 0.9 + 0.28, 0.3), ("pop", 0.9 + 0.2 + 0.28, 0.3)]
     elif tipo == "linea_tiempo":
@@ -218,5 +239,5 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
         elif pelota_en_mano(v, deporte):          # la palmada de la pelota al caer en la mano
             ev += [("toc", t + AIRE_PELOTA, 0.22) for t in sueltas_pelota(dur)]
         else:
-            ev += _jugada(deporte, fps)
+            ev += _jugada(deporte, fps, dur)
     return [(n, t, vol) for n, t, vol in ev if 0 <= t < dur - 0.25]

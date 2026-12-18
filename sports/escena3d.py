@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from sports import tiempos as T
 
@@ -397,6 +397,29 @@ def red_voleibol(x: float, y0: float, y1: float, abajo=2.8, arriba=5.0, sesgo=0.
     banda.data.materials.append(material("banda_voleibol", (0.96, 0.96, 0.96), 0.6))
 
 
+Y_RED_TENIS = 3.0     # la red de tenis cruza la cancha a esta distancia (el protagonista juega de este lado)
+
+
+def red_tenis(y: float = Y_RED_TENIS, ancho: float = 24.0, alto: float = 2.0) -> None:
+    """Red de tenis de frente a la cámara, de lado a lado de la cancha: malla oscura, banda blanca arriba, la cinta
+    del centro y un poste en cada punta. Queda a la cintura de los jugadores, como la de verdad."""
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=int(ancho / 0.17), y_subdivisions=int(alto / 0.17), size=1,
+                                    location=(0, y, alto / 2), rotation=(math.radians(90), 0, 0))
+    r = bpy.context.object
+    r.data.transform(Matrix.Diagonal((ancho, alto, 1.0, 1.0)))   # en la malla, para que los hilos salgan parejos
+    r.data.materials.append(material("red_tenis", (0.03, 0.04, 0.06), 0.8))
+    w = r.modifiers.new("red", "WIREFRAME"); w.thickness = 0.022
+    blanco = material("banda_tenis", (0.96, 0.96, 0.96), 0.6)
+    for pos, escala in (((0, y, alto), (ancho, 0.05, 0.2)), ((0, y, alto / 2), (0.14, 0.04, alto))):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
+        bpy.context.object.scale = escala
+        bpy.context.object.data.materials.append(blanco)
+    poste = material("poste_tenis", (0.12, 0.2, 0.16), 0.4)
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=alto + 0.25, location=(sx * ancho / 2, y, (alto + 0.25) / 2))
+        bpy.context.object.data.materials.append(poste)
+
+
 # ---------------------------------------------------------------- escenario
 
 # ---------------------------------------------------------------- mundo móvil (travelling)
@@ -639,6 +662,8 @@ def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0
         piso = bpy.context.object
         piso.scale = (30, 30 * (1920 / 1220 if vertical else 1544 / 2884), 1) if campo_png else (40, 40, 1)
         piso.data.materials.append(material("cancha", (0.1, 0.3, 0.2), 0.7, imagen=campo_png))
+        if deporte == "tenis":   # la línea de la red, pintada al centro de la cancha, queda bajo la red 3D
+            piso.location.y = Y_RED_TENIS
         cuerpo(piso, "PASSIVE", forma="BOX", rebote=0.85, friccion=0.7)
         # pared invisible al fondo para que nada se pierda
         bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 9, 5))
@@ -1093,6 +1118,47 @@ def _agua_del_nadador(i: int, y: float, s: float, xs: dict, fases: dict, fase0: 
                        (fe + 12, (xm - 0.06 * s, ym, z), (0.24 * s, 0.13 * s, 1), 0.0)])
 
 
+def _peloteo_tenis(deporte: str, frames: int, fps: int, f0: int, x0: float) -> list:
+    """Peloteo de tenis visto como en la tele: el protagonista de este lado de la red y el rival del otro, de frente
+    a la cámara. La pelota va y viene por encima de la red (cada golpe en el cuadro de `T.golpes_tenis`); el
+    último golpe del protagonista es el punto ganador, la pelota se va al rincón y él voltea a festejar."""
+    import sports.personaje3d as P
+    sc = bpy.context.scene
+    red_tenis()
+    golpes = T.golpes_tenis((frames - f0 + 1) / fps, fps, f0)
+    arma = int(0.55 * fps)                                   # del inicio del swing al golpe (como `P.batear`)
+    dura = int(1.4 * fps)                                    # cuadros que ocupa cada swing
+    gana = golpes[-1][0]
+    donde = []                                               # el punto dulce de cada raqueta en su golpe
+    for quien, (sitio, rumbo, equipo, seed) in enumerate((((x0 - 1.1, Y_RED_TENIS - 3.6), math.pi, 2, 11),
+                                                          ((x0 + 2.3, Y_RED_TENIS + 3.5), 0.0, 0, 5))):
+        p = P.Personaje("rival" if quien else "jugador", (*sitio, 0), 2.3, equipo=equipo, seed=seed, mira=rumbo)
+        dulce = P.raqueta(p)
+        mios = [f for f, q in golpes if q == quien]
+        if mios[0] - arma > f0:
+            P.parado(p, f0, mios[0] - arma, fps, mira=rumbo)
+        for f in mios:
+            P.batear(p, f - arma, fps, sitio, rumbo)
+        if quien:                                            # el rival ya no alcanza la última: se queda mirando
+            P.parado(p, mios[-1] - arma + dura + 2, frames, fps, mira=rumbo)
+        else:
+            P.parado(p, gana + int(0.9 * fps), frames, fps, mira=0.0, animo=0.7)
+        sc.frame_set(mios[-1])
+        bpy.context.view_layer.update()
+        donde.append(dulce.matrix_world.translation.copy())
+    sc.frame_set(1)
+    radio = RADIO_BALON["tenis"]
+    o, fo = balon(deporte, tuple(donde[1]), radio)
+    for (fa, qa), (fb, qb) in zip(golpes, golpes[1:]):       # de una raqueta a la otra, en parábola real
+        for f in range(max(1, fa), fb + 1):
+            o.location = T.balistica(tuple(donde[qa]), tuple(donde[qb]), (f - fa) / fps, (fb - fa) / fps)
+            o.keyframe_insert("location", frame=f)
+    rincon = (x0 - 3.4, Y_RED_TENIS + 5.0, radio + 0.2)      # lejos del rival
+    tiro(o, fo, tuple(donde[0]), rincon, gana, 0.7, fps, rebote=0.7)
+    foco = [(f, (0.25, 0.7, 0.2) if q else (-0.25, -0.3, 0.0)) for f, q in golpes if f >= f0]
+    return foco + [(gana + int(0.7 * fps), (-0.4, 1.0, 0.0)), (gana + int(1.4 * fps), (0, 0, 0))]
+
+
 def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float = 0.0, variante: str = "") -> list:
     """La jugada típica del deporte, contextual a la historia. Regresa por dónde debe seguirla la cámara:
     [(cuadro, (dx, dy, dz))] respecto al punto al que mira normalmente."""
@@ -1126,8 +1192,10 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
         return [(f0, (0, 0, 0))]
-    if tipo in ("tenis", "beisbol", "golf", "hockey"):
-        # la pelota viaja a lo largo de x. Tenis: de perfil a la cámara, mirando hacia donde viene.
+    if tipo == "tenis":
+        return _peloteo_tenis(deporte, frames, fps, f0, x0)
+    if tipo in ("beisbol", "golf", "hockey"):
+        # la pelota viaja a lo largo de x.
         # Golf y béisbol: de frente a la cámara, con la línea de tiro hacia la derecha (como se paran el golfista
         # y el bateador: de lado a la pelota).
         # Hockey: el mismo swing bajo del golf pero de perfil, así el disco sale hacia la portería del fondo.
@@ -1135,7 +1203,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         bajo = tipo in ("golf", "hockey")
         de_frente = tipo in ("golf", "beisbol")              # con el pecho a la cámara y el objetivo a su izquierda
         rumbo = 0.0 if de_frente else math.pi / 2
-        sitio = (x0 - 0.9, 0.9, 0) if de_frente else (x0 - 1.1, -0.9, 0) if tipo == "hockey" else (x0 - 0.9, 0.2, 0)
+        sitio = (x0 - 0.9, 0.9, 0) if de_frente else (x0 - 1.1, -0.9, 0)
         p = P.Personaje("jugador", sitio, 2.3, equipo=2, seed=11, mira=rumbo)
         ini, golpe = T.f_swing(fps, f0)
         if tipo == "golf":                                    # swing completo, con su propio palo
@@ -1145,7 +1213,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
             madero, dulce = P.bate_beisbol(p)
             P.swing_bate(p, f0, fps, sitio[:2], rumbo, madero)
         else:
-            dulce = P.raqueta(p) if tipo == "tenis" else P.bate(p, golf=bajo, hockey=tipo == "hockey")
+            dulce = P.bate(p, golf=bajo, hockey=True)
             P.parado(p, f0, ini, fps, mira=rumbo)
             P.batear(p, ini, fps, sitio[:2], rumbo, golf=bajo)
         P.parado(p, golpe + int(0.9 * fps), frames, fps, mira=0.0, animo=0.7)
@@ -1345,6 +1413,10 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         if pelota:   # de la cintura para arriba: la pelota y la cara llenan el cuadro
             r.update(ancho=1.3, mira_z=3.35, mira_fija=True, toma=4, cerca=4.5,
                      puntos=[(x_jugada - 0.95, 0.0, 2.2), (x_jugada + 1.0, 0.0, 2.2), (x_jugada - 0.2, 0.0, 4.55)])
+        if BALON.get(deporte) == "tenis":     # los dos jugadores completos: el de cerca hasta los pies y el rival
+            r["puntos"] = [(x_jugada - 2.1, Y_RED_TENIS - 4.1, 0.0), (x_jugada + 0.4, Y_RED_TENIS - 4.1, 0.0),
+                           (x_jugada - 1.1, Y_RED_TENIS - 3.6, 4.3), (x_jugada + 2.9, Y_RED_TENIS + 3.5, 4.4)]
+            r["sin_paneo"] = True              # de lado, los dos jugadores obligarían a alejar mucho la cámara
         if BALON.get(deporte) == "voleibol":  # desde el lado del rematador: del otro, la red lo tapa
             r["banda"] = -1
         if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
@@ -1624,8 +1696,13 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     r = accion(v, deporte, frames, fps)
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
+    if deporte == "tenis" and v.get("tipo") in ("pregunta", "cierre"):
+        red_tenis()                         # la red también está al fondo cuando nadie juega
+    toma = r.get("toma")
+    if toma is None and r.get("sin_paneo"):
+        toma = (0, 1, 2, 4, 4)[idx % 5]     # en vez del paneo lateral, otra toma cerrada (por el lado contrario)
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
-                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"), r.get("cerca"),
+                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), toma, r.get("cerca"),
                       r.get("banda"))
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
