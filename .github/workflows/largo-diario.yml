@@ -2,7 +2,7 @@ name: Stories · Producir video largo de Enty
 
 # Cada madrugada toma el siguiente guion de largos/ que no se ha producido, graba las voces en 8 máquinas
 # a la vez (para que tarde menos de una hora), arma el video horizontal y lo deja programado en YouTube
-# para las 12:00 pm (Ciudad de México). El flujo "Copiar a Facebook e Instagram" lo sube a Facebook a esa hora.
+# para la 1:00 pm (Ciudad de México). El flujo "Copiar a Facebook e Instagram" lo sube a Facebook a esa hora.
 on:
   schedule:
     - cron: "0 7 * * *"   # 1:00 am Ciudad de México

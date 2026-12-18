@@ -1,7 +1,8 @@
 """Produce y entrega los cuentos de cuentos/ que todavía no están en el historial.
 
-YouTube deja subir unos 6 videos al día con la cuota gratis (10,000 unidades, 1,600 por video),
-y cada día también sube 1 video largo y 1 compilación, así que se producen máximo 3 Shorts al día (ENTY_MAX_DIARIO). Los demás esperan al día siguiente.
+Se producen máximo 7 Shorts al día (ENTY_MAX_DIARIO), uno por horario: 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00.
+Los demás esperan al día siguiente. (YouTube cobra las subidas en su propia cuota diaria, aparte de las 10,000
+unidades del resto de la API.)
 """
 import json
 import os
@@ -23,7 +24,7 @@ def main() -> None:
     al_dia(config.HISTORY_FILE)  # otra corrida pudo subir videos mientras esta esperaba en la cola
     hist = load_history()
     done = {h["slug"] for h in hist}
-    cap = int(os.getenv("ENTY_MAX_DIARIO", "3"))
+    cap = int(os.getenv("ENTY_MAX_DIARIO", "7"))
     today = date.today().isoformat()
     room = max(0, cap - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
     pending = []
