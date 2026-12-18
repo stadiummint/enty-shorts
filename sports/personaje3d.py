@@ -952,6 +952,98 @@ def swing_golf(p: Personaje, f0: int, fps: int, pos, mira: float, palo) -> int:
 
 # ---------------------------------------------------------------- béisbol
 
+def _brazo_hacia(s: float, sx: int, obj: Vector, previo, polo=None):
+    """Hombro y codo para que la mano del lado `sx` (1 izquierda, -1 derecha) llegue a `obj` (en el torso).
+    Regresa (ángulos para seguir sin saltos en el siguiente cuadro, (euler del hombro, euler del codo))."""
+    l1, l2 = 0.28 * s, 0.29 * s
+    h = Vector((sx * 0.22 * s, 0, 0.47 * s))
+    linea = obj - h
+    largo = max(abs(l1 - l2) + 1e-4, min(linea.length, (l1 + l2) * 0.985))
+    n = linea.normalized()
+    polo = Vector(polo or (sx * 0.45, 0.45, -0.75))            # codo hacia abajo y un poco atrás
+    m = polo - n * polo.dot(n)
+    m = m.normalized() if m.length > 1e-4 else Vector((sx, 0, 0))
+    ca = (l1 * l1 + largo * largo - l2 * l2) / (2 * l1 * largo)
+    codo = h + n * (l1 * ca) + m * (l1 * math.sqrt(max(0.0, 1 - ca * ca)))
+    mano = h + n * largo
+    ang = _angulos_brazo((codo - h).normalized(), (mano - codo).normalized(), previo)
+    return ang, ((ang[0], 0.0, ang[1]), (-ang[2], 0.0, ang[3]))
+
+
+def lanzar_y_atrapar(p: Personaje, f0: int, f1: int, fps: int, pos, sueltas: list, radio: float = 0.19,
+                     mira: float = 0.0) -> dict:
+    """De pie, casi de frente a la cámara: avienta la pelota hacia arriba con la mano derecha y la vuelve a
+    atrapar, una y otra vez. La pelota sube y baja con la gravedad del mundo (de la mano a la altura de los ojos),
+    la mano baja antes de aventarla, la acompaña al soltarla y cede al atraparla; las rodillas ayudan y la mirada
+    sigue a la pelota. Regresa {cuadro: (posición de la pelota, giro de la pelota)}."""
+    s = p.s
+    paso = (sueltas[1] - sueltas[0]) if len(sueltas) > 1 else int(T.PASO_PELOTA * fps)
+    sueltas = [sueltas[0] - paso] + list(sueltas)              # ya venía jugando con ella
+    while sueltas[-1] < f1 + paso:
+        sueltas.append(sueltas[-1] + paso)
+    aire = max(2, int(round(T.AIRE_PELOTA * fps)))
+    alto = T.G * (aire / fps) ** 2 / 8                         # lo que sube la pelota
+    reposo = Vector((-0.31 * s, -0.30 * s, 0.27 * s))          # la mano que la sostiene, en el torso (a un lado de la cara)
+    sobre = Vector((0, 0, 0.05 * s + radio * 0.9))             # el centro de la pelota, encima de la mano
+
+    def suave(x):
+        x = max(0.0, min(1.0, x))
+        return x * x * (3 - 2 * x)
+
+    def mano_dz(f: int) -> tuple:
+        """(cuánto sube o baja la mano, cuánto se preparan las rodillas) en el cuadro `f`."""
+        k = max(i for i, t in enumerate(sueltas) if t <= f) if f >= sueltas[0] else 0
+        d = (f - sueltas[k]) / fps                             # desde que la soltó
+        falta = (sueltas[k + 1] - f) / fps                     # para soltarla otra vez
+        if falta <= 0.22:                                      # baja la mano y la impulsa hacia arriba
+            w = 1 - falta / 0.22
+            if w < 0.5:
+                return -0.07 * s * suave(w / 0.5), suave(w / 0.5)
+            return (-0.07 + 0.13 * ((w - 0.5) / 0.5) ** 2) * s, 1 - ((w - 0.5) / 0.5) ** 2
+        if d < 0.18:                                           # la acompaña un momento y regresa
+            return 0.06 * s * (1 - suave(d / 0.18)), 0.0
+        if aire / fps <= d < aire / fps + 0.16:                # cede al atraparla
+            return -0.05 * s * math.sin(math.pi * (d - aire / fps) / 0.16), 0.0
+        return 0.0, 0.0
+
+    previo = None
+    for f in range(f0, f1 + 1):
+        dz, flex = mano_dz(f)
+        previo, (hombro, codo) = _brazo_hacia(s, -1, reposo + Vector((0, 0, dz)), previo)
+        vaiven = math.sin(2 * math.pi * 0.5 * (f - f0) / fps)
+        p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - 0.012 * s * flex)), mira=mira, inclina=3,
+               eul_hombro_r=hombro, eul_codo_r=codo, brazo_l=5 + 3 * vaiven, codo_l=16, abre_l=-9,
+               pierna_l=3 + 5 * flex, pierna_r=3 + 5 * flex, rodilla_l=6 + 10 * flex, rodilla_r=6 + 10 * flex,
+               abrep_l=-5, abrep_r=-5, tobillo_l=3 + 5 * flex, tobillo_r=3 + 5 * flex)
+    # segunda pasada, con el brazo ya puesto: la pelota va en la mano o en el aire, y la cabeza la sigue
+    sc = bpy.context.scene
+    manos = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        manos[f] = p.j["mano_r"].matrix_world.translation.copy() + sobre
+    ruta = {}
+    r = math.radians
+    for f in range(f0, f1 + 1):
+        k = max(i for i, t in enumerate(sueltas) if t <= f) if f >= sueltas[0] else 0
+        n = f - sueltas[k]
+        if 0 <= n <= aire:                                     # en el aire: de donde la soltó a donde la atrapa
+            u = n / aire
+            a = manos[max(f0, min(f1, sueltas[k]))]
+            b = manos[max(f0, min(f1, sueltas[k] + aire))]
+            pelota = a.lerp(b, u)
+            pelota.z += 4 * alto * u * (1 - u)
+        else:
+            pelota = manos[f].copy()
+        t = (f - f0) / fps
+        ruta[f] = (pelota, (t * 1.9, t * 0.8, 0.4))            # gira despacio: se le ven las costuras
+        sube = max(0.0, min(1.0, (pelota.z - manos[f].z) / alto)) if alto > 0 else 0.0
+        p.cabeza.rotation_euler = (r(24 - 26 * sube), 0, r(-14 * (1 - sube)))
+        p.cabeza.keyframe_insert("rotation_euler", frame=f)
+    sc.frame_set(1)
+    return ruta
+
+
 # El bateo, clave por clave: (segundos respecto al golpe, manos vistas desde la cadera [x hacia el lanzador,
 # -y hacia el plato, z arriba desde la cintura; en tamaños del muñeco], giro de hombros en grados [negativo se
 # aleja del lanzador], hacia dónde apunta el bate [mismos ejes]). El bate da casi vuelta y media: arriba junto al

@@ -707,13 +707,13 @@ def distancia_camara(ancho: float) -> float:
 
 def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list | None = None,
                       travelling: bool = False, mira_z: float | None = None, extra: list | None = None,
-                      mira_fija: bool = False, toma: int | None = None):
+                      mira_fija: bool = False, toma: int | None = None, cerca: float | None = None):
     """Cámara viva y cercana, con otra toma en cada escena (o la que pida la jugada con `toma`). Arranca y termina suave (nunca corta a media carrera)
     y mira a un punto que puede moverse con la jugada: `foco` = [(cuadro, (dx, dy, dz))] sigue al balón.
     Antes de fijar cada posición comprueba que los textos y el piso donde pisan los personajes queden dentro
     del cuadro (con margen para la zona segura); si algo se cortaría, se aleja lo justo."""
     lado = 1 if idx % 2 else -1
-    d = distancia_camara(ancho)
+    d = distancia_camara(ancho) if cerca is None or not VERTICAL else cerca   # `cerca`: plano medio, sin los pies
     tomas = [  # (inicio, final) como (distancia relativa, ángulo, altura)
         ((1.18, -0.16 * lado, 4.6), (1.0, 0.14 * lado, 3.2)),    # de frente, acercándose
         ((1.08, 0.5 * lado, 1.2), (1.0, 0.22 * lado, 1.8)),      # desde abajo, heroica
@@ -729,6 +729,8 @@ def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list
     tan_v = 18 / cam.data.lens * (1.0 if VERTICAL else 9 / 16)
     tan_h = tan_v * (9 / 16 if VERTICAL else 16 / 9)
     puntos = [Vector((x, -1.7 if travelling else -0.6, 0.0)) for x in (-1.3, 1.3)]   # donde pisan
+    if cerca is not None and VERTICAL:
+        puntos = []                                                                   # plano medio: solo `extra`
     puntos += [Vector(p) for p in extra or []]                                        # el aro, por ejemplo
     textos = _caja_textos()
     if textos:   # los textos mandan: se centra entre el piso y el texto más alto, y la cámara panea menos
@@ -1103,6 +1105,19 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         sc.frame_set(1)
         llega = tiro(o, fo, mano, (x0, 2.6, 5.75), suelta, T.VUELO_CANASTA, fps)
         return [(suelta, (0, 0, 0)), (llega, (0, 0.5, 1.0)), (llega + int(0.9 * fps), (0, 0.2, 0.2))]
+    if variante == "pelota":
+        # la pelota es la protagonista: el jugador la avienta y la atrapa de cerca, casi de frente a la cámara
+        sitio = (x0 + 0.3, 0.2)
+        p = P.Personaje("pelotero", (*sitio, 0), 2.3, equipo=2, seed=11, mira=0.18)
+        radio = RADIO_BALON[tipo]
+        sueltas = [f0 + int(round(t * fps)) for t in T.sueltas_pelota(frames / fps)]
+        ruta = P.lanzar_y_atrapar(p, f0, frames, fps, sitio, sueltas, radio, mira=0.18)
+        o, _ = balon(deporte, tuple(ruta[f0][0]), radio)
+        for f in range(f0, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return [(f0, (0, 0, 0))]
     if tipo in ("tenis", "beisbol", "golf", "hockey"):
         # la pelota viaja a lo largo de x. Tenis: de perfil a la cámara, mirando hacia donde viene.
         # Golf y béisbol: de frente a la cámara, con la línea de tiro hacia la derecha (como se paran el golfista
@@ -1313,11 +1328,15 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                 return {"ancho": 2.7, "travelling": True, "mira_z": 2.3 if VERTICAL else None, "mira_fija": VERTICAL,
                         "puntos": [(-1.6, y0, z0), (2.6, y0, z0)] if VERTICAL else None}
             return {"ancho": 3.2, "travelling": True}
-        domina = T.dominadas(v, deporte)
+        domina, pelota = T.dominadas(v, deporte), T.pelota_en_mano(v, deporte)
         r = {"ancho": ancho_dep,
-             "foco": accion_deporte(deporte, frames, fps, x0=x_jugada, variante="dominadas" if domina else "")}
+             "foco": accion_deporte(deporte, frames, fps, x0=x_jugada,
+                                    variante="dominadas" if domina else "pelota" if pelota else "")}
         if domina:   # plano medio: el jugador y el balón llenan el cuadro (no hay nada más que ver)
             r.update(ancho=1.7, mira_z=2.0, mira_fija=True, toma=4)   # siempre la toma cerrada
+        if pelota:   # de la cintura para arriba: la pelota y la cara llenan el cuadro
+            r.update(ancho=1.3, mira_z=3.35, mira_fija=True, toma=4, cerca=4.5,
+                     puntos=[(x_jugada - 0.95, 0.0, 2.2), (x_jugada + 1.0, 0.0, 2.2), (x_jugada - 0.2, 0.0, 4.55)])
         if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
             r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
             if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
@@ -1596,7 +1615,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
-                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"))
+                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"), r.get("cerca"))
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)

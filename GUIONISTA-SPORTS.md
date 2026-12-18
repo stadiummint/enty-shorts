@@ -21,7 +21,7 @@ Esta guía la sigue Claude en la tarea diaria: escribe **3 guiones de Short** (s
 ## Formato del Short (30 a 45 segundos)
 
 - **5 a 7 escenas**, de 6 a 20 palabras cada una. Total en español: **60 a 100 palabras**.
-- **Gancho en el primer segundo**: una pregunta o el dato más sorprendente. Nunca empieces con "Hoy te voy a contar" ni "¿Sabías que…?" flojo.
+- **Abre siempre con una pregunta que presente el tema**: la primera frase del video es una pregunta que dice de qué deporte y de qué historia se trata ("¿Te imaginas un partido de tenis que dura tres días?", "¿Por qué un campo de golf tiene dieciocho hoyos?", "¿Te imaginas cruzar nadando el mar entre Francia e Inglaterra?"). Quien llega sin contexto debe entender en el primer segundo de qué va el Short. No arranques contando la historia a medias ("En 1926, una joven…"), ni con "Hoy te voy a contar", ni con un "¿Sabías que…?" flojo. El dato más sorprendente puede ir justo después de la pregunta, en la misma escena. El validador rechaza el guion si la escena 1 no abre con pregunta en español y en inglés.
 - Una sola historia por video, contada en orden, con un número o momento fuerte en el medio.
 - **Cierre** que invite a comentar o a verlo otra vez (una pregunta al espectador).
 - Inglés: adaptación natural, mismo largo aproximado. Los números se escriben **con palabras** en la narración ("once horas", "eleven hours") para que la voz los lea bien.
@@ -74,7 +74,7 @@ El texto en pantalla debe ser **neutral al idioma** (sirve igual en español e i
 
 `objeto`: balon (el del deporte), trofeo, medalla, cronometro, silbato, rueda, bandera_meta.
 
-La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`. La última, normalmente `cierre`.
+La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`, y su narración empieza con una pregunta (en español con «¿»). La última, normalmente `cierre`.
 
 ## Títulos
 

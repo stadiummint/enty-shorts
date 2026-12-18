@@ -118,6 +118,22 @@ def dominadas(v: dict, deporte: str) -> bool:
             and (v.get("objeto") or v.get("icono") or "balon") == "balon" and not v.get("texto"))
 
 
+PASO_PELOTA = 1.0      # cada cuánto avienta la pelota el beisbolista que la muestra de cerca (s)
+AIRE_PELOTA = 0.5      # lo que la pelota pasa en el aire en cada lanzamiento (s): sube de la mano a los ojos
+
+
+def pelota_en_mano(v: dict, deporte: str) -> bool:
+    """En béisbol, cuando la escena es la pelota sola (icono, sin texto), el jugador la avienta y la atrapa de
+    cerca en vez de volver a batear: la pelota se ve grande, con sus costuras, y el video no repite el swing."""
+    return (BALON.get(deporte) == "beisbol" and v.get("tipo", "icono") == "icono"
+            and (v.get("objeto") or v.get("icono") or "balon") == "balon" and not v.get("texto"))
+
+
+def sueltas_pelota(dur: float) -> list[float]:
+    """Segundo en que suelta la pelota cada vez; la atrapa `AIRE_PELOTA` después (y ahí suena)."""
+    return [0.45 + k * PASO_PELOTA for k in range(int((dur + 0.1) / PASO_PELOTA) + 1)]
+
+
 def toques_dominadas(dur: float) -> list[float]:
     """Segundo de cada toque: el pie y el balón se encuentran justo ahí (y ahí suena)."""
     return [0.5 + k * PASO_DOMINADA for k in range(int((dur + 0.1) / PASO_DOMINADA) + 1)]
@@ -197,5 +213,10 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
     elif con_meta(v, deporte):
         ev.append(("publico", t_meta(dur), 0.25))
     elif not es_travelling(v, deporte):
-        ev += [("patada", t, 0.3) for t in toques_dominadas(dur)] if dominadas(v, deporte) else _jugada(deporte, fps)
+        if dominadas(v, deporte):
+            ev += [("patada", t, 0.3) for t in toques_dominadas(dur)]
+        elif pelota_en_mano(v, deporte):          # la palmada de la pelota al caer en la mano
+            ev += [("toc", t + AIRE_PELOTA, 0.22) for t in sueltas_pelota(dur)]
+        else:
+            ev += _jugada(deporte, fps)
     return [(n, t, vol) for n, t, vol in ev if 0 <= t < dur - 0.25]

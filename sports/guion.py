@@ -38,7 +38,9 @@ def _neutral(text: str) -> bool:
     return True
 
 
-def check(g: dict, seen: set[str] | None = None) -> list[str]:
+def check(g: dict, seen: set[str] | None = None, al_escribir: bool = False) -> list[str]:
+    """Errores del guion. `al_escribir` agrega lo que se le exige al guionista antes de subirlo (la producción
+    no se detiene por eso si un guion viejo ya está en cola)."""
     errs = []
     for k in ("slug", "deporte", "tema", "title_es", "title_en", "description_es", "description_en", "fuentes", "scenes"):
         if not g.get(k):
@@ -64,6 +66,11 @@ def check(g: dict, seen: set[str] | None = None) -> list[str]:
     errs += check_scenes(scenes)
     if scenes and scenes[0].get("visual", {}).get("tipo") not in ("pregunta", "numero", "marcador", "icono"):
         errs.append("la escena 1 debe ser un gancho: pregunta, numero, marcador o icono")
+    if al_escribir and scenes:
+        es, en = (str(scenes[0].get(k, "")).strip() for k in ("narration_es", "narration_en"))
+        if not es.startswith("¿") or "?" not in es or "?" not in en:
+            errs.append("la escena 1 debe abrir con una pregunta que presente el tema: en español empieza con «¿» "
+                        "(\"¿Te imaginas un partido de tenis que dura tres días?\") y en inglés lleva «?»")
     return errs
 
 
@@ -116,7 +123,7 @@ def main(paths: list[str]) -> None:
     seen = {h["slug"] for h in load_history()}
     bad = 0
     for p in paths:
-        errs = check(json.load(open(p, encoding="utf-8")), seen)
+        errs = check(json.load(open(p, encoding="utf-8")), seen, al_escribir=True)
         print(("✗ " if errs else "✓ ") + p)
         for e in errs:
             print("   -", e)
