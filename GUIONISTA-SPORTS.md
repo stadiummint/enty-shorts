@@ -39,7 +39,24 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 
 Todo se dibuja por código: canchas, balones, cronómetros, trofeos, marcadores. **Nunca** fotos o dibujos de atletas reales, logos de equipos o ligas, ni los anillos olímpicos.
 
-El texto en pantalla debe ser **neutral al idioma** (sirve igual en español e inglés): números, años, marcadores, siglas de 3 letras de país (MEX, USA, BRA, ARG, ESP, FRA…) y unidades (h, min, s, m, km, kg, %). Nada de palabras. Máximo 12 caracteres por texto.
+El texto en pantalla de `visual` debe ser **neutral al idioma** (números, años, marcadores, unidades). Máximo 12 caracteres por texto.
+
+### Estilo 2D ilustrado: el campo `dibujo` (obligatorio en cada escena desde el 19 dic)
+
+Desde el 18 dic los Shorts de Sports salen en 2D ilustrado (pedido de SM): **cada escena dibuja lo que dice la voz**.
+Cada escena lleva, además de `visual`, un `dibujo` que dice dónde pasa y qué se ve. Si falta, se arma uno genérico
+con `visual` (sale peor). Los subtítulos y la versión en inglés se hacen solos.
+
+| Campo | Valores |
+|---|---|
+| `lugar` | `pregunta` (alguien pensando junto al objeto), `sala_tv` (familia viendo una tele de los 70), `taller` (pizarrón con un balón), `fabrica` (personas cosiendo/armando el objeto), `imprenta` (periódico gigante; `titulo_periodico`), `espacio` (satélite sobre la Tierra), `bandera` (`pais`: FRA, MEX, ITA, CRI, ARG, COL, ESP, ALE, BRA, USA, JPN), `objeto` (el objeto grande al centro), `comparacion` (`items` con `valor`, `unidad`), `estadio` (fútbol), `diamante` (béisbol), `hielo` (hockey/patinaje), `carretera` (ciclismo, el líder de amarillo adelante) |
+| `accion` | estadio: `patear`, `festejar` (`grupo`: 2-3), `presentar` (sostiene el `objeto`), `senalar`; hielo: `maquina`, `trabajar`, `patinar`; pregunta: `pensar` |
+| `objeto` | `balon`, `balon_cafe`, `pelota_beisbol`, `disco`, `periodico`, `cronometro`, `medalla`, `tele`, `camiseta_amarilla`, `bandera_XXX` |
+| `cifra` | `{"valor": "1970", "etiqueta": "MUNDIAL"}`: el número grande **con una palabra que diga qué es** (PUNTOS, GRAMOS, DÍAS, AÑO, MINUTOS…; si no está en la lista de traducciones de `sports/ilustrado.py`, agrega `etiqueta_en`). Nunca una sigla sola: un niño no lee «MEX» o «CRI»; para un país usa `lugar: bandera` |
+| `titulo` | un nombre propio corto que deba verse (TELSTAR) |
+
+Ejemplo: `"dibujo": {"lugar": "sala_tv", "cifra": {"valor": "1970", "etiqueta": "MUNDIAL"}}`.
+Si la historia necesita un lugar u objeto que no está en la lista, usa el más cercano y anótalo en la tarea para que se agregue.
 
 ## JSON
 

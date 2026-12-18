@@ -25,7 +25,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "camiseta_amarilla"
+      }
     },
     {
       "narration_es": "La carrera la organizaba un diario deportivo francés llamado L'Auto, que se imprimía en papel amarillo.",
@@ -34,7 +39,10 @@
         "tipo": "icono",
         "objeto": "rueda"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "imprenta"
+      }
     },
     {
       "narration_es": "En mil novecientos diecinueve, el director decidió que el líder se vistiera de ese mismo color.",
@@ -43,7 +51,14 @@
         "tipo": "numero",
         "valor": "1919"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "imprenta",
+        "cifra": {
+          "valor": "1919",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Así todos lo veían entre el grupo de ciclistas, y de paso se anunciaba el periódico.",
@@ -52,7 +67,10 @@
         "tipo": "icono",
         "objeto": "bandera_meta"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "carretera"
+      }
     },
     {
       "narration_es": "El primero en ponérsela fue el ciclista francés Eugène Christophe.",
@@ -62,7 +80,11 @@
         "valor": "FRA",
         "contar": false
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "FRA"
+      }
     },
     {
       "narration_es": "Desde entonces la viste quien lleva el menor tiempo total. Eddy Merckx la llevó noventa y seis días.",
@@ -72,7 +94,15 @@
         "valor": "96",
         "objeto": "medalla"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "camiseta_amarilla",
+        "cifra": {
+          "valor": "96",
+          "etiqueta": "DÍAS"
+        }
+      }
     },
     {
       "narration_es": "¿De qué color sería tu camiseta de líder? Cuéntame en los comentarios.",
@@ -80,7 +110,10 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "carretera"
+      }
     }
   ]
 }

@@ -17,7 +17,10 @@ permissions:
 concurrency: enty-sports
 
 env:
-  SPORTS_3D: "1"   # "1" = escenas en 3D con físicas (Blender), repartidas en 20 máquinas
+  SPORTS_3D: "1"   # "1" = voces preparadas en su propio trabajo (y escenas 3D si el estilo no es ilustrado)
+  # "ilustrado" = 2D ilustrado (pedido de SM, 18 dic): cada escena dibuja lo que dice la voz, sin las 20 máquinas
+  # de Blender. Vacío = 3D con físicas.
+  SPORTS_ESTILO: "ilustrado"
 
 jobs:
   preparar:
@@ -25,8 +28,11 @@ jobs:
     timeout-minutes: 120
     outputs:
       hay: ${{ steps.prep.outputs.hay }}
+      estilo: ${{ steps.estilo.outputs.estilo }}
     steps:
       - uses: actions/checkout@v4
+      - id: estilo
+        run: echo "estilo=$SPORTS_ESTILO" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: env.SPORTS_3D == '1'
         with:
@@ -55,7 +61,7 @@ jobs:
 
   tresd:
     needs: preparar
-    if: needs.preparar.outputs.hay == '1'
+    if: needs.preparar.outputs.hay == '1' && needs.preparar.outputs.estilo != 'ilustrado'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:

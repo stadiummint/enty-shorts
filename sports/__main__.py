@@ -42,6 +42,7 @@ def produce(g: dict, work, final) -> dict:
         from . import ilustrado
         ilustrado.render_video(g, durs, silent)
         en_3d = [False] * len(durs)
+        ilustrado.arte_portada(g, graficos.ruta_arte_portada(config.OUT / "prep" / g["slug"]))   # miniatura 2D
     else:
         en_3d = graficos.render_video(g, durs, silent)
     print("3/4 Música, efectos y mezcla…", flush=True)
@@ -72,8 +73,17 @@ def produce(g: dict, work, final) -> dict:
     _run(["-i", str(mixes["en"]), "-t", f"{total:.3f}", "-c:a", "libmp3lame", "-b:a", "256k", str(audio_en)])
     # Versión en inglés completa (video + voz EN), útil para Facebook/Instagram en inglés o para revisar
     video_en = final / f"{g['slug']}_en.mp4"
-    _run(["-i", str(video), "-i", str(mixes["en"]), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
-          "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video_en)])
+    if os.getenv("SPORTS_ESTILO", "") == "ilustrado":   # los subtítulos van dibujados: la versión EN lleva los suyos
+        from . import ilustrado
+        silent_en = work / "video_mudo_en.mp4"
+        ilustrado.render_video(g, durs, silent_en, idioma="en")
+        _run(["-i", str(silent_en), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["en"]), "-filter_complex", fc,
+              "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+              "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
+              str(video_en)])
+    else:
+        _run(["-i", str(video), "-i", str(mixes["en"]), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+              "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video_en)])
     return {"video": video, "video_en": video_en, "audio_en": audio_en, "seconds": round(total, 1)}
 
 
