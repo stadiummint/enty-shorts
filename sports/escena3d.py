@@ -231,10 +231,11 @@ def _atardecer(deporte: str, idx: int) -> Path:
         w = rnd.randint(120, 260); h = rnd.randint(140, 260)
         d.rectangle((x, H - h, x + w, H), fill=(30, 20, 50))
         x += w
+    alto_torre = H * 0.58   # torres bajas, apenas sobre las gradas: altas cruzaban por detrás de los números
     for tx in (W * 0.1, W * 0.45, W * 0.85):
-        d.rectangle((tx, H * 0.35, tx + 14, H), fill=(25, 18, 40))
+        d.rectangle((tx, alto_torre, tx + 14, H), fill=(25, 18, 40))
         for k in range(4):
-            d.ellipse((tx - 30 + k * 18, H * 0.33, tx - 18 + k * 18, H * 0.33 + 14), fill=(255, 250, 220))
+            d.ellipse((tx - 30 + k * 18, alto_torre - H * 0.02, tx - 18 + k * 18, alto_torre - H * 0.02 + 14), fill=(255, 250, 220))
     im.save(out)
     return out
 
