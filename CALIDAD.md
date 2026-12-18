@@ -41,6 +41,7 @@ python -m sports.calidad guiones-sports/007-*.json
 | Voz: «Mundial de México, 1970. Millones de personas» sonaba «1970 millones de personas» | fútbol, 18 dic | `enty/tts_chatterbox.py` graba cada oración aparte y deja 0.38 s después del punto y 0.45 s después de una pregunta |
 | La portería no reaccionaba al gol (el balón rebotaba en una pared invisible) | fútbol, 18 dic | `porteria()` tiene red de hilos (fondo, techo y lados) y `gol_en_red()` la estira donde pega el balón, la regresa con vaivén y deja caer el balón dentro |
 | Letras de «ENTY SPORTS» y de los números encimadas | cierre, 18 dic | espacio entre letras 1.1 y entre palabras 1.7 |
+| El festejo salía distinto en cada corrida (el control pasaba en local y fallaba en GitHub: mano dentro de la cadera en americano/cierre6) | control de calidad, 18 dic | `festejar()` usa una semilla estable (crc32 del nombre y el cuadro); se probó con 5 semillas distintas, 0 errores |
 
 ## Lo que sigue (para llegar a calidad de película)
 
