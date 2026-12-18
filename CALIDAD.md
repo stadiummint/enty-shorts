@@ -48,3 +48,6 @@ python -m sports.calidad guiones-sports/007-*.json
   y lugares del guion (televisor antiguo, satélite, mar abierto para la nadadora del Canal, etc.).
 - Personaje con piel continua (malla con huesos) en lugar de cápsulas: codos, hombros y rodillas sin costuras.
 - Expresiones de cara (parpadeo, cejas, sonrisa, boca que habla) y mirada que sigue la acción.
+- Texto grande que no se entiende: en la prueba de béisbol (guion 007) la escena de Costa Rica muestra «CRI». Un niño no
+  lee siglas; el número grande debe ser una cifra o una palabra completa corta (o una bandera). Falta la regla que lo
+  detecte en el guion antes de producirlo.
