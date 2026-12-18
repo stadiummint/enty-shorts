@@ -1,0 +1,62 @@
+name: Sports · Control de calidad 3D
+
+# Arma cada escena 3D sin renderizar y mide cuadro por cuadro los errores del catálogo (CALIDAD.md):
+# cuerpos que se atraviesan, balón dentro del cuerpo, brazos dentro del tronco, codos y rodillas al revés,
+# pies bajo el piso, brincos en bucle. Tarda unos minutos.
+#
+# - En cada pull request que toque el 3D revisa los 11 deportes × 7 tipos de escena y los guiones en cola:
+#   si un cambio regresa un error ya corregido, la prueba sale en rojo y no se fusiona.
+# - Cuando llegan guiones nuevos a main revisa la cola y deja el reporte. NUNCA detiene ni retrasa una
+#   publicación: la producción no depende de este flujo. Lo que encuentre se corrige para los siguientes.
+on:
+  pull_request:
+    paths:
+      - "sports/**"
+      - "guiones-sports/**"
+      - ".github/workflows/sports-calidad.yml"
+  push:
+    branches: [main]
+    paths:
+      - "guiones-sports/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - id: py311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update && sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy requests
+      - name: Revisar (matriz completa en PR; solo la cola al subir guiones)
+        env:
+          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+        run: |
+          set -o pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m sports.calidad --matriz --cola | tee calidad.txt
+          else
+            python -m sports.calidad --cola | tee calidad.txt || true
+          fi
+      - name: Resumen
+        if: always()
+        run: |
+          { echo '### Control de calidad 3D'; echo '```'; tail -60 calidad.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calidad-3d
+          path: out-sports/calidad/resumen.json
+          retention-days: 14
