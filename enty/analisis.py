@@ -17,10 +17,11 @@ def _hist(name: str) -> list[dict]:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
-def youtube(ids: list[str]) -> dict:
+def youtube(ids: list[str], _creds=None) -> dict:
     from googleapiclient.discovery import build
 
-    from .publish import _creds
+    if _creds is None:
+        from .publish import _creds
 
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
     out = {}
