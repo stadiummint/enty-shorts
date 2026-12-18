@@ -431,6 +431,62 @@ def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira, radio: float
     return contacto
 
 
+def dominadas(p: Personaje, f0: int, f1: int, fps: int, pos, toques: list, radio: float = 0.42, mira: float = 0.0) -> dict:
+    """Dominadas casi de frente a la cámara (`mira` lo gira un poco para que se vea el pie debajo del balón): el balón sube y baja con la gravedad del mundo y cada pie sube a
+    encontrarlo justo en su cuadro de `toques` (derecho, izquierdo, derecho...). El pie se resuelve para estar
+    debajo del balón en el toque; la otra pierna aguanta el peso y el cuerpo se carga hacia ella. Los brazos se
+    abren para el equilibrio y la mirada va al balón. Regresa {cuadro: (posición del balón, giro del balón)}."""
+    s = p.s
+    paso = (toques[1] - toques[0]) if len(toques) > 1 else int(0.55 * fps)
+    toques = [toques[0] - paso] + list(toques)                 # ya venía dominando: hay un toque antes de empezar
+    while toques[-1] < f1 + paso:
+        toques.append(toques[-1] + paso)
+    sube, baja = 0.2, 0.22                                     # lo que tarda el pie en subir y en regresar al piso
+    arriba = (0.24 * s, 0.25 * s)                              # tobillo en el toque: (al frente, altura)
+    cad_z = p.alto_cadera - 0.04 * s
+    alto = T.G * (paso / fps) ** 2 / 8                         # lo que sube el balón entre dos toques
+    frente, izq = Vector((math.sin(mira), -math.cos(mira), 0)), Vector((math.cos(mira), math.sin(mira), 0))
+    aqui = Vector((pos[0], pos[1], 0))
+
+    def punto(k: int) -> Vector:                               # dónde está el balón en el toque k
+        sx = -1 if k % 2 == 1 else 1                           # el toque 1 (el primero que se ve) es con la derecha
+        return aqui + izq * (sx * 0.1 * s) + frente * (arriba[0] + 0.09 * s) + Vector((0, 0, arriba[1] + radio + 0.02 * s))
+
+    def pierna(lado: str, f: int) -> tuple:
+        mios = [(k, t) for k, t in enumerate(toques) if (k % 2 == 1) == (lado == "r")]
+        k, t = min(mios, key=lambda kt: abs(f - kt[1]))
+        d = (f - t) / fps
+        if d < -sube or d > baja:
+            a = 0.0
+        elif d <= 0:
+            a = ((d + sube) / sube) ** 1.5                     # llega al balón todavía subiendo
+        else:
+            a = 1 - (d / baja)
+            a = a * a * (3 - 2 * a)
+        tob = (arriba[0] * a, 0.03 * s + (arriba[1] - 0.03 * s) * a + (0.04 * s * math.sin(math.pi * min(1.0, d / 0.08)) if 0 < d < 0.08 else 0.0))
+        linea, ab, dob = _ik(p.muslo_l, p.pierna_l, tob[0], cad_z - tob[1])
+        pr, rr = math.degrees(linea + ab), math.degrees(dob)
+        return pr, rr, rr - pr + 14 * a, a
+
+    ruta = {}
+    for f in range(f0, f1 + 1):
+        k = max(i for i, t in enumerate(toques) if t <= f) if f >= toques[0] else 0
+        u = (f - toques[k]) / paso
+        b = punto(k).lerp(punto(k + 1), u)
+        b.z += 4 * alto * u * (1 - u)
+        ruta[f] = (b, ((f - f0) / fps * -5.0, 0.0, 0.3 * math.sin(k)))
+        pr, rr, tr, ar_ = pierna("r", f)
+        pl, rl, tl, al_ = pierna("l", f)
+        carga = (ar_ - al_)                                    # +1 pie derecho arriba: el peso va al izquierdo
+        vaiven = math.sin(2 * math.pi * (f - f0) / (2 * paso))
+        raiz = aqui + izq * (0.035 * s * carga) + Vector((0, 0, p.alto_cadera - 0.012 * s * (ar_ + al_)))
+        p.pose(f, pos=raiz, mira=mira, inclina=7, ladea=3 * carga, cabeza=26, gira=4 * carga,
+               pierna_r=pr, rodilla_r=rr + 6 * (1 - ar_), tobillo_r=tr, pierna_l=pl, rodilla_l=rl + 6 * (1 - al_), tobillo_l=tl,
+               abrep_r=5, abrep_l=5, brazo_l=8 + 10 * vaiven, brazo_r=8 - 10 * vaiven, abre_l=-(32 + 10 * al_),
+               abre_r=-(32 + 10 * ar_), codo_l=28, codo_r=28)   # brazos abiertos (con el brazo abajo, abrir es negativo)
+    return ruta
+
+
 def gafas_de_nado(p: Personaje) -> None:
     """Goggles de natación: dos lentes oscuros y su banda. Los muñecos no tienen cara, así que sin ellos no se
     nota hacia dónde mira el nadador; con los goggles se ve cuando gira la cabeza para respirar."""

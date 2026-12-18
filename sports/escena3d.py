@@ -707,8 +707,8 @@ def distancia_camara(ancho: float) -> float:
 
 def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list | None = None,
                       travelling: bool = False, mira_z: float | None = None, extra: list | None = None,
-                      mira_fija: bool = False):
-    """Cámara viva y cercana, con otra toma en cada escena. Arranca y termina suave (nunca corta a media carrera)
+                      mira_fija: bool = False, toma: int | None = None):
+    """Cámara viva y cercana, con otra toma en cada escena (o la que pida la jugada con `toma`). Arranca y termina suave (nunca corta a media carrera)
     y mira a un punto que puede moverse con la jugada: `foco` = [(cuadro, (dx, dy, dz))] sigue al balón.
     Antes de fijar cada posición comprueba que los textos y el piso donde pisan los personajes queden dentro
     del cuadro (con margen para la zona segura); si algo se cortaría, se aleja lo justo."""
@@ -721,8 +721,9 @@ def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list
         ((1.06, 0.75 * lado, 3.4), (1.0, -0.25 * lado, 2.8)),    # paneo lateral grande
         ((0.82, 0.3 * lado, 2.4), (0.9, -0.1 * lado, 2.6)),      # toma cerrada, alejándose poco a poco
     ]
-    a, b = tomas[idx % len(tomas)]
-    base = Vector(OBJETIVO if not VERTICAL else (0, 0.3, 3.3 if idx % len(tomas) == 1 else 2.6))
+    cual = (idx if toma is None else toma) % len(tomas)
+    a, b = tomas[cual]
+    base = Vector(OBJETIVO if not VERTICAL else (0, 0.3, 3.3 if cual == 1 else 2.6))
     if mira_z is not None:
         base.z = mira_z
     tan_v = 18 / cam.data.lens * (1.0 if VERTICAL else 9 / 16)
@@ -1082,7 +1083,7 @@ def _agua_del_nadador(i: int, y: float, s: float, xs: dict, fases: dict, fase0: 
                        (fe + 12, (xm - 0.06 * s, ym, z), (0.24 * s, 0.13 * s, 1), 0.0)])
 
 
-def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float = 0.0) -> list:
+def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float = 0.0, variante: str = "") -> list:
     """La jugada típica del deporte, contextual a la historia. Regresa por dónde debe seguirla la cámara:
     [(cuadro, (dx, dy, dz))] respecto al punto al que mira normalmente."""
     import sports.personaje3d as P
@@ -1178,6 +1179,18 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         rb.kinematic = False
         rb.keyframe_insert("kinematic", frame=cae + 1)           # desde el piso sigue la física (rebota)
         return [(golpe, (0, 0, 1.0)), (cae, (1.3, 0, -0.4)), (cae + int(1.0 * fps), (0, 0, 0))]
+    if variante == "dominadas":
+        # el balón es el protagonista: el jugador lo domina de frente a la cámara, con la portería al fondo
+        porteria((x0, 4.6, 0))
+        p = P.Personaje("dominador", (x0 - 0.2, -0.3, 0), 2.3, equipo=0, seed=4, mira=0.5)
+        toques = [f0 + int(round(t * fps)) for t in T.toques_dominadas(frames / fps)]
+        ruta = P.dominadas(p, f0, frames, fps, (x0 - 0.2, -0.3), toques, 0.42, mira=0.5)
+        o, _ = balon(deporte, tuple(ruta[f0][0]), 0.42)
+        for f in range(f0, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return [(f0, (0, -0.3, 0.0))]
     # fútbol, americano y general: patada (a gol o, en americano, entre los postes)
     sale, pelota = (x0 - 1.9, -3.4, 0), (x0 - 0.3, -0.4, 0.42)
     if tipo == "americano":
@@ -1294,7 +1307,11 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                 return {"ancho": 2.7, "travelling": True, "mira_z": 2.3 if VERTICAL else None, "mira_fija": VERTICAL,
                         "puntos": [(-1.6, y0, z0), (2.6, y0, z0)] if VERTICAL else None}
             return {"ancho": 3.2, "travelling": True}
-        r = {"ancho": ancho_dep, "foco": accion_deporte(deporte, frames, fps, x0=x_jugada)}
+        domina = T.dominadas(v, deporte)
+        r = {"ancho": ancho_dep,
+             "foco": accion_deporte(deporte, frames, fps, x0=x_jugada, variante="dominadas" if domina else "")}
+        if domina:   # plano medio: el jugador y el balón llenan el cuadro (no hay nada más que ver)
+            r.update(ancho=1.7, mira_z=2.0, mira_fija=True, toma=4)   # siempre la toma cerrada
         if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
             r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
             if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
@@ -1401,10 +1418,13 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             arriba = (math.ceil(n / 3) - 1) * 0.6 + 1.6 * 1.8 + 0.9 if personas else max(0.8 + 4.2 * n / mx, tope + 0.1)
             z_et = arriba + 0.75
             valor = _fmt(it.get("valor", "")) + (f" {v['unidad']}" if v.get("unidad") else "")
-            z_val = z_et + (1.75 if it.get("etiqueta") else 0.4)
+            etiqueta = str(it.get("etiqueta") or "").strip()
+            if etiqueta in (valor, _fmt(it.get("valor", "")), str(it.get("valor", "")).strip()):
+                etiqueta = ""                                  # la etiqueta repetía el número: se muestra una sola vez
+            z_val = z_et + (1.75 if etiqueta else 0.4)
             texto(valor, z_val, 2.8, col, int(0.9 * fps) + k * 6, f"v{k}", x)
-            if it.get("etiqueta"):
-                texto(it["etiqueta"], z_et, 1.7, WHITE, int(1.1 * fps) + k * 6, f"l{k}", x)
+            if etiqueta:
+                texto(etiqueta, z_et, 1.7, WHITE, int(1.1 * fps) + k * 6, f"l{k}", x)
         return {"ancho": 3.4 if personas else 3.0, "puntos": puntos}
     if tipo == "linea_tiempo":
         anios = [str(y) for y in v.get("anios", [])] or [""]
@@ -1566,7 +1586,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
                     noche=v.get("tipo") == "cierre")
     r = accion(v, deporte, frames, fps)
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
-                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")))
+                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"))
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)

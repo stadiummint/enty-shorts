@@ -108,6 +108,21 @@ VUELO_DISCO = 0.30       # disparo de hockey: del golpe a la red
 VUELO_GOL_CAMPO = 0.85   # patada de fútbol americano: del pie a los postes
 
 
+PASO_DOMINADA = 0.55     # segundos entre un toque y el siguiente
+
+
+def dominadas(v: dict, deporte: str) -> bool:
+    """En fútbol, cuando la escena es el balón solo (icono, sin texto), el jugador hace dominadas en vez de volver
+    a tirar a gol: así dos escenas de balón en el mismo video no se ven iguales y el balón se ve de cerca."""
+    return (BALON.get(deporte) == "futbol" and v.get("tipo", "icono") == "icono"
+            and (v.get("objeto") or v.get("icono") or "balon") == "balon" and not v.get("texto"))
+
+
+def toques_dominadas(dur: float) -> list[float]:
+    """Segundo de cada toque: el pie y el balón se encuentran justo ahí (y ahí suena)."""
+    return [0.5 + k * PASO_DOMINADA for k in range(int((dur + 0.1) / PASO_DOMINADA) + 1)]
+
+
 def f_remate(fps: int, f0: int = 1) -> tuple[int, int]:
     """(empieza a agacharse, le pega al balón en lo más alto del salto)."""
     ini = f0 + int(0.35 * fps)
@@ -182,5 +197,5 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
     elif con_meta(v, deporte):
         ev.append(("publico", t_meta(dur), 0.25))
     elif not es_travelling(v, deporte):
-        ev += _jugada(deporte, fps)
+        ev += [("patada", t, 0.3) for t in toques_dominadas(dur)] if dominadas(v, deporte) else _jugada(deporte, fps)
     return [(n, t, vol) for n, t, vol in ev if 0 <= t < dur - 0.25]
