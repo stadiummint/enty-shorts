@@ -1,0 +1,248 @@
+{
+  "slug": "el-regalo-de-nubi",
+  "theme": "un regalo hecho con cariño",
+  "setting": "la colina",
+  "moral_es": "el mejor regalo se hace con el corazón",
+  "title_es": "¡Nubi no tiene regalo para Tito! 🎂",
+  "title_en": "Nubi Has No Gift for Tito! 🎂",
+  "description_es": "¿Tu peque cree que un regalo tiene que ser comprado? Es el cumpleaños de Tito y Nubi no tiene nada que darle, hasta que descubre que puede regalar algo que solo ella sabe hacer.",
+  "description_en": "Does your little one think a gift has to be bought? It's Tito's birthday and Nubi has nothing to give, until she finds she can give something only she can make.",
+  "scenes": [
+    {
+      "narration_es": "¡Tan, tan! ¡Es el cumpleaños de Tito! Todos traen un regalo.",
+      "narration_en": "Ta-da! It's Tito's birthday! Everyone brings a present.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.3,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Kiki trae una fresa. Lumi, un farolito. Enty, una flor. ¿Y Nubi?",
+      "narration_en": "Kiki brings a strawberry. Lumi, a little lantern. Enty, a flower. And Nubi?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "farol",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.9,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Yo no tengo nada —susurra Nubi, escondida detrás de la colina.",
+      "narration_en": "\"I don't have anything,\" Nubi whispers, hiding behind the hill.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Entonces piensa: ¡ya sé! Llueve poquito con el sol detrás…",
+      "narration_en": "Then she thinks: I know! She rains a tiny bit with the sun behind her…",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "¡Y aparece un arcoíris enorme sobre Tito! —¡Feliz cumpleaños! —canta Nubi.",
+      "narration_en": "And a huge rainbow appears over Tito! \"Happy birthday!\" Nubi sings.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—¡El regalo más bonito del mundo! —dice Tito. Y todos lo abrazan.",
+      "narration_en": "\"The most beautiful gift in the world!\" says Tito. And everyone hugs him.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.55,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.88,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.45,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    }
+  ]
+}

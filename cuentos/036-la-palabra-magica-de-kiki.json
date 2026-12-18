@@ -1,0 +1,221 @@
+{
+  "slug": "la-palabra-magica-de-kiki",
+  "theme": "pedir por favor",
+  "setting": "el huerto",
+  "moral_es": "pedir por favor abre muchas puertas",
+  "title_es": "¡Kiki descubre una palabra mágica! ✨",
+  "title_en": "Kiki Discovers a Magic Word! ✨",
+  "description_es": "¿Tu peque pide las cosas sin «por favor»? Kiki quiere una manzana ya, ya, ya, y Tito le enseña la palabra mágica que lo cambia todo.",
+  "description_en": "Does your little one ask for things without saying please? Kiki wants an apple right now, and Tito teaches her the magic word that changes everything.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum, zum! —¡Dame esa manzana, Enty! ¡Ya, ya, ya! —grita Kiki.",
+      "narration_en": "Zoom, zoom! \"Give me that apple, Enty! Now, now, now!\" Kiki shouts.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty abraza la manzana. Así, a gritos, no se la quiere dar.",
+      "narration_en": "Enty hugs the apple. Like that, with shouting, he doesn't want to share it.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.45,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Tito llega despacito. —Kiki, ¿conoces la palabra mágica?",
+      "narration_en": "Tito arrives slowly. \"Kiki, do you know the magic word?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki piensa y piensa. —¿Abracadabra? —No… —ríe Tito—. ¡Por favor!",
+      "narration_en": "Kiki thinks and thinks. \"Abracadabra?\" \"No…\" Tito laughs. \"Please!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Enty, ¿me compartes la manzana, por favor? —pide Kiki, bajito.",
+      "narration_en": "\"Enty, will you share the apple, please?\" Kiki asks softly.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Claro que sí! —dice Enty. Y la manzana se parte en tres. ¡Funcionó!",
+      "narration_en": "\"Of course!\" says Enty. And the apple gets split in three. It worked!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.35,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    }
+  ]
+}
