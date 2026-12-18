@@ -225,7 +225,7 @@ class Personaje:
         self.todos = [self.raiz, self.torso, self.cabeza, *self.j.values()]
         CREADOS.append((nombre, self.raiz, s, nado))
         PERSONAJES.append(self)
-        self.equipo = equipo
+        self.equipo, self.seed = equipo, seed
 
     # ------------------------------------------------------------ pose
     def pose(self, f: int, **a):
