@@ -58,6 +58,8 @@ Costo: $0. El guion lo escribe Claude con tu suscripción; voz, animación y Git
 | `enty/render.py` | Mezcla voz y música, marca de agua; pista en inglés aparte |
 | `enty/publish.py` | Subida a YouTube (privado o programado) |
 | `enty/validar.py` | Revisa un cuento antes de subirlo |
+| `enty/indice.py` | Índice corto de guiones y cola (`python -m enty.indice cuentos\|largos\|sports\|largos-sports`), para que las tareas de guion no lean cada archivo |
+| `enty/revision_tecnica.py` | Resolución, fps, LUFS, pico y una hoja de contacto por video, para la revisión diaria |
 
 ## Probar en local
 
