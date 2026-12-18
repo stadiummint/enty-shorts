@@ -1,0 +1,889 @@
+{
+  "slug": "10-records-que-parecian-imposibles",
+  "title_es": "10 récords del deporte que parecían imposibles 🏅",
+  "title_en": "10 sports records that seemed impossible 🏅",
+  "miniatura": "Récords que parecían imposibles",
+  "description_es": "La primera milla en menos de cuatro minutos, los cien puntos de Wilt Chamberlain, las tres Copas del Mundo de Pelé, el salto de Bob Beamon en México 68 y más: diez récords del deporte que parecían imposibles, con su historia real y verificada.",
+  "description_en": "The first sub-four-minute mile, Wilt Chamberlain's one hundred points, Pelé's three World Cups, Bob Beamon's jump at Mexico 68 and more: ten sports records that seemed impossible, with their real, verified stories.",
+  "tags": [
+    "récords del deporte",
+    "datos curiosos del deporte",
+    "sports records",
+    "historia del deporte",
+    "Enty Sports"
+  ],
+  "hashtags": [
+    "Deportes",
+    "Récords",
+    "Sports"
+  ],
+  "verificado": "2026-12-18: cada dato confirmado en 2+ fuentes (World Athletics, History, Guinness, NBA, FIFA, MLB, Salón de la Fama del Béisbol, Olympedia, USOPM, Roland Garros, ATP, PGA Tour, PGA, NBC Sports, Cyclingnews). Se evitaron cifras donde las fuentes no coinciden o solo había una (cuánto duró el récord de Bannister, si Kiraly es el único con oro en sala y playa, si Beamon sigue con el récord olímpico).",
+  "intro": [
+    {
+      "narration_es": "¿Te imaginas correr una milla en menos de cuatro minutos, o meter cien puntos en un solo partido de básquet?",
+      "narration_en": "Can you imagine running a mile in under four minutes, or scoring one hundred points in a single basketball game?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te traigo diez récords del deporte que parecían imposibles, hasta que alguien los logró. Todos son reales y están verificados.",
+      "narration_en": "Today I bring you ten sports records that seemed impossible, until someone did them. They're all real and verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Vamos a pasar por nueve deportes: atletismo, básquet, fútbol, béisbol, hockey, voleibol, tenis, golf y ciclismo.",
+      "narration_en": "We'll go through nine sports: track, basketball, soccer, baseball, hockey, volleyball, tennis, golf and cycling.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9",
+        "objeto": "medalla",
+        "contar": true
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Quédate hasta el final, porque el último récord se hizo aquí en México y dejó a todo el estadio sin palabras.",
+      "narration_en": "Stay until the end, because the last record happened right here in Mexico and left the whole stadium speechless.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "MEX",
+        "contar": false
+      },
+      "sonido": "redoble"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "La milla en menos de cuatro minutos",
+      "capitulo_en": "The sub-four-minute mile",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/heritage/news/roger-bannister-sub-four-minute-mile-70-years",
+        "https://www.history.com/this-day-in-history/may-6/first-four-minute-mile",
+        "https://www.guinnessworldrecords.com/world-records/first-person-to-run-a-mile-in-less-than-four-minutes"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Empezamos en el atletismo. Durante años, mucha gente pensó que nadie podría correr una milla en menos de cuatro minutos.",
+          "narration_en": "We start with track. For years, many people thought no one could run a mile in under four minutes.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Una milla son unos mil seiscientos nueve metros, casi cuatro vueltas completas a una pista de atletismo.",
+          "narration_en": "A mile is about one thousand six hundred nine meters, almost four full laps of a running track.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1609",
+            "unidad": "m"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El seis de mayo de mil novecientos cincuenta y cuatro, en Oxford, Inglaterra, lo intentó un estudiante de medicina de veinticinco años: Roger Bannister.",
+          "narration_en": "On May sixth, nineteen fifty-four, in Oxford, England, a twenty-five-year-old medical student gave it a try: Roger Bannister.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1954"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Dos compañeros le marcaron el ritmo en las primeras vueltas, para que él guardara fuerzas para el final.",
+          "narration_en": "Two teammates set the pace in the early laps, so he could save his strength for the finish.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En la última vuelta dio todo lo que tenía y cruzó la meta. Unas tres mil personas esperaban el tiempo.",
+          "narration_en": "On the last lap he gave everything he had and crossed the line. About three thousand people waited for the time.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "¡Tres minutos, cincuenta y nueve segundos y cuatro décimas! Había roto la barrera que parecía imposible.",
+          "narration_en": "Three minutes, fifty-nine point four seconds! He had broken the barrier that seemed impossible.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3:59.4",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Después, otros corredores bajaron todavía más ese tiempo, pero Bannister fue el primero en demostrar que sí se podía.",
+          "narration_en": "Later, other runners lowered that time even more, but Bannister was the first to prove it could be done.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los cien puntos en un partido",
+      "capitulo_en": "One hundred points in one game",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.nba.com/history/top-moments/1962-wilt-chamberlain-100-points",
+        "https://www.history.com/this-day-in-history/March-2/wilt-chamberlain-scores-100-points"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora vamos al básquet. ¿Cuántos puntos crees que puede meter un solo jugador en un partido de la NBA?",
+          "narration_en": "Now let's go to basketball. How many points do you think one player can score in an NBA game?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El dos de marzo de mil novecientos sesenta y dos, Wilt Chamberlain jugaba con los Warriors de Filadelfia contra los Knicks de Nueva York.",
+          "narration_en": "On March second, nineteen sixty-two, Wilt Chamberlain was playing for the Philadelphia Warriors against the New York Knicks.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1962"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El partido no fue en una gran ciudad, sino en Hershey, un pueblo de Pensilvania famoso por su fábrica de chocolate.",
+          "narration_en": "The game wasn't in a big city, but in Hershey, a Pennsylvania town famous for its chocolate factory.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "USA",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Wilt metió treinta y seis canastas de campo y veintiocho tiros libres, dos récords de la liga en una sola noche.",
+          "narration_en": "Wilt made thirty-six field goals and twenty-eight free throws, two league records in a single night.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "2",
+                "valor": "36"
+              },
+              {
+                "etiqueta": "1",
+                "valor": "28"
+              }
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Al final, sus puntos sumaron exactamente cien. ¡Cien puntos de un solo jugador!",
+          "narration_en": "In the end, his points added up to exactly one hundred. One hundred points from a single player!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Para que te des una idea: hoy, un jugador que mete cincuenta puntos en un partido ya es noticia en todo el mundo.",
+          "narration_en": "To give you an idea: today, a player who scores fifty points in a game is already news around the world.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "50",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su equipo ganó ciento sesenta y nueve a ciento cuarenta y siete, y nadie en la NBA ha vuelto a meter cien puntos.",
+          "narration_en": "His team won one hundred sixty-nine to one hundred forty-seven, and no one in the NBA has scored one hundred since.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "PHI",
+            "visitante": "NYK",
+            "goles_local": "169",
+            "goles_visitante": "147",
+            "extra": "1962"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Tres Copas del Mundo",
+      "capitulo_en": "Three World Cups",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/112115-most-wins-of-the-football-soccer-fifa-world-cup-by-a-player",
+        "https://inside.fifa.com/en/news/pele-immortal-forever-with-us"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seguimos con el fútbol. ¿Sabes cuántos jugadores han ganado tres Copas del Mundo? Solo uno.",
+          "narration_en": "Next up is soccer. Do you know how many players have won three World Cups? Just one.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Pelé y era de Brasil. Ganó su primer Mundial en Suecia, en mil novecientos cincuenta y ocho.",
+          "narration_en": "His name was Pelé, and he was from Brazil. He won his first World Cup in Sweden, in nineteen fifty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "BRA",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "¿Y sabes qué edad tenía? ¡Solo diecisiete años! Era casi un niño jugando contra los mejores del mundo.",
+          "narration_en": "And do you know how old he was? Only seventeen! He was almost a kid playing against the best in the world.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "17",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuatro años después, en mil novecientos sesenta y dos, Brasil volvió a ser campeón con él en el equipo.",
+          "narration_en": "Four years later, in nineteen sixty-two, Brazil were champions again with him on the team.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y en mil novecientos setenta, aquí en México, Pelé levantó su tercera Copa del Mundo.",
+          "narration_en": "And in nineteen seventy, right here in Mexico, Pelé won his third World Cup.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1958",
+              "1962",
+              "1970"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Muchos grandes jugadores lo han intentado desde entonces, pero nadie más ha ganado tres Mundiales como jugador.",
+          "narration_en": "Many great players have tried since then, but no one else has won three World Cups as a player.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Dos mil seiscientos treinta y dos partidos seguidos",
+      "capitulo_en": "Two thousand six hundred thirty-two games in a row",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://mlb.com/news/amazing-facts-about-cal-ripken-jr-s-games-played-streak",
+        "https://www.baseballhall.org/discover/inside-pitch/ripken-reaches-gehrigs-mark"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos al béisbol. ¿Cuántos partidos seguidos podrías jugar sin tomarte ni un solo día libre?",
+          "narration_en": "Let's go to baseball. How many games in a row could you play without taking a single day off?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Por muchísimo tiempo, el récord fue de Lou Gehrig: dos mil ciento treinta partidos seguidos en las Grandes Ligas.",
+          "narration_en": "For a very long time, the record belonged to Lou Gehrig: two thousand one hundred thirty games in a row in the Major Leagues.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2130",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pero en mil novecientos ochenta y dos, un jugador de Baltimore llamado Cal Ripken empezó una racha que no paraba.",
+          "narration_en": "But in nineteen eighty-two, a Baltimore player named Cal Ripken started a streak that just wouldn't stop.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1982"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El seis de septiembre de mil novecientos noventa y cinco jugó su partido dos mil ciento treinta y uno y rompió el récord.",
+          "narration_en": "On September sixth, nineteen ninety-five, he played his two thousand one hundred thirty-first game and broke the record.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2131",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El estadio lo aplaudió de pie durante veintidós minutos. Y Ripken siguió jugando, día tras día.",
+          "narration_en": "The stadium gave him a standing ovation for twenty-two minutes. And Ripken kept playing, day after day.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22",
+            "unidad": "min",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Su racha terminó en mil novecientos noventa y ocho, con dos mil seiscientos treinta y dos partidos seguidos. ¡Más de dieciséis temporadas!",
+          "narration_en": "His streak ended in nineteen ninety-eight, at two thousand six hundred thirty-two games in a row. More than sixteen seasons!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2632",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El gran número del hockey",
+      "capitulo_en": "Hockey's great number",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/most-points-scored-in-an-nhl-career",
+        "https://en.wikipedia.org/wiki/List_of_career_achievements_by_Wayne_Gretzky"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, al hielo. En el hockey, ¿qué cuenta más: meter un gol o ayudar a que otro lo meta?",
+          "narration_en": "Now, onto the ice. In hockey, what counts more: scoring a goal or helping someone else score?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En la NHL, las dos cosas valen un punto. Un gol es un punto, y un pase que termina en gol, también.",
+          "narration_en": "In the NHL, both are worth one point. A goal is one point, and a pass that leads to a goal is too.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1",
+            "objeto": "balon",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Wayne Gretzky, de Canadá, jugó en la NHL de mil novecientos setenta y nueve a mil novecientos noventa y nueve.",
+          "narration_en": "Wayne Gretzky, from Canada, played in the NHL from nineteen seventy-nine to nineteen ninety-nine.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1979",
+              "1999"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En ese tiempo sumó dos mil ochocientos cincuenta y siete puntos, el récord de la liga.",
+          "narration_en": "In that time he racked up two thousand eight hundred fifty-seven points, the league record.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2857",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Si sumara un punto cada día, tardaría casi ocho años en juntar todos esos puntos.",
+          "narration_en": "If he added one point every day, it would take almost eight years to collect them all.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "objeto": "cronometro",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Fueron ochocientos noventa y cuatro goles y mil novecientos sesenta y tres pases de gol.",
+          "narration_en": "That was eight hundred ninety-four goals and one thousand nine hundred sixty-three assists.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "G",
+                "valor": "894"
+              },
+              {
+                "etiqueta": "A",
+                "valor": "1963"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Lo más increíble: solo con sus pases de gol, tiene más puntos que cualquier otro jugador en toda su carrera.",
+          "narration_en": "The most amazing part: with his assists alone, he has more points than any other player has in their whole career.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1963",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Oro en la cancha y en la arena",
+      "capitulo_en": "Gold on the court and on the sand",
+      "deporte": "voleibol",
+      "fuentes": [
+        "https://www.olympedia.org/athletes/53299",
+        "https://usopm.org/Karch-Kiraly"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al voleibol. ¿Sabías que se juega en una cancha techada y también en la arena de la playa?",
+          "narration_en": "On to volleyball. Did you know it's played on an indoor court and also on beach sand?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En la cancha juegan seis por equipo. En la playa, solo dos, y cada uno tiene que hacerlo todo.",
+          "narration_en": "On the court there are six per team. On the beach, only two, and each one has to do everything.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "6",
+                "valor": "6"
+              },
+              {
+                "etiqueta": "2",
+                "valor": "2"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Karch Kiraly, de Estados Unidos, ganó la medalla de oro olímpica en la cancha en mil novecientos ochenta y cuatro.",
+          "narration_en": "Karch Kiraly, from the United States, won the Olympic gold medal on the court in nineteen eighty-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1984",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuatro años después, en Seúl, lo volvió a hacer: otra medalla de oro con su equipo en la cancha.",
+          "narration_en": "Four years later, in Seoul, he did it again: another gold medal with his team on the court.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1988",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y en mil novecientos noventa y seis, en Atlanta, se repartió por primera vez el oro olímpico del voleibol de playa para hombres.",
+          "narration_en": "And in nineteen ninety-six, in Atlanta, the first Olympic gold in men's beach volleyball was handed out.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1996"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Adivinas quién lo ganó? Kiraly, junto a su compañero Kent Steffes. ¡Oro en la cancha y oro en la arena!",
+          "narration_en": "Guess who won it? Kiraly, with his partner Kent Steffes. Gold on the court and gold on the sand!",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1984",
+              "1988",
+              "1996"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Por eso Kiraly es una leyenda del voleibol: brilló con seis compañeros en la cancha y con uno solo en la arena.",
+          "narration_en": "That's why Kiraly is a volleyball legend: he shone with six teammates on the court and with just one on the sand.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Catorce títulos en París",
+      "capitulo_en": "Fourteen titles in Paris",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.rolandgarros.com/en-us/article/rafael-nadal-numbers-figures-14-roland-garros-records-clay-victories",
+        "https://www.atptour.com/en/news/nadal-roland-garros-lookback-feature-2024"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora vamos al tenis. ¿Cuántas veces crees que alguien puede ganar el mismo torneo grande?",
+          "narration_en": "Now let's go to tennis. How many times do you think someone can win the same big tournament?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Roland Garros se juega cada año en París, sobre arcilla, una superficie de polvo de ladrillo naranja.",
+          "narration_en": "Roland Garros is played every year in Paris, on clay, a surface made of orange crushed brick.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "FRA",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En dos mil cinco, el español Rafael Nadal lo jugó por primera vez, con solo diecinueve años. ¡Y lo ganó!",
+          "narration_en": "In two thousand five, Spain's Rafael Nadal played it for the first time, at just nineteen. And he won it!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2005",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y siguió ganando, año tras año. Llegó a catorce finales en París y las ganó todas.",
+          "narration_en": "And he kept winning, year after year. He reached fourteen finals in Paris and won every one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "14",
+            "objeto": "trofeo",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Su último título llegó en dos mil veintidós, diecisiete años después del primero.",
+          "narration_en": "His last title came in two thousand twenty-two, seventeen years after the first.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "2005",
+              "2022"
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En total ganó ciento doce partidos en ese torneo y perdió muy poquitos. ¡Por eso lo llaman el rey de la arcilla!",
+          "narration_en": "In total he won one hundred twelve matches at that tournament and lost very few. That's why they call him the king of clay!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "112",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Dieciocho grandes del golf",
+      "capitulo_en": "Golf's eighteen majors",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.pgatour.com/article/news/stats-report/2022/05/30/jack-nicklaus-numbers-the-memorial-tournament-muirfield-village-the-golden-bear",
+        "https://www.pga.com/archive/1986-masters-jack-nicklaus-defies-father-time-win-ages",
+        "https://en.wikipedia.org/wiki/1986_Masters_Tournament"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seguimos con el golf. En este deporte hay cuatro torneos que son los más importantes del año: los llaman los grandes.",
+          "narration_en": "Next up is golf. In this sport there are four tournaments that are the most important of the year: they're called the majors.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ganar uno solo ya es el sueño de cualquier golfista. Jack Nicklaus, de Estados Unidos, ganó dieciocho.",
+          "narration_en": "Winning just one is any golfer's dream. Jack Nicklaus, from the United States, won eighteen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "18",
+            "objeto": "trofeo",
+            "contar": true
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y además quedó en segundo lugar otras diecinueve veces en esos torneos. ¡Casi siempre estaba peleando por ganar!",
+          "narration_en": "And he also finished second another nineteen times in those tournaments. He was almost always fighting to win!",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1",
+                "valor": "18"
+              },
+              {
+                "etiqueta": "2",
+                "valor": "19"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Entre su primer grande y el último pasaron veinticuatro años. Su último fue el Masters de mil novecientos ochenta y seis.",
+          "narration_en": "Twenty-four years passed between his first major and his last. His last was the nineteen eighty-six Masters.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1986",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ese día tenía cuarenta y seis años, y su caddie, el que le cargaba los palos, era su propio hijo.",
+          "narration_en": "That day he was forty-six years old, and his caddie, the one carrying his clubs, was his own son.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "46",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con ese triunfo ganó su sexto Masters, otro récord. ¡Padre e hijo celebraron juntos en el green!",
+          "narration_en": "With that win he earned his sixth Masters, another record. Father and son celebrated together on the green!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Treinta y cinco etapas del Tour",
+      "capitulo_en": "Thirty-five Tour stages",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://www.nbcsports.com/cycling/tour-de-france/news/cavendish-breaks-merckxs-record-for-most-career-tour-de-france-stage-wins-with-his-35th-victory",
+        "https://www.cyclingnews.com/news/how-mark-cavendish-broke-eddy-merckxs-all-time-tour-de-france-stage-win-record"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, a la bicicleta. El Tour de Francia dura tres semanas y cada día se corre una etapa distinta.",
+          "narration_en": "Now, onto the bike. The Tour de France lasts three weeks, and every day there's a different stage.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ganar una sola etapa ya es un logro enorme, y muchos ciclistas sueñan toda su vida con conseguirlo.",
+          "narration_en": "Winning a single stage is already a huge achievement, and many riders dream their whole lives of doing it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El belga Eddy Merckx ganó treinta y cuatro etapas entre mil novecientos sesenta y nueve y mil novecientos setenta y cinco.",
+          "narration_en": "Belgium's Eddy Merckx won thirty-four stages between nineteen sixty-nine and nineteen seventy-five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "34",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Durante casi cincuenta años, nadie pudo superar esa marca. Parecía un récord para siempre.",
+          "narration_en": "For almost fifty years, no one could beat that mark. It looked like a record forever.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Mark Cavendish, de Gran Bretaña, era un velocista: un ciclista que gana en los últimos metros. Ganó su primera etapa en dos mil ocho.",
+          "narration_en": "Mark Cavendish, from Great Britain, was a sprinter: a rider who wins in the final meters. He won his first stage in two thousand eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2008"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El tres de julio de dos mil veinticuatro, a los treinta y nueve años, ganó la etapa cinco del Tour.",
+          "narration_en": "On July third, two thousand twenty-four, at thirty-nine years old, he won stage five of the Tour.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Era su victoria número treinta y cinco. ¡Por fin había superado el récord de Merckx!",
+          "narration_en": "It was his thirty-fifth win. He had finally beaten Merckx's record!",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "BEL",
+                "valor": "34"
+              },
+              {
+                "etiqueta": "GBR",
+                "valor": "35"
+              }
+            ],
+            "gana": "mayor"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El salto que voló en México",
+      "capitulo_en": "The jump that flew in Mexico",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/heritage/news/bob-beamon-890m-long-jump-world-record-50th-a",
+        "https://www.guinnessworldrecords.com/world-records/540455-longest-standing-olympic-record-in-athletics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Y terminamos aquí en México, en los Juegos Olímpicos de mil novecientos sesenta y ocho. ¿Qué tan lejos puede saltar una persona?",
+          "narration_en": "And we finish right here in Mexico, at the nineteen sixty-eight Olympic Games. How far can a person jump?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En el salto de longitud, el récord mundial era de ocho metros con treinta y cinco centímetros.",
+          "narration_en": "In the long jump, the world record was eight meters thirty-five centimeters.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8.35",
+            "unidad": "m",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El dieciocho de octubre, en el Estadio Olímpico Universitario, saltó el estadounidense Bob Beamon.",
+          "narration_en": "On October eighteenth, at the University Olympic Stadium, American Bob Beamon took his jump.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Voló tan lejos que cayó más allá de donde llegaba el aparato para medir. ¡Tuvieron que buscar una cinta métrica!",
+          "narration_en": "He flew so far that he landed beyond the reach of the measuring device. They had to go find a tape measure!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Después de una larga espera, el tablero lo mostró: ocho metros con noventa. ¡Cincuenta y cinco centímetros más que el récord!",
+          "narration_en": "After a long wait, the board showed it: eight meters ninety. Fifty-five centimeters more than the record!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8.90",
+            "unidad": "m",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ese récord mundial aguantó casi veintitrés años, hasta que Mike Powell saltó ocho noventa y cinco en Tokio, en mil novecientos noventa y uno.",
+          "narration_en": "That world record held for almost twenty-three years, until Mike Powell jumped eight ninety-five in Tokyo, in nineteen ninety-one.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1968",
+              "1991"
+            ]
+          },
+          "sonido": "redoble"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Recuerda: cada uno de estos récords parecía imposible, hasta que alguien se animó a intentarlo. ¿Cuál será el tuyo?",
+      "narration_en": "Remember: every one of these records seemed impossible, until someone dared to try. What will yours be?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y ahora dime: ¿cuál de estos diez récords te pareció más imposible? Escríbelo en los comentarios.",
+      "narration_en": "Now tell me: which of these ten records seemed the most impossible to you? Write it in the comments.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": false
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Si aprendiste algo nuevo, suscríbete a Enty Sports. Aquí cada día hay una historia del deporte. ¡Nos vemos!",
+      "narration_en": "If you learned something new, subscribe to Enty Sports. Every day there's a new sports story here. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

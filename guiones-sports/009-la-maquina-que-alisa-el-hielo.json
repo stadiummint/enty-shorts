@@ -1,0 +1,98 @@
+{
+  "slug": "la-maquina-que-alisa-el-hielo",
+  "deporte": "hockey",
+  "tema": "ciencia",
+  "title_es": "La máquina que deja el hielo del hockey como un espejo 🏒",
+  "title_en": "The machine that makes hockey ice smooth as a mirror 🏒",
+  "description_es": "Antes, alisar una pista de hielo le tomaba a cinco personas una hora y media. Frank Zamboni, dueño de una pista en Paramount, California, inventó una máquina que raspa el hielo, junta la nieve y deja una capa de agua, y una sola persona lo hacía en 15 minutos.",
+  "description_en": "Smoothing an ice rink used to take five people an hour and a half. Frank Zamboni, who owned a rink in Paramount, California, invented a machine that shaves the ice, collects the snow and lays down a film of water, so one person could do it in 15 minutes.",
+  "hashtags": [
+    "Hockey",
+    "Inventos",
+    "IceHockey"
+  ],
+  "fuentes": [
+    "https://www.smithsonianmag.com/innovation/how-zamboni-changed-game-ice-rinks-180973352/",
+    "https://en.wikipedia.org/wiki/Frank_Zamboni",
+    "https://invent.org/inductees/frank-j-zamboni"
+  ],
+  "verificado": "2026-12-18: Frank Zamboni tenía la pista Iceland en Paramount, California (Smithsonian, Wikipedia); antes del invento alisar el hielo tomaba unos 90 minutos a un equipo de cinco (Wikipedia, National Inventors Hall of Fame; Smithsonian: hora y media); la máquina, manejada por una persona, lo hacía en 15 minutos (Wikipedia, NIHF); raspa el hielo, junta lo raspado y deja una capa de agua (Smithsonian, cita de la patente de 1953). No se da año de invención porque las fuentes difieren (1947/1949).",
+  "scenes": [
+    {
+      "narration_es": "¿Cómo dejan el hielo del hockey liso como un espejo? Con una máquina que inventó un señor en California.",
+      "narration_en": "How do they make hockey ice smooth as a mirror? With a machine invented by a man in California.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Frank Zamboni tenía una pista de patinaje en Paramount, California, y alisar el hielo era lentísimo.",
+      "narration_en": "Frank Zamboni owned a skating rink in Paramount, California, and smoothing the ice was super slow.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "USA",
+        "contar": false
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Cinco personas tardaban una hora y media en raspar, barrer, lavar y regar toda la pista.",
+      "narration_en": "Five people took an hour and a half to scrape, sweep, wash and spray the whole rink.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "90",
+        "unidad": "min",
+        "objeto": "cronometro"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Entonces Frank construyó una máquina que hacía todo a la vez, manejada por una sola persona.",
+      "narration_en": "So Frank built a machine that did it all at once, driven by just one person.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Raspa el hielo, junta la nieve que queda y deja una capa fina de agua que se congela lisita.",
+      "narration_en": "It shaves the ice, collects the leftover snow, and lays a thin film of water that freezes perfectly smooth.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¡Y en lugar de noventa minutos, el trabajo quedaba listo en solo quince!",
+      "narration_en": "And instead of ninety minutes, the job was done in just fifteen!",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "5",
+            "valor": "90"
+          },
+          {
+            "etiqueta": "1",
+            "valor": "15"
+          }
+        ],
+        "unidad": "min",
+        "gana": "menor"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te gustaría manejar una de esas máquinas sobre el hielo? Cuéntame en los comentarios.",
+      "narration_en": "Would you like to drive one of those machines on the ice? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
