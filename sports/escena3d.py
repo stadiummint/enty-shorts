@@ -950,11 +950,21 @@ def medalla_al_cuello(p, lugar: int, f0: int, fps: int) -> None:
         aparecer(c, f0, fps, giro=False)
 
 
+def _orillas(p, animo: float = 0.0) -> list:
+    """Las orillas de un personaje que se queda de pie (de los pies a la cabeza, o hasta las manos en lo más alto
+    del brinco si festeja). Se le pasan a la cámara como puntos que debe ver, para que no corte a nadie."""
+    medio = (0.52 if animo else 0.34) * p.s
+    salto = T.G * (0.455 ** 2) * min(animo, 1.0) / 8 if animo else 0.0
+    arriba = p.base.z + (2.06 * p.s + salto if animo else 1.78 * p.s)
+    return [(p.base.x + sx * medio, p.base.y, z) for sx in (-1, 1) for z in (p.base.z, arriba)]
+
+
 def podio(frames: int, fps: int) -> dict:
     """Premiación: tres atletas en el podio; las medallas llegan de bronce a oro y el campeón festeja."""
     import sports.personaje3d as P
     blanco = material("podio", (0.9, 0.9, 0.93), 0.5)
     frente = material("podio_frente", TURQ, 0.5)
+    puntos = []
     for lugar, (x, h) in enumerate(((0.0, 1.5), (-2.05, 1.0), (2.05, 0.65))):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.6, h / 2))
         c = bpy.context.object; c.scale = (2.0, 1.7, h); c.data.materials.append(blanco)
@@ -963,7 +973,8 @@ def podio(frames: int, fps: int) -> dict:
         p = P.Personaje(f"podio{lugar}", (x, 0.5, h), 2.0, equipo=lugar, seed=40 + lugar)
         P.parado(p, 1, frames, fps, mira=0.0, animo=(0.75, 0.0, 0.0)[lugar])
         medalla_al_cuello(p, lugar, int((0.9, 0.5, 0.15)[lugar] * fps), fps)
-    return {"ancho": 2.9, "mira_z": 3.3}
+        puntos += _orillas(p, (0.75, 0.0, 0.0)[lugar])
+    return {"ancho": 2.9, "mira_z": 3.3, "puntos": puntos}
 
 
 def bandera_hoyo(pos) -> None:
@@ -1026,16 +1037,34 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         r["ancho"] = max(r["ancho"], 3.2)
         return r
     if tipo == "comparacion":
-        its = (v.get("items") or [{}, {}]) + [{}, {}]
-        va, vb = its[0], its[1]
-        na, nb = _num(va.get("valor", 5)), _num(vb.get("valor", 3))
-        personas = na == int(na) and nb == int(nb) and 0 < na <= 12 and 0 < nb <= 12
-        mx = max(na, nb, 1)
-        filas = max(math.ceil(na / 3), math.ceil(nb / 3)) if personas else 0
-        for k, (it, n, col) in enumerate(((va, na, TURQ), (vb, nb, YELLOW))):
+        its = [it for it in (v.get("items") or []) if it][:3]
+        its += [{}] * (2 - len(its))
+        nums = [_num(it.get("valor", d)) for it, d in zip(its, (5, 3, 1))]
+        tres = len(its) == 3
+        personas = not tres and all(n == int(n) and 0 < n <= 12 for n in nums)
+        mx = max(*nums, 1)
+        # Quién festeja lo dice el guion ("gana": "mayor" o "menor"): no siempre gana el número más grande
+        # (en un récord de tiempo gana el menor, y a veces solo se comparan dos cantidades). Sin eso, nadie.
+        mejor = {"mayor": max(nums), "menor": min(nums)}.get(v.get("gana"))
+        paso = 2.3 if tres else (3.7 if personas else 3.5)        # de un grupo al siguiente
+        cabe_txt = paso - (0.4 if tres else 0.6)                   # ancho máximo de cada texto: que no choquen
+        puntos = []
+
+        def texto(txt, z, tam, color, f0, nombre, x):
+            t = _texto_pop(txt, (x, 0.6, _z(z)), tam, color, f0, fps, nombre)
+            if t.dimensions.x > cabe_txt:
+                tam *= cabe_txt / t.dimensions.x
+                bpy.data.objects.remove(t, do_unlink=True)
+                t = _texto_pop(txt, (x, 0.6, _z(z)), tam, color, f0, fps, nombre)
+            return t
+
+        for k, (it, n) in enumerate(zip(its, nums)):
+            col = (TURQ, YELLOW, ORANGE)[k]
+            suyos = len(puntos)
+            festeja = mejor is not None and n == mejor and nums.count(n) == 1
             escalon = material(f"escalon{k}", tuple(0.22 * c + 0.03 for c in col), 0.6)
             sg = -1 if k == 0 else 1
-            x = sg * (1.85 if personas else 1.75)
+            x = (k - (len(its) - 1) / 2) * paso
             if personas:
                 # equipos de verdad: cada quien llega corriendo desde su lado, frena y se acomoda en su grada.
                 # Las gradas son largas (salen del cuadro) para que nadie suba por el aire ni atraviese nada.
@@ -1055,31 +1084,32 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                     for f in range(1, fi):
                         p.pose(f, pos=Vector((salida[0], salida[1], salida[2] + p.alto_cadera)), mira=-sg * math.pi / 2)
                     P.correr(p, fi, ff, fps, salida, destino, frenar=True, fase=i * 1.3)
-                    P.parado(p, ff + 1, frames, fps, mira=0.0, animo=0.6 if n >= mx else 0.0)
+                    P.parado(p, ff + 1, frames, fps, mira=0.0, animo=0.6 if festeja else 0.0)
+                    puntos += _orillas(p, 0.6 if festeja else 0.0)
             else:  # columnas que crecen desde el piso
+                lado = 1.2 if tres else 1.4
                 bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 1.0, 0))
                 c = bpy.context.object
                 c.data.materials.append(material(f"col{k}", col, 0.35))
                 h = 0.8 + 4.2 * n / mx
                 for f, z in ((1, 0.01), (int(1.0 * fps) + k * 6, h * 1.05), (int(1.25 * fps) + k * 6, h)):
-                    c.scale = (1.4, 1.4, z); c.location.z = z / 2
+                    c.scale = (lado, lado, z); c.location.z = z / 2
                     c.keyframe_insert("scale", frame=f); c.keyframe_insert("location", frame=f)
-                p = P.Personaje(f"ve{k}", (sg * 1.05, -1.3, 0), 1.8, equipo=k, seed=k)   # al frente de su columna
-                P.parado(p, 1, frames, fps, mira=0.0, animo=0.8 if n >= mx else 0.0)
+                # al frente de su columna (con dos, un poco hacia el centro para que la columna se vea completa)
+                p = P.Personaje(f"ve{k}", (x if tres else sg * 1.05, -1.3, 0), 1.5 if tres else 1.8, equipo=k, seed=k)
+                P.parado(p, 1, frames, fps, mira=0.0, animo=0.8 if festeja else 0.0)
+                puntos += _orillas(p, 0.8 if festeja else 0.0)
             # textos encima de su grupo (o de su columna): primero la etiqueta y arriba el valor
-            arriba = (math.ceil(n / 3) - 1) * 0.6 + 1.6 * 1.8 + 0.9 if personas else (0.8 + 4.2 * n / mx)
+            # (si la columna es más baja que su personaje, por encima de él: nadie tapa su etiqueta)
+            tope = max(z for _, _, z in puntos[suyos:])
+            arriba = (math.ceil(n / 3) - 1) * 0.6 + 1.6 * 1.8 + 0.9 if personas else max(0.8 + 4.2 * n / mx, tope + 0.1)
             z_et = arriba + 0.75
             valor = _fmt(it.get("valor", "")) + (f" {v['unidad']}" if v.get("unidad") else "")
-            tam = 2.8
             z_val = z_et + (1.75 if it.get("etiqueta") else 0.4)
-            t = _texto_pop(valor, (x, 0.6, _z(z_val)), tam, col, int(0.9 * fps) + k * 6, fps, f"v{k}")
-            if t.dimensions.x > 3.3:   # con unidad puede quedar ancho: más chico para que no choque con el otro
-                tam *= 3.3 / t.dimensions.x
-                bpy.data.objects.remove(t, do_unlink=True)
-                _texto_pop(valor, (x, 0.6, _z(z_val)), tam, col, int(0.9 * fps) + k * 6, fps, f"v{k}")
+            texto(valor, z_val, 2.8, col, int(0.9 * fps) + k * 6, f"v{k}", x)
             if it.get("etiqueta"):
-                _texto_pop(it["etiqueta"], (x, 0.6, _z(z_et)), 1.7, WHITE, int(1.1 * fps) + k * 6, fps, f"l{k}")
-        return {"ancho": 3.4 if personas else 3.0}
+                texto(it["etiqueta"], z_et, 1.7, WHITE, int(1.1 * fps) + k * 6, f"l{k}", x)
+        return {"ancho": 3.4 if personas else 3.0, "puntos": puntos}
     if tipo == "linea_tiempo":
         anios = [str(y) for y in v.get("anios", [])] or [""]
         n = len(anios)
@@ -1102,11 +1132,13 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             _texto_pop(yr, (x, 1.3, h + 1.8 + 0.8 * (i % 2)), 1.7, YELLOW if i == n - 1 else WHITE, max(1, llega), fps, f"y{i}")
         return {"ancho": (n - 1) / 2 * paso + 1.3}
     if tipo == "cierre":
+        puntos = []
         for i, x in enumerate((-2.1, 0, 2.1)):
             p = P.Personaje(f"fest{i}", (x, 0.5, 0), 2.1, equipo=i, seed=20 + i)
             P.parado(p, 1 + i * 4, frames, fps, mira=0.0, animo=1.0)   # no brincan todos al mismo tiempo
+            puntos += _orillas(p, 1.0)
         _texto_pop("ENTY SPORTS", (0, 0.6, 7.6), 1.9, YELLOW, int(0.3 * fps), fps, "marca")
-        return {"ancho": 3.0}
+        return {"ancho": 3.0, "puntos": puntos}
     # icono / pregunta
     if tipo == "pregunta":
         p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, equipo=0, seed=1)
@@ -1121,10 +1153,12 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         P.parado(p, 1, frames, fps, mira=0.0, animo=0.8)
         o = trofeo((0, 0, 0), 0.55)
         _pegar_a_mano(o, p, 1, frames, "r", (0.25, 0, 0.2))
+        puntos = _orillas(p, 0.8)
         for i, x in enumerate((-2.2, 2.2)):
             q = P.Personaje(f"apl{i}", (x, 1.5, 0), 1.9, equipo=1, seed=30 + i)
             P.parado(q, 1 + 5 * (i + 1), frames, fps, mira=0.0, animo=0.6)
-        r = {"ancho": 2.8}
+            puntos += _orillas(q, 0.6)
+        r = {"ancho": 2.8, "puntos": puntos}
     elif obj == "medalla":
         r = podio(frames, fps)
     else:

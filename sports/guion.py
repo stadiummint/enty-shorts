@@ -97,6 +97,8 @@ def check_scenes(scenes: list[dict], prefix: str = "escena") -> list[str]:
             errs.append(f"escena {i}: el marcador necesita local, visitante, goles_local y goles_visitante")
         if v.get("tipo") == "comparacion" and not 2 <= len(v.get("items", [])) <= 3:
             errs.append(f"escena {i}: la comparación necesita 2 o 3 items")
+        if v.get("gana") not in (None, "mayor", "menor"):
+            errs.append(f"escena {i}: «gana» solo puede ser \"mayor\" o \"menor\" (quién festeja en la comparación)")
         if v.get("tipo") == "linea_tiempo" and not 2 <= len(v.get("anios", [])) <= 4:
             errs.append(f"escena {i}: la línea de tiempo necesita de 2 a 4 años")
     return [e.replace("escena ", f"{prefix} ", 1) if prefix != "escena" else e for e in errs]

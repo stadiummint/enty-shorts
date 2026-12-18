@@ -35,7 +35,7 @@
     {
       "narration_es": "¡Y llegó casi dos horas antes que el récord de los hombres! Fue la más rápida de todos.",
       "narration_en": "And she finished almost two hours faster than the men's record! She was the fastest of all.",
-      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "1923", "valor": "16"}, {"etiqueta": "1926", "valor": "14"}], "unidad": "h"},
+      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "1923", "valor": "16"}, {"etiqueta": "1926", "valor": "14"}], "unidad": "h", "gana": "menor"},
       "sonido": "publico"
     },
     {

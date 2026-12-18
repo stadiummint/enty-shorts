@@ -67,7 +67,7 @@ El texto en pantalla debe ser **neutral al idioma** (sirve igual en español e i
 | `pregunta` | `texto` (opcional) | gancho: el balón rebota con un "?" |
 | `numero` | `valor`, `unidad`, `etiqueta`, `objeto`, `contar` | un número grande. Si es número (no año) cuenta desde 0; `"contar": true/false` lo fuerza |
 | `marcador` | `local`, `visitante`, `goles_local`, `goles_visitante`, `extra` | un marcador; `extra` = año o minuto |
-| `comparacion` | `items`: 2-3 de `{"etiqueta", "valor"}`, `unidad` | barras que crecen |
+| `comparacion` | `items`: 2-3 de `{"etiqueta", "valor"}`, `unidad`, `gana` | barras que crecen (o dos equipos, si son 2 números enteros hasta 12). `"gana": "menor"` o `"mayor"` dice quién festeja: en un récord de tiempo gana el menor. Si solo se comparan dos cantidades y nadie gana, no lo pongas |
 | `linea_tiempo` | `anios`: 2-4 años | puntos que aparecen en orden |
 | `icono` | `objeto`, `texto` | un objeto grande animado |
 | `cierre` | — | balón + ENTY SPORTS + "?" (última escena) |
