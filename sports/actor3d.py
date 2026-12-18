@@ -7,6 +7,7 @@ cara con `cara("sonrisa" | "asombro" | "feliz")`. Necesita Blender 5.2 (el archi
 from __future__ import annotations
 
 import math
+import re
 import os
 from pathlib import Path
 
@@ -44,6 +45,11 @@ def descargar(nombre: str = "rain") -> Path | None:
 
 def disponible(nombre: str = "rain") -> bool:
     return bpy.app.version >= (5, 2, 0) and descargar(nombre) is not None
+
+
+def _base(nombre: str) -> str:
+    """Nombre del material sin el «.001» que Blender agrega al cargar el actor otra vez."""
+    return re.sub(r"(\.\d{3})+$", "", nombre.lower())
 
 
 class Actor:
@@ -226,6 +232,45 @@ class Actor:
         # las mallas se quedan fuera de la vista (no del render): avanzar cuadros no las evalúa de balde
         print(f"   doblaje de {len(lista)} cuadros: {time.time() - t0:.0f} s", flush=True)
 
+    # pelo (matiz, saturación, brillo) y tono de piel (brillo) de cada variante; la 0 es el actor tal cual
+    VARIANTES = [((0.5, 1.0, 1.0), 1.0), ((0.5, 0.6, 0.35), 0.72), ((0.53, 1.3, 2.4), 1.12),
+                 ((0.47, 1.4, 1.2), 0.9), ((0.5, 0.3, 0.55), 1.05), ((0.52, 1.1, 1.8), 0.62)]
+
+    def variar(self, n: int) -> None:
+        """Otra persona con el mismo actor: cambia color de pelo y tono de piel (así el rival no es un clon)."""
+        pelo, piel = self.VARIANTES[n % len(self.VARIANTES)]
+        if n % len(self.VARIANTES) == 0:
+            return
+        for o in self.mallas:
+            for slot in o.material_slots:
+                m = slot.material
+                if not m or not m.node_tree:
+                    continue
+                n_ = _base(m.name)
+                if n_.endswith((".hair", ".eyebrows")):
+                    hsv = pelo
+                elif n_.endswith((".body", ".hands")):
+                    hsv = (0.5, 1.0, piel)
+                else:
+                    continue
+                if m.users > 1 or not m.get("enty_copia"):
+                    m = m.copy()
+                    m["enty_copia"] = 1
+                    slot.material = m
+                nt = m.node_tree
+                salida = next((nd for nd in nt.nodes if nd.type == "OUTPUT_MATERIAL" and nd.is_active_output), None)
+                enlace = salida.inputs["Surface"].links if salida else ()
+                bsdf = enlace[0].from_node if enlace and enlace[0].from_node.type == "BSDF_PRINCIPLED" else None
+                if bsdf is None or not bsdf.inputs["Base Color"].is_linked:
+                    continue
+                entra = bsdf.inputs["Base Color"]
+                origen = entra.links[0].from_socket
+                nodo = nt.nodes.new("ShaderNodeHueSaturation")
+                nodo.inputs["Hue"].default_value, nodo.inputs["Saturation"].default_value, \
+                    nodo.inputs["Value"].default_value = hsv
+                nt.links.new(origen, nodo.inputs["Color"])
+                nt.links.new(nodo.outputs["Color"], entra)
+
     def quitar_bufanda(self) -> None:
         # La bufanda la esconde un driver del rig: hay que apagar la propiedad, no solo el objeto.
         pb = self.rig.pose.bones.get("Properties_Character_Rain")
@@ -247,7 +292,7 @@ class Actor:
                 m = slot.material
                 if not m or not m.node_tree:
                     continue
-                n = m.name.lower()
+                n = _base(m.name)
                 color = playera if n.endswith(".top") else pantalon if n.endswith(".jeans") else None
                 if color is None:
                     continue

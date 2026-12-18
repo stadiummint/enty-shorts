@@ -1914,11 +1914,16 @@ def doblar_con_actores(deporte: str, frames: list) -> None:
     nombre = os.getenv("ENTY_ACTOR", "rain")
     if not P.PERSONAJES or not actor3d.disponible(nombre):
         return
+    mio = P.prota(deporte)["equipo"]
+    otros = 0
     for i, p in enumerate(P.PERSONAJES):
         act = actor3d.Actor(nombre, (0, 0, 0), 1.65)
         playera, short = P.EQUIPOS[p.equipo % len(P.EQUIPOS)]
         act.ropa(playera, short)
         act.quitar_bufanda()
+        if p.equipo != mio or i > 0:     # el protagonista es siempre el mismo; los demás, otras personas
+            otros += 1
+            act.variar(otros)
         act.doblar(p, frames, "sonrisa")
         print(f"   actor {nombre} dobla a {p.raiz.name}", flush=True)
 
