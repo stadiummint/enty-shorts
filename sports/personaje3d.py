@@ -10,7 +10,7 @@ import math
 import random
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
 
 from sports import tiempos as T
 
@@ -330,24 +330,104 @@ def rematar(p: Personaje, f0: int, fps: int, pos, mira=0.0) -> int:
     return golpe
 
 
-def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira):
-    """Carrera corta hacia el balón y patada con la derecha. Regresa el cuadro del contacto."""
-    f_llega, contacto = T.f_patada(fps, f0)
-    llega = Vector(balon_pos) - (Vector(balon_pos) - Vector(desde)).normalized() * 0.55 * p.s
-    correr(p, f0, f_llega, fps, desde, (llega.x, llega.y, 0))
-    for f in range(f_llega, f_llega + int(1.0 * fps)):
-        t = (f - f_llega) / fps
-        if t < 0.25:      # pierna atrás
-            k = t / 0.25
-            pr, rr, br = -45 * k, 80 * k, -40 * k
-        elif t < 0.45:    # golpe
-            k = (t - 0.25) / 0.2
-            pr, rr, br = -45 + 125 * k, 80 - 80 * k, -40 + 70 * k
-        else:             # seguir
-            pr, rr, br = 80 - 60 * (t - 0.45), 0, 30
-        p.pose(f, pos=Vector((llega.x, llega.y, p.alto_cadera)), mira=p.raiz.rotation_euler.z, pierna_r=pr, rodilla_r=rr,
-               pierna_l=-5, rodilla_l=15, brazo_l=br + 20, brazo_r=-br, abre_l=40, abre_r=30, codo_l=30, codo_r=30,
-               inclina=-8 if t > 0.25 else 6)
+def _pose_actual(p: Personaje) -> dict:
+    """Los ángulos que el muñeco tiene puestos ahora (para arrancar un movimiento desde donde quedó el anterior)."""
+    g = math.degrees
+    a = {"inclina": g(p.torso.rotation_euler.x), "gira": g(p.torso.rotation_euler.z), "cabeza": g(p.cabeza.rotation_euler.x)}
+    for lado, sx in (("l", 1), ("r", -1)):
+        a[f"brazo_{lado}"] = -g(p.j[f"hombro_{lado}"].rotation_euler.x)
+        a[f"abre_{lado}"] = sx * g(p.j[f"hombro_{lado}"].rotation_euler.y)
+        a[f"codo_{lado}"] = -g(p.j[f"codo_{lado}"].rotation_euler.x)
+        a[f"pierna_{lado}"] = -g(p.j[f"cadera_{lado}"].rotation_euler.x)
+        a[f"rodilla_{lado}"] = g(p.j[f"rodilla_{lado}"].rotation_euler.x)
+        a[f"tobillo_{lado}"] = -g(p.j[f"tobillo_{lado}"].rotation_euler.x)
+    return a
+
+
+def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira, radio: float = 0.42):
+    """Carrera corta hacia el balón y patada de empeine con la derecha, como se patea de verdad:
+    la última zancada cae sobre el pie de apoyo, que se planta a un lado del balón y ya no se mueve (la pierna
+    se resuelve para que el pie se quede en su sitio mientras el cuerpo avanza); la pierna derecha se arma atrás
+    con la rodilla doblada, da el latigazo y el empeine está EN el balón justo en el cuadro del contacto (esa
+    pose se resuelve con el balón como objetivo). Después del golpe la pierna sigue de largo más despacio de lo
+    que sale el balón. Regresa el cuadro del contacto."""
+    contacto = T.f_patada(fps, f0)[1]
+    s = p.s
+    toma = max(f0 + 2, contacto - int(0.40 * fps))       # aquí empieza la última zancada
+    b = Vector((balon_pos[0], balon_pos[1], 0.0))
+    d = b - Vector((desde[0], desde[1], 0.0))
+    d.normalize()
+    izq = Vector((-d.y, d.x, 0.0))                       # a la izquierda de quien corre
+    atras = 0.5 * s                                      # la cadera queda a esta distancia del balón
+    fin = b - d * atras + izq * 0.1 * s                  # la cadera derecha, en la línea del balón
+    ult = 0.27 * s                                       # lo que avanza el cuerpo en la última zancada
+    a_ = fin - d * ult
+    # la carrera termina con la pierna izquierda adelante (a punto de caer) y la derecha atrás
+    dfase = correr(p, f0, toma, fps, desde, (a_.x, a_.y, 0))
+    correr(p, f0, toma, fps, desde, (a_.x, a_.y, 0), fase=math.pi / 2 - dfase)
+    ang = p.raiz.rotation_euler.z
+    ini = _pose_actual(p)
+    z_ini = p.raiz.location.z
+    bpy.context.view_layer.update()
+    apoyo0 = p.j["tobillo_l"].matrix_world.translation.copy()
+    apoyo1 = fin + izq * 0.1 * s + d * 0.13 * s          # donde se planta el pie de apoyo
+    apoyo1.z = 0.03 * s
+    planta = toma + max(2, int(0.1 * fps))
+    z_pat = p.alto_cadera - 0.03 * s                     # altura de la cadera en el golpe
+    # contacto: el tobillo detrás y abajo del centro del balón, con el pie apuntando 45° hacia abajo
+    dx = atras - (radio * 0.87 + 0.09 * s)
+    dz = (z_pat - 0.04 * s) - max(0.13 * s, radio * 0.8)
+    linea, ab, dob = _ik(p.muslo_l, p.pierna_l, dx, dz)
+    pc, rc = math.degrees(linea + ab), math.degrees(dob)
+    w0 = ini["pierna_r"] - ini["rodilla_r"] + ini["tobillo_r"]     # hacia dónde apunta el pie al tomar la carrera
+    arma, sigue, fin_d = (-38.0, 105.0), (74.0, 10.0), (0.0, 5.0)     # (muslo, rodilla) de la pierna que patea
+    t0 = (toma - contacto) / fps
+    t_arma, t_sigue, t_baja = -0.14, 0.22, 0.62
+    alturas = [(t0, {"z": z_ini}), (t0 * 0.6, {"z": z_pat - 0.06 * s}), (0.0, {"z": z_pat}),
+               (0.3, {"z": z_pat + 0.02 * s}), (0.8, {"z": p.alto_cadera})]
+    brazos = dict(abre_l=42, abre_r=30, codo_l=30, codo_r=30)
+    cuerpo = [
+        (t0, {k: v for k, v in ini.items() if "pierna" not in k and "rodilla" not in k and "tobillo" not in k}),
+        (t_arma, dict(brazo_l=-25, brazo_r=40, inclina=9, gira=-14, cabeza=14, **brazos)),
+        (0.0, dict(brazo_l=40, brazo_r=-25, inclina=-2, gira=8, cabeza=16, **brazos)),
+        (t_sigue, dict(brazo_l=55, brazo_r=-35, inclina=-10, gira=16, cabeza=0, **brazos)),
+        (0.8, dict(brazo_l=5, brazo_r=5, inclina=0, gira=0, cabeza=0, abre_l=12, abre_r=12, codo_l=15, codo_r=15)),
+    ]
+    for f in range(toma, contacto + int(0.82 * fps) + 1):
+        t = (f - contacto) / fps
+        k = min(1.0, (f - toma) / max(contacto - toma, 1))
+        sigue_k = min(1.0, max(0.0, t / 0.3))
+        raiz = fin - d * ult * (1 - k) ** 2 + d * 0.05 * s * (1 - (1 - sigue_k) ** 2)   # frena y se deja ir tantito
+        raiz.z = _entre(alturas, t)["z"]
+        # pie de apoyo: cae en su sitio y ahí se queda
+        ka = min(1.0, (f - toma) / max(planta - toma, 1))
+        ka = ka * ka * (3 - 2 * ka)
+        tob = apoyo0.lerp(apoyo1, ka)
+        cad = raiz + izq * 0.1 * s
+        linea, ab, dob = _ik(p.muslo_l, p.pierna_l, (tob - cad).dot(d), (raiz.z - 0.04 * s) - tob.z)
+        pl, rl = math.degrees(linea + ab), math.degrees(dob)
+        # pierna que patea
+        if t < t_arma:
+            u = (t - t0) / (t_arma - t0)
+            u = u * u * (3 - 2 * u)
+            pr, rr = ini["pierna_r"] + (arma[0] - ini["pierna_r"]) * u, ini["rodilla_r"] + (arma[1] - ini["rodilla_r"]) * u
+            punta = w0 + (-45.0 - w0) * u
+        elif t < 0:                                      # latigazo: acelera hasta el balón
+            punta = -45.0
+            u = ((t - t_arma) / -t_arma) ** 2
+            pr, rr = arma[0] + (pc - arma[0]) * u, arma[1] + (rc - arma[1]) * u
+        elif t < t_sigue:                                # sigue de largo, frenando
+            punta = -45.0
+            u = 1 - (1 - t / t_sigue) ** 2
+            pr, rr = pc + (sigue[0] - pc) * u, rc + (sigue[1] - rc) * u
+        else:                                            # baja la pierna y queda de pie
+            u = min(1.0, (t - t_sigue) / (t_baja - t_sigue))
+            u = u * u * (3 - 2 * u)
+            pr, rr = sigue[0] + (fin_d[0] - sigue[0]) * u, sigue[1] + (fin_d[1] - sigue[1]) * u
+            punta = -45.0 * (1 - u)
+        p.pose(f, pos=raiz, mira=ang, pierna_l=pl, rodilla_l=rl, tobillo_l=rl - pl, pierna_r=pr, rodilla_r=rr,
+               tobillo_r=max(-75.0, min(30.0, punta - (pr - rr))), **_entre(cuerpo, t))
+    p.base = Vector((raiz.x, raiz.y, 0.0))
     return contacto
 
 
@@ -641,6 +721,173 @@ def batear(p: Personaje, f0: int, fps: int, pos, mira, objeto=None, golf=False):
                abre_l=-25, abre_r=-25, codo_l=6 if golf else 20, codo_r=6 if golf else 20, rodilla_l=20, rodilla_r=20,
                pierna_l=10, pierna_r=10, abrep_l=12, abrep_r=12, inclina=40 if golf else 15,
                cabeza=20 if golf else 0)
+    return golpe
+
+
+# ---------------------------------------------------------------- golf
+
+def _curva(claves: list, t: float) -> list:
+    """Curva suave que pasa por todas las claves [(t, v1, v2, ...)], donde cada v es un número o una tupla.
+    Fuera del rango se queda en la primera o la última."""
+    def vec(v):
+        return Vector(v) if isinstance(v, (tuple, list)) else v
+
+    if t <= claves[0][0]:
+        return [vec(v) for v in claves[0][1:]]
+    if t >= claves[-1][0]:
+        return [vec(v) for v in claves[-1][1:]]
+    i = max(k for k in range(len(claves) - 1) if claves[k][0] <= t)
+    t0, t1 = claves[i][0], claves[i + 1][0]
+    u = (t - t0) / (t1 - t0)
+    sale = []
+    for n in range(1, len(claves[0])):
+        a, b = vec(claves[i][n]), vec(claves[i + 1][n])
+        antes = vec(claves[i - 1][n]) if i > 0 else None
+        despues = vec(claves[i + 2][n]) if i + 2 < len(claves) else None
+        m0 = (b - antes) * (1 / (t1 - claves[i - 1][0])) if antes is not None else (b - a) * (1 / (t1 - t0))
+        m1 = (despues - a) * (1 / (claves[i + 2][0] - t0)) if despues is not None else (b - a) * (1 / (t1 - t0))
+        h = t1 - t0
+        sale.append(a * (2 * u ** 3 - 3 * u ** 2 + 1) + m0 * (h * (u ** 3 - 2 * u ** 2 + u))
+                    + b * (-2 * u ** 3 + 3 * u ** 2) + m1 * (h * (u ** 3 - u ** 2)))
+    return sale
+
+
+# El swing de golf, clave por clave: (segundos respecto al golpe, manos respecto al centro de los hombros en el
+# torso [x hacia el objetivo, -y al frente del pecho, z a lo largo de la espalda; en tamaños del muñeco], giro de
+# hombros alrededor de la espalda en grados [negativo se aleja del objetivo], hacia dónde apunta el palo visto
+# desde la cadera [x al objetivo, -y hacia la pelota, z arriba]).
+_GOLF = [
+    (-0.533, (0.02, -0.30, -0.40), 0.0, (0.02, -0.59, -0.81)),     # postura: palo detrás de la pelota
+    (-0.40, (-0.14, -0.32, -0.36), -25.0, (-0.85, -0.35, -0.40)),  # arranque: el palo se va bajo, lejos del objetivo
+    (-0.31, (-0.22, -0.36, -0.12), -52.0, (-0.75, 0.10, 0.65)),    # media subida: brazo izquierdo horizontal, palo arriba
+    (-0.20, (-0.16, -0.34, 0.22), -82.0, (0.78, 0.45, 0.42)),      # tope: manos sobre el hombro derecho, palo al objetivo
+    (-0.11, (-0.20, -0.36, -0.02), -46.0, (-0.60, 0.25, 0.76)),    # baja: las manos primero, el palo se queda atrás
+    (-0.045, (-0.10, -0.32, -0.36), -10.0, (-0.82, -0.42, -0.38)),
+    (0.0, (0.06, -0.30, -0.40), 20.0, (0.06, -0.59, -0.80)),       # impacto: manos apenas adelante de la pelota
+    (0.07, (0.18, -0.34, -0.34), 46.0, (0.85, -0.40, -0.30)),      # el palo persigue a la pelota
+    (0.16, (0.22, -0.36, -0.06), 76.0, (0.70, 0.05, 0.70)),
+    (0.33, (0.15, -0.33, 0.24), 100.0, (-0.80, 0.50, -0.30)),      # final: pecho al objetivo, palo detrás del cuello
+]
+_PLANO_GOLF = Vector((0.0, 0.81, -0.59))   # normal del plano del swing (para que el palo no gire sobre su eje)
+
+
+def palo_golf(p: Personaje):
+    """Palo de golf largo, con su cabeza. Va en la mano derecha, pero su postura la anima `swing_golf` cuadro por
+    cuadro para que haga el recorrido de un swing de verdad. Regresa (palo, punto dulce)."""
+    s = p.s
+    largo = 1.0 * s
+    palo = _vacio(f"{p.raiz.name}_palo", p.j["mano_r"])
+    palo.rotation_mode = "QUATERNION"
+    bpy.ops.mesh.primitive_cone_add(radius1=0.011 * s, radius2=0.02 * s, depth=largo)
+    vara = bpy.context.object; vara.data.materials.append(_mat("palo_golf", (0.7, 0.72, 0.75), 0.4, 0.8)); vara.parent = palo
+    vara.location = (0, 0, -largo / 2 + 0.07 * s)
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    cab = bpy.context.object; cab.data.materials.append(_mat("cabeza_palo", (0.12, 0.12, 0.14), 0.35, 0.6)); cab.parent = palo
+    cab.scale = (0.11 * s, 0.05 * s, 0.07 * s)
+    sb = cab.modifiers.new("suave", "SUBSURF"); sb.levels = sb.render_levels = 2
+    cab.location = (0.035 * s, 0, -largo + 0.09 * s)
+    dulce = _vacio("punto_dulce", palo, (0.04 * s, 0, -largo + 0.09 * s))
+    return palo, dulce
+
+
+def swing_golf(p: Personaje, f0: int, fps: int, pos, mira: float, palo) -> int:
+    """Swing completo de golf (diestro, de frente a la cámara, objetivo a su izquierda):
+    postura sobre la pelota con los pies separados y la espalda inclinada; sube el palo girando los hombros
+    alrededor de la espalda hasta dejar las manos sobre el hombro derecho con el brazo izquierdo estirado; baja
+    con las manos por delante y el palo retrasado; pega con las manos apenas adelante de la pelota; y termina alto,
+    con el pecho hacia el objetivo, el palo detrás del cuello y el talón derecho levantado. Los ojos se quedan en
+    la pelota hasta el golpe. Las manos van en `_GOLF` y los brazos se resuelven a partir de ellas.
+    Regresa el cuadro del golpe (el mismo de `T.f_swing`)."""
+    s = p.s
+    ini, golpe = T.f_swing(fps, f0)
+    f_fin = golpe + int(0.9 * fps)
+    p.torso.rotation_mode = "ZYX"                     # primero gira sobre la espalda y luego se inclina
+    l1, l2 = 0.28 * s, 0.29 * s
+    alcance = (l1 + l2) * 0.985
+    centro = Vector((0, 0, 0.47 * s))
+    ap, ar = 9.0, 18.0                                # muslo y rodilla en la postura
+    z_post = p.muslo_l * math.cos(math.radians(ap)) + p.pierna_l * math.cos(math.radians(ap - ar)) + 0.07 * s
+    estado: dict = {}
+    dirs = {}
+
+    def suave(x):
+        x = max(0.0, min(1.0, x))
+        return x * x * (3 - 2 * x)
+
+    for f in range(f0, f_fin + 1):
+        t = (f - golpe) / fps
+        manos, giro, d = _curva(_GOLF, t)
+        fin = suave(t / 0.33)                         # 0 hasta el golpe, 1 en el final alto
+        rec = suave((t - 0.62) / 0.26)                # al final se endereza y baja el palo
+        vaiven = 0.012 * math.sin(2 * math.pi * 1.6 * (f - f0) / fps) if f < ini else 0.0   # se acomoda antes de pegar
+        inc = (32.0 - 22.0 * fin) * (1 - rec)
+        giro *= 1 - rec
+        agarre = centro + Vector((manos.x + vaiven, manos.y, manos.z)) * s
+        hombros = {"l": Vector((0.22 * s, 0, 0.47 * s)), "r": Vector((-0.22 * s, 0, 0.47 * s))}
+        for _ in range(4):                            # que las dos manos alcancen el mango
+            for h in hombros.values():
+                v = agarre - h
+                if v.length > alcance:
+                    agarre = h + v.normalized() * alcance
+        rt = Euler((math.radians(inc), 0.0, math.radians(giro)), "ZYX").to_matrix()
+        d = Vector(d).normalized()
+        dirs[f] = (d, rec)
+        d_t = rt.transposed() @ d
+        eul = {}
+        for lado, sx in (("l", 1), ("r", -1)):
+            obj = agarre - d_t * (0.07 * s if lado == "l" else 0.0)      # la izquierda agarra más arriba
+            reposo = Vector((sx * 0.25 * s, -0.04 * s, (0.47 - 0.55) * s))
+            obj = obj.lerp(reposo, rec if lado == "l" else rec * 0.85)
+            h = hombros[lado]
+            linea = obj - h
+            largo = max(abs(l1 - l2) + 1e-4, min(linea.length, alcance))
+            n = linea.normalized()
+            polo = Vector((sx * 0.55, 0.35, -0.75))                       # codos hacia abajo y un poco afuera
+            m = polo - n * polo.dot(n)
+            m = m.normalized() if m.length > 1e-4 else Vector((sx, 0, 0))
+            ca = (l1 * l1 + largo * largo - l2 * l2) / (2 * l1 * largo)
+            codo = h + n * (l1 * ca) + m * (l1 * math.sqrt(max(0.0, 1 - ca * ca)))
+            mano = h + n * largo
+            ang = _angulos_brazo((codo - h).normalized(), (mano - codo).normalized(), estado.get(lado))
+            estado[lado] = ang
+            eul[lado] = ((ang[0], 0.0, ang[1]), (-ang[2], 0.0, ang[3]))
+        mira_pelota = 1 - suave((t - 0.03) / 0.22)    # la cabeza sigue en la pelota hasta el golpe; luego la suelta
+        de_pie = 1 - rec
+        raiz = Vector((pos[0], pos[1], z_post + (0.02 * s * fin) + (p.alto_cadera - z_post - 0.02 * s) * rec))
+        carga = 0.03 * s * math.sin(math.pi * suave((t + 0.533) / 0.45)) if t < 0 else 0.0   # peso al pie de atrás
+        lado_x = (0.06 * s * fin - carga) * de_pie
+        raiz += Vector((math.cos(mira) * lado_x, math.sin(mira) * lado_x, 0))
+        p.pose(f, pos=raiz, mira=mira, inclina=inc, gira=giro,
+               eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1],
+               pierna_l=(ap - 5 * fin) * de_pie, rodilla_l=(ar - 12 * fin) * de_pie + 4 * rec, abrep_l=17 * de_pie + 4 * rec,
+               pierna_r=(ap - 3 * fin) * de_pie, rodilla_r=(ar + 26 * fin) * de_pie + 4 * rec,
+               abrep_r=(17 - 11 * fin) * de_pie + 4 * rec, tobillo_r=-42 * fin * de_pie,
+               cabeza=(24 * mira_pelota - 4 * (1 - mira_pelota)) * de_pie, cabeza_gira=-0.8 * giro * mira_pelota)
+    # el palo: del mango (la mano derecha) hacia donde toca en cada cuadro
+    sc = bpy.context.scene
+    previo = None
+    for f in range(f0, f_fin + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        d, rec = dirs[f]
+        mano = p.j["mano_r"].matrix_world
+        dm = (p.raiz.matrix_world.to_3x3() @ d).normalized()
+        nm = (p.raiz.matrix_world.to_3x3() @ _PLANO_GOLF).normalized()
+        ez = -dm
+        ex = nm.cross(ez)
+        ex = ex.normalized() if ex.length > 1e-4 else Vector((1, 0, 0))
+        ey = ez.cross(ex)
+        giro_m = Matrix((ex, ey, ez)).transposed().to_4x4()
+        local = mano.inverted() @ (Matrix.Translation(mano.translation) @ giro_m)
+        q = local.to_quaternion()
+        if rec > 0:
+            q = q.slerp(Quaternion(), rec)
+        if previo is not None and previo.dot(q) < 0:
+            q.negate()
+        previo = q.copy()
+        palo.rotation_quaternion = q
+        palo.keyframe_insert("rotation_quaternion", frame=f)
+    sc.frame_set(1)
     return golpe
 
 

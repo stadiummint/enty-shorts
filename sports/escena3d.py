@@ -1111,10 +1111,14 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         rumbo = 0.0 if tipo == "golf" else math.pi / 2
         sitio = (x0 - 0.9, 0.9, 0) if tipo == "golf" else (x0 - 1.1, -0.9, 0) if tipo == "hockey" else (x0 - 0.9, 0.2, 0)
         p = P.Personaje("jugador", sitio, 2.3, equipo=2, seed=11, mira=rumbo)
-        dulce = P.raqueta(p) if tipo == "tenis" else P.bate(p, golf=bajo, hockey=tipo == "hockey")
         ini, golpe = T.f_swing(fps, f0)
-        P.parado(p, f0, ini, fps, mira=rumbo)
-        P.batear(p, ini, fps, sitio[:2], rumbo, golf=bajo)
+        if tipo == "golf":                                    # swing completo, con su propio palo
+            palo, dulce = P.palo_golf(p)
+            P.swing_golf(p, f0, fps, sitio[:2], rumbo, palo)
+        else:
+            dulce = P.raqueta(p) if tipo == "tenis" else P.bate(p, golf=bajo, hockey=tipo == "hockey")
+            P.parado(p, f0, ini, fps, mira=rumbo)
+            P.batear(p, ini, fps, sitio[:2], rumbo, golf=bajo)
         P.parado(p, golpe + int(0.9 * fps), frames, fps, mira=0.0, animo=0.7)
         sc.frame_set(golpe)
         bpy.context.view_layer.update()
