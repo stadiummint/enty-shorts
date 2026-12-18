@@ -30,7 +30,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 ## Formato del Short (30 a 45 segundos)
 
 - **5 a 7 escenas**, de 6 a 20 palabras cada una. Total en español: **60 a 100 palabras**.
-- **Gancho en el primer segundo**: una pregunta o el dato más sorprendente. Nunca empieces con "Hoy te voy a contar" ni "¿Sabías que…?" flojo.
+- **Abre siempre con una pregunta que presente el tema**: la primera frase del video es una pregunta que dice de qué deporte y de qué historia se trata ("¿Te imaginas un partido de tenis que dura tres días?", "¿Por qué un campo de golf tiene dieciocho hoyos?", "¿Te imaginas cruzar nadando el mar entre Francia e Inglaterra?"). Quien llega sin contexto debe entender en el primer segundo de qué va el Short. No arranques contando la historia a medias ("En 1926, una joven…"), ni con "Hoy te voy a contar", ni con un "¿Sabías que…?" flojo. El dato más sorprendente puede ir justo después de la pregunta, en la misma escena. El validador rechaza el guion si la escena 1 no abre con pregunta en español y en inglés.
 - Una sola historia por video, contada en orden, con un número o momento fuerte en el medio.
 - **Cierre** que invite a comentar o a verlo otra vez (una pregunta al espectador).
 - Inglés: adaptación natural, mismo largo aproximado. Los números se escriben **con palabras** en la narración ("once horas", "eleven hours") para que la voz los lea bien.
@@ -76,14 +76,14 @@ El texto en pantalla debe ser **neutral al idioma** (sirve igual en español e i
 | `pregunta` | `texto` (opcional) | gancho: el balón rebota con un "?" |
 | `numero` | `valor`, `unidad`, `etiqueta`, `objeto`, `contar` | un número grande. Si es número (no año) cuenta desde 0; `"contar": true/false` lo fuerza |
 | `marcador` | `local`, `visitante`, `goles_local`, `goles_visitante`, `extra` | un marcador; `extra` = año o minuto |
-| `comparacion` | `items`: 2-3 de `{"etiqueta", "valor"}`, `unidad` | barras que crecen |
+| `comparacion` | `items`: 2-3 de `{"etiqueta", "valor"}`, `unidad`, `gana` | barras que crecen (o dos equipos, si son 2 números enteros hasta 12). `"gana": "menor"` o `"mayor"` dice quién festeja: en un récord de tiempo gana el menor. Si solo se comparan dos cantidades y nadie gana, no lo pongas |
 | `linea_tiempo` | `anios`: 2-4 años | puntos que aparecen en orden |
-| `icono` | `objeto`, `texto` | un objeto grande animado |
+| `icono` | `objeto`, `texto`, `accion` | un objeto grande animado. Con `"objeto": "balon", "accion": "presentar"` el protagonista enseña el balón de cerca con las dos manos (para hablar del balón mismo) |
 | `cierre` | — | balón + ENTY SPORTS + "?" (última escena) |
 
 `objeto`: balon (el del deporte), trofeo, medalla, cronometro, silbato, rueda, bandera_meta.
 
-La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`. La última, normalmente `cierre`.
+La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`, y su narración empieza con una pregunta (en español con «¿»). La última, normalmente `cierre`.
 
 ## Títulos
 

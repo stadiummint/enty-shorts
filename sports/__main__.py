@@ -38,22 +38,28 @@ def produce(g: dict, work, final) -> dict:
     total = sum(durs)
     print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)
     silent = work / "video_mudo.mp4"
-    graficos.render_video(g, durs, silent)
+    en_3d = graficos.render_video(g, durs, silent)
     print("3/4 Música, efectos y mezcla…", flush=True)
     music = musica.music(g["slug"], total + 1, work / "musica.wav")
-    sfx = musica.sfx_track(g, durs, work / "efectos.wav")
+    # los efectos de la acción 3D (patada, red, golpe, textos) caen en el cuadro exacto en que pasan
+    accion = musica.eventos_3d(g["scenes"], durs, en_3d, g.get("deporte", "general"))
+    sfx = musica.sfx_track(g, durs, work / "efectos.wav", extra=accion)
     from enty import config as enty_cfg
-    enty_cfg.MUSIC_VOLUME = config.MUSIC_VOLUME
+    enty_cfg.MUSIC_VOLUME = config.MUSIC_VOLUME_DUCK
     mixes = {}
     for lang in ("es", "en"):
         narr = work / f"narracion_{lang}.wav"
         _narration_track(voices[lang], durs, narr)
         mixes[lang] = work / f"mezcla_{lang}.wav"
-        _mix_music(narr, total, mixes[lang], music, sfx)
+        _mix_music(narr, total, mixes[lang], music, sfx, duck=True)   # la música baja sola cuando se habla
     final.mkdir(parents=True, exist_ok=True)
     video = final / f"{g['slug']}.mp4"
-    wm_w = int(config.WIDTH * 0.2)
-    fc = f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.7[wm];[0:v][wm]overlay=W-w-40:H-h-300[v]"
+    # La marca va arriba a la izquierda: abajo a la derecha quedaba debajo de los botones de Shorts (me gusta,
+    # comentar, compartir). En el cierre se quita, porque ahí la marca ya sale en grande dentro de la escena.
+    wm_w = int(config.WIDTH * 0.18)
+    fin_marca = total - durs[-1] if (g["scenes"][-1].get("visual") or {}).get("tipo") == "cierre" else total
+    fc = (f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.6[wm];"
+          f"[0:v][wm]overlay=48:150:enable='lt(t,{fin_marca:.3f})'[v]")
     _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]), "-filter_complex", fc,
           "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
           "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)])

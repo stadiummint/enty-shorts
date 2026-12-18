@@ -155,7 +155,52 @@ def sfx(name: str) -> np.ndarray:
         t = np.arange(n) / SR
         f = np.where(t < 0.12, 988, 1319)
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * 0.6
+    # --- efectos de la acción 3D (los coloca `tiempos.eventos` en el cuadro exacto en que pasa algo)
+    if name == "pop":      # un texto o un pilar que brota del piso
+        n = int(0.11 * SR)
+        t = np.arange(n) / SR
+        f = 420 + 520 * (t / t[-1]) ** 0.5
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26) * np.minimum(t / 0.004, 1) * 0.7
+    if name == "patada":   # el pie (o la mano) contra el balón
+        k = _kick(int(0.22 * SR)) * 1.1
+        c = _hp(_noise(int(0.02 * SR), rng)) * np.exp(-np.arange(int(0.02 * SR)) / SR * 160) * 0.5
+        k[: len(c)] += c
+        return k
+    if name == "red":      # el balón entra y roza la red
+        n = int(0.32 * SR)
+        t = np.arange(n) / SR
+        x = _hp(_lp(_noise(n, rng), 0.55))
+        return x * np.minimum(t / 0.012, 1) * np.exp(-t * 11) * 1.6
+    if name == "toc":      # raqueta, bate o palo contra la pelota
+        n = int(0.09 * SR)
+        t = np.arange(n) / SR
+        y = np.sin(2 * np.pi * 820 * t) * np.exp(-t * 55) + 0.5 * np.sin(2 * np.pi * 1730 * t) * np.exp(-t * 80)
+        y[: int(0.004 * SR)] += _hp(_noise(int(0.004 * SR), rng)) * 0.6
+        return y * 0.8
+    if name == "chapoteo":   # una mano entrando al agua: soplo corto de agua, sin golpe
+        n = int(0.34 * SR)
+        t = np.arange(n) / SR
+        x = _hp(_lp(_noise(n, rng), 0.72)) + 0.5 * _lp(_noise(n, rng), 0.9)
+        env = np.minimum(t / 0.018, 1) * np.exp(-t * 13)
+        return x * env * 1.4
     return np.zeros(1)
+
+
+def eventos_3d(escenas: list[dict], durs: list[float], en_3d: list[bool], deporte: str = "general",
+               vertical: bool = True, recorte: list[float] | None = None) -> list[tuple[str, float, float]]:
+    """Efectos sincronizados con la animación 3D: (efecto, segundo del video, volumen) de cada escena que sí se
+    hizo en 3D. `recorte` = segundos del final de cada escena que no son 3D (cortinillas del video largo)."""
+    from . import tiempos
+    ev, t0 = [], 0.0
+    for i, (sc, d) in enumerate(zip(escenas, durs)):
+        if i < len(en_3d) and en_3d[i]:
+            dur = d - (recorte[i] if recorte else 0.0)
+            propio = sc.get("sonido")
+            for nombre, t, vol in tiempos.eventos(sc.get("visual", {}), sc.get("deporte", deporte), dur, vertical=vertical):
+                if nombre != propio:   # la escena ya trae ese sonido al entrar
+                    ev.append((nombre, t0 + t, vol))
+        t0 += d
+    return ev
 
 
 def sfx_track(guion: dict, durs: list[float], out: Path, extra: list | None = None) -> Path:
@@ -171,11 +216,15 @@ def sfx_track(guion: dict, durs: list[float], out: Path, extra: list | None = No
     start = 0.0
     for i, (sc, d) in enumerate(zip(guion["scenes"], durs)):
         if i > 0:
-            put(sfx("whoosh"), start - 0.1, 0.22)  # transición rápida entre escenas
+            put(sfx("whoosh"), start - 0.1, 0.11)  # transición entre escenas: 6 dB abajo, que no tape la voz
         name = sc.get("sonido")
         if name in SFX:
-            put(sfx(name), start + 0.12, 0.45 if name != "publico" else 0.3)
+            # el sonido de entrada de la escena cae donde empieza a hablar la voz: va unos 6 dB abajo
+            put(sfx(name), start + 0.12, {"publico": 0.3, "silbato": 0.2, "whoosh": 0.12}.get(name, 0.25))
         start += d
     for name, at, vol in extra or []:
         put(sfx(name), at, vol)
+    pico = np.abs(mix).max()
+    if pico > 0.98:   # varios efectos a la vez nunca saturan
+        mix *= 0.98 / pico
     return _write(out, mix[: int(total * SR)])

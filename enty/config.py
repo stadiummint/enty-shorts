@@ -28,6 +28,10 @@ SCENES = int(os.getenv("ENTY_SCENES", "6"))
 SCENE_PAD_S = 0.6        # silencio después de cada frase
 MAX_SECONDS = 58         # los Shorts deben durar menos de 60 s para ir seguros
 MUSIC_VOLUME = 0.16
+# Acabado "de cine" de los Shorts (profundidad, cámara suave, luz cálida y música que baja con la voz).
+# Apagado mientras no se apruebe una vista previa: con ENTY_CINE=0 los videos salen exactamente como siempre.
+CINE = os.getenv("ENTY_CINE", "0") == "1"
+MUSIC_VOLUME_CINE = 0.20  # base de la música cuando baja sola al hablar
 
 # Entrega: "drive" (mientras YouTube audita la app) o "youtube" (subida directa como privado)
 DELIVERY = os.getenv("ENTY_DELIVERY", "drive")

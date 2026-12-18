@@ -1,13 +1,16 @@
 """Escenas 3D con físicas reales para Enty Sports (Blender / bpy, render con Cycles en CPU).
 
-Corre con el Python que tiene `bpy` (3.11):  python -m sports.escena3d prueba --salida /tmp/x
-Cada escena se arma según lo que dice la narración (su campo "visual"):
-  numero        → el número en 3D cae, rebota en la cancha y le llueven balones alrededor
-  marcador      → marcador 3D y balones que entran a la canasta / portería
-  comparacion   → dos montones de balones que caen en columnas (la cantidad se ve de verdad)
-  linea_tiempo  → años en bloques que caen como dominó
-  icono/pregunta→ el objeto del deporte (balón, trofeo, cronómetro…) cae, rebota y gira
-  cierre        → lluvia de balones y confeti
+Corre con el Python que tiene `bpy` (3.11):  python -m sports.escena3d '{"tipo": "numero", ...}' --salida /tmp/x
+Cada escena actúa lo que dice la narración (su campo "visual"):
+  numero        → el número sale del piso mientras se ve la jugada del deporte (tiro, gol, carrera…)
+  marcador      → el marcador y la jugada
+  comparacion   → dos equipos que llegan corriendo a sus gradas, o dos columnas que crecen
+  linea_tiempo  → un caminante pasa junto a pilares que suben con cada año
+  icono/pregunta→ la jugada, el campeón con su trofeo o alguien pensando
+  cierre        → festejo con la marca
+Las carreras (a pie, en bici o nadando) se filman en travelling: los atletas van frente a la cámara y la pista,
+las gradas y los banderines pasan hacia atrás a su velocidad real. La gravedad y las velocidades están a la
+escala de los personajes (ver sports/tiempos.py) para que nada flote ni patine.
 Nada de texto en idioma: solo números, años y siglas, igual que en 2D.
 """
 from __future__ import annotations
@@ -21,7 +24,9 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
+
+from sports import tiempos as T
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "assets" / "sports" / "fonts" / "Anton-Regular.ttf"
@@ -30,13 +35,12 @@ TEX = Path(f"/tmp/enty3d_tex_{os.getpid()}")
 NAVY = (0.012, 0.03, 0.09)
 TURQ = (0.01, 0.58, 0.46)
 YELLOW = (1.0, 0.58, 0.05)
-WHITE = (0.9, 0.9, 0.9)
+WHITE = (0.72, 0.72, 0.74)
 ORANGE = (1.0, 0.2, 0.03)
 RED = (0.75, 0.04, 0.04)
 
-BALON = {"futbol": "futbol", "general": "futbol", "basquet": "basquet", "tenis": "tenis", "beisbol": "beisbol",
-         "voleibol": "voleibol", "americano": "americano", "golf": "golf", "hockey": "hockey",
-         "atletismo": "medalla", "natacion": "medalla", "ciclismo": "medalla"}
+BALON = T.BALON
+RADIO_BALON = {"tenis": 0.19, "beisbol": 0.19, "golf": 0.14, "hockey": 0.2}   # las chicas, de su tamaño (el resto 0.42-0.45)
 
 
 # ---------------------------------------------------------------- utilidades de Blender
@@ -177,6 +181,31 @@ def _tribuna(deporte: str) -> None:
         print("sin tribuna:", exc)
 
 
+def _ampliar(img: Path, arriba: float = 0.6, lados: float = 0.0) -> Path:
+    """Copia del fondo con más cielo arriba (continúa su última fila) y, si se pide, más ancho a los lados
+    (reflejado), para que la cámara nunca vea el borde del telón ni el vacío de atrás."""
+    from PIL import Image, ImageOps
+    out = img.with_name(f"{img.stem}_amp{int(arriba * 100)}_{int(lados * 100)}.png")
+    if out.exists():
+        return out
+    im = Image.open(img).convert("RGB")
+    w, h = im.size
+    if lados:
+        extra = int(w * lados)
+        ancho = Image.new("RGB", (w + 2 * extra, h))
+        espejo = ImageOps.mirror(im)
+        ancho.paste(espejo.crop((w - extra, 0, w, h)), (0, 0))
+        ancho.paste(im, (extra, 0))
+        ancho.paste(espejo.crop((0, 0, extra, h)), (extra + w, 0))
+        im, w = ancho, w + 2 * extra
+    alto = int(h * arriba)
+    final = Image.new("RGB", (w, h + alto))
+    final.paste(im.crop((0, 0, w, 1)).resize((w, alto)), (0, 0))
+    final.paste(im, (0, alto))
+    final.save(out)
+    return out
+
+
 def _atardecer(deporte: str, idx: int) -> Path:
     """Cielo de atardecer con siluetas de gradas y luces: la escena al aire libre."""
     from PIL import Image, ImageDraw, ImageFilter
@@ -184,7 +213,8 @@ def _atardecer(deporte: str, idx: int) -> Path:
     if out.exists():
         return out
     W, H = 1600, 900
-    cielos = [((255, 140, 60), (90, 40, 120)), ((255, 190, 90), (40, 90, 170)),
+    # ningún cielo es amarillo claro: ahí se perdían los textos amarillos y blancos
+    cielos = [((255, 140, 60), (90, 40, 120)), ((232, 118, 70), (38, 66, 150)),
               ((250, 110, 120), (50, 30, 90)), ((120, 200, 255), (30, 70, 160))]
     abajo, arriba = cielos[idx % 4]
     im = Image.new("RGB", (W, H))
@@ -201,10 +231,11 @@ def _atardecer(deporte: str, idx: int) -> Path:
         w = rnd.randint(120, 260); h = rnd.randint(140, 260)
         d.rectangle((x, H - h, x + w, H), fill=(30, 20, 50))
         x += w
+    alto_torre = H * 0.58   # torres bajas, apenas sobre las gradas: altas cruzaban por detrás de los números
     for tx in (W * 0.1, W * 0.45, W * 0.85):
-        d.rectangle((tx, H * 0.35, tx + 14, H), fill=(25, 18, 40))
+        d.rectangle((tx, alto_torre, tx + 14, H), fill=(25, 18, 40))
         for k in range(4):
-            d.ellipse((tx - 30 + k * 18, H * 0.33, tx - 18 + k * 18, H * 0.33 + 14), fill=(255, 250, 220))
+            d.ellipse((tx - 30 + k * 18, alto_torre - H * 0.02, tx - 18 + k * 18, alto_torre - H * 0.02 + 14), fill=(255, 250, 220))
     im.save(out)
     return out
 
@@ -258,6 +289,7 @@ def texto3d(txt: str, pos, tam=2.5, color=YELLOW, grosor=0.35, nombre="texto"):
     o.select_set(True)
     bpy.ops.object.convert(target="MESH")
     o.select_set(False)
+    o["texto"] = 1   # la cámara se acomoda para que ningún texto quede cortado
     return o
 
 
@@ -303,6 +335,10 @@ def canasta(pos):
     red = bpy.context.object
     red.data.materials.append(material("red", (1, 1, 1), 0.8))
     w = red.modifiers.new("red", "WIREFRAME"); w.thickness = 0.03
+    # la red frena el balón: una pared invisible detrás del aro le quita el vuelo y lo deja caer derecho
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(pos[0], pos[1] + 0.72, pos[2] - 0.75))
+    freno = bpy.context.object; freno.scale = (1.9, 0.06, 1.3); freno.hide_render = True
+    cuerpo(freno, "PASSIVE", forma="BOX", rebote=0.05, friccion=0.9)
     return aro
 
 
@@ -326,53 +362,341 @@ def porteria(pos, ancho=7.0, alto=2.6):
     cuerpo(back, "PASSIVE", forma="BOX", rebote=0.1)
 
 
+def postes_americano(pos, ancho=5.0, travesano=3.0, alto=7.6):
+    """Postes de gol de campo: un pie, el travesaño y dos postes altos. El balón pasa entre ellos, sin red."""
+    m = material("postes_americano", (0.93, 0.93, 0.96), 0.3)
+    piezas = [((pos[0], pos[1], travesano / 2), travesano, (0, 0, 0), 0.13),
+              ((pos[0], pos[1], travesano), ancho, (0, math.radians(90), 0), 0.11)]
+    piezas += [((pos[0] + x, pos[1], (travesano + alto) / 2), alto - travesano, (0, 0, 0), 0.1) for x in (-ancho / 2, ancho / 2)]
+    for loc, largo, rot, radio in piezas:
+        bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=largo, location=loc, rotation=rot)
+        bpy.context.object.data.materials.append(m)
+
+
+def red_voleibol(x: float, y0: float, y1: float, abajo=2.8, arriba=5.0, sesgo=0.9):
+    """Red de voleibol casi de perfil: se aleja de la cámara a lo largo de y, un poco sesgada (la punta de cerca
+    más a la izquierda) para que se vea la malla y no solo dos postes. Banda blanca arriba y un poste en cada
+    punta. El jugador remata desde la izquierda hacia la derecha."""
+    poste = material("poste_voleibol", (0.2, 0.25, 0.4), 0.4)
+    puntas = ((x - sesgo, y0), (x + sesgo, y1))
+    for px, py in puntas:
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.09, depth=arriba + 0.15, location=(px, py, (arriba + 0.15) / 2))
+        bpy.context.object.data.materials.append(poste)
+    largo = math.hypot(2 * sesgo, y1 - y0)
+    giro = math.atan2(y1 - y0, 2 * sesgo)
+    centro = (x, (y0 + y1) / 2)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(*centro, (abajo + arriba) / 2), rotation=(math.radians(90), 0, giro))
+    r = bpy.context.object
+    r.scale = (largo, arriba - abajo, 1)
+    r.data.materials.append(material("red_voleibol", (1, 1, 1), 0.9))
+    sub = r.modifiers.new("sub", "SUBSURF"); sub.subdivision_type = "SIMPLE"
+    sub.levels = sub.render_levels = 4
+    w = r.modifiers.new("red", "WIREFRAME"); w.thickness = 0.03
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(*centro, arriba), rotation=(0, 0, giro))
+    banda = bpy.context.object
+    banda.scale = (largo, 0.05, 0.16)
+    banda.data.materials.append(material("banda_voleibol", (0.96, 0.96, 0.96), 0.6))
+
+
+Y_RED_TENIS = T.Y_RED_TENIS   # la red de tenis cruza la cancha ahí (la línea pintada del piso va en el mismo sitio)
+
+
+def red_tenis(y: float = Y_RED_TENIS, ancho: float = 24.0, alto: float = 2.0) -> None:
+    """Red de tenis de frente a la cámara, de lado a lado de la cancha: malla oscura, banda blanca arriba, la cinta
+    del centro y un poste en cada punta. Queda a la cintura de los jugadores, como la de verdad."""
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=int(ancho / 0.17), y_subdivisions=int(alto / 0.17), size=1,
+                                    location=(0, y, alto / 2), rotation=(math.radians(90), 0, 0))
+    r = bpy.context.object
+    r.data.transform(Matrix.Diagonal((ancho, alto, 1.0, 1.0)))   # en la malla, para que los hilos salgan parejos
+    r.data.materials.append(material("red_tenis", (0.03, 0.04, 0.06), 0.8))
+    w = r.modifiers.new("red", "WIREFRAME"); w.thickness = 0.022
+    blanco = material("banda_tenis", (0.96, 0.96, 0.96), 0.6)
+    for pos, escala in (((0, y, alto), (ancho, 0.05, 0.2)), ((0, y, alto / 2), (0.14, 0.04, alto))):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
+        bpy.context.object.scale = escala
+        bpy.context.object.data.materials.append(blanco)
+    poste = material("poste_tenis", (0.12, 0.2, 0.16), 0.4)
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=alto + 0.25, location=(sx * ancho / 2, y, (alto + 0.25) / 2))
+        bpy.context.object.data.materials.append(poste)
+
+
 # ---------------------------------------------------------------- escenario
+
+# ---------------------------------------------------------------- mundo móvil (travelling)
+
+CARRILES = (-1.5, 0.7, 2.9)       # y de cada atleta (el más cercano a la cámara primero)
+MOSAICO_PISO, ANCHO_PISO = 12.0, 26.0
+MOSAICO_GRADAS, ALTO_GRADAS = 32.0, 16.0
+
+
+def _mosaico_piso(deporte: str) -> Path:
+    """Tira de pista / carretera / alberca que se repite a lo largo de la carrera (x = avance, y = ancho)."""
+    from PIL import Image, ImageDraw
+    out = TEX / f"mosaico_{deporte}.png"
+    if out.exists():
+        return out
+    W, H = 1024, 2048
+    ux, uy = W / MOSAICO_PISO, H / ANCHO_PISO
+    im = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(deporte)
+
+    def py(y):   # y del mundo (centro del piso en y = -2) → pixel
+        return int(H - (y + 2 + ANCHO_PISO / 2) * uy)
+
+    def franja(y0, y1, col):
+        d.rectangle((0, py(y1), W, py(y0)), fill=col)
+
+    blanco = (238, 240, 244)
+    lineas = [CARRILES[0] - 3.3, CARRILES[0] - 1.1, CARRILES[0] + 1.1, CARRILES[1] + 1.1, CARRILES[2] + 1.1,
+              CARRILES[2] + 3.3]
+    if deporte == "ciclismo":
+        for k in range(4):   # pasto en bandas (se ve pasar)
+            d.rectangle((k * W // 4, 0, (k + 1) * W // 4, H), fill=(52, 128, 62) if k % 2 else (60, 142, 70))
+        franja(-4.3, 5.3, (72, 76, 86))
+        for _ in range(2600):   # grano del asfalto
+            x, y = rnd.randrange(W), rnd.randrange(py(5.3), py(-4.3))
+            c = rnd.choice((62, 66, 82, 88))
+            d.point((x, y), fill=(c, c + 3, c + 10))
+        for y in (-4.3, 5.1):
+            franja(y, y + 0.2, blanco)
+        for x0 in (0, W // 2):   # línea central discontinua
+            d.rectangle((x0 + W // 16, py(0.6), x0 + W // 16 + int(3 * ux), py(0.4)), fill=(250, 220, 90))
+    elif deporte == "natacion":
+        franja(-15, 11, (128, 146, 160))                     # orilla de losetas (el mismo gris de las escenas de pie)
+        for x in range(0, W, int(ux)):
+            d.line((x, 0, x, H), fill=(98, 116, 130), width=3)
+        franja(lineas[0], lineas[-1], (28, 128, 198))        # agua
+        for _ in range(140):                                 # reflejos claros
+            x, y = rnd.randrange(W), rnd.randrange(py(lineas[-1]), py(lineas[0]))
+            l = rnd.randint(30, 90)
+            d.line((x, y, x + l, y + rnd.randint(-4, 4)), fill=(70, 168, 226), width=3)
+        for yc in CARRILES:                                  # línea del fondo de cada carril
+            franja(yc - 0.14, yc + 0.14, (18, 62, 120))
+            d.rectangle((0, py(yc + 0.6), int(0.28 * ux), py(yc - 0.6)), fill=(18, 62, 120))
+        for y in lineas:                                     # corcheras de boyas
+            for k in range(int(MOSAICO_PISO / 0.5)):
+                cx = int((k + 0.5) * 0.5 * ux)
+                col = (250, 205, 60) if (k // 4) % 2 else (228, 62, 62)
+                d.ellipse((cx - 13, py(y) - 13, cx + 13, py(y) + 13), fill=col)
+    else:                                                    # pista de atletismo
+        franja(-15, 11, (176, 62, 50))
+        for k in range(2):                                   # dos tonos por tramo (se ve pasar)
+            d.rectangle((k * W // 2, py(lineas[-1]), (k + 1) * W // 2, py(lineas[0])),
+                        fill=(194, 72, 56) if k else (186, 67, 53))
+        franja(lineas[-1], 11, (44, 132, 66))                # pasto del centro, en bandas
+        for k in range(4):
+            if k % 2:
+                d.rectangle((k * W // 4, py(11), (k + 1) * W // 4, py(lineas[-1])), fill=(52, 146, 74))
+        for y in lineas:
+            franja(y - 0.07, y + 0.07, blanco)
+        for y0, y1 in zip(lineas, lineas[1:]):               # marcas cruzadas en cada carril
+            d.rectangle((int(0.4 * ux), py(y1 - 0.55), int(0.62 * ux), py(y0 + 0.55)), fill=blanco)
+            d.rectangle((W // 2 + int(0.4 * ux), py(y0 + 0.5), W // 2 + int(0.9 * ux), py(y0 + 0.28)), fill=(250, 220, 90))
+    im.save(out)
+    return out
+
+
+def _mosaico_gradas(deporte: str, idx: int) -> Path:
+    """Gradas llenas con vallas y torres de luz, sin costuras al repetirse."""
+    from PIL import Image, ImageDraw, ImageFilter
+    out = TEX / f"gradas_{deporte}_{idx % 3}.png"
+    if out.exists():
+        return out
+    W, H = 2048, 1024
+    u = W / MOSAICO_GRADAS
+    acento = {"atletismo": (255, 122, 48), "natacion": (40, 170, 230), "ciclismo": (250, 205, 60)}.get(deporte, (25, 200, 180))
+    cielos = [((8, 10, 40), (44, 22, 78)), ((70, 40, 110), (250, 140, 80)), ((14, 30, 80), (60, 120, 190))]
+    arriba, abajo = cielos[idx % 3]
+    im = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(im)
+    for y in range(H):
+        k = min(1.0, y / (H * 0.62))
+        d.line([(0, y), (W, y)], fill=tuple(int(arriba[c] + (abajo[c] - arriba[c]) * k) for c in range(3)))
+    luz = Image.new("L", (W, H), 0)
+    ld = ImageDraw.Draw(luz)
+    for tx in (W // 4, 3 * W // 4):          # torres de luz (dos por mosaico, lejos de los bordes)
+        d.rectangle((tx - 5, int(H * 0.16), tx + 5, int(H * 0.66)), fill=(26, 26, 46))
+        d.rectangle((tx - 62, int(H * 0.12), tx + 62, int(H * 0.17)), fill=(34, 34, 56))
+        for k in range(5):
+            cx = tx - 48 + k * 24
+            d.ellipse((cx - 9, int(H * 0.125), cx + 9, int(H * 0.165)), fill=(255, 252, 228))
+        ld.ellipse((tx - 150, int(H * 0.04), tx + 150, int(H * 0.26)), fill=120)
+    im.paste((255, 246, 214), mask=luz.filter(ImageFilter.GaussianBlur(46)))
+    d = ImageDraw.Draw(im)
+    y_gente, y_valla = int(H * 0.62), int(H * 0.935)
+    d.rectangle((0, y_gente - 26, W, y_gente), fill=(30, 30, 52))          # techo de la grada
+    d.rectangle((0, y_gente, W, y_valla), fill=(22, 24, 44))
+    rnd = random.Random(deporte + "g")
+    paso = 32
+    for fila in range(9):
+        y = y_gente + 10 + fila * 34
+        for k in range(W // paso):
+            x = k * paso + (paso // 2 if fila % 2 else 0)
+            col = rnd.choice([(60, 64, 96), (80, 70, 110), acento, (228, 228, 238), (50, 54, 80), (120, 96, 150)])
+            r = 13
+            d.ellipse((x - r, y, x + r, y + 2 * r), fill=col)
+            if x - r < 0:                    # el que queda en el borde se repite del otro lado
+                d.ellipse((x - r + W, y, x + r + W, y + 2 * r), fill=col)
+    for k in range(8):                        # vallas lisas (sin marcas) frente a la grada
+        col = [(14, 30, 70), acento, (236, 238, 244), (14, 30, 70)][k % 4]
+        d.rectangle((k * W // 8 + 4, y_valla, (k + 1) * W // 8 - 4, H), fill=col)
+    d.rectangle((0, y_valla - 6, W, y_valla), fill=(236, 238, 244))
+    im.save(out)
+    return out
+
+
+def _mundo_movil(deporte: str, avance: float, idx: int) -> None:
+    """Piso y gradas en tiras largas que cuelgan de "mundo"; la carrera mueve ese objeto hacia atrás."""
+    mundo = bpy.data.objects.new("mundo", None)
+    bpy.context.collection.objects.link(mundo)
+    largo = avance + 160.0
+    cx = avance / 2
+
+    def tira(nombre, img, loc, rot, escala, repite, rough, emision=0.0):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot)
+        o = bpy.context.object
+        o.name = nombre
+        o.scale = escala
+        m = material(nombre, (1, 1, 1), rough, imagen=img)
+        nt = m.node_tree
+        tex = nt.nodes["Image Texture"]
+        mp, co = nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeTexCoord")
+        mp.inputs["Scale"].default_value = (repite, 1, 1)
+        nt.links.new(co.outputs["UV"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+        if emision:
+            bsdf = nt.nodes["Principled BSDF"]
+            nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+            bsdf.inputs["Emission Strength"].default_value = emision
+        o.data.materials.append(m)
+        o.parent = mundo
+        return o
+
+    tira("pista", _mosaico_piso(deporte), (cx, -2, 0), (0, 0, 0), (largo, ANCHO_PISO, 1), largo / MOSAICO_PISO,
+         0.6 if deporte == "natacion" else 0.75)
+    tira("gradas", _ampliar(_mosaico_gradas(deporte, idx), 0.6), (cx, 9.6, ALTO_GRADAS * 1.6 / 2), (math.radians(90), 0, 0),
+         (largo, ALTO_GRADAS * 1.6, 1), largo / MOSAICO_GRADAS, 0.9, emision=0.45 if deporte == "natacion" else 0.6)
+    # banderines entre la pista y la grada: pasan a media distancia y dan la sensación de velocidad
+    palo = material("palo", (0.9, 0.9, 0.92), 0.4)
+    telas = [material(f"tela{k}", c, 0.6) for k, c in enumerate((YELLOW, TURQ, ORANGE, WHITE))]
+    x, k = -60.0, 0
+    while x < avance + 60:
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=3.0, location=(x, 7.6, 1.5), vertices=10)
+        o = bpy.context.object; o.data.materials.append(palo); o.parent = mundo
+        bpy.ops.mesh.primitive_cone_add(radius1=0.42, radius2=0.0, depth=1.2, vertices=3, location=(x - 0.6, 7.6, 2.6),
+                                        rotation=(0, math.radians(-90), 0))
+        f = bpy.context.object; f.scale = (1, 0.12, 1); f.data.materials.append(telas[k % 4]); f.parent = mundo
+        x += 7.0
+        k += 1
+    if deporte == "natacion":   # superficie del agua: lo sumergido se ve azulado
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, (CARRILES[0] + CARRILES[-1]) / 2, 0.34))
+        agua = bpy.context.object
+        agua.scale = (120, CARRILES[-1] - CARRILES[0] + 6.6, 1)
+        m = material("agua", (0.03, 0.32, 0.6), 0.3)   # mate: sin manchas blancas de los reflectores
+        nt = m.node_tree
+        bsdf = nt.nodes["Principled BSDF"]
+        bsdf.inputs["Alpha"].default_value = 0.68       # lo sumergido se pierde en el azul
+        # ondas suaves en la superficie; van con el mundo, así que pasan hacia atrás junto con las corcheras
+        co, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
+        ruido, relieve = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
+        co.object = mundo
+        mp.inputs["Scale"].default_value = (0.5, 1.7, 1.0)
+        ruido.inputs["Scale"].default_value = 1.1
+        ruido.inputs["Detail"].default_value = 2.0
+        relieve.inputs["Strength"].default_value = 0.22
+        nt.links.new(co.outputs["Object"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], ruido.inputs["Vector"])
+        nt.links.new(ruido.outputs["Fac"], relieve.inputs["Height"])
+        nt.links.new(relieve.outputs["Normal"], bsdf.inputs["Normal"])
+        agua.data.materials.append(m)
+
+
+def meta_movil(x: float) -> None:
+    """Arco de meta con banda a cuadros y raya en el piso, clavado al mundo (pasa por la cámara y se queda atrás).
+    La banda va más alta que los textos de la escena para no atravesarlos."""
+    mundo = bpy.data.objects["mundo"]
+    m = material("meta", (0.8, 0.8, 0.82), 0.6)
+    y0, y1 = CARRILES[0] - 2.3, CARRILES[-1] + 2.3
+    alto = 8.4
+    for y in (y0, y1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=alto + 0.5, location=(x, y, (alto + 0.5) / 2), vertices=16)
+        o = bpy.context.object; o.data.materials.append(m); o.parent = mundo
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, (y0 + y1) / 2, alto))
+    ban = bpy.context.object; ban.scale = (0.12, y1 - y0, 0.9)
+    ban.data.materials.append(material("cuadros", (0.05, 0.05, 0.05), 0.6, imagen=_cuadros()))
+    ban.parent = mundo
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, (y0 + y1) / 2, 0.012))
+    raya = bpy.context.object; raya.scale = (0.32, y1 - y0, 0.02); raya.data.materials.append(m); raya.parent = mundo
+
 
 LUCES = [((1, 0.95, 0.85), (0.8, 0.9, 1)), ((1, 0.75, 0.5), (0.5, 0.6, 1)), ((0.85, 0.7, 1), (0.4, 1, 0.9)),
          ((1, 0.6, 0.45), (1, 0.85, 0.4))]
 
 
-def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0):
+def _luz(pos, energia, color, tam=6.0, hacia=(0, 0, 1.5)):
+    bpy.ops.object.light_add(type="AREA", location=pos)
+    l = bpy.context.object
+    l.data.energy, l.data.size, l.data.color = energia, tam, color
+    l.rotation_euler = (Vector(hacia) - l.location).to_track_quat("-Z", "Y").to_euler()
+    l.visible_camera = False
+    return l
+
+
+def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0, movil: float | None = None,
+              noche: bool = False):
+    """Cancha, gradas, luces y cámara. Con `movil` (unidades que avanzará la carrera) el piso y las gradas son
+    tiras largas que cuelgan del objeto "mundo", el que se mueve hacia atrás en las escenas de travelling.
+    Con `noche` el fondo es siempre el oscuro (el cierre lo pide: la marca amarilla no se lee sobre el atardecer)."""
+    variante = 0 if noche else idx % 3
     sc = bpy.context.scene
     sc.rigidbody_world is None and bpy.ops.rigidbody.world_add()
     sc.rigidbody_world.substeps_per_frame = 20
     sc.rigidbody_world.solver_iterations = 20
-    # piso con la cancha
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0))
-    piso = bpy.context.object
-    piso.scale = (30, 30 * (1920 / 1220 if vertical else 1544 / 2884), 1) if campo_png else (40, 40, 1)
-    piso.data.materials.append(material("cancha", (0.1, 0.3, 0.2), 0.7, imagen=campo_png))
-    cuerpo(piso, "PASSIVE", forma="BOX", rebote=0.55, friccion=0.7)
-    # pared invisible al fondo para que nada se pierda
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 9, 5))
-    pared = bpy.context.object; pared.scale = (60, 0.5, 20); pared.hide_render = True
-    cuerpo(pared, "PASSIVE", forma="BOX", rebote=0.3)
-    # tribuna del estadio al fondo (la misma ilustración de los fondos 2D, como pantalla gigante)
-    tribuna = TEX / f"tribuna_{deporte}.png"
-    if idx % 3 == 2:
-        tribuna = _atardecer(deporte, idx)
-    if tribuna.exists():
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 8.6, 6), rotation=(math.radians(90), 0, 0))
-        b = bpy.context.object; b.scale = (44, 22, 1)
-        b.data.materials.append(material("tribuna", (1, 1, 1), 0.9, imagen=tribuna, emision=0.0))
-        nt = b.data.materials[0].node_tree
-        bsdf = nt.nodes["Principled BSDF"]
-        nt.links.new(nt.nodes["Image Texture"].outputs["Color"], bsdf.inputs["Emission Color"])
-        bsdf.inputs["Emission Strength"].default_value = 0.55 if idx % 3 != 2 else 0.9
-        if idx % 3 == 1:  # la misma tribuna con otra luz de color
-            tinte = nt.nodes.new("ShaderNodeMix"); tinte.data_type = "RGBA"; tinte.blend_type = "MULTIPLY"
-            tinte.inputs["Factor"].default_value = 0.55
-            tinte.inputs[7].default_value = (*LUCES[idx % len(LUCES)][1], 1)
-            nt.links.new(nt.nodes["Image Texture"].outputs["Color"], tinte.inputs[6])
-            nt.links.new(tinte.outputs[2], bsdf.inputs["Emission Color"])
-    # luces de estadio
+    sc.gravity = (0, 0, -T.G)   # gravedad a la escala de los personajes: las caídas duran lo que en la vida real
+    if movil is not None:
+        _mundo_movil(deporte, movil, idx)
+    else:
+        # piso con la cancha
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0))
+        piso = bpy.context.object
+        piso.scale = (30, 30 * (1920 / 1220 if vertical else 1544 / 2884), 1) if campo_png else (40, 40, 1)
+        piso.data.materials.append(material("cancha", (0.1, 0.3, 0.2), 0.7, imagen=campo_png))
+        cuerpo(piso, "PASSIVE", forma="BOX", rebote=0.85, friccion=0.7)
+        # pared invisible al fondo para que nada se pierda
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 9, 5))
+        pared = bpy.context.object; pared.scale = (60, 0.5, 20); pared.hide_render = True
+        cuerpo(pared, "PASSIVE", forma="BOX", rebote=0.3)
+        # tribuna del estadio al fondo (la misma ilustración de los fondos 2D, como pantalla gigante)
+        tribuna = TEX / f"tribuna_{deporte}.png"
+        if variante == 2:
+            tribuna = _atardecer(deporte, idx)
+        if tribuna.exists():
+            # telón ampliado: 60% más de cielo y 50% más a cada lado (la parte original queda donde estaba)
+            bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 8.6, -5 + 22 * 1.6 / 2), rotation=(math.radians(90), 0, 0))
+            b = bpy.context.object; b.scale = (44 * 2, 22 * 1.6, 1)
+            b.data.materials.append(material("tribuna", (1, 1, 1), 0.9, imagen=_ampliar(tribuna, 0.6, 0.5), emision=0.0))
+            nt = b.data.materials[0].node_tree
+            bsdf = nt.nodes["Principled BSDF"]
+            nt.links.new(nt.nodes["Image Texture"].outputs["Color"], bsdf.inputs["Emission Color"])
+            bsdf.inputs["Emission Strength"].default_value = 0.55 if variante != 2 else 0.72
+            if variante == 1:  # la misma tribuna con otra luz de color
+                tinte = nt.nodes.new("ShaderNodeMix"); tinte.data_type = "RGBA"; tinte.blend_type = "MULTIPLY"
+                tinte.inputs["Factor"].default_value = 0.55
+                tinte.inputs[7].default_value = (*LUCES[idx % len(LUCES)][1], 1)
+                nt.links.new(nt.nodes["Image Texture"].outputs["Color"], tinte.inputs[6])
+                nt.links.new(tinte.outputs[2], bsdf.inputs["Emission Color"])
+    # luces de estadio: la principal y el relleno son iguales en todo el video (continuidad);
+    # lo que cambia de escena a escena es el color del contraluz, que además despega a los personajes del fondo
     w = bpy.data.worlds.new("mundo"); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*NAVY, 1); bg.inputs[1].default_value = 0.6
     c1, c2 = LUCES[idx % len(LUCES)]
-    for x, z, e, col in ((-8, 12, 2500, c1), (9, 10, 1600, c2), (0, 4, 1300, (1, 1, 1))):
-        bpy.ops.object.light_add(type="AREA", location=(x, -8, z))
-        l = bpy.context.object; l.data.energy = e; l.data.size = 6; l.data.color = col
-        l.rotation_euler = (Vector((0, 0, 1.5)) - l.location).to_track_quat("-Z", "Y").to_euler()
+    lado = 1 if idx % 2 else -1
+    _luz((-8 * lado, -8, 12), 2400, (1, 0.96, 0.9))                      # principal, cálida
+    _luz((9 * lado, -8, 9), 1300, tuple(0.5 + 0.5 * c for c in c2))       # relleno, apenas teñido
+    _luz((0, -8, 4), 1100, (1, 1, 1))                                     # frontal suave para las caras
+    _luz((6 * lado, 7.4, 8.5), 2600, c1, tam=5.0, hacia=(0, 0, 2.2))      # contraluz de color
     # cámara
     bpy.ops.object.camera_add(location=(0, -13, 4.5))
     cam = bpy.context.object
@@ -402,89 +726,127 @@ def distancia_camara(ancho: float) -> float:
     """Lo más cerca posible sin cortar la acción: `ancho` = medio ancho de lo que debe verse."""
     if not VERTICAL:
         return 12.0
-    return max(7.0, min(12.5, ancho / 0.34))
+    return max(6.2, min(12.5, ancho / 0.34))
 
 
-def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0):
-    """Cámara viva y cercana: se acerca girando alrededor de la acción, con otra toma en cada escena."""
+def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list | None = None,
+                      travelling: bool = False, mira_z: float | None = None, extra: list | None = None,
+                      mira_fija: bool = False, toma: int | None = None, cerca: float | None = None,
+                      banda: int | None = None):
+    """Cámara viva y cercana, con otra toma en cada escena (o la que pida la jugada con `toma`). Arranca y termina suave (nunca corta a media carrera)
+    y mira a un punto que puede moverse con la jugada: `foco` = [(cuadro, (dx, dy, dz))] sigue al balón.
+    Antes de fijar cada posición comprueba que los textos y el piso donde pisan los personajes queden dentro
+    del cuadro (con margen para la zona segura); si algo se cortaría, se aleja lo justo.
+    `banda` (-1 o 1) obliga a que el ángulo más abierto de la toma quede de ese lado de la cancha (x negativo o
+    positivo): en voleibol la red tapa al rematador si se le mira desde el campo contrario."""
+    d = distancia_camara(ancho) if cerca is None or not VERTICAL else cerca   # `cerca`: plano medio, sin los pies
+
+    def tomas(lado: int) -> list:  # (inicio, final) como (distancia relativa, ángulo, altura)
+        return [
+            ((1.18, -0.16 * lado, 4.6), (1.0, 0.14 * lado, 3.2)),    # de frente, acercándose
+            ((1.08, 0.5 * lado, 1.2), (1.0, 0.22 * lado, 1.8)),      # desde abajo, heroica
+            ((1.15, -0.45 * lado, 8.0), (1.02, 0.1 * lado, 5.6)),    # desde arriba, girando
+            ((1.06, 0.75 * lado, 3.4), (1.0, -0.25 * lado, 2.8)),    # paneo lateral grande
+            ((0.82, 0.3 * lado, 2.4), (0.9, -0.1 * lado, 2.6)),      # toma cerrada, alejándose poco a poco
+        ]
+
     lado = 1 if idx % 2 else -1
-    d = distancia_camara(ancho)
-    tomas = [  # (inicio, final) como (distancia relativa, ángulo, altura)
-        ((1.18, -0.16 * lado, 4.6), (1.0, 0.14 * lado, 3.2)),    # de frente, acercándose
-        ((1.08, 0.5 * lado, 1.2), (1.0, 0.22 * lado, 1.8)),      # desde abajo, heroica
-        ((1.15, -0.45 * lado, 8.0), (1.02, 0.1 * lado, 5.6)),    # desde arriba, girando
-        ((1.06, 0.75 * lado, 3.4), (1.0, -0.25 * lado, 2.8)),    # paneo lateral grande
-        ((0.82, 0.3 * lado, 2.4), (0.9, -0.1 * lado, 2.6)),      # toma cerrada, alejándose poco a poco
-    ]
-    a, b = tomas[idx % len(tomas)]
-    obj = OBJETIVO if not VERTICAL else (0, 0.3, 3.3 if idx % len(tomas) == 1 else 2.6)
-    for f, (rel, ang, alt) in ((1, a), (frames, b)):
-        dist = rel * d
-        cam.location = (math.sin(ang) * dist, -math.cos(ang) * dist, alt)
-        mirar(cam, obj)
+    cual = (idx if toma is None else toma) % len(tomas(lado))
+    a, b = tomas(lado)[cual]
+    if banda and max(a[1], b[1], key=abs) * banda < 0:   # su ángulo más abierto caería del otro lado: se voltea
+        a, b = tomas(-lado)[cual]
+    base = Vector(OBJETIVO if not VERTICAL else (0, 0.3, 3.3 if cual == 1 else 2.6))
+    if mira_z is not None:
+        base.z = mira_z
+    tan_v = 18 / cam.data.lens * (1.0 if VERTICAL else 9 / 16)
+    tan_h = tan_v * (9 / 16 if VERTICAL else 16 / 9)
+    puntos = [Vector((x, -1.7 if travelling else -0.6, 0.0)) for x in (-1.3, 1.3)]   # donde pisan
+    if cerca is not None and VERTICAL:
+        puntos = []                                                                   # plano medio: solo `extra`
+    puntos += [Vector(p) for p in extra or []]                                        # el aro, por ejemplo
+    textos = _caja_textos()
+    if textos:   # los textos mandan: se centra entre el piso y el texto más alto, y la cámara panea menos
+        if not mira_fija:
+            base.z = max(base.z, min((max(p.z for p in textos) + 0.4) / 2, 3.7))
+        puntos += textos
+    pan = 0.5 if textos else 1.0
+    mira = bpy.data.objects.new("mira", None)
+    bpy.context.collection.objects.link(mira)
+    claves = {1: Vector((0, 0, 0)), frames: Vector((0, 0, 0))}
+    for f, delta in foco or []:
+        claves[max(1, min(frames, int(f)))] = Vector(delta) * pan
+    for f in sorted(claves):
+        mira.location = base + claves[f]
+        mira.keyframe_insert("location", frame=f)
+    seguir = cam.constraints.new("TRACK_TO")
+    seguir.target, seguir.track_axis, seguir.up_axis = mira, "TRACK_NEGATIVE_Z", "UP_Y"
+
+    def cabe(pos: Vector) -> bool:
+        for delta in claves.values():
+            inv = ((base + delta) - pos).to_track_quat("-Z", "Y").inverted()
+            for p in puntos:
+                v = inv @ (p - pos)                      # en la cámara: x derecha, y arriba, -z al frente
+                if v.z > -0.5 or abs(v.x) > -v.z * tan_h * 0.93 or not -tan_v * 0.96 < v.y / -v.z < tan_v * 0.86:
+                    return False
+        return True
+
+    def lugar(rel, ang, alt, k):
+        if travelling:   # siempre por delante de los atletas: se les ve venir y el mundo pasa detrás
+            ang = 0.22 + abs(ang) * 0.75
+        return Vector((math.sin(ang) * rel * d * k, -math.cos(ang) * rel * d * k, alt))
+
+    k = 1.0
+    for _ in range(45):   # inicio, final y la mitad del camino (la cámara va en línea recta y ahí pasa más cerca)
+        pa, pb = lugar(*a, k), lugar(*b, k)
+        if cabe(pa) and cabe(pb) and cabe((pa + pb) / 2):
+            break
+        k *= 1.035
+    for f, pos in ((1, pa), (frames, pb)):
+        cam.location = pos
         cam.keyframe_insert("location", frame=f)
-        cam.keyframe_insert("rotation_euler", frame=f)
-    for fc in (cam.animation_data.action.fcurves if cam.animation_data else []):
+    for fc in cam.animation_data.action.fcurves:
         for k in fc.keyframe_points:
-            k.interpolation = "SINE"
+            k.interpolation, k.easing = "SINE", "EASE_IN_OUT"
+
+
+def _caja_textos() -> list:
+    """Las cuatro esquinas de cada texto 3D ya colocado (la cámara debe verlas todas)."""
+    pts = []
+    for o in bpy.data.objects:
+        if o.get("texto"):
+            x0, x1, z0, z1 = _caja(o)
+            pts += [Vector((x, o.location.y, z)) for x in (x0, x1) for z in (z0, z1)]
+    return pts
+
+
+def _caja(o) -> tuple:
+    """(x izquierda, x derecha, z abajo, z arriba) de un texto 3D a su tamaño final."""
+    if o.get("caja"):
+        x0, x1, y0, y1 = o["caja"]
+    else:
+        x0, x1, y0, y1 = -o.dimensions.x / 2, o.dimensions.x / 2, -o.dimensions.y / 2, o.dimensions.y / 2
+    return o.location.x + x0, o.location.x + x1, o.location.z + y0, o.location.z + y1
 
 
 # ---------------------------------------------------------------- acciones según el visual
 
-def _caer(obj, forma, masa=1.0, rebote=0.65, empuje=(0, 0, 0)):
-    rb = cuerpo(obj, masa=masa, rebote=rebote, forma=forma)
-    if any(empuje):
-        # velocidad inicial: animamos los primeros cuadros como "kinemático" y luego soltamos
-        rb.kinematic = True
-        obj.keyframe_insert("location", frame=1)
-        obj.location = Vector(obj.location) + Vector(empuje)
-        obj.keyframe_insert("location", frame=3)
-        rb.keyframe_insert("kinematic", frame=3)
-        rb.kinematic = False
-        rb.keyframe_insert("kinematic", frame=4)
-    return rb
-
-
-def caida(obj, z_final: float, f0: int, fps: int, altura: float = 9.0) -> None:
-    """El objeto cae con gravedad, rebota dos veces y se queda de pie (animado, para que siempre se lea).
-    Es un cuerpo "animado": los balones que traen física chocan con él."""
-    x, y = obj.location.x, obj.location.y
-    g = 9.8
-    pts = []
-    t_fall = math.sqrt(2 * altura / g)
-    for k in range(0, int(t_fall * fps) + 1, 1):
-        t = k / fps
-        pts.append((f0 + k, z_final + altura - 0.5 * g * t * t))
-    f = f0 + int(t_fall * fps)
-    for h in (altura * 0.12, altura * 0.03):
-        tb = 2 * math.sqrt(2 * h / g)
-        for k in range(1, int(tb * fps) + 1):
-            t = k / fps
-            pts.append((f + k, z_final + max(0.0, math.sqrt(2 * g * h) * t - 0.5 * g * t * t)))
-        f += int(tb * fps)
-    pts.append((f + 1, z_final))
-    for fr, z in pts:
-        obj.location = (x, y, z)
-        obj.keyframe_insert("location", frame=fr)
-    cuerpo(obj, "PASSIVE", forma="CONVEX_HULL")
-    obj.rigid_body.kinematic = True
-
-
-def tiro(obj, forma, desde, hasta, f0: int, f1: int, altura=3.0):
-    """Lleva el balón en parábola de `desde` a `hasta` (cuadros f0→f1) y ahí lo suelta a la física."""
-    rb = cuerpo(obj, masa=0.6, rebote=0.6, forma=forma)
+def tiro(obj, forma, desde, hasta, f0: int, vuelo: float, fps: int, rebote=0.9, giro0=(0.0, 0.0, 0.0)) -> int:
+    """Tiro parabólico real: el balón sale de `desde` en el cuadro f0 y llega a `hasta` tras `vuelo` segundos con
+    la gravedad del mundo; ahí lo toma la física (con la velocidad que traía). Regresa el cuadro de llegada."""
+    rb = cuerpo(obj, masa=0.6, rebote=rebote, forma=forma)
     rb.kinematic = True
+    n = max(2, int(round(vuelo * fps)))
+    f1 = f0 + n
     rb.keyframe_insert("kinematic", frame=f1)
-    for f in range(f0, f1 + 1, 2):
-        k = (f - f0) / max(f1 - f0, 1)
-        p = Vector(desde).lerp(Vector(hasta), k)
-        p.z += altura * 4 * k * (1 - k)
-        obj.location = p
-        obj.rotation_euler = (k * 9, k * 4, 0)
+    for f in range(f0, f1 + 1):
+        k = (f - f0) / n
+        obj.location = T.balistica(desde, hasta, (f - f0) / fps, n / fps)
+        obj.rotation_euler = (giro0[0] + k * 9, giro0[1] + k * 4, giro0[2])
         obj.keyframe_insert("location", frame=f)
         obj.keyframe_insert("rotation_euler", frame=f)
     rb.kinematic = False
     rb.keyframe_insert("kinematic", frame=f1 + 1)
+    return f1
 
 
 def aparecer(obj, f0: int, fps: int, giro=True) -> None:
@@ -504,9 +866,23 @@ def aparecer(obj, f0: int, fps: int, giro=True) -> None:
 ESCALA_Z = 1.0   # en horizontal el cuadro es más bajo: los textos van más abajo
 
 
+SUBE_TEXTO = 0.0    # cuánto suben los textos en esta escena (básquet: el aro y el balón ocupan el centro)
+FONDO_TEXTO = 0.6   # qué tan atrás van
+
+
+def _z(z_final: float) -> float:
+    """Altura que hay que pedirle a `_texto_pop` para que el texto quede centrado en `z_final`."""
+    return (z_final + (0.3 if VERTICAL else 0.0) - SUBE_TEXTO - 3.0) / ESCALA_Z + 3.0
+
+
 def _texto_pop(txt, pos, tam, color, f0, fps, nombre):
-    pos = (pos[0], min(pos[1], 0.6), 3.0 + (pos[2] - 3.0) * ESCALA_Z - (0.3 if VERTICAL else 0.0))
+    pos = (pos[0], FONDO_TEXTO if SUBE_TEXTO else min(pos[1], 0.6),
+           3.0 + (pos[2] - 3.0) * ESCALA_Z - (0.3 if VERTICAL else 0.0) + SUBE_TEXTO)
     t = texto3d(str(txt), pos, tam * (0.85 if ESCALA_Z < 1 else 1), color, nombre=nombre)
+    # su caja real (ancho y alto, respecto a su centro), guardada antes de animarlo: al aparecer crece desde
+    # casi nada, y la cámara necesita su tamaño final para no cortarlo
+    xs, ys = [c[0] for c in t.bound_box], [c[1] for c in t.bound_box]
+    t["caja"] = (min(xs), max(xs), min(ys), max(ys))
     aparecer(t, f0, fps)
     return t
 
@@ -521,229 +897,762 @@ def _pegar_a_mano(obj, p, f0: int, f1: int, lado="r", desfase=(0, 0, 0)):
     sc.frame_set(1)
 
 
-def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float = 0.0, marcar=True):
-    """La jugada típica del deporte, contextual a la historia."""
+ESCALA_ATLETA = {"atletismo": 2.3, "natacion": 2.3, "ciclismo": 2.0}
+
+
+def travelling(deporte: str, frames: int, fps: int, meta: bool = False) -> None:
+    """Carrera, natación o ciclismo filmados siguiendo a los atletas: ellos van casi fijos frente a la cámara
+    (rebasándose poco a poco) y el mundo pasa hacia atrás a la velocidad real. La zancada, la brazada y el giro
+    de las ruedas salen de esa velocidad, así que nada patina. Con `meta` cruzan el arco, frenan y festejan."""
     import sports.personaje3d as P
-    tipo = BALON.get(deporte, "futbol")
-    rnd = random.Random(deporte)
-    if deporte in ("atletismo",):
-        for i, x in enumerate((-2.6, 0.0, 2.6)):
-            p = P.Personaje(f"corre{i}", (x0 + x, 7, 0), 2.3, equipo=i, seed=i + 3)
-            P.correr(p, f0, frames, fps, (x0 + x, 7 - i * 0.6, 0), (x0 + x, -3.5 - (2 - i) * 0.8, 0), cadencia=2.5 + i * 0.12)
-        return
-    if deporte == "natacion":
-        for i, x in enumerate((-2.6, 0.0, 2.6)):
-            p = P.Personaje(f"nada{i}", (x0 + x, 6, 0.4), 2.3, equipo=i, seed=i + 5)
-            P.nadar(p, f0, frames, fps, (x0 + x, 6 - i * 0.5, 0.4), (x0 + x, -2.5 - i * 0.4, 0.4), z_agua=0.45)
-        return
+    mundo = bpy.data.objects["mundo"]
+    s = ESCALA_ATLETA[deporte]
+    v0 = T.VEL_REAL[deporte] * s
+    tm = T.t_meta(frames / fps) if meta else None
+
+    def vel(t: float) -> float:
+        if tm is None or t <= tm:
+            return v0
+        u = min((t - tm) / T.FRENADO_S, 1.0)
+        return v0 * (1 - u) ** 2
+
+    dist = [0.0, 0.0]
+    for f in range(2, frames + 1):
+        dist.append(dist[-1] + vel((f - 1.5) / fps) / fps)
+    for f in range(1, frames + 1):
+        mundo.location = (-dist[f], 0, 0)
+        mundo.keyframe_insert("location", frame=f)
+    for fc in mundo.animation_data.action.fcurves:
+        for k in fc.keyframe_points:
+            k.interpolation = "LINEAR"
+    f_para = frames + 1 if tm is None else min(frames + 1, int((tm + T.FRENADO_S) * fps) + 1)
+    # (carril, x al empezar, x al terminar): el del carril cercano viene de atrás y rebasa; al final quedan
+    # repartidos en triángulo (líder adelante a la derecha, segundo a la izquierda, tercero al fondo)
+    plan = [(CARRILES[0], -1.8, 0.7), (CARRILES[1], 0.6, -1.88), (CARRILES[2], 2.2, 1.57)]
     if deporte == "ciclismo":
-        for i, y in enumerate((-1.0, 1.5)):
-            p = P.Personaje(f"cicl{i}", (-6, y, 0), 2.0, equipo=i + 1, seed=i)
-            bici, ruedas = P.bicicleta([(0.85, 0.1, 0.1), (0.1, 0.3, 0.9)][i])
-            P.pedalear(p, bici, ruedas, f0, frames, fps, (-5.5 - i * 1.2, y, 0), (3.5 - i * 1.0, y, 0))
+        plan = [(CARRILES[0] + 0.4, -1.7, 0.9), (CARRILES[2] - 0.2, 1.1, -0.9)]
+    if deporte == "natacion":
+        # la protagonista nada en el carril cercano y se va despegando poco a poco; su rival va dos carriles
+        # más allá y medio cuerpo atrás. Con el carril de en medio libre, ninguno tapa al otro.
+        plan = [(CARRILES[0], -0.5, 0.3), (CARRILES[2], -1.6, -2.9)]
+    t_carrera = (tm + T.FRENADO_S / 3) if tm is not None else frames / fps   # al frenar todavía derivan un poco
+    plan = [(y, xa, (xb - xa) / t_carrera) for y, xa, xb in plan]
+    lider = max(range(len(plan)), key=lambda i: plan[i][1] + plan[i][2] * t_carrera)
+    if meta:
+        x_l = plan[lider][1] + plan[lider][2] * tm
+        meta_movil(dist[min(frames, int(tm * fps) + 1)] + x_l + 0.35)
+    rumbo = math.pi / 2
+    for i, (y, x0, dv) in enumerate(plan):
+        p = P.Personaje(f"atleta{i}", (x0, y, 0), s, mira=rumbo, **(P.prota() if i == 0 else P.otro(i)))
+        if deporte == "ciclismo":
+            bici, ruedas = P.bicicleta([(0.85, 0.1, 0.1), (0.1, 0.3, 0.9)][i % 2])
+        if deporte == "natacion":
+            P.gafas_de_nado(p)
+        fase, x, giro = 1.9 * i, x0, 0.0
+        fase0, xs, fases = fase, {}, {}
+        for f in range(1, min(frames, f_para) + 1):
+            fr = vel((f - 1) / fps) / v0
+            if f > 1:
+                x += dv * fr / fps
+            v = (v0 + dv) * fr
+            if deporte == "atletismo":
+                c, amp, corre = T.zancada(max(v, 0.05), s)
+                fase += 2 * math.pi * c / fps
+                mira = rumbo if fr > 0.3 else P._giro_corto(rumbo, 0.0, 1 - fr / 0.3)
+                P.paso(p, f, (x, y, 0), mira, fase, amp * min(1.0, fr / 0.12), corre)
+            elif deporte == "natacion":
+                xs[f], fases[f] = x, fase
+                P.brazada(p, f, (x, y, T.Z_NADO), rumbo, fase)
+                fase += 2 * math.pi * T.BRAZADAS_S * fr / fps
+            else:
+                giro += v / fps / P.RADIO_RUEDA
+                fase += 2 * math.pi * 1.45 * fr / fps
+                P.pedalada(p, bici, ruedas, f, (x, y, 0), 0.0, fase, giro)
+        if f_para <= frames and deporte == "atletismo":
+            P.parado(p, f_para, frames, fps, mira=0.0, animo=0.85 if i == lider else 0.45)
+        if deporte == "natacion":
+            _agua_del_nadador(i, y, s, xs, fases, fase0, dist, mundo, fps)
+
+
+Z_AGUA = 0.34   # superficie del agua de la alberca
+
+
+def _espuma(forma: str = "mancha"):
+    """Material de la espuma, siempre de borde suave para que nada parezca un objeto apoyado en el agua:
+    "mancha" = espuma a ras del agua que se desvanece hacia la orilla y tiene huecos irregulares (los huecos
+    van con la alberca, así que la espuma se ve quedarse en el agua); "aro" = onda fina que se abre;
+    "copo" = bulto de espuma que se pierde en su silueta. Qué tanto se ve lo dice el color del objeto: así
+    cada pieza aparece y se apaga por su cuenta."""
+    nombre = f"espuma_{forma}"
+    m = bpy.data.materials.get(nombre)
+    if m is not None:
+        return m
+    m = material(nombre, (1, 1, 1), 0.8, emision=0.2)
+    nt = m.node_tree
+
+    def mate(op, a, b=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation, n.use_clamp = op, True
+        for k, x in enumerate((a, b)):
+            if x is None:
+                continue
+            if isinstance(x, (int, float)):
+                n.inputs[k].default_value = x
+            else:
+                nt.links.new(x, n.inputs[k])
+        return n.outputs[0]
+
+    info = nt.nodes.new("ShaderNodeObjectInfo")
+    if forma == "copo":
+        cara = nt.nodes.new("ShaderNodeLayerWeight")
+        cara.inputs["Blend"].default_value = 0.3
+        perfil = mate("POWER", mate("SUBTRACT", 1.0, cara.outputs["Facing"]), 1.4)
+    else:
+        co, grad = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexGradient")
+        grad.gradient_type = "SPHERICAL"          # 1 en el centro del disco, 0 en su orilla
+        nt.links.new(co.outputs["Object"], grad.inputs["Vector"])
+        rampa = nt.nodes.new("ShaderNodeValToRGB")
+        rampa.color_ramp.interpolation = "EASE"
+        e = rampa.color_ramp.elements
+        if forma == "aro":
+            e[0].position, e[0].color = 0.0, (0, 0, 0, 1)
+            e[1].position, e[1].color = 0.11, (1, 1, 1, 1)
+            x = e.new(0.27)
+            x.color = (0, 0, 0, 1)
+        else:
+            e[0].position, e[0].color = 0.0, (0, 0, 0, 1)
+            e[1].position, e[1].color = 0.6, (1, 1, 1, 1)
+        nt.links.new(grad.outputs["Fac"], rampa.inputs["Fac"])
+        perfil = rampa.outputs["Color"]
+        if forma == "mancha" and bpy.data.objects.get("mundo"):
+            co2, ruido = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexNoise")
+            co2.object = bpy.data.objects["mundo"]
+            ruido.inputs["Scale"].default_value = 2.6
+            ruido.inputs["Detail"].default_value = 3.0
+            nt.links.new(co2.outputs["Object"], ruido.inputs["Vector"])
+            huecos = mate("MULTIPLY", mate("SUBTRACT", ruido.outputs["Fac"], 0.3), 2.6)
+            perfil = mate("MULTIPLY", perfil, huecos)
+    nt.links.new(mate("MULTIPLY", perfil, info.outputs["Alpha"]), nt.nodes["Principled BSDF"].inputs["Alpha"])
+    return m
+
+
+_CAPA = [0]   # cada mancha va a una altura distinta por una nada: dos superficies al mismo nivel parpadean
+
+
+def _mancha(nombre: str, forma: str = "mancha"):
+    """Una pieza de espuma: disco a ras del agua ("mancha" y "aro") o bulto pequeño ("copo")."""
+    if forma == "copo":
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1.0)
+        bpy.ops.object.shade_smooth()
+    else:
+        bpy.ops.mesh.primitive_circle_add(vertices=32, radius=1.0, fill_type="NGON")
+    o = bpy.context.object
+    o.name = nombre
+    o.data.materials.append(_espuma(forma))
+    o.visible_shadow = False
+    _CAPA[0] = (_CAPA[0] + 1) % 24
+    o["capa"] = 0.0 if forma == "copo" else _CAPA[0] * 0.0012
+    return o
+
+
+def _claves(o, pasos) -> None:
+    """Anima una pieza de espuma: pasos = [(cuadro, (x, y, z), (sx, sy, sz), opacidad)]."""
+    for f, pos, esc, alfa in pasos:
+        o.location = (pos[0], pos[1], pos[2] + o["capa"])
+        o.scale = esc
+        o.color = (1, 1, 1, alfa)
+        for canal in ("location", "scale", "color"):
+            o.keyframe_insert(canal, frame=f)
+
+
+def _agua_del_nadador(i: int, y: float, s: float, xs: dict, fases: dict, fase0: float, dist: list, mundo, fps: int):
+    """El agua responde al nado y nada de eso tapa al nadador (todo va a ras del agua):
+    - la patada levanta copos de espuma que laten con cada batida;
+    - esa espuma se queda en el agua: cada pocos cuadros nace una mancha donde van los pies, colgada del mundo,
+      que se abre y se apaga mientras la alberca se la lleva hacia atrás (eso dibuja la estela);
+    - alrededor del cuerpo el agua va revuelta;
+    - cada mano, al entrar, levanta una salpicadura corta y deja una onda que se abre y se queda atrás."""
+    cuadros = sorted(xs)
+    if not cuadros:
         return
+    z = Z_AGUA + 0.012
+    ultimo = cuadros[-1]
+    revuelta = _mancha(f"revuelta{i}")
+    _claves(revuelta, [(f, (xs[f] + 0.2 * s, y, z), (1.25 * s, 0.4 * s, 1), 0.3) for f in cuadros])
+    # (dx respecto a la cadera, dy, tamaño, opacidad, cuánto late con la patada)
+    for k, (dx, dy, tam, alfa, late) in enumerate(((-0.98 * s, 0.08 * s, 0.11 * s, 0.75, 0.5),
+                                                    (-1.06 * s, -0.09 * s, 0.1 * s, 0.7, -0.5),
+                                                    (-1.2 * s, 0.01 * s, 0.085 * s, 0.5, 0.35))):
+        copo = _mancha(f"patada{i}_{k}", "copo")
+        pasos = []
+        for f in cuadros:
+            pulso = 1 + late * math.sin(fases[f] * 3 + k)
+            pasos.append((f, (xs[f] + dx, y + dy, z + tam * 0.25 * pulso), (tam * 1.25 * pulso, tam * pulso, tam * 0.55 * pulso),
+                          alfa * min(1.0, 0.55 + 0.45 * pulso)))
+        _claves(copo, pasos)
+    cada, vida = 4, int(1.15 * fps)
+    for n, f in enumerate(range(cuadros[0] - vida, ultimo + 1, cada)):   # las primeras ya están atrás al empezar
+        fx = min(max(f, cuadros[0]), ultimo)
+        x0 = xs[fx] - 1.12 * s + dist[fx] - (fx - f) * (dist[2] - dist[1])   # donde iban los pies, en el mundo
+        lado = (0.05 if n % 2 else -0.05) * s
+        m = _mancha(f"estela{i}_{n}")
+        m.parent = mundo
+        _claves(m, [(f - 1, (x0, y + lado, z), (0.05, 0.05, 1), 0.0),
+                    (f + 2, (x0, y + lado, z), (0.2 * s, 0.14 * s, 1), 0.6),
+                    (f + vida // 2, (x0, y + lado, z), (0.3 * s, 0.2 * s, 1), 0.28),
+                    (f + vida, (x0, y + lado, z), (0.36 * s, 0.25 * s, 1), 0.0)])
+    for t, mano in T.entradas_mano(ultimo / fps, fase0):
+        fe = int(round(t * fps)) + 1
+        if fe not in xs or fe < 3:
+            continue
+        lado = -1 if mano == "r" else 1
+        xm, ym = xs[fe] + 1.03 * s + dist[fe], y + lado * 0.27 * s     # donde entra la mano, en el mundo
+        aro, gota = _mancha(f"onda{i}_{fe}", "aro"), _mancha(f"salpica{i}_{fe}")
+        aro.parent = gota.parent = mundo
+        _claves(aro, [(fe - 1, (xm, ym, z), (0.04, 0.04, 1), 0.0), (fe + 1, (xm, ym, z), (0.13 * s, 0.13 * s, 1), 0.55),
+                      (fe + 8, (xm, ym, z), (0.3 * s, 0.3 * s, 1), 0.3), (fe + 22, (xm, ym, z), (0.5 * s, 0.5 * s, 1), 0.0)])
+        # la salpicadura: un destello de espuma a ras del agua, alargado hacia donde va la mano
+        _claves(gota, [(fe - 1, (xm, ym, z), (0.03, 0.03, 1), 0.0), (fe + 1, (xm, ym, z), (0.14 * s, 0.07 * s, 1), 0.9),
+                       (fe + 5, (xm - 0.04 * s, ym, z), (0.2 * s, 0.1 * s, 1), 0.5),
+                       (fe + 12, (xm - 0.06 * s, ym, z), (0.24 * s, 0.13 * s, 1), 0.0)])
+
+
+def _peloteo_tenis(deporte: str, frames: int, fps: int, f0: int, x0: float) -> list:
+    """Peloteo de tenis visto como en la tele: el protagonista de este lado de la red y el rival del otro, de frente
+    a la cámara. La pelota va y viene por encima de la red (cada golpe en el cuadro de `T.golpes_tenis`); el
+    último golpe del protagonista es el punto ganador, la pelota se va al rincón y él voltea a festejar."""
+    import sports.personaje3d as P
+    sc = bpy.context.scene
+    red_tenis()
+    golpes = T.golpes_tenis((frames - f0 + 1) / fps, fps, f0)
+    arma = int(0.55 * fps)                                   # del inicio del swing al golpe (como `P.batear`)
+    dura = int(1.4 * fps)                                    # cuadros que ocupa cada swing
+    gana = golpes[-1][0]
+    donde = []                                               # el punto dulce de cada raqueta en su golpe
+    for quien, (sitio, rumbo) in enumerate((((x0 - 1.1, Y_RED_TENIS - 3.6), math.pi),
+                                            ((x0 + 2.3, Y_RED_TENIS + 3.5), 0.0))):
+        p = P.Personaje("rival" if quien else "jugador", (*sitio, 0), 2.3, mira=rumbo,
+                        **(P.otro(1) if quien else P.prota()))
+        dulce = P.raqueta(p)
+        mios = [f for f, q in golpes if q == quien]
+        if mios[0] - arma > f0:
+            P.parado(p, f0, mios[0] - arma, fps, mira=rumbo)
+        for f in mios:
+            P.batear(p, f - arma, fps, sitio, rumbo)
+        if quien:                                            # el rival ya no alcanza la última: se queda mirando
+            P.parado(p, mios[-1] - arma + dura + 2, frames, fps, mira=rumbo)
+        else:
+            P.parado(p, gana + int(0.9 * fps), frames, fps, mira=0.0, animo=0.7)
+        sc.frame_set(mios[-1])
+        bpy.context.view_layer.update()
+        donde.append(dulce.matrix_world.translation.copy())
+    sc.frame_set(1)
+    radio = RADIO_BALON["tenis"]
+    o, fo = balon(deporte, tuple(donde[1]), radio)
+    for (fa, qa), (fb, qb) in zip(golpes, golpes[1:]):       # de una raqueta a la otra, en parábola real
+        for f in range(max(1, fa), fb + 1):
+            o.location = T.balistica(tuple(donde[qa]), tuple(donde[qb]), (f - fa) / fps, (fb - fa) / fps)
+            o.keyframe_insert("location", frame=f)
+    rincon = (x0 - 3.4, Y_RED_TENIS + 5.0, radio + 0.2)      # lejos del rival
+    tiro(o, fo, tuple(donde[0]), rincon, gana, 0.7, fps, rebote=0.7)
+    foco = [(f, (0.25, 0.7, 0.2) if q else (-0.25, -0.3, 0.0)) for f, q in golpes if f >= f0]
+    return foco + [(gana + int(0.7 * fps), (-0.4, 1.0, 0.0)), (gana + int(1.4 * fps), (0, 0, 0))]
+
+
+def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float = 0.0, variante: str = "") -> list:
+    """La jugada típica del deporte, contextual a la historia. Regresa por dónde debe seguirla la cámara:
+    [(cuadro, (dx, dy, dz))] respecto al punto al que mira normalmente."""
+    import sports.personaje3d as P
+    sc = bpy.context.scene
+    tipo = BALON.get(deporte, "futbol")
+    if tipo == "basquet" and variante == "bote":
+        # el balón es el protagonista: el jugador lo bota casi de frente a la cámara, con la canasta al fondo
+        canasta((x0 + 0.9, 3.4, 5.2))
+        sitio = (x0 + 0.25, -0.3)
+        p = P.Personaje("botador", (*sitio, 0), 2.3, mira=0.3, **P.prota())
+        cuadros = [f0 + int(round(t * fps)) for t in T.botes(frames / fps)]
+        ruta = P.botar(p, f0, frames, fps, sitio, cuadros, 0.42, mira=0.3)
+        o, _ = balon(deporte, tuple(ruta[f0][0]), 0.42)
+        for f in range(f0, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return [(f0, (0, -0.3, 0.0))]
     if tipo == "basquet":
         canasta((x0, 2.6, 5.2))
-        p = P.Personaje("tirador", (x0 - 0.8, -1.2, 0), 2.3, equipo=1, seed=7, mira=math.pi)
-        P.parado(p, f0, f0 + int(0.3 * fps), fps, mira=math.pi + 0.25)
-        suelta = P.tirar_canasta(p, f0 + int(0.3 * fps), fps, (x0 - 0.8, -1.2), mira=math.pi + 0.25)
-        P.parado(p, suelta + int(1.2 * fps), frames, fps, mira=math.pi, animo=1.0)
+        p = P.Personaje("tirador", (x0 - 0.8, -1.2, 0), 2.3, mira=math.pi, **P.prota())
+        ini, suelta = T.f_canasta(fps, f0)
+        P.parado(p, f0, ini, fps, mira=math.pi + 0.25)
+        P.tirar_canasta(p, ini, fps, (x0 - 0.8, -1.2), mira=math.pi + 0.25)
+        P.parado(p, suelta + int(1.2 * fps), frames, fps, mira=0.0, animo=1.0)
         o, fo = balon(deporte, (0, 0, 0), 0.42)
         _pegar_a_mano(o, p, 1, suelta, "r", (0.0, -0.1, 0.35))
-        bpy.context.scene.frame_set(suelta)
-        ini = tuple(p.j["mano_r"].matrix_world.translation + Vector((0, -0.1, 0.35)))
-        bpy.context.scene.frame_set(1)
-        tiro(o, fo, ini, (x0, 2.6, 5.75), suelta, suelta + int(0.75 * fps), 2.2)
-        return
-    if tipo in ("tenis", "beisbol", "golf"):
-        p = P.Personaje("jugador", (x0 - 0.9, 0.2, 0), 2.3, equipo=2, seed=11, mira=-math.pi / 2)
-        if tipo == "tenis":
-            P.raqueta(p)
-        else:
-            P.bate(p, golf=tipo == "golf")
-        P.parado(p, f0, f0 + int(0.4 * fps), fps, mira=-math.pi / 2)
-        golpe = P.batear(p, f0 + int(0.4 * fps), fps, (x0 - 0.9, 0.2), -math.pi / 2)
-        P.parado(p, golpe + int(0.9 * fps), frames, fps, mira=-math.pi / 2, animo=0.7)
-        o, fo = balon(deporte, (0, 0, 0), 0.3 if tipo != "golf" else 0.2)
-        llegada = (x0 + 0.6, -0.4, 1.8 if tipo != "golf" else 0.2)
-        if tipo == "golf":
-            o.location = llegada
-            o.keyframe_insert("location", frame=1)
-        else:
-            for f in range(1, golpe + 1):
-                k = max(0.0, (f - (golpe - int(0.5 * fps))) / (0.5 * fps))
-                o.location = Vector((x0 + 9, 3, 2.5)).lerp(Vector(llegada), min(k, 1.0))
-                o.keyframe_insert("location", frame=f)
-        cuerpo(o, masa=0.3, rebote=0.6, forma="SPHERE")
-        o.rigid_body.kinematic = True
-        o.rigid_body.keyframe_insert("kinematic", frame=golpe)
-        for f in range(golpe, golpe + int(1.2 * fps)):
-            k = (f - golpe) / fps
-            o.location = Vector(llegada) + Vector((-9 * k, 6 * k, 9 * k - 4.9 * k * k))
+        sc.frame_set(suelta)
+        mano = tuple(p.j["mano_r"].matrix_world.translation + Vector((0, -0.1, 0.35)))
+        sc.frame_set(1)
+        llega = tiro(o, fo, mano, (x0, 2.6, 5.75), suelta, T.VUELO_CANASTA, fps)
+        return [(suelta, (0, 0, 0)), (llega, (0, 0.5, 1.0)), (llega + int(0.9 * fps), (0, 0.2, 0.2))]
+    if variante == "pelota":
+        # la pelota es la protagonista: el jugador la avienta y la atrapa de cerca, casi de frente a la cámara
+        sitio = (x0 + 0.3, 0.2)
+        p = P.Personaje("pelotero", (*sitio, 0), 2.3, mira=0.18, **P.prota())
+        radio = RADIO_BALON[tipo]
+        sueltas = [f0 + int(round(t * fps)) for t in T.sueltas_pelota(frames / fps)]
+        ruta = P.lanzar_y_atrapar(p, f0, frames, fps, sitio, sueltas, radio, mira=0.18)
+        o, _ = balon(deporte, tuple(ruta[f0][0]), radio)
+        for f in range(f0, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
             o.keyframe_insert("location", frame=f)
-        return
-    # fútbol, americano, hockey, voleibol y general: patada a gol
-    porteria((x0, 3.4, 0))
-    p = P.Personaje("pateador", (x0 - 2.8, -5.5, 0), 2.3, equipo=0, seed=4)
-    o, fo = balon(deporte, (x0 - 0.4, -1.6, 0.42), 0.42)
-    contacto = P.patear(p, f0, fps, (x0 - 2.8, -5.5, 0), (x0 - 0.4, -1.6, 0), 0.0)
-    P.parado(p, contacto + int(0.8 * fps), frames, fps, animo=1.0, mira=math.pi)
-    tiro(o, fo, (x0 - 0.4, -1.6, 0.42), (x0 + 1.4, 3.2, 1.9), contacto, contacto + int(0.45 * fps), 0.8)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return [(f0, (0, 0, 0))]
+    if tipo == "tenis":
+        return _peloteo_tenis(deporte, frames, fps, f0, x0)
+    if tipo in ("beisbol", "golf", "hockey"):
+        # la pelota viaja a lo largo de x.
+        # Golf y béisbol: de frente a la cámara, con la línea de tiro hacia la derecha (como se paran el golfista
+        # y el bateador: de lado a la pelota).
+        # Hockey: el mismo swing bajo del golf pero de perfil, así el disco sale hacia la portería del fondo.
+        frente = Vector((1, 0, 0))
+        bajo = tipo in ("golf", "hockey")
+        de_frente = tipo in ("golf", "beisbol")              # con el pecho a la cámara y el objetivo a su izquierda
+        rumbo = 0.0 if de_frente else math.pi / 2
+        sitio = (x0 - 0.9, 0.9, 0) if de_frente else (x0 - 1.1, -0.9, 0)
+        p = P.Personaje("jugador", sitio, 2.3, mira=rumbo, **P.prota())
+        ini, golpe = T.f_swing(fps, f0)
+        if tipo == "golf":                                    # swing completo, con su propio palo
+            palo, dulce = P.palo_golf(p)
+            P.swing_golf(p, f0, fps, sitio[:2], rumbo, palo)
+        elif tipo == "beisbol":                               # bateo completo, con las dos manos en el bate
+            madero, dulce = P.bate_beisbol(p)
+            P.swing_bate(p, f0, fps, sitio[:2], rumbo, madero)
+        else:
+            dulce = P.bate(p, golf=bajo, hockey=True)
+            P.parado(p, f0, ini, fps, mira=rumbo)
+            P.batear(p, ini, fps, sitio[:2], rumbo, golf=bajo)
+        P.parado(p, golpe + int(0.9 * fps), frames, fps, mira=0.0, animo=0.7)
+        sc.frame_set(golpe)
+        bpy.context.view_layer.update()
+        punto = dulce.matrix_world.translation.copy()        # ahí pega: el balón llega justo a ese punto
+        sc.frame_set(1)
+        radio = RADIO_BALON[tipo]
+        o, fo = balon(deporte, (0, 0, 0), radio)
+        if tipo == "hockey":                                  # el disco espera en el hielo y sale raso a la red
+            punto.z = radio * 0.3
+            o.location = punto
+            o.keyframe_insert("location", frame=1)
+            porteria((punto.x + 0.3, 4.6, 0), ancho=4.4, alto=2.8)
+            llega = tiro(o, fo, tuple(punto), (punto.x + 0.9, 4.5, 0.9), golpe, T.VUELO_DISCO, fps, rebote=0.05)
+            return [(golpe, (0, 0, 0)), (llega, (0.3, 0.8, 0.0)), (llega + int(1.0 * fps), (0, 0, 0))]
+        if tipo == "golf":
+            punto.z = radio
+            o.location = punto
+            o.keyframe_insert("location", frame=1)
+        else:                                                 # viene de frente, con una caída ligera
+            viene = int(0.5 * fps)
+            origen = punto + frente * 11 + Vector((0, 0, 1.0))
+            for f in range(max(1, golpe - viene), golpe + 1):
+                k = (f - (golpe - viene)) / viene
+                o.location = origen.lerp(punto, k)
+                o.keyframe_insert("location", frame=f)
+        destino = punto + frente * 13 + Vector((0, 2.0, 0))
+        if tipo == "golf":
+            bandera_hoyo((x0 + 3.6, 3.2, 0))
+        tiro(o, fo, tuple(punto), (destino.x, destino.y, radio + 0.4), golpe, 0.85, fps, rebote=0.7)
+        return [(golpe, (0, 0, 0)), (golpe + int(0.5 * fps), (0.9, 0, 0.5)), (golpe + int(1.3 * fps), (0, 0, 0))]
+    if tipo == "voleibol":
+        # remate de perfil: el balón le llega en globo, salta, le pega arriba de la red y cae del otro lado
+        sitio = (x0 - 1.5, 0.4)
+        red_voleibol(x0 + 0.45, -1.6, 3.4)
+        p = P.Personaje("rematador", (*sitio, 0), 2.3, mira=math.pi / 2, **P.prota())
+        ini, golpe = T.f_remate(fps, f0)
+        P.parado(p, f0, ini, fps, mira=math.pi / 2)
+        P.rematar(p, ini, fps, sitio, mira=math.pi / 2)
+        P.parado(p, ini + int(1.66 * fps), frames, fps, mira=0.0, animo=1.0)
+        sc.frame_set(golpe)
+        bpy.context.view_layer.update()
+        punto = p.j["mano_r"].matrix_world.translation + Vector((0.42, 0, 0.12))   # el balón, pegado a la mano
+        sc.frame_set(1)
+        o, fo = balon(deporte, tuple(punto), 0.42)
+        rb = cuerpo(o, masa=0.6, rebote=0.7, forma=fo)
+        rb.kinematic = True
+        viene = min(golpe - 1, int(0.7 * fps))
+        desde = punto + Vector((-4.3, 0.2, -1.0))   # le llega desde fuera de cuadro, como un pase
+        for f in range(golpe - viene, golpe + 1):               # la colocación: sube y baja con la gravedad
+            o.location = T.balistica(tuple(desde), tuple(punto), (f - (golpe - viene)) / fps, viene / fps)
+            o.keyframe_insert("location", frame=f)
+        cae = golpe + max(2, int(round(T.VUELO_REMATE * fps)))
+        for f in range(golpe, cae + 1):                         # el remate: rápido y hacia abajo
+            o.location = T.balistica(tuple(punto), (x0 + 4.0, 0.9, 0.45), (f - golpe) / fps, (cae - golpe) / fps)
+            o.keyframe_insert("location", frame=f)
+        rb.keyframe_insert("kinematic", frame=cae)
+        rb.kinematic = False
+        rb.keyframe_insert("kinematic", frame=cae + 1)           # desde el piso sigue la física (rebota)
+        return [(golpe, (0, 0, 1.0)), (cae, (1.3, 0, -0.4)), (cae + int(1.0 * fps), (0, 0, 0))]
+    if variante == "dominadas":
+        # el balón es el protagonista: el jugador lo domina de frente a la cámara, con la portería al fondo
+        porteria((x0, 4.6, 0))
+        p = P.Personaje("dominador", (x0 - 0.2, -0.3, 0), 2.3, mira=0.5, **P.prota())
+        toques = [f0 + int(round(t * fps)) for t in T.toques_dominadas(frames / fps)]
+        ruta = P.dominadas(p, f0, frames, fps, (x0 - 0.2, -0.3), toques, 0.42, mira=0.5)
+        o, _ = balon(deporte, tuple(ruta[f0][0]), 0.42)
+        for f in range(f0, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return [(f0, (0, -0.3, 0.0))]
+    # fútbol, americano y general: patada (a gol o, en americano, entre los postes)
+    sale, pelota = (x0 - 1.9, -3.4, 0), (x0 - 0.3, -0.4, 0.42)
+    if tipo == "americano":
+        postes_americano((x0 + 0.4, 6.2, 0))
+    else:
+        porteria((x0, 4.6, 0))
+    p = P.Personaje("pateador", sale, 2.3, **P.prota())
+    o, fo = balon(deporte, pelota, 0.42)
+    contacto = P.patear(p, f0, fps, sale, (pelota[0], pelota[1], 0), 0.0)
+    P.parado(p, contacto + int(0.8 * fps), frames, fps, animo=1.0, mira=0.0)
+    if tipo == "americano":   # gol de campo: el balón espera parado, sube girando de punta a punta y pasa los postes
+        o.rotation_mode = "YXZ"
+        parado = (0.0, math.radians(82), 0.0)
+        o.rotation_euler = parado
+        o.keyframe_insert("rotation_euler", frame=1)
+        pasa = tiro(o, fo, pelota, (x0 + 0.7, 6.2, 5.0), contacto, T.VUELO_GOL_CAMPO, fps, rebote=0.5, giro0=parado)
+        return [(contacto, (0, 0, 0)), (pasa, (0.3, 0.8, 1.4)), (pasa + int(1.0 * fps), (0, 0, 0.4))]
+    gol = tiro(o, fo, pelota, (x0 + 1.5, 4.4, 1.9), contacto, T.VUELO_GOL, fps, rebote=0.6)
+    return [(contacto, (0, 0, 0)), (gol, (0.5, 0.6, 0.0)), (gol + int(1.0 * fps), (0, 0, 0))]
 
 
-def accion(v: dict, deporte: str, frames: int, fps: int):
+METALES = [((1.0, 0.62, 0.1), "oro"), ((0.78, 0.8, 0.84), "plata"), ((0.72, 0.38, 0.14), "bronce")]
+
+
+def medalla_al_cuello(p, lugar: int, f0: int, fps: int) -> None:
+    """Medalla con su listón, colgada del pecho del personaje (se mueve con él). Aparece en el cuadro f0."""
+    s = p.s
+    color, nombre = METALES[lugar]
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.105 * s, depth=0.03 * s, vertices=40, rotation=(math.radians(90), 0, 0))
+    m = bpy.context.object
+    m.data.materials.append(material(f"medalla_{nombre}", color, 0.42, 0.85))
+    m.parent = p.torso
+    m.location = (0, -0.195 * s, 0.27 * s)
+    aparecer(m, f0, fps, giro=False)
+    liston = material("liston", (0.75, 0.04, 0.04), 0.6)
+    for sx in (1, -1):
+        a, b = Vector((sx * 0.09 * s, -0.135 * s, 0.53 * s)), Vector((0, -0.185 * s, 0.33 * s))
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        c = bpy.context.object
+        c.data.materials.append(liston)
+        c.parent = p.torso
+        c.location = (a + b) / 2
+        c.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
+        c.scale = (0.035 * s, 0.012 * s, (b - a).length)
+        aparecer(c, f0, fps, giro=False)
+
+
+def _orillas(p, animo: float = 0.0) -> list:
+    """Las orillas de un personaje que se queda de pie (de los pies a la cabeza, o hasta las manos en lo más alto
+    del brinco si festeja). Se le pasan a la cámara como puntos que debe ver, para que no corte a nadie."""
+    medio = (0.52 if animo else 0.34) * p.s
+    salto = T.G * (0.455 ** 2) * min(animo, 1.0) / 8 if animo else 0.0
+    arriba = p.base.z + (2.06 * p.s + salto if animo else 1.78 * p.s)
+    return [(p.base.x + sx * medio, p.base.y, z) for sx in (-1, 1) for z in (p.base.z, arriba)]
+
+
+def podio(frames: int, fps: int) -> dict:
+    """Premiación: tres atletas en el podio; las medallas llegan de bronce a oro y el campeón festeja."""
     import sports.personaje3d as P
+    blanco = material("podio", (0.9, 0.9, 0.93), 0.5)
+    frente = material("podio_frente", TURQ, 0.5)
+    puntos = []
+    for lugar, (x, h) in enumerate(((0.0, 1.5), (-2.05, 1.0), (2.05, 0.65))):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.6, h / 2))
+        c = bpy.context.object; c.scale = (2.0, 1.7, h); c.data.materials.append(blanco)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, -0.26, h / 2))
+        fr = bpy.context.object; fr.scale = (1.7, 0.04, max(0.2, h - 0.3)); fr.data.materials.append(frente)
+        p = P.Personaje(f"podio{lugar}", (x, 0.5, h), 2.0, **(P.otro(lugar) if lugar else P.prota()))
+        P.parado(p, 1, frames, fps, mira=0.0, animo=(0.75, 0.0, 0.0)[lugar])
+        medalla_al_cuello(p, lugar, int((0.9, 0.5, 0.15)[lugar] * fps), fps)
+        puntos += _orillas(p, (0.75, 0.0, 0.0)[lugar])
+    return {"ancho": 2.9, "mira_z": 3.3, "puntos": puntos}
+
+
+def bandera_hoyo(pos) -> None:
+    """La bandera del hoyo de golf, con su hoyo en el pasto."""
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=3.4, location=(pos[0], pos[1], 1.7), vertices=12)
+    bpy.context.object.name = "asta_hoyo"
+    bpy.context.object.data.materials.append(material("asta", (0.95, 0.95, 0.95), 0.4))
+    bpy.ops.mesh.primitive_cone_add(radius1=0.5, radius2=0.0, depth=1.1, vertices=3, location=(pos[0] + 0.55, pos[1], 3.0),
+                                    rotation=(0, math.radians(90), 0))
+    t = bpy.context.object; t.scale = (1, 0.1, 1); t.data.materials.append(material("tela_hoyo", RED, 0.6))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.34, depth=0.02, location=(pos[0], pos[1], 0.012), vertices=32)
+    bpy.context.object.data.materials.append(material("hoyo", (0.01, 0.01, 0.01), 0.9))
+
+
+def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
+    """Arma la escena. Regresa {"ancho": medio ancho que debe ver la cámara, "foco": puntos que sigue,
+    "travelling": si el mundo se mueve}."""
+    import sports.personaje3d as P
+    global SUBE_TEXTO, FONDO_TEXTO
     tipo = v.get("tipo", "icono")
+    obj = v.get("objeto") or v.get("icono") or "balon"
     ancho_dep = ANCHO_DEPORTE.get(deporte, ANCHO_DEPORTE.get(BALON.get(deporte, ""), 3.0))
+    # básquet, voleibol y americano juegan arriba (el aro, la red, los postes): los textos suben para dejarles el centro
+    con_aro = (BALON.get(deporte) in ("basquet", "voleibol", "americano") and tipo in ("numero", "marcador", "icono")
+               and obj not in ("trofeo", "medalla"))
+    # En vertical los textos suben por encima del tablero. En horizontal sobra ancho y falta alto: los textos van
+    # a un lado de la canasta (o a los dos, en el marcador) y así la cámara puede quedarse cerca del jugador.
+    lateral = con_aro and not VERTICAL
+    SUBE_TEXTO, FONDO_TEXTO = (2.5 if BALON.get(deporte) == "voleibol" else 1.8, 2.0) if con_aro and VERTICAL else (0.0, 0.6)
+    nado = deporte == "natacion" and T.es_travelling(v, deporte)
+    if nado and VERTICAL:   # los nadadores van acostados: las cifras bajan para quedar cerca de ellos
+        SUBE_TEXTO, FONDO_TEXTO = -1.3, 0.6
+    a_un_lado = lateral and (tipo == "numero" or (tipo == "icono" and bool(v.get("texto"))))
+    x_jugada, x_texto = (-2.0, 3.9) if a_un_lado else (0.0, 0.0)
+
+    def jugada() -> dict:
+        if T.es_travelling(v, deporte):
+            travelling(deporte if deporte in T.TRAVELLING else "atletismo", frames, fps, meta=T.con_meta(v, deporte))
+            if nado:   # plano medio de la protagonista: más cerca, y con la mirada baja para que no quede al fondo
+                # y de las rodillas a la punta de los dedos siempre dentro del cuadro (acostada ocupa más ancho
+                # que un corredor; con el cuerpo entero la cámara tendría que alejarse y se perdería la brazada)
+                y0, z0 = CARRILES[0], T.Z_NADO
+                return {"ancho": 2.7, "travelling": True, "mira_z": 2.3 if VERTICAL else None, "mira_fija": VERTICAL,
+                        "puntos": [(-1.6, y0, z0), (2.6, y0, z0)] if VERTICAL else None}
+            return {"ancho": 3.2, "travelling": True}
+        domina, pelota, bota = T.dominadas(v, deporte), T.pelota_en_mano(v, deporte), T.bote(v, deporte)
+        r = {"ancho": ancho_dep,
+             "foco": accion_deporte(deporte, frames, fps, x0=x_jugada,
+                                    variante="dominadas" if domina else "pelota" if pelota else "bote" if bota else "")}
+        if domina or bota:   # plano medio: el jugador y el balón llenan el cuadro (no hay nada más que ver)
+            r.update(ancho=1.7, mira_z=2.0, mira_fija=True, toma=4)   # siempre la toma cerrada
+        if pelota:   # de la cintura para arriba: la pelota y la cara llenan el cuadro
+            r.update(ancho=1.3, mira_z=3.35, mira_fija=True, toma=4, cerca=4.5,
+                     puntos=[(x_jugada - 0.95, 0.0, 2.2), (x_jugada + 1.0, 0.0, 2.2), (x_jugada - 0.2, 0.0, 4.55)])
+        if BALON.get(deporte) == "tenis":     # los dos jugadores completos: el de cerca hasta los pies y el rival
+            r["puntos"] = [(x_jugada - 2.1, Y_RED_TENIS - 4.1, 0.0), (x_jugada + 0.4, Y_RED_TENIS - 4.1, 0.0),
+                           (x_jugada - 1.1, Y_RED_TENIS - 3.6, 4.3), (x_jugada + 2.9, Y_RED_TENIS + 3.5, 4.4)]
+            r["sin_paneo"] = True              # de lado, los dos jugadores obligarían a alejar mucho la cámara
+        if BALON.get(deporte) == "voleibol":  # desde el lado del rematador: del otro, la red lo tapa
+            r["banda"] = -1
+        if BALON.get(deporte) == "basquet" and not bota:   # el tablero completo siempre en cuadro
+            r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
+            if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
+                r["puntos"] += [(x_jugada - 1.6, -1.6, 0.0), (x_jugada + 0.2, -1.6, 0.0)]
+        return r
+
     if tipo == "numero":
-        _numero_con_unidad(str(v.get("valor", "")), str(v.get("unidad") or ""), (0, 0.6, 8.8), 3.4, fps)
+        num, uni = _numero_con_unidad(str(v.get("valor", "")), str(v.get("unidad") or ""), (x_texto, 0.6, 8.8), 3.4, fps,
+                                      maximo=5.6 if a_un_lado else 4.0 if nado and VERTICAL else None)
         if v.get("etiqueta"):
-            _texto_pop(v["etiqueta"], (0, 0.6, 6.3), 1.9, WHITE, int(0.6 * fps), fps, "etiqueta")
-        accion_deporte(deporte, frames, fps)
-        return ancho_dep
-    elif tipo == "marcador":
+            et = _texto_pop(v["etiqueta"], (x_texto, 0.6, 6.3), 1.9, WHITE, int(0.6 * fps), fps, "etiqueta")
+            if a_un_lado:   # al lado de la canasta no hay nadie debajo: la etiqueta baja lo justo para no tocar el número
+                et.location.z = min(et.location.z, min(_caja(o)[2] for o in (num, uni) if o) - 0.45 - et["caja"][3])
+            else:           # debajo van los atletas: suben el número y su unidad hasta dejarle aire a la etiqueta
+                arriba = [o for o in (num, uni) if o]
+                falta = _caja(et)[3] + 0.3 - min(_caja(o)[2] for o in arriba)
+                for o in arriba:
+                    o.location.z += max(0.0, falta)
+        return jugada()
+    if tipo == "marcador":
         a, b = str(v.get("local", "")), str(v.get("visitante", ""))
         ga, gb = str(v.get("goles_local", "")), str(v.get("goles_visitante", ""))
         for k, (eq, gol) in enumerate(((a, ga), (b, gb))):
-            x = -2.6 if k == 0 else 2.6
+            x = (-1 if k == 0 else 1) * (4.4 if lateral else 2.15)
             _texto_pop(gol, (x, 2.5, 8.6), 3.0, YELLOW, int(0.2 * fps) + k * 5, fps, f"gol{k}")
             if eq:
                 _texto_pop(eq, (x, 2.5, 10.7), 1.9, WHITE, int(0.4 * fps) + k * 5, fps, f"eq{k}")
         if v.get("extra"):
-            _texto_pop(v["extra"], (0, 2.5, 5.9), 1.8, TURQ, int(0.6 * fps), fps, "extra")
-        accion_deporte(deporte, frames, fps)
-        return max(ancho_dep, 3.7)
-    elif tipo == "comparacion":
-        its = (v.get("items") or [{}, {}]) + [{}, {}]
-        va, vb = its[0], its[1]
-        na, nb = _num(va.get("valor", 5)), _num(vb.get("valor", 3))
-        personas = na == int(na) and nb == int(nb) and 0 < na <= 12 and 0 < nb <= 12
-        mx = max(na, nb, 1)
-        filas = max(math.ceil(na / 3), math.ceil(nb / 3)) if personas else 0
-        escalon = material("escalon", (0.85, 0.85, 0.9), 0.5)
-        for k, (it, n, col) in enumerate(((va, na, TURQ), (vb, nb, YELLOW))):
-            x = (-1.85 if k == 0 else 1.85) if personas else (-2.0 if k == 0 else 2.0)
-            if personas:  # equipos de verdad: llegan corriendo y se acomodan en gradas, una fila más alta que otra
+            _texto_pop(v["extra"], (0, 2.5, 11.4), 1.5, TURQ, int(0.6 * fps), fps, "extra")
+        r = jugada()
+        r["ancho"] = max(r["ancho"], 3.2)
+        return r
+    if tipo == "comparacion":
+        its = [it for it in (v.get("items") or []) if it][:3]
+        its += [{}] * (2 - len(its))
+        nums = [_num(it.get("valor", d)) for it, d in zip(its, (5, 3, 1))]
+        tres = len(its) == 3
+        personas = not tres and all(n == int(n) and 0 < n <= 12 for n in nums)
+        mx = max(*nums, 1)
+        # Quién festeja lo dice el guion ("gana": "mayor" o "menor"): no siempre gana el número más grande
+        # (en un récord de tiempo gana el menor, y a veces solo se comparan dos cantidades). Sin eso, nadie.
+        mejor = {"mayor": max(nums), "menor": min(nums)}.get(v.get("gana"))
+        paso = 2.3 if tres else (3.7 if personas else 3.5)        # de un grupo al siguiente
+        cabe_txt = paso - (0.4 if tres else 0.6)                   # ancho máximo de cada texto: que no choquen
+        puntos = []
+
+        def texto(txt, z, tam, color, f0, nombre, x):
+            t = _texto_pop(txt, (x, 0.6, _z(z)), tam, color, f0, fps, nombre)
+            if t.dimensions.x > cabe_txt:
+                tam *= cabe_txt / t.dimensions.x
+                bpy.data.objects.remove(t, do_unlink=True)
+                t = _texto_pop(txt, (x, 0.6, _z(z)), tam, color, f0, fps, nombre)
+            return t
+
+        # quien gana va de verde, el color de la protagonista en el resto del video (el podio, la pregunta)
+        tono = [0, 1, 2]
+        if mejor is not None and nums.count(mejor) == 1:
+            g = nums.index(mejor)
+            tono[0], tono[g] = tono[g], tono[0]
+        for k, (it, n) in enumerate(zip(its, nums)):
+            col = (TURQ, YELLOW, ORANGE)[tono[k]]
+            suyos = len(puntos)
+            festeja = mejor is not None and n == mejor and nums.count(n) == 1
+            escalon = material(f"escalon{k}", tuple(0.22 * c + 0.03 for c in col), 0.6)
+            sg = -1 if k == 0 else 1
+            x = (k - (len(its) - 1) / 2) * paso
+            if personas:
+                # equipos de verdad: cada quien llega corriendo desde su lado, frena y se acomoda en su grada.
+                # Las gradas son largas (salen del cuadro) para que nadie suba por el aire ni atraviese nada.
                 for fila in range(1, math.ceil(n / 3)):
-                    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.6 + fila * 1.0, fila * 0.3))
-                    e = bpy.context.object; e.scale = (3.1, 1.0, fila * 0.6)
+                    x_in, x_out = x - sg * 1.55, sg * 16.0
+                    bpy.ops.mesh.primitive_cube_add(size=1, location=((x_in + x_out) / 2, 0.6 + fila * 1.0, fila * 0.3))
+                    e = bpy.context.object; e.scale = (abs(x_out - x_in), 1.0, fila * 0.6)
                     e.data.materials.append(escalon)
                 for i in range(int(n)):
                     fila, colu = divmod(i, 3)
                     destino = (x + (colu - 1) * 0.95, 0.6 + fila * 1.0, fila * 0.6)
-                    p = P.Personaje(f"eq{k}_{i}", (x * 3, 9, 0), 1.6, equipo=k, seed=i + 10 * k)
-                    fi = 1 + i * int(0.12 * fps)
-                    P.correr(p, 1, fi + int(0.7 * fps), fps, (x * 2.2, 8, 0), destino)
-                    P.parado(p, fi + int(0.7 * fps) + 1, frames, fps, mira=0.0, animo=0.6 if k == 0 else 0.0)
-                    if fi > 1:
-                        for f in range(1, fi):
-                            p.pose(f, pos=Vector((x * 2.2, 9, p.alto_cadera)))
+                    orden = fila * 3 + ((2 - colu) if k == 0 else colu)   # primero los que van más al centro
+                    fi = 1 + orden * max(1, int(0.09 * fps))
+                    ff = fi + int(1.1 * fps)
+                    salida = (sg * 11.0, destino[1], destino[2])
+                    p = P.Personaje(f"eq{k}_{i}", salida, 1.6, equipo=tono[k], seed=i + 10 * k, mira=-sg * math.pi / 2)
+                    for f in range(1, fi):
+                        p.pose(f, pos=Vector((salida[0], salida[1], salida[2] + p.alto_cadera)), mira=-sg * math.pi / 2)
+                    P.correr(p, fi, ff, fps, salida, destino, frenar=True, fase=i * 1.3)
+                    P.parado(p, ff + 1, frames, fps, mira=0.0, animo=0.6 if festeja else 0.0)
+                    puntos += _orillas(p, 0.6 if festeja else 0.0)
             else:  # columnas que crecen desde el piso
-                h = 1 + 6 * n / mx
+                lado = 1.2 if tres else 1.4
                 bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 1.0, 0))
                 c = bpy.context.object
                 c.data.materials.append(material(f"col{k}", col, 0.35))
                 h = 0.8 + 4.2 * n / mx
                 for f, z in ((1, 0.01), (int(1.0 * fps) + k * 6, h * 1.05), (int(1.25 * fps) + k * 6, h)):
-                    c.scale = (1.5, 1.5, z); c.location.z = z / 2
+                    c.scale = (lado, lado, z); c.location.z = z / 2
                     c.keyframe_insert("scale", frame=f); c.keyframe_insert("location", frame=f)
-                p = P.Personaje(f"ve{k}", (x + (-1.25 if k == 0 else 1.25), -0.6, 0), 1.8, equipo=k, seed=k)
-                P.parado(p, 1, frames, fps, mira=0.0, animo=0.8 if n >= mx else 0.0)
-            arriba = (filas * 0.6 + 2.2) if personas else (0.8 + 4.2 * n / mx)
-            zv = max(arriba + 2.9, 8.2)
-            _texto_pop(_fmt(it.get("valor", "")), (x, 0.6, zv), 2.8, col, int(0.9 * fps) + k * 6, fps, f"v{k}")
-            if it.get("etiqueta"):
-                _texto_pop(it["etiqueta"], (x, 0.6, zv - 2.3), 1.8, WHITE, int(1.1 * fps) + k * 6, fps, f"l{k}")
-        return 3.4 if personas else 3.0
-    elif tipo == "linea_tiempo":
+                # al frente de su columna (con dos, un poco hacia el centro para que la columna se vea completa)
+                # el protagonista es quien gana (o, si nadie gana, quien presenta la primera cifra)
+                es_prota = festeja if (mejor is not None and nums.count(mejor) == 1) else k == 0
+                p = P.Personaje(f"ve{k}", (x if tres else sg * 1.05, -1.3, 0), 1.5 if tres else 1.8,
+                                **(P.prota() if es_prota else P.otro(k + 1)))
+                P.parado(p, 1, frames, fps, mira=0.0, animo=0.8 if festeja else 0.0)
+                puntos += _orillas(p, 0.8 if festeja else 0.0)
+            # textos encima de su grupo (o de su columna): primero la etiqueta y arriba el valor
+            # (si la columna es más baja que su personaje, por encima de él: nadie tapa su etiqueta)
+            tope = max(z for _, _, z in puntos[suyos:])
+            arriba = (math.ceil(n / 3) - 1) * 0.6 + 1.6 * 1.8 + 0.9 if personas else max(0.8 + 4.2 * n / mx, tope + 0.1)
+            z_et = arriba + 0.75
+            valor = _fmt(it.get("valor", "")) + (f" {v['unidad']}" if v.get("unidad") else "")
+            etiqueta = str(it.get("etiqueta") or "").strip()
+            if etiqueta in (valor, _fmt(it.get("valor", "")), str(it.get("valor", "")).strip()):
+                etiqueta = ""                                  # la etiqueta repetía el número: se muestra una sola vez
+            z_val = z_et + (1.75 if etiqueta else 0.4)
+            texto(valor, z_val, 2.8, col, int(0.9 * fps) + k * 6, f"v{k}", x)
+            if etiqueta:
+                texto(etiqueta, z_et, 1.7, WHITE, int(1.1 * fps) + k * 6, f"l{k}", x)
+        return {"ancho": 3.4 if personas else 3.0, "puntos": puntos}
+    if tipo == "linea_tiempo":
         anios = [str(y) for y in v.get("anios", [])] or [""]
         n = len(anios)
-        paso = 2.3 if VERTICAL else 2.8
+        paso = T.PASO_LINEA[0 if VERTICAL else 1]
         xs = [(i - (n - 1) / 2) * paso for i in range(n)]
-        p = P.Personaje("viajero", (xs[0] - 4, -1.0, 0), 2.0, equipo=1, seed=2)
-        P.correr(p, 1, frames, fps, (xs[0] - 4.5, -1.2, 0), (xs[-1] + 2.5, -1.2, 0), cadencia=2.2)
+        xa, xb = T.recorrido_linea(n, paso)
+        llega = max(2, int(T.LLEGA_LINEA * frames))
+        p = P.Personaje("viajero", (xa, -1.2, 0), 2.0, **P.prota())
+        P.correr(p, 1, llega, fps, (xa, -1.2, 0), (xb, -1.2, 0), frenar=True)
+        P.parado(p, llega + 1, frames, fps, mira=0.0, animo=0.5)   # se queda en cuadro, presentando el último año
+        puntos = _orillas(p, 0.5)
         for i, (x, yr) in enumerate(zip(xs, anios)):
-            llega = int((x - (xs[0] - 4.5)) / ((xs[-1] + 2.5) - (xs[0] - 4.5)) * frames)
+            llega = int(T.k_pilar(i, n, paso) * frames)
             bpy.ops.mesh.primitive_cylinder_add(radius=0.55, depth=1, location=(x, 1.3, 0))
             c = bpy.context.object
             c.data.materials.append(material(f"pil{i}", [TURQ, YELLOW, ORANGE][i % 3], 0.35))
-            h = 2.2 + i * 0.9
+            h = 2.4 + i * 1.2
             for f, z in ((1, 0.01), (max(2, llega - 8), 0.01), (llega + 4, h * 1.08), (llega + 10, h)):
                 c.scale = (1, 1, z); c.location.z = z / 2
                 c.keyframe_insert("scale", frame=f); c.keyframe_insert("location", frame=f)
-            _texto_pop(yr, (x, 1.3, h + 1.8 + 0.8 * (i % 2)), 1.7, YELLOW if i == n - 1 else WHITE, max(1, llega), fps, f"y{i}")
-        return (n - 1) / 2 * paso + 1.3
-    elif tipo == "cierre":
+            # el año va por encima de la cabeza del caminante (pasa por delante de cada pilar): nunca lo tapa
+            z_anio = max(h + 1.8, 5.4) + 0.8 * (i % 2)
+            _texto_pop(yr, (x, 1.3, z_anio), 1.7, YELLOW if i == n - 1 else WHITE, max(1, llega), fps, f"y{i}")
+        return {"ancho": (n - 1) / 2 * paso + 1.3, "puntos": puntos}
+    if tipo == "cierre":
+        puntos = []
         for i, x in enumerate((-2.1, 0, 2.1)):
-            p = P.Personaje(f"fest{i}", (x, 0.5, 0), 2.1, equipo=i, seed=20 + i)
-            P.parado(p, 1, frames, fps, mira=0.0, animo=1.0)
+            p = P.Personaje(f"fest{i}", (x, 0.5, 0), 2.1, **(P.prota() if i == 1 else P.otro(i + 1)))   # al centro, el protagonista
+            P.parado(p, 1 + i * 4, frames, fps, mira=0.0, animo=1.0)   # no brincan todos al mismo tiempo
+            puntos += _orillas(p, 1.0)
         _texto_pop("ENTY SPORTS", (0, 0.6, 7.6), 1.9, YELLOW, int(0.3 * fps), fps, "marca")
-        return 3.0
-    else:  # icono / pregunta
-        obj = v.get("objeto") or v.get("icono") or "balon"
-        if tipo == "pregunta":
-            p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, equipo=0, seed=1)
-            P.pensar(p, 1, frames, fps)
-            _texto_pop("?", (1.5, 1.0, 5.6), 4.2, YELLOW, int(0.3 * fps), fps, "pregunta")
-            o, fo = balon(deporte, (1.0, -1.5, 0.45), 0.45)
-        elif obj == "trofeo":
-            p = P.Personaje("campeon", (0, 0, 0), 2.4, equipo=1, seed=9)
-            P.parado(p, 1, frames, fps, mira=0.0, animo=0.8)
-            o = trofeo((0, 0, 0), 0.55)
-            _pegar_a_mano(o, p, 1, frames, "r", (0.25, 0, 0.2))
-            for i, x in enumerate((-2.2, 2.2)):
-                q = P.Personaje(f"apl{i}", (x, 1.5, 0), 1.9, equipo=1, seed=30 + i)
-                P.parado(q, 1, frames, fps, mira=0.0, animo=0.6)
-        elif obj == "bandera_meta" or deporte == "atletismo":
-            accion_deporte("atletismo", frames, fps)
-            meta = material("meta", (0.95, 0.95, 0.95), 0.6)
-            for x in (-3.7, 3.7):
-                bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=5.5, location=(x, -2.0, 2.75))
-                bpy.context.object.data.materials.append(meta)
-            bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -2.0, 5.3))
-            ban = bpy.context.object; ban.scale = (7.4, 0.1, 0.7)
-            ban.data.materials.append(material("cuadros", (0.05, 0.05, 0.05), 0.6, imagen=_cuadros()))
-        else:
-            accion_deporte(deporte, frames, fps)
-        if v.get("texto"):
-            _texto_pop(v["texto"], (0, 0.6, 8.0), 2.6, YELLOW, int(0.4 * fps), fps, "texto")
-        if tipo == "pregunta":
-            return 2.6
-        if obj == "trofeo":
-            return 2.8
-        if obj == "bandera_meta" or deporte == "atletismo":
-            return 3.4
-        return ancho_dep
+        return {"ancho": 3.0, "puntos": puntos}
+    # icono / pregunta
+    if tipo == "pregunta":
+        p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, **P.prota())
+        P.pensar(p, 1, frames, fps)
+        _texto_pop("?", (1.5, 1.0, 5.6), 4.2, YELLOW, int(0.3 * fps), fps, "pregunta")
+        if not T.es_travelling({"tipo": "icono"}, deporte):
+            rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
+            balon(deporte, (1.0, -1.5, rb), rb)
+        r = {"ancho": 2.6}
+    elif T.presenta(v, deporte):
+        # el protagonista enseña el balón de cerca, con las dos manos, y al final lo ofrece a la cámara
+        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
+        sitio = (0.0, -0.2)
+        p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
+        ruta = P.presentar(p, 1, frames, fps, sitio, rb, mira=0.0)
+        o, _ = balon(deporte, tuple(ruta[1][0]), rb)
+        o.rotation_mode = "XYZ"
+        for f in range(1, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        r = {"ancho": 1.3, "mira_z": 3.4, "mira_fija": True, "toma": 4, "cerca": 4.5,
+             "puntos": [(-1.1, -0.2, 2.0), (1.1, -0.2, 2.0), (0.0, -0.2, 4.9)]}
+    elif obj == "trofeo":
+        p = P.Personaje("campeon", (0, 0, 0), 2.4, **P.prota())
+        P.parado(p, 1, frames, fps, mira=0.0, animo=0.8)
+        o = trofeo((0, 0, 0), 0.55)
+        _pegar_a_mano(o, p, 1, frames, "r", (0.25, 0, 0.2))
+        puntos = _orillas(p, 0.8)
+        puntos.append((0.25, 0.0, max(z for _, _, z in puntos) + 1.5))   # la copa, en lo más alto del brinco
+        for i, x in enumerate((-2.2, 2.2)):
+            q = P.Personaje(f"apl{i}", (x, 1.5, 0), 1.9, **P.otro(i + 1))
+            P.parado(q, 1 + 5 * (i + 1), frames, fps, mira=0.0, animo=0.6)
+            puntos += _orillas(q, 0.6)
+        r = {"ancho": 2.8, "puntos": puntos}
+    elif obj == "medalla":
+        r = podio(frames, fps)
+    else:
+        r = jugada()
+    if v.get("texto"):
+        _texto_pop(v["texto"], (x_texto, 0.6, 8.0), 2.6, YELLOW, int(0.4 * fps), fps, "texto")
+    return r
 
 
 ANCHO_DEPORTE = {'atletismo': 3.3, 'natacion': 3.3, 'ciclismo': 2.8, 'basquet': 2.2, 'tenis': 2.2, 'beisbol': 2.2, 'golf': 2.2}
 
 
-def _numero_con_unidad(valor: str, unidad: str, pos, tam, fps):
-    """El número grande y su unidad al lado (a 60% del tamaño), centrados juntos."""
-    MAX = 4.6 if VERTICAL else 9.0  # ancho que cabe en el cuadro
-    num = _texto_pop(valor, pos, tam, YELLOW, int(0.2 * fps), fps, "numero")
-    if num.dimensions.x > MAX:  # número muy largo: más chico para que no se corte
-        tam *= MAX / num.dimensions.x
-        bpy.data.objects.remove(num, do_unlink=True)
-        num = _texto_pop(valor, pos, tam, YELLOW, int(0.2 * fps), fps, "numero")
-    if not unidad:
-        return
-    uni = _texto_pop(unidad, pos, tam * 0.6, TURQ, int(0.45 * fps), fps, "unidad")
-    wn, wu, sep = num.dimensions.x, uni.dimensions.x, tam * 0.18
-    total = wn + sep + wu
-    if total > MAX:  # no cabe al lado: todo un poco más chico, pero siempre juntos
-        k = MAX / total
+def _numero_con_unidad(valor: str, unidad: str, pos, tam, fps, maximo: float | None = None):
+    """El número grande y su unidad al lado (a 60% del tamaño), centrados juntos. Regresa (número, unidad).
+    El dato es lo más importante de la escena: si es corto ("14 h") crece hasta llenar buena parte del ancho,
+    y si es largo ("42.195 km") se achica lo justo para caber."""
+    MAX = maximo or (4.6 if VERTICAL else 9.0)   # ancho que cabe en el cuadro
+    MIN = min(MAX, 3.3 if VERTICAL else 4.2)     # ancho que debe llenar por lo menos
+
+    def crear(t):
+        num = _texto_pop(valor, pos, t, YELLOW, int(0.2 * fps), fps, "numero")
+        uni = _texto_pop(unidad, pos, t * 0.6, TURQ, int(0.45 * fps), fps, "unidad") if unidad else None
+        return num, uni, num.dimensions.x + ((t * 0.18 + uni.dimensions.x) if uni else 0.0)
+
+    num, uni, total = crear(tam)
+    k = MAX / total if total > MAX else min(MIN / total, 1.45) if total < MIN else 1.0
+    if abs(k - 1.0) > 0.02:
         for o in (num, uni):
-            bpy.data.objects.remove(o, do_unlink=True)
+            if o:
+                bpy.data.objects.remove(o, do_unlink=True)
         tam *= k
-        num = _texto_pop(valor, pos, tam, YELLOW, int(0.2 * fps), fps, "numero")
-        uni = _texto_pop(unidad, pos, tam * 0.6, TURQ, int(0.45 * fps), fps, "unidad")
-        wn, wu, sep = num.dimensions.x, uni.dimensions.x, tam * 0.18
-        total = wn + sep + wu
-    num.location.x = pos[0] - total / 2 + wn / 2
-    uni.location.x = pos[0] + total / 2 - wu / 2
-    uni.location.z = num.location.z - tam * 0.2  # alineada con la base del número
+        num, uni, total = crear(tam)
+    if uni:
+        num.location.x = pos[0] - total / 2 + num.dimensions.x / 2
+        uni.location.x = pos[0] + total / 2 - uni.dimensions.x / 2
+        uni.location.z = num.location.z - tam * 0.2  # alineada con la base del número
+    return num, uni
 
 
 def _cuadros() -> Path:
@@ -785,6 +1694,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     sc.cycles.samples = muestras
     sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 3
+    sc.cycles.transparent_max_bounces = 16   # la espuma del nado son varias capas transparentes encimadas
     sc.render.use_motion_blur = os.getenv("ENTY3D_MBLUR", "1") == "1"
     sc.render.motion_blur_shutter = 0.5
     sc.cycles.diffuse_bounces = sc.cycles.glossy_bounces = 2
@@ -808,9 +1718,24 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     ESCALA_Z = 0.62
     global VERTICAL
     VERTICAL = vertical
-    cam = escenario(deporte, campo_png, vertical, idx)
-    ancho = accion(v, deporte, frames, fps)
-    movimiento_camara(cam, frames, idx, ancho or 3.0)
+    viaje = T.es_travelling(v, deporte)
+    dep_viaje = deporte if deporte in T.TRAVELLING else "atletismo"
+    avance = T.VEL_REAL[dep_viaje] * ESCALA_ATLETA[dep_viaje] * segundos if viaje else None
+    cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance,
+                    noche=v.get("tipo") == "cierre")
+    import sports.personaje3d as P
+    P.vestir(dep_viaje if viaje else deporte)    # calzado, medias y traje del deporte; y quién es el protagonista
+    r = accion(v, deporte, frames, fps)
+    if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
+        bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
+    if deporte == "tenis" and v.get("tipo") in ("pregunta", "cierre"):
+        red_tenis()                         # la red también está al fondo cuando nadie juega
+    toma = r.get("toma")
+    if toma is None and r.get("sin_paneo"):
+        toma = (0, 1, 2, 4, 4)[idx % 5]     # en vez del paneo lateral, otra toma cerrada (por el lado contrario)
+    movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
+                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), toma, r.get("cerca"),
+                      r.get("banda"))
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)

@@ -337,8 +337,9 @@ def _acabado(field: Image.Image, bw: int, bh: int, oscuro: float = 0.55) -> Imag
 
 
 @lru_cache(maxsize=24)
-def _campo(deporte: str, bw: int, bh: int) -> Image.Image:
-    """La cancha de cada deporte, vista desde arriba (sin oscurecer)."""
+def _campo(deporte: str, bw: int, bh: int, piso: bool = False) -> Image.Image:
+    """La cancha de cada deporte, vista desde arriba (sin oscurecer). Con `piso` es el suelo de una escena 3D:
+    no lleva nada que deba estar de pie (la bandera del golf se pone aparte, en 3D)."""
     field = Image.new("RGB", (bw, bh), C.NAVY)
     d = ImageDraw.Draw(field)
     white = (235, 240, 245)
@@ -379,6 +380,9 @@ def _campo(deporte: str, bw: int, bh: int) -> Image.Image:
                 d.ellipse((x - 16, y, x + 16, y + 50), fill=(255, 210, 60) if (y // 70) % 4 else (230, 60, 60))
             d.rectangle((x - bw / 16 - 12, 200, x - bw / 16 + 12, bh - 200), fill=(20, 60, 110))
     elif deporte == "tenis":
+        if piso:   # en 3D la red va más al fondo que el centro (el protagonista juega de este lado): la línea
+            from .tiempos import Y_RED_TENIS   # de la red y las de saque se pintan donde va la red (30 unidades = bw)
+            cy -= Y_RED_TENIS * bw / 30
         d.rectangle((0, 0, bw, bh), fill=(40, 120, 90))
         d.rectangle((150, 120, bw - 150, bh - 120), fill=(40, 90, 170), outline=white, width=lw)
         d.line((260, 120, 260, bh - 120), fill=white, width=lw)
@@ -412,10 +416,13 @@ def _campo(deporte: str, bw: int, bh: int) -> Image.Image:
     elif deporte == "golf":
         field.paste(_vgrad(bw, bh, (60, 150, 80), (30, 110, 60)))
         d = ImageDraw.Draw(field)
+        if piso:   # el green con su orilla más oscura; la bandera y el hoyo van en 3D (pintados parecían una tabla tirada)
+            d.ellipse((cx - 440, cy - 320, cx + 440, cy + 320), fill=(52, 140, 74))
         d.ellipse((cx - 420, cy - 300, cx + 420, cy + 300), fill=(80, 175, 95))
-        d.ellipse((cx + 60, cy - 30, cx + 120, cy + 10), fill=(20, 30, 20))
-        d.line((cx + 90, cy - 10, cx + 90, cy - 420), fill=white, width=10)
-        d.polygon([(cx + 95, cy - 420), (cx + 300, cy - 360), (cx + 95, cy - 300)], fill=(230, 60, 60))
+        if not piso:
+            d.ellipse((cx + 60, cy - 30, cx + 120, cy + 10), fill=(20, 30, 20))
+            d.line((cx + 90, cy - 10, cx + 90, cy - 420), fill=white, width=10)
+            d.polygon([(cx + 95, cy - 420), (cx + 300, cy - 360), (cx + 95, cy - 300)], fill=(230, 60, 60))
     elif deporte == "voleibol":
         d.rectangle((0, 0, bw, bh), fill=(225, 190, 130))
         d.rectangle((140, 200, bw - 140, bh - 200), fill=(240, 140, 60), outline=white, width=lw)
@@ -673,7 +680,7 @@ def transicion(prev: Image.Image, cur: Image.Image, k: float, tipo: int) -> Imag
             frame.paste(p, (-(p.width - w) // 2, -(p.height - h) // 2))
         else:
             frame = cur.copy().convert("RGBA")
-        frame.alpha_composite(Image.new("RGBA", (w, h), (255, 255, 255, int(255 * (1 - abs(k - 0.5) * 2)))))
+        frame.alpha_composite(Image.new("RGBA", (w, h), (255, 255, 255, int(DESTELLO * (1 - abs(k - 0.5) * 2)))))
     return frame
 
 
@@ -682,6 +689,7 @@ def tipo_transicion(idx: int) -> int:
 
 
 TRANS_S = 0.28
+DESTELLO = 110           # opacidad máxima (0-255) del destello de la transición con zoom: un parpadeo, no un flashazo
 
 
 USAR_3D = os.getenv("SPORTS_3D", "0") == "1"
@@ -713,9 +721,52 @@ class Escena3D:
         return a.copy() if k < 0.25 or i + 1 >= len(self.files) else Image.blend(a, self._get(i + 1), 0.5)
 
 
+ORILLA_ALBERCA = 3.4   # hasta dónde llega el piso junto a la alberca en las escenas 3D de pie (y del mundo)
+
+
+def _orilla_alberca(bw: int, bh: int) -> Image.Image:
+    """Piso de las escenas 3D de natación donde los personajes están de pie: están en la orilla, sobre losetas,
+    y la alberca queda detrás con sus carriles alejándose. (Nadie se para sobre el agua.) El piso 3D mide 30
+    unidades de ancho y va centrado, así que aquí se dibuja a esa escala."""
+    u = bw / 30.0                                     # pixeles por unidad del mundo
+    alto = bh / u
+
+    def px(x: float) -> float:
+        return (x + 15.0) * u
+
+    def py(y: float) -> float:
+        return (alto / 2 - y) * u
+
+    im = Image.new("RGB", (bw, bh), (128, 146, 160))  # losetas
+    d = ImageDraw.Draw(im)
+    junta = (98, 116, 130)
+    x = -15.0
+    while x <= 15.0:
+        d.line((px(x), py(ORILLA_ALBERCA), px(x), bh), fill=junta, width=max(2, int(0.04 * u)))
+        x += 0.9
+    y = ORILLA_ALBERCA - 0.9
+    while y > -alto / 2:
+        d.line((0, py(y), bw, py(y)), fill=junta, width=max(2, int(0.04 * u)))
+        y -= 0.9
+    d.rectangle((0, 0, bw, py(ORILLA_ALBERCA)), fill=(30, 130, 200))                               # agua
+    for n in range(-7, 8):                                                                          # carriles
+        xc = n * 2.2
+        d.rectangle((px(xc - 0.13), 0, px(xc + 0.13), py(ORILLA_ALBERCA + 1.2)), fill=(20, 70, 125))   # línea del fondo
+        d.rectangle((px(xc - 0.45), py(ORILLA_ALBERCA + 1.2), px(xc + 0.45), py(ORILLA_ALBERCA + 0.95)), fill=(20, 70, 125))
+        xr, k, y = xc + 1.1, 0, ORILLA_ALBERCA + 0.25                                               # corchera
+        while y < alto / 2:
+            d.ellipse((px(xr - 0.11), py(y + 0.3), px(xr + 0.11), py(y)), fill=(230, 60, 60) if k % 4 == 0 else (255, 210, 60))
+            y += 0.36
+            k += 1
+    d.rectangle((0, py(ORILLA_ALBERCA), bw, py(ORILLA_ALBERCA - 0.4)), fill=(214, 222, 230))        # borde de la alberca
+    d.line((0, py(ORILLA_ALBERCA - 0.4), bw, py(ORILLA_ALBERCA - 0.4)), fill=junta, width=max(2, int(0.05 * u)))
+    return im
+
+
 def _campo_png(deporte: str, horizontal: bool, out: Path) -> Path:
     """Cancha al doble de resolución (suavizada) para que las líneas no se vean pixeleadas en 3D."""
-    im = _campo(deporte, 2884, 1544) if horizontal else _campo(deporte, 1220, 1920)
+    bw, bh = (2884, 1544) if horizontal else (1220, 1920)
+    im = _orilla_alberca(bw, bh) if deporte == "natacion" else _campo(deporte, bw, bh, piso=True)
     im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)).save(out)
     return out
 
@@ -804,8 +855,10 @@ def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, s
     return e if e.files else None
 
 
-def render_video(guion: dict, durs: list[float], out: Path) -> None:
+def render_video(guion: dict, durs: list[float], out: Path) -> list[bool]:
+    """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido)."""
     deporte = guion.get("deporte", "general")
+    en_3d = []
     total_frames = sum(int(round(d * C.FPS)) for d in durs)
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -822,6 +875,7 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
         frames = int(round(dur * C.FPS))
         e3d = escena_3d(sc.get("visual", {}), dep, dur, idx, carpeta_3d(guion["slug"], idx), (W, H),
                         solo_existente=os.getenv("SPORTS_3D_LOCAL", "0") != "1") if USAR_3D else None
+        en_3d.append(e3d is not None)
         last = None
         for f in range(frames):
             t = f / C.FPS
@@ -837,8 +891,10 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
             if prev_last is not None and t < TRANS_S:
                 canvas = transicion(prev_last, canvas, ease_out(t / TRANS_S), tipo_transicion(idx))
             last = canvas
-            out_f = canvas.copy()
-            particulas(out_f, t_abs + t, 18)
+            out_f = canvas
+            if e3d is None:   # las chispas son del estilo 2D; sobre una escena 3D solo ensucian la imagen
+                out_f = canvas.copy()
+                particulas(out_f, t_abs + t, 18)
             proc.stdin.write(out_f.convert("RGB").tobytes())
             done += 1
         prev_last = last
@@ -848,3 +904,4 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al armar el video")
     assert done == total_frames
+    return en_3d

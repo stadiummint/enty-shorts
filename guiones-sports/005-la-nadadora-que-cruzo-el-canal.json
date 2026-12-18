@@ -15,8 +15,8 @@
   "verificado": "2026-12-17: 6-ago-1926, Gertrude Ederle (USA, 20 años) primera mujer en cruzar el Canal de la Mancha a nado, de Cap Gris-Nez (Francia) a Kingsdown/Deal (Inglaterra); tiempo de unas 14 h y media (las fuentes dan entre 14:31 y 14:39); récord previo de Enrique Tirabocchi 16:33, lo mejoró por casi 2 h; desfile en Nueva York con unos 2 millones de personas. Guinness, History y Wikipedia.",
   "scenes": [
     {
-      "narration_es": "En mil novecientos veintiséis, una joven de veinte años se lanzó al mar para cruzar de Francia a Inglaterra.",
-      "narration_en": "In nineteen twenty-six, a twenty-year-old woman jumped into the sea to swim from France to England.",
+      "narration_es": "¿Te imaginas cruzar nadando el mar entre Francia e Inglaterra? En mil novecientos veintiséis, una joven de veinte años se lanzó a intentarlo.",
+      "narration_en": "Can you imagine swimming across the sea from France to England? In nineteen twenty-six, a twenty-year-old woman dove in to try.",
       "visual": {"tipo": "numero", "valor": "1926", "unidad": "USA"},
       "sonido": "whoosh"
     },
@@ -35,7 +35,7 @@
     {
       "narration_es": "¡Y llegó casi dos horas antes que el récord de los hombres! Fue la más rápida de todos.",
       "narration_en": "And she finished almost two hours faster than the men's record! She was the fastest of all.",
-      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "1923", "valor": "16"}, {"etiqueta": "1926", "valor": "14"}], "unidad": "h"},
+      "visual": {"tipo": "comparacion", "items": [{"etiqueta": "1923", "valor": "16"}, {"etiqueta": "1926", "valor": "14"}], "unidad": "h", "gana": "menor"},
       "sonido": "publico"
     },
     {

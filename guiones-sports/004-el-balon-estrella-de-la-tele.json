@@ -20,8 +20,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Mundial de México, mil novecientos setenta. Millones de personas lo veían en televisores en blanco y negro.",
-      "narration_en": "The nineteen seventy World Cup in Mexico. Millions of people watched it on black-and-white TVs.",
+      "narration_es": "Millones de personas vieron el Mundial de México de mil novecientos setenta en televisores en blanco y negro.",
+      "narration_en": "Millions of people watched the nineteen seventy World Cup in Mexico on black-and-white TVs.",
       "visual": {"tipo": "numero", "valor": "1970", "unidad": "MEX"},
       "sonido": "publico"
     },
@@ -46,7 +46,7 @@
     {
       "narration_es": "Desde entonces, ese balón blanco y negro se volvió el dibujo del fútbol en todo el mundo.",
       "narration_en": "Since then, that black-and-white ball became the symbol of soccer all over the world.",
-      "visual": {"tipo": "icono", "objeto": "trofeo"},
+      "visual": {"tipo": "icono", "objeto": "balon", "accion": "presentar"},
       "sonido": "publico"
     },
     {
