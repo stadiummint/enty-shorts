@@ -1,0 +1,78 @@
+{
+  "slug": "el-trofeo-que-se-hace-cada-ano",
+  "deporte": "americano",
+  "tema": "curiosidades",
+  "title_es": "El trofeo del Super Bowl es nuevo cada año 🏈",
+  "title_en": "The Super Bowl trophy is brand-new every year 🏈",
+  "miniatura": "Trofeo nuevo cada año",
+  "description_es": "El trofeo Vince Lombardi, que gana el campeón del Super Bowl, es de plata y pesa unos 3 kilos. No se pasa de un campeón a otro: los artesanos de Tiffany hacen uno nuevo cada año, y tardan unos cuatro meses.",
+  "description_en": "The Vince Lombardi Trophy, won by the Super Bowl champion, is made of silver and weighs about 7 pounds. It isn't passed from champion to champion: Tiffany's silversmiths make a new one every year, and it takes about four months.",
+  "hashtags": [
+    "FutbolAmericano",
+    "SuperBowl",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.si.com/nfl/nfl-super-bowl-trophy-shape-history-everything-to-know-about-the-lombardi-trophy",
+    "https://www.nbcnewyork.com/news/sports/super-bowl-2022/everything-you-need-to-know-about-the-vince-lombardi-trophy/"
+  ],
+  "verificado": "2026-12-18: Plata esterlina, unas siete libras (≈3 kg), hecho por Tiffany & Co. cada año desde 1967, unos cuatro meses de trabajo, el equipo ganador se lo queda (Sports Illustrated, NBC New York); balón de tamaño reglamentario en posición de patada (NBC New York). No se da la altura porque las fuentes difieren (20.75 y 21 pulgadas).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el trofeo del Super Bowl no se pasa de un campeón a otro? ¡Hacen uno nuevo cada año!",
+      "narration_en": "Did you know the Super Bowl trophy isn't handed from one champion to the next? They make a new one every year!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Se llama trofeo Vince Lombardi, en honor a un famoso entrenador, y arriba tiene un balón de tamaño real.",
+      "narration_en": "It's called the Vince Lombardi Trophy, after a famous coach, and on top it has a real-size football.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Está hecho de plata y pesa unos tres kilos. ¡Como cargar tres botellas grandes de agua!",
+      "narration_en": "It's made of silver and weighs about seven pounds. Like carrying three big bottles of water!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3",
+        "unidad": "kg"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los artesanos tardan unos cuatro meses en hacerlo a mano, pieza por pieza.",
+      "narration_en": "The silversmiths take about four months to make it by hand, piece by piece.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4",
+        "contar": true
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y el equipo que gana se lo queda para siempre. Por eso cada campeón tiene su propio trofeo en su estadio.",
+      "narration_en": "And the winning team keeps it forever. That's why every champion has its own trophy at its stadium.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Dónde pondrías tú ese trofeo? Cuéntame en los comentarios.",
+      "narration_en": "Where would you put that trophy? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

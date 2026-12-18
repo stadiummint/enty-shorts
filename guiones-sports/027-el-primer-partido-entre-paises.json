@@ -1,0 +1,82 @@
+{
+  "slug": "el-primer-partido-entre-paises",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "El primer partido de fútbol entre países terminó 0 a 0 ⚽",
+  "title_en": "The first soccer match between countries ended 0-0 ⚽",
+  "miniatura": "El primer partido: 0 a 0",
+  "description_es": "El 30 de noviembre de 1872, Escocia y Inglaterra jugaron en Glasgow el primer partido oficial entre selecciones. Unas 4,000 personas pagaron un chelín por entrar, y terminó 0-0. La portería todavía no tenía travesaño: era una cinta.",
+  "description_en": "On November 30, 1872, Scotland and England played the first official international match, in Glasgow. About 4,000 people paid a shilling to get in, and it ended 0-0. The goal didn't have a crossbar yet: it was a tape.",
+  "hashtags": [
+    "Futbol",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.thefa.com/news/2014/Nov/18/england-v-scotland-the-oldest-international",
+    "https://en.wikipedia.org/wiki/1872_Scotland_v_England_football_match"
+  ],
+  "verificado": "2026-12-18: 30 de noviembre de 1872, Hamilton Crescent (campo de críquet) en Glasgow, 0-0, unas 4,000 personas, entrada de un chelín (The FA, Wikipedia); sin travesaño, una cinta, y un tiro escocés cayó encima (The FA); Inglaterra jugó con ocho delanteros (The FA, Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes cómo terminó el primer partido de fútbol entre dos países? ¡Cero a cero!",
+      "narration_en": "Do you know how the first soccer match between two countries ended? Zero to zero!",
+      "visual": {
+        "tipo": "marcador",
+        "local": "SCO",
+        "visitante": "ENG",
+        "goles_local": "0",
+        "goles_visitante": "0",
+        "extra": "1872"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en mil ochocientos setenta y dos, en Glasgow: Escocia contra Inglaterra, en un campo de críquet.",
+      "narration_en": "It was in eighteen seventy-two, in Glasgow: Scotland against England, on a cricket field.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1872"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Inglaterra salió con ocho delanteros. ¡Casi todo el equipo quería atacar!",
+      "narration_en": "England played with eight forwards. Almost the whole team wanted to attack!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8",
+        "contar": true
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "La portería no tenía travesaño: arriba había una cinta. Al final, un tiro de Escocia cayó encima de la cinta… ¡y no contó!",
+      "narration_en": "The goal had no crossbar: there was a tape on top. Near the end, a Scottish shot landed on top of the tape… and it didn't count!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Unas cuatro mil personas vieron ese partido, el abuelo de todos los partidos entre selecciones.",
+      "narration_en": "About four thousand people watched that game, the grandfather of every match between national teams.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4000",
+        "objeto": "balon"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Cuál es tu selección favorita? Cuéntame en los comentarios.",
+      "narration_en": "What's your favorite national team? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
