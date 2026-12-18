@@ -7,7 +7,9 @@ correr, tirar a la canasta, patear, nadar, pedalear, batear, raquetazo, swing de
 from __future__ import annotations
 
 import math
+import os
 import random
+import zlib
 
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
@@ -419,7 +421,8 @@ def festejar(p: Personaje, f0: int, f1: int, fps: int, mira: float, animo: float
     con la gravedad del mundo, caída que amortigua con las rodillas y brazos que llegan un instante después del
     cuerpo. Después de uno o dos brincos ya no salta en bucle: festeja en su lugar con el peso de un pie al otro."""
     s = p.s
-    rnd = random.Random(hash((p.raiz.name, f0)) & 0xFFFF)
+    # semilla estable entre corridas (hash() de Python cambia en cada proceso y hacía que el control fallara al azar)
+    rnd = random.Random(zlib.crc32(f"{p.raiz.name}:{f0}:{os.environ.get('ENTY_SEMILLA_FESTEJO', '')}".encode()))
     estilos = ["brinco", "puno", "aplauso", "brazos"]
     if estilo is None:
         estilo = estilos[sum(map(ord, p.raiz.name)) % 4] if animo < 0.9 else rnd.choice(["brinco", "brinco", "puno"])
