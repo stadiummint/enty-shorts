@@ -119,5 +119,41 @@
     "description_es": "¿Tu peque dice gracias? Enty encuentra una concha que canta y se la regala a Tito para darle las gracias. Un cuento corto sobre la gratitud.",
     "publicar_en": "2026-12-18T21:00:00Z",
     "segundos": 32.5
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "la-estrellita-que-se-cayo",
+    "title_es": "¡Se cayó una estrella del cielo! ⭐",
+    "theme": "ayudar",
+    "setting": "la colina de noche",
+    "moral_es": "ayudar a otros a volver a casa es un gran regalo",
+    "youtube_id": "3U0piowPnrQ",
+    "description_es": "¿Qué haría tu peque si encontrara una estrella perdida? Enty y Lumi ayudan a una estrellita a volver al cielo. Un cuento tranquilo para dormir.",
+    "publicar_en": "2026-12-19T02:00:00Z",
+    "segundos": 32.2
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "el-libro-de-tito",
+    "title_es": "¡Kiki no puede quedarse quieta! 📖",
+    "theme": "escuchar",
+    "setting": "el jardín",
+    "moral_es": "escuchar con calma nos deja descubrir cosas maravillosas",
+    "youtube_id": "JH5DQADv9FM",
+    "description_es": "¿A tu peque le cuesta escuchar un cuento completo? Kiki aprende a quedarse quietecita para descubrir el final del libro de Tito. Un cuento corto sobre escuchar.",
+    "publicar_en": "2026-12-19T17:00:00Z",
+    "segundos": 35.6
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "nubi-y-los-girasoles",
+    "title_es": "Los girasoles tienen mucha sed 🌻",
+    "theme": "sentirse útil",
+    "setting": "los girasoles",
+    "moral_es": "todos tenemos algo especial para dar",
+    "youtube_id": "Ffe0-0LoCR8",
+    "description_es": "¿Tu peque sabe lo especial que es? Nubi creía que su lluvia solo molestaba, hasta que los girasoles la necesitaron. Un cuento corto sobre la autoestima.",
+    "publicar_en": "2026-12-19T21:00:00Z",
+    "segundos": 31.9
   }
 ]
