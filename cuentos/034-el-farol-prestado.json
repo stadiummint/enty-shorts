@@ -1,0 +1,217 @@
+{
+  "slug": "el-farol-prestado",
+  "theme": "cuidar lo prestado",
+  "setting": "el bosque de noche",
+  "moral_es": "lo que te prestan se cuida como un tesoro",
+  "title_es": "Lumi le presta su farol a Enty 🏮",
+  "title_en": "Lumi Lends Enty Her Lantern 🏮",
+  "description_es": "¿Tu peque cuida lo que le prestan? Lumi le presta su farol favorito a Enty para cruzar el bosque, y Enty lo cuida tanto que lo devuelve más brillante que nunca.",
+  "description_en": "Does your little one take care of borrowed things? Lumi lends Enty her favorite lantern to cross the forest, and Enty takes such good care of it that he returns it shinier than ever.",
+  "scenes": [
+    {
+      "narration_es": "—¿Me prestas tu farol? —pregunta Enty—. El bosque está muy oscurito.",
+      "narration_en": "\"Can I borrow your lantern?\" asks Enty. \"The forest is so dark.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Es mi favorito —dice Lumi bajito—. Pero sí, cuídalo mucho, ¿sí?",
+      "narration_en": "\"It's my favorite,\" Lumi says softly. \"But yes, take good care of it, okay?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.52,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty camina despacito. Lo levanta para no pegarle a las ramas.",
+      "narration_en": "Enty walks very slowly. He holds it up so it won't bump the branches.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Pum! Casi se tropieza con un hongo. Pero abraza el farol fuerte.",
+      "narration_en": "Bump! He almost trips over a mushroom. But he hugs the lantern tight.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "farol",
+          "x": 0.45,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Antes de devolverlo, le sopla el polvito y lo deja reluciente.",
+      "narration_en": "Before giving it back, he blows off the dust and makes it sparkle.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Brilla más que antes! —ríe Lumi. —Gracias por prestármelo —sonríe Enty.",
+      "narration_en": "\"It shines more than before!\" Lumi laughs. \"Thanks for lending it to me,\" Enty smiles.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "lumi"
+    }
+  ]
+}

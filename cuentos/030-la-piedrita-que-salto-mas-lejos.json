@@ -1,0 +1,211 @@
+{
+  "slug": "la-piedrita-que-salto-mas-lejos",
+  "theme": "saber perder",
+  "setting": "el estanque",
+  "moral_es": "cuando un amigo gana, aplaudir también se siente bonito",
+  "title_es": "¡La piedrita de Nubi saltó más lejos! 💧",
+  "title_en": "Nubi's Pebble Skipped Farther! 💧",
+  "description_es": "¿Qué hace tu peque cuando pierde un juego? Enty se enoja porque la piedrita de Nubi salta más lejos, pero descubre que aplaudir y aprender juntos es mucho mejor.",
+  "description_en": "What does your little one do when they lose a game? Enty gets grumpy because Nubi's pebble skips farther, but discovers that cheering and learning together is so much better.",
+  "scenes": [
+    {
+      "narration_es": "¡Plic, plic, plic! La piedrita de Nubi salta tres veces sobre el estanque.",
+      "narration_en": "Plip, plip, plip! Nubi's pebble skips three times across the pond.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Enty lanza la suya. ¡Plop! Se hunde a la primera. Enty frunce la boquita.",
+      "narration_en": "Enty throws his. Plop! It sinks right away. Enty makes a grumpy face.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Ya no juego! —dice Enty, cruzado de hojitas, mirando el agua.",
+      "narration_en": "\"I'm not playing anymore!\" says Enty, leaves crossed, staring at the water.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Respira hondo y mira a Nubi. —¡Tres saltos! ¡Bravo, Nubi! ¿Me enseñas?",
+      "narration_en": "He takes a deep breath and looks at Nubi. \"Three skips! Bravo, Nubi! Will you teach me?\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Una piedra planita, y la lanzas de ladito —le enseña Nubi.",
+      "narration_en": "\"Pick a flat pebble, and throw it sideways,\" Nubi shows him.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "¡Plic, plic! Dos saltitos de Enty. Y los dos aplauden juntos, felices.",
+      "narration_en": "Plip, plip! Two little skips for Enty. And they both cheer together, happy.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

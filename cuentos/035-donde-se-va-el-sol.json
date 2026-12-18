@@ -1,0 +1,205 @@
+{
+  "slug": "donde-se-va-el-sol",
+  "theme": "el sol siempre vuelve",
+  "setting": "la colina de noche",
+  "moral_es": "lo que se va de noche regresa en la mañana",
+  "title_es": "¿A dónde se fue el sol, Nubi? 🌙",
+  "title_en": "Where Did the Sun Go, Nubi? 🌙",
+  "description_es": "¿Tu peque pregunta a dónde se va el sol? Nubi lo extraña y no quiere dormir, hasta que sus amigos le cuentan que el sol también descansa y mañana vuelve. Un cuento tranquilo para dormir.",
+  "description_en": "Does your little one ask where the sun goes? Nubi misses it and won't sleep, until her friends explain that the sun rests too and comes back tomorrow. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "—¿A dónde se fue el sol? —pregunta Nubi, mirando el cielo oscuro.",
+      "narration_en": "\"Where did the sun go?\" Nubi asks, looking at the dark sky.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.75,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Lo extraño. Sin él no quiero dormir —suspira, con una gotita.",
+      "narration_en": "\"I miss it. I don't want to sleep without it,\" she sighs, with one little drop.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Tito llega despacito. —El sol también se cansa, Nubi. Ahora está durmiendo.",
+      "narration_en": "Tito comes over slowly. \"The sun gets tired too, Nubi. It's sleeping now.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Y mientras duerme, nos deja estrellitas y luciérnagas —susurra Lumi.",
+      "narration_en": "\"And while it sleeps, it leaves us little stars and fireflies,\" Lumi whispers.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi bosteza. —¿Y mañana vuelve? —Siempre vuelve —dice Enty—. Shhh.",
+      "narration_en": "Nubi yawns. \"And it comes back tomorrow?\" \"It always comes back,\" says Enty. \"Shh.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Nubi cierra los ojitos. Mañana, el sol la despertará con un rayito.",
+      "narration_en": "Nubi closes her eyes. Tomorrow, the sun will wake her with a little sunbeam.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.4,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}
