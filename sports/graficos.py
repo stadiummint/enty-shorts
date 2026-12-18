@@ -337,8 +337,9 @@ def _acabado(field: Image.Image, bw: int, bh: int, oscuro: float = 0.55) -> Imag
 
 
 @lru_cache(maxsize=24)
-def _campo(deporte: str, bw: int, bh: int) -> Image.Image:
-    """La cancha de cada deporte, vista desde arriba (sin oscurecer)."""
+def _campo(deporte: str, bw: int, bh: int, piso: bool = False) -> Image.Image:
+    """La cancha de cada deporte, vista desde arriba (sin oscurecer). Con `piso` es el suelo de una escena 3D:
+    no lleva nada que deba estar de pie (la bandera del golf se pone aparte, en 3D)."""
     field = Image.new("RGB", (bw, bh), C.NAVY)
     d = ImageDraw.Draw(field)
     white = (235, 240, 245)
@@ -412,10 +413,13 @@ def _campo(deporte: str, bw: int, bh: int) -> Image.Image:
     elif deporte == "golf":
         field.paste(_vgrad(bw, bh, (60, 150, 80), (30, 110, 60)))
         d = ImageDraw.Draw(field)
+        if piso:   # el green con su orilla más oscura; la bandera y el hoyo van en 3D (pintados parecían una tabla tirada)
+            d.ellipse((cx - 440, cy - 320, cx + 440, cy + 320), fill=(52, 140, 74))
         d.ellipse((cx - 420, cy - 300, cx + 420, cy + 300), fill=(80, 175, 95))
-        d.ellipse((cx + 60, cy - 30, cx + 120, cy + 10), fill=(20, 30, 20))
-        d.line((cx + 90, cy - 10, cx + 90, cy - 420), fill=white, width=10)
-        d.polygon([(cx + 95, cy - 420), (cx + 300, cy - 360), (cx + 95, cy - 300)], fill=(230, 60, 60))
+        if not piso:
+            d.ellipse((cx + 60, cy - 30, cx + 120, cy + 10), fill=(20, 30, 20))
+            d.line((cx + 90, cy - 10, cx + 90, cy - 420), fill=white, width=10)
+            d.polygon([(cx + 95, cy - 420), (cx + 300, cy - 360), (cx + 95, cy - 300)], fill=(230, 60, 60))
     elif deporte == "voleibol":
         d.rectangle((0, 0, bw, bh), fill=(225, 190, 130))
         d.rectangle((140, 200, bw - 140, bh - 200), fill=(240, 140, 60), outline=white, width=lw)
@@ -759,7 +763,7 @@ def _orilla_alberca(bw: int, bh: int) -> Image.Image:
 def _campo_png(deporte: str, horizontal: bool, out: Path) -> Path:
     """Cancha al doble de resolución (suavizada) para que las líneas no se vean pixeleadas en 3D."""
     bw, bh = (2884, 1544) if horizontal else (1220, 1920)
-    im = _orilla_alberca(bw, bh) if deporte == "natacion" else _campo(deporte, bw, bh)
+    im = _orilla_alberca(bw, bh) if deporte == "natacion" else _campo(deporte, bw, bh, piso=True)
     im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)).save(out)
     return out
 

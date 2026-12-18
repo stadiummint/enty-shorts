@@ -1268,6 +1268,7 @@ def podio(frames: int, fps: int) -> dict:
 def bandera_hoyo(pos) -> None:
     """La bandera del hoyo de golf, con su hoyo en el pasto."""
     bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=3.4, location=(pos[0], pos[1], 1.7), vertices=12)
+    bpy.context.object.name = "asta_hoyo"
     bpy.context.object.data.materials.append(material("asta", (0.95, 0.95, 0.95), 0.4))
     bpy.ops.mesh.primitive_cone_add(radius1=0.5, radius2=0.0, depth=1.1, vertices=3, location=(pos[0] + 0.55, pos[1], 3.0),
                                     rotation=(0, math.radians(90), 0))
@@ -1446,7 +1447,9 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             for f, z in ((1, 0.01), (max(2, llega - 8), 0.01), (llega + 4, h * 1.08), (llega + 10, h)):
                 c.scale = (1, 1, z); c.location.z = z / 2
                 c.keyframe_insert("scale", frame=f); c.keyframe_insert("location", frame=f)
-            _texto_pop(yr, (x, 1.3, h + 1.8 + 0.8 * (i % 2)), 1.7, YELLOW if i == n - 1 else WHITE, max(1, llega), fps, f"y{i}")
+            # el año va por encima de la cabeza del caminante (pasa por delante de cada pilar): nunca lo tapa
+            z_anio = max(h + 1.8, 5.4) + 0.8 * (i % 2)
+            _texto_pop(yr, (x, 1.3, z_anio), 1.7, YELLOW if i == n - 1 else WHITE, max(1, llega), fps, f"y{i}")
         return {"ancho": (n - 1) / 2 * paso + 1.3, "puntos": puntos}
     if tipo == "cierre":
         puntos = []
@@ -1585,6 +1588,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance,
                     noche=v.get("tipo") == "cierre")
     r = accion(v, deporte, frames, fps)
+    if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
+        bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
                       r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"))
     sc.rigidbody_world.point_cache.frame_start = 1
