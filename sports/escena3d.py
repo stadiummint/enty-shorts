@@ -707,22 +707,30 @@ def distancia_camara(ancho: float) -> float:
 
 def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list | None = None,
                       travelling: bool = False, mira_z: float | None = None, extra: list | None = None,
-                      mira_fija: bool = False, toma: int | None = None, cerca: float | None = None):
+                      mira_fija: bool = False, toma: int | None = None, cerca: float | None = None,
+                      banda: int | None = None):
     """Cámara viva y cercana, con otra toma en cada escena (o la que pida la jugada con `toma`). Arranca y termina suave (nunca corta a media carrera)
     y mira a un punto que puede moverse con la jugada: `foco` = [(cuadro, (dx, dy, dz))] sigue al balón.
     Antes de fijar cada posición comprueba que los textos y el piso donde pisan los personajes queden dentro
-    del cuadro (con margen para la zona segura); si algo se cortaría, se aleja lo justo."""
-    lado = 1 if idx % 2 else -1
+    del cuadro (con margen para la zona segura); si algo se cortaría, se aleja lo justo.
+    `banda` (-1 o 1) obliga a que el ángulo más abierto de la toma quede de ese lado de la cancha (x negativo o
+    positivo): en voleibol la red tapa al rematador si se le mira desde el campo contrario."""
     d = distancia_camara(ancho) if cerca is None or not VERTICAL else cerca   # `cerca`: plano medio, sin los pies
-    tomas = [  # (inicio, final) como (distancia relativa, ángulo, altura)
-        ((1.18, -0.16 * lado, 4.6), (1.0, 0.14 * lado, 3.2)),    # de frente, acercándose
-        ((1.08, 0.5 * lado, 1.2), (1.0, 0.22 * lado, 1.8)),      # desde abajo, heroica
-        ((1.15, -0.45 * lado, 8.0), (1.02, 0.1 * lado, 5.6)),    # desde arriba, girando
-        ((1.06, 0.75 * lado, 3.4), (1.0, -0.25 * lado, 2.8)),    # paneo lateral grande
-        ((0.82, 0.3 * lado, 2.4), (0.9, -0.1 * lado, 2.6)),      # toma cerrada, alejándose poco a poco
-    ]
-    cual = (idx if toma is None else toma) % len(tomas)
-    a, b = tomas[cual]
+
+    def tomas(lado: int) -> list:  # (inicio, final) como (distancia relativa, ángulo, altura)
+        return [
+            ((1.18, -0.16 * lado, 4.6), (1.0, 0.14 * lado, 3.2)),    # de frente, acercándose
+            ((1.08, 0.5 * lado, 1.2), (1.0, 0.22 * lado, 1.8)),      # desde abajo, heroica
+            ((1.15, -0.45 * lado, 8.0), (1.02, 0.1 * lado, 5.6)),    # desde arriba, girando
+            ((1.06, 0.75 * lado, 3.4), (1.0, -0.25 * lado, 2.8)),    # paneo lateral grande
+            ((0.82, 0.3 * lado, 2.4), (0.9, -0.1 * lado, 2.6)),      # toma cerrada, alejándose poco a poco
+        ]
+
+    lado = 1 if idx % 2 else -1
+    cual = (idx if toma is None else toma) % len(tomas(lado))
+    a, b = tomas(lado)[cual]
+    if banda and max(a[1], b[1], key=abs) * banda < 0:   # su ángulo más abierto caería del otro lado: se voltea
+        a, b = tomas(-lado)[cual]
     base = Vector(OBJETIVO if not VERTICAL else (0, 0.3, 3.3 if cual == 1 else 2.6))
     if mira_z is not None:
         base.z = mira_z
@@ -1337,6 +1345,8 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         if pelota:   # de la cintura para arriba: la pelota y la cara llenan el cuadro
             r.update(ancho=1.3, mira_z=3.35, mira_fija=True, toma=4, cerca=4.5,
                      puntos=[(x_jugada - 0.95, 0.0, 2.2), (x_jugada + 1.0, 0.0, 2.2), (x_jugada - 0.2, 0.0, 4.55)])
+        if BALON.get(deporte) == "voleibol":  # desde el lado del rematador: del otro, la red lo tapa
+            r["banda"] = -1
         if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
             r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
             if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
@@ -1615,7 +1625,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
-                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"), r.get("cerca"))
+                      r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), r.get("toma"), r.get("cerca"),
+                      r.get("banda"))
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
