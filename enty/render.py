@@ -144,7 +144,14 @@ def _finish(silent: Path, voices: dict[str, list[Path]], durs: list[float], tota
         narr = work / f"narracion_{lang}.wav"
         _narration_track(voices[lang], durs, narr)
         mix = work / f"mezcla_{lang}.wav"
-        _mix_music(narr, total, mix, music, sfx)
+        if config.CINE:   # la música acompaña más en las pausas y se hace a un lado cuando se narra
+            normal, config.MUSIC_VOLUME = config.MUSIC_VOLUME, config.MUSIC_VOLUME_CINE
+            try:
+                _mix_music(narr, total, mix, music, sfx, duck=True)
+            finally:
+                config.MUSIC_VOLUME = normal
+        else:
+            _mix_music(narr, total, mix, music, sfx)
         mixes[lang] = mix
 
     final_dir.mkdir(parents=True, exist_ok=True)

@@ -2,9 +2,10 @@
 import math
 import random
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import config
 from .cast import DRAW, TALK, sprite
@@ -165,7 +166,10 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     esc = spec.get("escenario", {})
     place, time, weather = esc.get("lugar", "jardin"), esc.get("hora", "dia"), esc.get("clima", "despejado")
     seed = 1000 + scene_idx * 17 + len(place)
-    canvas = background(place, time, seed).copy().convert("RGBA")
+    if config.CINE:   # fondo con profundidad: lo lejano más suave y moviéndose menos que lo cercano
+        canvas = _paralaje(_fondo_cine(place, time, seed), *_camara_cine(spec, t, dur, scene_idx)[:3])
+    else:
+        canvas = background(place, time, seed).copy().convert("RGBA")
     _props(canvas, spec.get("objetos", []), t, time)
     chars = sorted(_crowd(spec.get("personajes", [])), key=lambda c: c.get("nombre") in FLYERS)
     if weather in AMBIENT:
@@ -182,6 +186,8 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     if weather not in AMBIENT:
         _weather(canvas, weather, t, seed)
 
+    if config.CINE:
+        return _encuadre_cine(canvas, spec, t, dur, scene_idx, time)
     # cámara: acercamiento lento alternado
     k0, k1 = (1.0, 1.06) if scene_idx % 2 == 0 else (1.06, 1.0)
     k = k0 + (k1 - k0) * (t / max(dur, 0.1))
@@ -190,6 +196,104 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     cy = BG_H / 2 + (BG_H - ch_) / 2 * 0.3
     box = (cx - cw / 2, cy - ch_ / 2, cx + cw / 2, cy + ch_ / 2)
     return canvas.convert("RGB").resize((config.WIDTH, config.HEIGHT), Image.BILINEAR, box=box)
+
+
+# ---------------- acabado "de cine" (solo con ENTY_CINE=1) ----------------
+# Sutil y cálido: nada oscuro ni recargado. Los personajes, sus sombras y los objetos no cambian; lo que cambia
+# es cómo se ve el fondo detrás de ellos, cómo se mueve la cámara y la luz que baña la escena.
+
+ZOOM_CINE = 1.08          # acercamiento máximo de la cámara
+LEJOS = 0.35              # cuánto menos se mueve lo más lejano del fondo (0 = igual que lo cercano)
+HORIZONTE = GROUND_Y - 120
+DESENFOQUE_LEJOS = 0.9    # px sobre el fondo de 1188: apenas suaviza el borde, sin que se vea "fuera de foco"
+BRUMA_LEJOS = 0.05        # cuánto se aclara lo más lejano (las nubes siguen blancas)
+BRUMA = {"dia": (232, 247, 255), "atardecer": (255, 227, 179), "noche": (59, 63, 135)}
+LUZ = {"dia": ((255, 240, 200), 0.10, 1), "atardecer": ((255, 200, 140), 0.12, -1), "noche": ((190, 205, 255), 0.08, 1)}
+
+
+def _lejania(y: float) -> float:
+    """0 en el suelo (cerca) y hasta 1 en lo más alto del fondo (lejos)."""
+    return max(0.0, min(1.0, (HORIZONTE - y) / 900))
+
+
+@lru_cache(maxsize=16)
+def _fondo_cine(place: str, time: str, seed: int) -> Image.Image:
+    """Perspectiva aérea: lo lejano se ve un poco más claro y suave, y los personajes resaltan."""
+    bg = background(place, time, seed).convert("RGB")
+    lejos = Image.blend(bg.filter(ImageFilter.GaussianBlur(DESENFOQUE_LEJOS)), Image.new("RGB", bg.size, BRUMA.get(time, BRUMA["dia"])), BRUMA_LEJOS)
+    col = Image.new("L", (1, BG_H))
+    col.putdata([int(255 * _lejania(y)) for y in range(BG_H)])
+    return Image.composite(lejos, bg, col.resize(bg.size)).convert("RGBA")
+
+
+def _camara_cine(spec: dict, t: float, dur: float, scene_idx: int) -> tuple[float, float, float]:
+    """(paneo en px, zoom, centro x). Arranca y termina suave, y se acerca hacia quien habla o protagoniza."""
+    k = max(0.0, min(1.0, t / max(dur, 0.1)))
+    e = k * k * (3 - 2 * k)
+    z0, z1 = (1.0, ZOOM_CINE) if scene_idx % 2 == 0 else (ZOOM_CINE, 1.0)
+    z = z0 + (z1 - z0) * e
+    quien = spec.get("habla") or spec.get("protagonista")
+    x = next((float(c.get("x", 0.5)) for c in spec.get("personajes", []) if c.get("nombre") == quien), 0.5)
+    lado = max(-1.0, min(1.0, (x - 0.5) / 0.25))
+    if abs(lado) < 0.2:
+        lado = 0.4 if scene_idx % 2 else -0.4
+    pan = (BG_W - BG_W / z) / 2 * 0.8 * lado
+    return pan, z, BG_W / 2 + pan
+
+
+def _paralaje(fondo: Image.Image, pan: float, z: float, cx: float) -> Image.Image:
+    """Cada franja del fondo por encima del suelo se desplaza y se acerca una fracción de lo que hace la cámara
+    (más arriba = más lejos = se mueve menos). El suelo queda intacto: nadie patina ni flota."""
+    if abs(pan) < 0.01 and abs(z - 1) < 1e-4:
+        return fondo.copy()
+
+    def origen(x: float, y: float) -> float:
+        f = LEJOS * _lejania(y)
+        s = (1 + (z - 1) * (1 - f)) / z
+        return cx + (x - f * pan - cx) / s
+
+    malla = []
+    ys = list(range(0, HORIZONTE, 120)) + [HORIZONTE, BG_H]
+    for y0, y1 in zip(ys, ys[1:]):
+        malla.append(((0, y0, BG_W, y1), (origen(0, y0), y0, origen(0, y1), y1, origen(BG_W, y1), y1, origen(BG_W, y0), y0)))
+    return fondo.transform(fondo.size, Image.MESH, malla, Image.BILINEAR)
+
+
+@lru_cache(maxsize=8)
+def _luz_cine(time: str):
+    """Luz que entra por la esquina donde está el sol (o la luna) y viñeta muy suave: máximo 9% en las esquinas.
+    Devuelve (ganancia, suma) para aplicar cuadro = cuadro * ganancia + suma. Se calcula con decimales y con un
+    grano fijo de medio nivel, para que el degradado no deje franjas ni rayas en el cielo."""
+    import numpy as np
+
+    color, fuerza, lado = LUZ.get(time, LUZ["dia"])
+    w, h = config.WIDTH // 4, config.HEIGHT // 4          # es puro degradado: se calcula chico y se amplía
+    v, u = np.mgrid[0:h, 0:w]
+    u, v = u / w, v / h
+    luz = np.clip(1 - np.hypot(u - (0.9 if lado > 0 else 0.1), (v - 0.05) * 1.1) / 1.05, 0, 1) ** 2 * fuerza
+    vin = np.clip((np.hypot(u - 0.5, v - 0.5) / 0.707 - 0.6) / 0.4, 0, 1) ** 2 * 0.09
+
+    def amplia(a):
+        return np.asarray(Image.fromarray(a.astype("float32"), "F").resize((config.WIDTH, config.HEIGHT), Image.BICUBIC))[..., None]
+
+    luz, vin = amplia(luz).clip(0, 1), amplia(vin).clip(0, 1)
+    ganancia = (1 - luz) * (1 - vin)
+    suma = np.array(color, dtype="float32") * luz * (1 - vin) + np.array((31, 42, 68), dtype="float32") * vin
+    grano = np.random.default_rng(7).random((config.HEIGHT, config.WIDTH, 1), dtype="float32")   # 0..1, fijo
+    return ganancia.astype("float32"), (suma + grano).astype("float32")
+
+
+def _encuadre_cine(canvas: Image.Image, spec: dict, t: float, dur: float, scene_idx: int, time: str) -> Image.Image:
+    import numpy as np
+
+    _, z, cx = _camara_cine(spec, t, dur, scene_idx)
+    cw, ch_ = BG_W / z, BG_H / z
+    cy = BG_H / 2 + (BG_H - ch_) / 2 * 0.3
+    box = (cx - cw / 2, cy - ch_ / 2, cx + cw / 2, cy + ch_ / 2)
+    frame = canvas.convert("RGB").resize((config.WIDTH, config.HEIGHT), Image.BICUBIC, box=box)   # RGB antes de escalar: el alfa del lienzo no significa nada
+    ganancia, suma = _luz_cine(time if time in LUZ else "dia")
+    px = np.asarray(frame, dtype="float32") * ganancia + suma
+    return Image.fromarray(px.clip(0, 255).astype("uint8"), "RGB")
 
 
 def render_scenes(story: dict, durs: list[float], out: Path, mouths: list[list[bool]] | None = None) -> Path:
