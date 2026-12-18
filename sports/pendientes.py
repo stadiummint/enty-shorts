@@ -6,6 +6,7 @@ from datetime import date
 
 from . import config
 from .guion import load_history
+from salud.refrescar import al_dia
 
 
 def _ya_subido(path) -> bool:
@@ -14,6 +15,7 @@ def _ya_subido(path) -> bool:
 
 
 def main() -> None:
+    al_dia(config.HISTORY_FILE)  # otra corrida pudo subir videos mientras esta esperaba en la cola
     hist = load_history()
     done = {h["slug"] for h in hist}
     today = date.today().isoformat()
