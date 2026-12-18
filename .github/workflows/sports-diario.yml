@@ -92,8 +92,11 @@ jobs:
           path: out-sports/prep
       - name: Escenas 3D de esta parte
         env:
-          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+          # Blender 5.2 en todas las escenas: así actúa el personaje profesional (Rain) en los deportes de
+          # ENTY_ACTOR_JUGADAS; en los demás sigue el muñeco. Se agregan deportes uno a la vez, con prueba.
+          ENTY_BLENDER_PYTHON: ${{ steps.py313.outputs.python-path }}
           ENTY_BLENDER_PYTHON_PORTADA: ${{ steps.py313.outputs.python-path }}
+          ENTY_ACTOR_JUGADAS: futbol
         run: python -m sports.tresd --parte ${{ matrix.parte }} --de 20
       - uses: actions/upload-artifact@v4
         with:
