@@ -85,10 +85,21 @@ def f_swing(fps: int, f0: int = 1) -> tuple[int, int]:
     return ini, ini + int(0.55 * fps)
 
 
+PASO_LINEA = (2.0, 2.8)   # separación entre pilares de la línea del tiempo (vertical, horizontal)
+LLEGA_LINEA = 0.85   # fracción de la escena en la que el caminante de la línea del tiempo termina su recorrido
+
+
+def recorrido_linea(n: int, paso: float) -> tuple[float, float]:
+    """(x de salida, x de llegada) del caminante: entra por la izquierda y se queda frente al último pilar."""
+    return -(n - 1) / 2 * paso - 1.6, (n - 1) / 2 * paso + 0.2
+
+
 def k_pilar(i: int, n: int, paso: float) -> float:
-    """Fracción de la escena en la que el caminante llega al pilar `i` de la línea del tiempo."""
-    x0, x1 = -(n - 1) / 2 * paso - 4.5, (n - 1) / 2 * paso + 2.5
-    return ((i - (n - 1) / 2) * paso - x0) / (x1 - x0)
+    """Fracción de la escena en la que el caminante llega al pilar `i` de la línea del tiempo (va frenando:
+    recorre la fracción u del camino cuando ha pasado 1 - raíz(1 - u) del tiempo)."""
+    xa, xb = recorrido_linea(n, paso)
+    u = ((i - (n - 1) / 2) * paso - xa) / (xb - xa)
+    return LLEGA_LINEA * (1 - math.sqrt(max(0.0, 1 - u)))
 
 
 def _jugada(deporte: str, fps: int) -> list[tuple[str, float, float]]:
@@ -122,7 +133,7 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
         ev += [("pop", 0.9 + 0.28, 0.3), ("pop", 0.9 + 0.2 + 0.28, 0.3)]
     elif tipo == "linea_tiempo":
         n = max(1, len(v.get("anios", [])))
-        ev += [("pop", k_pilar(i, n, 2.3 if vertical else 2.8) * dur + 0.1, 0.3) for i in range(n)]
+        ev += [("pop", k_pilar(i, n, PASO_LINEA[0 if vertical else 1]) * dur + 0.1, 0.3) for i in range(n)]
     elif tipo == "cierre":
         ev.append(("publico", 0.25, 0.22))
     elif tipo == "pregunta":

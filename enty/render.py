@@ -53,6 +53,21 @@ def _narration_track(parts: list[Path], durs: list[float], out: Path) -> None:
     _run([*args, "-filter_complex", ";".join(filters), "-map", "[out]", "-c:a", "pcm_s16le", str(out)])
 
 
+def _umbral_voz(narration: Path) -> float:
+    """Nivel a partir del cual se considera que "se está hablando" (un poco por debajo del volumen medio de la
+    narración), para que la música baje igual con una voz grabada fuerte que con una suave."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(narration), "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    for linea in r.stderr.splitlines():
+        if "mean_volume:" in linea:
+            try:
+                db = float(linea.split("mean_volume:")[1].split("dB")[0])
+                return max(0.003, min(0.12, 10 ** ((db - 8) / 20)))
+            except ValueError:
+                break
+    return 0.02
+
+
 def _mix_music(narration: Path, total: float, out: Path, music: Path | None, sfx: Path | None = None,
                duck: bool = False) -> None:
     """Mezcla voz + música + efectos. Con `duck` la música baja sola mientras se habla y sube en las pausas
@@ -63,13 +78,14 @@ def _mix_music(narration: Path, total: float, out: Path, music: Path | None, sfx
     if duck:
         chains.append("[0:a]asplit=2[voz][llave]")
         labels = ["[voz]"]
+        umbral = _umbral_voz(narration)
     if music is not None:
         fade_start = max(total - 1.5, 0)
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         chains.append(f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={config.MUSIC_VOLUME},"
                       f"atrim=0:{total:.3f},afade=t=in:d=0.8,afade=t=out:st={fade_start:.3f}:d=1.5[m]")
         if duck:
-            chains.append("[m][llave]sidechaincompress=threshold=0.02:ratio=1.5:attack=40:release=600[md]")
+            chains.append(f"[m][llave]sidechaincompress=threshold={umbral:.4f}:ratio=1.7:attack=40:release=600[md]")
             labels.append("[md]")
         else:
             labels.append("[m]")

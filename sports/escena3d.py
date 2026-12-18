@@ -40,6 +40,7 @@ ORANGE = (1.0, 0.2, 0.03)
 RED = (0.75, 0.04, 0.04)
 
 BALON = T.BALON
+RADIO_BALON = {"tenis": 0.19, "beisbol": 0.19, "golf": 0.14}   # las pelotas chicas, de su tamaño (el resto 0.42-0.45)
 
 
 # ---------------------------------------------------------------- utilidades de Blender
@@ -651,7 +652,7 @@ def distancia_camara(ancho: float) -> float:
 
 
 def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list | None = None,
-                      travelling: bool = False, mira_z: float | None = None):
+                      travelling: bool = False, mira_z: float | None = None, extra: list | None = None):
     """Cámara viva y cercana, con otra toma en cada escena. Arranca y termina suave (nunca corta a media carrera)
     y mira a un punto que puede moverse con la jugada: `foco` = [(cuadro, (dx, dy, dz))] sigue al balón.
     Antes de fijar cada posición comprueba que los textos y el piso donde pisan los personajes queden dentro
@@ -672,6 +673,7 @@ def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list
     tan_v = 18 / cam.data.lens * (1.0 if VERTICAL else 9 / 16)
     tan_h = tan_v * (9 / 16 if VERTICAL else 16 / 9)
     puntos = [Vector((x, -1.7 if travelling else -0.6, 0.0)) for x in (-1.3, 1.3)]   # donde pisan
+    puntos += [Vector(p) for p in extra or []]                                        # el aro, por ejemplo
     textos = _caja_textos()
     if textos:   # los textos mandan: se centra entre el piso y el texto más alto, y la cámara panea menos
         base.z = max(base.z, min((max(p.z for p in textos) + 0.4) / 2, 3.7))
@@ -697,15 +699,18 @@ def movimiento_camara(cam, frames: int, idx: int, ancho: float = 3.0, foco: list
                     return False
         return True
 
-    for f, (rel, ang, alt) in ((1, a), (frames, b)):
+    def lugar(rel, ang, alt, k):
         if travelling:   # siempre por delante de los atletas: se les ve venir y el mundo pasa detrás
             ang = 0.22 + abs(ang) * 0.75
-        dist = rel * d
-        for _ in range(45):
-            pos = Vector((math.sin(ang) * dist, -math.cos(ang) * dist, alt))
-            if cabe(pos):
-                break
-            dist *= 1.035
+        return Vector((math.sin(ang) * rel * d * k, -math.cos(ang) * rel * d * k, alt))
+
+    k = 1.0
+    for _ in range(45):   # inicio, final y la mitad del camino (la cámara va en línea recta y ahí pasa más cerca)
+        pa, pb = lugar(*a, k), lugar(*b, k)
+        if cabe(pa) and cabe(pb) and cabe((pa + pb) / 2):
+            break
+        k *= 1.035
+    for f, pos in ((1, pa), (frames, pb)):
         cam.location = pos
         cam.keyframe_insert("location", frame=f)
     for fc in cam.animation_data.action.fcurves:
@@ -890,7 +895,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         bpy.context.view_layer.update()
         punto = dulce.matrix_world.translation.copy()        # ahí pega: el balón llega justo a ese punto
         sc.frame_set(1)
-        radio = 0.19 if tipo != "golf" else 0.14
+        radio = RADIO_BALON[tipo]
         o, fo = balon(deporte, (0, 0, 0), radio)
         if tipo == "golf":
             punto.z = radio
@@ -987,7 +992,10 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         if T.es_travelling(v, deporte):
             travelling(deporte if deporte in T.TRAVELLING else "atletismo", frames, fps, meta=T.con_meta(v, deporte))
             return {"ancho": 3.2, "travelling": True}
-        return {"ancho": ancho_dep, "foco": accion_deporte(deporte, frames, fps)}
+        r = {"ancho": ancho_dep, "foco": accion_deporte(deporte, frames, fps)}
+        if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
+            r["puntos"] = [(-1.6, 3.5, 7.45), (1.6, 3.5, 7.45)]
+        return r
 
     if tipo == "numero":
         _numero_con_unidad(str(v.get("valor", "")), str(v.get("unidad") or ""), (0, 0.6, 8.8), 3.4, fps)
@@ -1065,16 +1073,19 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
     if tipo == "linea_tiempo":
         anios = [str(y) for y in v.get("anios", [])] or [""]
         n = len(anios)
-        paso = 2.3 if VERTICAL else 2.8
+        paso = T.PASO_LINEA[0 if VERTICAL else 1]
         xs = [(i - (n - 1) / 2) * paso for i in range(n)]
-        p = P.Personaje("viajero", (xs[0] - 4.5, -1.2, 0), 2.0, equipo=1, seed=2)
-        P.correr(p, 1, frames, fps, (xs[0] - 4.5, -1.2, 0), (xs[-1] + 2.5, -1.2, 0))
+        xa, xb = T.recorrido_linea(n, paso)
+        llega = max(2, int(T.LLEGA_LINEA * frames))
+        p = P.Personaje("viajero", (xa, -1.2, 0), 2.0, equipo=1, seed=2)
+        P.correr(p, 1, llega, fps, (xa, -1.2, 0), (xb, -1.2, 0), frenar=True)
+        P.parado(p, llega + 1, frames, fps, mira=0.0, animo=0.5)   # se queda en cuadro, presentando el último año
         for i, (x, yr) in enumerate(zip(xs, anios)):
             llega = int(T.k_pilar(i, n, paso) * frames)
             bpy.ops.mesh.primitive_cylinder_add(radius=0.55, depth=1, location=(x, 1.3, 0))
             c = bpy.context.object
             c.data.materials.append(material(f"pil{i}", [TURQ, YELLOW, ORANGE][i % 3], 0.35))
-            h = 2.2 + i * 0.9
+            h = 2.4 + i * 1.2
             for f, z in ((1, 0.01), (max(2, llega - 8), 0.01), (llega + 4, h * 1.08), (llega + 10, h)):
                 c.scale = (1, 1, z); c.location.z = z / 2
                 c.keyframe_insert("scale", frame=f); c.keyframe_insert("location", frame=f)
@@ -1092,7 +1103,8 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         P.pensar(p, 1, frames, fps)
         _texto_pop("?", (1.5, 1.0, 5.6), 4.2, YELLOW, int(0.3 * fps), fps, "pregunta")
         if not T.es_travelling({"tipo": "icono"}, deporte):
-            balon(deporte, (1.0, -1.5, 0.45), 0.45)
+            rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
+            balon(deporte, (1.0, -1.5, rb), rb)
         r = {"ancho": 2.6}
     elif obj == "trofeo":
         p = P.Personaje("campeon", (0, 0, 0), 2.4, equipo=1, seed=9)
@@ -1210,7 +1222,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance)
     r = accion(v, deporte, frames, fps)
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
-                      r.get("mira_z"))
+                      r.get("mira_z"), r.get("puntos"))
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)

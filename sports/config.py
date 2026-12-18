@@ -23,7 +23,7 @@ WIDTH, HEIGHT, FPS = 1080, 1920, 30
 SCENE_PAD_S = 0.35       # ritmo más rápido que en Stories
 MAX_SECONDS = 58
 MUSIC_VOLUME = 0.13          # música fija (si no se usa la mezcla que baja con la voz)
-MUSIC_VOLUME_DUCK = 0.21     # base cuando la música baja sola al hablar: más presente en las pausas, más discreta bajo la voz
+MUSIC_VOLUME_DUCK = 0.22     # base cuando la música baja sola al hablar: más presente en las pausas, más discreta bajo la voz
 
 # Colores de la marca
 NAVY = (9, 22, 48)

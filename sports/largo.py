@@ -385,7 +385,7 @@ def montar(ep: dict, limit: int | None = None) -> dict:
     accion = musica.eventos_3d(scs, durs, en_3d, vertical=False, recorte=corte)
     sfx = musica.sfx_track({"scenes": scs}, durs, work / "efectos.wav", extra=efectos_extra(scs, durs) + accion)
     old = enty_cfg.MUSIC_VOLUME
-    enty_cfg.MUSIC_VOLUME = 0.14  # en el largo la música va más bajita; además baja sola cuando se habla
+    enty_cfg.MUSIC_VOLUME = 0.15  # en el largo la música va más bajita; además baja sola cuando se habla
     mixes = {}
     try:
         for lang in ("es", "en"):
