@@ -27,7 +27,7 @@ Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el 
 
 1. Crea el canal **Enty Sports** en YouTube (puede ser un canal de marca en la misma cuenta de Google).
 2. En tu computadora: `python autorizar_google.py client_secret.json` y, al elegir cuenta, **elige el canal Enty Sports**. Guarda el token que imprime como secret `SPORTS_GOOGLE_REFRESH_TOKEN` en GitHub.
-3. Cuota de YouTube: los dos canales comparten la misma app de Google (10,000 unidades al día, 1,600 por video). Stories usa hasta 5 subidas diarias, así que Sports sube **1 al día** (`SPORTS_MAX_DIARIO`). Para subir más, pide aumento de cuota en el formulario de auditoría, o crea otra app de Google para Sports y guarda sus llaves como `SPORTS_GOOGLE_CLIENT_ID` y `SPORTS_GOOGLE_CLIENT_SECRET`.
+3. Cuota de YouTube: los dos canales comparten la misma app de Google (10,000 unidades al día; según la guía de cuotas de YouTube, las subidas ya se cuentan en una cuota diaria aparte). Cada canal sube **7 Shorts al día** (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00; `ENTY_MAX_DIARIO` y `SPORTS_MAX_DIARIO`) más su video largo (13:00). Sports produce sus Shorts en dos tandas, de 4 y de 3 (4:20 y 7:30 am, `SPORTS_MAX_CORRIDA`) para que el 3D no pase el límite de tiempo de GitHub. Sports puede usar su propia app de Google con `SPORTS_GOOGLE_CLIENT_ID` y `SPORTS_GOOGLE_CLIENT_SECRET`.
 4. Probar sin subir: `python -m sports --guion guiones-sports/001-el-partido-de-tres-dias.json --no-publish` (con `--voz-demo` para no cargar el modelo de voz).
 5. La marca (logo, perfil, banner, marca de agua) se genera con `python -m sports.marca`.
 
@@ -35,13 +35,13 @@ Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el 
 
 # Enty Stories · fábrica de Shorts de cuentos
 
-Cada día salen 3 Shorts originales y animados de Enty y sus amigos, listos en YouTube Studio para que los apruebes. No hay que descargar nada.
+Cada día salen 7 Shorts originales y animados de Enty y sus amigos, listos en YouTube Studio para que los apruebes. No hay que descargar nada.
 
 ```
 6:00 AM  Claude (tarea programada) escribe 3 cuentos → cuentos/*.json → push a main
          GitHub Actions: voz ES/EN con Chatterbox → escenas vectoriales animadas → video 1080x1920
          → sube a YouTube como privado y marcado "hecho para niños"
-11 AM / 3 PM / 8 PM  los publicas desde Studio (o se publican solos si activas ENTY_AUTO_SCHEDULE=1)
+7 AM / 9 AM / 11 AM / 3 PM / 5 PM / 7 PM / 9 PM  los publicas desde Studio (o se publican solos si activas ENTY_AUTO_SCHEDULE=1)
 ```
 
 Costo: $0. El guion lo escribe Claude con tu suscripción; voz, animación y GitHub Actions son gratis.
@@ -91,7 +91,7 @@ Pon 3 a 5 pistas sin atribución de la Biblioteca de audio de YouTube en `assets
 
 ## Facebook e Instagram
 
-Todo va programado: cada Short recibe un horario libre (11:00, 15:00 o 20:00, Ciudad de México), se sube a YouTube
+Todo va programado: cada Short recibe un horario libre (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 o 21:00, Ciudad de México), se sube a YouTube
 programado a esa hora y se guarda como `publicar_en` en `data/historial.json`. El flujo **"Copiar a Facebook e Instagram"**
 (`.github/workflows/redes.yml`) corre a esas horas y sube como Reel a la página de Facebook y a Instagram los que ya
 llegaron a su hora (`python -m enty.redes`). Los .mp4 se guardan en el release `videos` del repositorio.
@@ -100,9 +100,9 @@ Para volver a la aprobación manual: variable de Actions `ENTY_AUTO_SCHEDULE=0`.
 Necesita el secreto `META_PAGE_TOKEN` (token de página que no caduca, sacado del Explorador de la API Graph).
 Para publicar un video a mano: Actions → "Copiar a Facebook e Instagram" → Run workflow → escribe el slug.
 
-## Video largo educativo diario (12:00 pm)
+## Video largo educativo diario (1:00 pm)
 
 - Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Una tarea programada de Claude escribe uno al día si hay menos de 3 en cola.
-- El flujo **Producir video largo de Enty** (1:00 am, o al subir un guion) graba las voces en 8 máquinas a la vez, arma el video horizontal (Enty narrando junto a una pizarra animada) y lo programa en YouTube para las 12:00 pm (categoría Educación, hecho para niños, con capítulos y miniatura).
-- A las 12:02 pm, **Copiar a Facebook e Instagram** lo sube a la página de Facebook como video normal.
+- El flujo **Producir video largo de Enty** (1:00 am, o al subir un guion) graba las voces en 8 máquinas a la vez, arma el video horizontal (Enty narrando junto a una pizarra animada) y lo programa en YouTube para la 1:00 pm (categoría Educación, hecho para niños, con capítulos y miniatura).
+- A la 1:02 pm, **Copiar a Facebook e Instagram** lo sube a la página de Facebook como video normal.
 - Probar sin voces: `python -m enty.largo voces largos/001-*.json --demo && python -m enty.largo montar largos/001-*.json --demo --limite 10`

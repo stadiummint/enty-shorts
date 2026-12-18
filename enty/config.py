@@ -39,6 +39,6 @@ DRIVE_FOLDER_ID = os.getenv("ENTY_DRIVE_FOLDER_ID", "")
 YOUTUBE_CATEGORY = "1"  # Film & Animation
 # Horarios de publicación (hora local). Con ENTY_AUTO_SCHEDULE=1 el video sube programado
 # para su horario; si no, sube privado y tú lo publicas o programas en Studio.
-SCHEDULE = [h.strip() for h in os.getenv("ENTY_SCHEDULE", "11:00,15:00,20:00").split(",") if h.strip()]
+SCHEDULE = [h.strip() for h in os.getenv("ENTY_SCHEDULE", "07:00,09:00,11:00,15:00,17:00,19:00,21:00").split(",") if h.strip()]
 TIMEZONE = os.getenv("ENTY_TZ", "America/Mexico_City")
 AUTO_SCHEDULE = os.getenv("ENTY_AUTO_SCHEDULE", "0") == "1"

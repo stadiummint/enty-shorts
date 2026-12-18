@@ -1,0 +1,79 @@
+{
+  "slug": "el-campeon-que-nado-en-el-mar",
+  "deporte": "natacion",
+  "tema": "superación",
+  "title_es": "El primer campeón olímpico de natación nadó en el mar helado 🏊",
+  "title_en": "The first Olympic swimming champion swam in an icy sea 🏊",
+  "miniatura": "Campeón en el mar helado",
+  "description_es": "En los primeros Juegos Olímpicos modernos, Atenas 1896, no había alberca: se nadó en el mar. El húngaro Alfréd Hajós, de 18 años, ganó los 100 y los 1,200 metros en agua fría y con olas enormes.",
+  "description_en": "At the first modern Olympics, Athens 1896, there was no pool: they swam in the sea. Hungary's Alfréd Hajós, 18, won the 100 and the 1,200 meters in cold water with huge waves.",
+  "hashtags": [
+    "Natacion",
+    "Olimpicos",
+    "Historia"
+  ],
+  "fuentes": [
+    "https://olympics.com/en/news/hajos-turns-tragedy-into-glory-in-the-water",
+    "https://en.wikipedia.org/wiki/Alfr%C3%A9d_Haj%C3%B3s"
+  ],
+  "verificado": "2026-12-18: Atenas 1896, pruebas en la bahía de Zea, mar abierto y frío (Olympics.com); Hajós tenía 18 años y ganó 100 m (1:22.2) y 1,200 m (18:22.1) (Olympics.com, Wikipedia); agua de unos 13 °C (Wikipedia) y olas de unos 4 m (Olympics.com, Wikipedia); se untó grasa (Olympics.com). Después fue arquitecto y ganó plata en el concurso de arte de 1924 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas ganar una medalla olímpica nadando en el mar, con agua helada y olas gigantes?",
+      "narration_en": "Can you imagine winning an Olympic medal swimming in the sea, with icy water and giant waves?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Pasó en los primeros Juegos Olímpicos modernos, en Grecia, en mil ochocientos noventa y seis. ¡No había alberca!",
+      "narration_en": "It happened at the first modern Olympic Games, in Greece, in eighteen ninety-six. There was no pool!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1896"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Las pruebas se nadaron en una bahía, con el agua a unos trece grados. ¡Más fría que una limonada con hielo!",
+      "narration_en": "The races were swum in a bay, with the water at about thirteen degrees. Colder than lemonade with ice!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "13",
+        "unidad": "°"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Un joven húngaro de dieciocho años, Alfréd Hajós, se untó grasa en el cuerpo para aguantar el frío.",
+      "narration_en": "An eighteen-year-old from Hungary, Alfréd Hajós, covered his body in grease to handle the cold.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "HUN",
+        "contar": false
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Nadó entre olas de casi cuatro metros y ganó dos medallas de oro: los cien y los mil doscientos metros.",
+      "narration_en": "He swam through waves almost four meters high and won two gold medals: the hundred and the twelve hundred meters.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1200",
+        "unidad": "m",
+        "objeto": "medalla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Tú te meterías a nadar en ese mar? Cuéntame en los comentarios.",
+      "narration_en": "Would you swim in that sea? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

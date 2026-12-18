@@ -13,7 +13,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 
 ## Pasos de la tarea diaria
 
-1. Corre `python -m enty.indice cuentos`: dice cuántos cuentos hay en cola y da una línea por cuento (título, tema, lugar, hora, protagonista y moraleja) para no repetir tramas, combinaciones de lugar y tema, ni moralejas. No abras los archivos de `cuentos/` ni `data/historial.json` uno por uno: gastan mucho y el índice trae lo necesario. Si ya hay 9 o más en cola (tres días), no escribas cuentos hoy y termina diciendo cuántos hay.
+1. Corre `python -m enty.indice cuentos`: dice cuántos cuentos hay en cola y da una línea por cuento (título, tema, lugar, hora, protagonista y moraleja) para no repetir tramas, combinaciones de lugar y tema, ni moralejas. No abras los archivos de `cuentos/` ni `data/historial.json` uno por uno: gastan mucho y el índice trae lo necesario. Si ya hay 14 o más en cola (dos días de 7 Shorts: 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00), no escribas cuentos hoy y termina diciendo cuántos hay.
 2. Escribe 3 cuentos que sean distintos entre sí: cambia el tema, el lugar, el protagonista y la hora del día.
 3. Guarda cada uno como `cuentos/NNN-slug.json`, con NNN el siguiente número libre.
 4. Valida con `python -m enty.validar cuentos/NNN-slug.json` y corrige lo que marque.

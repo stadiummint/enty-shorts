@@ -1,0 +1,79 @@
+{
+  "slug": "la-meta-del-tour-en-paris",
+  "deporte": "ciclismo",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué el Tour de Francia termina en París? 🚴",
+  "title_en": "Why does the Tour de France finish in Paris? 🚴",
+  "miniatura": "La meta en París",
+  "description_es": "Desde 1975, la última etapa del Tour de France llega a la avenida de los Campos Elíseos de París, con vueltas que pasan junto al Arco del Triunfo sobre adoquines. Solo en 2024 terminó en Niza, porque París tenía los Juegos Olímpicos.",
+  "description_en": "Since 1975, the last stage of the Tour de France has finished on the Champs-Élysées in Paris, with laps on cobblestones past the Arc de Triomphe. Only in 2024 did it finish in Nice, because Paris was hosting the Olympics.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrance",
+    "Paris"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Champs-%C3%89lys%C3%A9es_stage_in_the_Tour_de_France",
+    "https://www.cyclingweekly.com/news/racing/tour-de-france/icons-of-cycling-the-champs-elysees-169930"
+  ],
+  "verificado": "2026-12-18: Primera llegada a los Campos Elíseos en 1975 (Wikipedia, Cycling Weekly); en 2024 terminó en Niza por los Juegos de París, la primera vez desde 1974 que no llegó ahí (Wikipedia); vueltas por las Tullerías, la Concordia y alrededor del Arco del Triunfo, con adoquines (Cycling Weekly); en 2025 fue la llegada número 50 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes dónde termina cada año la carrera de bicis más famosa del mundo? ¡En una avenida de París!",
+      "narration_en": "Do you know where the world's most famous bike race ends every year? On an avenue in Paris!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "FRA",
+        "contar": false
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Desde mil novecientos setenta y cinco, el Tour de Francia llega a los Campos Elíseos, la avenida más famosa de la ciudad.",
+      "narration_en": "Since nineteen seventy-five, the Tour de France has finished on the Champs-Élysées, the city's most famous avenue.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1975"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Los ciclistas dan varias vueltas, pasan junto al Arco del Triunfo y pedalean sobre piedras redondas: ¡adoquines!",
+      "narration_en": "The riders do several laps, pass the Arc de Triomphe and pedal over round stones: cobblestones!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "rueda"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Al final viene un sprint rapidísimo. Ganar ahí es uno de los sueños más grandes de cualquier ciclista.",
+      "narration_en": "At the end comes a super fast sprint. Winning there is one of every cyclist's biggest dreams.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Solo una vez no llegó ahí: en dos mil veinticuatro terminó en Niza, porque París tenía los Juegos Olímpicos.",
+      "narration_en": "Only once did it not finish there: in twenty twenty-four it ended in Nice, because Paris was hosting the Olympics.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1975",
+          "2024"
+        ]
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te gustaría pedalear en los Campos Elíseos? Cuéntame en los comentarios.",
+      "narration_en": "Would you like to ride on the Champs-Élysées? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

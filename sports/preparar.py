@@ -15,6 +15,7 @@ def elegidos() -> list:
     room = max(0, config.MAX_DIARIO - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
     pending = [p for p in sorted(config.GUIONES.glob("*.json"))
                if json.loads(p.read_text(encoding="utf-8")).get("slug") not in done]
+    room = min(room, config.MAX_CORRIDA)  # el día se produce en dos tandas para no pasar el límite de tiempo
     return pending[: room + 1]  # uno de más por si alguno falla
 
 

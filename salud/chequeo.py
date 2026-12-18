@@ -6,7 +6,7 @@ mismo: para reparar vuelve a lanzar el flujo que corresponde (producir, copiar a
 Revisa:
   1. Que el Reloj de Enty siga vivo (si se detuvo, lo arranca).
   2. Que las llaves de YouTube (de cada canal) y de Meta sigan sirviendo y no estén por caducar.
-  3. Que cada horario de hoy (Shorts 11:00, 15:00, 20:00 y largo 12:00) ya tenga su video programado.
+  3. Que cada horario de hoy (Shorts 7:00, 9:00, 11:00, 15:00, 17:00, 19:00, 21:00 y largo 13:00) ya tenga su video programado.
      Si falta y hay guiones en cola, vuelve a lanzar la producción. Si no hay guiones, avisa.
   4. Que YouTube haya aceptado los videos programados (que no estén rechazados ni con error de proceso).
   5. Que lo que ya llegó a su hora esté en Facebook e Instagram. Si no, vuelve a lanzar la copia a redes.
@@ -40,17 +40,17 @@ ISO = "%Y-%m-%dT%H:%M:%SZ"
 # y a partir de qué hora del día (Ciudad de México) ya deberían estar programados los videos de hoy.
 LINEAS = [
     {"nombre": "Enty Stories · Shorts", "canal": "stories", "hist": "data/historial.json", "guiones": "cuentos",
-     "flujo": "short-diario.yml", "horas": ["11:00", "15:00", "20:00"], "listo_desde": "05:00", "colchon": 3,
-     "tarea": "Cuentos diarios de Enty (3 Shorts)"},
+     "flujo": "short-diario.yml", "horas": ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"], "listo_desde": "05:00", "colchon": 7,
+     "tarea": "Cuentos diarios de Enty (7 Shorts)"},
     {"nombre": "Enty Stories · video largo", "canal": "stories", "hist": "data/historial_largos.json",
-     "guiones": "largos", "flujo": "largo-diario.yml", "horas": ["12:00"], "listo_desde": "04:00", "colchon": 1,
+     "guiones": "largos", "flujo": "largo-diario.yml", "horas": ["13:00"], "listo_desde": "04:00", "colchon": 1,
      "tarea": "Guion diario del video largo de Enty"},
     {"nombre": "Enty Sports · Shorts", "canal": "sports", "hist": "data/sports/historial.json",
-     "guiones": "guiones-sports", "flujo": "sports-diario.yml", "horas": ["11:00", "15:00", "20:00"],
-     "listo_desde": "07:00", "colchon": 0, "tarea": "Guiones diarios de Enty Sports (3 Shorts + 1 largo)"},
+     "guiones": "guiones-sports", "flujo": "sports-diario.yml", "horas": ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"],
+     "listo_desde": "07:00", "colchon": 0, "tarea": "Guiones diarios de Enty Sports (7 Shorts + 1 largo)"},
     {"nombre": "Enty Sports · video largo", "canal": "sports", "hist": "data/sports/historial_largos.json",
-     "guiones": "largos-sports", "flujo": "sports-largo.yml", "horas": ["12:00"], "listo_desde": "08:30",
-     "colchon": 0, "tarea": "Guiones diarios de Enty Sports (3 Shorts + 1 largo)"},
+     "guiones": "largos-sports", "flujo": "sports-largo.yml", "horas": ["13:00"], "listo_desde": "08:30",
+     "colchon": 0, "tarea": "Guiones diarios de Enty Sports (7 Shorts + 1 largo)"},
 ]
 
 

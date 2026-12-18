@@ -1,0 +1,76 @@
+{
+  "slug": "un-dia-con-la-copa-stanley",
+  "deporte": "hockey",
+  "tema": "tradiciones",
+  "title_es": "Cada campeón de hockey se lleva la copa a casa un día 🏒",
+  "title_en": "Every hockey champion takes the Cup home for a day 🏒",
+  "miniatura": "Un día con la copa",
+  "description_es": "Desde 1995, cada jugador del equipo que gana la Copa Stanley pasa un día entero con el trofeo. La tradición empezó con los Devils de Nueva Jersey, y los campeones la llevan a su pueblo, a hospitales o la usan como plato.",
+  "description_en": "Since 1995, every player on the Stanley Cup–winning team spends a whole day with the trophy. The tradition began with the New Jersey Devils, and champions take it to their hometowns, to hospitals, or even eat out of it.",
+  "hashtags": [
+    "Hockey",
+    "StanleyCup",
+    "Tradiciones"
+  ],
+  "fuentes": [
+    "https://www.nhl.com/lightning/news/where-the-stanley-cup-goes-so-do-its-keepers-319471390",
+    "https://thehockeynews.com/nhl/new-jersey-devils/latest-news/origin-of-the-day-with-the-cup-tradition"
+  ],
+  "verificado": "2026-12-18: Desde 1995 jugadores, entrenadores y personal del campeón tienen su propio día con la Copa (NHL.com); los Devils de Nueva Jersey fueron los primeros, tras el título de 1995 (The Hockey News); visitas a hospitales, reuniones familiares y comer de la copa (The Hockey News); los «guardianes» la cuidan y la transportan (NHL.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas ganar un campeonato y llevarte el trofeo a tu casa un día entero? En el hockey, ¡así pasa!",
+      "narration_en": "Can you imagine winning a championship and taking the trophy home for a whole day? In hockey, that really happens!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El trofeo se llama Copa Stanley, y lo gana el campeón de la liga de hockey de Norteamérica.",
+      "narration_en": "The trophy is called the Stanley Cup, and it goes to the champion of North America's hockey league.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde mil novecientos noventa y cinco, cada jugador del equipo campeón tiene su propio día con la copa.",
+      "narration_en": "Since nineteen ninety-five, every player on the champion team gets their own day with the Cup.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1995"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Unos la llevan a su pueblo, otros visitan hospitales con ella, ¡y algunos hasta comen su comida favorita de adentro!",
+      "narration_en": "Some take it to their hometown, others visit hospitals with it, and some even eat their favorite food out of it!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y nunca viaja sola: unos guardianes la acompañan siempre para cuidarla.",
+      "narration_en": "And it never travels alone: keepers always go with it to look after it.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿A dónde llevarías tú la copa? Cuéntame en los comentarios.",
+      "narration_en": "Where would you take the Cup? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

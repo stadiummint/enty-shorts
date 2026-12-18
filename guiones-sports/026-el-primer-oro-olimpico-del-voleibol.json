@@ -1,0 +1,82 @@
+{
+  "slug": "el-primer-oro-olimpico-del-voleibol",
+  "deporte": "voleibol",
+  "tema": "superación",
+  "title_es": "El primer oro olímpico del voleibol femenino 🏐",
+  "title_en": "The first Olympic gold in women's volleyball 🏐",
+  "miniatura": "El primer oro del voleibol",
+  "description_es": "El voleibol se estrenó en los Juegos Olímpicos en Tokio 1964. El equipo femenino de Japón ganó el oro: venció 3-0 a la Unión Soviética en la final y solo perdió un set en todo el torneo. Lo vio el 80% del país por televisión.",
+  "description_en": "Volleyball made its Olympic debut at Tokyo 1964. Japan's women's team won gold: they beat the Soviet Union 3-0 in the final and lost only one set in the whole tournament. Eighty percent of the country watched on TV.",
+  "hashtags": [
+    "Voleibol",
+    "Olimpicos",
+    "Japon"
+  ],
+  "fuentes": [
+    "https://olympics.com/en/news/home-nation-dominate-first-volleyball-contest",
+    "https://en.wikipedia.org/wiki/Volleyball_at_the_1964_Summer_Olympics_%E2%80%93_Women%27s_tournament"
+  ],
+  "verificado": "2026-12-18: Debut olímpico del voleibol en 1964 (Olympics.com); Japón venció 3-0 a la URSS (15-11, 15-8, 15-13) el 23 de octubre y perdió un solo set en todo el torneo, 15-13 ante Polonia (Olympics.com, Wikipedia); 6 equipos (Wikipedia); lo vio el 80% del país (Olympics.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes qué país ganó la primera medalla de oro olímpica del voleibol femenino? ¡Japón, en su propia casa!",
+      "narration_en": "Do you know which country won the first Olympic gold in women's volleyball? Japan, on home soil!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "JPN",
+        "contar": false
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en los Juegos Olímpicos de Tokio, en mil novecientos sesenta y cuatro, el año en que el voleibol llegó a los Juegos.",
+      "narration_en": "It was at the Tokyo Olympic Games, in nineteen sixty-four, the year volleyball arrived at the Olympics.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1964"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Las japonesas entrenaban durísimo y jugaban como un reloj. En todo el torneo perdieron un solo set.",
+      "narration_en": "The Japanese players trained super hard and played like clockwork. In the whole tournament they lost just one set.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En el último partido vencieron a la Unión Soviética, tres sets a cero.",
+      "narration_en": "In the last match they beat the Soviet Union, three sets to nothing.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "JPN",
+        "visitante": "URS",
+        "goles_local": "3",
+        "goles_visitante": "0",
+        "extra": "1964"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "¡Ocho de cada diez personas en Japón lo vieron por televisión! Fue una fiesta en todo el país.",
+      "narration_en": "Eight out of ten people in Japan watched it on TV! The whole country celebrated.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "80",
+        "unidad": "%"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te gusta más el voleibol de sala o el de playa? Cuéntame en los comentarios.",
+      "narration_en": "Do you like indoor or beach volleyball better? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

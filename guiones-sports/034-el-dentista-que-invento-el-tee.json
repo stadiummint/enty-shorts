@@ -1,0 +1,77 @@
+{
+  "slug": "el-dentista-que-invento-el-tee",
+  "deporte": "golf",
+  "tema": "inventos",
+  "title_es": "El dentista que inventó el tee de golf ⛳",
+  "title_en": "The dentist who invented the golf tee ⛳",
+  "miniatura": "Un dentista inventó el tee",
+  "description_es": "Antes, los golfistas levantaban la pelota sobre un montoncito de arena mojada para el primer golpe. En 1899, el dentista George Grant, de Boston, patentó un tee de madera con punta de hule: fue la primera patente de un tee en Estados Unidos.",
+  "description_en": "Golfers used to perch the ball on a little mound of wet sand for the first shot. In 1899, Boston dentist George Grant patented a wooden tee with a rubber top: the first tee patent in the United States.",
+  "hashtags": [
+    "Golf",
+    "Inventos",
+    "Historia"
+  ],
+  "fuentes": [
+    "https://www.usga.org/content/usga/home-page/articles/2018/07/dr--george-grant-and-evolution-of-the-golf-tee-.html",
+    "https://www.pga.com/archive/how-dr-george-f-grant-went-african-american-dentist-golf-tee-inventor"
+  ],
+  "verificado": "2026-12-18: Antes se usaba un montoncito de arena mojada (USGA, PGA); George F. Grant, dentista, patentó un tee de madera con punta flexible de hule el 12 de diciembre de 1899, patente 638,920 (USGA, PGA); primera patente de tee en EUA (USGA).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el tee, el palito donde se pone la pelota de golf, lo inventó un dentista?",
+      "narration_en": "Did you know the tee, the little peg you put the golf ball on, was invented by a dentist?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antes, para el primer golpe, los golfistas hacían un montoncito de arena mojada con la mano y ponían la pelota encima.",
+      "narration_en": "Before, for the first shot, golfers made a little pile of wet sand by hand and set the ball on top.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "En cada hoyo había una caja de arena. ¡Las manos terminaban todas sucias!",
+      "narration_en": "Every hole had a box of sand. Their hands ended up all dirty!",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Entonces el doctor George Grant, un dentista de Boston, inventó un palito de madera con la punta de hule.",
+      "narration_en": "So Doctor George Grant, a dentist from Boston, invented a little wooden peg with a rubber top.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "USA",
+        "contar": false
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Lo patentó en mil ochocientos noventa y nueve. Fue la primera patente de un tee en Estados Unidos.",
+      "narration_en": "He patented it in eighteen ninety-nine. It was the first tee patent in the United States.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1899"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Qué inventarías tú para tu deporte favorito? Cuéntame en los comentarios.",
+      "narration_en": "What would you invent for your favorite sport? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

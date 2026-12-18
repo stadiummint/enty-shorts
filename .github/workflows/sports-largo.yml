@@ -2,7 +2,7 @@ name: Sports · Producir video largo de Enty Sports
 
 # Cada madrugada toma el siguiente guion de largos-sports/ que no se ha producido, graba las voces (español e
 # inglés) en 8 máquinas a la vez, arma el video horizontal y lo deja programado en el canal de Enty Sports
-# a las 12:00 pm (Ciudad de México), con capítulos, miniatura y el audio en inglés para el doblaje.
+# a la 1:00 pm (Ciudad de México), con capítulos, miniatura y el audio en inglés para el doblaje.
 on:
   schedule:
     - cron: "40 7 * * *"   # 1:40 am Ciudad de México

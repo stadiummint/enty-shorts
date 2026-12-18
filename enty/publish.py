@@ -109,7 +109,7 @@ def upload_drive(story: dict, files: list[Path]) -> str:
 
 
 def next_slot(taken: set[str] | None = None) -> str:
-    """Primer horario libre (11:00, 15:00, 20:00 de Ciudad de México) a partir de ahora + 30 min,
+    """Primer horario libre (7:00, 9:00, 11:00, 15:00, 17:00, 19:00, 21:00 de Ciudad de México) a partir de ahora + 30 min,
     saltando los que ya ocupa otro video del historial. ISO UTC para la API de YouTube."""
     from datetime import datetime, timedelta
     from zoneinfo import ZoneInfo

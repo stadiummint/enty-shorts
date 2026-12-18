@@ -1,0 +1,79 @@
+{
+  "slug": "el-saco-verde-del-campeon",
+  "deporte": "golf",
+  "tema": "tradiciones",
+  "title_es": "El premio más famoso del golf es… ¡un saco verde! ⛳",
+  "title_en": "Golf's most famous prize is… a green jacket! ⛳",
+  "miniatura": "Un saco verde de premio",
+  "description_es": "En el Masters de Augusta, el campeón recibe un saco verde. Los socios del club empezaron a usarlo en 1937 para que el público los reconociera, y desde 1949 se le da al ganador, que solo puede sacarlo del club durante su año como campeón.",
+  "description_en": "At the Masters in Augusta, the champion receives a green jacket. Club members started wearing it in 1937 so fans could spot them, and since 1949 it has gone to the winner, who can only take it off the grounds during his year as champion.",
+  "hashtags": [
+    "Golf",
+    "Masters",
+    "Tradiciones"
+  ],
+  "fuentes": [
+    "https://www.nbcsports.com/golf/news/masters-tournament-history-of-the-green-jacket",
+    "https://www.pgatour.com/article/news/style-insider/2024/04/08/green-jacket-75-year-anniversary-origins-history-tradition-jack-nicklaus-tiger-woods-scottie-scheffler"
+  ],
+  "verificado": "2026-12-18: Los socios de Augusta National usaron el saco verde desde 1937 para que el público supiera a quién pedir ayuda; Sam Snead fue el primer campeón en recibirlo, en 1949; el ganador solo puede sacarlo del club durante su año de campeón (NBC Sports/Golf Channel; PGA Tour, 75 aniversario en 2024).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que en el torneo de golf más famoso el premio no es una copa, sino un saco verde?",
+      "narration_en": "Did you know that at the most famous golf tournament the prize isn't a cup, but a green jacket?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El torneo se llama el Masters, y se juega cada año en Augusta, en Estados Unidos.",
+      "narration_en": "The tournament is called the Masters, and it's played every year in Augusta, in the United States.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "USA",
+        "contar": false
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Al principio, el saco verde lo usaban los socios del club, para que el público supiera a quién pedirle ayuda.",
+      "narration_en": "At first, the green jacket was worn by club members, so fans would know who to ask for help.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1937"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En mil novecientos cuarenta y nueve se lo dieron por primera vez al campeón, Sam Snead, ¡y se volvió tradición!",
+      "narration_en": "In nineteen forty-nine they gave it to the champion, Sam Snead, for the first time, and it became a tradition!",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1937",
+          "1949"
+        ]
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay una regla curiosa: el campeón solo puede llevarse el saco a casa durante su año como campeón. Luego vuelve al club.",
+      "narration_en": "There's a funny rule: the champion can only take the jacket home during his year as champion. Then it goes back to the club.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Prefieres ganar un saco o una copa? Cuéntame en los comentarios.",
+      "narration_en": "Would you rather win a jacket or a trophy? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

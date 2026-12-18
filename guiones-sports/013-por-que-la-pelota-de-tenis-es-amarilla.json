@@ -1,0 +1,78 @@
+{
+  "slug": "por-que-la-pelota-de-tenis-es-amarilla",
+  "deporte": "tenis",
+  "tema": "orígenes",
+  "title_es": "¿Por qué las pelotas de tenis son amarillas? 🎾",
+  "title_en": "Why are tennis balls yellow? 🎾",
+  "miniatura": "Antes eran blancas",
+  "description_es": "Las pelotas de tenis eran blancas o negras. En 1972 la Federación Internacional de Tenis aprobó las amarillas porque se veían mejor en la televisión. Wimbledon siguió con pelotas blancas hasta 1986.",
+  "description_en": "Tennis balls used to be white or black. In 1972 the International Tennis Federation approved yellow ones because they were easier to see on TV. Wimbledon kept using white balls until 1986.",
+  "hashtags": [
+    "Tenis",
+    "Tennis",
+    "Wimbledon"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Tennis_ball",
+    "https://www.nbcnewyork.com/news/sports/tennis/why-tennis-balls-are-yellow/5561395/"
+  ],
+  "verificado": "2026-12-18: antes eran blancas o negras; la ITF introdujo las amarillas en 1972 por verse mejor en televisión; Wimbledon cambió hasta 1986. Wikipedia y NBC New York.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las pelotas de tenis son amarillas? ¡Antes eran blancas!",
+      "narration_en": "Why are tennis balls yellow? They used to be white!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Por mucho tiempo se jugó con pelotas blancas, y a veces negras.",
+      "narration_en": "For a long time, people played with white balls, and sometimes black ones.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Pero cuando el tenis llegó a la televisión, en la pantalla casi no se veían.",
+      "narration_en": "But when tennis came to television, they were hard to see on the screen.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Por eso, en mil novecientos setenta y dos, la federación internacional aprobó las pelotas amarillas.",
+      "narration_en": "So in nineteen seventy-two, the international federation approved yellow balls.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1972"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El torneo de Wimbledon siguió con pelotas blancas hasta mil novecientos ochenta y seis.",
+      "narration_en": "The Wimbledon tournament kept using white balls until nineteen eighty-six.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          1972,
+          1986
+        ]
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿De qué color te gustaría que fueran? Cuéntame en los comentarios.",
+      "narration_en": "What color would you like them to be? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Guía para escribir los videos largos de Enty
 
-Cada día sale un **video largo educativo** (horizontal, de 9 a 10 minutos) a las **12:00 pm** (Ciudad de México).
+Cada día sale un **video largo educativo** (horizontal, de 9 a 10 minutos) a la **1:00 pm** (Ciudad de México).
 Enty está a la izquierda, platicando con los niños, y a la derecha hay una **pizarra** donde los dibujos van
 apareciendo mientras habla. También puede haber partes de **cuento** con los amigos.
 
@@ -127,4 +127,4 @@ python -m enty.largo muestra largos/NNN-slug.json      # opcional: hoja con cuad
 ```
 
 Al hacer push a `main`, GitHub Actions graba las voces, arma el video y lo programa para el siguiente
-mediodía libre (12:00 pm). A esa misma hora se copia a Facebook.
+horario libre de la 1:00 pm. A esa misma hora se copia a Facebook.

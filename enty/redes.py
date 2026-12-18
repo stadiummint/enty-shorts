@@ -257,7 +257,7 @@ def diagnostico() -> None:
 
 
 def largos(slug: str | None = None) -> None:
-    """Videos largos: a su hora (12:00 pm) se suben a Facebook como video normal. Instagram no, porque ahí
+    """Videos largos: a su hora (1:00 pm) se suben a Facebook como video normal. Instagram no, porque ahí
     solo caben Reels cortos."""
     from datetime import datetime, timezone
 

@@ -8,7 +8,8 @@ on:
     branches: [main]
     paths: ["guiones-sports/**.json"]
   schedule:
-    - cron: "20 10 * * *"   # 4:20 am Ciudad de México: sigue con los guiones que quedaron en cola
+    - cron: "20 10 * * *"   # 4:20 am Ciudad de México: primera tanda (4 Shorts)
+    - cron: "30 13 * * *"   # 7:30 am: segunda tanda (los 3 que faltan)
   workflow_dispatch:
 
 permissions:
@@ -50,7 +51,7 @@ jobs:
         id: prep
         if: env.SPORTS_3D == '1'
         env:
-          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '3' }}
+          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '7' }}
         run: python -m sports.preparar
       - uses: actions/upload-artifact@v4
         if: steps.prep.outputs.hay == '1'
@@ -149,9 +150,9 @@ jobs:
         run: python -m sports.guion guiones-sports/*.json || true
       - name: Producir los guiones pendientes
         env:
-          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '3' }}
+          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '7' }}
           SPORTS_AUTO_SCHEDULE: ${{ vars.SPORTS_AUTO_SCHEDULE || '1' }}
-          SPORTS_SCHEDULE: ${{ vars.SPORTS_SCHEDULE || '11:00,15:00,20:00' }}
+          SPORTS_SCHEDULE: ${{ vars.SPORTS_SCHEDULE || '07:00,09:00,11:00,15:00,17:00,19:00,21:00' }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}

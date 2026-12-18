@@ -19,7 +19,7 @@ def main() -> None:
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--voz-demo", action="store_true", help="tono de prueba en lugar de voz real")
     ap.add_argument("--no-publish", action="store_true")
-    ap.add_argument("--slot", type=int, default=0, help="posición del video en el día (0, 1, 2) para su horario")
+    ap.add_argument("--slot", type=int, default=0, help="posición del video en el día (0 a 6) para su horario")
     args = ap.parse_args()
 
     if args.voz_demo:

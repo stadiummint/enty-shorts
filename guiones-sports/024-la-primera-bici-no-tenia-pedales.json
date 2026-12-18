@@ -1,0 +1,77 @@
+{
+  "slug": "la-primera-bici-no-tenia-pedales",
+  "deporte": "ciclismo",
+  "tema": "orígenes",
+  "title_es": "La primera bicicleta no tenía pedales 🚲",
+  "title_en": "The first bicycle had no pedals 🚲",
+  "miniatura": "La bici sin pedales",
+  "description_es": "El 12 de junio de 1817, en Mannheim, Alemania, Karl Drais recorrió unos 14 kilómetros en su «máquina para correr»: dos ruedas de madera sin pedales que se empujaban con los pies. Es la abuela de la bicicleta.",
+  "description_en": "On June 12, 1817, in Mannheim, Germany, Karl Drais rode about 14 kilometers on his 'running machine': two wooden wheels with no pedals, pushed along with the feet. It's the grandmother of the bicycle.",
+  "hashtags": [
+    "Ciclismo",
+    "Inventos",
+    "Historia"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Karl_Drais",
+    "https://www.irishtimes.com/culture/heritage/world-s-first-bicycle-ride-took-place-200-years-ago-1.3112354"
+  ],
+  "verificado": "2026-12-18: Primer viaje el 12 de junio de 1817 en Mannheim (Wikipedia, Irish Times); unos 14 km ida y vuelta en poco más de una hora (Wikipedia; Irish Times: en menos de una hora, así que se dice «como una hora»); sin pedales (Wikipedia; Irish Times describe el armazón). Lo de los caballos y el «año sin verano» no se usa: el propio Irish Times dice que no está probado.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que la primera bicicleta del mundo no tenía pedales? ¡Se avanzaba empujando con los pies!",
+      "narration_en": "Did you know the world's first bicycle had no pedals? You moved by pushing with your feet!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "rueda"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La inventó Karl Drais, en Alemania, y la llamó máquina para correr.",
+      "narration_en": "Karl Drais invented it in Germany, and he called it a running machine.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "GER",
+        "contar": false
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Tenía dos ruedas de madera, un asiento y un manubrio. Te sentabas y caminabas a zancadas largas.",
+      "narration_en": "It had two wooden wheels, a seat and handlebars. You sat down and walked with long strides.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "rueda"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El doce de junio de mil ochocientos diecisiete hizo su primer viaje: unos catorce kilómetros, en más o menos una hora.",
+      "narration_en": "On June twelfth, eighteen seventeen, he made his first trip: about fourteen kilometers, in about an hour.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "14",
+        "unidad": "km"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los pedales llegaron muchos años después. ¡Por eso hoy los niños aprenden con bicis sin pedales, como la de Drais!",
+      "narration_en": "Pedals came many years later. That's why kids today learn on balance bikes, just like Drais's!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "rueda"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Tú aprendiste con pedales o sin pedales? Cuéntame en los comentarios.",
+      "narration_en": "Did you learn with pedals or without? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

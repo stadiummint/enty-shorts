@@ -2,7 +2,7 @@
 
 Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas del deporte**, en español (audio principal) e inglés (doblaje). Sano, positivo y educativo, para toda la familia.
 
-Esta guía la sigue Claude en la tarea diaria: escribe **3 guiones de Short** (salen a las 11:00, 15:00 y 20:00) y **1 guion de video largo** (sale a las 12:00), los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa.
+Esta guía la sigue Claude en la tarea diaria: escribe **7 guiones de Short** (salen a las 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00) y **1 guion de video largo** (sale a las 13:00), los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa.
 
 ## Antes de escribir y al terminar
 
