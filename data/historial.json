@@ -157,5 +157,53 @@
     "description_es": "¿Tu peque sabe lo especial que es? Nubi creía que su lluvia solo molestaba, hasta que los girasoles la necesitaron. Un cuento corto sobre la autoestima.",
     "publicar_en": "2026-12-19T21:00:00Z",
     "segundos": 31.9
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "el-eco-de-la-cueva",
+    "title_es": "¿Quién habla dentro de la cueva? 🌙",
+    "theme": "valentía",
+    "setting": "la cueva",
+    "moral_es": "ser valiente es dar un pasito aunque tengas miedo",
+    "youtube_id": "NH0E6rBFsHk",
+    "description_es": "¿Tu peque se asusta con los ruidos de la noche? Enty descubre que la voz misteriosa de la cueva es solo su eco. Un cuento tranquilo para antes de dormir.",
+    "publicar_en": "2026-12-18T23:00:00Z",
+    "segundos": 33.2
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "el-regalo-secreto-para-tito",
+    "title_es": "¡Kiki casi arruina la sorpresa! 🎁",
+    "theme": "guardar una sorpresa",
+    "setting": "el jardín",
+    "moral_es": "esperar el momento justo hace las sorpresas más bonitas",
+    "youtube_id": "OhJmBiZ2Ofc",
+    "description_es": "¿A tu peque le cuesta guardar un secreto? Kiki tiene que esperar para darle a Tito su regalo de cumpleaños. Un cuento corto sobre la paciencia.",
+    "publicar_en": "2026-12-19T01:00:00Z",
+    "segundos": 33.3
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "un-abrazo-en-la-nieve",
+    "title_es": "¡Lumi tiene mucho frío! ❄️",
+    "theme": "cuidar a los amigos",
+    "setting": "la nieve",
+    "moral_es": "un abrazo puede calentar el corazón",
+    "youtube_id": "OHF01jCdwhI",
+    "description_es": "¿Tu peque sabe cómo cuidar a un amigo? En la nieve, Lumi tiene frío y sus amigos la abrazan para darle calor. Un cuento corto sobre la amistad.",
+    "publicar_en": "2026-12-19T03:00:00Z",
+    "segundos": 34.1
+  },
+  {
+    "date": "2026-12-18",
+    "slug": "lumi-y-el-farol",
+    "title_es": "Lumi no se atreve a pedir ayuda 🏮",
+    "theme": "pedir ayuda",
+    "setting": "el estanque de noche",
+    "moral_es": "pedir ayuda está bien",
+    "youtube_id": "7qQNgM5CE7o",
+    "description_es": "¿A tu peque le cuesta pedir ayuda? Lumi intenta encender un farol enorme ella sola, hasta que se anima a pedirles ayuda a sus amigos. Un cuento tranquilo para dormir.",
+    "publicar_en": "2026-12-19T13:00:00Z",
+    "segundos": 32.7
   }
 ]
