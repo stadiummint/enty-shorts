@@ -29,12 +29,16 @@ Ninguna conversación depende del historial de otra. Se empieza por este archivo
 | Trabajo | Qué leer antes | Dónde registrar al terminar |
 |---|---|---|
 | Guiones diarios (Shorts y largos de los dos canales) | La guía de guion del repo; «Reglas de dirección que pidió SM» en Parámetros de edición; «Lo que dicen los números» y «Plan para seguir mejorando» en Análisis y plan | Guiones por canal: fila y texto de cada guion nuevo |
-| Edición, render, sonido o revisión diaria de videos | Parámetros de edición: valores del canal, reglas de dirección y últimas filas del registro | Parámetros de edición: fila en «Registro de cambios» y valor corregido en su tabla |
+| Edición, render, sonido o revisión diaria de videos | Parámetros de edición: valores del canal, reglas de dirección y últimas filas del registro; `CALIDAD.md` (catálogo de errores) | Parámetros de edición: fila en «Registro de cambios» y valor corregido en su tabla; cada error nuevo, en `CALIDAD.md` y en «Catálogo de errores» de Parámetros de edición |
 | Números, crecimiento y monetización | Análisis y plan hacia la meta | Análisis y plan: «Registro diario», tablas y plan |
 | Cuentas, perfiles, flujos, horarios o un canal nuevo | Documento maestro | Documento maestro: la sección que cambie y «Pendientes» |
 | Cualquier otro | Documento maestro, sección «Empieza aquí» | El documento que toque |
 
 Las contraseñas, llaves y tokens nunca se copian a un documento, aunque aparezcan en un chat.
+
+## Errores: verlos una vez y que no regresen
+
+Cada error que se ve en un video (lo diga SM o lo encuentre la revisión de las 9:37 PM) se anota en `CALIDAD.md` con una regla que lo mida sola en `sports/calidad3d.py`, se corrige en el código y se resume en la sección «Catálogo de errores» de Parámetros de edición. Antes de fusionar un cambio de 3D, `python -m sports.calidad --matriz --cola` tiene que salir en 0 (el pull request lo corre solo). Este control nunca detiene ni retrasa una publicación: el video sale a su hora y la corrección es para los siguientes.
 
 ## Dónde está cada cosa
 
