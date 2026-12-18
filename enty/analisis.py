@@ -17,10 +17,11 @@ def _hist(name: str) -> list[dict]:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
-def youtube(ids: list[str]) -> dict:
+def youtube(ids: list[str], _creds=None) -> dict:
     from googleapiclient.discovery import build
 
-    from .publish import _creds
+    if _creds is None:
+        from .publish import _creds
 
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
     out = {}
@@ -89,16 +90,21 @@ def main() -> None:
               [dict(e, tipo="largo") for e in _hist("historial_largos.json")]
     viejos = [v for e in entries for v in e.get("youtube_viejos", [])]
     yt = youtube([e["youtube_id"] for e in entries if e.get("youtube_id")] + viejos)
-    rep = {"viejos": {v: yt.get(v) for v in viejos}, "fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": cuentas(),
-           "analytics_error": yt.get("_analytics_error"), "videos": []}
+    meta_error = None
+    try:  # si el token de Meta falla, el reporte de YouTube sale igual
+        cts = cuentas()
+    except (SystemExit, Exception) as exc:  # noqa: BLE001
+        cts, meta_error = {}, str(exc)[:300]
+    rep = {"viejos": {v: yt.get(v) for v in viejos}, "fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": cts,
+           "meta_error": meta_error, "analytics_error": yt.get("_analytics_error"), "videos": []}
     for e in entries:
         row = {"slug": e["slug"], "titulo": e["title_es"], "tipo": e["tipo"], "publicar_en": e.get("publicar_en"),
                "segundos": e.get("segundos")}
         if e.get("youtube_id"):
             row["youtube"] = {**yt.get(e["youtube_id"], {}), **(yt.get("_analytics", {}).get(e["youtube_id"], {}))}
-        if e.get("facebook_id"):
+        if e.get("facebook_id") and not meta_error:
             row["facebook"] = facebook(e["facebook_id"])
-        if e.get("instagram_id"):
+        if e.get("instagram_id") and not meta_error:
             row["instagram"] = instagram(e["instagram_id"])
         rep["videos"].append(row)
     out = config.DATA / "analisis" / f"{rep['fecha']}.json"

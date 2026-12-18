@@ -1,0 +1,55 @@
+"""Reporte de cómo van los videos de Enty Sports en YouTube y Facebook (solo lee, no publica nada).
+
+python -m sports.analisis   → imprime el reporte y guarda data/sports/analisis/AAAA-MM-DD.json
+"""
+import json
+import os
+from datetime import date
+
+from enty import analisis as A, redes as R
+
+from . import config
+from .publicar import _creds
+from .redes import HIST_LARGOS, IG_ID, PAGE_ID, _estado
+
+
+def _hist(p) -> list[dict]:
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def main() -> None:
+    entries = [dict(e, tipo="short") for e in _hist(config.HISTORY_FILE)] + \
+              [dict(e, tipo="largo") for e in _hist(HIST_LARGOS)]
+    st = _estado()  # los ids de Facebook de Sports viven aparte, en data/sports/redes.json
+    viejos = [v for e in entries for v in e.get("youtube_viejos", [])]
+    yt = A.youtube([e["youtube_id"] for e in entries if e.get("youtube_id")] + viejos, _creds)
+    rep = {"fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": {},
+           "analytics_error": yt.get("_analytics_error"), "viejos": {v: yt.get(v) for v in viejos}, "videos": []}
+    tok = os.getenv("SPORTS_META_PAGE_TOKEN", "")
+    if tok and PAGE_ID:
+        os.environ["META_PAGE_TOKEN"] = tok
+        R.PAGE_ID, R.IG_ID, R._PAGE_TOKEN = PAGE_ID, IG_ID, None
+        A.PAGE_ID, A.IG_ID = PAGE_ID, IG_ID
+        try:
+            page = A._get(f"{A.GRAPH}/{PAGE_ID}", fields="followers_count,fan_count")
+            rep["cuentas"]["facebook"] = {k: page.get(k) for k in ("followers_count", "fan_count")}
+        except (SystemExit, Exception) as exc:  # token sin permisos: el reporte de YouTube sale igual
+            rep["cuentas"]["facebook_error"] = str(exc)[:200]
+            tok = ""
+    for e in entries:
+        row = {"slug": e["slug"], "titulo": e["title_es"], "tipo": e["tipo"], "deporte": e.get("deporte"),
+               "publicar_en": e.get("publicar_en"), "segundos": e.get("segundos")}
+        if e.get("youtube_id"):
+            row["youtube"] = {**yt.get(e["youtube_id"], {}), **(yt.get("_analytics", {}).get(e["youtube_id"], {}))}
+        fid = e.get("facebook_id") or st.get(e["slug"], {}).get("facebook_id")
+        if fid and tok:
+            row["facebook"] = A.facebook(fid)
+        rep["videos"].append(row)
+    out = config.DATA / "analisis" / f"{rep['fecha']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

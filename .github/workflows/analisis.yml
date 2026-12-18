@@ -1,8 +1,10 @@
-name: Stories · Analisis de redes
+name: Analisis de redes (Stories y Sports)
 
 # Lee las estadísticas de YouTube, Facebook e Instagram (no publica nada) y las guarda en data/analisis/.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "10 3 * * *"   # 9:10 pm Ciudad de México, antes de la revisión diaria
 
 permissions:
   contents: write
@@ -24,10 +26,21 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: python -m enty.analisis
+      - name: Reporte de Enty Sports
+        continue-on-error: true
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
+          SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+          SPORTS_META_PAGE_TOKEN: ${{ secrets.SPORTS_META_PAGE_TOKEN }}
+          SPORTS_META_PAGE_ID: ${{ vars.SPORTS_META_PAGE_ID }}
+        run: python -m sports.analisis
       - name: Guardar
         run: |
           git config user.name "enty-bot"
           git config user.email "enty-bot@users.noreply.github.com"
-          git add data/analisis
+          git add data/analisis data/sports/analisis
           git diff --cached --quiet || git commit -m "Análisis de redes"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
