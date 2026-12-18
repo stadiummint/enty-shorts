@@ -51,12 +51,14 @@ python -m sports.calidad guiones-sports/007-*.json
 | Ojos en blanco (pupilas volteadas) cuando el actor se mueve | jugada de fútbol, 18 dic | el rig apunta los ojos a un blanco fijo en el mundo; `doblar` lo lleva frente a la cara en cada cuadro |
 | Todos los personajes iguales (mismo pelo, misma playera blanca) | cierre con tres personajes, 18 dic | Blender agrega «.001» al nombre del material en cada copia del actor: `_base()` lo quita antes de teñir; `variar()` cambia pelo y piel de rivales y compañeros |
 | El actor no se bajaba en GitHub (HTTP 403) | prueba de miniaturas, 18 dic | Blender Studio rechaza al cliente de Python: se baja con curl y queda en caché (`enty-actores-rain-v1`). El trabajo `portadas` del control sale en rojo si el actor no cargó |
+| Pateador de espaldas a la cámara y cortado en la orilla al arrancar | jugada de fútbol con actor, 18 dic | con actor el pateador llega en diagonal desde la izquierda (`SALIDA_PATEADOR_ACTOR`), la cámara va del lado hacia el que corre (`banda=1`) y sus pies y cabeza del arranque entran en los puntos que la cámara debe ver |
+| Shorts subidos dos veces y miniaturas con 404 | producción de Sports, 18 dic | una corrida que esperó en la cola arrancó con el historial viejo: `salud/refrescar.al_dia` trae el historial de main antes de decidir qué falta (Stories y Sports) |
 
 ## Lo que sigue (para llegar a calidad de película)
 
 - La escena tiene que mostrar lo que dice la voz: hoy hay jugadas, números y festejos genéricos. Faltan objetos
   y lugares del guion (televisor antiguo, satélite, mar abierto para la nadadora del Canal, etc.).
-- Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
+- Personaje con piel continua: hecho con Rain y Snow (`sports/actor3d.py`, reparto por deporte). Falta: más actores de Blender Studio (
   niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
 - Expresiones de cara: hay sonrisa, alegría y asombro fijos por escena y la mirada sigue la cabeza. Falta parpadeo y
   que la mirada siga al balón.

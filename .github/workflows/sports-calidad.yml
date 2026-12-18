@@ -79,7 +79,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/enty-actores
-          key: enty-actores-rain-v1
+          key: enty-actores-v2
       - name: Arte 3D de tres miniaturas
         run: |
           set -o pipefail

@@ -14,29 +14,48 @@ from pathlib import Path
 import bpy
 from mathutils import Euler, Matrix, Vector
 
-CREDITO = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"  # igual que config.CREDITO_3D
+CREDITO = "Personajes 3D: Rain y Snow © Blender Foundation | studio.blender.org (CC-BY 4.0)"  # igual que config.CREDITO_3D
+# Personajes de Blender Studio (todos CC-BY 4.0). «playera» y «pantalon»: terminaciones de los materiales que se
+# tiñen con los colores del equipo; «quitar»: mallas que no van en una cancha (lentes, cadena, gorra);
+# «apagar»: propiedades del rig que se ponen en 0.
 ACTORES = {
     "rain": {"url": "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend",
-             "coleccion": "CH-rain", "rig": "RIG-rain", "alto": 1.65},
+             "coleccion": "CH-rain", "rig": "RIG-rain", "alto": 1.65, "nombre": "Rain",
+             "playera": (".top",), "pantalon": (".jeans",), "quitar": ("scarf",), "apagar": ("Scarf",)},
+    "jay": {"url": "https://studio.blender.org/download-source/files/5f/5fe2b56638e96ce325e47b916524ded5/"
+                   "5fe2b56638e96ce325e47b916524ded5.blend",
+            "coleccion": "CH-jay", "rig": "RIG-jay", "alto": 1.5, "nombre": "Jay (Sprite Fright)",
+            "playera": (".jacket_main",), "pantalon": (".pants_red", ".shorts_red"),
+            "quitar": ("shades", "chain", "hat"), "apagar": ("Glasses", "Chain")},
+    "snow": {"url": "https://studio.blender.org/download-source/files/ba/0f/ba0fe6d810333b1d73c1c359e4dc03cb-6.zip",
+             "zip": "Snow/snow_v4.2.blend", "coleccion": "CH-snow", "rig": "RIG-Snow", "alto": 2.09,
+             "nombre": "Snow", "realce": 7.0, "playera": (".shirt",), "pantalon": (".pants",), "quitar": (), "apagar": ()},
 }
+# nombre de hueso en el rig de Rain → otros nombres que usan los demás rigs
+ALIAS = {"Upperarm": ("UpperArm",), "Hand": ("Wrist",), "Shin": ("Knee",), "RibCage": ("RibCage", "Ribcage")}
 CACHE = Path(os.getenv("ENTY_ACTORES", str(Path.home() / ".cache" / "enty-actores")))
 
 
 def descargar(nombre: str = "rain") -> Path | None:
     """Ruta local del .blend del actor; lo baja si no está. None si no se puede (la escena usa el muñeco de siempre)."""
     a = ACTORES[nombre]
-    destino = CACHE / f"{nombre}.blend"
+    destino = CACHE / nombre / a["zip"] if a.get("zip") else CACHE / f"{nombre}.blend"
     if destino.exists() and destino.stat().st_size > 1_000_000:
         return destino
     try:
         CACHE.mkdir(parents=True, exist_ok=True)
-        tmp = destino.with_suffix(".tmp")
+        tmp = CACHE / f"{nombre}.tmp"
         # con curl: el servidor de Blender Studio rechaza al cliente de Python (403)
         import subprocess
-        subprocess.run(["curl", "-sSfL", "--retry", "3", "--max-time", "600", "-o", str(tmp), a["url"]], check=True)
+        subprocess.run(["curl", "-sSfL", "--retry", "3", "--max-time", "900", "-o", str(tmp), a["url"]], check=True)
         if tmp.stat().st_size < 1_000_000:
             raise RuntimeError("archivo incompleto")
-        tmp.rename(destino)
+        if a.get("zip"):        # el personaje viene con sus texturas en un zip
+            import zipfile
+            zipfile.ZipFile(tmp).extractall(CACHE / nombre)
+            tmp.unlink()
+        else:
+            tmp.rename(destino)
         return destino
     except Exception as exc:  # noqa: BLE001
         print(f"   (no se pudo bajar el actor {nombre}: {str(exc)[:120]})", flush=True)
@@ -52,6 +71,48 @@ def _base(nombre: str) -> str:
     return re.sub(r"(\.\d{3})+$", "", nombre.lower())
 
 
+REPARTO = [a for a in os.getenv("ENTY_REPARTO", "rain,snow").split(",") if a in ACTORES]
+
+
+def reparto(deporte: str, k: int) -> tuple[str, int]:
+    """Quién actúa: el protagonista (k=0) cambia de un deporte a otro y los demás (k=1, 2…) son otros actores o
+    el mismo actor con otro pelo y piel. Regresa (actor, variante)."""
+    import zlib
+    base = zlib.crc32(deporte.encode()) % len(REPARTO)
+    nombre = REPARTO[(base + k) % len(REPARTO)]
+    return nombre, (k // len(REPARTO))
+
+
+def disponibles() -> list[str]:
+    return [a for a in REPARTO if disponible(a)]
+
+
+class _Huesos:
+    """Los huesos del rig con los nombres de Rain, aunque el rig los llame distinto (FK-Wrist = FK-Hand)."""
+
+    def __init__(self, huesos):
+        self.h = huesos
+
+    def _n(self, nombre: str) -> str:
+        if nombre in self.h:
+            return nombre
+        for k, otros in ALIAS.items():
+            if k in nombre:
+                for o in otros:
+                    if nombre.replace(k, o) in self.h:
+                        return nombre.replace(k, o)
+        return nombre
+
+    def __getitem__(self, nombre):
+        return self.h[self._n(nombre)]
+
+    def get(self, nombre, defecto=None):
+        return self.h.get(self._n(nombre), defecto)
+
+    def __contains__(self, nombre):
+        return self._n(nombre) in self.h
+
+
 class Actor:
     def __init__(self, nombre: str = "rain", pos=(0, 0, 0), alto: float = 2.3, mira: float = 0.0):
         a = ACTORES[nombre]
@@ -60,18 +121,20 @@ class Actor:
             dst.collections = [a["coleccion"]]
         col = dst.collections[0]
         bpy.context.scene.collection.children.link(col)
-        self.realce = 1.3
+        self.realce = a.get("realce", 1.3)   # la tela original es oscura: cuánto se aclara antes de teñir
         self.rig = next(o for o in col.all_objects if o.name.startswith(a["rig"]))
         self.s = alto / a["alto"]
         self.rig.scale = (self.s,) * 3
         self.rig.location = pos
         self.rig.rotation_euler = (0, 0, mira)
-        self.pb = self.rig.pose.bones
+        self.pb = _Huesos(self.rig.pose.bones)
+        self.datos = a
         self.mallas = [o for o in col.all_objects if o.type == "MESH"]
-        props = self.pb["Properties_IKFK"]
-        for k in list(props.keys()):
-            if k.startswith("ik_") and isinstance(props[k], (int, float)):
-                props[k] = 0.0      # brazos, piernas y espalda en FK: se apuntan hueso por hueso
+        for b in self.rig.pose.bones:            # brazos, piernas y espalda en FK: se apuntan hueso por hueso
+            for k in list(b.keys()):
+                if (k.startswith("ik_") and isinstance(b[k], (int, float)) and not isinstance(b[k], bool)
+                        and not any(x in k for x in ("stretch", "parents", "pole"))):
+                    b[k] = 0.0
         self._upd()
 
     def _upd(self):
@@ -133,11 +196,15 @@ class Actor:
         r = math.radians
         jaw, comisura, ceja = {"sonrisa": (3, 0.009, 0.003), "feliz": (10, 0.010, 0.006),
                                "asombro": (14, 0.002, 0.009)}.get(gesto, (0, 0, 0))
-        self.pb["MSTR-Jaw"].rotation_mode = "XYZ"
-        self.pb["MSTR-Jaw"].rotation_euler = Euler((r(jaw), 0, 0))
-        for s in ("L", "R"):
-            self.pb[f"ACT-Lips_Corner.{s}"].location = (0, comisura, 0)
-            self.pb[f"MSTR-Eyebrow.{s}"].location = (0, 0, ceja)
+        quijada = self.pb.get("MSTR-Jaw")
+        if quijada is not None:
+            quijada.rotation_mode = "XYZ"
+            quijada.rotation_euler = Euler((r(jaw), 0, 0))
+        for s in ("L", "R"):          # cada rig tiene su cara: lo que no exista se deja como viene
+            for hueso, loc in ((f"ACT-Lips_Corner.{s}", (0, comisura, 0)), (f"MSTR-Eyebrow.{s}", (0, 0, ceja))):
+                b = self.pb.get(hueso)
+                if b is not None:
+                    b.location = loc
         self._upd()
 
     # ------------------------------------------------------------ doblaje de un muñeco animado
@@ -218,8 +285,6 @@ class Actor:
         sc = bpy.context.scene
         sc.frame_set(1)
         reposo = self._reposo_muneco()
-        # hacia dónde mira la cara, en las coordenadas del hueso de la cabeza (en reposo ve hacia -y)
-        reposo_frente = (self.pb["FK-Head"].matrix.to_3x3().normalized().inverted() @ Vector((0, -1, 0))).normalized()
         piezas = {"torso": p.torso, "cabeza": p.cabeza, **p.j}
         # el actor se escala para que sus piernas midan lo mismo que las del muñeco: los pies quedan en el piso
         pierna = ((self.mundo("FK-Thigh.L") - self.mundo("FK-Shin.L")).length
@@ -235,9 +300,12 @@ class Actor:
                 o.hide_render = True
         # los ojos miran a un blanco que el rig deja fijo en el mundo: si la cabeza se mueve, las pupilas se
         # voltean hacia atrás (ojos en blanco). El blanco se lleva frente a la cara en cada cuadro.
-        mira = self.pb.get("TGT-Eyes")
-        if mira is not None:
-            for k in mira.constraints:
+        cab0 = self.pb["FK-Head"].matrix.copy()
+        miras = [b for b in (self.pb.get("TGT-Eyes"),) if b is not None] or \
+            [b for b in (self.pb.get("TGT-Eye.L"), self.pb.get("TGT-Eye.R")) if b is not None]
+        miras = [(b, cab0.inverted() @ b.matrix.copy()) for b in miras]   # dónde quedan, visto desde la cabeza
+        for b, _ in miras:
+            for k in b.constraints:
                 k.mute = True
         import time
         t0 = time.time()
@@ -268,11 +336,10 @@ class Actor:
                     b.keyframe_insert("rotation_quaternion", frame=f)
                 self._upd()
             self._contactos(piezas, reposo, inv, f)
-            if mira is not None:
-                cab = self.pb["FK-Head"]
-                frente = cab.matrix.to_3x3().normalized() @ reposo_frente
-                mira.matrix = Matrix.Translation(cab.head + frente * 1.2)
-                mira.keyframe_insert("location", frame=f)
+            cab = self.pb["FK-Head"].matrix.copy()
+            for b, rel in miras:            # el blanco de los ojos se mueve con la cabeza
+                b.matrix = cab @ rel
+                b.keyframe_insert("location", frame=f)
         # las mallas se quedan fuera de la vista (no del render): avanzar cuadros no las evalúa de balde
         print(f"   doblaje de {len(lista)} cuadros: {time.time() - t0:.0f} s", flush=True)
 
@@ -316,16 +383,19 @@ class Actor:
                 nt.links.new(nodo.outputs["Color"], entra)
 
     def quitar_bufanda(self) -> None:
-        # La bufanda la esconde un driver del rig: hay que apagar la propiedad, no solo el objeto.
-        pb = self.rig.pose.bones.get("Properties_Character_Rain")
-        if pb is not None and "Scarf" in pb.keys():
-            pb["Scarf"] = False
+        """Quita lo que no va en una cancha (bufanda, lentes, cadena, gorra). Muchas de esas piezas las esconde o
+        enseña un driver del rig: se apaga la propiedad y se quitan los drivers."""
+        for b in self.rig.pose.bones:
+            for k in self.datos.get("apagar", ()):
+                if k in b.keys():
+                    b[k] = 0
+        quitar = self.datos.get("quitar", ())
         for o in self.mallas:
-            if o.animation_data:
-                for d in list(o.animation_data.drivers):
-                    if "scarf" in o.name and d.data_path in ("hide_render", "hide_viewport"):
-                        o.animation_data.drivers.remove(d)
-            if "scarf" in o.name:
+            if any(q in o.name.lower() for q in quitar):
+                if o.animation_data:
+                    for d in list(o.animation_data.drivers):
+                        if d.data_path in ("hide_render", "hide_viewport"):
+                            o.animation_data.drivers.remove(d)
                 o.hide_render = True
 
     def ropa(self, playera, pantalon) -> None:
@@ -337,7 +407,8 @@ class Actor:
                 if not m or not m.node_tree:
                     continue
                 n = _base(m.name)
-                color = playera if n.endswith(".top") else pantalon if n.endswith(".jeans") else None
+                color = (playera if n.endswith(self.datos["playera"]) else
+                         pantalon if n.endswith(self.datos["pantalon"]) else None)
                 if color is None:
                     continue
                 if m.users > 1:

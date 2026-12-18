@@ -1445,6 +1445,10 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         return [(f0, (0, -0.3, 0.0))]
     # fútbol, americano y general: patada (a gol o, en americano, entre los postes)
     sale, pelota = (x0 - 1.9, -3.4, 0), (x0 - 0.3, -0.4, 0.42)
+    if P.CON_ACTOR and tipo != "americano":
+        # con un actor de cara se ve la espalda si llega desde atrás de la cámara: llega de lado (como se cobra
+        # de verdad, en diagonal) y la cámara se pone del lado hacia el que corre (ver `jugada`, banda=1)
+        sale = SALIDA_PATEADOR_ACTOR(x0)
     arco = None
     if tipo == "americano":
         postes_americano((x0 + 0.4, 6.2, 0))
@@ -1465,6 +1469,11 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
         return [(contacto, (0, 0, 0)), (pasa, (0.3, 0.8, 1.4)), (pasa + int(1.0 * fps), (0, 0, 0.4))]
     gol = gol_en_red(o, arco, pelota, (x0 + 1.5, 4.6, 1.9), contacto, T.VUELO_GOL, fps, frames, 0.42)
     return [(contacto, (0, 0, 0)), (gol, (0.5, 0.6, 0.0)), (gol + int(1.0 * fps), (0, 0, 0))]
+
+
+def SALIDA_PATEADOR_ACTOR(x0: float) -> tuple:
+    """Donde arranca el pateador cuando hay actor: a la izquierda del balón y un poco atrás."""
+    return (x0 - 2.5, -1.5, 0)
 
 
 METALES = [((1.0, 0.62, 0.1), "oro"), ((0.78, 0.8, 0.84), "plata"), ((0.72, 0.38, 0.14), "bronce")]
@@ -1578,6 +1587,12 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             r["sin_paneo"] = True              # de lado, los dos jugadores obligarían a alejar mucho la cámara
         if BALON.get(deporte) == "voleibol":  # desde el lado del rematador: del otro, la red lo tapa
             r["banda"] = -1
+        if P.CON_ACTOR and BALON.get(deporte, "futbol") == "futbol" and not (domina or pelota or bota):
+            # patada con actor: la cámara del lado hacia el que corre (se le ve la cara, no la espalda) y el
+            # pateador completo desde el primer cuadro (antes arrancaba cortado en la orilla)
+            sx, sy, _ = SALIDA_PATEADOR_ACTOR(x_jugada)
+            r["banda"] = 1
+            r["puntos"] = (r.get("puntos") or []) + [(sx - 0.35, sy, 0.0), (sx, sy, 4.4)]
         if BALON.get(deporte) == "basquet" and not bota:   # el tablero completo siempre en cuadro
             r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
             if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
@@ -1914,21 +1929,23 @@ def doblar_con_actores(deporte: str, frames: list) -> None:
         return
     from sports import actor3d
     import sports.personaje3d as P
-    nombre = os.getenv("ENTY_ACTOR", "rain")
-    if not P.PERSONAJES or not actor3d.disponible(nombre):
+    if not P.PERSONAJES or not actor3d.disponibles():
         return
-    mio = P.prota(deporte)["equipo"]
-    otros = 0
-    for i, p in enumerate(P.PERSONAJES):
+    yo = P.prota(deporte)["seed"]
+    k = 0
+    for p in sorted(P.PERSONAJES, key=lambda q: q.seed != yo):     # el protagonista primero
+        nombre, variante = actor3d.reparto(deporte, 0 if p.seed == yo else k + 1)
+        if p.seed != yo:
+            k += 1
+        if not actor3d.disponible(nombre):
+            nombre, variante = actor3d.disponibles()[0], variante + 1
         act = actor3d.Actor(nombre, (0, 0, 0), 1.65)
         playera, short = P.EQUIPOS[p.equipo % len(P.EQUIPOS)]
         act.ropa(playera, short)
         act.quitar_bufanda()
-        if p.equipo != mio or i > 0:     # el protagonista es siempre el mismo; los demás, otras personas
-            otros += 1
-            act.variar(otros)
+        act.variar(variante)
         act.doblar(p, frames, "sonrisa")
-        print(f"   actor {nombre} dobla a {p.raiz.name}", flush=True)
+        print(f"   actor {nombre} ({variante}) dobla a {p.raiz.name}", flush=True)
 
 
 def cara_de_asombro(p) -> None:
@@ -1982,9 +1999,10 @@ def portada(deporte: str, salida: Path, vertical: bool = True, muestras: int = 9
     P.vestir(deporte)
     fps, fin = 30, 60
     from sports import actor3d
-    if not revisar and os.getenv("ENTY_ACTOR", "rain") and actor3d.disponible(os.getenv("ENTY_ACTOR", "rain")):
-        print(f"   portada con actor: {os.getenv('ENTY_ACTOR', 'rain')}", flush=True)
-        cabeza = _portada_actor(deporte, os.getenv("ENTY_ACTOR", "rain"), fps)
+    actor = os.getenv("ENTY_ACTOR") or actor3d.reparto(deporte, 0)[0]   # el mismo protagonista que en el video
+    if not revisar and actor3d.disponible(actor):
+        print(f"   portada con actor: {actor}", flush=True)
+        cabeza = _portada_actor(deporte, actor, fps)
         return _portada_toma(cam, cabeza, vertical, salida, actor=True)
     p = P.Personaje("estrella", (0, -0.2, 0), 2.3, mira=0.0, **P.prota())
     if BALON.get(deporte) == "medalla":

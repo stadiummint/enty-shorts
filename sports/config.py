@@ -40,4 +40,4 @@ TIMEZONE = os.getenv("SPORTS_TZ", "America/Mexico_City")
 AUTO_SCHEDULE = os.getenv("SPORTS_AUTO_SCHEDULE", "1") == "1"
 MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "3"))  # 3 Shorts al día (el canal tiene su propia cuota de YouTube)
 # Crédito que pide la licencia CC-BY 4.0 del personaje 3D (Blender Studio); va al final de cada descripción.
-CREDITO_3D = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"
+CREDITO_3D = "Personajes 3D: Rain y Snow © Blender Foundation | studio.blender.org (CC-BY 4.0)"
