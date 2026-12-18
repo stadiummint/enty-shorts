@@ -31,6 +31,19 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
           ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - id: py313
+        if: inputs.ya
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender 5.2 y actor de la miniatura
+        if: inputs.ya
+        run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy
+      - if: inputs.ya
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/enty-actores
+          key: enty-actores-rain-v1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -40,6 +53,7 @@ jobs:
         if: inputs.ya
         env:
           ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+          ENTY_BLENDER_PYTHON_PORTADA: ${{ steps.py313.outputs.python-path }}
           SPORTS_PORTADA_MUESTRAS: "32"
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}

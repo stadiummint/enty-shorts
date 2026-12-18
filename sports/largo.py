@@ -452,10 +452,10 @@ def textos(ep: dict, res: dict) -> dict:
     tags = " ".join(f"#{t}" for t in ep.get("hashtags", []))
     es = (f"{ep['description_es']}\n\nEn este video:\n{capitulos(ep, res, 'es')}\n\n"
           f"🏆 Enty Sports: datos e historias curiosas del deporte, en español e inglés. ¡Suscríbete!\n\n"
-          f"#DatosCuriosos #Deportes {tags}").strip()
+          f"#DatosCuriosos #Deportes {tags}\n\n{C.CREDITO_3D}").strip()
     en = (f"{ep['description_en']}\n\nIn this video:\n{capitulos(ep, res, 'en')}\n\n"
           f"🏆 Enty Sports: fun sports facts and stories, in English and Spanish. Subscribe!\n\n"
-          f"#SportsFacts #DidYouKnow {tags}").strip()
+          f"#SportsFacts #DidYouKnow {tags}\n\n{C.CREDITO_3D}").strip()
     return {"title_es": ep["title_es"][:100], "title_en": ep["title_en"][:100], "description_es": es[:4900],
             "description_en": en[:4900]}
 

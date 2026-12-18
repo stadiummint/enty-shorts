@@ -694,6 +694,8 @@ DESTELLO = 110           # opacidad máxima (0-255) del destello de la transici�
 
 USAR_3D = os.getenv("SPORTS_3D", "0") == "1"
 BLENDER_PY = os.getenv("ENTY_BLENDER_PYTHON", "python3.11")
+# La miniatura usa el actor profesional (sports/actor3d.py), que pide Blender 5.2; si no hay, sale con el muñeco.
+BLENDER_PY_PORTADA = os.getenv("ENTY_BLENDER_PYTHON_PORTADA") or BLENDER_PY
 FPS_3D = 30
 TROZO_3D = 45            # cuadros por pedazo de trabajo (se reparten entre muchas máquinas)
 
@@ -923,7 +925,7 @@ def render_arte_portada(deporte: str, horizontal: bool, out: Path) -> bool:
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
         campo = _campo_png(dep, horizontal, out.parent / "campo_portada.png")
-        cmd = [BLENDER_PY, "-m", "sports.escena3d", "{}", "--deporte", dep, "--portada", "--salida", str(out),
+        cmd = [BLENDER_PY_PORTADA, "-m", "sports.escena3d", "{}", "--deporte", dep, "--portada", "--salida", str(out),
                "--muestras", os.getenv("SPORTS_PORTADA_MUESTRAS", "64"), "--campo", str(campo)]
         if horizontal:
             cmd.append("--horizontal")
