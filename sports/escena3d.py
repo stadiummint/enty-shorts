@@ -986,27 +986,37 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
     obj = v.get("objeto") or v.get("icono") or "balon"
     ancho_dep = ANCHO_DEPORTE.get(deporte, ANCHO_DEPORTE.get(BALON.get(deporte, ""), 3.0))
     con_aro = BALON.get(deporte) == "basquet" and tipo in ("numero", "marcador", "icono") and obj not in ("trofeo", "medalla")
-    SUBE_TEXTO, FONDO_TEXTO = (1.8, 2.0) if con_aro else (0.0, 0.6)
+    # En vertical los textos suben por encima del tablero. En horizontal sobra ancho y falta alto: los textos van
+    # a un lado de la canasta (o a los dos, en el marcador) y así la cámara puede quedarse cerca del jugador.
+    lateral = con_aro and not VERTICAL
+    SUBE_TEXTO, FONDO_TEXTO = (1.8, 2.0) if con_aro and VERTICAL else (0.0, 0.6)
+    a_un_lado = lateral and (tipo == "numero" or (tipo == "icono" and bool(v.get("texto"))))
+    x_jugada, x_texto = (-2.0, 3.9) if a_un_lado else (0.0, 0.0)
 
     def jugada() -> dict:
         if T.es_travelling(v, deporte):
             travelling(deporte if deporte in T.TRAVELLING else "atletismo", frames, fps, meta=T.con_meta(v, deporte))
             return {"ancho": 3.2, "travelling": True}
-        r = {"ancho": ancho_dep, "foco": accion_deporte(deporte, frames, fps)}
+        r = {"ancho": ancho_dep, "foco": accion_deporte(deporte, frames, fps, x0=x_jugada)}
         if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
-            r["puntos"] = [(-1.6, 3.5, 7.45), (1.6, 3.5, 7.45)]
+            r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
+            if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
+                r["puntos"] += [(x_jugada - 1.6, -1.6, 0.0), (x_jugada + 0.2, -1.6, 0.0)]
         return r
 
     if tipo == "numero":
-        _numero_con_unidad(str(v.get("valor", "")), str(v.get("unidad") or ""), (0, 0.6, 8.8), 3.4, fps)
+        num = _numero_con_unidad(str(v.get("valor", "")), str(v.get("unidad") or ""), (x_texto, 0.6, 8.8), 3.4, fps,
+                                 maximo=5.6 if a_un_lado else None)
         if v.get("etiqueta"):
-            _texto_pop(v["etiqueta"], (0, 0.6, 6.3), 1.9, WHITE, int(0.6 * fps), fps, "etiqueta")
+            et = _texto_pop(v["etiqueta"], (x_texto, 0.6, 6.3), 1.9, WHITE, int(0.6 * fps), fps, "etiqueta")
+            if a_un_lado:   # al lado de la canasta no hay nadie debajo: la etiqueta baja lo justo para no tocar el número
+                et.location.z = min(et.location.z, num.location.z - num.dimensions.y / 2 - et.dimensions.y / 2 - 0.75)
         return jugada()
     if tipo == "marcador":
         a, b = str(v.get("local", "")), str(v.get("visitante", ""))
         ga, gb = str(v.get("goles_local", "")), str(v.get("goles_visitante", ""))
         for k, (eq, gol) in enumerate(((a, ga), (b, gb))):
-            x = -2.15 if k == 0 else 2.15
+            x = (-1 if k == 0 else 1) * (4.4 if lateral else 2.15)
             _texto_pop(gol, (x, 2.5, 8.6), 3.0, YELLOW, int(0.2 * fps) + k * 5, fps, f"gol{k}")
             if eq:
                 _texto_pop(eq, (x, 2.5, 10.7), 1.9, WHITE, int(0.4 * fps) + k * 5, fps, f"eq{k}")
@@ -1120,23 +1130,23 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
     else:
         r = jugada()
     if v.get("texto"):
-        _texto_pop(v["texto"], (0, 0.6, 8.0), 2.6, YELLOW, int(0.4 * fps), fps, "texto")
+        _texto_pop(v["texto"], (x_texto, 0.6, 8.0), 2.6, YELLOW, int(0.4 * fps), fps, "texto")
     return r
 
 
 ANCHO_DEPORTE = {'atletismo': 3.3, 'natacion': 3.3, 'ciclismo': 2.8, 'basquet': 2.2, 'tenis': 2.2, 'beisbol': 2.2, 'golf': 2.2}
 
 
-def _numero_con_unidad(valor: str, unidad: str, pos, tam, fps):
+def _numero_con_unidad(valor: str, unidad: str, pos, tam, fps, maximo: float | None = None):
     """El número grande y su unidad al lado (a 60% del tamaño), centrados juntos."""
-    MAX = 4.6 if VERTICAL else 9.0  # ancho que cabe en el cuadro
+    MAX = maximo or (4.6 if VERTICAL else 9.0)  # ancho que cabe en el cuadro
     num = _texto_pop(valor, pos, tam, YELLOW, int(0.2 * fps), fps, "numero")
     if num.dimensions.x > MAX:  # número muy largo: más chico para que no se corte
         tam *= MAX / num.dimensions.x
         bpy.data.objects.remove(num, do_unlink=True)
         num = _texto_pop(valor, pos, tam, YELLOW, int(0.2 * fps), fps, "numero")
     if not unidad:
-        return
+        return num
     uni = _texto_pop(unidad, pos, tam * 0.6, TURQ, int(0.45 * fps), fps, "unidad")
     wn, wu, sep = num.dimensions.x, uni.dimensions.x, tam * 0.18
     total = wn + sep + wu
@@ -1152,6 +1162,7 @@ def _numero_con_unidad(valor: str, unidad: str, pos, tam, fps):
     num.location.x = pos[0] - total / 2 + wn / 2
     uni.location.x = pos[0] + total / 2 - wu / 2
     uni.location.z = num.location.z - tam * 0.2  # alineada con la base del número
+    return num
 
 
 def _cuadros() -> Path:
