@@ -147,6 +147,21 @@ def pelota_en_mano(v: dict, deporte: str) -> bool:
             and (v.get("objeto") or v.get("icono") or "balon") == "balon" and not v.get("texto"))
 
 
+PASO_BOTE = 0.62       # cada cuánto toca el piso el balón que bota el basquetbolista (s)
+
+
+def bote(v: dict, deporte: str) -> bool:
+    """En básquet, cuando la escena es el balón solo (icono, sin texto), el jugador lo bota de cerca en vez de
+    volver a tirar a la canasta: el balón se ve grande y el video no repite el mismo tiro."""
+    return (BALON.get(deporte) == "basquet" and v.get("tipo", "icono") == "icono"
+            and (v.get("objeto") or v.get("icono") or "balon") == "balon" and not v.get("texto"))
+
+
+def botes(dur: float) -> list[float]:
+    """Segundo de cada bote: el balón toca el piso justo ahí (y ahí suena)."""
+    return [0.4 + k * PASO_BOTE for k in range(int((dur + 0.1) / PASO_BOTE) + 1)]
+
+
 def sueltas_pelota(dur: float) -> list[float]:
     """Segundo en que suelta la pelota cada vez; la atrapa `AIRE_PELOTA` después (y ahí suena)."""
     return [0.45 + k * PASO_PELOTA for k in range(int((dur + 0.1) / PASO_PELOTA) + 1)]
@@ -237,6 +252,8 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
     elif not es_travelling(v, deporte):
         if dominadas(v, deporte):
             ev += [("patada", t, 0.3) for t in toques_dominadas(dur)]
+        elif bote(v, deporte):                    # el balón contra la duela
+            ev += [("patada", t, 0.28) for t in botes(dur)]
         elif pelota_en_mano(v, deporte):          # la palmada de la pelota al caer en la mano
             ev += [("toc", t + AIRE_PELOTA, 0.22) for t in sueltas_pelota(dur)]
         else:

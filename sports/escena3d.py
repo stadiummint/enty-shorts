@@ -1163,6 +1163,19 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
     import sports.personaje3d as P
     sc = bpy.context.scene
     tipo = BALON.get(deporte, "futbol")
+    if tipo == "basquet" and variante == "bote":
+        # el balón es el protagonista: el jugador lo bota casi de frente a la cámara, con la canasta al fondo
+        canasta((x0 + 0.9, 3.4, 5.2))
+        sitio = (x0 + 0.25, -0.3)
+        p = P.Personaje("botador", (*sitio, 0), 2.3, equipo=1, seed=7, mira=0.3)
+        cuadros = [f0 + int(round(t * fps)) for t in T.botes(frames / fps)]
+        ruta = P.botar(p, f0, frames, fps, sitio, cuadros, 0.42, mira=0.3)
+        o, _ = balon(deporte, tuple(ruta[f0][0]), 0.42)
+        for f in range(f0, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return [(f0, (0, -0.3, 0.0))]
     if tipo == "basquet":
         canasta((x0, 2.6, 5.2))
         p = P.Personaje("tirador", (x0 - 0.8, -1.2, 0), 2.3, equipo=1, seed=7, mira=math.pi)
@@ -1402,11 +1415,11 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                 return {"ancho": 2.7, "travelling": True, "mira_z": 2.3 if VERTICAL else None, "mira_fija": VERTICAL,
                         "puntos": [(-1.6, y0, z0), (2.6, y0, z0)] if VERTICAL else None}
             return {"ancho": 3.2, "travelling": True}
-        domina, pelota = T.dominadas(v, deporte), T.pelota_en_mano(v, deporte)
+        domina, pelota, bota = T.dominadas(v, deporte), T.pelota_en_mano(v, deporte), T.bote(v, deporte)
         r = {"ancho": ancho_dep,
              "foco": accion_deporte(deporte, frames, fps, x0=x_jugada,
-                                    variante="dominadas" if domina else "pelota" if pelota else "")}
-        if domina:   # plano medio: el jugador y el balón llenan el cuadro (no hay nada más que ver)
+                                    variante="dominadas" if domina else "pelota" if pelota else "bote" if bota else "")}
+        if domina or bota:   # plano medio: el jugador y el balón llenan el cuadro (no hay nada más que ver)
             r.update(ancho=1.7, mira_z=2.0, mira_fija=True, toma=4)   # siempre la toma cerrada
         if pelota:   # de la cintura para arriba: la pelota y la cara llenan el cuadro
             r.update(ancho=1.3, mira_z=3.35, mira_fija=True, toma=4, cerca=4.5,
@@ -1417,7 +1430,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
             r["sin_paneo"] = True              # de lado, los dos jugadores obligarían a alejar mucho la cámara
         if BALON.get(deporte) == "voleibol":  # desde el lado del rematador: del otro, la red lo tapa
             r["banda"] = -1
-        if BALON.get(deporte) == "basquet":   # el tablero completo siempre en cuadro
+        if BALON.get(deporte) == "basquet" and not bota:   # el tablero completo siempre en cuadro
             r["puntos"] = [(x_jugada - 1.6, 3.5, 7.45), (x_jugada + 1.6, 3.5, 7.45)]
             if x_jugada:   # el tirador ya no está al centro: sus pies también deben caber
                 r["puntos"] += [(x_jugada - 1.6, -1.6, 0.0), (x_jugada + 0.2, -1.6, 0.0)]

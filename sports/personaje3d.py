@@ -1044,6 +1044,79 @@ def lanzar_y_atrapar(p: Personaje, f0: int, f1: int, fps: int, pos, sueltas: lis
     return ruta
 
 
+def botar(p: Personaje, f0: int, f1: int, fps: int, pos, botes: list, radio: float = 0.42, mira: float = 0.0) -> dict:
+    """De pie, casi de frente a la cámara, bota el balón con la mano derecha. La mano lo empuja hacia el piso y lo
+    sigue un tramo; el balón baja, toca el piso justo en su cuadro de `botes` (ahí suena) y sube frenándose con la
+    gravedad del mundo hasta la mano, que lo recibe subiendo con él antes de volver a empujarlo. Las rodillas van
+    flexionadas y el otro brazo se abre para el equilibrio. Regresa {cuadro: (posición del balón, giro del balón)}."""
+    s = p.s
+    paso = (botes[1] - botes[0]) if len(botes) > 1 else int(T.PASO_BOTE * fps)
+    botes = [botes[0] - paso] + list(botes)                    # ya venía botándolo
+    while botes[-1] < f1 + 2 * paso:
+        botes.append(botes[-1] + paso)
+    baja, sube = max(2, int(round(0.20 * fps))), max(2, int(round(0.26 * fps)))   # de la mano al piso, y de regreso
+    mano_s = paso - baja - sube                                # cuadros que el balón pasa pegado a la mano
+    reposo = Vector((-0.30 * s, -0.33 * s, 0.03 * s))          # la mano al recibirlo, en el torso: a la cintura, al frente
+    bajo = Vector((0, 0, 0.05 * s + radio))                    # del centro de la mano al centro del balón
+    sc = bpy.context.scene
+
+    def cuerpo_en(f: int, dz: float, flex: float, previo):
+        previo, (hombro, codo) = _brazo_hacia(s, -1, reposo + Vector((0, 0, dz)), previo, polo=(-0.7, 0.5, 0.3))
+        p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - (0.02 + 0.012 * flex) * s)), mira=mira, inclina=11 + 2 * flex,
+               eul_hombro_r=hombro, eul_codo_r=codo, brazo_l=12, abre_l=-26, codo_l=38, cabeza=6,
+               pierna_l=13 + 4 * flex, pierna_r=13 + 4 * flex, rodilla_l=26 + 8 * flex, rodilla_r=26 + 8 * flex,
+               tobillo_l=13 + 4 * flex, tobillo_r=13 + 4 * flex, abrep_l=-9, abrep_r=-9)
+        return previo
+
+    cuerpo_en(f0, 0.0, 0.0, None)                              # para medir a qué altura queda la mano
+    sc.frame_set(f0)
+    bpy.context.view_layer.update()
+    alto = p.j["mano_r"].matrix_world.translation.z - bajo.z - radio          # lo que recorre el balón
+    td, ts, tm = baja / fps, sube / fps, mano_s / fps
+    v_baja = (alto - 0.5 * T.G * td * td) / td                 # velocidad con que lo suelta hacia abajo
+    v_llega = (alto + 0.5 * T.G * ts * ts) / ts - T.G * ts     # velocidad con que le llega subiendo
+
+    def hermite(u: float, m0: float, m1: float, dur: float) -> float:   # sale y llega a 0, con esas velocidades
+        return dur * (m0 * (u ** 3 - 2 * u * u + u) + m1 * (u ** 3 - u * u))
+
+    def mano_dz(f: int) -> tuple:
+        k = max(i for i, t in enumerate(botes) if t - baja <= f)   # el último bote que ya soltó
+        n = f - (botes[k] - baja)                              # cuadros desde que lo soltó
+        if n <= baja + sube:                                   # el balón va solo: la mano lo sigue, espera y sube a recibirlo
+            return hermite(n / (baja + sube), -v_baja, v_llega, td + ts), n / (baja + sube)
+        return hermite((n - baja - sube) / mano_s, v_llega, -v_baja, tm), 1.0   # lo trae pegado: sube poquito y empuja
+
+    previo = None
+    for f in range(f0, f1 + 1):
+        dz, fase = mano_dz(f)
+        previo = cuerpo_en(f, dz, math.sin(math.pi * min(1.0, fase)) ** 2, previo)
+    manos = {}
+    for f in range(f0, f1 + 1):                                # segunda pasada, con el brazo ya puesto
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        manos[f] = p.j["mano_r"].matrix_world.translation.copy() - bajo
+    ruta = {}
+    for f in range(f0, f1 + 1):
+        k = max(i for i, t in enumerate(botes) if t - baja <= f)
+        b = botes[k]
+        suelta, recibe = manos[max(f0, min(f1, b - baja))], manos[max(f0, min(f1, b + sube))]
+        if f <= b:                                             # bajando: sale de la mano y llega al piso en su cuadro
+            u = (f - (b - baja)) / fps
+            v = (suelta.z - radio - 0.5 * T.G * td * td) / td
+            balon = Vector((suelta.x, suelta.y, suelta.z - v * u - 0.5 * T.G * u * u))
+        elif f <= b + sube:                                    # subiendo, frenado por la gravedad, hasta la mano
+            u = (f - b) / fps
+            v = (recibe.z - radio + 0.5 * T.G * ts * ts) / ts
+            k_xy = (f - b) / sube
+            balon = Vector((suelta.x + (recibe.x - suelta.x) * k_xy, suelta.y + (recibe.y - suelta.y) * k_xy,
+                            radio + v * u - 0.5 * T.G * u * u))
+        else:
+            balon = manos[f].copy()
+        ruta[f] = (balon, ((f - f0) / fps * 1.2, 0.0, 0.5))
+    sc.frame_set(1)
+    return ruta
+
+
 # El bateo, clave por clave: (segundos respecto al golpe, manos vistas desde la cadera [x hacia el lanzador,
 # -y hacia el plato, z arriba desde la cintura; en tamaños del muñeco], giro de hombros en grados [negativo se
 # aleja del lanzador], hacia dónde apunta el bate [mismos ejes]). El bate da casi vuelta y media: arriba junto al
