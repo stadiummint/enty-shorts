@@ -1,0 +1,212 @@
+{
+  "slug": "la-hoja-que-era-todo",
+  "theme": "imaginación",
+  "setting": "el bosque en otoño",
+  "moral_es": "con imaginación, una hoja puede ser cualquier cosa",
+  "title_es": "¡Una hoja que es barco, sombrero y cobija! 🍁",
+  "title_en": "A Leaf That's a Boat, a Hat and a Blanket! 🍁",
+  "description_es": "¿Tu peque sabe jugar con poquito? Enty y Tito encuentran una sola hoja, y con imaginación la convierten en mil cosas.",
+  "description_en": "Can your little one play with almost nothing? Enty and Tito find a single leaf, and with imagination they turn it into a thousand things.",
+  "scenes": [
+    {
+      "narration_es": "¡Whoosh! Una hoja enorme cae justo a los pies de Enty.",
+      "narration_en": "Whoosh! A huge leaf falls right at Enty's feet.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.65,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¿Para qué sirve una hoja? —pregunta Enty. Tito sonríe: —Para lo que imagines.",
+      "narration_en": "\"What's a leaf for?\" asks Enty. Tito smiles. \"For whatever you imagine.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty se la pone en la cabeza. —¡Soy un rey con sombrero!",
+      "narration_en": "Enty puts it on his head. \"I'm a king with a hat!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Luego la sube Tito. —¡Ahora es mi barco! ¡Navegando despacito!",
+      "narration_en": "Then Tito climbs on. \"Now it's my boat! Sailing nice and slow!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Es un paraguas, es una cometa, es un tobogán! Ríen sin parar.",
+      "narration_en": "It's an umbrella, it's a kite, it's a slide! They laugh nonstop.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Al final, la hoja es una cobija calientita para los dos. ¿Y para ti qué sería?",
+      "narration_en": "In the end, the leaf is a cozy blanket for both of them. What would it be for you?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

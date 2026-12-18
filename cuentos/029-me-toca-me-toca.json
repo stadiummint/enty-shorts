@@ -1,0 +1,243 @@
+{
+  "slug": "me-toca-me-toca",
+  "theme": "esperar tu turno",
+  "setting": "el jardín",
+  "moral_es": "por turnos todos pueden jugar",
+  "title_es": "¡Me toca, me toca! dice Kiki 🌼",
+  "title_en": "My Turn, My Turn! Says Kiki 🌼",
+  "description_es": "¿A tu peque le cuesta esperar su turno? Kiki quiere soplar la flor todo el tiempo, hasta que descubre que por turnos el juego dura más y todos se divierten.",
+  "description_en": "Does your little one find it hard to wait their turn? Kiki wants to blow the flower every time, until she learns that taking turns makes the game last longer and everyone has fun.",
+  "scenes": [
+    {
+      "narration_es": "¡Fiuuu! Kiki sopla la flor y vuelan semillitas por todo el jardín.",
+      "narration_en": "Whoosh! Kiki blows the flower and tiny seeds fly all over the garden.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Otra vez yo! —dice Kiki. Pero Nubi y Tito también quieren soplar.",
+      "narration_en": "\"Me again!\" says Kiki. But Nubi and Tito want to blow too.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Nubi se pone gris. Plip, plip… empieza a lloviznar sobre la flor.",
+      "narration_en": "Nubi turns gray. Drip, drip… it starts to drizzle on the flower.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Tito sonríe despacito: —Una vez cada quien, y la flor dura más.",
+      "narration_en": "Tito smiles slowly. \"One turn each, and the flower lasts longer.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Sopla Nubi, sopla Tito, sopla Kiki. ¡Fiuuu, fiuuu, fiuuu!",
+      "narration_en": "Nubi blows, Tito blows, Kiki blows. Whoosh, whoosh, whoosh!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Por turnos es más divertido! —ríe Kiki—. ¿A quién le toca ahora? ¡A ti!",
+      "narration_en": "\"Taking turns is more fun!\" Kiki laughs. \"Whose turn is it now? Yours!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "slug": "el-trueno-de-nubi",
+  "theme": "miedo a los ruidos fuertes",
+  "setting": "la colina al atardecer",
+  "moral_es": "los ruidos fuertes asustan menos cuando los conocemos",
+  "title_es": "¡Nubi hizo un trueno sin querer! ⚡",
+  "title_en": "Nubi Made Thunder by Accident! ⚡",
+  "description_es": "¿Tu peque se asusta con los truenos? Nubi estornuda y suena un ¡BRUM! que asusta a Kiki, hasta que lo convierten en un tambor para jugar.",
+  "description_en": "Is your little one scared of thunder? Nubi sneezes and makes a big BOOM that scares Kiki, until they turn it into a drum game.",
+  "scenes": [
+    {
+      "narration_es": "¡BRUUUM! Nubi estornuda y retumba un trueno sobre la colina.",
+      "narration_en": "BOOOOM! Nubi sneezes and thunder rumbles over the hill.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Kiki se esconde temblando bajo una hoja. —¡Qué miedo, qué miedo!",
+      "narration_en": "Kiki hides under a leaf, trembling. \"So scary, so scary!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Perdón, Kiki. Fui yo —dice Nubi—. Es solo un ruido grandote.",
+      "narration_en": "\"Sorry, Kiki. It was me,\" says Nubi. \"It's just a big noise.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—¿Solo un ruido? —Kiki se asoma—. ¿Puedes hacerlo despacito?",
+      "narration_en": "\"Just a noise?\" Kiki peeks out. \"Can you do it softly?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Brum… brum… ¡BRUM! Nubi hace truenos chiquitos, medianos y grandes.",
+      "narration_en": "Boom… boom… BOOM! Nubi makes tiny, medium and big thunder.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "¡Y Kiki baila al ritmo! —¡Ahora el trueno es nuestro tambor! —ríe.",
+      "narration_en": "And Kiki dances to the beat! \"Now the thunder is our drum!\" she laughs.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "kiki"
+    }
+  ]
+}

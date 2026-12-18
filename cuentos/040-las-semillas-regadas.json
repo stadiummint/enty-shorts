@@ -1,0 +1,228 @@
+{
+  "slug": "las-semillas-regadas",
+  "theme": "ordenar juntos",
+  "setting": "el huerto al atardecer",
+  "moral_es": "ordenar juntos es más rápido y divertido",
+  "title_es": "¡Se regaron todas las semillas! 🌱",
+  "title_en": "All the Seeds Spilled Everywhere! 🌱",
+  "description_es": "¿Ordenar es aburrido en tu casa? Kiki tira un montón de semillas y Enty le propone un juego para recogerlas juntos. Un cuento para hacer del orden algo divertido.",
+  "description_en": "Is tidying up boring at your house? Kiki spills a pile of seeds, and Enty suggests a game to pick them up together. A story that makes tidying fun.",
+  "scenes": [
+    {
+      "narration_es": "¡Plaf! Kiki choca con el saquito y se riegan las semillas por todo el huerto.",
+      "narration_en": "Splat! Kiki bumps the little sack and seeds spill all over the garden.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "semilla",
+          "x": 0.6,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "semilla",
+          "x": 0.8,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Son muchísimas! —se queja Kiki—. Nunca vamos a terminar.",
+      "narration_en": "\"There are so many!\" Kiki complains. \"We'll never finish.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "semilla",
+          "x": 0.75,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty sonríe. —¿Jugamos a las carreras de semillas? ¡Una, dos, tres!",
+      "narration_en": "Enty smiles. \"Want to play seed races? One, two, three!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "¡Zum! Kiki recoge las de arriba. ¡Boing! Enty, las de abajo.",
+      "narration_en": "Zoom! Kiki grabs the ones up high. Boing! Enty gets the ones down low.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Tito llega despacito y encuentra la última, escondida bajo una hoja.",
+      "narration_en": "Tito arrives slowly and finds the last one, hiding under a leaf.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "semilla",
+          "x": 0.72,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Listo! ¡Y fue divertidísimo! —ríe Kiki—. ¿Mañana jugamos otra vez?",
+      "narration_en": "\"Done! And it was so much fun!\" Kiki laughs. \"Can we play again tomorrow?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "kiki"
+    }
+  ]
+}

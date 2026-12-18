@@ -1,0 +1,207 @@
+{
+  "slug": "nubi-riega-de-mas",
+  "theme": "hacer las cosas con cuidado",
+  "setting": "los girasoles",
+  "moral_es": "ayudar también es saber cuánto",
+  "title_es": "¡Nubi regó demasiado! 💦",
+  "title_en": "Nubi Watered Way Too Much! 💦",
+  "description_es": "¿Tu peque a veces ayuda con demasiada energía? Nubi quiere regar los girasoles y termina empapando a todos, hasta que aprende a ayudar con cuidado.",
+  "description_en": "Does your little one sometimes help with a little too much energy? Nubi wants to water the sunflowers and ends up soaking everyone, until she learns to help gently.",
+  "scenes": [
+    {
+      "narration_es": "—¡Yo riego los girasoles! —grita Nubi. ¡Splash! ¡Cae un chaparrón!",
+      "narration_en": "\"I'll water the sunflowers!\" Nubi shouts. Splash! Down comes a downpour!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Los girasoles se doblan. Kiki y Enty quedan empapados. ¡Glu, glu!",
+      "narration_en": "The sunflowers droop. Kiki and Enty get soaked. Glub, glub!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "Nubi se asusta. —¡Ay, no! Yo solo quería ayudar.",
+      "narration_en": "Nubi gets scared. \"Oh no! I just wanted to help.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Ayudaste —dice Enty—. Pero las flores toman agüita poquito a poquito.",
+      "narration_en": "\"You did help,\" says Enty. \"But flowers drink water little by little.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Nubi respira y llueve suavecito: plip… plip… plip. Una gotita por flor.",
+      "narration_en": "Nubi breathes and rains gently: drip… drip… drip. One drop for each flower.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.3,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "¡Los girasoles se levantan y sonríen! —¡Así sí! —ríe Nubi, feliz.",
+      "narration_en": "The sunflowers stand up and smile! \"That's the way!\" Nubi laughs, happy.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "nubi"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "slug": "el-bichito-de-la-hoja",
+  "theme": "ser gentil con los pequeños",
+  "setting": "el jardín",
+  "moral_es": "a los más pequeños se les cuida con suavidad",
+  "title_es": "¡Un bichito en la hoja de Enty! 🐞",
+  "title_en": "A Little Bug on Enty's Leaf! 🐞",
+  "description_es": "¿Cómo enseñas a tu peque a tratar con cuidado a los animalitos? Enty encuentra una catarina en su hoja y, con ayuda de sus amigos, la lleva con suavidad a una flor.",
+  "description_en": "How do you teach your little one to be gentle with tiny creatures? Enty finds a ladybug on his leaf and, with his friends' help, gently carries it to a flower.",
+  "scenes": [
+    {
+      "narration_es": "¡Cosquillas! Algo camina sobre la hojita de Enty. ¡Es una catarina!",
+      "narration_en": "Tickles! Something is walking on Enty's leaf. It's a ladybug!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Quiero atraparla! —grita Kiki, volando rapidísimo hacia ella.",
+      "narration_en": "\"I want to catch it!\" shouts Kiki, zooming toward it.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Despacito, Kiki —dice Enty—. Es chiquita y se puede asustar.",
+      "narration_en": "\"Gently, Kiki,\" says Enty. \"She's tiny and could get scared.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Enty camina sin hacer ruido. Pasito, pasito, hasta la flor más roja.",
+      "narration_en": "Enty walks without a sound. Tiny step, tiny step, to the reddest flower.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "La catarina sube a un pétalo y abre sus alas. ¡Bzzz! Se va volando.",
+      "narration_en": "The ladybug climbs onto a petal and opens its wings. Bzzz! Off it flies.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Adiós, amiguita! —saludan los dos. Y la catarina les regresa un saludito.",
+      "narration_en": "\"Bye, little friend!\" they both wave. And the ladybug waves back.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

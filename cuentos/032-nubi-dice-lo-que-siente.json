@@ -1,0 +1,217 @@
+{
+  "slug": "nubi-dice-lo-que-siente",
+  "theme": "decir lo que sientes",
+  "setting": "la colina",
+  "moral_es": "contar lo que sientes ayuda a que te entiendan",
+  "title_es": "¿Por qué llueve solo sobre Nubi? 🌧️",
+  "title_en": "Why Is It Raining Only on Nubi? 🌧️",
+  "description_es": "¿Tu peque guarda lo que siente? Nubi está triste y llueve sin decir por qué, hasta que se anima a contarlo y sus amigos la abrazan.",
+  "description_en": "Does your little one keep their feelings inside? Nubi is sad and rains without saying why, until she dares to tell her friends, and they hug her.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué llueve solo encima de Nubi? Plip, plip, plip, sin parar.",
+      "narration_en": "Why is it raining only on top of Nubi? Drip, drip, drip, nonstop.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¿Qué te pasa, Nubi? —pregunta Enty. Nubi se esconde detrás de una flor.",
+      "narration_en": "\"What's wrong, Nubi?\" asks Enty. Nubi hides behind a flower.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.75,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Nada —dice bajito. Pero la lluvia se hace más y más fuerte.",
+      "narration_en": "\"Nothing,\" she says softly. But the rain gets harder and harder.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Tito se acerca despacito. —Si lo cuentas, pesa menos, Nubi.",
+      "narration_en": "Tito comes over slowly. \"If you tell us, it feels lighter, Nubi.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Jugaron sin mí y me sentí solita —dice Nubi, con una gotita.",
+      "narration_en": "\"You played without me, and I felt lonely,\" Nubi says, with one little drop.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "¡Abrazo de todos! Sale el sol, y Nubi riega flores de alegría.",
+      "narration_en": "A group hug! The sun comes out, and Nubi waters flowers with joy.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "corazon",
+          "x": 0.4,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "slug": "la-cancion-del-estanque",
+  "theme": "relajarse con los sonidos",
+  "setting": "el estanque de noche",
+  "moral_es": "escuchar los soniditos de la noche ayuda a dormir",
+  "title_es": "La canción secreta del estanque 🐸",
+  "title_en": "The Pond's Secret Lullaby 🐸",
+  "description_es": "¿A tu peque le cuesta relajarse en la noche? Lumi enseña a sus amigos a escuchar la canción del estanque: ranitas, agua y viento. Un cuento muy tranquilo para dormir.",
+  "description_en": "Does your little one have trouble relaxing at night? Lumi teaches her friends to listen to the pond's song: frogs, water and wind. A very calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… ¿Oyes eso? —susurra Lumi junto al estanque—. Es una canción.",
+      "narration_en": "\"Shh… Do you hear that?\" Lumi whispers by the pond. \"It's a song.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Croac, croac, cantan las ranitas, escondidas entre las hojas.",
+      "narration_en": "Ribbit, ribbit, sing the little frogs, hiding among the leaves.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.7,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Plic, plic, hace el agua. Y el viento sopla: fiuuu, muy bajito.",
+      "narration_en": "Plip, plip, goes the water. And the wind blows: whoo, very softly.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Enty cierra los ojos para escuchar mejor. Nubi también. Y Tito ya bosteza.",
+      "narration_en": "Enty closes his eyes to listen better. So does Nubi. And Tito is already yawning.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ]
+    },
+    {
+      "narration_es": "La pancita de Lumi brilla suavecito, al ritmo de la canción del estanque.",
+      "narration_en": "Lumi's tummy glows softly, to the rhythm of the pond's song.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Croac… plic… fiuuu… Todos se quedan dormiditos. Buenas noches, estanque.",
+      "narration_en": "Ribbit… plip… whoo… Everyone falls fast asleep. Good night, pond.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

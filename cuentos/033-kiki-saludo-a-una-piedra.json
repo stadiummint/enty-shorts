@@ -1,0 +1,230 @@
+{
+  "slug": "kiki-saludo-a-una-piedra",
+  "theme": "reírse de uno mismo",
+  "setting": "el huerto al atardecer",
+  "moral_es": "equivocarse da risa y no pasa nada",
+  "title_es": "¡Kiki le habla a una piedra! 🪨",
+  "title_en": "Kiki Is Talking to a Rock! 🪨",
+  "description_es": "¿Tu peque se apena cuando se equivoca? Kiki confunde una piedra con Tito y, en lugar de enojarse, se ríe con todos. Un cuento para aprender que equivocarse está bien.",
+  "description_en": "Does your little one feel embarrassed after a mistake? Kiki mistakes a rock for Tito, and instead of getting upset, she laughs along with everyone. A story about how mistakes are okay.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum! Kiki llega volando al huerto. —¡Tito! ¡Tito! ¡Despierta, dormilón!",
+      "narration_en": "Zoom! Kiki flies into the garden. \"Tito! Tito! Wake up, sleepyhead!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Le habla a una cosa redonda junto a las fresas. Pero no contesta.",
+      "narration_en": "She talks to a round thing by the strawberries. But it doesn't answer.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.85,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Tito, ¿estás enojado? Te traje una fresa. ¿Tito? ¿Titooo?",
+      "narration_en": "\"Tito, are you mad? I brought you a strawberry. Tito? Titooo?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Aquí estoy —dice una vocecita detrás. ¡Era Tito, el de verdad!",
+      "narration_en": "\"I'm over here,\" says a little voice behind her. It was Tito, the real one!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki mira la piedra, mira a Tito… ¡y se ríe tanto que da vueltas!",
+      "narration_en": "Kiki looks at the rock, looks at Tito… and laughs so hard she spins around!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Buenas noches, señora piedra! —dicen juntos. Y la piedra… sigue sin contestar.",
+      "narration_en": "\"Good night, Mrs. Rock!\" they say together. And the rock… still doesn't answer.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.4,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

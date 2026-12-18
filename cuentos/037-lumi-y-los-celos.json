@@ -1,0 +1,195 @@
+{
+  "slug": "lumi-y-los-celos",
+  "theme": "celos",
+  "setting": "la playa",
+  "moral_es": "hay amistad de sobra para todos",
+  "title_es": "Lumi se siente celosa 💛",
+  "title_en": "Lumi Feels Jealous 💛",
+  "description_es": "¿Tu peque se pone celoso cuando su amigo juega con otro? Lumi ve a Enty jugar con Kiki y se siente apartada, hasta que descubre que la amistad alcanza para todos.",
+  "description_en": "Does your little one get jealous when a friend plays with someone else? Lumi sees Enty playing with Kiki and feels left out, until she finds there's enough friendship for everyone.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing, boing! Enty y Kiki construyen un castillo de arena gigante.",
+      "narration_en": "Boing, boing! Enty and Kiki build a giant sandcastle.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Lumi los mira desde lejos. Su pancita casi no brilla.",
+      "narration_en": "Lumi watches them from far away. Her tummy barely glows.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Enty ya tiene otra amiga —piensa Lumi—. Ya no me necesita.",
+      "narration_en": "\"Enty has another friend now,\" Lumi thinks. \"He doesn't need me anymore.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¡Lumi! —grita Enty—. ¡Nos falta alguien para la torre más alta!",
+      "narration_en": "\"Lumi!\" Enty calls. \"We need someone for the tallest tower!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi vuela, pone una concha arriba… ¡y la torre queda preciosa!",
+      "narration_en": "Lumi flies up, puts a shell on top… and the tower looks beautiful!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Tres amigos, un castillo! —ríen todos. La pancita de Lumi brilla fuerte.",
+      "narration_en": "\"Three friends, one castle!\" they all laugh. Lumi's tummy glows bright.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}
