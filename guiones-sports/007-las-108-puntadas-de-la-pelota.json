@@ -25,7 +25,14 @@
         "valor": "108",
         "objeto": "balon"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "108",
+          "etiqueta": "PUNTADAS"
+        }
+      }
     },
     {
       "narration_es": "Y todas se cosen a mano, una por una, con hilo rojo encerado.",
@@ -34,7 +41,12 @@
         "tipo": "icono",
         "objeto": "balon"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "pelota_beisbol",
+        "grupo": 3
+      }
     },
     {
       "narration_es": "Las pelotas oficiales se hacen en una fábrica de Turrialba, en Costa Rica.",
@@ -44,7 +56,11 @@
         "valor": "CRI",
         "contar": false
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "CRI"
+      }
     },
     {
       "narration_es": "Por dentro tienen un centro de corcho y hule, envuelto en muchísimo hilo de lana.",
@@ -52,7 +68,11 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_beisbol"
+      }
     },
     {
       "narration_es": "Encima van dos piezas de cuero blanco, unidas por esas famosas costuras rojas.",
@@ -61,7 +81,12 @@
         "tipo": "icono",
         "objeto": "balon"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "pelota_beisbol",
+        "grupo": 2
+      }
     },
     {
       "narration_es": "Y según el reglamento, debe pesar entre cinco y cinco onzas y cuarto: unos ciento cuarenta y cinco gramos.",
@@ -71,7 +96,15 @@
         "valor": "145",
         "unidad": "g"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_beisbol",
+        "cifra": {
+          "valor": "145",
+          "etiqueta": "GRAMOS"
+        }
+      }
     },
     {
       "narration_es": "¿Te animarías a coser una? Cuéntame en los comentarios.",
@@ -79,7 +112,10 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "diamante"
+      }
     }
   ]
 }

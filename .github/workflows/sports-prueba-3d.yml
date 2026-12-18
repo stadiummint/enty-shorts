@@ -9,6 +9,10 @@ on:
         description: "Guion a probar (ruta)"
         required: true
         default: guiones-sports/002-canastas-de-duraznos.json
+      estilo:
+        description: "ilustrado = 2D ilustrado (sin 3D); vacío = 3D"
+        required: false
+        default: ""
       actor:
         description: "Deportes donde actúa el personaje profesional (futbol,basquet… o todos); vacío = muñeco"
         required: false
@@ -44,6 +48,7 @@ jobs:
 
   tresd:
     needs: preparar
+    if: inputs.estilo != 'ilustrado'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -115,9 +120,11 @@ jobs:
           pattern: tresd-prueba-*
           path: out-sports/prep
           merge-multiple: true
-      - run: python -m sports --guion "${{ inputs.guion }}" --no-publish
+      - env:
+          SPORTS_ESTILO: ${{ inputs.estilo }}
+        run: python -m sports --guion "${{ inputs.guion }}" --no-publish
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view pruebas-sports >/dev/null 2>&1 || gh release create pruebas-sports --title "Pruebas de Enty Sports" --notes "Videos de prueba (no publicados)." --prerelease
-          for f in out-sports/2*/final/*.mp4; do cp "$f" "/tmp/3d-$(basename "$f")"; gh release upload pruebas-sports "/tmp/3d-$(basename "$f")" --clobber; done
+          for f in out-sports/2*/final/*.mp4; do n="${{ inputs.estilo == 'ilustrado' && '2d' || '3d' }}-$(basename "$f")"; cp "$f" "/tmp/$n"; gh release upload pruebas-sports "/tmp/$n" --clobber; done

@@ -1,0 +1,1573 @@
+"""Enty Sports en 2D ilustrado: cada escena dibuja lo que cuenta la voz.
+
+Estilo (pedido de SM el 18 dic, con un Short de ejemplo): ilustración plana con contorno oscuro, personajes
+sencillos de cabeza grande, un lugar distinto por escena (sala con tele, estadio, taller, espacio…), cifras grandes
+con su etiqueta y subtítulos arriba que siguen la voz palabra por palabra.
+
+Cada escena del guion trae `dibujo` (ver GUIONISTA-SPORTS.md):
+  {"lugar": "sala_tv", "accion": "mirar_tele", "cifra": {"valor": "1970", "etiqueta": "MUNDIAL"},
+   "objeto": "balon_clasico", "camiseta": "verde", "numero": "10"}
+Sin `dibujo`, la escena se arma con lo que ya trae `visual` (número, comparación, pregunta, cierre).
+
+Se dibuja con cairo (vectores, antialias) y los textos con Pillow (las fuentes del repo).
+Prueba local:  python -m sports.ilustrado guiones-sports/004-...json --salida /tmp/x.mp4
+"""
+from __future__ import annotations
+
+import math
+import random
+import re
+import subprocess
+from functools import lru_cache
+from pathlib import Path
+
+try:
+    import cairocffi as cairo   # ya viene con cairosvg (requirements): no hay que compilar pycairo
+except ImportError:
+    import cairo
+from PIL import Image, ImageDraw, ImageFont
+
+from . import config
+
+W, H, FPS = config.WIDTH, config.HEIGHT, config.FPS
+TINTA = (0.11, 0.10, 0.18)          # contorno de todo
+ROOT = Path(__file__).resolve().parent.parent
+FUENTE_TITULO = ROOT / "assets/sports/fonts/Anton-Regular.ttf"
+FUENTE_TEXTO = ROOT / "assets/fonts/Baloo2.ttf"
+
+PIELES = [(0.98, 0.80, 0.65), (0.87, 0.64, 0.45), (0.65, 0.43, 0.28), (0.45, 0.29, 0.19), (0.94, 0.72, 0.55)]
+PELOS = [(0.16, 0.11, 0.08), (0.42, 0.25, 0.12), (0.08, 0.07, 0.07), (0.80, 0.58, 0.25), (0.30, 0.18, 0.10)]
+CAMISETAS = {"verde": (0.13, 0.66, 0.42), "rojo": (0.88, 0.20, 0.22), "azul": (0.18, 0.42, 0.85),
+             "amarillo": (0.99, 0.78, 0.15), "blanco": (0.96, 0.96, 0.96), "morado": (0.50, 0.30, 0.75),
+             "naranja": (0.98, 0.52, 0.16)}
+
+
+def hx(c: str) -> tuple:
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def ease(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def pop(t: float, t0: float, dur: float = 0.35) -> float:
+    """0→1 con un pequeño rebote (para que las cosas aparezcan con vida)."""
+    x = (t - t0) / dur
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
+
+
+# ---------------------------------------------------------------- primitivas
+
+def relleno(ctx, color, contorno: float = 6.0):
+    ctx.set_source_rgb(*color)
+    if contorno:
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(contorno)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke()
+    else:
+        ctx.fill()
+
+
+def rect_r(ctx, x, y, w, h, r):
+    r = min(r, w / 2, h / 2)
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+
+def circulo(ctx, x, y, r, color, contorno=6.0):
+    ctx.new_path()
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    relleno(ctx, color, contorno)
+
+
+def miembro(ctx, x0, y0, x1, y1, grosor, color, contorno=6.0):
+    """Brazo o pierna: trazo grueso redondeado con su contorno."""
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(x0, y0)
+    ctx.line_to(x1, y1)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(grosor + 2 * contorno)
+    ctx.stroke()
+    ctx.move_to(x0, y0)
+    ctx.line_to(x1, y1)
+    ctx.set_source_rgb(*color)
+    ctx.set_line_width(grosor)
+    ctx.stroke()
+
+
+def miembro2(ctx, a, b, c, grosor, color, contorno=6.0):
+    """Dos segmentos (hombro-codo-mano) dibujados como uno solo."""
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for ancho, col in ((grosor + 2 * contorno, TINTA), (grosor, color)):
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+        ctx.line_to(*c)
+        ctx.set_source_rgb(*col)
+        ctx.set_line_width(ancho)
+        ctx.stroke()
+
+
+def gradiente_v(ctx, x, y, w, h, arriba, abajo):
+    g = cairo.LinearGradient(0, y, 0, y + h)
+    g.add_color_stop_rgb(0, *arriba)
+    g.add_color_stop_rgb(1, *abajo)
+    ctx.rectangle(x, y, w, h)
+    ctx.set_source(g)
+    ctx.fill()
+
+
+# ---------------------------------------------------------------- personaje
+
+class Persona:
+    """Personaje plano de cabeza grande. Todo se mide con `s` (alto aproximado = 5.2 s)."""
+
+    def __init__(self, semilla: int, camiseta=(0.13, 0.66, 0.42), numero: str = "", pelo: str | None = None,
+                 nina: bool | None = None, pantalon=None):
+        r = random.Random(semilla)
+        self.piel = r.choice(PIELES)
+        self.color_pelo = r.choice(PELOS)
+        self.nina = r.random() < 0.45 if nina is None else nina
+        self.pelo = pelo or (r.choice(["coleta", "chongo", "largo"]) if self.nina else r.choice(["corto", "rizado", "pico"]))
+        self.camiseta = camiseta
+        self.pantalon = pantalon or (0.12, 0.14, 0.25)
+        self.numero = numero
+        self.fase = r.random() * 6.28
+        self.parpadeo = r.random() * 3
+
+    def dibujar(self, ctx, x, piso, s, t, pose: dict | None = None):
+        """`x`, `piso`: dónde pisa. pose: brazos ('arriba', 'senala', 'cadera', 'pensar', 'abajo', 'aplaude',
+        'sostiene'), 'mira' (-1 izquierda, 0 frente, 1 derecha), 'salto' (0..1), 'boca' ('sonrisa','o','abierta'),
+        'paso' (caminar: fase), 'patada' (0..1), 'sentado' (bool)."""
+        p = pose or {}
+        resp = math.sin(t * 2.4 + self.fase) * 0.035 * s          # respira
+        salto = p.get("salto", 0.0) * s * 1.1
+        sentado = p.get("sentado", False)
+        cadera_y = piso - (1.0 if sentado else 2.0) * s - salto
+        hombro_y = cadera_y - 1.55 * s + resp
+        cuello_y = hombro_y - 0.12 * s
+        cab_r = 1.02 * s
+        cab_y = cuello_y - cab_r * 0.92
+        mira = p.get("mira", 0)
+        ropa = self.camiseta
+        # piernas
+        paso = p.get("paso")
+        for lado in (-1, 1):
+            hx_ = x + lado * 0.34 * s
+            if sentado:
+                rod = (hx_ + 0.95 * s * (1 if mira >= 0 else -1) * 0 + lado * 0.1 * s, cadera_y + 0.05 * s)
+                rod = (hx_ + 0.9 * s * (-1 if mira < 0 else 1) if False else hx_, cadera_y)
+                pie = (hx_ + lado * 0.05 * s, piso - 0.12 * s)
+                miembro2(ctx, (hx_, cadera_y), (hx_ + 0.75 * s * (1 if lado > 0 else -1) * 0.2, cadera_y + 0.1 * s),
+                         pie, 0.5 * s, self.pantalon)
+                self._zapato(ctx, pie[0], piso, s, lado)
+                continue
+            dx = 0.0
+            if paso is not None:
+                dx = math.sin(paso + (0 if lado < 0 else math.pi)) * 0.45 * s
+            if p.get("patada") and lado > 0:
+                k = p["patada"]
+                ang = -0.6 + 1.9 * k
+                pie = (hx_ + math.sin(ang) * 1.9 * s, cadera_y + math.cos(ang) * 1.9 * s)
+            else:
+                pie = (hx_ + dx, piso - 0.12 * s + (salto * 0.15))
+            rod = ((hx_ + pie[0]) / 2 + 0.06 * s, (cadera_y + pie[1]) / 2)
+            miembro2(ctx, (hx_, cadera_y), rod, pie, 0.42 * s, self.piel)
+            # short
+            miembro(ctx, hx_, cadera_y, hx_ + (rod[0] - hx_) * 0.45, cadera_y + (rod[1] - cadera_y) * 0.45,
+                    0.62 * s, self.pantalon)
+            # calceta
+            miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * 0.42,
+                    pie[1] + (rod[1] - pie[1]) * 0.42, 0.44 * s, (0.97, 0.97, 0.97), 5)
+            self._zapato(ctx, pie[0], pie[1] + 0.12 * s, s, lado)
+        # torso (camiseta)
+        ctx.new_path()
+        ctx.move_to(x - 0.78 * s, hombro_y + 0.1 * s)
+        ctx.curve_to(x - 0.9 * s, hombro_y - 0.1 * s, x - 0.4 * s, hombro_y - 0.15 * s, x, hombro_y - 0.15 * s)
+        ctx.curve_to(x + 0.4 * s, hombro_y - 0.15 * s, x + 0.9 * s, hombro_y - 0.1 * s, x + 0.78 * s, hombro_y + 0.1 * s)
+        ctx.line_to(x + 0.68 * s, cadera_y + 0.15 * s)
+        ctx.line_to(x - 0.68 * s, cadera_y + 0.15 * s)
+        ctx.close_path()
+        relleno(ctx, ropa)
+        if self.numero:
+            _texto_cairo(ctx, self.numero, x, (hombro_y + cadera_y) / 2 + 0.05 * s, 0.85 * s,
+                         (1, 1, 1) if sum(ropa) < 2.4 else TINTA)
+        # brazos
+        brazos = p.get("brazos", "abajo")
+        for lado in (-1, 1):
+            hom = (x + lado * 0.72 * s, hombro_y + 0.15 * s)
+            codo, mano = self._brazo(brazos, lado, hom, s, t, cab_y, x)
+            miembro2(ctx, hom, codo, mano, 0.36 * s, self.piel)
+            miembro(ctx, hom[0], hom[1], hom[0] + (codo[0] - hom[0]) * 0.35, hom[1] + (codo[1] - hom[1]) * 0.35,
+                    0.5 * s, ropa)
+            circulo(ctx, mano[0], mano[1], 0.24 * s, self.piel, 5)
+        self.manos = [self._brazo(brazos, lado, (x + lado * 0.72 * s, hombro_y + 0.15 * s), s, t, cab_y, x)[1]
+                      for lado in (-1, 1)]
+        # cuello y cabeza
+        miembro(ctx, x, cuello_y + 0.15 * s, x, cab_y + cab_r * 0.6, 0.42 * s, self.piel)
+        self._pelo_atras(ctx, x, cab_y, cab_r)
+        circulo(ctx, x, cab_y, cab_r, self.piel)
+        for lado in (-1, 1):   # orejas
+            circulo(ctx, x + lado * cab_r * 0.97, cab_y + cab_r * 0.1, cab_r * 0.2, self.piel, 5)
+        circulo(ctx, x, cab_y, cab_r, self.piel)
+        self._cara(ctx, x + mira * cab_r * 0.22, cab_y, cab_r, t, p.get("boca", "sonrisa"))
+        self._pelo_frente(ctx, x, cab_y, cab_r)
+        self.cabeza = (x, cab_y, cab_r)
+
+    def _brazo(self, brazos, lado, hom, s, t, cab_y, x):
+        ola = math.sin(t * 7 + self.fase) * 0.18
+        if brazos == "arriba":
+            codo = (hom[0] + lado * 0.45 * s, hom[1] - 0.9 * s)
+            mano = (hom[0] + lado * (0.75 + ola * lado) * s, hom[1] - 1.9 * s)
+        elif brazos == "senala" and lado > 0:
+            codo = (hom[0] + 0.7 * s, hom[1] - 0.3 * s)
+            mano = (hom[0] + 1.5 * s, hom[1] - 0.75 * s)
+        elif brazos == "pensar" and lado > 0:
+            codo = (hom[0] + 0.25 * s, hom[1] + 0.9 * s)
+            mano = (x + 0.35 * s, cab_y + 0.95 * s)
+        elif brazos == "cadera":
+            codo = (hom[0] + lado * 0.6 * s, hom[1] + 0.55 * s)
+            mano = (hom[0] + lado * 0.05 * s, hom[1] + 1.25 * s)
+        elif brazos == "aplaude":
+            k = abs(math.sin(t * 9 + self.fase))
+            codo = (hom[0] + lado * 0.35 * s, hom[1] + 0.85 * s)
+            mano = (x + lado * (0.12 + 0.35 * k) * s, hom[1] + 0.55 * s)
+        elif brazos == "sostiene":
+            codo = (hom[0] + lado * 0.25 * s, hom[1] + 0.95 * s)
+            mano = (x + lado * 0.55 * s, hom[1] + 0.85 * s)
+        else:
+            codo = (hom[0] + lado * 0.12 * s, hom[1] + 0.85 * s)
+            mano = (hom[0] + lado * 0.2 * s, hom[1] + 1.65 * s + math.sin(t * 2.4 + self.fase) * 0.03 * s)
+        return codo, mano
+
+    def _zapato(self, ctx, x, y, s, lado):
+        ctx.new_path()
+        rect_r(ctx, x - 0.32 * s, y - 0.22 * s, 0.7 * s, 0.26 * s, 0.12 * s)
+        relleno(ctx, (0.15, 0.15, 0.18), 5)
+
+    def _cara(self, ctx, x, y, r, t, boca):
+        parp = (t + self.parpadeo) % 3.4 < 0.12
+        for lado in (-1, 1):
+            ex, ey = x + lado * r * 0.36, y - r * 0.02
+            if parp:
+                ctx.move_to(ex - r * 0.14, ey)
+                ctx.line_to(ex + r * 0.14, ey)
+                ctx.set_source_rgb(*TINTA)
+                ctx.set_line_width(r * 0.07)
+                ctx.stroke()
+            else:
+                circulo(ctx, ex, ey, r * 0.17, (1, 1, 1), r * 0.045)
+                circulo(ctx, ex + r * 0.03, ey + r * 0.02, r * 0.09, TINTA, 0)
+                circulo(ctx, ex + r * 0.06, ey - r * 0.02, r * 0.03, (1, 1, 1), 0)
+            # ceja
+            ctx.move_to(ex - r * 0.16, ey - r * 0.28)
+            ctx.curve_to(ex - r * 0.05, ey - r * 0.35, ex + r * 0.08, ey - r * 0.35, ex + r * 0.17, ey - r * 0.27)
+            ctx.set_source_rgb(*TINTA)
+            ctx.set_line_width(r * 0.07)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.stroke()
+        # mejillas
+        for lado in (-1, 1):
+            ctx.arc(x + lado * r * 0.55, y + r * 0.3, r * 0.12, 0, 2 * math.pi)
+            ctx.set_source_rgba(0.95, 0.45, 0.45, 0.35)
+            ctx.fill()
+        by = y + r * 0.45
+        if boca == "o":
+            ctx.new_path()
+            ctx.save()
+            ctx.translate(x, by)
+            ctx.scale(1, 1.25)
+            ctx.arc(0, 0, r * 0.12, 0, 2 * math.pi)
+            ctx.restore()
+            relleno(ctx, (0.45, 0.12, 0.15), r * 0.05)
+        elif boca == "abierta":
+            ctx.new_path()
+            ctx.move_to(x - r * 0.25, by - r * 0.05)
+            ctx.curve_to(x - r * 0.2, by + r * 0.3, x + r * 0.2, by + r * 0.3, x + r * 0.25, by - r * 0.05)
+            ctx.close_path()
+            relleno(ctx, (0.45, 0.12, 0.15), r * 0.05)
+        else:
+            ctx.new_path()
+            ctx.arc(x, by - r * 0.12, r * 0.22, 0.2 * math.pi, 0.8 * math.pi)
+            ctx.set_source_rgb(*TINTA)
+            ctx.set_line_width(r * 0.07)
+            ctx.stroke()
+
+    def _pelo_atras(self, ctx, x, y, r):
+        c = self.color_pelo
+        if self.pelo == "largo":
+            ctx.new_path()
+            rect_r(ctx, x - r * 1.05, y - r * 0.4, r * 2.1, r * 1.9, r * 0.5)
+            relleno(ctx, c)
+        elif self.pelo == "coleta":
+            circulo(ctx, x + r * 1.05, y - r * 0.2, r * 0.42, c)
+            circulo(ctx, x + r * 1.25, y + r * 0.35, r * 0.32, c)
+
+    def _pelo_frente(self, ctx, x, y, r):
+        c = self.color_pelo
+        ctx.new_path()
+        if self.pelo == "rizado":
+            for i in range(9):
+                a = math.pi * (1.05 + i * 0.112)
+                circulo(ctx, x + math.cos(a) * r * 0.92, y + math.sin(a) * r * 0.92, r * 0.3, c, 5)
+            return
+        ctx.arc(x, y, r * 1.03, math.pi * 1.02, math.pi * 1.98)
+        if self.pelo == "pico":
+            ctx.line_to(x + r * 0.75, y - r * 0.45)
+            ctx.line_to(x + r * 0.35, y - r * 0.75)
+            ctx.line_to(x + r * 0.1, y - r * 0.5)
+            ctx.line_to(x - r * 0.25, y - r * 0.8)
+            ctx.line_to(x - r * 0.75, y - r * 0.4)
+        else:
+            ctx.curve_to(x + r * 0.6, y - r * 0.45, x - r * 0.2, y - r * 0.7, x - r * 1.02, y - r * 0.1)
+        ctx.close_path()
+        relleno(ctx, c, 5)
+        if self.pelo == "chongo":
+            circulo(ctx, x, y - r * 1.15, r * 0.36, c, 5)
+
+
+def _texto_cairo(ctx, txt, x, y, alto, color):
+    ctx.select_font_face("DejaVu Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(alto)
+    xb, yb, ancho, alto_t = ctx.text_extents(txt)[:4]   # pycairo y cairocffi devuelven lo mismo como tupla
+    ctx.move_to(x - ancho / 2 - xb, y - alto_t / 2 - yb)
+    ctx.set_source_rgb(*color)
+    ctx.show_text(txt)
+
+
+# ---------------------------------------------------------------- objetos
+
+def balon_clasico(ctx, x, y, r, giro=0.0):
+    """El balón de 32 gajos, visto de frente: pentágono central y cinco a su alrededor."""
+    circulo(ctx, x, y, r, (0.98, 0.98, 0.98), max(4, r * 0.07))
+    ctx.save()
+    ctx.arc(x, y, r * 0.96, 0, 2 * math.pi)
+    ctx.clip()
+
+    def penta(cx, cy, rr, rot):
+        ctx.new_path()
+        for k in range(5):
+            a = rot + k * 2 * math.pi / 5 - math.pi / 2
+            ctx.line_to(cx + math.cos(a) * rr, cy + math.sin(a) * rr)
+        ctx.close_path()
+        ctx.set_source_rgb(*TINTA)
+        ctx.fill()
+
+    penta(x, y, r * 0.33, giro)
+    for k in range(5):
+        a = giro + k * 2 * math.pi / 5 - math.pi / 2
+        penta(x + math.cos(a) * r * 0.86, y + math.sin(a) * r * 0.86, r * 0.3, giro + math.pi / 5)
+        ctx.move_to(x + math.cos(a) * r * 0.33, y + math.sin(a) * r * 0.33)
+        ctx.line_to(x + math.cos(a) * r * 0.6, y + math.sin(a) * r * 0.6)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(r * 0.04)
+        ctx.stroke()
+    ctx.restore()
+    ctx.new_path()
+    ctx.arc(x - r * 0.35, y - r * 0.4, r * 0.18, 0, 2 * math.pi)
+    ctx.set_source_rgba(1, 1, 1, 0.6)
+    ctx.fill()
+
+
+def balon_cafe(ctx, x, y, r):
+    circulo(ctx, x, y, r, (0.62, 0.40, 0.22), max(4, r * 0.07))
+    for k in (-1, 0, 1):
+        ctx.move_to(x - r * 0.9, y + k * r * 0.45)
+        ctx.curve_to(x - r * 0.3, y + k * r * 0.6, x + r * 0.3, y + k * r * 0.6, x + r * 0.9, y + k * r * 0.45)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(r * 0.05)
+        ctx.stroke()
+
+
+def tele_antigua(ctx, x, y, w, t, pantalla="bn_partido"):
+    """Televisor de los 70 con patas y antena; en la pantalla un partido en blanco y negro."""
+    h = w * 0.78
+    for lado in (-1, 1):   # antena
+        miembro(ctx, x, y - h / 2, x + lado * w * 0.32, y - h / 2 - w * 0.38, w * 0.018, (0.5, 0.5, 0.55), 3)
+        circulo(ctx, x + lado * w * 0.32, y - h / 2 - w * 0.38, w * 0.025, (0.5, 0.5, 0.55), 3)
+    for lado in (-1, 1):   # patas
+        miembro(ctx, x + lado * w * 0.3, y + h / 2, x + lado * w * 0.36, y + h / 2 + w * 0.22, w * 0.03, (0.35, 0.22, 0.12), 4)
+    ctx.new_path()
+    rect_r(ctx, x - w / 2, y - h / 2, w, h, w * 0.08)
+    relleno(ctx, (0.55, 0.34, 0.18), 7)
+    sx, sy, sw, sh = x - w * 0.42, y - h * 0.38, w * 0.62, h * 0.76
+    ctx.new_path()
+    rect_r(ctx, sx, sy, sw, sh, w * 0.07)
+    relleno(ctx, (0.62, 0.64, 0.62), 6)
+    ctx.save()
+    rect_r(ctx, sx, sy, sw, sh, w * 0.07)
+    ctx.clip()
+    if pantalla == "bn_partido":
+        gradiente_v(ctx, sx, sy, sw, sh, (0.55, 0.56, 0.55), (0.42, 0.43, 0.42))
+        for k in range(1, 4):  # líneas de la cancha
+            ctx.move_to(sx, sy + sh * k / 4)
+            ctx.line_to(sx + sw, sy + sh * k / 4)
+            ctx.set_source_rgba(0.75, 0.75, 0.75, 0.5)
+            ctx.set_line_width(2)
+            ctx.stroke()
+        bx = sx + sw * (0.5 + 0.3 * math.sin(t * 1.3))
+        by = sy + sh * (0.55 + 0.15 * math.cos(t * 1.9))
+        circulo(ctx, bx, by, w * 0.025, (0.6, 0.6, 0.6), 0)   # el balón casi no se ve: ¡ese era el problema!
+        for k in range(4):  # jugadores grises
+            px = sx + sw * ((0.2 + k * 0.22 + 0.05 * math.sin(t * 2 + k)) % 1)
+            circulo(ctx, px, sy + sh * (0.4 + 0.1 * (k % 2)), w * 0.022, (0.25, 0.25, 0.25), 0)
+    elif pantalla == "bn_telstar":
+        gradiente_v(ctx, sx, sy, sw, sh, (0.55, 0.56, 0.55), (0.42, 0.43, 0.42))
+        balon_clasico(ctx, sx + sw / 2, sy + sh / 2, sh * 0.3, t * 1.5)
+    # ruido de tele
+    r = random.Random(int(t * 24))
+    for _ in range(60):
+        ctx.rectangle(sx + r.random() * sw, sy + r.random() * sh, 3, 2)
+        ctx.set_source_rgba(1, 1, 1, 0.25)
+        ctx.fill()
+    ctx.restore()
+    for k in range(2):  # perillas
+        circulo(ctx, x + w * 0.34, y - h * 0.2 + k * h * 0.3, w * 0.045, (0.85, 0.75, 0.5), 4)
+
+
+def sofa(ctx, x, piso, w):
+    h = w * 0.42
+    ctx.new_path()
+    rect_r(ctx, x - w / 2, piso - h, w, h * 0.75, w * 0.06)
+    relleno(ctx, (0.80, 0.42, 0.22))
+    ctx.new_path()
+    rect_r(ctx, x - w / 2 - w * 0.06, piso - h * 0.75, w * 0.14, h * 0.75, w * 0.05)
+    relleno(ctx, (0.74, 0.37, 0.19))
+    ctx.new_path()
+    rect_r(ctx, x + w / 2 - w * 0.08, piso - h * 0.75, w * 0.14, h * 0.75, w * 0.05)
+    relleno(ctx, (0.74, 0.37, 0.19))
+
+
+def satelite(ctx, x, y, s, t):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.sin(t * 0.8) * 0.15)
+    for lado in (-1, 1):
+        ctx.new_path()
+        ctx.rectangle(lado * s * 0.55 - (s * 0.9 if lado < 0 else 0), -s * 0.22, s * 0.9, s * 0.44)
+        relleno(ctx, (0.22, 0.35, 0.75), 5)
+        for k in range(1, 4):
+            xx = lado * s * 0.55 + (-1 if lado < 0 else 1) * s * 0.9 * k / 4 - (0 if lado > 0 else 0)
+            ctx.move_to(xx, -s * 0.22)
+            ctx.line_to(xx, s * 0.22)
+            ctx.set_source_rgb(*TINTA)
+            ctx.set_line_width(3)
+            ctx.stroke()
+    balon_clasico(ctx, 0, 0, s * 0.5, t * 0.6)   # Telstar se parecía a un balón (de ahí el nombre)
+    ctx.restore()
+
+
+# ---------------------------------------------------------------- lugares
+
+def fondo_sala(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.68, (0.96, 0.86, 0.62), (0.93, 0.78, 0.52))
+    for k in range(0, W, 90):   # papel tapiz de los 70
+        ctx.new_path()
+        for j in range(0, int(H * 0.68), 120):
+            ctx.arc(k + 45, j + 60, 22, 0, 2 * math.pi)
+            ctx.set_source_rgba(0.85, 0.55, 0.25, 0.25)
+            ctx.fill()
+    gradiente_v(ctx, 0, H * 0.68, W, H * 0.32, (0.55, 0.35, 0.2), (0.45, 0.28, 0.16))
+    ctx.move_to(0, H * 0.68)
+    ctx.line_to(W, H * 0.68)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+    # ventana
+    ctx.new_path()
+    rect_r(ctx, 70, 560, 220, 300, 14)
+    relleno(ctx, (0.55, 0.78, 0.95))
+    ctx.move_to(180, 560)
+    ctx.line_to(180, 860)
+    ctx.move_to(70, 710)
+    ctx.line_to(290, 710)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+
+
+def fondo_estadio(ctx, t, noche=True, gente=True):
+    if noche:
+        gradiente_v(ctx, 0, 0, W, H * 0.55, (0.07, 0.08, 0.22), (0.17, 0.16, 0.38))
+    else:
+        gradiente_v(ctx, 0, 0, W, H * 0.55, (0.45, 0.72, 0.95), (0.75, 0.88, 0.98))
+    for lx in (160, W - 160):   # torres de luz
+        miembro(ctx, lx, H * 0.36, lx, 150, 16, (0.55, 0.55, 0.6), 4)
+        ctx.new_path()
+        rect_r(ctx, lx - 80, 90, 160, 80, 10)
+        relleno(ctx, (0.9, 0.9, 0.85), 5)
+        if noche:
+            g = cairo.RadialGradient(lx, 130, 10, lx, 130, 260)
+            g.add_color_stop_rgba(0, 1, 1, 0.85, 0.45)
+            g.add_color_stop_rgba(1, 1, 1, 0.85, 0)
+            ctx.arc(lx, 130, 260, 0, 2 * math.pi)
+            ctx.set_source(g)
+            ctx.fill()
+    # gradas con público
+    gradiente_v(ctx, 0, H * 0.33, W, H * 0.25, (0.30, 0.22, 0.45), (0.22, 0.16, 0.35))
+    if gente:
+        r = random.Random(7)
+        for fila in range(6):
+            yy = H * 0.355 + fila * 70
+            for k in range(-1, W // 62 + 2):
+                xx = k * 62 + (31 if fila % 2 else 0)
+                brinco = max(0.0, math.sin(t * 6 + k * 0.7 + fila)) * 10
+                col = r.choice([(0.95, 0.4, 0.35), (0.3, 0.6, 0.95), (0.98, 0.8, 0.2), (0.4, 0.8, 0.5),
+                                (0.95, 0.95, 0.95), (0.7, 0.45, 0.85)])
+                piel = r.choice(PIELES)
+                ctx.new_path()
+                rect_r(ctx, xx - 22, yy + 20 - brinco, 44, 50, 14)
+                relleno(ctx, col, 4)
+                circulo(ctx, xx, yy - brinco, 19, piel, 4)
+    # cancha
+    gradiente_v(ctx, 0, H * 0.58, W, H * 0.42, (0.30, 0.68, 0.35), (0.22, 0.55, 0.28))
+    for k in range(8):
+        if k % 2:
+            ctx.rectangle(0, H * 0.58 + k * H * 0.0525, W, H * 0.0525)
+            ctx.set_source_rgba(1, 1, 1, 0.05)
+            ctx.fill()
+    ctx.move_to(0, H * 0.58)
+    ctx.line_to(W, H * 0.58)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+
+
+def fondo_espacio(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H, (0.03, 0.03, 0.12), (0.08, 0.06, 0.25))
+    r = random.Random(3)
+    for _ in range(160):
+        x, y, rr = r.random() * W, r.random() * H, r.random() * 3 + 1
+        brillo = 0.5 + 0.5 * math.sin(t * 3 + x)
+        ctx.arc(x, y, rr, 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 1, 1, 0.3 + 0.6 * brillo)
+        ctx.fill()
+    # la Tierra abajo
+    ctx.new_path()
+    ctx.arc(W / 2, H * 1.25, H * 0.55, 0, 2 * math.pi)
+    relleno(ctx, (0.2, 0.45, 0.9), 8)
+    ctx.save()
+    ctx.arc(W / 2, H * 1.25, H * 0.55, 0, 2 * math.pi)
+    ctx.clip()
+    for cx, cy, rr in ((W * 0.3, H * 0.78, 160), (W * 0.75, H * 0.84, 210), (W * 0.5, H * 0.95, 180)):
+        ctx.arc(cx, cy, rr, 0, 2 * math.pi)
+        ctx.set_source_rgb(0.3, 0.7, 0.35)
+        ctx.fill()
+    ctx.restore()
+
+
+def fondo_taller(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.66, (0.80, 0.88, 0.92), (0.70, 0.80, 0.86))
+    gradiente_v(ctx, 0, H * 0.66, W, H * 0.34, (0.55, 0.55, 0.6), (0.45, 0.45, 0.5))
+    ctx.move_to(0, H * 0.66)
+    ctx.line_to(W, H * 0.66)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+    # pizarrón con el dibujo del balón
+    ctx.new_path()
+    rect_r(ctx, 120, 520, W - 240, 520, 18)
+    relleno(ctx, (0.18, 0.32, 0.28), 8)
+
+
+def fondo_pregunta(ctx, t):
+    g = cairo.RadialGradient(W / 2, H * 0.45, 50, W / 2, H * 0.45, H * 0.8)
+    g.add_color_stop_rgb(0, 0.20, 0.55, 0.40)
+    g.add_color_stop_rgb(1, 0.06, 0.22, 0.18)
+    ctx.rectangle(0, 0, W, H)
+    ctx.set_source(g)
+    ctx.fill()
+    ctx.save()   # rayos que giran
+    ctx.translate(W / 2, H * 0.45)
+    ctx.rotate(t * 0.15)
+    for k in range(16):
+        ctx.move_to(0, 0)
+        ctx.arc(0, 0, H, k * math.pi / 8, k * math.pi / 8 + math.pi / 16)
+        ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, 0.05)
+        ctx.fill()
+    ctx.restore()
+
+
+# ---------------------------------------------------------------- textos (Pillow)
+
+@lru_cache(maxsize=64)
+def _fuente(ruta: str, tam: int):
+    return ImageFont.truetype(ruta, tam)
+
+
+def texto_con_borde(img: Image.Image, txt: str, cx: float, cy: float, tam: int, color, borde=(28, 26, 46),
+                    grosor: int = 10, fuente=FUENTE_TITULO, escala: float = 1.0):
+    if escala <= 0.01:
+        return
+    tam = max(8, int(tam * escala))
+    f = _fuente(str(fuente), tam)
+    d = ImageDraw.Draw(img)
+    box = d.textbbox((0, 0), txt, font=f, stroke_width=grosor)
+    w, h = box[2] - box[0], box[3] - box[1]
+    d.text((cx - w / 2 - box[0], cy - h / 2 - box[1]), txt, font=f, fill=color, stroke_width=grosor,
+           stroke_fill=borde)
+
+
+def cifra(img: Image.Image, valor: str, etiqueta: str, t: float, t0: float, cy: float, cx: float = W / 2):
+    """Número grande con su etiqueta debajo (PUNTOS 38 al revés: aquí la etiqueta dice qué es el número)."""
+    k = pop(t, t0, 0.4)
+    texto_con_borde(img, valor, cx, cy, 260, (255, 205, 40), grosor=14, escala=k)
+    if etiqueta:
+        k2 = pop(t, t0 + 0.15, 0.35)
+        texto_con_borde(img, etiqueta.upper(), cx, cy + 175, 96, (255, 255, 255), grosor=10, escala=k2)
+
+
+SUBT_Y = 285            # debajo de la marca de agua (arriba a la izquierda, y = 150)
+
+
+@lru_cache(maxsize=1)
+def _fuente_subt():
+    f = ImageFont.truetype(str(FUENTE_TEXTO), 74)
+    try:
+        f.set_variation_by_name("ExtraBold")
+    except Exception:
+        pass
+    return f
+
+
+def _silabas(p: str) -> int:
+    return max(1, len(re.findall(r"[aeiouáéíóúü]+", p.lower())))
+
+
+def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: float = 0.0):
+    """Subtítulos arriba que siguen la voz: grupos de 4 palabras, la palabra que se dice va resaltada.
+    El tiempo de cada palabra se reparte por sílabas a lo largo de lo que dura la voz (`habla`)."""
+    palabras = frase.split()
+    if not palabras:
+        return
+    pesos = [_silabas(p) + (1.5 if p[-1] in ",.?!¿:" else 0) for p in palabras]
+    total = sum(pesos)
+    tiempos, acc = [], 0.0
+    for p_ in pesos:
+        tiempos.append(inicio + habla * acc / total)
+        acc += p_
+    tt = max(inicio, min(t, inicio + habla - 0.01))
+    actual = max(i for i, t0 in enumerate(tiempos) if t0 <= tt) if tt >= tiempos[0] else 0
+    grupo = actual // 4
+    linea = palabras[grupo * 4:(grupo + 1) * 4]
+    f = _fuente_subt()
+    d = ImageDraw.Draw(img)
+    espacio = d.textlength(" ", font=f)
+    anchos = [d.textlength(p, font=f) for p in linea]
+    renglones, ren, ancho = [], [], 0.0     # dos renglones si no cabe
+    for i, a in enumerate(anchos):
+        if ren and ancho + espacio + a > W * 0.84:
+            renglones.append(ren)
+            ren, ancho = [], 0.0
+        ren.append(i)
+        ancho += a + (espacio if len(ren) > 1 else 0)
+    renglones.append(ren)
+    y = SUBT_Y
+    for ren in renglones:
+        tot = sum(anchos[i] for i in ren) + espacio * (len(ren) - 1)
+        x = W / 2 - tot / 2
+        for i in ren:
+            idx = grupo * 4 + i
+            if idx == actual:
+                b = d.textbbox((x, y), linea[i], font=f)
+                d.rounded_rectangle((b[0] - 14, b[1] - 10, b[2] + 14, b[3] + 12), radius=16, fill=(255, 205, 40),
+                                    outline=(28, 26, 46), width=5)
+                d.text((x, y), linea[i], font=f, fill=(28, 26, 46))
+            else:
+                d.text((x, y), linea[i], font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=(28, 26, 46))
+            x += anchos[i] + espacio
+        y += 96
+
+
+# ---------------------------------------------------------------- más objetos
+
+def pelota_beisbol(ctx, x, y, r, giro=0.0):
+    circulo(ctx, x, y, r, (0.98, 0.97, 0.93), max(4, r * 0.07))
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(giro)
+    for lado in (-1, 1):   # las dos costuras rojas con sus puntadas
+        ctx.new_path()
+        ctx.arc(lado * r * 1.25, 0, r * 0.85, math.pi * (0.62 if lado > 0 else -0.38), math.pi * (1.38 if lado > 0 else 0.38))
+        ctx.set_source_rgb(0.85, 0.15, 0.15)
+        ctx.set_line_width(r * 0.06)
+        ctx.stroke()
+        for k in range(9):
+            a = math.pi * (0.68 + k * 0.08) if lado > 0 else math.pi * (-0.32 + k * 0.08)
+            px, py = lado * r * 1.25 + math.cos(a) * r * 0.85, math.sin(a) * r * 0.85
+            ctx.move_to(px - r * 0.07, py - r * 0.05)
+            ctx.line_to(px + r * 0.07, py + r * 0.05)
+            ctx.stroke()
+    ctx.restore()
+
+
+def periodico(ctx, x, y, w, t, color=(0.99, 0.86, 0.25), titulo="L'AUTO"):
+    h = w * 1.3
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.sin(t * 1.5) * 0.05 - 0.06)
+    ctx.new_path()
+    rect_r(ctx, -w / 2, -h / 2, w, h, 8)
+    relleno(ctx, color, 7)
+    _texto_cairo(ctx, titulo, 0, -h * 0.36, w * 0.16, TINTA)
+    ctx.move_to(-w * 0.42, -h * 0.26)
+    ctx.line_to(w * 0.42, -h * 0.26)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(5)
+    ctx.stroke()
+    for k in range(9):   # columnas de texto
+        for c in (-1, 1):
+            ctx.rectangle(c * w * 0.22 - w * 0.19, -h * 0.18 + k * h * 0.07, w * 0.38 * (0.7 + 0.3 * ((k * 7 + c) % 3) / 2), 6)
+            ctx.set_source_rgba(*TINTA, 0.55)
+            ctx.fill()
+    ctx.restore()
+
+
+def bicicleta(ctx, x, piso, s, t, color=(0.85, 0.2, 0.2)):
+    r = 1.05 * s
+    for dx in (-1.55 * s, 1.55 * s):
+        circulo(ctx, x + dx, piso - r, r, (0.97, 0.97, 0.97), 6)
+        circulo(ctx, x + dx, piso - r, r * 0.82, (0.88, 0.9, 0.95), 3)
+        for k in range(6):
+            a = t * 9 + k * math.pi / 3
+            ctx.move_to(x + dx, piso - r)
+            ctx.line_to(x + dx + math.cos(a) * r * 0.8, piso - r + math.sin(a) * r * 0.8)
+            ctx.set_source_rgb(0.55, 0.55, 0.6)
+            ctx.set_line_width(3)
+            ctx.stroke()
+        circulo(ctx, x + dx, piso - r, r * 0.12, (0.4, 0.4, 0.45), 3)
+    ped = (x, piso - r)
+    sill = (x - 0.4 * s, piso - 2.35 * s)
+    man = (x + 1.2 * s, piso - 2.55 * s)
+    for a, b in ((( x - 1.55 * s, piso - r), ped), (ped, sill), (sill, (x - 1.55 * s, piso - r)), (sill, (x + 1.05 * s, piso - 2.15 * s)),
+                 ((x + 1.05 * s, piso - 2.15 * s), ped), ((x + 1.05 * s, piso - 2.15 * s), (x + 1.55 * s, piso - r)),
+                 ((x + 1.05 * s, piso - 2.15 * s), man)):
+        miembro(ctx, a[0], a[1], b[0], b[1], 0.2 * s, color, 4)
+    return sill, man, ped
+
+
+def ciclista(ctx, persona, x, piso, s, t, color_bici=(0.85, 0.2, 0.2)):
+    """Persona montada en bici, pedaleando."""
+    sill, man, ped = bicicleta(ctx, x, piso, s, t, color_bici)
+    p = persona
+    cad = (sill[0], sill[1] - 0.15 * s)
+    hom = (cad[0] + 0.95 * s, cad[1] - 1.35 * s)
+    for lado in (0, math.pi):   # piernas pedaleando
+        a = t * 9 + lado
+        pie = (ped[0] + math.cos(a) * 0.5 * s, ped[1] + math.sin(a) * 0.5 * s)
+        rod = ((cad[0] + pie[0]) / 2 + 0.55 * s, (cad[1] + pie[1]) / 2 - 0.25 * s)
+        miembro2(ctx, cad, rod, pie, 0.4 * s, p.piel)
+        miembro(ctx, cad[0], cad[1], (cad[0] + rod[0]) / 2, (cad[1] + rod[1]) / 2, 0.55 * s, p.pantalon)
+    ctx.new_path()   # torso inclinado
+    ctx.move_to(cad[0] - 0.45 * s, cad[1] + 0.2 * s)
+    ctx.line_to(hom[0] - 0.5 * s, hom[1] - 0.15 * s)
+    ctx.line_to(hom[0] + 0.45 * s, hom[1] + 0.2 * s)
+    ctx.line_to(cad[0] + 0.5 * s, cad[1] + 0.25 * s)
+    ctx.close_path()
+    relleno(ctx, p.camiseta)
+    miembro2(ctx, hom, (hom[0] + 0.3 * s, hom[1] + 0.6 * s), man, 0.34 * s, p.piel)
+    circulo(ctx, man[0], man[1], 0.22 * s, p.piel, 5)
+    cx, cy, r = hom[0] + 0.55 * s, hom[1] - 0.85 * s, 0.95 * s
+    circulo(ctx, cx, cy, r, p.piel)
+    p._cara(ctx, cx + r * 0.2, cy, r, t, "sonrisa")
+    ctx.new_path()   # casco
+    ctx.arc(cx, cy, r * 1.08, math.pi * 1.05, math.pi * 1.95)
+    ctx.close_path()
+    relleno(ctx, (0.98, 0.98, 0.98), 5)
+
+
+def maquina_hielo(ctx, x, piso, s, t, persona=None):
+    """La máquina que alisa el hielo: caja con ruedas, asiento arriba y una capa brillante detrás."""
+    w, h = 6.0 * s, 2.6 * s
+    ctx.new_path()   # capa de agua brillante que deja atrás
+    rect_r(ctx, x - w * 1.6, piso - 0.2 * s, w * 1.1, 0.3 * s, 0.1 * s)
+    ctx.set_source_rgba(0.85, 0.97, 1.0, 0.9)
+    ctx.fill()
+    ctx.new_path()
+    rect_r(ctx, x - w / 2, piso - h - 0.5 * s, w, h, 0.5 * s)
+    relleno(ctx, (0.95, 0.35, 0.2))
+    ctx.new_path()
+    rect_r(ctx, x - w / 2 + 0.3 * s, piso - h - 0.2 * s, w * 0.45, h * 0.45, 0.3 * s)
+    relleno(ctx, (0.98, 0.95, 0.9), 5)
+    _texto_cairo(ctx, "Z", x - w / 2 + 0.3 * s + w * 0.225, piso - h - 0.2 * s + h * 0.225, h * 0.35, (0.95, 0.35, 0.2))
+    for dx in (-w * 0.3, w * 0.3):
+        circulo(ctx, x + dx, piso - 0.5 * s, 0.6 * s, (0.15, 0.15, 0.18))
+        circulo(ctx, x + dx, piso - 0.5 * s, 0.25 * s, (0.6, 0.6, 0.65), 4)
+    if persona:
+        persona.dibujar(ctx, x + w * 0.18, piso - h - 0.3 * s, s * 0.75, t, {"sentado": True, "brazos": "sostiene", "mira": -1})
+
+
+def bandera(ctx, x, y, w, t, pais: str):
+    """Banderas sencillas de franjas (las que salen en los guiones); otras: blanca con el código."""
+    franjas = {"FRA": ("v", [hx("0055a4"), (1, 1, 1), hx("ef4135")]),
+               "MEX": ("v", [hx("006847"), (1, 1, 1), hx("ce1126")]),
+               "ITA": ("v", [hx("009246"), (1, 1, 1), hx("ce2b37")]),
+               "CRI": ("h", [hx("002b7f"), (1, 1, 1), hx("ce1126"), hx("ce1126"), (1, 1, 1), hx("002b7f")]),
+               "ARG": ("h", [hx("74acdf"), (1, 1, 1), hx("74acdf")]),
+               "COL": ("h", [hx("fcd116"), hx("fcd116"), hx("003893"), hx("ce1126")]),
+               "ESP": ("h", [hx("aa151b"), hx("f1bf00"), hx("f1bf00"), hx("aa151b")]),
+               "ALE": ("h", [(0.1, 0.1, 0.1), hx("dd0000"), hx("ffce00")]),
+               "BRA": ("h", [hx("009c3b")]), "USA": ("usa", []), "JPN": ("jpn", [])}
+    h = w * 0.66
+    miembro(ctx, x - w / 2 - 12, y - h / 2 - 20, x - w / 2 - 12, y + h * 1.6, 14, (0.6, 0.6, 0.65), 4)
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.new_path()   # tela ondeando
+    n = 16
+    for k in range(n + 1):
+        u = k / n
+        ctx.line_to(-w / 2 + u * w, -h / 2 + math.sin(t * 4 + u * 5) * 10 * u)
+    for k in range(n, -1, -1):
+        u = k / n
+        ctx.line_to(-w / 2 + u * w, h / 2 + math.sin(t * 4 + u * 5) * 10 * u)
+    ctx.close_path()
+    ctx.save()
+    ctx.clip_preserve()
+    modo, cols = franjas.get(pais, ("otro", []))
+    if modo == "v":
+        for i, c in enumerate(cols):
+            ctx.rectangle(-w / 2 + i * w / len(cols), -h, w / len(cols) + 1, h * 2)
+            ctx.set_source_rgb(*c)
+            ctx.fill()
+    elif modo == "h":
+        for i, c in enumerate(cols):
+            ctx.rectangle(-w, -h / 2 - 15 + i * (h + 30) / len(cols), w * 2, (h + 30) / len(cols) + 1)
+            ctx.set_source_rgb(*c)
+            ctx.fill()
+        if pais == "BRA":
+            ctx.move_to(0, -h * 0.4)
+            ctx.line_to(w * 0.42, 0)
+            ctx.line_to(0, h * 0.4)
+            ctx.line_to(-w * 0.42, 0)
+            ctx.close_path()
+            ctx.set_source_rgb(*hx("ffdf00"))
+            ctx.fill()
+            ctx.arc(0, 0, h * 0.22, 0, 2 * math.pi)
+            ctx.set_source_rgb(*hx("002776"))
+            ctx.fill()
+    elif modo == "usa":
+        for i in range(13):
+            ctx.rectangle(-w, -h / 2 - 15 + i * (h + 30) / 13, w * 2, (h + 30) / 13 + 1)
+            ctx.set_source_rgb(*((hx("b22234")) if i % 2 == 0 else (1, 1, 1)))
+            ctx.fill()
+        ctx.rectangle(-w / 2 - 10, -h / 2 - 15, w * 0.42, h * 0.55)
+        ctx.set_source_rgb(*hx("3c3b6e"))
+        ctx.fill()
+    elif modo == "jpn":
+        ctx.rectangle(-w, -h, w * 2, h * 2)
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.fill()
+        ctx.arc(0, 0, h * 0.28, 0, 2 * math.pi)
+        ctx.set_source_rgb(*hx("bc002d"))
+        ctx.fill()
+    else:
+        ctx.rectangle(-w, -h, w * 2, h * 2)
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(7)
+    ctx.stroke()
+    ctx.restore()
+
+
+def cronometro(ctx, x, y, r, t, vueltas=1.0):
+    circulo(ctx, x, y - r * 1.12, r * 0.16, (0.8, 0.8, 0.85), 5)
+    circulo(ctx, x, y, r, (0.95, 0.95, 0.97), 8)
+    circulo(ctx, x, y, r * 0.84, (1, 1, 1), 3)
+    for k in range(12):
+        a = k * math.pi / 6
+        ctx.move_to(x + math.cos(a) * r * 0.7, y + math.sin(a) * r * 0.7)
+        ctx.line_to(x + math.cos(a) * r * 0.8, y + math.sin(a) * r * 0.8)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(5)
+        ctx.stroke()
+    a = -math.pi / 2 + t * 2 * math.pi * vueltas / 3
+    miembro(ctx, x, y, x + math.cos(a) * r * 0.65, y + math.sin(a) * r * 0.65, 8, (0.9, 0.2, 0.2), 0)
+    circulo(ctx, x, y, r * 0.07, TINTA, 0)
+
+
+def medalla(ctx, x, y, r, t, color=(0.98, 0.78, 0.15)):
+    for lado in (-1, 1):
+        ctx.new_path()
+        ctx.move_to(x + lado * r * 0.2, y - r * 0.9)
+        ctx.line_to(x + lado * r * 0.75, y - r * 2.6)
+        ctx.line_to(x + lado * r * 0.25, y - r * 2.6)
+        ctx.line_to(x - lado * r * 0.15, y - r * 0.9)
+        ctx.close_path()
+        relleno(ctx, (0.85, 0.15, 0.2) if lado < 0 else (0.15, 0.35, 0.8), 5)
+    circulo(ctx, x, y, r, color, 8)
+    circulo(ctx, x, y, r * 0.7, tuple(min(1, c * 1.1) for c in color), 4)
+    brillo = (t * 0.7) % 2.0
+    if brillo < 1:
+        ctx.save()
+        ctx.arc(x, y, r, 0, 2 * math.pi)
+        ctx.clip()
+        ctx.rectangle(x - r + brillo * 2 * r - r * 0.2, y - r, r * 0.25, 2 * r)
+        ctx.set_source_rgba(1, 1, 1, 0.5)
+        ctx.fill()
+        ctx.restore()
+
+
+def objeto(ctx, nombre: str, x, y, tam, t):
+    """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
+    if nombre in ("balon", "balon_clasico", "futbol"):
+        balon_clasico(ctx, x, y, tam, t * 0.8)
+    elif nombre in ("pelota_beisbol", "beisbol"):
+        pelota_beisbol(ctx, x, y, tam, t * 0.6)
+    elif nombre == "balon_cafe":
+        balon_cafe(ctx, x, y, tam)
+    elif nombre == "periodico":
+        periodico(ctx, x, y, tam * 1.8, t)
+    elif nombre == "cronometro":
+        cronometro(ctx, x, y, tam, t)
+    elif nombre == "medalla":
+        medalla(ctx, x, y, tam * 0.8, t)
+    elif nombre == "tele":
+        tele_antigua(ctx, x, y, tam * 2.4, t)
+    elif nombre == "camiseta_amarilla":
+        camiseta(ctx, x, y, tam * 2, (0.99, 0.84, 0.1), t)
+    elif nombre == "pelota_tenis":
+        circulo(ctx, x, y, tam, (0.85, 0.95, 0.25), max(4, tam * 0.07))
+        for lado in (-1, 1):
+            ctx.new_path()
+            ctx.arc(x + lado * tam * 1.3, y, tam * 0.95, math.pi * (0.7 if lado > 0 else -0.3), math.pi * (1.3 if lado > 0 else 0.3))
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.set_line_width(tam * 0.09)
+            ctx.stroke()
+    elif nombre == "pelota_golf":
+        circulo(ctx, x, y, tam, (0.98, 0.98, 0.98), max(4, tam * 0.07))
+        for i in range(-3, 4):
+            for j in range(-3, 4):
+                px, py = x + i * tam * 0.26 + (j % 2) * tam * 0.13, y + j * tam * 0.24
+                if (px - x) ** 2 + (py - y) ** 2 < (tam * 0.85) ** 2:
+                    ctx.arc(px, py, tam * 0.07, 0, 2 * math.pi)
+                    ctx.set_source_rgba(0.6, 0.6, 0.65, 0.8)
+                    ctx.fill()
+    elif nombre == "trofeo":
+        ctx.new_path()
+        ctx.move_to(x - tam * 0.7, y - tam)
+        ctx.line_to(x + tam * 0.7, y - tam)
+        ctx.curve_to(x + tam * 0.7, y + tam * 0.1, x + tam * 0.2, y + tam * 0.3, x + tam * 0.15, y + tam * 0.5)
+        ctx.line_to(x - tam * 0.15, y + tam * 0.5)
+        ctx.curve_to(x - tam * 0.2, y + tam * 0.3, x - tam * 0.7, y + tam * 0.1, x - tam * 0.7, y - tam)
+        ctx.close_path()
+        relleno(ctx, (0.99, 0.80, 0.2), 7)
+        ctx.new_path()
+        rect_r(ctx, x - tam * 0.5, y + tam * 0.5, tam, tam * 0.45, tam * 0.08)
+        relleno(ctx, (0.45, 0.3, 0.18), 6)
+    elif nombre == "silbato":
+        ctx.new_path()
+        rect_r(ctx, x - tam, y - tam * 0.35, tam * 1.4, tam * 0.7, tam * 0.3)
+        relleno(ctx, (0.75, 0.78, 0.82), 6)
+        circulo(ctx, x + tam * 0.3, y + tam * 0.1, tam * 0.55, (0.75, 0.78, 0.82), 6)
+    elif nombre == "disco":
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(1, 0.45)
+        ctx.new_path()
+        ctx.arc(0, tam * 0.5, tam, 0, 2 * math.pi)
+        relleno(ctx, (0.12, 0.12, 0.14), 6)
+        ctx.new_path()
+        ctx.arc(0, 0, tam, 0, 2 * math.pi)
+        relleno(ctx, (0.2, 0.2, 0.24), 6)
+        ctx.restore()
+    elif nombre.startswith("bandera_"):
+        bandera(ctx, x, y, tam * 2.4, t, nombre.split("_", 1)[1].upper())
+
+
+def camiseta(ctx, x, y, w, color, t, numero=""):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.sin(t * 1.4) * 0.04)
+    h = w * 0.95
+    ctx.new_path()
+    ctx.move_to(-w * 0.22, -h / 2)
+    ctx.curve_to(-w * 0.1, -h * 0.38, w * 0.1, -h * 0.38, w * 0.22, -h / 2)
+    ctx.line_to(w * 0.5, -h * 0.38)
+    ctx.line_to(w * 0.42, -h * 0.12)
+    ctx.line_to(w * 0.3, -h * 0.17)
+    ctx.line_to(w * 0.3, h / 2)
+    ctx.line_to(-w * 0.3, h / 2)
+    ctx.line_to(-w * 0.3, -h * 0.17)
+    ctx.line_to(-w * 0.42, -h * 0.12)
+    ctx.line_to(-w * 0.5, -h * 0.38)
+    ctx.close_path()
+    relleno(ctx, color, 8)
+    if numero:
+        _texto_cairo(ctx, numero, 0, h * 0.08, h * 0.38, TINTA)
+    ctx.restore()
+
+
+# ---------------------------------------------------------------- más lugares
+
+def fondo_cielo_campo(ctx, t, pasto=(0.36, 0.72, 0.36), horizonte=0.6):
+    gradiente_v(ctx, 0, 0, W, H * horizonte, (0.45, 0.72, 0.95), (0.80, 0.90, 0.98))
+    for i, (cx, cy) in enumerate(((W * 0.2, H * 0.16), (W * 0.75, H * 0.24))):   # nubes
+        cx = (cx + t * 18 * (i + 1)) % (W + 300) - 150
+        for dx, dy, rr in ((0, 0, 60), (55, -25, 55), (110, 0, 50), (55, 10, 60)):
+            ctx.arc(cx + dx, cy + dy, rr, 0, 2 * math.pi)
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.fill()
+    gradiente_v(ctx, 0, H * horizonte, W, H * (1 - horizonte), pasto, tuple(c * 0.85 for c in pasto))
+    ctx.move_to(0, H * horizonte)
+    ctx.line_to(W, H * horizonte)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+
+
+def fondo_diamante(ctx, t):
+    fondo_cielo_campo(ctx, t, horizonte=0.55)
+    ctx.new_path()   # tierra del diamante
+    ctx.move_to(W / 2, H * 0.6)
+    ctx.line_to(W * 1.05, H * 0.8)
+    ctx.line_to(W / 2, H * 1.05)
+    ctx.line_to(-W * 0.05, H * 0.8)
+    ctx.close_path()
+    relleno(ctx, (0.80, 0.58, 0.38), 6)
+    ctx.new_path()
+    ctx.move_to(W / 2, H * 0.66)
+    ctx.line_to(W * 0.86, H * 0.8)
+    ctx.line_to(W / 2, H * 0.97)
+    ctx.line_to(W * 0.14, H * 0.8)
+    ctx.close_path()
+    relleno(ctx, (0.36, 0.72, 0.36), 5)
+    for bx, by in ((W / 2, H * 0.66), (W * 0.86, H * 0.8), (W * 0.14, H * 0.8)):
+        ctx.new_path()
+        ctx.rectangle(bx - 25, by - 25, 50, 50)
+        relleno(ctx, (1, 1, 1), 4)
+
+
+def fondo_hielo(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.5, (0.22, 0.30, 0.52), (0.35, 0.45, 0.68))
+    gradiente_v(ctx, 0, H * 0.38, W, H * 0.14, (0.30, 0.25, 0.45), (0.25, 0.20, 0.38))
+    r = random.Random(5)
+    for k in range(-1, W // 60 + 2):   # público pequeño
+        for fila in range(3):
+            xx, yy = k * 60 + fila * 20, H * 0.4 + fila * 50
+            circulo(ctx, xx, yy, 16, r.choice(PIELES), 3)
+    ctx.new_path()   # valla
+    ctx.rectangle(0, H * 0.5, W, 70)
+    relleno(ctx, (0.98, 0.98, 1.0), 6)
+    ctx.rectangle(0, H * 0.5 + 45, W, 16)
+    ctx.set_source_rgb(0.85, 0.2, 0.25)
+    ctx.fill()
+    gradiente_v(ctx, 0, H * 0.5 + 70, W, H * 0.5, (0.88, 0.95, 1.0), (0.78, 0.88, 0.97))
+    for k in range(6):   # brillo del hielo
+        ctx.move_to(k * 220 - 100 + (t * 40) % 220, H)
+        ctx.line_to(k * 220 + (t * 40) % 220, H * 0.58)
+        ctx.set_source_rgba(1, 1, 1, 0.6)
+        ctx.set_line_width(14)
+        ctx.stroke()
+    ctx.move_to(0, H * 0.75)
+    ctx.line_to(W, H * 0.75)
+    ctx.set_source_rgba(0.85, 0.2, 0.25, 0.7)
+    ctx.set_line_width(12)
+    ctx.stroke()
+
+
+def fondo_carretera(ctx, t):
+    fondo_cielo_campo(ctx, t, pasto=(0.50, 0.75, 0.35), horizonte=0.5)
+    for k in range(5):   # cerros
+        ctx.arc(k * 300 - 50, H * 0.52, 220, math.pi, 2 * math.pi)
+        ctx.set_source_rgb(0.42, 0.66, 0.32)
+        ctx.fill()
+    ctx.new_path()
+    ctx.rectangle(0, H * 0.7, W, H * 0.2)
+    relleno(ctx, (0.35, 0.35, 0.4), 6)
+    off = (t * 700) % 200
+    for k in range(-1, W // 200 + 2):
+        ctx.rectangle(k * 200 - off, H * 0.8 - 6, 110, 12)
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.fill()
+
+
+def fondo_fabrica(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.62, (0.90, 0.88, 0.82), (0.82, 0.80, 0.74))
+    for k in range(3):   # ventanas altas
+        ctx.new_path()
+        rect_r(ctx, 90 + k * 330, 420, 240, 300, 12)
+        relleno(ctx, (0.65, 0.85, 0.98), 6)
+    gradiente_v(ctx, 0, H * 0.62, W, H * 0.38, (0.62, 0.55, 0.48), (0.52, 0.46, 0.40))
+    ctx.move_to(0, H * 0.62)
+    ctx.line_to(W, H * 0.62)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(6)
+    ctx.stroke()
+    ctx.new_path()   # mesa de trabajo
+    rect_r(ctx, 60, H * 0.74, W - 120, 60, 10)
+    relleno(ctx, (0.65, 0.42, 0.25))
+
+
+def fondo_imprenta(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H, (0.98, 0.90, 0.55), (0.95, 0.80, 0.35))
+    for k in range(7):   # hojas amarillas volando
+        x = (k * 190 + t * 160 * (1 + k % 3)) % (W + 200) - 100
+        y = 450 + (k * 233) % 900 + math.sin(t * 2 + k) * 40
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(t + k)
+        ctx.new_path()
+        ctx.rectangle(-60, -80, 120, 160)
+        relleno(ctx, (0.99, 0.88, 0.3), 5)
+        ctx.restore()
+
+
+# ---------------------------------------------------------------- canchas de cada deporte
+
+def fondo_pista(ctx, t):
+    fondo_estadio(ctx, t, noche=False)
+    ctx.new_path()
+    ctx.rectangle(0, H * 0.62, W, H * 0.3)
+    relleno(ctx, (0.80, 0.33, 0.25), 6)
+    for k in range(1, 5):
+        y = H * 0.62 + k * H * 0.06
+        ctx.move_to(0, y)
+        ctx.line_to(W, y)
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.set_line_width(5)
+        ctx.stroke()
+
+
+def fondo_tenis(ctx, t):
+    fondo_cielo_campo(ctx, t, pasto=(0.25, 0.55, 0.80), horizonte=0.55)
+    ctx.move_to(W * 0.1, H * 0.95)
+    ctx.line_to(W * 0.3, H * 0.6)
+    ctx.line_to(W * 0.7, H * 0.6)
+    ctx.line_to(W * 0.9, H * 0.95)
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.set_line_width(7)
+    ctx.stroke()
+    ctx.new_path()   # red
+    ctx.rectangle(W * 0.05, H * 0.66, W * 0.9, 90)
+    ctx.set_source_rgba(1, 1, 1, 0.35)
+    ctx.fill()
+    for k in range(0, int(W * 0.9), 26):
+        ctx.move_to(W * 0.05 + k, H * 0.66)
+        ctx.line_to(W * 0.05 + k, H * 0.66 + 90)
+    ctx.set_source_rgba(*TINTA, 0.6)
+    ctx.set_line_width(2)
+    ctx.stroke()
+    ctx.rectangle(W * 0.05, H * 0.66 - 8, W * 0.9, 14)
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.fill()
+
+
+def fondo_golf(ctx, t):
+    fondo_cielo_campo(ctx, t, pasto=(0.45, 0.78, 0.40), horizonte=0.58)
+    ctx.save()
+    ctx.translate(W * 0.68, H * 0.72)
+    ctx.scale(1, 0.3)
+    ctx.arc(0, 0, 260, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgb(0.55, 0.88, 0.48)
+    ctx.fill()
+    ctx.save()
+    ctx.translate(W * 0.68, H * 0.72)
+    ctx.scale(1, 0.35)
+    ctx.arc(0, 0, 34, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgb(*TINTA)
+    ctx.fill()
+    miembro(ctx, W * 0.68, H * 0.72, W * 0.68, H * 0.5, 10, (0.95, 0.95, 0.95), 4)
+    ctx.new_path()
+    ctx.move_to(W * 0.68, H * 0.5)
+    ctx.line_to(W * 0.68 + 120 + math.sin(t * 4) * 12, H * 0.53)
+    ctx.line_to(W * 0.68, H * 0.56)
+    ctx.close_path()
+    relleno(ctx, (0.95, 0.25, 0.25), 5)
+
+
+def fondo_gimnasio(ctx, t, red=True):
+    gradiente_v(ctx, 0, 0, W, H * 0.6, (0.88, 0.84, 0.76), (0.80, 0.75, 0.66))
+    for k in range(4):
+        ctx.new_path()
+        rect_r(ctx, 60 + k * 260, 380, 200, 260, 10)
+        relleno(ctx, (0.68, 0.84, 0.96), 5)
+    gradiente_v(ctx, 0, H * 0.6, W, H * 0.4, (0.86, 0.66, 0.40), (0.78, 0.58, 0.34))
+    for k in range(0, W, 120):
+        ctx.move_to(k, H * 0.6)
+        ctx.line_to(k - 80, H)
+        ctx.set_source_rgba(0.6, 0.42, 0.22, 0.4)
+        ctx.set_line_width(3)
+        ctx.stroke()
+    if red:
+        miembro(ctx, W * 0.5, H * 0.88, W * 0.5, H * 0.52, 14, (0.5, 0.5, 0.55), 4)
+        ctx.new_path()
+        ctx.rectangle(W * 0.5 - 6, H * 0.52, 12, H * 0.12)
+        ctx.set_source_rgba(1, 1, 1, 0.8)
+        ctx.fill()
+
+
+def fondo_alberca(ctx, t):
+    gradiente_v(ctx, 0, 0, W, H * 0.45, (0.85, 0.92, 0.98), (0.75, 0.85, 0.95))
+    gradiente_v(ctx, 0, H * 0.45, W, H * 0.55, (0.20, 0.62, 0.90), (0.10, 0.45, 0.78))
+    for k in range(1, 5):
+        y = H * 0.45 + k * H * 0.11
+        for j in range(0, W, 50):
+            ctx.arc(j + (k % 2) * 25, y, 12, 0, 2 * math.pi)
+            ctx.set_source_rgb(*((0.95, 0.3, 0.3) if (j // 50) % 2 else (1, 1, 1)))
+            ctx.fill()
+    for k in range(10):   # ondas
+        x = (k * 140 + t * 60) % (W + 100) - 50
+        y = H * 0.5 + (k * 97) % int(H * 0.45)
+        ctx.move_to(x - 40, y)
+        ctx.curve_to(x - 20, y - 12, x + 20, y + 12, x + 40, y)
+        ctx.set_source_rgba(1, 1, 1, 0.5)
+        ctx.set_line_width(5)
+        ctx.stroke()
+
+
+def nadador(ctx, persona, x, y, s, t):
+    """Nadador de crol visto de lado: cuerpo en el agua, brazo que da la vuelta, gorro."""
+    ctx.new_path()
+    rect_r(ctx, x - 2.6 * s, y - 0.35 * s, 3.4 * s, 0.7 * s, 0.35 * s)
+    relleno(ctx, persona.camiseta)
+    a = t * 6
+    hom = (x + 0.6 * s, y - 0.1 * s)
+    mano = (hom[0] + math.cos(a) * 1.6 * s, hom[1] + math.sin(a) * 1.3 * s)
+    miembro(ctx, hom[0], hom[1], mano[0], mano[1], 0.34 * s, persona.piel)
+    circulo(ctx, x + 1.35 * s, y - 0.2 * s, 0.75 * s, persona.piel)
+    ctx.new_path()
+    ctx.arc(x + 1.35 * s, y - 0.2 * s, 0.8 * s, math.pi, 2 * math.pi)
+    ctx.close_path()
+    relleno(ctx, (0.95, 0.25, 0.3), 5)
+    persona._cara(ctx, x + 1.5 * s, y - 0.1 * s, 0.75 * s, t, "o")
+    for k in range(3):   # espuma
+        circulo(ctx, x - 2.6 * s - k * 0.5 * s, y + math.sin(t * 9 + k) * 0.2 * s, 0.25 * s, (1, 1, 1), 0)
+
+
+def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: float, cy: float):
+    d = ImageDraw.Draw(img)
+    k = pop(t, 0.2, 0.4)
+    if k <= 0.01:
+        return
+    w, h = int(820 * k), int(300 * k)
+    x0, y0 = W // 2 - w // 2, int(cy - h // 2)
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=int(36 * k), fill=(28, 26, 46), outline=(255, 205, 40),
+                        width=max(2, int(10 * k)))
+    texto_con_borde(img, f"{gl} - {gv}", W / 2, cy + 20 * k, 150, (255, 205, 40), grosor=6, escala=k)
+    texto_con_borde(img, local, W / 2 - 290 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
+    texto_con_borde(img, visita, W / 2 + 290 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
+
+
+# ---------------------------------------------------------------- escenas
+
+OBJETO_DEPORTE = {"beisbol": "pelota_beisbol", "hockey": "disco", "ciclismo": "camiseta_amarilla",
+                  "tenis": "pelota_tenis", "golf": "pelota_golf", "atletismo": "cronometro", "natacion": "medalla"}
+LUGAR_DEPORTE = {"beisbol": "diamante", "hockey": "hielo", "ciclismo": "carretera", "atletismo": "pista",
+                 "tenis": "tenis", "golf": "golf", "voleibol": "gimnasio", "basquet": "gimnasio",
+                 "natacion": "alberca"}
+UNIDADES = {"g": "GRAMOS", "kg": "KILOS", "min": "MINUTOS", "s": "SEGUNDOS", "h": "HORAS", "km": "KILÓMETROS",
+            "m": "METROS", "%": "%", "cm": "CENTÍMETROS"}
+
+
+def _plan(sc: dict, idx: int, deporte: str = "futbol") -> dict:
+    """El `dibujo` de la escena; si el guion no lo trae, se arma uno con lo que dice `visual`."""
+    if sc.get("dibujo"):
+        return dict(sc["dibujo"])
+    v = sc.get("visual") or {}
+    tipo = v.get("tipo")
+    base = LUGAR_DEPORTE.get(deporte, "estadio")
+    if tipo == "pregunta":
+        return {"lugar": "pregunta", "accion": "pensar", "objeto": OBJETO_DEPORTE.get(deporte, "balon")}
+    if tipo == "cierre":
+        return {"lugar": "estadio", "accion": "festejar", "grupo": 3}
+    if tipo == "numero":
+        val = str(v.get("valor", ""))
+        if re.fullmatch(r"[A-Z]{3}", val):          # un país: su bandera, no la sigla
+            return {"lugar": "bandera", "pais": val}
+        u = str(v.get("unidad") or "")
+        return {"lugar": base, "accion": "senalar", "cifra": {"valor": val, "etiqueta": UNIDADES.get(u, u)}}
+    if tipo == "marcador":
+        return {"lugar": "estadio" if base == "estadio" else base, "accion": "festejar", "grupo": 2,
+                "marcador": [v.get("local", ""), v.get("visitante", ""), str(v.get("goles_local", "")),
+                             str(v.get("goles_visitante", ""))]}
+    if tipo == "linea_tiempo":
+        an = [str(x) for x in (v.get("anios") or [])]
+        return {"lugar": base, "accion": "senalar", "cifra": {"valor": an[-1] if an else "", "etiqueta": "AÑO"}}
+    if tipo == "comparacion":
+        its = v.get("items") or []
+        return {"lugar": "comparacion", "items": its, "unidad": UNIDADES.get(v.get("unidad") or "", v.get("unidad") or "")}
+    if tipo == "icono":
+        obj = {"beisbol": "pelota_beisbol"}.get(deporte, "balon") if v.get("objeto") in (None, "balon") else v["objeto"]
+        return {"lugar": base, "accion": "presentar", "objeto": obj}
+    return {"lugar": base, "accion": "presentar"}
+
+
+EN = {"PUNTADAS": "STITCHES", "GRAMOS": "GRAMS", "DÍAS": "DAYS", "MINUTOS": "MINUTES", "PERSONA": "PERSON",
+      "AÑO": "YEAR", "MUNDIAL": "WORLD CUP", "GAJOS": "PANELS", "KILÓMETROS": "KILOMETERS", "HORAS": "HOURS",
+      "SEGUNDOS": "SECONDS", "METROS": "METERS", "KILOS": "KILOS", "PUNTOS": "POINTS", "GOLES": "GOALS",
+      "PERSONAS": "PEOPLE", "AÑOS": "YEARS", "VECES": "TIMES", "HOYOS": "HOLES", "CENTÍMETROS": "CENTIMETERS"}
+
+
+def _etq(texto: str, idioma: str, en: str | None = None) -> str:
+    if idioma != "en" or not texto:
+        return texto
+    return en or EN.get(texto.upper(), texto)
+
+
+def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es") -> Image.Image:
+    sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    ctx = cairo.Context(sup)
+    # cámara: un acercamiento lento (y en escenas pares se aleja) para que nada esté quieto
+    k = ease(t / max(dur, 0.1))
+    zoom = 1.0 + (0.07 * k if idx % 2 == 0 else 0.07 * (1 - k))
+    ctx.translate(W / 2, H * 0.55)
+    ctx.scale(zoom, zoom)
+    ctx.translate(-W / 2, -H * 0.55)
+    lugar = plan.get("lugar", "estadio")
+    accion = plan.get("accion", "")
+    cam = CAMISETAS.get(plan.get("camiseta", "verde"), CAMISETAS["verde"])
+    num = str(plan.get("numero", ""))
+    gente = [Persona(semilla + i, cam if i == 0 else list(CAMISETAS.values())[(semilla + i) % 7], num if i == 0 else "")
+             for i in range(4)]
+    piso = H * 0.86
+    cifra_y, cifra_x = H * 0.36, W / 2
+    if lugar == "sala_tv":
+        fondo_sala(ctx, t)
+        tele_antigua(ctx, W * 0.5, H * 0.62, 520, t, plan.get("pantalla", "bn_partido"))
+        sofa(ctx, W * 0.5, H * 0.93, 820)
+        for i, (x, pose) in enumerate(((W * 0.3, {"brazos": "aplaude", "boca": "abierta", "sentado": True}),
+                                       (W * 0.52, {"brazos": "abajo", "sentado": True, "boca": "o"}),
+                                       (W * 0.73, {"brazos": "arriba" if math.sin(t * 2) > 0 else "abajo",
+                                                    "sentado": True}))):
+            Persona(semilla + 10 + i, list(CAMISETAS.values())[i + 2]).dibujar(ctx, x, H * 0.95, 74, t, pose)
+        cifra_y = H * 0.33
+    elif lugar == "espacio":
+        fondo_espacio(ctx, t)
+        satelite(ctx, W * 0.5 + math.sin(t * 0.5) * 60, H * 0.5, 360, t)
+        cifra_y = H * 0.34
+    elif lugar == "taller":
+        fondo_taller(ctx, t)
+        balon_clasico(ctx, W * 0.66, 780, 170 * pop(t, 0.2, 0.5), t * 0.3)
+        p = gente[0]
+        p.dibujar(ctx, W * 0.28, piso, 135, t, {"brazos": "senala", "mira": 1, "boca": "sonrisa"})
+        balon_cafe(ctx, W * 0.78, H * 0.79, 85)
+        cifra_y, cifra_x = H * 0.36, W * 0.33
+    elif lugar == "pregunta":
+        fondo_pregunta(ctx, t)
+        gente[0].dibujar(ctx, W * 0.34, piso, 150, t, {"brazos": "pensar", "mira": 1, "boca": "o"})
+        rebote = abs(math.sin(t * 3.2)) * 60
+        objeto(ctx, plan.get("objeto", "balon"), W * 0.74, H * 0.62 - rebote, 130, t * 2)
+    elif lugar == "diamante":
+        fondo_diamante(ctx, t)
+        p = gente[0]
+        ciclo = (t % 2.4) / 2.4
+        giro = -2.3 + 2.9 * ease(max(0, (ciclo - 0.45) * 4)) if ciclo > 0.45 else -2.3
+        p.dibujar(ctx, W * 0.36, piso, 130, t, {"brazos": "sostiene", "mira": 1, "boca": "abierta" if ciclo > 0.5 else "sonrisa"})
+        mx, my = p.manos[1]
+        bx, by = mx + math.cos(giro) * 330, my + math.sin(giro) * 330
+        miembro(ctx, mx, my, bx, by, 34, (0.78, 0.55, 0.30), 6)   # el bate
+        if ciclo < 0.55:
+            k = ciclo / 0.55
+            pelota_beisbol(ctx, W * 1.05 - k * W * 0.5, piso - 420 + k * 60, 34, t * 6)
+        else:
+            k = (ciclo - 0.55) / 0.45
+            pelota_beisbol(ctx, W * 0.6 + k * W * 0.6, piso - 380 - k * 700, 34, t * 6)
+        if plan.get("objeto"):
+            objeto(ctx, plan["objeto"], W * 0.72, H * 0.47, 120, t)
+    elif lugar == "hielo":
+        fondo_hielo(ctx, t)
+        if accion == "maquina":
+            x = W * 0.25 + (t / max(dur, 0.1)) * W * 0.5
+            maquina_hielo(ctx, x, H * 0.86, 95, t, gente[0])
+        elif accion == "trabajar":   # varias personas raspando el hielo a mano
+            for i in range(3):
+                x = W * (0.22 + i * 0.28)
+                gente[i].dibujar(ctx, x, H * 0.88 - (i % 2) * 40, 88, t + i, {"brazos": "sostiene", "mira": 1})
+                mx, my = gente[i].manos[1]
+                miembro(ctx, mx, my, mx + 110 + math.sin(t * 5 + i) * 30, H * 0.88 - (i % 2) * 40, 14, (0.6, 0.45, 0.3), 4)
+        else:
+            for i in range(2):
+                x = (W * (0.3 + 0.4 * i) + t * 120 * (1 if i else -1)) % W
+                gente[i].dibujar(ctx, x, H * 0.88, 95, t, {"brazos": "abajo", "paso": t * 6, "mira": 1 if i else -1})
+    elif lugar == "carretera":
+        fondo_carretera(ctx, t)
+        lider = Persona(semilla + 40, CAMISETAS["amarillo"], "", nina=False)
+        for i, dx in enumerate((-0.55, 0.15, -0.2)):   # el grupo atrás y el de amarillo adelante
+            x = W * (0.5 + dx) + math.sin(t * 1.5 + i) * 20
+            ciclista(ctx, gente[i + 1] if i < 2 else gente[3], x - 160, H * 0.78, 62, t + i * 0.3,
+                     list(CAMISETAS.values())[i])
+        ciclista(ctx, lider, W * 0.68 + math.sin(t) * 25, H * 0.9, 78, t)
+    elif lugar == "fabrica":
+        fondo_fabrica(ctx, t)
+        n = int(plan.get("grupo", 3))
+        for i in range(n):
+            x = W * (0.5 + (i - (n - 1) / 2) * 0.3)
+            gente[i].dibujar(ctx, x, H * 0.74, 95, t + i, {"brazos": "sostiene", "mira": 0, "sentado": True})
+            mx = sum(m[0] for m in gente[i].manos) / 2
+            my = sum(m[1] for m in gente[i].manos) / 2
+            objeto(ctx, plan.get("objeto", "pelota_beisbol"), mx, my - 30, 52, t * 0.3 + i)
+            hilo_y = my - 30 - 52 * math.sin(t * 6 + i)   # la aguja sube y baja
+            miembro(ctx, mx + 40, my - 20, mx + 90, hilo_y - 40, 5, (0.85, 0.15, 0.15), 0)
+        cifra_y = H * 0.3
+    elif lugar == "imprenta":
+        fondo_imprenta(ctx, t)
+        periodico(ctx, W * 0.55, H * (0.64 if plan.get("cifra") else 0.56), (460 if plan.get("cifra") else 560) * pop(t, 0.1, 0.5), t, titulo=plan.get("titulo_periodico", "L'AUTO"))
+        gente[0].dibujar(ctx, W * 0.22, piso + 60, 110, t, {"brazos": "senala", "mira": 1, "boca": "abierta"})
+    elif lugar == "bandera":
+        fondo_cielo_campo(ctx, t)
+        bandera(ctx, W * 0.55, H * 0.5, 560, t, str(plan.get("pais", "")).upper())
+        gente[0].dibujar(ctx, W * 0.22, piso + 40, 120, t, {"brazos": "arriba", "boca": "abierta"})
+    elif lugar in ("pista", "tenis", "golf", "gimnasio", "alberca"):
+        {"pista": fondo_pista, "tenis": fondo_tenis, "golf": fondo_golf, "gimnasio": fondo_gimnasio,
+         "alberca": fondo_alberca}[lugar](ctx, t)
+        if lugar == "alberca":
+            for i in range(3):
+                nadador(ctx, gente[i], (W * (0.2 + 0.25 * i) + t * 140 * (1 + 0.15 * i)) % (W + 300) - 150,
+                        H * (0.56 + i * 0.11) + 40, 62, t + i)
+        elif lugar == "pista" and accion in ("correr", "presentar", ""):
+            for i in range(3):
+                x = (W * (0.15 + 0.3 * i) + t * 260 * (1 + 0.1 * i)) % (W + 300) - 150
+                gente[i].dibujar(ctx, x, H * (0.76 + 0.06 * i), 78, t, {"paso": t * 11 + i, "brazos": "abajo", "mira": 1,
+                                                                        "boca": "abierta"})
+        elif accion == "festejar":
+            for i in range(2):
+                gente[i].dibujar(ctx, W * (0.32 + 0.36 * i), piso, 110, t + i,
+                                 {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
+        else:
+            p = gente[0]
+            p.dibujar(ctx, W * 0.32, piso, 135, t, {"brazos": "senala" if accion == "senalar" else "sostiene", "mira": 1})
+            obj = plan.get("objeto") or OBJETO_DEPORTE.get({"tenis": "tenis", "golf": "golf"}.get(lugar, ""), "")
+            if obj and accion != "senalar":
+                mx = sum(m[0] for m in p.manos) / 2
+                my = sum(m[1] for m in p.manos) / 2
+                objeto(ctx, obj, mx, my - 50, 70, t)
+            elif obj:
+                objeto(ctx, obj, W * 0.72, H * 0.62, 110, t)
+    elif lugar == "comparacion":
+        fondo_pregunta(ctx, t)
+        its = (plan.get("items") or [])[:2]
+        vals = [float(re.sub(r"[^0-9.]", "", str(i.get("valor", 0))) or 0) for i in its] or [1]
+        mx = max(vals + [1])
+        for i, (it, vv) in enumerate(zip(its, vals)):
+            x = W * (0.3 + 0.4 * i)
+            alto = 760 * vv / mx * ease((t - 0.2 - i * 0.25) / 0.6)
+            ctx.new_path()
+            rect_r(ctx, x - 130, H * 0.86 - alto, 260, max(alto, 1), 22)
+            relleno(ctx, (0.13, 0.78, 0.65) if i == 0 else (0.99, 0.78, 0.15), 8)
+        cifra_y = H
+    elif lugar == "objeto":   # el objeto del guion, grande y al centro, girando
+        fondo_pregunta(ctx, t)
+        objeto(ctx, plan.get("objeto", "balon"), W / 2, H * 0.6, 260 * pop(t, 0.1, 0.5), t)
+        cifra_y = H * 0.33
+    else:   # estadio
+        fondo_estadio(ctx, t, noche=plan.get("noche", True))
+        if accion == "patear":
+            ciclo = (t % 2.2) / 2.2
+            gente[0].dibujar(ctx, W * 0.3, piso, 135, t, {"patada": ease(min(1, ciclo * 2.5)), "mira": 1,
+                                                          "brazos": "abajo", "boca": "abierta"})
+            bx = W * 0.5 + max(0, ciclo - 0.4) * W * 1.2
+            balon_clasico(ctx, bx, piso - 60 - max(0, ciclo - 0.4) * 500, 68, t * 8)
+        elif accion == "festejar":
+            n = int(plan.get("grupo", 3))
+            for i in range(n):
+                x = W * (0.5 + (i - (n - 1) / 2) * 0.31)
+                gente[i].dibujar(ctx, x, piso - (i % 2) * 20, 105, t + i * 0.3,
+                                 {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
+        else:
+            p = gente[0]
+            pose = {"brazos": "sostiene" if accion == "presentar" else "senala", "mira": 0, "boca": "sonrisa"}
+            p.dibujar(ctx, W * 0.5 if accion == "presentar" else W * 0.32, piso, 140, t, pose)
+            if accion == "presentar":
+                mx = sum(m[0] for m in p.manos) / 2
+                my = sum(m[1] for m in p.manos) / 2
+                balon_clasico(ctx, mx, my - 60, 95, t * 0.8)
+    sup.flush()
+    img = Image.frombuffer("RGBA", (W, H), bytes(sup.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
+    if plan.get("marcador"):
+        a_, b_, ga, gb = (list(plan["marcador"]) + ["", "", "", ""])[:4]
+        marcador(img, a_, b_, ga, gb, t, H * 0.34)
+    if lugar == "comparacion":
+        its = (plan.get("items") or [])[:2]
+        for i, it in enumerate(its):
+            x = W * (0.3 + 0.4 * i)
+            texto_con_borde(img, str(it.get("valor", "")), x, H * 0.4, 170, (255, 255, 255), grosor=12,
+                            escala=pop(t, 0.3 + i * 0.25))
+            if plan.get("unidad"):
+                texto_con_borde(img, _etq(str(plan["unidad"]).upper(), idioma), x, H * 0.4 + 120, 70, (255, 205, 40), grosor=8,
+                                escala=pop(t, 0.4 + i * 0.25))
+    if plan.get("cifra"):
+        c = plan["cifra"]
+        cifra(img, str(c.get("valor", "")), _etq(str(c.get("etiqueta", "")), idioma, c.get("etiqueta_en")), t, 0.35,
+              cifra_y, cifra_x)
+    if lugar == "pregunta":
+        texto_con_borde(img, "?", W * 0.72, H * 0.4, 330, (255, 205, 40), grosor=14, escala=pop(t, 0.3, 0.4))
+    if plan.get("titulo"):
+        texto_con_borde(img, plan["titulo"], W / 2, cifra_y, 150, (255, 255, 255), grosor=12, escala=pop(t, 0.25))
+    return img
+
+
+def arte_portada(guion: dict, out: Path) -> Path:
+    """Arte de la miniatura (sin letras: el título lo pone sports.portada): la escena más ilustrativa del guion,
+    la primera que no es la pregunta ni el cierre, sin subtítulos."""
+    escenas = guion["scenes"]
+    deporte = guion.get("deporte", "futbol")
+    planes = [_plan(sc, i, deporte) for i, sc in enumerate(escenas)]
+    i = next((k for k, p in enumerate(planes) if p.get("lugar") not in ("pregunta", "comparacion")
+              and 0 < k < len(planes) - 1), 0)
+    p = dict(planes[i])
+    p.pop("cifra", None)                    # en la miniatura el número grande lo pone el título
+    img = dibujar_escena(p, 1.6, 4.0, i, sum(map(ord, guion.get("slug", "x"))) + i * 7)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out)
+    return out
+
+
+def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es", subt: bool = True) -> None:
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+         "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    semilla = sum(map(ord, guion.get("slug", "x")))
+    for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
+        plan = _plan(sc, idx, sc.get("deporte", guion.get("deporte", "futbol")))
+        frase = sc.get(f"narration_{idioma}", "")
+        inicio = 0.3 if idx == 0 else 0.0
+        habla = max(0.5, dur - config.SCENE_PAD_S - inicio)
+        for f in range(int(round(dur * FPS))):
+            t = f / FPS
+            img = dibujar_escena(plan, t, dur, idx, semilla + idx * 7, idioma)
+            if subt:
+                subtitulos(img, frase, t, habla, inicio)
+            proc.stdin.write(img.tobytes())
+        print(f"   escena {idx + 1} ({plan.get('lugar')}): {dur:.1f} s", flush=True)
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg falló al armar el video ilustrado")
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    ap = argparse.ArgumentParser()
+    ap.add_argument("guion")
+    ap.add_argument("--salida", default="/tmp/ilustrado.mp4")
+    ap.add_argument("--cuadro", type=float, help="solo un cuadro (segundo) de cada escena, en PNG")
+    a = ap.parse_args()
+    g = json.loads(Path(a.guion).read_text(encoding="utf-8"))
+    durs = [max(2.5, len(s.get("narration_es", "").split()) * 0.36 + config.SCENE_PAD_S) for s in g["scenes"]]
+    if a.cuadro is not None:
+        base = Path(a.salida).with_suffix("")
+        for i, s in enumerate(g["scenes"]):
+            img = dibujar_escena(_plan(s, i, g.get("deporte", "futbol")), a.cuadro, durs[i], i, 11 + i * 7)
+            subtitulos(img, s.get("narration_es", ""), a.cuadro, durs[i] - 0.4)
+            img.save(f"{base}_{i}.png")
+        print("listo")
+    else:
+        render_video(g, durs, Path(a.salida))

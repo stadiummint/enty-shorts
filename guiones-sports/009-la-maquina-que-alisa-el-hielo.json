@@ -24,7 +24,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "disco"
+      }
     },
     {
       "narration_es": "Frank Zamboni tenía una pista de patinaje en Paramount, California, y alisar el hielo era lentísimo.",
@@ -34,7 +39,11 @@
         "valor": "USA",
         "contar": false
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "USA"
+      }
     },
     {
       "narration_es": "Cinco personas tardaban una hora y media en raspar, barrer, lavar y regar toda la pista.",
@@ -45,7 +54,15 @@
         "unidad": "min",
         "objeto": "cronometro"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "trabajar",
+        "cifra": {
+          "valor": "90",
+          "etiqueta": "MINUTOS"
+        }
+      }
     },
     {
       "narration_es": "Entonces Frank construyó una máquina que hacía todo a la vez, manejada por una sola persona.",
@@ -55,7 +72,15 @@
         "valor": "1",
         "contar": false
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "maquina",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "PERSONA"
+        }
+      }
     },
     {
       "narration_es": "Raspa el hielo, junta la nieve que queda y deja una capa fina de agua que se congela lisita.",
@@ -64,7 +89,11 @@
         "tipo": "icono",
         "objeto": "balon"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "maquina"
+      }
     },
     {
       "narration_es": "¡Y en lugar de noventa minutos, el trabajo quedaba listo en solo quince!",
@@ -84,7 +113,19 @@
         "unidad": "min",
         "gana": "menor"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "valor": "90"
+          },
+          {
+            "valor": "15"
+          }
+        ],
+        "unidad": "MINUTOS"
+      }
     },
     {
       "narration_es": "¿Te gustaría manejar una de esas máquinas sobre el hielo? Cuéntame en los comentarios.",
@@ -92,7 +133,11 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar"
+      }
     }
   ]
 }
