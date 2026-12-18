@@ -1889,6 +1889,107 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
             bpy.ops.render.render(write_still=True)
 
 
+def cara_de_asombro(p) -> None:
+    """Ojos grandes, cejas arriba y boca abierta en «O»: la cara que hace que alguien se detenga en una miniatura."""
+    s = p.s
+    nombre = p.raiz.name[:-5]
+    for sx in (1, -1):
+        ojo, pup, ceja = (bpy.data.objects[f"{nombre}_{k}{sx}"] for k in ("ojo", "pupila", "ceja"))
+        ojo.scale = (0.95, 0.5, 1.3)
+        pup.scale = (1.0, 0.5, 1.12)
+        pup.location.y -= 0.004 * s
+        brillo = bpy.data.objects.new(f"{nombre}_brillo{sx}", bpy.data.objects[f"{nombre}_pupila{sx}"].data.copy())
+        bpy.context.collection.objects.link(brillo)
+        brillo.data.materials.clear()
+        brillo.data.materials.append(material("brillo_ojo", (1, 1, 1), 0.2, emision=6.0))
+        brillo.parent = p.cabeza
+        brillo.location = pup.location + Vector((sx * 0.009 * s, -0.008 * s, 0.012 * s))
+        brillo.scale = (0.3, 0.3, 0.3)
+        ceja.location.z += 0.022 * s
+        ceja.rotation_euler = (0, math.radians(sx * 9), 0)
+    boca = bpy.data.objects[f"{nombre}_boca"]
+    boca.scale = (0.72, 0.42, 0.95)
+    boca.location.z -= 0.004 * s
+
+
+def portada(deporte: str, salida: Path, vertical: bool = True, muestras: int = 96, escala: int = 100,
+            campo_png: Path | None = None, revisar: bool = False) -> Path:
+    """Arte 3D de la miniatura (sin letras): el protagonista del deporte de cerca, con cara de asombro, enseñando
+    el balón (o con la medalla de oro en los deportes sin balón), contraluz de color y la tribuna desenfocada.
+    En vertical deja libre el tercio de arriba para el título; en horizontal, la mitad izquierda."""
+    global _TEX, VERTICAL
+    limpiar()
+    _TEX = _texturas()
+    _tribuna(deporte)
+    VERTICAL = vertical
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = muestras
+    sc.cycles.use_denoising = True
+    sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.cycles.max_bounces = 4
+    sc.render.resolution_x, sc.render.resolution_y = (1080, 1920) if vertical else (1920, 1080)
+    sc.render.resolution_percentage = escala
+    sc.render.image_settings.file_format = "PNG"
+    sc.view_settings.view_transform = os.getenv("PORTADA_VISTA", "Standard")
+    sc.view_settings.look = "AgX - Punchy" if sc.view_settings.view_transform == "AgX" else "None"
+    sc.view_settings.exposure = float(os.getenv('PORTADA_EXPO', '-1.1'))
+    cam = escenario(deporte, campo_png, vertical, idx=1)
+    import sports.personaje3d as P
+    P.vestir(deporte)
+    fps, fin = 30, 60
+    p = P.Personaje("estrella", (0, -0.2, 0), 2.3, mira=0.0, **P.prota())
+    if BALON.get(deporte) == "medalla":
+        r = math.radians
+        # puños de festejo a la altura de la cabeza (en vertical las manos no deben subir hasta el título)
+        p.pose(fin, pos=Vector((0, -0.2, p.alto_cadera)), inclina=-4, cabeza=-6, brazo_l=150, abre_l=30, codo_l=28,
+               brazo_r=150, abre_r=30, codo_r=28, pierna_l=2, pierna_r=2, abrep_l=-7, abrep_r=-7)
+        medalla_al_cuello(p, 0, 1, fps)
+        oro = bpy.data.materials["medalla_oro"].node_tree.nodes["Principled BSDF"]
+        oro.inputs["Base Color"].default_value = (1.0, 0.5, 0.02, 1)
+        oro.inputs["Roughness"].default_value = 0.3
+        oro.inputs["Emission Color"].default_value = (1.0, 0.45, 0.0, 1)
+        oro.inputs["Emission Strength"].default_value = 0.15
+        oro.inputs["Metallic"].default_value = 0.6
+    else:
+        rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45) * (1.3 if deporte in RADIO_BALON else 0.85)
+        ruta = P.presentar(p, 1, fin, fps, (0, -0.2), rb, mira=0.0)
+        o, _ = balon(deporte, tuple(ruta[fin][0]), rb)
+        o.rotation_mode = "XYZ"
+        o.location, o.rotation_euler = ruta[fin]
+    cara_de_asombro(p)
+    if revisar:   # el mismo control de calidad que las escenas (brazos, balón y cuerpo que no se atraviesen)
+        from sports import calidad3d
+        salida.parent.mkdir(parents=True, exist_ok=True)
+        print(json.dumps(calidad3d.guardar(calidad3d.revisar(fin), salida.parent / "calidad.json"), ensure_ascii=False))
+        return salida
+    sc.frame_set(fin)
+    bpy.context.view_layer.update()
+    cabeza = p.cabeza.matrix_world.translation
+    # cámara: de cerca, un poco desde abajo (heroico) y con el fondo muy desenfocado
+    if vertical:
+        cam.location = (0.7, -4.6, cabeza.z - 0.5)
+        cam.data.lens = 40
+        mirar(cam, (0.0, 0.0, cabeza.z + 0.4))
+    else:
+        cam.location = (-1.8, -6.2, cabeza.z - 0.45)
+        cam.data.lens = 34
+        mirar(cam, (-1.4, 0.0, cabeza.z - 0.5))
+    for k in list(cam.animation_data.action.fcurves) if cam.animation_data and cam.animation_data.action else []:
+        cam.animation_data.action.fcurves.remove(k)
+    cam.data.dof.aperture_fstop = 1.6
+    bpy.data.objects["foco"].location = (0, -0.55, cabeza.z)
+    # contraluz doble que recorta la silueta y luz suave en la cara
+    _luz((-2.6, 2.2, cabeza.z + 2.0), 2600, (0.25, 0.85, 1.0), tam=2.0, hacia=tuple(cabeza))
+    _luz((2.6, 2.2, cabeza.z + 2.0), 2600, (1.0, 0.55, 0.15), tam=2.0, hacia=tuple(cabeza))
+    _luz((0.8, -3.0, cabeza.z + 0.8), 160, (1, 0.95, 0.88), tam=2.5, hacia=tuple(cabeza))
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    sc.render.filepath = str(salida)
+    bpy.ops.render.render(write_still=True)
+    return salida
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="sports.escena3d")
     ap.add_argument("visual", help="JSON del visual de la escena")
@@ -1903,7 +2004,12 @@ def main() -> None:
     ap.add_argument("--campo")
     ap.add_argument("--cuadros", help="solo estos cuadros: 1,30,60 o un rango 31-75")
     ap.add_argument("--revisar", action="store_true", help="control de calidad sin renderizar")
+    ap.add_argument("--portada", action="store_true", help="arte 3D de la miniatura en --salida (un PNG)")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else None)
+    if a.portada:
+        portada(a.deporte, Path(a.salida), not a.horizontal, a.muestras, a.escala, Path(a.campo) if a.campo else None,
+                a.revisar)
+        return
     render(json.loads(a.visual), a.deporte, a.segundos, Path(a.salida), a.idx, not a.horizontal, a.fps, a.muestras,
            Path(a.campo) if a.campo else None, a.escala,
            _lista(a.cuadros) if a.cuadros else None, a.revisar)

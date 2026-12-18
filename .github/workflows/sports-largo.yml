@@ -122,7 +122,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: tresd-sports-${{ matrix.parte }}
-          path: out-sports/largos/*/3d/*/trozos/*.mp4
+          path: |
+            out-sports/largos/*/3d/*/trozos/*.mp4
+            out-sports/largos/*/3d/*/trozos/*.png
           if-no-files-found: ignore
           retention-days: 3
 

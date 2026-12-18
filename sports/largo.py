@@ -302,6 +302,9 @@ def tresd(ep: dict, parte: int, de: int) -> None:
     for k, u in enumerate(mias, 1):
         ok = G.render_unidad(u)
         print(f"   {k}/{len(mias)} escena {u['idx'] + 1} cuadros {u['desde']}-{u['hasta']} {'✓' if ok else '✗'}", flush=True)
+    if parte == de - 1:   # el arte 3D de la miniatura, en la última máquina
+        ok = G.render_arte_portada(ep["datos"][0].get("deporte", "futbol"), True, G.ruta_arte_portada(work_dir(ep)))
+        print(f"   miniatura 3D {'✓' if ok else '✗'}", flush=True)
 
 
 def efectos_extra(scs: list[dict], durs: list[float]) -> list[tuple[str, float, float]]:
@@ -339,7 +342,17 @@ def _narration(voices: list[Path], durs: list[float], out: Path) -> None:
 
 
 def miniatura(ep: dict, out: Path) -> Path:
-    """Portada 1280x720: cancha, balón grande, número del top y el título en letras grandes."""
+    """Portada 1280x720. Con el arte 3D (protagonista de cerca, ver `escena3d.portada`): título enorme a la
+    izquierda y «TOP n». Sin él: cancha, balón grande, número del top y el título en letras grandes."""
+    arte = G.ruta_arte_portada(work_dir(ep))
+    if arte.exists():
+        try:
+            from .portada import componer
+            componer(Image.open(arte), ep.get("miniatura") or ep["title_es"], False, str(len(ep["datos"]))) \
+                .resize((1280, 720), Image.LANCZOS).save(out, quality=92)
+            return out
+        except Exception as exc:  # noqa: BLE001 — si algo falla, sale la de siempre
+            print(f"   (miniatura 3D falló, va la 2D: {str(exc)[:160]})")
     _horizontal()
     dep = ep["datos"][0].get("deporte", "futbol")
     im = G.background(dep).crop((0, 0, VW, VH)).convert("RGBA").resize((W, H), Image.BILINEAR)

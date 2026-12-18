@@ -50,6 +50,7 @@ El texto en pantalla debe ser **neutral al idioma** (sirve igual en español e i
   "tema": "récords",
   "title_es": "máx. 70 caracteres, con un emoji al final",
   "title_en": "max 70 characters",
+  "miniatura": "opcional: 3 a 6 palabras para la miniatura (el gancho, con el número si hay), p. ej. «108 puntadas a mano»",
   "description_es": "2-3 frases con el dato y su contexto",
   "description_en": "2-3 sentences",
   "hashtags": ["Tenis", "Wimbledon"],

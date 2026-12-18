@@ -42,6 +42,10 @@ python -m sports.calidad guiones-sports/007-*.json
 | La portería no reaccionaba al gol (el balón rebotaba en una pared invisible) | fútbol, 18 dic | `porteria()` tiene red de hilos (fondo, techo y lados) y `gol_en_red()` la estira donde pega el balón, la regresa con vaivén y deja caer el balón dentro |
 | Letras de «ENTY SPORTS» y de los números encimadas | cierre, 18 dic | espacio entre letras 1.1 y entre palabras 1.7 |
 | El festejo salía distinto en cada corrida (el control pasaba en local y fallaba en GitHub: mano dentro de la cadera en americano/cierre6) | control de calidad, 18 dic | `festejar()` usa una semilla estable (crc32 del nombre y el cuadro); se probó con 5 semillas distintas, 0 errores |
+| Miniaturas de Sports en dibujo plano 2D, no se parecían a los videos 3D | miniaturas, 18 dic | `escena3d.portada()` renderiza al protagonista de cerca con cara de asombro, contraluz y estadio desenfocado; `portada.componer()` pone el título encima. La pose entra en el control (`<deporte>/miniatura` en la matriz) |
+| Título de la miniatura cortado a media frase («…Y VENCIÓ A») | miniatura de natación, 18 dic | `_lineas_que_caben()` baja el tamaño de letra hasta que cabe el título entero; nunca se cortan palabras. El guion puede traer `miniatura` (3 a 6 palabras) |
+| Manos del festejo encima del título de la miniatura | miniatura de natación, 18 dic | en la miniatura los brazos suben en V a la altura de la cabeza, no hasta arriba |
+| «TOP 10» encimado con la marca en la miniatura del largo | miniatura del largo, 18 dic | el bloque de letras se acomoda arriba de la marca y nunca baja de ella |
 
 ## Lo que sigue (para llegar a calidad de película)
 

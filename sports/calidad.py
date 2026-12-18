@@ -37,9 +37,13 @@ SEGUNDOS = 5.0
 def _una(trabajo: dict) -> dict:
     out = Path(trabajo["salida"])
     out.mkdir(parents=True, exist_ok=True)
-    cmd = [BLENDER_PY, "-m", "sports.escena3d", json.dumps(trabajo["visual"], ensure_ascii=False),
-           "--deporte", trabajo["deporte"], "--segundos", f"{trabajo['segundos']:.2f}", "--idx", str(trabajo["idx"]),
-           "--salida", str(out), "--revisar"]
+    if trabajo.get("portada"):      # la pose del arte 3D de la miniatura
+        cmd = [BLENDER_PY, "-m", "sports.escena3d", "{}", "--deporte", trabajo["deporte"], "--portada", "--revisar",
+               "--salida", str(out / "portada.png")] + (["--horizontal"] if trabajo["portada"] == "h" else [])
+    else:
+        cmd = [BLENDER_PY, "-m", "sports.escena3d", json.dumps(trabajo["visual"], ensure_ascii=False),
+               "--deporte", trabajo["deporte"], "--segundos", f"{trabajo['segundos']:.2f}", "--idx", str(trabajo["idx"]),
+               "--salida", str(out), "--revisar"]
     r = subprocess.run(cmd, cwd=str(config.ROOT), capture_output=True, text=True)
     rep = out / "calidad.json"
     if r.returncode != 0 or not rep.exists():
@@ -64,6 +68,8 @@ def _matriz(base: Path) -> list[dict]:
         for k, v in enumerate(TIPOS):
             out.append({"nombre": f"{d}/{v['tipo']}{k}", "visual": v, "deporte": d, "idx": k, "segundos": SEGUNDOS,
                         "salida": str(base / "matriz" / d / f"{k:02d}")})
+        out.append({"nombre": f"{d}/miniatura", "visual": {}, "deporte": d, "idx": 0, "segundos": 2.0,
+                    "portada": "v", "salida": str(base / "matriz" / d / "miniatura")})
     return out
 
 
