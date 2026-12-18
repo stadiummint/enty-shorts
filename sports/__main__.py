@@ -38,18 +38,20 @@ def produce(g: dict, work, final) -> dict:
     total = sum(durs)
     print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)
     silent = work / "video_mudo.mp4"
-    graficos.render_video(g, durs, silent)
+    en_3d = graficos.render_video(g, durs, silent)
     print("3/4 Música, efectos y mezcla…", flush=True)
     music = musica.music(g["slug"], total + 1, work / "musica.wav")
-    sfx = musica.sfx_track(g, durs, work / "efectos.wav")
+    # los efectos de la acción 3D (patada, red, golpe, textos) caen en el cuadro exacto en que pasan
+    accion = musica.eventos_3d(g["scenes"], durs, en_3d, g.get("deporte", "general"))
+    sfx = musica.sfx_track(g, durs, work / "efectos.wav", extra=accion)
     from enty import config as enty_cfg
-    enty_cfg.MUSIC_VOLUME = config.MUSIC_VOLUME
+    enty_cfg.MUSIC_VOLUME = config.MUSIC_VOLUME_DUCK
     mixes = {}
     for lang in ("es", "en"):
         narr = work / f"narracion_{lang}.wav"
         _narration_track(voices[lang], durs, narr)
         mixes[lang] = work / f"mezcla_{lang}.wav"
-        _mix_music(narr, total, mixes[lang], music, sfx)
+        _mix_music(narr, total, mixes[lang], music, sfx, duck=True)   # la música baja sola cuando se habla
     final.mkdir(parents=True, exist_ok=True)
     video = final / f"{g['slug']}.mp4"
     wm_w = int(config.WIDTH * 0.2)

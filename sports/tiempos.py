@@ -18,7 +18,7 @@ BALON = {"futbol": "futbol", "general": "futbol", "basquet": "basquet", "tenis":
          "voleibol": "voleibol", "americano": "americano", "golf": "golf", "hockey": "hockey",
          "atletismo": "medalla", "natacion": "medalla", "ciclismo": "medalla"}
 
-VUELO_CANASTA = 0.8               # segundos que el balón va en el aire hasta el aro
+VUELO_CANASTA = 0.72              # segundos que el balón va en el aire hasta el aro
 VUELO_GOL = 0.36                  # disparo a puerta
 FRENADO_S = 1.3                   # lo que tarda un corredor en frenar tras la meta
 
@@ -49,15 +49,16 @@ def es_travelling(v: dict, deporte: str) -> bool:
     obj = v.get("objeto") or v.get("icono") or "balon"
     if tipo in ("numero", "marcador"):
         return deporte in TRAVELLING
-    if tipo in ("icono",) and obj != "trofeo":
-        return deporte in TRAVELLING or obj == "bandera_meta"
+    if tipo == "icono" and obj not in ("trofeo", "medalla"):
+        # una meta solo es una carrera en los deportes de carrera (en golf, por ejemplo, es la bandera del hoyo)
+        return deporte in TRAVELLING or (obj == "bandera_meta" and deporte == "general")
     return False
 
 
 def con_meta(v: dict, deporte: str) -> bool:
     """¿Los corredores cruzan una meta y frenan dentro de la escena?"""
     obj = v.get("objeto") or v.get("icono") or ""
-    return obj == "bandera_meta" and v.get("tipo") in ("icono", "numero")
+    return obj == "bandera_meta" and v.get("tipo") in ("icono", "numero") and es_travelling(v, deporte)
 
 
 def t_meta(dur: float) -> float:
@@ -126,7 +127,7 @@ def eventos(v: dict, deporte: str, dur: float, fps: int = 30, vertical: bool = T
         ev.append(("publico", 0.25, 0.22))
     elif tipo == "pregunta":
         ev.append(("pop", 0.3 + 0.28, 0.3))
-    elif obj == "trofeo":
+    elif obj in ("trofeo", "medalla"):
         ev.append(("publico", 0.3, 0.25))
     elif con_meta(v, deporte):
         ev.append(("publico", t_meta(dur), 0.25))

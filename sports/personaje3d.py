@@ -128,10 +128,11 @@ class Personaje:
 
     # ------------------------------------------------------------ pose
     def pose(self, f: int, **a):
-        """Ángulos en grados. adelante>0 mueve el brazo/pierna hacia el frente; rodilla>0 dobla hacia atrás."""
+        """Ángulos en grados. brazo/pierna>0 los mueve hacia el frente; rodilla>0 dobla hacia atrás; inclina>0
+        echa el torso hacia adelante (los brazos van respecto al torso); cabeza>0 mira hacia abajo y <0 hacia arriba."""
         r = math.radians
-        self.torso.rotation_euler = (r(-a.get("inclina", 0)), r(a.get("ladea", 0)), r(a.get("gira", 0)))
-        self.cabeza.rotation_euler = (r(-a.get("cabeza", 0)), 0, r(a.get("cabeza_gira", 0)))
+        self.torso.rotation_euler = (r(a.get("inclina", 0)), r(a.get("ladea", 0)), r(a.get("gira", 0)))
+        self.cabeza.rotation_euler = (r(a.get("cabeza", 0)), 0, r(a.get("cabeza_gira", 0)))
         for lado, sx in (("l", 1), ("r", -1)):
             self.j[f"hombro_{lado}"].rotation_euler = (r(-a.get(f"brazo_{lado}", 0)), r(sx * a.get(f"abre_{lado}", 8)), 0)
             self.j[f"codo_{lado}"].rotation_euler = (r(-a.get(f"codo_{lado}", 10)), 0, 0)
@@ -175,12 +176,13 @@ def paso(p: Personaje, f: int, pos, mira: float, fase: float, amp: float, corre:
     if corre:
         z += 0.07 * p.s * min(1.0, amp / 0.55) * abs(sn) ** 3   # vuelo en la máxima zancada
     brazo = (1.15 if corre else 0.8) * g
+    inc = (5 + 9 * min(1.0, amp / 0.55)) if corre else 3    # el cuerpo se echa hacia adelante al correr
     p.pose(f, pos=Vector((pos[0], pos[1], pos[2] + z)), mira=mira,
-           inclina=(6 + 12 * min(1.0, amp / 0.55)) if corre else 3, cabeza=-6 if corre else -2,
+           inclina=inc, cabeza=-inc * 0.6,                    # la mirada sigue al frente
            gira=6 * sn * min(1.0, amp / 0.5),
            pierna_l=g * sn, pierna_r=-g * sn,
            rodilla_l=k0 + flex * max(0.0, cs) ** 1.2, rodilla_r=k0 + flex * max(0.0, -cs) ** 1.2,
-           brazo_l=-brazo * sn, brazo_r=brazo * sn, codo_l=85 if corre else 20, codo_r=85 if corre else 20,
+           brazo_l=inc - brazo * sn, brazo_r=inc + brazo * sn, codo_l=85 if corre else 20, codo_r=85 if corre else 20,
            tobillo_l=8, tobillo_r=8)
 
 
@@ -304,8 +306,10 @@ def patear(p: Personaje, f0: int, fps: int, desde, balon_pos, mira):
 def brazada(p: Personaje, f: int, pos, mira: float, fase: float) -> None:
     """Un cuadro de crol: cuerpo acostado boca abajo, brazos en molino, rolido de hombros y patada corta."""
     z = pos[2] + 0.03 * p.s * math.sin(fase * 2)
-    p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, acostado=-90 + 4 * math.sin(fase * 2),
-           brazo_l=math.degrees(fase) % 360, brazo_r=(math.degrees(fase) + 180) % 360, codo_l=20, codo_r=20,
+    # boca abajo y con la cabeza por delante; el brazo entra al agua al frente, jala hacia atrás por abajo y
+    # regresa por fuera del agua (por eso el ángulo va disminuyendo)
+    p.pose(f, pos=Vector((pos[0], pos[1], z)), mira=mira, acostado=90 + 4 * math.sin(fase * 2),
+           brazo_l=-math.degrees(fase) % 360, brazo_r=(180 - math.degrees(fase)) % 360, codo_l=20, codo_r=20,
            pierna_l=12 * math.sin(fase * 3), pierna_r=-12 * math.sin(fase * 3), rodilla_l=10, rodilla_r=10,
            cabeza=-30, gira=15 * math.sin(fase))
 
@@ -320,40 +324,76 @@ def nadar(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, z_agua=0.5):
         brazada(p, f, (pos.x, pos.y, z_agua), ang, 2 * math.pi * 0.9 * (f - f0) / fps)
 
 
+# Geometría de la bici (x hacia adelante, z hacia arriba), a la medida de un ciclista de escala 2
+EJE_PEDALES = (-0.08, 0.56)
+BIELA = 0.34
+ASIENTO = (-0.5, 1.8)
+MANUBRIO = (0.86, 1.76)
+RADIO_RUEDA = 0.68
+BICIS: dict = {}   # nombre de la bici -> (eje de los pedales, pedales)
+
+
 def bicicleta(color=(0.85, 0.1, 0.1)):
-    """Bici sencilla: dos ruedas, cuadro y manubrio. Regresa (objeto padre, ruedas)."""
+    """Bici de ruta: ruedas con rayos, cuadro, asiento, manubrio y pedales que giran. Regresa (padre, ruedas)."""
     padre = _vacio("bici")
     negro = _mat("llanta", (0.03, 0.03, 0.03), 0.6)
     cuadro = _mat("cuadro", color, 0.3, 0.5)
+    metal = _mat("rayos", (0.75, 0.77, 0.8), 0.3, 0.9)
     ruedas = []
-    for x in (-1.0, 1.0):
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.62, minor_radius=0.06, location=(x, 0, 0.68),
+    for x in (-1.02, 1.02):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.62, minor_radius=0.06, location=(x, 0, RADIO_RUEDA),
                                          rotation=(math.radians(90), 0, 0), major_segments=48)
         r = bpy.context.object; r.data.materials.append(negro); r.parent = padre
         r.rotation_mode = "XYZ"
         ruedas.append(r)
-        metal = _mat("rayos", (0.75, 0.77, 0.8), 0.3, 0.9)
         for k in range(4):   # rayos: hijos de la rueda, giran con ella
             bpy.ops.mesh.primitive_cylinder_add(radius=0.014, depth=1.2, vertices=8,
                                                 rotation=(math.radians(90), 0, math.radians(45 * k)))
             ry = bpy.context.object; ry.data.materials.append(metal); ry.parent = r
-    for a, b in (((-1.0, 0.68), (-0.05, 1.45)), ((-0.05, 1.45), (0.85, 1.55)), ((0.85, 1.55), (1.0, 0.68)),
-                 ((-1.0, 0.68), (0.0, 0.7)), ((0.0, 0.7), (-0.05, 1.45)), ((0.0, 0.7), (0.85, 1.55))):
-        va, vb = Vector((a[0], 0, a[1])), Vector((b[0], 0, b[1]))
-        m = (va + vb) / 2
-        bpy.ops.mesh.primitive_cylinder_add(radius=0.04, depth=(vb - va).length, location=m)
+
+    def tubo(a, b, radio=0.04, mat=cuadro, y=0.0, papa=padre):
+        va, vb = Vector((a[0], y, a[1])), Vector((b[0], y, b[1]))
+        bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=(vb - va).length, location=(va + vb) / 2, vertices=12)
         c = bpy.context.object
         c.rotation_euler = (vb - va).to_track_quat("Z", "Y").to_euler()
-        c.data.materials.append(cuadro); c.parent = padre
+        c.data.materials.append(mat); c.parent = papa
+        return c
+
+    atras, adelante = (-1.02, RADIO_RUEDA), (1.02, RADIO_RUEDA)
+    nudo, arriba, abajo = (-0.42, 1.52), (0.70, 1.62), (0.77, 1.32)   # bajo el asiento y los dos extremos de la tijera
+    for a, b in ((nudo, arriba), (abajo, EJE_PEDALES), (EJE_PEDALES, nudo), (nudo, ASIENTO), (EJE_PEDALES, atras),
+                 (nudo, atras), (abajo, adelante), (arriba, abajo), (arriba, MANUBRIO)):
+        tubo(a, b)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.96, location=(MANUBRIO[0], 0, MANUBRIO[1]), vertices=12,
+                                        rotation=(math.radians(90), 0, 0))
+    m = bpy.context.object; m.data.materials.append(negro); m.parent = padre
+    _esfera("asiento", padre, 1.0, negro, (ASIENTO[0], 0, ASIENTO[1] + 0.03), (0.3, 0.13, 0.06))
+    eje = _vacio("eje_pedales", padre, (EJE_PEDALES[0], 0, EJE_PEDALES[1]))
+    pedales = []
+    for y, sg in ((-0.13, 1), (0.13, -1)):   # el del lado de la cámara empieza arriba
+        tubo((0, 0), (0, sg * BIELA), 0.03, metal, y, eje)
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        ped = bpy.context.object; ped.scale = (0.24, 0.16, 0.04); ped.data.materials.append(negro)
+        ped.parent = eje; ped.location = (0, y * 1.75, sg * BIELA)
+        pedales.append(ped)
+    BICIS[padre.name] = (eje, pedales)
     return padre, ruedas
 
 
-RADIO_RUEDA = 0.68
+def _ik(l1: float, l2: float, dx: float, dz: float) -> tuple[float, float, float]:
+    """Dos huesos en un plano. De la articulación al objetivo hay `dx` hacia adelante y `dz` hacia abajo.
+    Regresa (ángulo de esa línea respecto a "hacia abajo", ángulo entre la línea y el primer hueso, doblez)."""
+    d = max(1e-4, min(math.hypot(dx, dz), (l1 + l2) * 0.995))
+    linea = math.atan2(dx, dz)
+    a = math.acos(max(-1.0, min(1.0, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
+    doblez = math.pi - math.acos(max(-1.0, min(1.0, (l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2))))
+    return linea, a, doblez
 
 
 def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, giro: float) -> None:
     """Un cuadro en la bici: `giro` es el ángulo de las ruedas (distancia recorrida / radio: ruedan sin patinar)
-    y `fase` el de los pedales."""
+    y `fase` el de los pedales. Las piernas y los brazos se resuelven para que los pies vayan pegados a los
+    pedales y las manos al manubrio."""
     base = Vector(base)
     bici.location = base
     bici.rotation_euler = (0, 0, ang)
@@ -362,11 +402,31 @@ def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, 
     for r in ruedas:
         r.rotation_euler = (math.radians(90), giro, 0)
         r.keyframe_insert("rotation_euler", frame=f)
-    asiento = base + Vector((-0.05 * math.cos(ang), -0.05 * math.sin(ang), 1.5))
-    p.pose(f, pos=Vector((asiento.x, asiento.y, asiento.z + 0.05)), mira=ang + math.pi / 2, inclina=35,
-           pierna_l=65 + 25 * math.sin(fase), pierna_r=65 - 25 * math.sin(fase),
-           rodilla_l=70 + 30 * math.cos(fase), rodilla_r=70 - 30 * math.cos(fase),
-           brazo_l=70, brazo_r=70, codo_l=25, codo_r=25, cabeza=-25, ladea=2.5 * math.sin(fase))
+    eje, pedales = BICIS[bici.name]
+    eje.rotation_euler = (0, fase, 0)
+    eje.keyframe_insert("rotation_euler", frame=f)
+    for ped in pedales:   # los pedales siempre van parejos, no dan la vuelta con la biela
+        ped.rotation_euler = (0, -fase, 0)
+        ped.keyframe_insert("rotation_euler", frame=f)
+    s = p.s
+    hx, hz = ASIENTO[0], ASIENTO[1] + 0.03 + 0.12 * s          # cadera sentada en el asiento
+    inclina = math.radians(50)                                   # postura de ruta
+    a = {}
+    for lado, desfase in (("r", 0.0), ("l", math.pi)):
+        fi = fase + desfase
+        tob = (EJE_PEDALES[0] + BIELA * math.sin(fi) - 0.05 * s, EJE_PEDALES[1] + BIELA * math.cos(fi) + 0.085 * s)
+        linea, ab, dob = _ik(p.muslo_l, p.pierna_l, tob[0] - hx, (hz - 0.04 * s) - tob[1])
+        muslo = linea + ab                                       # la rodilla va hacia adelante
+        a[f"pierna_{lado}"] = math.degrees(muslo)
+        a[f"rodilla_{lado}"] = math.degrees(dob)
+        a[f"tobillo_{lado}"] = math.degrees(dob - muslo) - 10    # pie casi parejo, punta apenas abajo
+    hombro = (hx + 0.47 * s * math.sin(inclina), hz + 0.47 * s * math.cos(inclina))
+    linea, ab, dob = _ik(0.28 * s, 0.29 * s, MANUBRIO[0] - hombro[0], hombro[1] - (MANUBRIO[1] + 0.04 * s))
+    brazo = math.degrees(linea - ab + inclina)                   # el codo queda abajo y atrás
+    cadera = base + Vector((hx * math.cos(ang), hx * math.sin(ang), hz))
+    p.pose(f, pos=cadera, mira=ang + math.pi / 2, inclina=math.degrees(inclina), cabeza=-38,
+           brazo_l=brazo, brazo_r=brazo, codo_l=math.degrees(dob), codo_r=math.degrees(dob), abre_l=0, abre_r=0,
+           ladea=2.0 * math.sin(fase), **a)
 
 
 def pedalear(p: Personaje, bici, ruedas, f0: int, f1: int, fps: int, desde, hasta):
@@ -380,19 +440,31 @@ def pedalear(p: Personaje, bici, ruedas, f0: int, f1: int, fps: int, desde, hast
                  dist / RADIO_RUEDA)
 
 
+GIRO_GOLPE = {"golf": 0.0, "otro": -55.0}   # hacia dónde apunta el bate/raqueta/palo en el momento del golpe
+
+
 def batear(p: Personaje, f0: int, fps: int, pos, mira, objeto=None, golf=False):
-    """Swing (béisbol / golf / tenis): gira el torso con los brazos juntos. Regresa el cuadro del golpe."""
+    """Swing (béisbol / golf / tenis): lleva el bate atrás, acelera hasta el golpe y termina el giro frenando.
+    En golf el palo pasa por delante de los pies (golpe con el torso de frente); en tenis y béisbol el golpe
+    es al costado, con la raqueta o el bate atravesados a la trayectoria de la pelota. Regresa el cuadro del golpe."""
     golpe = f0 + int(0.55 * fps)
+    tg = (golpe - f0) / fps
+    g_c = GIRO_GOLPE["golf" if golf else "otro"]
+    g_atras, g_fin = g_c - 95, g_c + 125
+    t_baja = tg - 0.2                                   # empieza a bajar el bate
     for f in range(f0, f0 + int(1.4 * fps)):
         t = (f - f0) / fps
-        if t < 0.4:
-            g = -70 * (t / 0.4)
-        elif t < 0.7:
-            g = -70 + 200 * ((t - 0.4) / 0.3)
-        else:
-            g = 130
+        if t < t_baja:                                  # sube el bate hacia atrás, suave
+            u = min(1.0, t / max(t_baja - 0.04, 0.05))
+            g = g_c + (g_atras - g_c) * u * u * (3 - 2 * u)
+        elif t < tg:                                    # acelera hasta el golpe
+            u = (t - t_baja) / 0.2
+            g = g_atras + (g_c - g_atras) * u * u
+        else:                                           # sigue el movimiento y frena
+            w = min(1.0, (t - tg) / 0.32)
+            g = g_c + (g_fin - g_c) * (1 - (1 - w) ** 2)
         p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - 0.05 * p.s)), mira=mira, gira=g,
-               brazo_l=2 if golf else 80, brazo_r=2 if golf else 80,
+               brazo_l=64 if golf else 95, brazo_r=64 if golf else 95,
                abre_l=-25, abre_r=-25, codo_l=6 if golf else 20, codo_r=6 if golf else 20, rodilla_l=20, rodilla_r=20,
                pierna_l=10, pierna_r=10, abrep_l=12, abrep_r=12, inclina=40 if golf else 15,
                cabeza=20 if golf else 0)

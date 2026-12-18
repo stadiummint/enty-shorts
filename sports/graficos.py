@@ -673,7 +673,7 @@ def transicion(prev: Image.Image, cur: Image.Image, k: float, tipo: int) -> Imag
             frame.paste(p, (-(p.width - w) // 2, -(p.height - h) // 2))
         else:
             frame = cur.copy().convert("RGBA")
-        frame.alpha_composite(Image.new("RGBA", (w, h), (255, 255, 255, int(255 * (1 - abs(k - 0.5) * 2)))))
+        frame.alpha_composite(Image.new("RGBA", (w, h), (255, 255, 255, int(DESTELLO * (1 - abs(k - 0.5) * 2)))))
     return frame
 
 
@@ -682,6 +682,7 @@ def tipo_transicion(idx: int) -> int:
 
 
 TRANS_S = 0.28
+DESTELLO = 110           # opacidad máxima (0-255) del destello de la transición con zoom: un parpadeo, no un flashazo
 
 
 USAR_3D = os.getenv("SPORTS_3D", "0") == "1"
@@ -804,8 +805,10 @@ def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, s
     return e if e.files else None
 
 
-def render_video(guion: dict, durs: list[float], out: Path) -> None:
+def render_video(guion: dict, durs: list[float], out: Path) -> list[bool]:
+    """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido)."""
     deporte = guion.get("deporte", "general")
+    en_3d = []
     total_frames = sum(int(round(d * C.FPS)) for d in durs)
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -822,6 +825,7 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
         frames = int(round(dur * C.FPS))
         e3d = escena_3d(sc.get("visual", {}), dep, dur, idx, carpeta_3d(guion["slug"], idx), (W, H),
                         solo_existente=os.getenv("SPORTS_3D_LOCAL", "0") != "1") if USAR_3D else None
+        en_3d.append(e3d is not None)
         last = None
         for f in range(frames):
             t = f / C.FPS
@@ -837,8 +841,10 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
             if prev_last is not None and t < TRANS_S:
                 canvas = transicion(prev_last, canvas, ease_out(t / TRANS_S), tipo_transicion(idx))
             last = canvas
-            out_f = canvas.copy()
-            particulas(out_f, t_abs + t, 18)
+            out_f = canvas
+            if e3d is None:   # las chispas son del estilo 2D; sobre una escena 3D solo ensucian la imagen
+                out_f = canvas.copy()
+                particulas(out_f, t_abs + t, 18)
             proc.stdin.write(out_f.convert("RGB").tobytes())
             done += 1
         prev_last = last
@@ -848,3 +854,4 @@ def render_video(guion: dict, durs: list[float], out: Path) -> None:
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al armar el video")
     assert done == total_frames
+    return en_3d

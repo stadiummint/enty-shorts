@@ -227,8 +227,10 @@ def _stinger(k: int, total: int, deporte: str, t: float) -> Image.Image:
     return frame
 
 
-def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> None:
+def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> list[bool]:
+    """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido)."""
     _horizontal()
+    en_3d = []
     n_datos = len(ep["datos"])
     total = sum(durs)
     proc = subprocess.Popen(
@@ -247,13 +249,16 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
         e3d = G.escena_3d(sc.get("visual", {}), dep, dur - (STINGER_S if st_from is not None else 0), idx,
                           work_dir(ep) / "3d" / f"{idx:03d}", (W, H), horizontal=True, solo_existente=True)
         tipo = 2 if sc.get("_inicio") else G.tipo_transicion(idx)
+        en_3d.append(e3d is not None)
         last = None
         for f in range(frames):
             t = f / FPS
+            chispas = True
             if st_from is not None and t >= st_from:
                 canvas = _stinger(nxt["_dato"], n_datos, nxt["deporte"], t - st_from)
                 badge = False
             else:
+                chispas = e3d is None   # las chispas son del estilo 2D; sobre el 3D solo ensucian la imagen
                 if e3d is not None:
                     canvas = e3d.frame(t)
                 else:
@@ -268,7 +273,8 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
                 badge = True
             last = canvas
             out_f = canvas.copy()
-            G.particulas(out_f, t0 + t)
+            if chispas:
+                G.particulas(out_f, t0 + t)
             _overlay(out_f, sc, n_datos, t0 + t, total, t, badge)
             proc.stdin.write(out_f.convert("RGB").tobytes())
         prev_last = last
@@ -278,6 +284,7 @@ def render_video(ep: dict, durs: list[float], out: Path, scs: list[dict]) -> Non
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al armar el video largo")
+    return en_3d
 
 
 def tresd(ep: dict, parte: int, de: int) -> None:
@@ -370,19 +377,22 @@ def montar(ep: dict, limit: int | None = None) -> dict:
     total = sum(durs)
     print(f"Animando {len(scs)} escenas ({total / 60:.1f} min)…", flush=True)
     silent = work / "video_mudo.mp4"
-    render_video(ep, durs, silent, scs)
+    en_3d = render_video(ep, durs, silent, scs)
     print("Música, efectos y mezcla…", flush=True)
     music = musica.music(ep["slug"], 64, work / "musica.wav")
-    sfx = musica.sfx_track({"scenes": scs}, durs, work / "efectos.wav", extra=efectos_extra(scs, durs))
+    # efectos de la acción 3D en el cuadro exacto (la cortinilla del final de algunas escenas no es 3D)
+    corte = [STINGER_S if i + 1 < len(scs) and scs[i + 1].get("_inicio") else 0.0 for i in range(len(scs))]
+    accion = musica.eventos_3d(scs, durs, en_3d, vertical=False, recorte=corte)
+    sfx = musica.sfx_track({"scenes": scs}, durs, work / "efectos.wav", extra=efectos_extra(scs, durs) + accion)
     old = enty_cfg.MUSIC_VOLUME
-    enty_cfg.MUSIC_VOLUME = 0.09  # en el largo la música va más bajita
+    enty_cfg.MUSIC_VOLUME = 0.14  # en el largo la música va más bajita; además baja sola cuando se habla
     mixes = {}
     try:
         for lang in ("es", "en"):
             narr = work / f"narracion_{lang}.wav"
             _narration([voice_path(ep, lang, i) for i in range(len(scs))], durs, narr)
             mixes[lang] = work / f"mezcla_{lang}.wav"
-            _mix_music(narr, total, mixes[lang], music, sfx)
+            _mix_music(narr, total, mixes[lang], music, sfx, duck=True)
     finally:
         enty_cfg.MUSIC_VOLUME = old
     final = C.OUT / "largos" / ep["slug"] / "final"

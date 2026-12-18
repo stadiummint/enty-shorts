@@ -53,18 +53,29 @@ def _narration_track(parts: list[Path], durs: list[float], out: Path) -> None:
     _run([*args, "-filter_complex", ";".join(filters), "-map", "[out]", "-c:a", "pcm_s16le", str(out)])
 
 
-def _mix_music(narration: Path, total: float, out: Path, music: Path | None, sfx: Path | None = None) -> None:
+def _mix_music(narration: Path, total: float, out: Path, music: Path | None, sfx: Path | None = None,
+               duck: bool = False) -> None:
+    """Mezcla voz + música + efectos. Con `duck` la música baja sola mientras se habla y sube en las pausas
+    (compresor suave gobernado por la voz), para que la narración siempre se entienda."""
     inputs = ["-i", str(narration)]
     chains, labels = [], ["[0:a]"]
+    duck = duck and music is not None
+    if duck:
+        chains.append("[0:a]asplit=2[voz][llave]")
+        labels = ["[voz]"]
     if music is not None:
         fade_start = max(total - 1.5, 0)
         inputs += ["-stream_loop", "-1", "-i", str(music)]
-        chains.append(f"[{len(labels)}:a]aresample=44100,aformat=channel_layouts=stereo,volume={config.MUSIC_VOLUME},"
+        chains.append(f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={config.MUSIC_VOLUME},"
                       f"atrim=0:{total:.3f},afade=t=in:d=0.8,afade=t=out:st={fade_start:.3f}:d=1.5[m]")
-        labels.append("[m]")
+        if duck:
+            chains.append("[m][llave]sidechaincompress=threshold=0.02:ratio=1.5:attack=40:release=600[md]")
+            labels.append("[md]")
+        else:
+            labels.append("[m]")
     if sfx is not None:
         inputs += ["-i", str(sfx)]
-        chains.append(f"[{len(labels)}:a]aresample=44100,aformat=channel_layouts=stereo[s]")
+        chains.append(f"[{2 if music is not None else 1}:a]aresample=44100,aformat=channel_layouts=stereo[s]")
         labels.append("[s]")
     chains.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:normalize=0,"
                   f"loudnorm=I=-14:TP=-1.5:LRA=11[out]")
