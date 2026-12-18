@@ -164,11 +164,12 @@ def correr(p: Personaje, f0: int, f1: int, fps: int, desde, hasta, cadencia=2.6,
         ph = 2 * math.pi * cadencia * (f - f0) / fps
         sn = math.sin(ph)
         pos = Vector(desde).lerp(Vector(hasta), k)
-        pos.z = p.alto_cadera + 0.05 * p.s * abs(math.cos(ph))
+        pos.z = pos.z + p.alto_cadera + 0.05 * p.s * abs(math.cos(ph))
         p.pose(f, pos=pos, mira=ang + math.pi, inclina=14, cabeza=-8,
                pierna_l=40 * sn, pierna_r=-40 * sn,
                rodilla_l=20 + 55 * max(0, -sn), rodilla_r=20 + 55 * max(0, sn),
                brazo_l=-45 * sn, brazo_r=45 * sn, codo_l=85, codo_r=85, tobillo_l=10, tobillo_r=10)
+    p.base = Vector(hasta)  # queda parado donde llegó (puede ser un escalón)
 
 
 def parado(p: Personaje, f0: int, f1: int, fps: int, mira=None, animo=0.0):
@@ -179,14 +180,14 @@ def parado(p: Personaje, f0: int, f1: int, fps: int, mira=None, animo=0.0):
         if animo:
             ph = 2 * math.pi * 1.6 * t
             salto = max(0.0, math.sin(ph)) * 0.35 * p.s * animo
-            pos = Vector((pos0.x, pos0.y, p.alto_cadera + salto))
+            pos = Vector((pos0.x, pos0.y, p.base.z + p.alto_cadera + salto))
             arr = 150 + 15 * math.sin(ph * 2)
             p.pose(f, pos=pos, mira=mira if mira is not None else p.mira0, brazo_l=arr, brazo_r=arr, abre_l=25, abre_r=25,
                    codo_l=15, codo_r=15, rodilla_l=10 + 25 * (1 - max(0, math.sin(ph))),
                    rodilla_r=10 + 25 * (1 - max(0, math.sin(ph))), pierna_l=8, pierna_r=8, cabeza=-10)
         else:
             b = math.sin(2 * math.pi * 0.5 * t)
-            p.pose(f, pos=Vector((pos0.x, pos0.y, p.alto_cadera)), mira=mira if mira is not None else p.mira0,
+            p.pose(f, pos=Vector((pos0.x, pos0.y, p.base.z + p.alto_cadera)), mira=mira if mira is not None else p.mira0,
                    brazo_l=5 + 3 * b, brazo_r=5 - 3 * b, codo_l=15, codo_r=15, inclina=2 * b)
 
 
