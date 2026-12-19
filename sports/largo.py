@@ -497,6 +497,11 @@ def upload(ep: dict, res: dict, when: str | None) -> str:
     while resp is None:
         _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     vid = resp["id"]
+    from .portada import ya_toca
+    if when and not ya_toca({"publicar_en": when}):
+        # SM (19 dic): la miniatura se pone poco antes de que salga; la pone sports-miniaturas desde el release
+        print("   La miniatura se pondrá poco antes de publicarse, con sports-miniaturas.")
+        return vid
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()
         res["miniatura_puesta"] = True
@@ -519,7 +524,13 @@ def poner_miniaturas() -> None:
     if not pend:
         print("Todos los largos ya tienen miniatura.")
         return
-    from .portada import falta_para_poner
+    from .portada import falta_para_poner, ya_toca
+    luego = [h for h in pend if not ya_toca(h)]
+    pend = sorted((h for h in pend if ya_toca(h)), key=lambda h: h.get("publicar_en") or "", reverse=True)
+    if not pend:
+        sig = min(luego, key=lambda h: h.get("publicar_en") or "")
+        print(f"{len(luego)} largos sin miniatura; la siguiente es {sig['slug']} (sale {sig.get('publicar_en')}).")
+        return
     from .guion import load_history as historial_shorts
     espera = falta_para_poner(historial_shorts())
     if espera > 0:      # una miniatura cada 10 min entre Shorts y largos, para que YouTube no responda 429
@@ -532,15 +543,25 @@ def poner_miniaturas() -> None:
         if h["slug"] not in guiones:
             print(f"   Sin guion para {h['slug']}; lo salto.")
             continue
-        thumb = miniatura(load(guiones[h["slug"]]), Path("/tmp") / f"{h['slug']}_miniatura.jpg")
+        thumb = Path("/tmp") / f"{h['slug']}_miniatura.jpg"
+        # la misma portada que se hizo al producir el largo (con su arte 3D), guardada en el release
+        r = subprocess.run(["gh", "release", "download", "videos-sports", "-p", thumb.name, "-D", "/tmp", "--clobber"],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not thumb.exists():
+            thumb = miniatura(load(guiones[h["slug"]]), thumb)
         try:
             yt.thumbnails().set(videoId=h["youtube_id"], media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
             h["miniatura_puesta"] = True
             h["miniatura_en"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             print(f"   Miniatura puesta a {h['youtube_id']} ({h['slug']}).")
         except Exception as exc:  # noqa: BLE001
-            fallos += 1
-            print(f"   (No se pudo poner la miniatura a {h['youtube_id']}: {exc})")
+            h["miniatura_en"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if "429" in str(exc) or "RateLimit" in str(exc):
+                h["miniatura_429_en"] = h["miniatura_en"]   # YouTube pidió esperar: la siguiente, en una hora
+                print(f"   (YouTube pidió esperar para {h['youtube_id']}; se reintenta en una hora)")
+            else:
+                fallos += 1
+                print(f"   (No se pudo poner la miniatura a {h['youtube_id']}: {exc})")
     save_history(hist)
     if fallos:
         sys.exit(1)
