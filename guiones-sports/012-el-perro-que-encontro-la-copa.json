@@ -24,7 +24,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "trofeo"
+      }
     },
     {
       "narration_es": "En marzo de mil novecientos sesenta y seis, la copa se exhibía en Londres, ¡y desapareció!",
@@ -33,7 +38,16 @@
         "tipo": "numero",
         "valor": "1966"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "noche": false,
+        "cifra": {
+          "valor": "1966",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Faltaban pocos meses para el Mundial en Inglaterra, ¡y no había trofeo!",
@@ -43,7 +57,12 @@
         "valor": "ENG",
         "contar": false
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      }
     },
     {
       "narration_es": "Siete días después, un perro llamado Pickles olfateó un paquete envuelto en periódico.",
@@ -52,7 +71,15 @@
         "tipo": "numero",
         "valor": "7"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "periodico",
+        "cifra": {
+          "valor": "7",
+          "etiqueta": "DÍAS"
+        }
+      }
     },
     {
       "narration_es": "¡Adentro estaba la copa! Su dueño, David Corbett, recibió una recompensa.",
@@ -62,7 +89,11 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "trofeo"
+      }
     },
     {
       "narration_es": "Y Pickles fue invitado a la fiesta de los campeones del Mundial.",
@@ -71,7 +102,12 @@
         "tipo": "icono",
         "objeto": "balon"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      }
     },
     {
       "narration_es": "¿Cómo se llamaría tu perro detective? Cuéntame en los comentarios.",
@@ -79,7 +115,13 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2,
+        "noche": false
+      }
     }
   ]
 }

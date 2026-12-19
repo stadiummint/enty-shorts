@@ -14,6 +14,9 @@ from .scene import BG_H, BG_W, GROUND_Y, background, prop
 FLYERS = {"lumi", "kiki", "nubi"}
 BASE_HEIGHT = {"enty": 680, "lumi": 480, "nubi": 520, "tito": 540, "kiki": 490}
 SIZE = {"pequeno": 0.7, "normal": 1.0, "grande": 1.3}
+ANCHO_VISIBLE = {"enty": 0.90, "lumi": 0.86, "nubi": 0.84, "tito": 0.86, "kiki": 0.88}  # ancho / alto del dibujo
+SEPARACION_MIN = 30   # px de aire entre dos personajes del suelo
+BORDE = 50            # px mínimos entre un personaje y la orilla del fondo
 FADE_S = 0.35
 
 
@@ -57,8 +60,7 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
             sy -= 0.10 * squash
             sx += 0.08 * squash
     elif action == "caminar":
-        direction = 1 if facing == "derecha" else -1
-        dx += direction * (t / max(dur, 0.1) - 0.5) * BG_W * 0.3
+        dx += desplazamiento_caminar(ch, t, dur)
         dy -= 22 * abs(math.sin(math.pi * t / 0.38))
         rot = 4 * math.sin(math.pi * t / 0.38)
     elif action == "volar":
@@ -109,6 +111,72 @@ def _props(canvas: Image.Image, props: list[dict], t: float, time: str):
 
 
 AMBIENT = {"luciernagas", "burbujas"}  # van detrás de los personajes para no taparles la cara
+
+
+def ancho(nombre: str, c: dict) -> float:
+    """Ancho visible del personaje en el fondo (px), sin el margen transparente del dibujo."""
+    return BASE_HEIGHT[nombre] * ANCHO_VISIBLE[nombre] * SIZE.get(c.get("tamano", "normal"), 1.0) * c.get("_k", 1.0)
+
+
+def _separar_suelo(chars: list[dict]) -> list[dict]:
+    """Enty y Tito caminan por el suelo: si el guion los pone tan cerca que uno tapa al otro (revisión del
+    18 dic: Tito delante de Enty), se reparten a los lados conservando quién va a la izquierda."""
+    suelo = sorted((c for c in chars if c.get("nombre") in BASE_HEIGHT and c.get("nombre") not in FLYERS),
+                   key=lambda c: float(c.get("x", 0.5)))
+    if len(suelo) < 2:
+        return chars
+    for a, b in zip(suelo, suelo[1:]):
+        hueco = (float(b.get("x", 0.5)) - float(a.get("x", 0.5))) * BG_W
+        if hueco < (ancho(a["nombre"], a) + ancho(b["nombre"], b)) / 2 + SEPARACION_MIN:
+            break
+    else:
+        return chars
+    lugares = [0.28, 0.72] if len(suelo) == 2 else [0.2 + 0.6 * i / (len(suelo) - 1) for i in range(len(suelo))]
+    for c, x in zip(suelo, lugares):
+        c["x"] = x
+        c["_k"] = min(c.get("_k", 1.0), 0.88 if len(suelo) == 2 else 0.75)
+    return chars
+
+
+PASO = 0.15   # cuánto avanza (fracción del ancho) quien camina, hacia cada lado del centro de la escena
+
+
+def _topes_caminar(chars: list[dict]) -> None:
+    """Quien camina se detiene antes de chocar con el de al lado o de salirse del cuadro."""
+    suelo = sorted((c for c in chars if c.get("nombre") in BASE_HEIGHT and c.get("nombre") not in FLYERS),
+                   key=lambda c: float(c.get("x", 0.5)))
+    for i, c in enumerate(suelo):
+        if c.get("accion") != "caminar":
+            continue
+        x, medio = float(c.get("x", 0.5)) * BG_W, ancho(c["nombre"], c) / 2
+
+        def libre(j: int, borde: float) -> float:
+            if 0 <= j < len(suelo):
+                v = suelo[j]
+                hueco = abs(float(v.get("x", 0.5)) * BG_W - x) - medio - ancho(v["nombre"], v) / 2 - SEPARACION_MIN
+                return hueco / 2 if v.get("accion") == "caminar" else hueco   # si los dos caminan, mitad y mitad
+            return abs(borde - x) - medio - BORDE
+
+        c["_libre"] = (max(0.0, libre(i - 1, 0)), max(0.0, libre(i + 1, BG_W)))   # (izquierda, derecha)
+
+
+def colocar(chars: list[dict]) -> list[dict]:
+    """Posiciones finales de una escena: reparto de grupos grandes y nadie encimado en el suelo."""
+    out = _crowd(chars) if len(chars) >= 4 else [dict(c) for c in chars]
+    for c in out:   # nadie con medio cuerpo fuera del cuadro (la cámara recorta hasta 44 px por lado)
+        if c.get("nombre") in BASE_HEIGHT:
+            m = (ancho(c["nombre"], c) / 2 + BORDE + (24 if c["nombre"] in FLYERS else 0)) / BG_W   # 24: vaivén al volar
+            c["x"] = min(max(float(c.get("x", 0.5)), m), 1 - m)
+    out = _separar_suelo(out)
+    _topes_caminar(out)
+    return out
+
+
+def desplazamiento_caminar(c: dict, t: float, dur: float) -> float:
+    direction = 1 if c.get("mirar", "derecha") == "derecha" else -1
+    dx = direction * (t / max(dur, 0.1) - 0.5) * BG_W * PASO * 2
+    izq, der = c.get("_libre", (BG_W, BG_W))
+    return min(max(dx, -izq), der)
 
 
 def _crowd(chars: list[dict]) -> list[dict]:
@@ -171,7 +239,7 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     else:
         canvas = background(place, time, seed).copy().convert("RGBA")
     _props(canvas, spec.get("objetos", []), t, time)
-    chars = sorted(_crowd(spec.get("personajes", [])), key=lambda c: c.get("nombre") in FLYERS)
+    chars = sorted(colocar(spec.get("personajes", [])), key=lambda c: c.get("nombre") in FLYERS)
     if weather in AMBIENT:
         _weather(canvas, weather, t, seed)
     ground_tops = []
@@ -208,7 +276,7 @@ HORIZONTE = GROUND_Y - 120
 DESENFOQUE_LEJOS = 0.9    # px sobre el fondo de 1188: apenas suaviza el borde, sin que se vea "fuera de foco"
 BRUMA_LEJOS = 0.05        # cuánto se aclara lo más lejano (las nubes siguen blancas)
 BRUMA = {"dia": (232, 247, 255), "atardecer": (255, 227, 179), "noche": (59, 63, 135)}
-LUZ = {"dia": ((255, 240, 200), 0.10, 1), "atardecer": ((255, 200, 140), 0.12, -1), "noche": ((190, 205, 255), 0.08, 1)}
+LUZ = {"dia": ((255, 240, 200), 0.10, 1), "atardecer": ((255, 200, 140), 0.12, 1), "noche": ((190, 205, 255), 0.08, 1)}
 
 
 def _lejania(y: float) -> float:

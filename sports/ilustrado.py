@@ -225,6 +225,7 @@ class Persona:
         self._cara(ctx, x + mira * cab_r * 0.22, cab_y, cab_r, t, p.get("boca", "sonrisa"))
         self._pelo_frente(ctx, x, cab_y, cab_r)
         self.cabeza = (x, cab_y, cab_r)
+        _anota((x - cab_r, cab_y - cab_r, x + cab_r, cab_y + cab_r), "cabeza", "")
 
     def _brazo(self, brazos, lado, hom, s, t, cab_y, x):
         ola = math.sin(t * 7 + self.fase) * 0.18
@@ -389,6 +390,74 @@ def balon_cafe(ctx, x, y, r):
         ctx.set_source_rgb(*TINTA)
         ctx.set_line_width(r * 0.05)
         ctx.stroke()
+
+
+def balon_voleibol(ctx, x, y, r, giro=0.0):
+    """Balón de voleibol: blanco con tres gajos curvos azul y amarillo."""
+    circulo(ctx, x, y, r, (0.98, 0.98, 0.98), max(4, r * 0.07))
+    ctx.save()
+    ctx.arc(x, y, r * 0.95, 0, 2 * math.pi)
+    ctx.clip()
+    for k, color in enumerate(((0.16, 0.42, 0.85), (0.99, 0.80, 0.15), (0.16, 0.42, 0.85))):
+        a = giro + k * 2 * math.pi / 3
+        ctx.new_path()
+        ctx.arc(x + math.cos(a) * r * 1.05, y + math.sin(a) * r * 1.05, r * 0.75, 0, 2 * math.pi)
+        ctx.set_source_rgb(*color)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(r * 0.05)
+        ctx.stroke()
+    ctx.restore()
+    ctx.new_path()
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(max(4, r * 0.07))
+    ctx.stroke()
+
+
+def balon_basquet(ctx, x, y, r, giro=0.0):
+    """Balón de básquet: naranja con sus cuatro costuras negras."""
+    circulo(ctx, x, y, r, (0.95, 0.52, 0.16), max(4, r * 0.07))
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(giro)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(r * 0.06)
+    ctx.move_to(-r, 0)
+    ctx.line_to(r, 0)
+    ctx.move_to(0, -r)
+    ctx.line_to(0, r)
+    ctx.stroke()
+    for lado in (-1, 1):
+        ctx.new_path()
+        ctx.arc(lado * r * 1.25, 0, r * 0.8, math.pi * (0.62 if lado > 0 else -0.38), math.pi * (1.38 if lado > 0 else 0.38))
+        ctx.stroke()
+    ctx.restore()
+
+
+def balon_americano(ctx, x, y, r, giro=0.0):
+    """Balón de fútbol americano: ovoide café con costura blanca."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(-0.5 + 0.15 * math.sin(giro))
+    ctx.scale(1.0, 0.62)
+    ctx.new_path()
+    ctx.arc(0, 0, r, 0, 2 * math.pi)
+    ctx.restore()
+    relleno(ctx, (0.55, 0.30, 0.15), max(4, r * 0.07))
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(-0.5 + 0.15 * math.sin(giro))
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.set_line_width(r * 0.07)
+    ctx.move_to(-r * 0.4, 0)
+    ctx.line_to(r * 0.4, 0)
+    ctx.stroke()
+    for k in range(-3, 4):
+        ctx.move_to(k * r * 0.11, -r * 0.1)
+        ctx.line_to(k * r * 0.11, r * 0.1)
+        ctx.stroke()
+    ctx.restore()
 
 
 def tele_antigua(ctx, x, y, w, t, pantalla="bn_partido"):
@@ -941,7 +1010,7 @@ def medalla(ctx, x, y, r, t, color=(0.98, 0.78, 0.15)):
         ctx.restore()
 
 
-def objeto(ctx, nombre: str, x, y, tam, t):
+def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
     if nombre in ("balon", "balon_clasico", "futbol"):
         balon_clasico(ctx, x, y, tam, t * 0.8)
@@ -949,8 +1018,14 @@ def objeto(ctx, nombre: str, x, y, tam, t):
         pelota_beisbol(ctx, x, y, tam, t * 0.6)
     elif nombre == "balon_cafe":
         balon_cafe(ctx, x, y, tam)
-    elif nombre == "periodico":
-        periodico(ctx, x, y, tam * 1.8, t)
+    elif nombre == "balon_americano":
+        balon_americano(ctx, x, y, tam, t)
+    elif nombre == "balon_voleibol":
+        balon_voleibol(ctx, x, y, tam, t * 0.8)
+    elif nombre == "balon_basquet":
+        balon_basquet(ctx, x, y, tam, t * 0.8)
+    elif nombre == "periodico":   # un periódico cualquiera; el amarillo de L'AUTO es solo de la imprenta del Tour
+        periodico(ctx, x, y, tam * 1.8, t, color=(0.96, 0.95, 0.90), titulo=titulo)
     elif nombre == "cronometro":
         cronometro(ctx, x, y, tam, t)
     elif nombre == "medalla":
@@ -1289,10 +1364,12 @@ def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: flo
 # ---------------------------------------------------------------- escenas
 
 OBJETO_DEPORTE = {"beisbol": "pelota_beisbol", "hockey": "disco", "ciclismo": "camiseta_amarilla",
+                  "voleibol": "balon_voleibol", "basquet": "balon_basquet", "americano": "balon_americano",
+                  "general": "medalla",
                   "tenis": "pelota_tenis", "golf": "pelota_golf", "atletismo": "cronometro", "natacion": "medalla"}
 LUGAR_DEPORTE = {"beisbol": "diamante", "hockey": "hielo", "ciclismo": "carretera", "atletismo": "pista",
                  "tenis": "tenis", "golf": "golf", "voleibol": "gimnasio", "basquet": "gimnasio",
-                 "natacion": "alberca"}
+                 "natacion": "alberca", "general": "pista"}
 UNIDADES = {"g": "GRAMOS", "kg": "KILOS", "min": "MINUTOS", "s": "SEGUNDOS", "h": "HORAS", "km": "KILÓMETROS",
             "m": "METROS", "%": "%", "cm": "CENTÍMETROS"}
 
@@ -1306,8 +1383,8 @@ def _plan(sc: dict, idx: int, deporte: str = "futbol") -> dict:
     base = LUGAR_DEPORTE.get(deporte, "estadio")
     if tipo == "pregunta":
         return {"lugar": "pregunta", "accion": "pensar", "objeto": OBJETO_DEPORTE.get(deporte, "balon")}
-    if tipo == "cierre":
-        return {"lugar": "estadio", "accion": "festejar", "grupo": 3}
+    if tipo == "cierre":   # cada deporte festeja en su lugar (antes todos en el estadio de fútbol)
+        return {"lugar": base, "accion": "festejar", "grupo": 3}
     if tipo == "numero":
         val = str(v.get("valor", ""))
         if re.fullmatch(r"[A-Z]{3}", val):          # un país: su bandera, no la sigla
@@ -1325,9 +1402,9 @@ def _plan(sc: dict, idx: int, deporte: str = "futbol") -> dict:
         its = v.get("items") or []
         return {"lugar": "comparacion", "items": its, "unidad": UNIDADES.get(v.get("unidad") or "", v.get("unidad") or "")}
     if tipo == "icono":
-        obj = {"beisbol": "pelota_beisbol"}.get(deporte, "balon") if v.get("objeto") in (None, "balon") else v["objeto"]
+        obj = OBJETO_DEPORTE.get(deporte, "balon") if v.get("objeto") in (None, "balon") else v["objeto"]
         return {"lugar": base, "accion": "presentar", "objeto": obj}
-    return {"lugar": base, "accion": "presentar"}
+    return {"lugar": base, "accion": "presentar", "objeto": OBJETO_DEPORTE.get(deporte, "balon")}
 
 
 EN = {"PUNTADAS": "STITCHES", "GRAMOS": "GRAMS", "DÍAS": "DAYS", "MINUTOS": "MINUTES", "PERSONA": "PERSON",
@@ -1387,6 +1464,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         objeto(ctx, plan.get("objeto", "balon"), W * 0.74, H * 0.62 - rebote, 130, t * 2)
     elif lugar == "diamante":
         fondo_diamante(ctx, t)
+        cifra_x = W * 0.66
         p = gente[0]
         ciclo = (t % 2.4) / 2.4
         giro = -2.3 + 2.9 * ease(max(0, (ciclo - 0.45) * 4)) if ciclo > 0.45 else -2.3
@@ -1448,6 +1526,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
     elif lugar in ("pista", "tenis", "golf", "gimnasio", "alberca"):
         {"pista": fondo_pista, "tenis": fondo_tenis, "golf": fondo_golf, "gimnasio": fondo_gimnasio,
          "alberca": fondo_alberca}[lugar](ctx, t)
+        if accion not in ("festejar", "correr") and lugar != "alberca":   # quien señala o sostiene va a la izquierda:
+            cifra_x = W * 0.64                                             # la cifra al centro le tapaba la cara (18 dic)
         if lugar == "alberca":
             for i in range(3):
                 nadador(ctx, gente[i], (W * (0.2 + 0.25 * i) + t * 140 * (1 + 0.15 * i)) % (W + 300) - 150,
@@ -1485,16 +1565,19 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         cifra_y = H
     elif lugar == "objeto":   # el objeto del guion, grande y al centro, girando
         fondo_pregunta(ctx, t)
-        objeto(ctx, plan.get("objeto", "balon"), W / 2, H * 0.6, 260 * pop(t, 0.1, 0.5), t)
+        objeto(ctx, plan.get("objeto", "balon"), W / 2, H * 0.6, 260 * pop(t, 0.1, 0.5), t,
+               titulo=plan.get("titulo_periodico", ""))
         cifra_y = H * 0.33
     else:   # estadio
         fondo_estadio(ctx, t, noche=plan.get("noche", True))
+        if accion == "senalar":
+            cifra_x = W * 0.64
         if accion == "patear":
             ciclo = (t % 2.2) / 2.2
             gente[0].dibujar(ctx, W * 0.3, piso, 135, t, {"patada": ease(min(1, ciclo * 2.5)), "mira": 1,
                                                           "brazos": "abajo", "boca": "abierta"})
             bx = W * 0.5 + max(0, ciclo - 0.4) * W * 1.2
-            balon_clasico(ctx, bx, piso - 60 - max(0, ciclo - 0.4) * 500, 68, t * 8)
+            objeto(ctx, plan.get("objeto", "balon"), bx, piso - 60 - max(0, ciclo - 0.4) * 500, 68, t * 8)
         elif accion == "festejar":
             n = int(plan.get("grupo", 3))
             for i in range(n):
@@ -1508,7 +1591,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             if accion == "presentar":
                 mx = sum(m[0] for m in p.manos) / 2
                 my = sum(m[1] for m in p.manos) / 2
-                balon_clasico(ctx, mx, my - 60, 95, t * 0.8)
+                objeto(ctx, plan.get("objeto", "balon"), mx, my - 60, 95, t * 0.8)
     sup.flush()
     img = Image.frombuffer("RGBA", (W, H), bytes(sup.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
     if plan.get("marcador"):

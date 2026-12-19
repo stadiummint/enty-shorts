@@ -100,6 +100,13 @@ def _cloud(x, y, s, color="#FFFFFF"):
             f'C{x + 80 * s} {y - 100 * s} {x + 130 * s} {y - 60 * s} {x + 100 * s} {y}Z" fill="{color}" fill-opacity=".9"/>')
 
 
+def sol(time: str, w: int = BG_W) -> tuple[float, float]:
+    """Centro del sol (o de la luna) en el fondo. Siempre arriba a la derecha, por encima de donde vuelan
+    Kiki, Lumi y Nubi: al atardecer estaba a la izquierda y a media altura, justo en la cabeza de Enty
+    (revisión del 18 dic). La marca de agua va arriba a la izquierda, así que tampoco se encuentran."""
+    return w - 308, 300
+
+
 def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
     """Fondo de BG_H de alto y `w` de ancho (BG_W para Shorts verticales, más ancho para videos largos)."""
     rnd = random.Random(seed)
@@ -115,15 +122,14 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
              f'<rect width="{w}" height="{BG_H}" fill="url(#sky)"/>']
 
     if place != "cueva":
-        sun_x = w - 308 if time != "atardecer" else 300 * f
+        sun_x, sun_y = sol(time, w)
         if time == "noche":
             for _ in range(n(60)):
                 sx, sy, r = rnd.uniform(0, w), rnd.uniform(0, GROUND_Y - 500), rnd.uniform(2, 6)
                 parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{r:.1f}" fill="#FFF7D6" opacity="{rnd.uniform(.5, 1):.2f}"/>')
-            parts.append(f'<circle cx="{sun_x:.0f}" cy="330" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
-                         f'<circle cx="{sun_x + 50:.0f}" cy="300" r="100" fill="{top}"/>')
+            parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
+                         f'<circle cx="{sun_x + 50:.0f}" cy="{sun_y - 30}" r="100" fill="{top}"/>')
         else:
-            sun_y = 360 if time == "dia" else 980
             parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="130" fill="#FFE07A" opacity=".45"/>'
                          f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="95" fill="#FFD23F" stroke="{INK}" stroke-width="8"/>')
             for _ in range(n(3)):

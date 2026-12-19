@@ -1,0 +1,47 @@
+name: Stories · Control de calidad
+
+# Mide en cada escena de los cuentos, sin renderizar, los errores de composición del catálogo (CALIDAD.md):
+# el sol encima de un personaje, la marca de agua encima de un personaje, personajes del suelo encimados y
+# personajes cortados en la orilla. Tarda segundos.
+#
+# - En cada pull request que toque enty/ o cuentos/ revisa todos los cuentos: si un cambio regresa un error ya
+#   corregido, la prueba sale en rojo y no se fusiona.
+# - Cuando llegan cuentos nuevos a main revisa la cola y deja el reporte. NUNCA detiene ni retrasa una
+#   publicación: la producción no depende de este flujo.
+on:
+  pull_request:
+    paths:
+      - "enty/**"
+      - "cuentos/**"
+      - ".github/workflows/stories-calidad.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cuentos/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy requests   # lo justo: la revisión no graba voz ni renderiza
+      - name: Revisar (todos los cuentos en PR; solo la cola al subir cuentos)
+        run: |
+          set -o pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python -m enty.calidad --cola | tee calidad.txt || true
+          else
+            python -m enty.calidad --todos | tee calidad.txt
+          fi
+      - name: Resumen
+        if: always()
+        run: |
+          { echo '### Control de calidad de Stories'; echo '```'; tail -60 calidad.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -84,7 +84,7 @@ Valores permitidos:
 - `mirar`: derecha, izquierda
 - `tamano`: pequeno, normal, grande
 - `objetos.nombre`: semilla, manzana, pelota, regalo, estrella, flor, hongo, hoja, cometa, piedra, fresa, concha, libro, farol, corazon
-- `x` va de 0.15 (izquierda) a 0.85 (derecha). Separa a los personajes al menos 0.25 entre sí.
+- `x` va de 0.15 (izquierda) a 0.85 (derecha). Separa a los personajes al menos 0.25 entre sí; Enty y Tito, que van en el suelo, al menos 0.44 (si quedan más cerca el video los reparte solo a 0.28 y 0.72). Revisa con `python -m enty.calidad cuentos/NNN-*.json`: debe salir en 0.
 - Máximo 3 personajes por escena, salvo en la escena final, que puede tener hasta 5.
 - `protagonista` es quien está actuando en esa escena: se mueve un poco más.
 - `sonido` (opcional): efecto al inicio de la escena. Valores: boing, whoosh, brillo, pop, campanita, gota, zum, tambor. Ponlo en la escena 1 siempre (gancho) y donde haya un momento mágico o gracioso.
