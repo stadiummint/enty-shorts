@@ -36,6 +36,10 @@ Ninguna conversación depende del historial de otra. Se empieza por este archivo
 
 Las contraseñas, llaves y tokens nunca se copian a un documento, aunque aparezcan en un chat.
 
+## Volumen y estilo actuales (19 dic)
+
+Cada canal publica al día **7 Shorts** (7, 9 y 11 AM; 3, 5, 7 y 9 PM) y **1 video largo** (1 PM). La revisión diaria de las 9:37 PM revisa todos los videos que de verdad se subieron hoy, no solo 3. Los Shorts de Enty Sports salen en **2D ilustrado** (`sports/ilustrado.py`, guía del campo `dibujo` en `GUIONISTA-SPORTS.md`); los largos de Sports siguen en 3D. Para los Shorts 2D, la revisión corre además `python -m sports.calidad2d` con los guiones del día y `--cola`, y se fija en que el dibujo muestre lo que dice la voz.
+
 ## Errores: verlos una vez y que no regresen
 
 Cada error que se ve en un video (lo diga SM o lo encuentre la revisión de las 9:37 PM) se anota en `CALIDAD.md` con una regla que lo mida sola en `sports/calidad2d.py` (Shorts) o `sports/calidad3d.py` (largos), se corrige en el código y se resume en la sección «Catálogo de errores» de Parámetros de edición. Los Shorts de Sports salen en 2D ilustrado (`sports/ilustrado.py`); sus errores llevan regla en `sports/calidad2d.py`. Antes de fusionar un cambio de Sports, `python -m sports.calidad2d --matriz --cola` (2D) y `python -m sports.calidad --matriz --cola` (3D, largos) tienen que salir en 0 (el pull request los corre solos). Este control nunca detiene ni retrasa una publicación: el video sale a su hora y la corrección es para los siguientes.
