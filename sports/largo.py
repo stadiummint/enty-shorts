@@ -465,10 +465,17 @@ def next_slot(taken: set[str]) -> str:
     now = datetime.now(tz)
     hh, mm = map(int, HORA_LARGO.split(":"))
     day = now.date()
+    # Un solo largo por día local, aunque cambie la hora (el 19 dic salieron dos: 12 PM y 1 PM).
+    dias = set()
+    for t in taken:
+        try:
+            dias.add(datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=utc).astimezone(tz).date())
+        except (TypeError, ValueError):
+            pass
     for _ in range(90):
         slot = datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
         iso = slot.astimezone(utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if slot > now + timedelta(minutes=45) and iso not in taken:
+        if slot > now + timedelta(minutes=45) and iso not in taken and day not in dias:
             return iso
         day += timedelta(days=1)
     raise RuntimeError("No encontré día libre para el video largo")
