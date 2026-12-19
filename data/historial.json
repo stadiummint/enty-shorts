@@ -145,7 +145,8 @@
     "youtube_id": "JH5DQADv9FM",
     "description_es": "¿A tu peque le cuesta escuchar un cuento completo? Kiki aprende a quedarse quietecita para descubrir el final del libro de Tito. Un cuento corto sobre escuchar.",
     "publicar_en": "2026-12-19T17:00:00Z",
-    "segundos": 35.6
+    "segundos": 35.6,
+    "en_lista": true
   },
   {
     "date": "2026-12-18",
@@ -221,7 +222,8 @@
     "youtube_id": "s8AXllEluqk",
     "description_es": "¿Tu peque sabe trabajar en equipo? No hay viento, pero Nubi, Kiki y Enty se unen para hacer volar la cometa. Un cuento corto sobre la cooperación.",
     "publicar_en": "2026-12-19T15:00:00Z",
-    "segundos": 34.1
+    "segundos": 34.1,
+    "en_lista": true
   },
   {
     "date": "2026-12-19",

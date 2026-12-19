@@ -52,9 +52,9 @@
     "youtube_id": "z6ciNaLaRvg",
     "publicar_en": "2026-12-18T21:00:00Z",
     "segundos": 34.8,
-    "miniatura_puesta": false,
+    "miniatura_puesta": true,
     "miniatura_429_en": "2026-12-19T10:53:22Z",
-    "miniatura_en": "2026-12-19T10:53:22Z"
+    "miniatura_en": "2026-12-19T15:44:42Z"
   },
   {
     "date": "2026-12-18",
@@ -75,7 +75,9 @@
     "tema": "ciencia",
     "youtube_id": "N8gT8piCxu8",
     "publicar_en": "2026-12-19T13:00:00Z",
-    "segundos": 42.2
+    "segundos": 42.2,
+    "miniatura_en": "2026-12-19T19:11:40Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-19",
@@ -85,6 +87,65 @@
     "tema": "orígenes",
     "youtube_id": "ybnagjXi3l0",
     "publicar_en": "2026-12-19T15:00:00Z",
-    "segundos": 42.7
+    "segundos": 42.7,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-19T19:22:43Z"
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "la-maquina-que-alisa-el-hielo",
+    "title_es": "La máquina que deja el hielo del hockey como un espejo 🏒",
+    "deporte": "hockey",
+    "tema": "ciencia",
+    "youtube_id": "3vLPZlJzwsU",
+    "publicar_en": "2026-12-19T17:00:00Z",
+    "segundos": 43.0,
+    "miniatura_en": "2026-12-19T14:55:12Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "el-voleibol-se-llamaba-mintonette",
+    "title_es": "El voleibol nació con otro nombre: mintonette 🏐",
+    "deporte": "voleibol",
+    "tema": "orígenes",
+    "youtube_id": "sG69euQf0cA",
+    "publicar_en": "2026-12-19T21:00:00Z",
+    "segundos": 39.1,
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "los-958-segundos-de-bolt",
+    "title_es": "Los 100 metros más rápidos de la historia: 9.58 segundos 🏃",
+    "deporte": "atletismo",
+    "tema": "récords",
+    "youtube_id": "I-5AUlLTXSg",
+    "publicar_en": "2026-12-19T23:00:00Z",
+    "segundos": 34.2,
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "el-perro-que-encontro-la-copa",
+    "title_es": "El perro que encontró la copa del Mundial robada ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "nknnyoIyY1E",
+    "publicar_en": "2026-12-20T01:00:00Z",
+    "segundos": 37.6,
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "por-que-la-pelota-de-tenis-es-amarilla",
+    "title_es": "¿Por qué las pelotas de tenis son amarillas? 🎾",
+    "deporte": "tenis",
+    "tema": "orígenes",
+    "youtube_id": "qATfT_rmjlo",
+    "publicar_en": "2026-12-20T03:00:00Z",
+    "segundos": 34.4,
+    "miniatura_en": "2026-12-19T19:23:14Z",
+    "miniatura_puesta": true
   }
 ]
