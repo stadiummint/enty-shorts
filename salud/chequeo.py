@@ -184,7 +184,19 @@ def revisar_google(canal: str, rep: Reporte) -> object | None:
     return None
 
 
-def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool) -> None:
+def _acceso_pagina(tok: str, page_id: str) -> str | None:
+    """Prueba lo mismo que hace la copia a redes: actuar como la página. Devuelve el error o None si sirve."""
+    me = requests.get(f"{GRAPH}/me", params={"fields": "id", "access_token": tok}, timeout=60).json()
+    if me.get("id") == page_id:
+        return None
+    r = requests.get(f"{GRAPH}/{page_id}", params={"fields": "access_token", "access_token": tok}, timeout=60).json()
+    if r.get("access_token"):
+        return None
+    return " ".join((r.get("error", {}).get("message") or me.get("error", {}).get("message")
+                     or "no da el token de la página").split())
+
+
+def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool, page_id: str = "") -> None:
     tok = (os.getenv(env) or "").strip().strip('"').strip("'")
     if tok.startswith("{"):
         try:
@@ -207,6 +219,19 @@ def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool) -> None
             f"El token de Meta de {nombre} ya no sirve ({msg}). Saca uno nuevo de página en el Explorador de la "
             f"API Graph y guárdalo en el secreto `{env}` (README → «Facebook e Instagram»).")
         return
+    # Un token puede seguir «válido» y aun así haber perdido los permisos de la página (pasó el 17/12).
+    if page_id:
+        try:
+            err = _acceso_pagina(tok, page_id)
+        except Exception as exc:  # noqa: BLE001
+            err = None
+            rep.info.append(f"No pude probar el acceso a la página de {nombre}: {exc}")
+        if err:
+            rep.alertas.append(
+                f"El token de Meta de {nombre} ya no puede publicar en la página ({err}). Vuelve a generarlo en el "
+                f"Explorador de la API Graph con los permisos de páginas e Instagram y guárdalo en `{env}` "
+                f"(README → «Facebook e Instagram»).")
+            return
     lim = ahora() + timedelta(days=10)
     exp = d.get("expires_at") or 0
     datos = d.get("data_access_expires_at") or 0
@@ -425,8 +450,10 @@ def main() -> None:
 
     revisar_reloj(rep, a.solo_ver)
     yts = {c: revisar_google(c, rep) for c in ("stories", "sports")}
-    revisar_meta("META_PAGE_TOKEN", "Enty Stories", rep, obligatorio=True)
-    revisar_meta("SPORTS_META_PAGE_TOKEN", "Enty Sports", rep, obligatorio=False)
+    revisar_meta("META_PAGE_TOKEN", "Enty Stories", rep, obligatorio=True,
+                 page_id=os.getenv("META_PAGE_ID") or "1480647461804664")
+    revisar_meta("SPORTS_META_PAGE_TOKEN", "Enty Sports", rep, obligatorio=False,
+                 page_id=os.getenv("SPORTS_META_PAGE_ID") or "1505959255937461")
     for linea in LINEAS:
         try:
             revisar_horarios(linea, rep, a.solo_ver)

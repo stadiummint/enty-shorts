@@ -256,6 +256,45 @@ def diagnostico() -> None:
         os.system(f"ffprobe -v error -show_format -show_streams {video} | grep -E 'codec_name|profile|width|height|r_frame_rate|sample_rate|duration=|bit_rate|has_b_frames|level|color|field_order'")
 
 
+# ---------------------------------------------------------------- atrasados
+# Si las redes se caen unos días (p. ej. Meta bloquea la cuenta), al volver no subimos todo de golpe:
+# lo de las últimas 36 h sale normal y lo atrasado sale de uno en uno, cada 4 h, el más viejo primero.
+AL_DIA_HORAS = 36
+ATRASADO_CADA_HORAS = 4
+ATRASADOS_DESDE = os.getenv("ENTY_ATRASADOS_DESDE") or "2026-12-17T00:00:00Z"  # lo anterior a esto ya no se sube
+
+
+def _hace(now: str, horas: float) -> str:
+    from datetime import datetime, timedelta
+    return (datetime.strptime(now, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=horas)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def es_atrasado(e: dict, now: str) -> bool:
+    return bool(e.get("publicar_en")) and e["publicar_en"] < _hace(now, AL_DIA_HORAS)
+
+
+def repartir(due: list[dict], now: str, ultimo_atrasado: str) -> list[dict]:
+    """De lo que ya llegó a su hora: todo lo reciente y, como mucho, un atrasado si ya pasaron 4 h del último."""
+    al_dia = [e for e in due if not es_atrasado(e, now)]
+    atras = sorted((e for e in due if es_atrasado(e, now) and e["publicar_en"] >= ATRASADOS_DESDE),
+                   key=lambda e: e["publicar_en"])
+    if not atras:
+        return al_dia
+    if ultimo_atrasado and ultimo_atrasado > _hace(now, ATRASADO_CADA_HORAS):
+        print(f"{len(atras)} atrasado(s) en cola; el siguiente sale 4 h después del último ({ultimo_atrasado}).")
+        return al_dia
+    print(f"{len(atras)} atrasado(s) en cola; esta vez sale: {atras[0].get('title_es', atras[0]['slug'])}.")
+    return al_dia + atras[:1]
+
+
+def _ultimo_atrasado_stories() -> str:
+    marcas = []
+    for f in (config.HISTORY_FILE, config.DATA / "historial_largos.json"):
+        if f.exists():
+            marcas += [e.get("atrasado_en") or "" for e in json.loads(f.read_text(encoding="utf-8"))]
+    return max(marcas, default="")
+
+
 def largos(slug: str | None = None) -> None:
     """Videos largos: a su hora (1:00 pm) se suben a Facebook como video normal. Instagram no, porque ahí
     solo caben Reels cortos."""
@@ -266,6 +305,8 @@ def largos(slug: str | None = None) -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     todo = [e for e in hist if not e.get("facebook_id") and
             (e.get("slug") == slug if slug else (e.get("publicar_en") and e["publicar_en"] <= now))]
+    if not slug:
+        todo = repartir(todo, now, _ultimo_atrasado_stories())
     print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
     for e in todo:
         try:
@@ -276,6 +317,8 @@ def largos(slug: str | None = None) -> None:
                     + ("#CuentosInfantiles #CuentosParaDormir #Enty" if e.get("compilacion")
                        else "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty"))
             e["facebook_id"] = facebook_video(video, e["title_es"], text)
+            if not slug and es_atrasado(e, now):
+                e["atrasado_en"] = now
             print(f"  ✓ Facebook (largo): {e['title_es']} ({e['facebook_id']})")
         except Exception as exc:  # noqa: BLE001
             print(f"  ✗ Facebook (largo): {e['title_es']}: {exc}")
@@ -308,7 +351,8 @@ def main() -> None:
         now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         pend = [e for e in hist if not (e.get("facebook_id") and e.get("instagram_id"))]
         # con horario: se publica cuando llega su hora; sin horario: cuando ya está público en YouTube
-        todo = [e for e in pend if e.get("publicar_en") and e["publicar_en"] <= now]
+        todo = repartir([e for e in pend if e.get("publicar_en") and e["publicar_en"] <= now], now,
+                        _ultimo_atrasado_stories())
         legacy = [e for e in pend if not e.get("publicar_en") and e.get("youtube_id")]
         if legacy:
             public = public_on_youtube([e["youtube_id"] for e in legacy])
@@ -335,6 +379,8 @@ def main() -> None:
                 else:
                     e[key] = instagram_reel(video, text, e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
+                if not args.slug and es_atrasado(e, now):
+                    e["atrasado_en"] = now
             except Exception as exc:  # seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
                 failed += 1
