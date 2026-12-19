@@ -68,6 +68,23 @@ def _clean_token() -> str:
     return tok
 
 
+def bloqueo() -> str:
+    """Por qué la llave de Meta no puede publicar en la página ('' si sí puede). Es la misma prueba que hace cada
+    subida (actuar como la página), hecha una sola vez por corrida y sin mostrar la llave."""
+    try:
+        _token()
+    except SystemExit as exc:
+        return str(exc.code or "falta la llave")
+    except Exception as exc:  # noqa: BLE001
+        return " ".join(str(exc).split())[:300]
+    return ""
+
+
+AVISO_BLOQUEO = ("::notice::La llave de Meta de {canal} no puede publicar en la página ({motivo}). No se intenta "
+                 "ninguna subida; los videos quedan pendientes y salen solos cuando haya llave nueva "
+                 "(el chequeo de salud ya lo avisó).")
+
+
 def token_report() -> None:
     """Diagnóstico sin mostrar el token."""
     raw = os.getenv("META_PAGE_TOKEN") or ""
@@ -338,6 +355,11 @@ def main() -> None:
     if args.diagnostico:
         return diagnostico()
 
+    if not args.slug:
+        motivo = bloqueo()
+        if motivo:  # una línea y fuera: sin esto cada corrida fallaba video por video (64 corridas rojas al día)
+            print(AVISO_BLOQUEO.format(canal="Enty Stories", motivo=motivo))
+            return
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
     largos(args.slug)
     if args.slug and not any(e.get("slug") == args.slug for e in hist):

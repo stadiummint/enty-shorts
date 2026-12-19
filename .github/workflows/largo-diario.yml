@@ -1,14 +1,11 @@
 name: Stories · Producir video largo de Enty
 
-# Cada madrugada toma el siguiente guion de largos/ que no se ha producido, graba las voces en 8 máquinas
-# a la vez (para que tarde menos de una hora), arma el video horizontal y lo deja programado en YouTube
-# para la 1:00 pm (Ciudad de México). El flujo "Copiar a Facebook e Instagram" lo sube a Facebook a esa hora.
+# Toma el siguiente guion de largos/ que no se ha producido, graba las voces en 8 máquinas a la vez (para que
+# tarde menos de una hora), arma el video horizontal y lo deja programado en YouTube para la 1:00 pm (Ciudad de
+# México) del siguiente día libre. El flujo "Copiar a Facebook e Instagram" lo sube a Facebook a esa hora.
+# Lo lanza el Reloj de Enty una vez al día, a la hora que dice salud/programa.py. No tiene horario propio ni
+# arranca al subir guiones: el 19 dic arrancó 4 veces en un día por esos caminos (ver «Programación» en CALIDAD.md).
 on:
-  schedule:
-    - cron: "0 7 * * *"   # 1:00 am Ciudad de México
-  push:
-    branches: [main]
-    paths: ["largos/**.json"]
   workflow_dispatch:
     inputs:
       rehacer:
@@ -37,7 +34,10 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow cairosvg
       - id: sig
-        run: python -m enty.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
+        run: |
+          # si YouTube ya no deja subir hoy a este canal (límite diario), esta corrida no produce nada
+          if python -m salud.limites --en-pausa stories; then exit 0; fi
+          python -m enty.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
       - name: Revisar el guion
         if: steps.sig.outputs.guion != ''
         run: python -m enty.largo validar "${{ steps.sig.outputs.guion }}" || true
@@ -126,7 +126,7 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial: video largo producido" data/historial_largos.json
+          python -m salud.guardar "Historial: video largo producido" data/historial_largos.json data/limites.json
       - name: Guardar el video para Facebook
         if: always()
         env:

@@ -2,7 +2,9 @@
 
 Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas del deporte**, en español (audio principal) e inglés (doblaje). Sano, positivo y educativo, para toda la familia.
 
-Esta guía la sigue Claude en la tarea diaria: escribe **7 guiones de Short** (salen a las 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00) y **1 guion de video largo** (sale a las 13:00), los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa.
+Esta guía la sigue Claude en la tarea programada **«Guiones de Enty Sports»** (una vez al día): escribe los guiones de Short y de video largo que falten, los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. Subirlos solo llena la cola: el Reloj de Enty lanza la producción en la madrugada y GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa (7 Shorts al día: 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00; 1 largo a las 13:00).
+
+**Cuánto escribir.** El canal mantiene un colchón de 30 días: **210 Shorts y 30 largos en cola**. Si la cola ya llegó a esos números, hoy no se escribe. Si no, se escriben **hasta 10 Shorts y hasta 2 largos** al día. La calidad manda sobre la cantidad: si un dato no se puede verificar bien, se escribe menos. Como un guion puede salir hasta un mes después, evita datos que caducan (rachas en curso, «el récord actual» de algo que se sigue jugando): cuenta historias cerradas o di el año.
 
 ## Antes de escribir y al terminar
 
@@ -15,11 +17,12 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 
 ## Pasos de la tarea diaria
 
-1. Corre `python -m enty.indice sports` y `python -m enty.indice largos-sports`: dicen cuántos guiones hay en cola y dan una línea por guion (título, deporte, tema y, en los largos, cada dato) para no repetir datos, atletas ni deportes seguidos. No abras los guiones ni los historiales uno por uno: el índice trae lo necesario. Abre un guion solo si necesitas comparar un dato concreto.
+1. Corre `python -m enty.indice sports` y `python -m enty.indice largos-sports`: dicen cuántos guiones hay en cola y dan una línea por guion (título, deporte, tema y, en los largos, cada dato) para no repetir datos, atletas ni deportes seguidos. No abras los guiones ni los historiales uno por uno: el índice trae lo necesario. Abre un guion solo si necesitas comparar un dato concreto. Si ya hay 210 o más Shorts y 30 o más largos en cola, no escribas hoy y termina diciendo los dos números. Que no se repita el deporte en guiones seguidos (mira también el último de la cola) y reparte los deportes de esta guía.
 2. Elige un dato o historia **verificable**. Búscalo en la web y confírmalo en **al menos 2 fuentes confiables** (sitio oficial de la liga, federación o torneo, Guinness, enciclopedias, medios serios). Si las fuentes no coinciden en un número, usa el que dan las oficiales o descarta el dato. Si es una leyenda sin pruebas, no la uses (o dila claramente como leyenda).
 3. Escribe el guion y guárdalo como `guiones-sports/NNN-slug.json` (NNN = siguiente número libre).
 4. Valida: `python -m sports.guion guiones-sports/NNN-slug.json` y corrige lo que marque. Luego corre el control del 2D, `python -m sports.calidad2d guiones-sports/NNN-slug.json` (necesita `libcairo2` y `pip install cairocffi pillow numpy`): si marca un error, ajusta el texto en pantalla o el `dibujo` de esa escena hasta que salga en 0.
-5. Commit y push a `main`.
+5. Haz un solo commit con los guiones nuevos (Shorts y largos) y push directo a `main`, sin pull request. Si choca, `git pull --rebase`, renumera si otro subió el mismo número y reintenta. No cambies código ni otros archivos.
+6. Termina con una lista: título en español y deporte de cada guion nuevo, cuántos quedan en cola (Shorts y largos) y cuántos días cubren.
 
 ## Qué sí y qué no
 
@@ -109,7 +112,7 @@ La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`, y su narración
 - Nada de clickbait falso: el título tiene que cumplirse en el video.
 
 
-## Video largo diario (`largos-sports/NNN-slug.json`)
+## Video largo (`largos-sports/NNN-slug.json`)
 
 Un "top" horizontal de **8 a 10 minutos**: una intro, de 6 a 12 datos (cada uno con 4 a 7 escenas, igual que un Short) y un cierre. Debe tener **1,350 palabras o más** en español para pasar de 8 minutos (1,083 palabras dieron 6.9 min); lo más fácil es 6 escenas por dato y 10 a 12 datos (así YouTube puede poner anuncios a la mitad). Cada dato lleva sus propias `fuentes` (2 o más URL). No repitas datos de Shorts ni de largos anteriores (`data/sports/historial*.json`). Temas: un deporte ("10 datos del béisbol"), un tema ("Récords que parecen imposibles", "Deportes que nacieron por accidente") o una mezcla.
 

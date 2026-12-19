@@ -1,16 +1,21 @@
 """Chequeo de salud de Enty Stories y Enty Sports: revisa, repara solo lo que puede y avisa solo si hace falta SM.
 
-Corre varias veces al día (lo lanza el Reloj de Enty y, de respaldo, el reloj de GitHub). No publica nada por sí
-mismo: para reparar vuelve a lanzar el flujo que corresponde (producir, copiar a redes, el reloj).
+Corre varias veces al día (lo lanza el Reloj de Enty a las horas de salud/programa.py y, como vigilante
+independiente, el reloj de GitHub). No publica nada por sí mismo: para reparar vuelve a lanzar el flujo que
+corresponde (producir, copiar a redes, el reloj).
 
 Revisa:
-  1. Que el Reloj de Enty siga vivo (si se detuvo, lo arranca).
+  1. Que el Reloj de Enty siga vivo (si se detuvo, lo arranca) y que la programación se pueda leer.
   2. Que las llaves de YouTube (de cada canal) y de Meta sigan sirviendo y no estén por caducar.
   3. Que cada horario de hoy (Shorts 7:00, 9:00, 11:00, 15:00, 17:00, 19:00, 21:00 y largo 13:00) ya tenga su video programado.
      Si falta y hay guiones en cola, vuelve a lanzar la producción. Si no hay guiones, avisa.
   4. Que YouTube haya aceptado los videos programados (que no estén rechazados ni con error de proceso).
   5. Que lo que ya llegó a su hora esté en Facebook e Instagram. Si no, vuelve a lanzar la copia a redes.
   6. Que haya guiones en cola para los próximos días.
+
+Una alarma conocida se avisa una sola vez: si la llave de Meta no puede publicar, hay un aviso por canal (no uno
+por cada video que espera) y no se relanza la copia a redes. Si YouTube alcanzó su límite diario de subidas
+(salud/limites.py), no se relanza la producción hasta que pase la pausa.
 
 Si algo necesita a SM, abre (o actualiza) un issue "Enty necesita tu ayuda" asignado al dueño del repositorio:
 GitHub le manda un correo y un aviso en la app. Cuando todo vuelve a estar bien, el issue se cierra solo.
@@ -28,6 +33,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from . import limites
+
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("America/Mexico_City")
 UTC = timezone.utc
@@ -38,19 +45,21 @@ ISO = "%Y-%m-%dT%H:%M:%SZ"
 
 # Cada línea de producción: qué historial lee, dónde están los guiones, qué flujo la produce, sus horarios
 # y a partir de qué hora del día (Ciudad de México) ya deberían estar programados los videos de hoy.
+# Las horas son las de salud/programa.py (`python -m salud.programa --comprobar` falla si no coinciden).
+# "colchon" es la cola mínima normal: un día de guiones. "tarea" es la tarea programada de Claude que los escribe.
 LINEAS = [
     {"nombre": "Enty Stories · Shorts", "canal": "stories", "hist": "data/historial.json", "guiones": "cuentos",
-     "flujo": "short-diario.yml", "horas": ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"], "listo_desde": "05:00", "colchon": 7,
-     "tarea": "Cuentos diarios de Enty (7 Shorts)"},
+     "flujo": "short-diario.yml", "horas": ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"],
+     "listo_desde": "04:45", "colchon": 7, "tarea": "Guiones de Enty Stories"},
     {"nombre": "Enty Stories · video largo", "canal": "stories", "hist": "data/historial_largos.json",
-     "guiones": "largos", "flujo": "largo-diario.yml", "horas": ["13:00"], "listo_desde": "04:00", "colchon": 1,
-     "tarea": "Guion diario del video largo de Enty"},
+     "guiones": "largos", "flujo": "largo-diario.yml", "horas": ["13:00"],
+     "listo_desde": "04:45", "colchon": 1, "tarea": "Guiones de Enty Stories"},
     {"nombre": "Enty Sports · Shorts", "canal": "sports", "hist": "data/sports/historial.json",
      "guiones": "guiones-sports", "flujo": "sports-diario.yml", "horas": ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"],
-     "listo_desde": "07:00", "colchon": 0, "tarea": "Guiones diarios de Enty Sports (7 Shorts + 1 largo)"},
+     "listo_desde": "04:45", "colchon": 7, "tarea": "Guiones de Enty Sports"},
     {"nombre": "Enty Sports · video largo", "canal": "sports", "hist": "data/sports/historial_largos.json",
-     "guiones": "largos-sports", "flujo": "sports-largo.yml", "horas": ["13:00"], "listo_desde": "08:30",
-     "colchon": 0, "tarea": "Guiones diarios de Enty Sports (7 Shorts + 1 largo)"},
+     "guiones": "largos-sports", "flujo": "sports-largo.yml", "horas": ["13:00"],
+     "listo_desde": "04:45", "colchon": 1, "tarea": "Guiones de Enty Sports"},
 ]
 
 
@@ -133,6 +142,15 @@ def revisar_reloj(rep: Reporte, solo_ver: bool) -> None:
         rep.ok.append("El Reloj de Enty está corriendo.")
     else:
         lanzar("reloj.yml", rep, "El Reloj de Enty se había detenido", solo_ver)
+    # El Reloj lee sus horarios de salud/programa.py: si no se puede leer, no lanza nada a su hora.
+    try:
+        from . import programa
+        programa.siguiente()
+        rep.ok.append(f"La programación se lee bien ({len(programa.plan())} horarios al día).")
+    except Exception as exc:  # noqa: BLE001
+        rep.alertas.append(f"La programación (salud/programa.py) tiene un error y el Reloj no puede leerla: "
+                           f"{str(exc)[:200]}. Pídele a Claude que la corrija; mientras tanto este chequeo lanza "
+                           "la producción que falte.")
 
 
 # ---------------------------------------------------------------- 2. llaves
@@ -196,7 +214,8 @@ def _acceso_pagina(tok: str, page_id: str) -> str | None:
                      or "no da el token de la página").split())
 
 
-def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool, page_id: str = "") -> None:
+def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool, page_id: str = "") -> bool:
+    """Devuelve False si se sabe que la llave no puede publicar (entonces no tiene caso relanzar la copia a redes)."""
     tok = (os.getenv(env) or "").strip().strip('"').strip("'")
     if tok.startswith("{"):
         try:
@@ -206,19 +225,19 @@ def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool, page_id
     if not tok:
         (rep.alertas if obligatorio else rep.info).append(
             f"No está el token de Meta de {nombre} (secreto `{env}`): no se copia a Facebook/Instagram.")
-        return
+        return False
     try:
         d = requests.get(f"{GRAPH}/debug_token", params={"input_token": tok, "access_token": tok},
                          timeout=60).json().get("data", {})
     except Exception as exc:  # noqa: BLE001
         rep.info.append(f"No pude revisar el token de Meta de {nombre}: {exc}")
-        return
+        return True
     if not d.get("is_valid"):
         msg = d.get("error", {}).get("message", "no es válido")
         rep.alertas.append(
             f"El token de Meta de {nombre} ya no sirve ({msg}). Saca uno nuevo de página en el Explorador de la "
             f"API Graph y guárdalo en el secreto `{env}` (README → «Facebook e Instagram»).")
-        return
+        return False
     # Un token puede seguir «válido» y aun así haber perdido los permisos de la página (pasó el 17/12).
     if page_id:
         try:
@@ -231,7 +250,7 @@ def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool, page_id
                 f"El token de Meta de {nombre} ya no puede publicar en la página ({err}). Vuelve a generarlo en el "
                 f"Explorador de la API Graph con los permisos de páginas e Instagram y guárdalo en `{env}` "
                 f"(README → «Facebook e Instagram»).")
-            return
+            return False
     lim = ahora() + timedelta(days=10)
     exp = d.get("expires_at") or 0
     datos = d.get("data_access_expires_at") or 0
@@ -246,6 +265,7 @@ def revisar_meta(env: str, nombre: str, rep: Reporte, obligatorio: bool, page_id
             f"en `{env}`.")
     else:
         rep.ok.append(f"Token de Meta de {nombre} válido ({'no caduca' if not exp else 'caduca ' + datetime.fromtimestamp(exp, TZ).strftime('%d/%m')}).")
+    return True
 
 
 # ---------------------------------------------------------------- 3 y 6. horarios y cola de guiones
@@ -288,12 +308,20 @@ def revisar_horarios(linea: dict, rep: Reporte, solo_ver: bool) -> None:
         rep.ok.append(f"{linea['nombre']}: los horarios de hoy ya tienen video · {cola} guion(es) en cola.")
     elif cola:
         motivo = f"{linea['nombre']}: faltaba video para {', '.join(local(t) for t in faltan)}"
-        lanzar(linea["flujo"], rep, motivo, solo_ver)
+        fin = limites.hasta(linea["canal"])
+        if fin:   # YouTube alcanzó su límite diario de subidas: relanzar ahora sería producir en vano
+            rep.info.append(f"{motivo}, pero YouTube alcanzó el límite diario de subidas de este canal. No lanzo la "
+                            f"producción hasta las {fin.astimezone(TZ):%H:%M}; el siguiente chequeo la retoma.")
+        else:
+            lanzar(linea["flujo"], rep, motivo, solo_ver)
         urgentes = [t for t in faltan if datetime.strptime(t, ISO).replace(tzinfo=UTC) < now + timedelta(minutes=75)]
         if urgentes:
             rep.alertas.append(f"{linea['nombre']}: el video de las {', '.join(local(t) for t in urgentes)} no está "
-                               "listo y quizá no alcance a salir a su hora (ya lancé la producción; si sale, se "
-                               "programa en el siguiente horario libre).")
+                               "listo y quizá no alcance a salir a su hora ("
+                               + ("YouTube alcanzó el límite diario de subidas del canal; para subirlo, activa las "
+                                  "funciones avanzadas del canal en YouTube Studio o espera a que pase el límite"
+                                  if fin else "ya lancé la producción; si sale, se programa en el siguiente horario libre")
+                               + ").")
     else:
         rep.alertas.append(
             f"{linea['nombre']}: no hay guiones en cola y falta video para {', '.join(local(t) for t in faltan)}. "
@@ -361,7 +389,10 @@ def revisar_youtube(linea: dict, yt, rep: Reporte) -> None:
 
 # ---------------------------------------------------------------- 5. Facebook e Instagram
 
-def revisar_redes(rep: Reporte, solo_ver: bool) -> None:
+def revisar_redes(rep: Reporte, solo_ver: bool, meta_ok: dict[str, bool] | None = None) -> None:
+    """meta_ok dice, por canal, si la llave de Meta puede publicar. Si no puede, ya hay UNA alerta de la llave:
+    aquí no se relanza la copia ni se avisa video por video (el 19 dic eso fueron 64 corridas fallidas y 19 avisos)."""
+    meta_ok = meta_ok or {}
     now = ahora()
     reciente = (now - timedelta(hours=30)).strftime(ISO)
     ya = (now - timedelta(minutes=20)).strftime(ISO)
@@ -378,6 +409,11 @@ def revisar_redes(rep: Reporte, solo_ver: bool) -> None:
         largos = leer_json("data/historial_largos.json", [])
         p1, t1 = huecos(cortos, lambda e: not (e.get("facebook_id") and e.get("instagram_id")))
         p2, t2 = huecos(largos, lambda e: not e.get("facebook_id"))
+        if (p1 or p2) and meta_ok.get("stories") is False:
+            rep.info.append(f"Enty Stories: {len(p1) + len(p2)} video(s) de las últimas 30 h esperan la llave nueva de "
+                            "Meta para copiarse a Facebook/Instagram. Salen solos al guardarla.")
+            p1 = p2 = t1 = t2 = []
+            hay_meta = False
         if p1 or p2:
             lanzar("redes.yml", rep, f"Enty Stories: {len(p1) + len(p2)} video(s) ya salieron en YouTube y faltan en "
                                      "Facebook/Instagram", solo_ver)
@@ -387,7 +423,7 @@ def revisar_redes(rep: Reporte, solo_ver: bool) -> None:
             rep.alertas.append(f"Enty Stories: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de "
                                f"3 h sin poder subirse a {' ni '.join(redes)}. Mira el último «Stories · Copiar a "
                                "Facebook e Instagram» en Actions.")
-        if not (p1 or p2):
+        if hay_meta and not (p1 or p2):
             rep.ok.append("Enty Stories: todo lo que ya salió está en Facebook e Instagram.")
 
     # Sports: los ids se guardan aparte en data/sports/redes.json
@@ -399,6 +435,11 @@ def revisar_redes(rep: Reporte, solo_ver: bool) -> None:
         p1, t1 = huecos(cortos, lambda e: not st.get(e["slug"], {}).get("facebook_id")
                         or (con_ig and not st.get(e["slug"], {}).get("instagram_id")))
         p2, t2 = huecos(largos, lambda e: not st.get(e["slug"], {}).get("facebook_id"))
+        espera_llave = bool(p1 or p2) and meta_ok.get("sports") is False
+        if espera_llave:
+            rep.info.append(f"Enty Sports: {len(p1) + len(p2)} video(s) de las últimas 30 h esperan la llave nueva de "
+                            "Meta para copiarse a Facebook/Instagram. Salen solos al guardarla.")
+            p1 = p2 = t1 = t2 = []
         if p1 or p2:
             lanzar("sports-redes.yml", rep, f"Enty Sports: {len(p1) + len(p2)} video(s) ya salieron en YouTube y "
                                             "faltan en Facebook/Instagram", solo_ver)
@@ -406,7 +447,7 @@ def revisar_redes(rep: Reporte, solo_ver: bool) -> None:
             rep.alertas.append(f"Enty Sports: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de "
                                "3 h sin poder subirse a Facebook/Instagram. Mira el último «Sports · Copiar a "
                                "Facebook e Instagram» en Actions.")
-        if not (p1 or p2):
+        if not (p1 or p2) and not espera_llave:
             rep.ok.append("Enty Sports: todo lo que ya salió está en Facebook.")
 
 
@@ -450,10 +491,12 @@ def main() -> None:
 
     revisar_reloj(rep, a.solo_ver)
     yts = {c: revisar_google(c, rep) for c in ("stories", "sports")}
-    revisar_meta("META_PAGE_TOKEN", "Enty Stories", rep, obligatorio=True,
-                 page_id=os.getenv("META_PAGE_ID") or "1480647461804664")
-    revisar_meta("SPORTS_META_PAGE_TOKEN", "Enty Sports", rep, obligatorio=False,
-                 page_id=os.getenv("SPORTS_META_PAGE_ID") or "1505959255937461")
+    meta_ok = {
+        "stories": revisar_meta("META_PAGE_TOKEN", "Enty Stories", rep, obligatorio=True,
+                                page_id=os.getenv("META_PAGE_ID") or "1480647461804664"),
+        "sports": revisar_meta("SPORTS_META_PAGE_TOKEN", "Enty Sports", rep, obligatorio=False,
+                               page_id=os.getenv("SPORTS_META_PAGE_ID") or "1505959255937461"),
+    }
     for linea in LINEAS:
         try:
             revisar_horarios(linea, rep, a.solo_ver)
@@ -461,7 +504,7 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001 — un error del chequeo no debe tapar lo demás
             rep.info.append(f"{linea['nombre']}: el chequeo tuvo un error ({exc}).")
     try:
-        revisar_redes(rep, a.solo_ver)
+        revisar_redes(rep, a.solo_ver, meta_ok)
     except Exception as exc:  # noqa: BLE001
         rep.info.append(f"Redes: el chequeo tuvo un error ({exc}).")
 

@@ -25,6 +25,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from salud import limites
+
 from . import config, dibujos
 from .cast import DRAW, INK, TALK, sprite
 from .scene import BG_H, GROUND_Y, background_svg
@@ -779,7 +781,8 @@ def main() -> None:
             if prev:
                 return reemplazar(ep, res, hist, prev)
             when = next_slot({h.get("publicar_en") for h in hist})
-            vid = upload(ep, res, when)
+            with limites.vigilar("stories"):   # límite diario de subidas: se anota para no insistir
+                vid = upload(ep, res, when)
             print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when} UTC)")
             hist.append({"date": date.today().isoformat(), "slug": ep["slug"], "title_es": ep["title_es"],
                          "tema": ep.get("tema", ""), "youtube_id": vid, "publicar_en": when,
@@ -798,7 +801,8 @@ def reemplazar(ep: dict, res: dict, hist: list[dict], prev: dict) -> None:
     now = datetime.now(timezone.utc)
     soon = (now + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
     when = prev["publicar_en"] if prev.get("publicar_en", "") > (now + timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M:%SZ") else soon
-    vid = upload(ep, res, when)
+    with limites.vigilar("stories"):
+        vid = upload(ep, res, when)
     old = prev.get("youtube_id")
     if old:
         yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)

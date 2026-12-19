@@ -3,7 +3,9 @@ name: Chequeo de salud de Enty
 # Revisa los dos canales (Stories y Sports): que el reloj siga vivo, que las llaves de YouTube y Meta sirvan,
 # que cada horario de hoy tenga su video, que YouTube los haya aceptado y que lo publicado esté en Facebook e
 # Instagram. Repara solo lo que puede (vuelve a lanzar el flujo que toca) y, si algo necesita a SM, abre el
-# issue "Enty necesita tu ayuda" (GitHub manda correo). Lo lanza el Reloj de Enty; el schedule es de respaldo.
+# issue "Enty necesita tu ayuda" (GitHub manda correo). Lo lanza el Reloj de Enty a las horas de salud/programa.py.
+# El schedule de abajo es el vigilante independiente: es lo único que sigue corriendo si el Reloj se rompe (llega
+# tarde, pero llega), y entonces este chequeo arranca el Reloj y la producción que falte.
 on:
   workflow_dispatch:
     inputs:
@@ -12,9 +14,9 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "50 11 * * *"   # 5:50 am Ciudad de México
-    - cron: "40 16 * * *"   # 10:40 am
-    - cron: "40 1 * * *"    # 7:40 pm
+    - cron: "23 9 * * *"    # 3:23 am Ciudad de México (GitHub lo corre cuando puede: suele llegar horas tarde)
+    - cron: "23 17 * * *"   # 11:23 am
+    - cron: "23 1 * * *"    # 7:23 pm
 
 permissions:
   actions: write

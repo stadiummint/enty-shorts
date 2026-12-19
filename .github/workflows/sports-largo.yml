@@ -1,14 +1,11 @@
 name: Sports · Producir video largo de Enty Sports
 
-# Cada madrugada toma el siguiente guion de largos-sports/ que no se ha producido, graba las voces (español e
-# inglés) en 8 máquinas a la vez, arma el video horizontal y lo deja programado en el canal de Enty Sports
-# a la 1:00 pm (Ciudad de México), con capítulos, miniatura y el audio en inglés para el doblaje.
+# Toma el siguiente guion de largos-sports/ que no se ha producido, graba las voces (español e inglés) en 8
+# máquinas a la vez, arma el video horizontal y lo deja programado en el canal de Enty Sports a la 1:00 pm (Ciudad
+# de México) del siguiente día libre, con capítulos, miniatura y el audio en inglés para el doblaje.
+# Lo lanza el Reloj de Enty una vez al día, a la hora que dice salud/programa.py. No tiene horario propio ni
+# arranca al subir guiones: el 19 dic arrancó 4 veces en un día por esos caminos (ver «Programación» en CALIDAD.md).
 on:
-  schedule:
-    - cron: "40 7 * * *"   # 1:40 am Ciudad de México
-  push:
-    branches: [main]
-    paths: ["largos-sports/**.json"]
   workflow_dispatch:
     inputs:
       rehacer:
@@ -39,7 +36,10 @@ jobs:
       - id: td
         run: echo "tres_d=$SPORTS_3D" >> "$GITHUB_OUTPUT"
       - id: sig
-        run: python -m sports.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
+        run: |
+          # si YouTube ya no deja subir hoy a este canal (límite diario), esta corrida no produce nada
+          if python -m salud.limites --en-pausa sports; then exit 0; fi
+          python -m sports.largo siguiente ${{ inputs.rehacer && format('--slug {0}', inputs.rehacer) || '' }}
       - name: Revisar el guion
         if: steps.sig.outputs.guion != ''
         run: python -m sports.largo validar "${{ steps.sig.outputs.guion }}" || true
@@ -89,6 +89,10 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      # GitHub da 20 máquinas a la vez para todo el repositorio. Con 14 aquí siempre quedan libres para los Shorts,
+      # el chequeo de salud, las miniaturas y la copia a redes (el 19 dic las 40 partes dejaron a un largo de
+      # Stories una hora esperando máquina). El largo tarda como una hora más; sale un día después, no importa.
+      max-parallel: 14
       matrix:
         parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
                 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
@@ -184,7 +188,7 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial Sports: video largo producido" data/sports/historial_largos.json
+          python -m salud.guardar "Historial Sports: video largo producido" data/sports/historial_largos.json data/limites.json
       - name: Guardar el video (para Facebook y para el doblaje)
         if: always()
         env:

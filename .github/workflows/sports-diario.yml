@@ -1,15 +1,11 @@
 name: Sports · Producir Shorts de Enty Sports
 
-# Claude escribe los guiones (guiones-sports/*.json, con sus fuentes) y los sube a main.
-# Este flujo convierte cada guion nuevo en un Short y lo sube programado al canal de Enty Sports.
+# Claude escribe los guiones (guiones-sports/*.json, con sus fuentes) y los sube a main: eso solo llena la cola.
+# Este flujo convierte los guiones en cola en Shorts y los sube programados al canal de Enty Sports, en dos tandas
+# (4 y luego 3). Lo lanza el Reloj de Enty a las horas que dice salud/programa.py. No tiene horario propio ni
+# arranca al subir guiones: así cada día se produce una sola vez (ver «Programación» en CALIDAD.md).
 # Todo lo de Sports está separado de Enty Stories: carpeta sports/, guiones-sports/, data/sports/ y su propio token.
 on:
-  push:
-    branches: [main]
-    paths: ["guiones-sports/**.json"]
-  schedule:
-    - cron: "20 10 * * *"   # 4:20 am Ciudad de México: primera tanda (4 Shorts)
-    - cron: "30 13 * * *"   # 7:30 am: segunda tanda (los 3 que faltan)
   workflow_dispatch:
 
 permissions:
@@ -162,7 +158,7 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial Sports: Shorts producidos" data/sports/historial.json
+          python -m salud.guardar "Historial Sports: Shorts producidos" data/sports/historial.json data/limites.json
       - name: Guardar los videos (para Facebook e Instagram)
         if: always()
         env:

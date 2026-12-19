@@ -60,9 +60,12 @@ def upload_youtube(g: dict, video: Path, publish_at: str | None = None) -> str:
         body["status"]["publishAt"] = publish_at
     req = yt.videos().insert(part="snippet,status,localizations", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
+    from salud import limites
+
     resp = None
-    while resp is None:
-        _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
+    with limites.vigilar("sports"):   # si es el límite diario del canal, se anota para no insistir
+        while resp is None:
+            _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     return f"https://studio.youtube.com/video/{resp['id']}/edit"
 
 

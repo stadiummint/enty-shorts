@@ -6,6 +6,7 @@ from datetime import date
 
 from . import config
 from .guion import load_history
+from salud import limites
 from salud.refrescar import al_dia
 
 
@@ -16,6 +17,9 @@ def _ya_subido(path) -> bool:
 
 def main() -> None:
     al_dia(config.HISTORY_FILE)  # otra corrida pudo subir videos mientras esta esperaba en la cola
+    if limites.en_pausa("sports", fresco=True):
+        print(limites.texto_pausa("sports"))
+        return
     hist = load_history()
     done = {h["slug"] for h in hist}
     today = date.today().isoformat()
@@ -38,8 +42,13 @@ def main() -> None:
             if subprocess.run([sys.executable, "-m", "sports", "--guion", str(path)], cwd=config.ROOT).returncode == 0:
                 ok += 1
                 break
+            if limites.en_pausa("sports"):   # YouTube ya no deja subir hoy: producir el siguiente sería en vano
+                break
         else:
             failed += 1
+        if limites.en_pausa("sports"):
+            print(f"\n{limites.texto_pausa('sports')} Se subieron {ok}; los demás salen en la siguiente corrida.")
+            return
     if failed:
         sys.exit(f"{failed} guion(es) fallaron; se subieron {ok}")
 

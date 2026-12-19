@@ -1,20 +1,22 @@
-name: Stories · Reloj de Enty
+name: Reloj de Enty (Stories y Sports)
 
-# El reloj interno de GitHub ("schedule") a veces no lanza las corridas a su hora, o no las lanza.
-# Este flujo hace de reloj para los dos canales: espera hasta el siguiente horario, lanza los flujos que tocan y se
-# vuelve a lanzar a sí mismo. Horarios (Ciudad de México):
-#   Stories: 1:00 video largo · 2:10 compilación · 3:05 Shorts · 7:01, 9:01, 11:01, 13:02, 15:01, 17:01, 18:02, 19:01, 21:01, 23:30 redes
-#   Sports:  1:40 video largo · 4:20 y 7:30 Shorts · 7:01, 9:01, 11:01, 13:02, 15:01, 17:01, 19:01, 21:01 redes
-#   Chequeo de salud: 5:35, 8:45, 10:20, 14:20, 19:20, 23:45
+# El ÚNICO arrancador de los dos canales. Espera hasta el siguiente horario, lanza los flujos que tocan y se vuelve
+# a lanzar a sí mismo. Los horarios NO están aquí: están en salud/programa.py (`python -m salud.programa --tabla`
+# los imprime). Ningún otro flujo de producción tiene horario propio ni arranca al subir guiones, porque el horario
+# propio de GitHub llega horas tarde y duplicaba lo que este reloj ya había lanzado (19 dic 2026).
 # Si la cadena se rompe, la vuelve a arrancar el respaldo de cada hora (schedule) o el chequeo de salud.
 # Para arrancarlo a mano: Actions → Reloj de Enty → Run workflow.
 on:
   workflow_dispatch:
+    inputs:
+      desde:
+        description: "Uso interno: marca del último horario ya lanzado (déjalo vacío al arrancarlo a mano)"
+        required: false
   schedule:
     - cron: "17 * * * *"   # respaldo: si la cadena se detuvo, esta corrida la retoma
   push:
     branches: [main]
-    paths: [".github/workflows/reloj.yml"]
+    paths: [".github/workflows/reloj.yml", "salud/programa.py"]
 
 permissions:
   actions: write
@@ -29,53 +31,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true   # si falla, el paso siguiente cae al plan de emergencia (no se detiene el reloj)
+        with:
+          sparse-checkout: salud
       - name: Esperar al siguiente horario
         id: espera
+        env:
+          DESDE: ${{ inputs.desde }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          from datetime import datetime, timedelta
-          from zoneinfo import ZoneInfo
-          tz = ZoneInfo("America/Mexico_City")
-          now = datetime.now(tz)
-          plan = {
-              "01:00": ["largo-diario.yml"],
-              "01:40": ["sports-largo.yml"],
-              "02:10": ["compilacion.yml"],
-              "03:05": ["short-diario.yml"],
-              "04:20": ["sports-diario.yml"],
-              "05:35": ["salud.yml"],
-              "07:01": ["redes.yml", "sports-redes.yml"],
-              "07:30": ["sports-diario.yml"],
-              "08:45": ["salud.yml"],
-              "09:01": ["redes.yml", "sports-redes.yml"],
-              "10:20": ["salud.yml"],
-              "11:01": ["redes.yml", "sports-redes.yml"],
-              "13:02": ["redes.yml", "sports-redes.yml"],
-              "14:20": ["salud.yml"],
-              "15:01": ["redes.yml", "sports-redes.yml"],
-              "17:01": ["redes.yml", "sports-redes.yml"],
-              "18:02": ["redes.yml"],
-              "19:01": ["redes.yml", "sports-redes.yml"],
-              "19:20": ["salud.yml"],
-              "21:01": ["redes.yml", "sports-redes.yml"],
-              "23:30": ["redes.yml", "sports-redes.yml"],
-              "23:45": ["salud.yml"],
-          }
-          best = None
-          for d in (0, 1):
-              for hhmm, flujos in plan.items():
-                  h, m = map(int, hhmm.split(":"))
-                  t = (now + timedelta(days=d)).replace(hour=h, minute=m, second=0, microsecond=0)
-                  if t > now + timedelta(seconds=30) and (best is None or t < best[0]):
-                      best = (t, flujos)
-          secs = int((best[0] - now).total_seconds())
-          limit = 5 * 3600 + 40 * 60  # una corrida dura máx. 6 h: si falta más, solo me relanzo
-          if secs > limit:
-              print(f"segundos={limit}\nflujos=")
-          else:
-              print(f"segundos={secs}\nflujos={' '.join(best[1])}")
-          PY
-          cat "$GITHUB_OUTPUT"
+          # Si la programación no se puede leer (no debería: cada pull request la comprueba), no se queda todo
+          # parado: en 30 minutos lanza el chequeo de salud, que repara lo que falte y avisa a SM.
+          python3 -m salud.programa --siguiente --desde "$DESDE" > plan.txt || printf 'segundos=1800\nflujos=salud.yml\nhora=emergencia\nmarca=\n' > plan.txt
+          cat plan.txt
+          cat plan.txt >> "$GITHUB_OUTPUT"
       - name: Dormir
         run: sleep ${{ steps.espera.outputs.segundos }}
       - name: Lanzar los flujos que tocan
@@ -93,10 +62,12 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          # La marca del horario recién lanzado: con ella la siguiente corrida no pierde un horario si tarda en arrancar.
+          MARCA: ${{ steps.espera.outputs.marca }}
         run: |
           sleep 5
           for i in 1 2 3 4 5; do
-            gh workflow run reloj.yml -R "${{ github.repository }}" --ref main && exit 0
+            gh workflow run reloj.yml -R "${{ github.repository }}" --ref main ${MARCA:+-f desde="$MARCA"} && exit 0
             echo "No me pude relanzar (intento $i); reintento"; sleep $((i * 15))
           done
           echo "No me pude relanzar: el respaldo de cada hora me vuelve a arrancar."

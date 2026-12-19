@@ -136,6 +136,11 @@ def main() -> None:
         exp = dbg.get("expires_at")
         print(f"Token OK para la página «{info.get('name')}». Caduca: {'nunca' if exp == 0 else exp}")
         return
+    if not a.slug:
+        motivo = R.bloqueo()
+        if motivo:
+            print(R.AVISO_BLOQUEO.format(canal="Enty Sports", motivo=motivo))
+            return
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     failed = largos(a.slug, now) + shorts(a.slug, now)
     if failed:

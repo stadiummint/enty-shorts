@@ -1,0 +1,306 @@
+"""Pruebas de la programación: el Reloj, el límite de subidas de YouTube y el silencio cuando Meta no deja publicar.
+
+  python -m unittest discover -s tests -v
+
+No tocan la red ni GitHub: todo lo de fuera se sustituye. Corren en cada pull request que toque la programación
+(.github/workflows/programacion-calidad.yml), junto con `python -m salud.programa --comprobar`.
+"""
+import io
+import json
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+from salud import chequeo, limites, programa
+
+TZ = programa.TZ
+UTC = timezone.utc
+
+
+def cadena(inicio: datetime, horas: float, retrasos: list[int], con_marca: bool = True) -> list[tuple[str, tuple]]:
+    """Simula el Reloj: cada corrida espera, lanza y arranca la siguiente `retraso` segundos después."""
+    now, fin, marca, lanzados, i = inicio, inicio + timedelta(hours=horas), None, [], 0
+    while True:
+        secs, flujos, hora, m = programa.siguiente(now, desde=marca if con_marca else None)
+        now += timedelta(seconds=secs)
+        if now >= fin:
+            return lanzados
+        if flujos:
+            lanzados.append((hora, tuple(flujos)))
+        marca = datetime.fromtimestamp(m, TZ) if m else None
+        now += timedelta(seconds=retrasos[i % len(retrasos)])
+        i += 1
+
+
+class Programa(unittest.TestCase):
+    def test_las_reglas_se_cumplen(self):
+        self.assertEqual(programa.errores(), [])
+
+    def test_un_dia_completo_lanza_cada_horario_una_sola_vez(self):
+        esperado = [(h, tuple(f)) for h, f in programa.plan().items()]
+        inicio = datetime(2026, 12, 20, 0, 0, 10, tzinfo=TZ)
+        self.assertEqual(cadena(inicio, 24, [20]), esperado)
+
+    def test_sin_marca_tambien_lanza_cada_horario_una_sola_vez(self):
+        # arranque a mano, respaldo de cada hora o chequeo de salud: no hay marca del horario anterior
+        esperado = [(h, tuple(f)) for h, f in programa.plan().items()]
+        inicio = datetime(2026, 12, 20, 0, 0, 10, tzinfo=TZ)
+        self.assertEqual(cadena(inicio, 24, [20], con_marca=False), esperado)
+
+    def test_si_la_corrida_nueva_tarda_no_se_pierde_ningun_horario(self):
+        # la corrida siguiente consigue máquina hasta 15 minutos tarde: los horarios que pasaron se lanzan al arrancar
+        esperado = [(h, tuple(f)) for h, f in programa.plan().items()]
+        inicio = datetime(2026, 12, 20, 0, 0, 10, tzinfo=TZ)
+        self.assertEqual(cadena(inicio, 24, [20, 290, 600, 45, 900, 5, 330]), esperado)
+
+    def test_un_horario_recien_lanzado_no_se_repite(self):
+        justo_despues = datetime(2026, 12, 20, 1, 0, 3, tzinfo=TZ)
+        marca = datetime(2026, 12, 20, 1, 0, tzinfo=TZ)
+        for desde in (None, marca):
+            secs, flujos, hora, _ = programa.siguiente(justo_despues, desde=desde)
+            self.assertEqual((hora, flujos), ("01:10", ["sports-diario.yml"]))
+            self.assertEqual(secs, 9 * 60 + 57)
+
+    def test_lo_muy_atrasado_no_se_lanza_tarde(self):
+        # el Reloj estuvo parado 3 horas: lo viejo lo repara el chequeo de salud, no se lanza todo de golpe
+        now = datetime(2026, 12, 20, 4, 0, 30, tzinfo=TZ)
+        secs, flujos, hora, _ = programa.siguiente(now, desde=datetime(2026, 12, 20, 1, 0, tzinfo=TZ))
+        self.assertEqual(hora, "04:50")
+        self.assertGreater(secs, 0)
+
+    def test_si_falta_mucho_solo_se_relanza(self):
+        with mock.patch.object(programa, "plan", return_value={"01:00": ["short-diario.yml"]}):
+            secs, flujos, hora, marca = programa.siguiente(datetime(2026, 12, 20, 2, 0, tzinfo=TZ))
+        self.assertEqual((secs, flujos, hora, marca), (5 * 3600 + 40 * 60, [], "", 0))
+
+    def test_cada_produccion_se_lanza_una_vez_al_dia(self):
+        veces: dict[str, int] = {}
+        for flujos in programa.plan().values():
+            for f in flujos:
+                veces[f] = veces.get(f, 0) + 1
+        self.assertEqual(veces["short-diario.yml"], 1)
+        self.assertEqual(veces["largo-diario.yml"], 1)
+        self.assertEqual(veces["sports-largo.yml"], 1)
+        self.assertEqual(veces["compilacion.yml"], 1)
+        self.assertEqual(veces["sports-diario.yml"], 2)   # dos tandas: 4 y 3 Shorts
+
+    def test_se_produce_antes_de_publicar_y_despues_del_cierre_de_fusiones(self):
+        horas = [h for h, *_ in programa.PRODUCCION]
+        self.assertGreater(min(horas), programa.CIERRE_DE_FUSIONES)
+        self.assertLess(max(horas), programa.LISTO_DESDE)
+        self.assertLess(programa.LISTO_DESDE, programa.HORAS_SHORTS[0])
+
+    def test_cada_video_de_sports_tiene_dos_intentos_de_miniatura_antes_de_salir(self):
+        p = programa.plan()
+        for h in programa.HORAS_SHORTS + [programa.HORA_LARGO]:
+            for antes in programa.MINIATURA_ANTES_MIN:
+                self.assertIn("sports-miniaturas.yml", p[programa._mas(h, -antes)])
+
+    def test_disparadores(self):
+        texto = "name: x\n# on: no\non:\n  workflow_dispatch:\n    inputs:\n      a:\n  schedule:\n    - cron: '1 * * * *'\njobs:\n  push:\n"
+        self.assertEqual(programa.disparadores(texto), {"workflow_dispatch", "schedule"})
+
+    def test_la_regla_detecta_un_horario_propio_y_un_arranque_por_push(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in programa.FLUJOS.glob("*.yml"):
+                (Path(d) / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+            malo = Path(d) / "sports-largo.yml"
+            malo.write_text(malo.read_text(encoding="utf-8").replace(
+                "on:\n  workflow_dispatch:", "on:\n  schedule:\n    - cron: '40 7 * * *'\n  push:\n    paths: ['largos-sports/**']\n  workflow_dispatch:", 1),
+                encoding="utf-8")
+            with mock.patch.object(programa, "FLUJOS", Path(d)):
+                err = "\n".join(programa.errores())
+        self.assertIn("«sports-largo.yml» tiene horario propio", err)
+        self.assertIn("«sports-largo.yml» arranca con un push", err)
+
+    def test_la_tabla_trae_todos_los_flujos(self):
+        t = programa.tabla()
+        for nombre in ("Shorts de Stories", "Largo de Sports", "Chequeo de salud", "Miniatura de Sports", "Análisis de redes"):
+            self.assertIn(nombre, t)
+
+
+class Limites(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        p = mock.patch.object(limites, "ARCHIVO", Path(self.dir.name) / "limites.json")
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_reconoce_el_error_de_youtube(self):
+        self.assertTrue(limites.es_limite_subidas(
+            '<HttpError 400 "The user has exceeded the number of videos they may upload." reason: uploadLimitExceeded>'))
+        self.assertFalse(limites.es_limite_subidas("HttpError 403 quotaExceeded"))
+        self.assertFalse(limites.es_limite_subidas(RuntimeError("timeout")))
+
+    def test_vigilar_anota_el_limite_y_deja_pasar_el_error(self):
+        with redirect_stdout(io.StringIO()), self.assertRaises(RuntimeError):
+            with limites.vigilar("sports"):
+                raise RuntimeError("uploadLimitExceeded")
+        self.assertTrue(limites.en_pausa("sports"))
+        self.assertFalse(limites.en_pausa("stories"))   # cada canal tiene su propio límite
+
+    def test_vigilar_no_anota_otros_errores(self):
+        with self.assertRaises(ValueError):
+            with limites.vigilar("sports"):
+                raise ValueError("otra cosa")
+        self.assertFalse(limites.en_pausa("sports"))
+
+    def test_la_pausa_dura_tres_horas(self):
+        now = datetime.now(UTC)
+        with redirect_stdout(io.StringIO()):
+            limites.anotar("stories", now - timedelta(hours=2, minutes=50))
+        self.assertTrue(limites.en_pausa("stories"))
+        self.assertIn("límite diario", limites.texto_pausa("stories"))
+        with redirect_stdout(io.StringIO()):
+            limites.anotar("stories", now - timedelta(hours=3, minutes=1))
+        self.assertFalse(limites.en_pausa("stories"))
+        self.assertEqual(limites.texto_pausa("stories"), "")
+
+    def test_un_archivo_roto_no_detiene_nada(self):
+        limites.ARCHIVO.write_text("{esto no es json", encoding="utf-8")
+        self.assertFalse(limites.en_pausa("sports"))
+
+
+class Pendientes(unittest.TestCase):
+    """En pausa por el límite de YouTube no se produce nada (antes se producía y fallaba video por video)."""
+
+    def _en_pausa(self, modulo, canal):
+        hasta = datetime.now(UTC) + timedelta(hours=2)
+        with mock.patch.object(modulo, "al_dia"), mock.patch.object(limites, "hasta", return_value=hasta), \
+                mock.patch.object(modulo.subprocess, "run") as run, redirect_stdout(io.StringIO()) as out:
+            modulo.main()
+        run.assert_not_called()
+        self.assertIn("límite diario", out.getvalue())
+        self.assertIn(canal, out.getvalue())
+
+    def test_stories(self):
+        from enty import pendientes
+        self._en_pausa(pendientes, "stories")
+
+    def test_sports(self):
+        from sports import pendientes
+        self._en_pausa(pendientes, "sports")
+
+    def test_sports_no_graba_voces(self):
+        from sports import preparar
+        with mock.patch.object(limites, "hasta", return_value=datetime.now(UTC) + timedelta(hours=2)), \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(preparar.elegidos(), [])
+
+
+class Redes(unittest.TestCase):
+    """Si la llave de Meta no puede publicar, la copia a redes termina bien y sin intentar nada."""
+
+    def test_stories(self):
+        from enty import redes
+        with mock.patch.object(redes, "_token", side_effect=RuntimeError("[] Meta respondió 400: sin permiso")), \
+                mock.patch.object(redes, "largos") as largos, mock.patch.object(redes, "download_video") as bajar, \
+                mock.patch("sys.argv", ["enty.redes"]), redirect_stdout(io.StringIO()) as out:
+            redes.main()   # no lanza SystemExit: la corrida queda en verde
+        largos.assert_not_called()
+        bajar.assert_not_called()
+        self.assertEqual(out.getvalue().count("\n"), 1)
+        self.assertIn("no puede publicar", out.getvalue())
+
+    def test_sports(self):
+        from enty import redes as R
+        from sports import redes
+        with mock.patch.object(redes, "_setup", return_value=True), \
+                mock.patch.object(R, "_token", side_effect=RuntimeError("sin permiso")), \
+                mock.patch.object(redes, "largos") as largos, mock.patch.object(redes, "shorts") as shorts, \
+                mock.patch("sys.argv", ["sports.redes"]), redirect_stdout(io.StringIO()) as out:
+            redes.main()
+        largos.assert_not_called()
+        shorts.assert_not_called()
+        self.assertIn("Enty Sports no puede publicar", out.getvalue())
+
+    def test_con_llave_buena_si_publica(self):
+        from enty import redes as R
+        from sports import redes
+        with mock.patch.object(redes, "_setup", return_value=True), mock.patch.object(R, "_token", return_value="x"), \
+                mock.patch.object(redes, "largos", return_value=0) as largos, \
+                mock.patch.object(redes, "shorts", return_value=0) as shorts, mock.patch("sys.argv", ["sports.redes"]):
+            redes.main()
+        largos.assert_called_once()
+        shorts.assert_called_once()
+
+    def test_falta_la_llave(self):
+        from enty import redes
+        with mock.patch.dict(os.environ, {"META_PAGE_TOKEN": ""}), mock.patch.object(redes, "_PAGE_TOKEN", None):
+            self.assertIn("META_PAGE_TOKEN", redes.bloqueo())
+
+
+class Chequeo(unittest.TestCase):
+    AHORA = datetime(2026, 12, 20, 16, 0, tzinfo=UTC)   # 10:00 AM de Ciudad de México
+
+    def _hist(self, horas_atras: float, **extra) -> dict:
+        t = (self.AHORA - timedelta(hours=horas_atras)).strftime(chequeo.ISO)
+        return {"slug": f"v{horas_atras}", "title_es": "Video", "youtube_id": "y", "publicar_en": t, **extra}
+
+    def _redes(self, meta_ok):
+        datos = {"data/historial.json": [self._hist(5), self._hist(1)], "data/historial_largos.json": [],
+                 "data/sports/historial.json": [self._hist(5), self._hist(4)], "data/sports/historial_largos.json": [],
+                 "data/sports/redes.json": {}}
+        rep = chequeo.Reporte()
+        env = {"META_PAGE_TOKEN": "x", "SPORTS_META_PAGE_TOKEN": "x"}
+        with mock.patch.object(chequeo, "ahora", return_value=self.AHORA), mock.patch.dict(os.environ, env), \
+                mock.patch.object(chequeo, "leer_json", side_effect=lambda rel, d: datos.get(rel, d)), \
+                mock.patch.object(chequeo, "lanzar") as lanzar:
+            chequeo.revisar_redes(rep, False, meta_ok)
+        return rep, lanzar
+
+    def test_llave_de_meta_bloqueada_un_aviso_por_canal_y_sin_relanzar(self):
+        rep, lanzar = self._redes({"stories": False, "sports": False})
+        lanzar.assert_not_called()
+        self.assertEqual(rep.alertas, [])          # la alerta de la llave la pone revisar_meta, una sola vez
+        self.assertEqual(len(rep.info), 2)
+        self.assertTrue(all("esperan la llave nueva" in x for x in rep.info))
+
+    def test_llave_de_meta_buena_relanza_y_avisa_lo_atrasado(self):
+        rep, lanzar = self._redes({"stories": True, "sports": True})
+        self.assertEqual([c.args[0] for c in lanzar.call_args_list], ["redes.yml", "sports-redes.yml"])
+        self.assertEqual(len(rep.alertas), 3)      # los tres videos con más de 3 h de atraso
+
+    def _horarios(self, pausa):
+        linea = chequeo.LINEAS[2]                  # Shorts de Sports
+        rep = chequeo.Reporte()
+        with mock.patch.object(chequeo, "ahora", return_value=self.AHORA), \
+                mock.patch.object(chequeo, "leer_json", return_value=[]), \
+                mock.patch.object(chequeo, "pendientes", return_value=9), \
+                mock.patch.object(limites, "hasta", return_value=pausa), \
+                mock.patch.object(chequeo, "lanzar") as lanzar:
+            chequeo.revisar_horarios(linea, rep, False)
+        return rep, lanzar
+
+    def test_en_pausa_por_el_limite_de_youtube_no_relanza_la_produccion(self):
+        rep, lanzar = self._horarios(self.AHORA + timedelta(hours=2))
+        lanzar.assert_not_called()
+        self.assertTrue(any("límite diario de subidas" in x for x in rep.info))
+        self.assertTrue(any("funciones avanzadas" in x for x in rep.alertas))   # el de las 11 ya no alcanza
+
+    def test_sin_pausa_relanza_la_produccion_que_falta(self):
+        rep, lanzar = self._horarios(None)
+        lanzar.assert_called_once()
+        self.assertEqual(lanzar.call_args.args[0], "sports-diario.yml")
+
+    def test_las_lineas_usan_las_horas_de_la_programacion(self):
+        for linea in chequeo.LINEAS:
+            self.assertEqual(linea["listo_desde"], programa.LISTO_DESDE)
+            self.assertIn(linea["horas"], (programa.HORAS_SHORTS, [programa.HORA_LARGO]))
+            self.assertIn(linea["tarea"], ("Guiones de Enty Stories", "Guiones de Enty Sports"))
+
+    def test_si_la_programacion_no_se_puede_leer_avisa(self):
+        rep = chequeo.Reporte()
+        with mock.patch.object(chequeo, "flujo_activo", return_value=True), \
+                mock.patch.object(programa, "siguiente", side_effect=ValueError("hora mal escrita")):
+            chequeo.revisar_reloj(rep, True)
+        self.assertTrue(any("salud/programa.py" in x for x in rep.alertas))
+
+
+if __name__ == "__main__":
+    unittest.main()

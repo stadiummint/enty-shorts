@@ -6,6 +6,10 @@ apareciendo mientras habla. También puede haber partes de **cuento** con los am
 
 Quién lo ve: niños de **2 a 6 años**, muchas veces con mamá o papá al lado.
 
+**Cuánto escribir.** Los escribe la tarea programada «Guiones de Enty Stories», junto con los cuentos
+([GUIONISTA.md](GUIONISTA.md)). El canal mantiene un colchón de **30 largos en cola** (`python -m enty.indice largos`
+dice cuántos hay): si ya hay 30, hoy no se escribe; si no, **hasta 2 al día**. La calidad manda sobre la cantidad.
+
 ## Antes de escribir y al terminar
 
 No leas conversaciones anteriores del proyecto: todo lo que hace falta está en este repositorio y en los documentos. Con el conector Claude Docs lee solo estas secciones, con búsqueda o por sección, nunca el documento entero:
@@ -126,5 +130,6 @@ python -m enty.largo validar largos/NNN-slug.json      # tiene que decir ✓
 python -m enty.largo muestra largos/NNN-slug.json      # opcional: hoja con cuadros de muestra
 ```
 
-Al hacer push a `main`, GitHub Actions graba las voces, arma el video y lo programa para el siguiente
-horario libre de la 1:00 pm. A esa misma hora se copia a Facebook.
+Haz commit solo con los guiones nuevos y push directo a `main`. Subirlos solo llena la cola: el Reloj de Enty lanza
+la producción en la madrugada, que graba las voces, arma el video y lo programa para el siguiente día libre a la
+1:00 pm. A esa misma hora se copia a Facebook.

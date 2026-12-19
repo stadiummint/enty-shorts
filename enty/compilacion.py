@@ -16,6 +16,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from salud import limites
+
 from . import config
 from .largo import H, W, _actor, _bg, _fit_text, _paste_center, _wrap, text_img
 
@@ -172,6 +174,9 @@ def main() -> None:
     a = ap.parse_args()
     hist = _load(HIST)
     hoy = date.today().isoformat()
+    if limites.en_pausa("stories", fresco=True):
+        print(limites.texto_pausa("stories"))
+        return
     if any(h.get("compilacion") and h.get("date") == hoy for h in hist):
         print("La compilación de hoy ya está hecha.")
         return
@@ -199,7 +204,8 @@ def main() -> None:
             "¡Suscríbete para un cuento nuevo cada día!\n\n#CuentosInfantiles #CuentosParaDormir #CuentosParaNiños #Enty")
     if a.publicar and os.getenv("GOOGLE_REFRESH_TOKEN"):
         when = _slot({h.get("publicar_en") for h in hist})
-        vid = subir(title, desc, res, when)
+        with limites.vigilar("stories"):   # límite diario de subidas: se anota para no insistir
+            vid = subir(title, desc, res, when)
         print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when})")
         hist.append({"date": hoy, "slug": slug, "title_es": title, "youtube_id": vid, "publicar_en": when,
                      "segundos": res["seconds"], "description_es": desc.split("\n\n")[0], "compilacion": True})

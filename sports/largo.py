@@ -23,6 +23,8 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw
 
+from salud import limites
+
 from . import config as C
 from . import graficos as G
 from . import musica
@@ -650,7 +652,8 @@ def main() -> None:
                 print("   Ya estaba subido; no lo vuelvo a subir (usa --rehacer para reemplazarlo).")
                 return
             when = next_slot({h.get("publicar_en") for h in hist})
-            vid = upload(ep, res, when)
+            with limites.vigilar("sports"):   # límite diario de subidas: se anota para no insistir
+                vid = upload(ep, res, when)
             print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when} UTC)")
             hist.append({"date": date.today().isoformat(), "slug": ep["slug"], "title_es": ep["title_es"],
                          "youtube_id": vid, "publicar_en": when, "segundos": res["seconds"],
@@ -672,7 +675,8 @@ def reemplazar(ep: dict, res: dict, hist: list[dict], prev: dict) -> None:
     soon = (now + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
     limite = (now + timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
     when = prev["publicar_en"] if prev.get("publicar_en", "") > limite else soon
-    vid = upload(ep, res, when)
+    with limites.vigilar("sports"):
+        vid = upload(ep, res, when)
     old = prev.get("youtube_id")
     if old:
         yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
