@@ -48,7 +48,16 @@ jobs:
           SLUG: ${{ inputs.slug }}
           VERIFICAR: ${{ inputs.verificar && '1' || '' }}
         run: python -m sports.redes ${SLUG:+--slug "$SLUG"} ${VERIFICAR:+--verificar}
+      - name: Meter los videos publicados en sus listas de YouTube
+        if: always() && !inputs.verificar
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
+          SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+        run: python -m sports.listas || echo "No se pudieron actualizar las listas (se reintenta en la siguiente corrida)"
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial Sports: publicados en Facebook e Instagram" data/sports/redes.json
+          python -m salud.guardar "Historial Sports: publicados en Facebook e Instagram" data/sports/redes.json data/sports/listas.json
