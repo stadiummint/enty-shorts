@@ -6,6 +6,11 @@ from pathlib import Path
 from . import config
 from .voice import duration
 
+# Marca de agua de los Shorts: arriba a la izquierda, en el cielo. Abajo a la derecha quedaba a la altura de los
+# pies y tapaba a Tito casi en cada cuento (revisión del 18 dic), además de quedar bajo los botones de YouTube.
+MARCA_ANCHO = 0.16      # fracción del ancho del video
+MARCA_X, MARCA_Y = 40, 170
+
 
 def _run(args: list[str]) -> None:
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args], check=True)
@@ -156,9 +161,9 @@ def _finish(silent: Path, voices: dict[str, list[Path]], durs: list[float], tota
 
     final_dir.mkdir(parents=True, exist_ok=True)
     video = final_dir / f"{slug}.mp4"
-    wm_w = int(config.WIDTH * 0.16)
+    wm_w = int(config.WIDTH * MARCA_ANCHO)
     fc = (f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.55[wm];"
-          f"[0:v][wm]overlay=W-w-40:H-h-260[v]")
+          f"[0:v][wm]overlay={MARCA_X}:{MARCA_Y}[v]")
     _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]),
           "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(config.FPS),

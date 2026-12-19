@@ -28,7 +28,15 @@
         "unidad": "s",
         "objeto": "cronometro"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "cifra": {
+          "valor": "9.58",
+          "etiqueta": "SEGUNDOS"
+        }
+      }
     },
     {
       "narration_es": "Lo logró Usain Bolt, de Jamaica, en Berlín, en dos mil nueve.",
@@ -38,7 +46,15 @@
         "valor": "JAM",
         "contar": false
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "cifra": {
+          "valor": "2009",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Un año antes, en Pekín, ya había puesto el récord en nueve segundos sesenta y nueve.",
@@ -58,7 +74,19 @@
         "unidad": "s",
         "gana": "menor"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "valor": "9.69"
+          },
+          {
+            "valor": "9.58"
+          }
+        ],
+        "unidad": "SEGUNDOS"
+      }
     },
     {
       "narration_es": "En lo más rápido de la carrera iba a unos cuarenta y tres kilómetros por hora.",
@@ -68,7 +96,16 @@
         "valor": "43",
         "unidad": "km/h"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "cifra": {
+          "valor": "43",
+          "etiqueta": "KM POR HORA",
+          "etiqueta_en": "KM PER HOUR"
+        }
+      }
     },
     {
       "narration_es": "Y le ganó al segundo lugar por más de un metro.",
@@ -77,7 +114,11 @@
         "tipo": "icono",
         "objeto": "medalla"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla"
+      }
     },
     {
       "narration_es": "¿Cuánto tardas tú en correr cien metros? Cuéntame en los comentarios.",
@@ -85,7 +126,12 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar",
+        "grupo": 3
+      }
     }
   ]
 }

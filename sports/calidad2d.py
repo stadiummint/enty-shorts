@@ -63,6 +63,13 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     for etq in [str((plan.get("cifra") or {}).get(k, "")) for k in ("valor", "etiqueta")]:
         if re.fullmatch(r"[A-Z]{2,4}", etq) and etq not in PALABRAS:
             err("SIGLA_SUELTA", f"«{etq}» en la cifra: usa la bandera o la palabra completa", 0)
+    dep = plan.get("_deporte", "")
+    obj = str(plan.get("objeto", ""))
+    estadio_ajeno = plan.get("lugar") == "estadio" and dep not in ("futbol", "americano")   # americano usa la cancha
+    if dep and dep != "futbol" and (estadio_ajeno or obj in ("balon", "balon_clasico", "futbol")):
+        err("OTRO_DEPORTE", f"{dep} dibujado con {'el estadio' if plan.get('lugar') == 'estadio' else 'el balón'} de fútbol", 0)
+    if dep in ("atletismo", "natacion", "ciclismo") and (obj.startswith("balon") or obj.startswith("pelota")):
+        err("OTRO_DEPORTE", f"{dep} con {obj}: aquí va medalla o el objeto del deporte", 0)
     habla = max(0.5, dur - config.SCENE_PAD_S)
     momentos = sorted({min(dur - 0.05, x) for x in (1.0, dur * 0.35, dur * 0.6, dur * 0.85, habla - 0.1)})
     for t in momentos:
@@ -77,6 +84,11 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
             cajas, ilustrado.CAJAS = ilustrado.CAJAS, None
         if max(ImageStat.Stat(img.convert("L")).stddev) < 6:
             err("ESCENA_VACIA", "el cuadro es casi de un solo color", t)
+        caras = [c for c in cajas if c[4] == "cabeza"]
+        cajas = [c for c in cajas if c[4] != "cabeza"]
+        for c in cajas:
+            if c[4] in ("cifra", "etiqueta", "titulo") and any(_choca(c, k) > 0.05 for k in caras):
+                err("TEXTO_TAPA_CARA", f"{c[4]} «{c[5]}» encima de la cara de un personaje", t)
         for c in cajas:
             x0, y0, x1, y1, tipo, txt = c
             if x0 < ORILLA or x1 > W - ORILLA or y0 < 0 or y1 > H:
@@ -104,7 +116,7 @@ def _escenas_guion(ruta: Path) -> list[tuple]:
         for idioma in ("es", "en"):
             frase = sc.get(f"narration_{idioma}", "")
             dur = max(2.5, len(frase.split()) * 0.36 + config.SCENE_PAD_S)
-            out.append((f"{g['slug']}#{i}", ilustrado._plan(sc, i, dep), frase, dur, i, idioma))
+            out.append((f"{g['slug']}#{i}", {**ilustrado._plan(sc, i, dep), "_deporte": dep}, frase, dur, i, idioma))
     return out
 
 
@@ -113,7 +125,8 @@ def _matriz() -> list[tuple]:
     for d in DEPORTES:
         for k, v in enumerate(TIPOS):
             for idioma in ("es", "en"):
-                out.append((f"{d}/{v['tipo']}{k}", ilustrado._plan({"visual": v}, k, d), FRASE, 5.0, k, idioma))
+                out.append((f"{d}/{v['tipo']}{k}", {**ilustrado._plan({"visual": v}, k, d), "_deporte": d}, FRASE, 5.0, k,
+                            idioma))
     return out
 
 

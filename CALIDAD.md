@@ -1,4 +1,4 @@
-# Catálogo de errores de Enty Sports
+# Catálogo de errores de Enty Sports y Enty Stories
 
 Cada error que SM (o la revisión diaria) ve en un video entra aquí con una regla que lo mide sola. La regla se
 revisa en cada pull request (`.github/workflows/sports-calidad.yml`) sobre los 11 deportes × 7 tipos de escena y
@@ -52,6 +52,25 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `SIGLA_SUELTA` | la cifra es una sigla de 2 a 4 letras (MEX, NBA) en vez de bandera o palabra | regla de SM (no siglas sueltas) | código de país → escena `bandera`; si no, palabra completa |
 | `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
 | `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
+| `OTRO_DEPORTE` | un deporte que no es fútbol dibujado con el estadio o el balón de fútbol; balón o pelota en atletismo, natación o ciclismo | revisión del 18 dic: 49 escenas de la cola (voleibol, tenis, americano, básquet) salían con balón de fútbol y todos los cierres en el estadio de fútbol | `_plan` usa el lugar y el objeto de cada deporte, también en el cierre; balones nuevos de voleibol, básquet y americano; el estadio dibuja el objeto del plan |
+| `TEXTO_TAPA_CARA` | número, etiqueta o título encima de la cara de un personaje (más de 5% de la cabeza) | revisión del 18 dic: «1966 AÑO», «3 KILOS» y «1986 WIMBLEDON» sobre la cabeza de quien señala | cuando alguien señala o sostiene algo a la izquierda, la cifra va a la derecha (x = 64% del ancho); en béisbol a 66% |
+
+## Reglas de Enty Stories (Shorts de cuentos)
+
+`enty/calidad.py` calcula, sin renderizar, dónde queda cada personaje, el sol y la marca de agua en cada escena de los
+cuentos (con lo que salta, camina o vuela) y mide:
+
+```bash
+python -m enty.calidad --todos    # segundos; el PR lo corre solo (.github/workflows/stories-calidad.yml)
+python -m enty.calidad --cola
+```
+
+| Regla | Qué mide | Visto en | Corrección |
+|---|---|---|---|
+| `SOL_TAPA_PERSONAJE` | el sol (con su halo) toca a un personaje | revisión del 18 dic: al atardecer el sol quedaba en la cabeza de Enty (cometa, concha, regalo, abrazo en la nieve) | `scene.sol()`: el sol y la luna van siempre arriba a la derecha (y = 300), por encima de donde vuelan Kiki, Lumi y Nubi; la luz del atardecer entra por ese lado |
+| `MARCA_TAPA_PERSONAJE` | la marca de agua toca a un personaje | revisión del 18 dic: abajo a la derecha tapaba a Tito casi en cada cuento | marca de agua arriba a la izquierda (40 px, 170 px), en el cielo |
+| `PERSONAJES_ENCIMADOS` | Enty y Tito (los del suelo) se enciman, contando lo que caminan y saltan | revisión del 18 dic: Tito delante de Enty en el regalo y en la concha | `animate.colocar()`: si el guion los pone muy cerca se reparten a 28% y 72%; quien camina se detiene antes de chocar |
+| `PERSONAJE_CORTADO` | un personaje queda a menos de 50 px de la orilla | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al cuadro según su ancho |
 
 ## Errores que se corrigieron y todavía no tienen regla automática
 
@@ -69,6 +88,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | Bufanda del actor visible aunque se escondía | miniatura, 18 dic | la esconde un driver del rig: se apaga la propiedad `Scarf` y se quitan los drivers (`quitar_bufanda`) |
 | Ojos en blanco (pupilas volteadas) cuando el actor se mueve | jugada de fútbol, 18 dic | el rig apunta los ojos a un blanco fijo en el mundo; `doblar` lo lleva frente a la cara en cada cuadro |
 | Todos los personajes iguales (mismo pelo, misma playera blanca) | cierre con tres personajes, 18 dic | Blender agrega «.001» al nombre del material en cada copia del actor: `_base()` lo quita antes de teñir; `variar()` cambia pelo y piel de rivales y compañeros |
+| Periódico amarillo con «L'AUTO» (el diario del Tour) en historias que no son del Tour | guion del perro Pickles, 18 dic | `objeto("periodico")` es un periódico blanco sin título; el amarillo de L'AUTO queda solo en la imprenta |
 | El actor no se bajaba en GitHub (HTTP 403) | prueba de miniaturas, 18 dic | Blender Studio rechaza al cliente de Python: se baja con curl y queda en caché (`enty-actores-rain-v1`). El trabajo `portadas` del control sale en rojo si el actor no cargó |
 
 ## Lo que sigue (para llegar a calidad de película)

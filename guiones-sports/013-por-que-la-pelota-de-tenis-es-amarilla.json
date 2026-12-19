@@ -26,7 +26,11 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_tenis"
+      }
     },
     {
       "narration_es": "Por mucho tiempo se jugó con pelotas blancas, y a veces negras.",
@@ -34,7 +38,11 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar"
+      }
     },
     {
       "narration_es": "Pero cuando el tenis llegó a la televisión, en la pantalla casi no se veían.",
@@ -43,7 +51,11 @@
         "tipo": "icono",
         "objeto": "balon"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "sala_tv",
+        "pantalla": "bn_partido"
+      }
     },
     {
       "narration_es": "Por eso, en mil novecientos setenta y dos, la federación internacional aprobó las pelotas amarillas.",
@@ -52,7 +64,16 @@
         "tipo": "numero",
         "valor": "1972"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "presentar",
+        "objeto": "pelota_tenis",
+        "cifra": {
+          "valor": "1972",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "El torneo de Wimbledon siguió con pelotas blancas hasta mil novecientos ochenta y seis.",
@@ -64,7 +85,16 @@
           1986
         ]
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1986",
+          "etiqueta": "WIMBLEDON",
+          "etiqueta_en": "WIMBLEDON"
+        }
+      }
     },
     {
       "narration_es": "¿De qué color te gustaría que fueran? Cuéntame en los comentarios.",
@@ -72,7 +102,12 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "festejar",
+        "grupo": 2
+      }
     }
   ]
 }

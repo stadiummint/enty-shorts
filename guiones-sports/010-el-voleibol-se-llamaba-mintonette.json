@@ -24,7 +24,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_voleibol"
+      }
     },
     {
       "narration_es": "Lo inventó William Morgan en mil ochocientos noventa y cinco, en un gimnasio de Estados Unidos.",
@@ -33,7 +38,15 @@
         "tipo": "numero",
         "valor": "1895"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1895",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Quería un juego para adultos menos rudo que el básquet, sin choques entre jugadores.",
@@ -42,7 +55,12 @@
         "tipo": "icono",
         "objeto": "silbato"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "presentar",
+        "objeto": "balon_basquet"
+      }
     },
     {
       "narration_es": "Tomó la red del tenis, el balón del básquet y el juego con las manos del handball.",
@@ -52,7 +70,12 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "presentar",
+        "objeto": "balon_voleibol"
+      }
     },
     {
       "narration_es": "Como la pelota volaba de un lado a otro de la red, le cambiaron el nombre a voleibol.",
@@ -61,7 +84,12 @@
         "tipo": "icono",
         "objeto": "balon"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_voleibol",
+        "titulo": "VOLEIBOL"
+      }
     },
     {
       "narration_es": "Y en mil novecientos sesenta y cuatro llegó a los Juegos Olímpicos de Tokio.",
@@ -73,7 +101,16 @@
           1964
         ]
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "JPN",
+        "cifra": {
+          "valor": "1964",
+          "etiqueta": "OLÍMPICOS",
+          "etiqueta_en": "OLYMPICS"
+        }
+      }
     },
     {
       "narration_es": "¿Tú cómo le dirías: voleibol o mintonette? Cuéntame en los comentarios.",
@@ -81,7 +118,12 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 3
+      }
     }
   ]
 }
