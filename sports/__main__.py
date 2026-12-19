@@ -7,6 +7,7 @@
 import argparse
 import json
 import os
+import time
 import shutil
 from datetime import datetime
 
@@ -116,8 +117,12 @@ def main() -> None:
 
         from . import portada
         espera = portada.falta_para_poner(guion_mod.load_history())
-        if espera > 0:     # una miniatura cada 10 min: esta la pone sports-miniaturas antes de que se publique
-            print(f"   Miniatura en espera ({espera / 60:.0f} min desde la anterior); la pone sports-miniaturas.")
+        if 0 < espera <= portada.PAUSA_S:   # una miniatura cada 10 min: se espera aquí (SM: «dale más tiempo»)
+            print(f"   Esperando {espera / 60:.1f} min para poner la miniatura (una cada 10 min)…", flush=True)
+            time.sleep(espera)
+            espera = 0
+        if espera > 0:     # YouTube pidió esperar (429) hace menos de una hora: la pone sports-miniaturas
+            print(f"   Miniatura en espera ({espera / 60:.0f} min por el límite de YouTube); la pone sports-miniaturas.")
         else:
             yt = build("youtube", "v3", credentials=publicar._creds(), cache_discovery=False)
             r = portada.poner(yt, vid, g.get("miniatura") or g["title_es"], g.get("deporte") or "futbol", g["slug"])

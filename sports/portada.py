@@ -194,8 +194,13 @@ def pendientes() -> None:
     if espera > 0:
         print(f"{len(pend)} Shorts sin miniatura; la anterior se puso hace poco, la siguiente en {espera / 60:.0f} min.")
         return
-    # una por corrida, la que se publica primero
-    pend.sort(key=lambda h: h.get("publicar_en") or "")
+    # una por corrida: primero las que todavía no se publican (la más próxima primero); las ya publicadas al final,
+    # para que un video viejo atorado (429) nunca deje sin miniatura a uno que está por salir
+    ahora = _ahora()
+    por_salir = sorted((h for h in pend if (h.get("publicar_en") or "") > ahora), key=lambda h: h["publicar_en"])
+    ya_salieron = sorted((h for h in pend if (h.get("publicar_en") or "") <= ahora),
+                         key=lambda h: h.get("publicar_en") or "", reverse=True)
+    pend = por_salir + ya_salieron
     h = pend[0]
     print(f"{len(pend)} Shorts sin miniatura; va la de {h['slug']} (sale {h.get('publicar_en')}).")
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
