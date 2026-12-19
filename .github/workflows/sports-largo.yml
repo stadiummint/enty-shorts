@@ -180,7 +180,11 @@ jobs:
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
-        run: python -m sports.largo montar "${{ needs.elegir.outputs.guion }}" --publicar ${{ inputs.rehacer && '--rehacer' || '' }}
+        run: |
+          # el historial de main al momento de subir, no el de cuando empezó la corrida: si otra corrida ya subió este
+          # mismo guion mientras esta esperaba (el 19 dic una esperó 7 h en fila), aquí se ve y no se sube dos veces
+          git fetch -q origin main && git show origin/main:data/sports/historial_largos.json > data/sports/historial_largos.json || true
+          python -m sports.largo montar "${{ needs.elegir.outputs.guion }}" --publicar ${{ inputs.rehacer && '--rehacer' || '' }}
       - name: Guardar historial
         if: always()
         run: |
