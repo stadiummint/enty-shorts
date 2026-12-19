@@ -209,5 +209,89 @@
     "description_es": "¿A tu peque le cuesta pedir ayuda? Lumi intenta encender un farol enorme ella sola, hasta que se anima a pedirles ayuda a sus amigos. Un cuento tranquilo para dormir.",
     "publicar_en": "2026-12-19T13:00:00Z",
     "segundos": 32.7
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "la-cometa-sin-viento",
+    "title_es": "¡La cometa no quiere volar! 🪁",
+    "theme": "trabajo en equipo",
+    "setting": "la colina",
+    "moral_es": "juntos podemos lograr lo que solos no",
+    "youtube_id": "s8AXllEluqk",
+    "description_es": "¿Tu peque sabe trabajar en equipo? No hay viento, pero Nubi, Kiki y Enty se unen para hacer volar la cometa. Un cuento corto sobre la cooperación.",
+    "publicar_en": "2026-12-19T15:00:00Z",
+    "segundos": 34.1
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "el-hongo-paraguas",
+    "title_es": "¡Un hongo para todos! 🍄",
+    "theme": "compartir el refugio",
+    "setting": "el bosque",
+    "moral_es": "siempre hay lugar para uno más",
+    "youtube_id": "F_MKhUZ2nt8",
+    "description_es": "¿Tu peque comparte su lugar? Cuando empieza a llover, Tito invita a todos a refugiarse bajo su hongo. Un cuento corto sobre la generosidad.",
+    "publicar_en": "2026-12-19T23:00:00Z",
+    "segundos": 35.6
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "contando-estrellas-con-tito",
+    "title_es": "¿Cuántas estrellas hay en el cielo? ✨",
+    "theme": "calma",
+    "setting": "la colina de noche",
+    "moral_es": "ir despacito también tiene su magia",
+    "youtube_id": "V2nsGOVoMkY",
+    "description_es": "¿Tu peque necesita calmarse antes de dormir? Tito le enseña a Kiki a contar estrellas despacito, respirando tranquila. Un cuento relajante para la hora de dormir.",
+    "publicar_en": "2026-12-20T01:00:00Z",
+    "segundos": 34.1
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "la-manzana-mas-alta",
+    "title_es": "¡La manzana está altísima! 🍎",
+    "theme": "trabajo en equipo",
+    "setting": "el huerto",
+    "moral_es": "cuando nos ayudamos llegamos más alto",
+    "youtube_id": "XAoYXhrvsnc",
+    "description_es": "¿Tu peque sabe pedir y dar ayuda? Enty no alcanza la manzana más roja, pero con sus amigos forma una torre divertida. Un cuento corto sobre la cooperación.",
+    "publicar_en": "2026-12-20T03:00:00Z",
+    "segundos": 32.7
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "nubi-y-las-hojas-de-otono",
+    "title_es": "¿Por qué se caen las hojas? 🍂",
+    "theme": "los cambios",
+    "setting": "el bosque en otoño",
+    "moral_es": "los cambios también traen cosas bonitas",
+    "youtube_id": "PxsWrOKXJDE",
+    "description_es": "¿Tu peque se preocupa cuando las cosas cambian? Nubi cree que el árbol está triste porque se le caen las hojas, y descubre la magia del otoño. Un cuento corto sobre los cambios.",
+    "publicar_en": "2026-12-20T13:00:00Z",
+    "segundos": 35.0
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "buenas-noches-a-todos",
+    "title_es": "Buenas noches, Enty 💚",
+    "theme": "gratitud",
+    "setting": "el jardín de noche",
+    "moral_es": "agradecer el día ayuda a dormir feliz",
+    "youtube_id": "-I0j9ORMabw",
+    "description_es": "¿Cómo terminar el día con calma? Enty da las buenas noches a cada amigo y agradece lo bonito del día. Un cuento tranquilo para antes de dormir.",
+    "publicar_en": "2026-12-20T15:00:00Z",
+    "segundos": 31.6
+  },
+  {
+    "date": "2026-12-19",
+    "slug": "nubi-y-la-pelota-de-la-playa",
+    "title_es": "¡Nubi no puede atrapar la pelota! 🏖️",
+    "theme": "intentarlo otra vez",
+    "setting": "la playa",
+    "moral_es": "si algo no sale a la primera, se puede intentar con calma otra vez",
+    "youtube_id": "J4EUUDk6AC0",
+    "description_es": "¿Tu peque se frustra cuando algo no le sale a la primera? Nubi aprende a intentarlo otra vez, con calma y con ayuda de sus amigos. Un cuento corto sobre la perseverancia.",
+    "publicar_en": "2026-12-20T17:00:00Z",
+    "segundos": 34.2
   }
 ]
