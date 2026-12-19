@@ -1,0 +1,828 @@
+{
+  "slug": "10-tradiciones-curiosas-del-deporte",
+  "title_es": "10 tradiciones curiosas del deporte y cómo empezaron 🏆",
+  "title_en": "10 curious sports traditions and how they started 🏆",
+  "miniatura": "Tradiciones con historia",
+  "description_es": "¿Por qué el ganador de Indianápolis toma leche, por qué en Wimbledon se comen fresas con crema y por qué los luchadores de sumo lanzan sal? Diez tradiciones del deporte con su historia real: tenis, carreras de autos, béisbol, fútbol, golf, ciclismo, Juegos Olímpicos, sumo, fútbol americano y hockey.",
+  "description_en": "Why does the Indianapolis winner drink milk, why are strawberries and cream eaten at Wimbledon, and why do sumo wrestlers throw salt? Ten sports traditions with their real story: tennis, car racing, baseball, soccer, golf, cycling, the Olympics, sumo, American football and hockey.",
+  "tags": [
+    "tradiciones del deporte",
+    "datos curiosos del deporte",
+    "historia del deporte",
+    "Enty Sports",
+    "deportes para niños"
+  ],
+  "hashtags": [
+    "Deportes",
+    "DatosCuriosos",
+    "Tradiciones"
+  ],
+  "verificado": "2026-12-19: cada dato con 2+ fuentes. Tenis: RHS (fresas desde 1877, unas 200 personas, cortadas a mano cada mañana) y SI/AP (desde 1877, teoría de la temporada, recogidas al amanecer). Indy 500: Motorsport.com y Fox Sports (Louis Meyer, tercera victoria en 1936, suero de leche; un ejecutivo lechero vio la imagen; hoy se pregunta a cada piloto qué leche quiere). Béisbol: Baseball Hall of Fame y Library of Congress (1908, Norworth y Von Tilzer, letrero del metro, decían no haber visto un juego de grandes ligas; el sobre está en el Salón de la Fama). Fútbol: Wikipedia Shirt swapping y SI (Francia-Inglaterra, 14 may 1931; Pelé y Moore en Guadalajara 1970). Golf: Golf.com y The Golf News Net (Ben Hogan, 1952; el campeón anterior es anfitrión y elige el menú; invitados los campeones). Ciclismo: Wikipedia y Cycling Weekly (maglia rosa desde 1931 por el papel rosa de La Gazzetta dello Sport; las fuentes no coinciden en el primer portador, no se dice). Olímpicos: Olympics.com (Grecia primero desde Ámsterdam 1928; anfitrión al final; orden alfabético en el idioma del anfitrión) y TIME (mismo orden). Sumo: Wikipedia Shinto origins of sumo y GO TOKYO (sal para purificar el dohyo y pedir bendición; techo como santuario) y Japan Times (anillo de barro). Americano: Wikipedia y PepsiCo (Jim Burt y Bill Parcells, 1984 o 1985 según la fuente, por eso «mediados de los ochenta»; Harry Carson la siguió; Super Bowl XXI en 1987). Hockey: NHL.com y The Hockey Writers (fila de saludo tras cada serie de playoffs; origen sin fecha exacta, desde al menos los años treinta).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que en el deporte hay costumbres tan curiosas como tomar leche al ganar o lanzar sal antes de cada combate?",
+      "narration_en": "Did you know sports have customs as curious as drinking milk after winning or throwing salt before every bout?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te traigo diez tradiciones del deporte, de distintos lugares del mundo, con la historia real de cómo empezaron. Todo está verificado.",
+      "narration_en": "Today I bring you ten sports traditions from different places around the world, with the real story of how they started. Everything is verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Ponte cómodo, porque algunas nacieron de pura casualidad, otras de una broma y otras de una gran idea.",
+      "narration_en": "Get comfy, because some were born by pure chance, others from a joke, and others from a great idea.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Las fresas de Wimbledon",
+      "capitulo_en": "Wimbledon's strawberries",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.rhs.org.uk/garden-inspiration/seasonal/wimbledon-and-the-strawberry",
+        "https://www.si.com/tennis/2017/07/07/ap-ten-wimbledon-strawberries"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Empezamos con el tenis. ¿Qué se come en Wimbledon, el famoso torneo de tenis que se juega en Inglaterra?",
+          "narration_en": "We start with tennis. What do people eat at Wimbledon, the famous tennis tournament played in England?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "¡Fresas con crema! Se sirven desde el primer torneo, en mil ochocientos setenta y siete, cuando fueron unas doscientas personas.",
+          "narration_en": "Strawberries and cream! They've been served since the first tournament, in eighteen seventy-seven, when about two hundred people came.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1877",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "¿Y por qué fresas? La explicación más aceptada es que el torneo se juega justo en la temporada de fresas inglesas.",
+          "narration_en": "And why strawberries? The most accepted explanation is that the tournament is played right in English strawberry season.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las fresas se cortan a mano cada mañana, desde que sale el sol, y llegan frescas al torneo ese mismo día.",
+          "narration_en": "The strawberries are picked by hand every morning, starting at sunrise, and arrive fresh at the tournament that same day.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y se comen muchísimas: en las dos semanas del torneo se van toneladas y toneladas de fresas.",
+          "narration_en": "And people eat a lot of them: over the two weeks of the tournament, tons and tons of strawberries disappear.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que si algún día vas a Wimbledon, ya sabes qué pedir mientras ves el partido.",
+          "narration_en": "So if you ever go to Wimbledon, now you know what to order while you watch the match.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Imagínate el olor a fresas en las tribunas mientras la pelota va y viene sobre el pasto verde. ¡Qué rica tradición!",
+          "narration_en": "Imagine the smell of strawberries in the stands while the ball flies back and forth over the green grass. What a tasty tradition!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La leche del ganador de Indianápolis",
+      "capitulo_en": "The Indianapolis winner's milk",
+      "deporte": "general",
+      "fuentes": [
+        "https://motorsport.com/indycar/news/indy-500-why-does-the-winner-drink-milk-a-tradition-explained/10303436/",
+        "https://www.foxsports.com/stories/motor/7-things-know-about-indy-500-milk-tradition"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora vamos a las carreras de autos. ¿Qué toma el ganador de las Quinientas Millas de Indianápolis, en Estados Unidos?",
+          "narration_en": "Now let's go to car racing. What does the winner of the Indianapolis 500, in the United States, drink?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "¡Leche! Y todo empezó en mil novecientos treinta y seis, con un piloto llamado Louis Meyer.",
+          "narration_en": "Milk! And it all started in nineteen thirty-six, with a driver named Louis Meyer.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1936",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Meyer acababa de ganar la carrera por tercera vez. Tenía mucha sed y pidió algo que le gustaba desde niño: suero de leche.",
+          "narration_en": "Meyer had just won the race for the third time. He was very thirsty and asked for something he'd liked since he was a kid: buttermilk.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Una persona que trabajaba para los productores de leche lo vio tomándolo y pensó: ¡esto es una gran idea!",
+          "narration_en": "Someone who worked for the milk producers saw him drinking it and thought: this is a great idea!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Desde entonces, al ganador le dan una botella de leche fría en el festejo, y se la toma frente a todos.",
+          "narration_en": "Since then, the winner gets a bottle of cold milk at the celebration and drinks it in front of everyone.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y hoy, antes de la carrera, le preguntan a cada piloto qué leche quiere, por si acaso gana.",
+          "narration_en": "And today, before the race, every driver is asked which milk they want, just in case they win.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Piénsalo: una bebida que alguien pidió solo porque tenía sed se convirtió en el premio más refrescante de las carreras.",
+          "narration_en": "Think about it: a drink someone asked for just because he was thirsty became the most refreshing prize in racing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La canción del béisbol",
+      "capitulo_en": "Baseball's song",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://baseballhall.org/discover/baseballs-anthem-began-as-tin-pan-alley-hit",
+        "https://www.loc.gov/item/ihas.200153239/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al béisbol. ¿Sabías que su canción más famosa la escribieron dos personas que no habían ido a un partido de grandes ligas?",
+          "narration_en": "On to baseball. Did you know its most famous song was written by two people who had never been to a big league game?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llama «Take Me Out to the Ball Game», que quiere decir «Llévame al juego de pelota», y es de mil novecientos ocho.",
+          "narration_en": "It's called 'Take Me Out to the Ball Game', and it's from nineteen oh eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La letra la escribió Jack Norworth, y la música, Albert Von Tilzer.",
+          "narration_en": "The lyrics were written by Jack Norworth, and the music by Albert Von Tilzer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Norworth contó que la idea le llegó en el metro de Nueva York, al ver un letrero que anunciaba el partido de ese día.",
+          "narration_en": "Norworth said the idea came to him on the New York subway, when he saw a sign announcing that day's game.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Escribió la letra en un sobre, y ese sobre hoy se guarda en el Salón de la Fama del Béisbol.",
+          "narration_en": "He wrote the lyrics on an envelope, and that envelope is now kept at the Baseball Hall of Fame.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy es como el himno del béisbol: la cantan miles de aficionados en los estadios. ¡Aunque sus autores casi no conocían el juego!",
+          "narration_en": "Today it's like baseball's anthem: thousands of fans sing it in ballparks. Even though its writers barely knew the game!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "A veces no hace falta conocer algo de memoria para escribirle una canción que todos van a cantar durante muchísimos años.",
+          "narration_en": "Sometimes you don't need to know something by heart to write it a song that everyone will sing for many, many years.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El cambio de camisetas",
+      "capitulo_en": "The shirt swap",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Shirt_swapping",
+        "https://www.si.com/soccer/why-soccer-players-switch-jerseys-after-matches"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos al fútbol. ¿Por qué los jugadores se cambian la camiseta al final de algunos partidos?",
+          "narration_en": "Let's go to soccer. Why do players swap shirts at the end of some games?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es una forma de decirle al rival: «jugaste muy bien, te respeto». Y es una costumbre de hace más de noventa años.",
+          "narration_en": "It's a way of telling the other player: 'you played really well, I respect you'. And it's a custom more than ninety years old.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primer cambio que se conoce fue en mil novecientos treinta y uno, en un partido entre Francia e Inglaterra.",
+          "narration_en": "The first known swap was in nineteen thirty-one, in a game between France and England.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1931",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al terminar, los jugadores franceses pidieron las camisetas inglesas para guardarlas como recuerdo.",
+          "narration_en": "At the end, the French players asked for the English shirts to keep as a souvenir.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Casi cuarenta años después, en el Mundial de México mil novecientos setenta, Pelé y Bobby Moore se cambiaron la camiseta.",
+          "narration_en": "Almost forty years later, at the nineteen seventy World Cup in Mexico, Pelé and Bobby Moore swapped shirts.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1931",
+              "1970"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Esa imagen se hizo famosa en todo el mundo, y desde entonces muchos jugadores siguieron la costumbre.",
+          "narration_en": "That moment became famous around the world, and since then many players have followed the custom.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que una camiseta puede ser mucho más que ropa: puede ser un recuerdo y un regalo de amistad entre rivales.",
+          "narration_en": "So a shirt can be much more than clothing: it can be a souvenir and a gift of friendship between rivals.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La cena de los campeones de golf",
+      "capitulo_en": "The golf champions' dinner",
+      "deporte": "golf",
+      "fuentes": [
+        "https://golf.com/news/tournaments/masters-champions-dinner-everything-you-need-to-know/",
+        "https://thegolfnewsnet.com/ryan_ballengee/2025/04/04/masters-champions-dinner-it-it-invited-started-104356/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, el golf. ¿Sabías que en el Masters, un famoso torneo de golf, hay una cena solo para campeones?",
+          "narration_en": "Now, golf. Did you know that at the Masters, a famous golf tournament, there's a dinner just for champions?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llama la Cena de Campeones, y la empezó el golfista Ben Hogan en mil novecientos cincuenta y dos.",
+          "narration_en": "It's called the Champions Dinner, and golfer Ben Hogan started it in nineteen fifty-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1952",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cada año, el campeón del año anterior es el anfitrión de la cena, y él escoge el menú.",
+          "narration_en": "Every year, the previous year's champion hosts the dinner and chooses the menu.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Por eso cada cena es distinta: depende de la comida favorita de quien ganó.",
+          "narration_en": "That's why every dinner is different: it depends on the winner's favorite food.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Y quiénes están invitados? Los golfistas que alguna vez ganaron ese torneo, y el presidente del club.",
+          "narration_en": "And who's invited? The golfers who have won that tournament, and the club's chairman.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Es una mesa muy especial: para sentarte ahí, primero tienes que ganar el Masters.",
+          "narration_en": "It's a very special table: to sit there, you first have to win the Masters.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Imagínate llegar a esa cena y ver sentados a la misma mesa a muchos de los mejores golfistas de la historia.",
+          "narration_en": "Imagine arriving at that dinner and seeing many of the best golfers in history sitting at the same table.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La camiseta rosa de Italia",
+      "capitulo_en": "Italy's pink jersey",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/General_classification_in_the_Giro_d%27Italia",
+        "https://www.cyclingweekly.com/news/latest-news/icons-cycling-maglia-rosa-332230"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al ciclismo. ¿Por qué el líder de la Vuelta a Italia viste de rosa, y no de amarillo como en Francia?",
+          "narration_en": "On to cycling. Why does the leader of the Tour of Italy wear pink, and not yellow like in France?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La carrera la creó un periódico deportivo italiano, que se llama La Gazzetta dello Sport.",
+          "narration_en": "The race was created by an Italian sports newspaper called La Gazzetta dello Sport.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y ese periódico se imprime en hojas de color rosa. ¡Por eso escogieron ese color para el líder!",
+          "narration_en": "And that newspaper is printed on pink pages. That's why they chose that color for the leader!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La camiseta rosa apareció en mil novecientos treinta y uno, y desde entonces la usa quien va primero en la carrera.",
+          "narration_en": "The pink jersey appeared in nineteen thirty-one, and since then it's worn by whoever is leading the race.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1931",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En italiano se llama «maglia rosa», que quiere decir camiseta rosa. Es uno de los premios más queridos del ciclismo.",
+          "narration_en": "In Italian it's called the 'maglia rosa', which means pink jersey. It's one of the most loved prizes in cycling.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que cada vez que veas a un ciclista vestido de rosa en Italia, acuérdate de aquel periódico.",
+          "narration_en": "So every time you see a cyclist dressed in pink in Italy, remember that newspaper.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Es curioso pensar que un color de papel terminó vistiendo a algunos de los mejores ciclistas del mundo.",
+          "narration_en": "It's funny to think that the color of some paper ended up dressing some of the best cyclists in the world.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Grecia entra primero",
+      "capitulo_en": "Greece goes first",
+      "deporte": "general",
+      "fuentes": [
+        "https://olympics.com/en/news/the-remarkable-story-of-the-athletes-parade",
+        "https://time.com/7002124/olympics-opening-ceremony-country-order"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos a los Juegos Olímpicos. ¿Te has fijado qué país entra primero en el desfile de la inauguración?",
+          "narration_en": "Let's go to the Olympics. Have you noticed which country enters first in the opening ceremony parade?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "¡Grecia! Porque ahí nacieron los Juegos Olímpicos antiguos y los primeros Juegos modernos.",
+          "narration_en": "Greece! Because that's where the ancient Olympic Games were born, and the first modern Games too.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Esta costumbre empezó en los Juegos de Ámsterdam, en mil novecientos veintiocho, y se ha repetido desde entonces.",
+          "narration_en": "This custom started at the Amsterdam Games, in nineteen twenty-eight, and has been repeated ever since.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1928",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Después entran los demás países en orden alfabético, según el idioma del país que organiza los Juegos.",
+          "narration_en": "Then the other countries enter in alphabetical order, in the language of the country hosting the Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y el país anfitrión siempre entra al final, recibido por el aplauso de todo su público.",
+          "narration_en": "And the host country always enters last, welcomed by the applause of its whole crowd.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así, en cada inauguración, el primer saludo es para el lugar donde todo comenzó.",
+          "narration_en": "So at every opening ceremony, the first greeting goes to the place where it all began.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Fíjate la próxima vez que veas una inauguración: la primera bandera en entrar será la de Grecia.",
+          "narration_en": "Pay attention the next time you watch an opening ceremony: the first flag to come in will be Greece's.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La sal del sumo",
+      "capitulo_en": "Sumo's salt",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Shinto_origins_of_sumo",
+        "https://www.gotokyo.org/en/story/guide/beginners-guide-to-sumo/index.html",
+        "https://www.japantimes.co.jp/sports/2018/09/09/sumo/sumo-101-ring"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora viajamos a Japón. ¿Por qué los luchadores de sumo lanzan un puñado de sal antes de cada combate?",
+          "narration_en": "Now we travel to Japan. Why do sumo wrestlers throw a handful of salt before every bout?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El sumo tiene raíces en el sintoísmo, una religión tradicional de Japón, y muchos de sus gestos son parte de una ceremonia.",
+          "narration_en": "Sumo has roots in Shinto, a traditional religion of Japan, and many of its gestures are part of a ceremony.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lanzar sal sirve para purificar el ring, que se llama dohyo, y alejar a los malos espíritus.",
+          "narration_en": "Throwing salt is meant to purify the ring, which is called the dohyo, and keep bad spirits away.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Con ese gesto, los luchadores también piden que el combate salga bien.",
+          "narration_en": "With that gesture, the wrestlers also ask for the bout to go well.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El dohyo es un círculo de barro, y encima tiene un techo que se parece al de un templo japonés.",
+          "narration_en": "The dohyo is a circle of clay, and above it hangs a roof that looks like a Japanese shrine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4.55",
+            "unidad": "m",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que ese puñado de sal no es un juego: es parte de una ceremonia muy antigua.",
+          "narration_en": "So that handful of salt isn't a game: it's part of a very old ceremony.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Si algún día ves un combate de sumo, fíjate bien en ese momento: la sal vuela por el aire antes de empezar.",
+          "narration_en": "If you ever watch a sumo bout, look closely at that moment: the salt flies through the air before it starts.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El baño de bebida al entrenador",
+      "capitulo_en": "The coach's drink shower",
+      "deporte": "americano",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Gatorade_shower",
+        "https://www.pepsico.com/newsroom/stories/2026/how-the-gatorade-dunk-became-a-super-bowl-tradition"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al fútbol americano. ¿Por qué los jugadores le echan una hielera de bebida al entrenador cuando ganan?",
+          "narration_en": "On to American football. Why do players dump a cooler of sports drink on the coach when they win?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Empezó a mediados de los años ochenta, con los Gigantes de Nueva York y su entrenador, Bill Parcells.",
+          "narration_en": "It started in the mid-nineteen eighties, with the New York Giants and their coach, Bill Parcells.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Después de ganar un partido, el jugador Jim Burt le vació encima una hielera llena de bebida, como broma.",
+          "narration_en": "After winning a game, player Jim Burt emptied a whole cooler of drink on him, as a joke.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su compañero Harry Carson siguió la broma partido tras partido, y se volvió costumbre del equipo.",
+          "narration_en": "His teammate Harry Carson kept the joke going game after game, and it became a team custom.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos ochenta y siete, los Gigantes ganaron el Super Bowl, y el baño ya era toda una tradición.",
+          "narration_en": "In nineteen eighty-seven, the Giants won the Super Bowl, and the shower was already a true tradition.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1987",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy lo hacen muchos equipos cuando ganan un partido importante. ¡El entrenador termina empapado y feliz!",
+          "narration_en": "Today many teams do it when they win a big game. The coach ends up soaked and happy!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Imagínate estar en el lugar del entrenador: ganas el partido y, de pronto, ¡una lluvia de bebida helada sobre tu cabeza!",
+          "narration_en": "Imagine being the coach: you win the game and suddenly, a shower of ice-cold drink pours over your head!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El saludo del hockey",
+      "capitulo_en": "Hockey's handshake",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://www.nhl.com/news/playoff-handshake-line-a-tradition-in-nhl-298230102",
+        "https://thehockeywriters.com/a-brief-history-of-the-nhls-playoff-handshake-line/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Terminamos en el hockey. ¿Qué hacen los dos equipos cuando se termina una serie de playoffs?",
+          "narration_en": "We finish with hockey. What do both teams do when a playoff series ends?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se forman en dos filas en el centro del hielo, y cada jugador le da la mano a todos los rivales.",
+          "narration_en": "They line up in two rows in the middle of the ice, and every player shakes hands with all the opponents.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo hacen los que ganan y los que pierden, aunque hayan jugado partidos muy reñidos.",
+          "narration_en": "Both the winners and the losers do it, even after very hard-fought games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Nadie sabe la fecha exacta en que empezó, pero ya se hacía hace muchísimas décadas.",
+          "narration_en": "Nobody knows the exact date it began, but it was already being done many, many decades ago.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Es una forma de decir: la serie terminó, y el respeto entre jugadores se queda.",
+          "narration_en": "It's a way of saying: the series is over, and the respect between players stays.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por eso muchos dicen que es una de las tradiciones más bonitas de todo el deporte.",
+          "narration_en": "That's why many people say it's one of the nicest traditions in all of sports.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Después de jugar tan duro, darse la mano es la mejor forma de demostrar que el deporte también enseña a respetar.",
+          "narration_en": "After playing so hard, shaking hands is the best way to show that sports also teach us to respect each other.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: detrás de cada tradición hay una historia, a veces de casualidad, a veces de una broma y a veces de puro respeto.",
+      "narration_en": "Now you've seen it: behind every tradition there's a story, sometimes of chance, sometimes of a joke, and sometimes of pure respect.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ahora dime: ¿cuál de estas diez tradiciones te gustó más? Escríbelo en los comentarios. Y si aprendiste algo, suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Now tell me: which of these ten traditions did you like the most? Write it in the comments. And if you learned something, subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

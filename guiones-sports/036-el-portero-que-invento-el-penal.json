@@ -1,0 +1,116 @@
+{
+  "slug": "el-portero-que-invento-el-penal",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "El portero que inventó el penal ⚽",
+  "title_en": "The goalkeeper who invented the penalty kick ⚽",
+  "miniatura": "Un portero inventó el penal",
+  "description_es": "El penal lo propuso William McCrum, portero del club Milford, en Irlanda, en 1890. Al principio lo llamaron «la moción del irlandés» y en 1891 entró a las reglas del fútbol, con el tiro desde 12 yardas.",
+  "description_en": "The penalty kick was proposed by William McCrum, goalkeeper of Milford FC in Ireland, in 1890. At first it was mocked as 'the Irishman's motion', and in 1891 it became part of the Laws of the Game, taken from 12 yards.",
+  "hashtags": [
+    "Futbol",
+    "Penal",
+    "HistoriaDelFutbol"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/William_McCrum",
+    "https://www.irishexaminer.com/lifestyle/features/irishman-put-football-on-spot-with-penalties-272283.html"
+  ],
+  "verificado": "2026-12-19: William McCrum, portero y capitán del Milford FC (condado de Armagh), propuso el penal en 1890; la IFAB lo aprobó el 2 de junio de 1891; tiro desde 12 yardas; la prensa lo llamó «Irishman's motion» (Wikipedia, Irish Examiner).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el penal lo inventó un portero? Se llamaba William McCrum y era de Irlanda.",
+      "narration_en": "Did you know the penalty kick was invented by a goalkeeper? His name was William McCrum, from Ireland.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Jugaba de portero en un club pequeño, el Milford, y veía muchas faltas cerca de su portería.",
+      "narration_en": "He played in goal for a small club, Milford, and saw lots of fouls near his goal.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil ochocientos noventa propuso algo nuevo: un tiro desde doce yardas, solo contra el portero.",
+      "narration_en": "In eighteen ninety he proposed something new: a kick from twelve yards, with only the goalkeeper to beat.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12",
+        "unidad": "yd"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "12",
+          "etiqueta": "YARDAS",
+          "etiqueta_en": "YARDS"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Al principio muchos se rieron. Los periódicos la llamaban «la moción del irlandés».",
+      "narration_en": "At first many people laughed. The newspapers called it 'the Irishman's motion'.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "titulo_periodico": "PENALTY"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Pero en mil ochocientos noventa y uno la aprobaron, y el penal entró a las reglas del fútbol.",
+      "narration_en": "But in eighteen ninety-one it was approved, and the penalty kick became part of the rules of soccer.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1890",
+          "1891"
+        ]
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2,
+        "cifra": {
+          "valor": "1891",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy los penales deciden partidos enormes. ¿Tú lo tirarías o lo atajarías? Cuéntame en los comentarios.",
+      "narration_en": "Today penalties decide huge games. Would you take it or try to save it? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "el-nadador-que-llevo-el-surf-al-mundo",
+  "deporte": "natacion",
+  "tema": "historia",
+  "title_es": "El campeón de natación que llevó el surf al mundo 🏊",
+  "title_en": "The swimming champion who took surfing to the world 🏊",
+  "miniatura": "Oro en la alberca y rey del surf",
+  "description_es": "Duke Kahanamoku, nacido en Hawái, ganó el oro olímpico de los 100 metros libres en Estocolmo 1912 y otra vez en Amberes 1920. En 1914 hizo una exhibición de surf en Sydney, Australia, con una tabla de madera que él mismo hizo.",
+  "description_en": "Duke Kahanamoku, born in Hawaii, won Olympic gold in the 100 meters freestyle in Stockholm 1912 and again in Antwerp 1920. In 1914 he gave a surfing exhibition in Sydney, Australia, on a wooden board he made himself.",
+  "hashtags": [
+    "Natacion",
+    "Surf",
+    "JuegosOlimpicos"
+  ],
+  "fuentes": [
+    "https://olympics.com/en/news/the-legend-of-duke-kahanamoku-the-father-of-modern-surfing-and-double-olympic-ch",
+    "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+  ],
+  "verificado": "2026-12-19: nacido en Honolulu en 1890; oro en 100 m libres en Estocolmo 1912 y Amberes 1920, primero en ganarlo dos veces seguidas (Olympics.com, Wikipedia); exhibición de surf en Freshwater, Sydney, el 24 dic 1914, con tabla de pino que él mismo hizo y que todavía guarda el club local (Wikipedia; Olympics.com confirma Freshwater, dic 1914).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que un campeón olímpico de natación ayudó a que el surf se conociera en todo el mundo?",
+      "narration_en": "Did you know an Olympic swimming champion helped make surfing famous around the world?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Se llamaba Duke Kahanamoku y nació en Hawái, rodeado de mar y de olas.",
+      "narration_en": "His name was Duke Kahanamoku, and he was born in Hawaii, surrounded by sea and waves.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "1890",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "En mil novecientos doce, en Estocolmo, ganó el oro en los cien metros libres.",
+      "narration_en": "In nineteen twelve, in Stockholm, he won gold in the one hundred meters freestyle.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "100",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "100",
+          "etiqueta": "METROS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Ocho años después, en Amberes, volvió a ganar la misma carrera. ¡Dos oros seguidos!",
+      "narration_en": "Eight years later, in Antwerp, he won the same race again. Two golds in a row!",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1912",
+          "1920"
+        ]
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "VECES"
+        }
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Y en Australia, en mil novecientos catorce, se hizo una tabla de madera y mostró cómo se surfea.",
+      "narration_en": "And in Australia, in nineteen fourteen, he made a wooden board and showed people how to surf.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1914"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "1914",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Su tabla todavía se guarda allá. ¿Tú prefieres nadar o surfear? Cuéntame en los comentarios.",
+      "narration_en": "His board is still kept there. Would you rather swim or surf? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

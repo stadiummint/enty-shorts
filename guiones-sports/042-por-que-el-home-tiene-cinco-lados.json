@@ -1,0 +1,109 @@
+{
+  "slug": "por-que-el-home-tiene-cinco-lados",
+  "deporte": "beisbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué el home del béisbol tiene cinco lados? ⚾",
+  "title_en": "Why does baseball's home plate have five sides? ⚾",
+  "miniatura": "El home de 5 lados",
+  "description_es": "El home fue redondo y de hierro, luego un cuadro de mármol o piedra. En 1900 se le agregaron dos picos y quedó de cinco lados, para que el umpire y el pitcher vieran mejor la zona de strike. Su lado de enfrente mide 17 pulgadas y es de hule blanco.",
+  "description_en": "Home plate was once round and made of iron, then a marble or stone square. In 1900 two points were added, giving it five sides so umpires and pitchers could see the strike zone better. Its front edge is 17 inches wide and made of white rubber.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://sabr.org/journal/article/the-evolution-of-the-baseball/",
+    "https://mlb.com/news/why-is-home-plate-shaped-different-than-other-bases-c177695752"
+  ],
+  "verificado": "2026-12-19: 1857 redondo de hierro; 1868 cuadrado; 1872 mármol o piedra blanca; 1900 cinco lados con frente de 17 pulgadas para juzgar mejor la zona de strike; hule blanco obligatorio desde la década de 1880 (SABR). MLB.com confirma cuadro de piedra o mármol antes y pentágono de hule desde 1900 por la zona de strike. 17 in = 43 cm.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el home del béisbol tiene cinco lados, si las otras bases son cuadradas?",
+      "narration_en": "Why does baseball's home plate have five sides, when the other bases are square?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Al principio el home era redondo y de hierro. Después fue un cuadro de mármol o de piedra.",
+      "narration_en": "At first home plate was round and made of iron. Later it was a square of marble or stone.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil novecientos le agregaron dos picos, y quedó con cinco lados, como una casita.",
+      "narration_en": "In nineteen hundred they added two points, and it ended up with five sides, like a little house.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1900"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "1900",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Así el umpire y el pitcher ven mejor dónde empieza y dónde termina la zona de strike.",
+      "narration_en": "That way the umpire and the pitcher can see better where the strike zone begins and ends.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5",
+        "contar": true
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "5",
+          "etiqueta": "LADOS",
+          "etiqueta_en": "SIDES"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Su lado de enfrente mide diecisiete pulgadas, unos cuarenta y tres centímetros, y es de hule blanco.",
+      "narration_en": "Its front edge measures seventeen inches, about forty-three centimeters, and it's made of white rubber.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "43",
+        "unidad": "cm"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "43",
+          "etiqueta": "CENTÍMETROS"
+        }
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Qué forma le pondrías tú al home? Cuéntame en los comentarios.",
+      "narration_en": "What shape would you give home plate? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

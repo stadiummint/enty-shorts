@@ -1,0 +1,846 @@
+{
+  "slug": "10-palabras-del-deporte-con-historia",
+  "title_es": "10 palabras del deporte con un origen increíble 🏅",
+  "title_en": "10 sports words with an amazing origin 🏅",
+  "miniatura": "Palabras con historia secreta",
+  "description_es": "¿Por qué tres goles son un hat-trick, por qué en golf se dice birdie y de dónde salió la palabra frisbee? Diez palabras del deporte con su historia real: bádminton, hat-trick, birdie, trampolín, soccer, snooker, derby, ping-pong, frisbee y rugby.",
+  "description_en": "Why are three goals a hat-trick, why do golfers say birdie, and where did the word frisbee come from? Ten sports words with their real story: badminton, hat-trick, birdie, trampoline, soccer, snooker, derby, ping-pong, frisbee and rugby.",
+  "tags": [
+    "palabras del deporte",
+    "origen de las palabras",
+    "datos curiosos del deporte",
+    "Enty Sports",
+    "deportes para niños"
+  ],
+  "hashtags": [
+    "Deportes",
+    "DatosCuriosos",
+    "Palabras"
+  ],
+  "verificado": "2026-12-19: cada dato con 2+ fuentes. Bádminton: Wikipedia y Encyclopedia.com (nombre de Badminton House, de los duques de Beaufort; primeras reglas en Poona, 1873, según Wikipedia). Hat-trick: Wikipedia y ICC (H. H. Stephenson, 1858, tres wickets en tres lanzamientos; ICC aclara que no se sabe si le dieron sombrero o dinero, se dice así). Birdie: Golf Digest y USGA (Ab Smith, Atlantic City Country Club, «a bird of a shot»; año 1899 o 1903 según la fuente, por eso no se dice). Trampolín: Smithsonian y Wikipedia (Nissen vio la red del circo a los 16 en 1930; primer aparato en 1934 con Larry Griswold; nombre del español trampolín, oído en México; olímpico desde Sídney 2000). Soccer: History.com y Dictionary.com (de «association»; sufijo -er de estudiantes de Oxford, como rugger; formas socca y socker). Snooker: WPBSA y Wikipedia (Neville Chamberlain, Jubbulpore, 1875; apodo de los cadetes de primer año de Woolwich). Derby: Wikipedia y The Jockey Club (1780 en Epsom; conde de Derby y Sir Charles Bunbury; moneda al aire es tradición oral; ganó Diomed, de Bunbury). Ping-pong: ITTF y NBC (Inglaterra, finales del siglo XIX; nombre por el sonido; marca registrada en 1900 o 1901 según la fuente, por eso «hacia 1900»; whiff-whaff). Frisbee: Wikipedia Frisbie Pie Company e History.com (Bridgeport, moldes de pastel lanzados por universitarios; Pluto Platter de Wham-O renombrado Frisbee en 1957 o 1958, por eso «a finales de los cincuenta»). Rugby: World Rugby Museum y Wikipedia (escuela de Rugby; Webb Ellis en 1823 es leyenda contada por Bloxam en 1876; Copa Webb Ellis).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que palabras del deporte como hat-trick, birdie o trampolín esconden una historia muy curiosa?",
+      "narration_en": "Did you know that sports words like hat-trick, birdie or trampoline hide a really curious story?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te cuento de dónde vienen diez nombres del deporte, con la historia real de cada uno. Todo está verificado.",
+      "narration_en": "Today I'll tell you where ten sports names come from, with the real story of each one. Everything is verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Algunas vienen de un sombrero, otra de un molde de pastel y otra hasta de una casa enorme. Al final te pregunto cuál te sorprendió más.",
+      "narration_en": "Some come from a hat, one from a pie tin, and one even from a huge country house. At the end I'll ask which surprised you most.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El bádminton y una casa enorme",
+      "capitulo_en": "Badminton and a huge house",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Badminton",
+        "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/badminton"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Empezamos con el bádminton. ¿Por qué un deporte de raquetas se llama igual que una casa?",
+          "narration_en": "We start with badminton. Why does a racket sport have the same name as a house?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Su nombre viene de Badminton House, una enorme casa de campo en Inglaterra que era de los duques de Beaufort.",
+          "narration_en": "Its name comes from Badminton House, a huge country house in England that belonged to the Dukes of Beaufort.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se cree que ahí se jugaba un juego antiguo de pegarle con raquetas a un gallito de plumas, y que poco a poco se volvió deporte.",
+          "narration_en": "It's believed an old game of hitting a feathered shuttlecock with rackets was played there, and little by little it became a sport.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero sus primeras reglas se escribieron muy lejos de ahí: en la India, en mil ochocientos setenta y tres.",
+          "narration_en": "But its first rules were written far away from there: in India, in eighteen seventy-three.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1873",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por eso, durante un tiempo, el juego también se llamó «Poona», como la ciudad de la India donde se escribieron.",
+          "narration_en": "That's why, for a while, the game was also called 'Poona', like the city in India where they were written.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy el bádminton es deporte olímpico y se juega en todo el mundo, pero su nombre sigue siendo el de aquella casa.",
+          "narration_en": "Today badminton is an Olympic sport played all over the world, but its name is still the name of that house.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que cada vez que alguien diga bádminton, en realidad está nombrando una casa de campo inglesa.",
+          "narration_en": "So every time someone says badminton, they're really naming an English country house.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El hat-trick y un sombrero",
+      "capitulo_en": "The hat-trick and a hat",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Hat-trick",
+        "https://www.icc-cricket.com/news/tracing-the-origins-of-the-hat-trick"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seguimos con una palabra del fútbol. ¿Por qué cuando alguien mete tres goles en un partido se dice que hizo un hat-trick?",
+          "narration_en": "Next, a soccer word. Why, when someone scores three goals in a game, do we say they got a hat-trick?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Hat-trick quiere decir «el truco del sombrero», y la palabra no nació en el fútbol, sino en el críquet.",
+          "narration_en": "Hat-trick means 'the hat trick', and the word wasn't born in soccer, but in cricket.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil ochocientos cincuenta y ocho, un jugador de críquet, H. H. Stephenson, eliminó a tres rivales con tres lanzamientos seguidos.",
+          "narration_en": "In eighteen fifty-eight, a cricket player, H. H. Stephenson, got three batters out with three balls in a row.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1858",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Para celebrar esa hazaña, le regalaron un sombrero. Otra versión dice que le dieron dinero para comprarlo.",
+          "narration_en": "To celebrate that feat, he was given a hat. Another version says he was given money to buy one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Con el tiempo, otros deportes tomaron la palabra para hablar de tres logros en un mismo partido.",
+          "narration_en": "Over time, other sports borrowed the word to talk about three achievements in the same game.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que cuando alguien mete tres goles, en el fondo, ¡se está ganando un sombrero!",
+          "narration_en": "So when someone scores three goals, deep down, they're winning a hat!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Una palabra que nació con un sombrero hoy se grita en estadios de fútbol, hockey y muchos otros deportes.",
+          "narration_en": "A word that was born with a hat is now shouted in soccer and hockey stadiums and many other sports.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y no solo pasa en el fútbol: en el hockey, cuando alguien anota tres goles, ¡los aficionados lanzan gorras al hielo!",
+          "narration_en": "And not only in soccer: in hockey, when someone scores three goals, fans throw caps onto the ice!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El birdie del golf",
+      "capitulo_en": "Golf's birdie",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.golfdigest.com/story/did-you-know-how-the-golf-term-birdie-came-to-be",
+        "https://www.usga.org/content/usga/home-page/celebrating-125-years-of-golf-in-america/new-jersey.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al golf. ¿Por qué cuando haces un hoyo con un golpe menos de lo esperado se le llama birdie, o pajarito?",
+          "narration_en": "On to golf. Why is finishing a hole in one stroke fewer than expected called a birdie?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La historia viene del club de golf de Atlantic City, en Estados Unidos, hace más de cien años.",
+          "narration_en": "The story comes from the Atlantic City golf club, in the United States, more than a hundred years ago.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un golfista llamado Ab Smith pegó un tiro que quedó cerquita del hoyo.",
+          "narration_en": "A golfer named Ab Smith hit a shot that ended up really close to the hole.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y dijeron que había sido «a bird of a shot». En esa época, decir «bird» era como decir ¡excelente!",
+          "narration_en": "And they said it was 'a bird of a shot'. Back then, saying 'bird' was like saying excellent!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Desde entonces, en ese club empezaron a llamar birdie a terminar un hoyo con un golpe menos.",
+          "narration_en": "From then on, at that club they started calling a hole finished with one stroke fewer a birdie.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y la palabra voló por todo el mundo, como un pajarito. Hoy la usan todos los golfistas.",
+          "narration_en": "And the word flew all over the world, like a little bird. Today every golfer uses it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Lo curioso es que después llegaron más aves: un golpe todavía mejor se llama eagle, que quiere decir águila.",
+          "narration_en": "The funny thing is that more birds came later: an even better score is called an eagle.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El trampolín que viene del español",
+      "capitulo_en": "The trampoline that comes from Spanish",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.smithsonianmag.com/innovation/how-trampoline-came-be-180974343/",
+        "https://en.wikipedia.org/wiki/George_Nissen"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, una palabra que viene del español. ¿Sabías que en inglés la cama elástica se llama trampoline?",
+          "narration_en": "Now, a word that comes from Spanish. Did you know that in English, a trampoline got its name from Spanish?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos treinta, un joven gimnasta de Estados Unidos, George Nissen, vio a unos acróbatas de circo rebotar en su red.",
+          "narration_en": "In nineteen thirty, a young American gymnast, George Nissen, saw circus acrobats bouncing on their safety net.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Con su entrenador construyó, en mil novecientos treinta y cuatro, una cama elástica de lona y metal.",
+          "narration_en": "With his coach, in nineteen thirty-four, he built a bouncing bed made of canvas and metal.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1930",
+              "1934"
+            ]
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Para el nombre, usó una palabra del español que había oído en México: trampolín.",
+          "narration_en": "For the name, he used a Spanish word he had heard in Mexico: trampolín.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En español, trampolín es la tabla para hacer clavados. En inglés, gracias a él, trampoline es la cama elástica.",
+          "narration_en": "In Spanish, trampolín is the diving board. In English, thanks to him, trampoline is the bouncing bed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y desde los Juegos Olímpicos de Sídney, en el año dos mil, el trampolín es deporte olímpico.",
+          "narration_en": "And since the Sydney Olympics, in the year two thousand, trampoline has been an Olympic sport.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2000",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que cuando brinques en una cama elástica, acuérdate de que su nombre en inglés vino del español.",
+          "narration_en": "So when you bounce on a trampoline, remember that its English name came from Spanish.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Por qué le dicen soccer",
+      "capitulo_en": "Why it's called soccer",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://history.com/news/why-do-some-people-call-it-soccer",
+        "https://www.dictionary.com/articles/why-is-it-called-soccer"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos al fútbol. ¿Por qué en Estados Unidos le dicen soccer?",
+          "narration_en": "Let's go to soccer. Why do people in the United States call it soccer?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En inglés, su nombre completo era «association football», el fútbol de la asociación.",
+          "narration_en": "In English, its full name was 'association football'.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los estudiantes ingleses de la universidad de Oxford tenían la costumbre de acortar palabras y ponerles «er» al final.",
+          "narration_en": "English students at Oxford University had a habit of shortening words and adding 'er' at the end.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así, de «association» salió «assoc», y luego «soccer». ¡Igual que al rugby le decían «rugger»!",
+          "narration_en": "So 'association' became 'assoc', and then 'soccer'. Just like rugby was called 'rugger'!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Al principio se escribía de varias formas, como «socca» o «socker», hasta que ganó «soccer».",
+          "narration_en": "At first it was spelled in different ways, like 'socca' or 'socker', until 'soccer' won.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "O sea que la palabra soccer ¡la inventaron en Inglaterra, no en Estados Unidos!",
+          "narration_en": "So the word soccer was invented in England, not in the United States!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Fútbol o soccer: es el mismo deporte con dos nombres, y los dos nacieron en Inglaterra.",
+          "narration_en": "Football or soccer: it's the same sport with two names, and both were born in England.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y tú, ¿cómo le dices: fútbol o soccer? En español casi todos decimos fútbol, ¡y también viene del inglés, de football!",
+          "narration_en": "And you, what do you call it: football or soccer? In Spanish almost everyone says fútbol, which also comes from English football!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El snooker y unos cadetes",
+      "capitulo_en": "Snooker and some cadets",
+      "deporte": "general",
+      "fuentes": [
+        "https://wpbsa.com/about-us/history/full-history/",
+        "https://en.wikipedia.org/wiki/Neville_Chamberlain_(police_officer)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seguimos con un juego de mesa con bolas de colores. ¿De dónde viene la palabra snooker?",
+          "narration_en": "Next, a table game with colored balls. Where does the word snooker come from?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació en mil ochocientos setenta y cinco, en un cuartel del ejército británico en la India.",
+          "narration_en": "It was born in eighteen seventy-five, at a British army base in India.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1875",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un oficial, Neville Chamberlain, le agregó bolas de colores a un juego de billar que ya existía.",
+          "narration_en": "An officer, Neville Chamberlain, added colored balls to a billiards game that already existed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y snooker era el apodo que les ponían a los cadetes de primer año de una academia militar.",
+          "narration_en": "And snooker was the nickname given to first-year cadets at a military academy.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Chamberlain usó ese apodo para los jugadores de su nuevo juego, y el nombre se quedó para siempre.",
+          "narration_en": "Chamberlain used that nickname for the players of his new game, and the name stuck forever.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy el snooker tiene campeonatos mundiales, y todo empezó en la mesa de unos oficiales.",
+          "narration_en": "Today snooker has world championships, and it all started on some officers' table.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Un apodo para los nuevos de una escuela terminó siendo el nombre de un deporte que ven millones de personas.",
+          "narration_en": "A nickname for the new kids at a school ended up as the name of a sport watched by millions of people.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El derby y una moneda",
+      "capitulo_en": "The derby and a coin",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Epsom_Derby",
+        "https://thejockeyclub.co.uk/epsom-derby/about-the-event/history/the-beginning"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, las carreras de caballos. ¿Por qué tantas carreras famosas se llaman derby?",
+          "narration_en": "Now, horse racing. Why are so many famous races called a derby?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Todo viene de una carrera en Epsom, Inglaterra, que se corrió por primera vez en mil setecientos ochenta.",
+          "narration_en": "It all comes from a race in Epsom, England, first run in seventeen eighty.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1780",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se llamó así por el conde de Derby, que planeó la carrera junto con su amigo Charles Bunbury.",
+          "narration_en": "It was named after the Earl of Derby, who planned the race together with his friend Charles Bunbury.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cuenta una leyenda que echaron una moneda al aire para decidir el nombre, y ganó Derby.",
+          "narration_en": "Legend says they flipped a coin to decide the name, and Derby won.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Lo curioso es que el caballo que ganó esa primera carrera era de Bunbury. Se llamaba Diomed.",
+          "narration_en": "The funny thing is that the horse that won that first race belonged to Bunbury. Its name was Diomed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy hay carreras llamadas derby en muchos países, como el Derby de Kentucky. ¡Todo empezó en Epsom!",
+          "narration_en": "Today there are races called derby in many countries, like the Kentucky Derby. It all started in Epsom!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "A veces, el nombre de una persona se queda para siempre en el deporte, aunque ella misma nunca lo hubiera imaginado.",
+          "narration_en": "Sometimes a person's name stays in sports forever, even if they never imagined it themselves.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El sonido del ping-pong",
+      "capitulo_en": "The sound of ping-pong",
+      "deporte": "general",
+      "fuentes": [
+        "https://ittf.com/history/documents/historyoftabletennis",
+        "https://www.nbcwashington.com/paris-2024-summer-olympics/table-tennis-ping-pong-name-history/3665913/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al tenis de mesa. ¿Por qué a este deporte también le decimos ping-pong?",
+          "narration_en": "On to table tennis. Why do we also call this sport ping-pong?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació en Inglaterra a finales del siglo diecinueve, como un tenis en miniatura para jugar sobre una mesa.",
+          "narration_en": "It was born in England in the late eighteen hundreds, as a mini tennis played on a table.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuando la pelotita pegaba en las raquetas, hacía un sonido muy especial… ¡ping, pong!",
+          "narration_en": "When the little ball hit the paddles, it made a very special sound… ping, pong!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Antes de que ganara ping-pong, también le pusieron otros nombres por su sonido, como «whiff-whaff».",
+          "narration_en": "Before ping-pong won, it also got other sound names, like 'whiff-whaff'.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hacia mil novecientos, ping-pong se volvió el nombre de una marca de juegos.",
+          "narration_en": "Around nineteen hundred, ping-pong became the brand name of a game set.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por eso el nombre oficial del deporte terminó siendo tenis de mesa, aunque muchos le sigamos diciendo ping-pong.",
+          "narration_en": "That's why the sport's official name ended up being table tennis, even though many of us still call it ping-pong.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Pocas veces el nombre de un deporte suena justo como se juega. ¡Prueba decirlo rápido: ping, pong, ping, pong!",
+          "narration_en": "Rarely does a sport's name sound exactly like how it's played. Try saying it fast: ping, pong, ping, pong!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El frisbee y un molde de pastel",
+      "capitulo_en": "The frisbee and a pie tin",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Frisbie_Pie_Company",
+        "https://www.history.com/this-day-in-history/toy-company-wham-o-produces-first-frisbees"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, un disco que vuela. ¿Sabías que el frisbee le debe su nombre a una fábrica de pasteles?",
+          "narration_en": "Now, a flying disc. Did you know the frisbee owes its name to a pie company?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Bridgeport, Estados Unidos, estaba la fábrica Frisbie, que vendía pasteles en moldes de metal.",
+          "narration_en": "In Bridgeport, in the United States, there was the Frisbie company, which sold pies in metal tins.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los estudiantes de universidades cercanas lanzaban esos moldes vacíos como discos, ¡y volaban muy bien!",
+          "narration_en": "Students at nearby colleges threw those empty tins like discs, and they flew really well!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Años después, una empresa de juguetes vendía un disco de plástico llamado Pluto Platter.",
+          "narration_en": "Years later, a toy company was selling a plastic disc called the Pluto Platter.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "A finales de los años cincuenta le cambió el nombre a Frisbee, inspirado en aquellos moldes de pastel.",
+          "narration_en": "In the late nineteen fifties, it renamed it Frisbee, inspired by those pie tins.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy, con discos así se juegan deportes en todo el mundo. ¡Y todo empezó con un pastel!",
+          "narration_en": "Today, discs like that are used for sports all over the world. And it all started with a pie!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "La próxima vez que lances un disco en el parque, acuérdate de aquellos estudiantes y sus moldes de pastel.",
+          "narration_en": "Next time you throw a disc in the park, remember those students and their pie tins.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El rugby y una escuela",
+      "capitulo_en": "Rugby and a school",
+      "deporte": "general",
+      "fuentes": [
+        "https://worldrugbymuseum.com/from-the-vaults/uncategorized/william-webb-ellis-what-we-know",
+        "https://en.wikipedia.org/wiki/William_Webb_Ellis"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Terminamos con el rugby. ¿Sabías que este deporte se llama igual que una escuela?",
+          "narration_en": "We finish with rugby. Did you know this sport has the same name as a school?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Inglaterra está la escuela de Rugby, donde se jugaba una forma de fútbol muy especial.",
+          "narration_en": "In England there's Rugby School, where a very special kind of football was played.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuenta una leyenda que en mil ochocientos veintitrés, un alumno, William Webb Ellis, tomó el balón con las manos y corrió.",
+          "narration_en": "Legend says that in eighteen twenty-three, a student, William Webb Ellis, picked up the ball with his hands and ran.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1823",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Nadie ha podido probar esa historia: se contó por primera vez más de cincuenta años después.",
+          "narration_en": "Nobody has been able to prove that story: it was first told more than fifty years later.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1823",
+              "1876"
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero el juego de esa escuela sí se volvió famosísimo, y se quedó con su nombre: rugby.",
+          "narration_en": "But that school's game really did become super famous, and it kept its name: rugby.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y la copa del Mundial de rugby se llama Copa Webb Ellis, en honor a aquel alumno de la leyenda.",
+          "narration_en": "And the Rugby World Cup trophy is called the Webb Ellis Cup, in honor of that student from the legend.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Leyenda o no, la historia de Webb Ellis nos recuerda que a veces una idea distinta cambia un juego para siempre.",
+          "narration_en": "Legend or not, the Webb Ellis story reminds us that sometimes a different idea can change a game forever.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: detrás de cada palabra del deporte hay un sombrero, un pastel, un pajarito o una escuela.",
+      "narration_en": "Now you've seen it: behind every sports word there's a hat, a pie, a little bird or a school.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ahora dime: ¿cuál de estas diez palabras te sorprendió más? Escríbelo en los comentarios. Y si aprendiste algo, suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Now tell me: which of these ten words surprised you the most? Write it in the comments. And if you learned something, subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

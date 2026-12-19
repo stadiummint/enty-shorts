@@ -1,0 +1,112 @@
+{
+  "slug": "el-super-bowl-se-llama-asi-por-un-juguete",
+  "deporte": "americano",
+  "tema": "orígenes",
+  "title_es": "El Super Bowl se llama así por un juguete 🏈",
+  "title_en": "The Super Bowl got its name from a toy 🏈",
+  "miniatura": "Un juguete le dio nombre",
+  "description_es": "En 1966, Lamar Hunt, dueño de un equipo, propuso medio en broma el nombre «Super Bowl» porque sus hijos jugaban con una Super Ball, una pelotita que rebotaba altísimo. El primer partido, en 1967, se llamó oficialmente «Juego de Campeonato Mundial AFL-NFL».",
+  "description_en": "In 1966, team owner Lamar Hunt half-jokingly suggested the name 'Super Bowl' because his kids played with a Super Ball, a tiny ball that bounced super high. The first game, in 1967, was officially called the 'AFL-NFL World Championship Game'.",
+  "hashtags": [
+    "FutbolAmericano",
+    "SuperBowl",
+    "NFL"
+  ],
+  "fuentes": [
+    "https://www.history.com/articles/super-bowl-name-nfl-football-origins",
+    "https://www.cbssports.com/nfl/news/why-is-it-called-the-super-bowl-how-name-of-nfls-signature-game-was-birthed-by-childs-toy-lamar-hunts-wit/"
+  ],
+  "verificado": "2026-12-19: Lamar Hunt dijo «Super Bowl» en 1966 inspirado por la Super Ball de sus hijos (History, CBS Sports); el primer partido, 15 ene 1967, se llamó oficialmente «AFL-NFL World Championship Game» (History, CBS). La fecha exacta en que el nombre se volvió oficial difiere entre fuentes, por eso el guion dice solo «después».",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el Super Bowl se llama así por un juguete? ¡Una pelotita que rebotaba altísimo!",
+      "narration_en": "Did you know the Super Bowl is named after a toy? A tiny ball that bounced super high!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos sesenta y seis, dos ligas de fútbol americano decidieron jugar una gran final juntas.",
+      "narration_en": "In nineteen sixty-six, two football leagues decided to play one big final together.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1966"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "objeto": "balon_americano",
+        "cifra": {
+          "valor": "1966",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Faltaba un nombre. Lamar Hunt, dueño de un equipo, veía a sus hijos jugar con una Super Ball.",
+      "narration_en": "It needed a name. Lamar Hunt, a team owner, watched his kids play with a Super Ball.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "sala_tv"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Medio en broma, propuso llamarlo Super Bowl. ¡Y a todos se les quedó el nombre!",
+      "narration_en": "Half joking, he suggested calling it the Super Bowl. And the name stuck with everyone!",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "titulo_periodico": "SUPER BOWL"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El primer partido, en mil novecientos sesenta y siete, tenía un nombre larguísimo. Super Bowl se volvió oficial después.",
+      "narration_en": "The first game, in nineteen sixty-seven, had a super long name. Super Bowl became official later.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1966",
+          "1967"
+        ]
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1967",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Si tú inventaras un torneo, ¿cómo lo llamarías? Cuéntame en los comentarios.",
+      "narration_en": "If you invented a tournament, what would you call it? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

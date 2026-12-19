@@ -1,0 +1,121 @@
+{
+  "slug": "el-pulpo-de-la-buena-suerte",
+  "deporte": "hockey",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué en Detroit lanzan un pulpo al hielo? 🏒",
+  "title_en": "Why do Detroit hockey fans throw an octopus on the ice? 🏒",
+  "miniatura": "8 brazos, 8 victorias",
+  "description_es": "El 15 de abril de 1952, los hermanos Pete y Jerry Cusimano lanzaron un pulpo al hielo en Detroit: sus ocho brazos representaban las ocho victorias que hacían falta para ganar la Copa Stanley. Los Red Wings ganaron los ocho partidos seguidos.",
+  "description_en": "On April 15, 1952, brothers Pete and Jerry Cusimano threw an octopus onto the ice in Detroit: its eight arms stood for the eight wins needed to take the Stanley Cup. The Red Wings won all eight games in a row.",
+  "hashtags": [
+    "Hockey",
+    "NHL",
+    "Tradiciones"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Legend_of_the_Octopus",
+    "https://www.nbcwashington.com/news/sports/nhl/why-do-red-wings-fans-throw-octopuses-on-the-ice/3551885/"
+  ],
+  "verificado": "2026-12-19: el 15 abr 1952 los hermanos Cusimano, con tiendas en el Eastern Market de Detroit, lanzaron el primer pulpo en el Olympia Stadium; 8 brazos = 8 victorias necesarias en los playoffs de 1952; los Red Wings barrieron a Toronto y Montreal (Wikipedia, NBC Washington).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué en Detroit lanzan un pulpo al hielo en los partidos de hockey? Es una historia de buena suerte.",
+      "narration_en": "Why do fans in Detroit throw an octopus on the ice at hockey games? It's a good luck story.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "disco"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Todo empezó en mil novecientos cincuenta y dos, con dos hermanos que tenían tiendas en el mercado de Detroit.",
+      "narration_en": "It all started in nineteen fifty-two, with two brothers who had shops at a Detroit market.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1952"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1952",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En esa época, para ganar la copa había que ganar ocho partidos de playoffs.",
+      "narration_en": "Back then, to win the cup you had to win eight playoff games.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "PARTIDOS",
+          "etiqueta_en": "GAMES"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Y cuántos brazos tiene un pulpo? ¡Ocho! Por eso lanzaron uno, como amuleto.",
+      "narration_en": "And how many arms does an octopus have? Eight! So they threw one, as a lucky charm.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8",
+        "contar": true
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "BRAZOS",
+          "etiqueta_en": "ARMS"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¡Y funcionó! Ese año los Red Wings ganaron sus ocho partidos seguidos y se llevaron la copa.",
+      "narration_en": "And it worked! That year the Red Wings won all eight games in a row and took the cup.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "VICTORIAS",
+          "etiqueta_en": "WINS"
+        }
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Tú tienes un amuleto de la buena suerte? Cuéntame en los comentarios.",
+      "narration_en": "Do you have a good luck charm? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "maquina"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

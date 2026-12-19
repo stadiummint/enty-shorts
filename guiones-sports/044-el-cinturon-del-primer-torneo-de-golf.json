@@ -1,0 +1,115 @@
+{
+  "slug": "el-cinturon-del-primer-torneo-de-golf",
+  "deporte": "golf",
+  "tema": "historia",
+  "title_es": "El premio del torneo de golf más antiguo era… ¡un cinturón! ⛳",
+  "title_en": "The prize at golf's oldest tournament was… a belt! ⛳",
+  "miniatura": "El premio era un cinturón",
+  "description_es": "El primer Open se jugó el 17 de octubre de 1860 en Prestwick, Escocia, con solo ocho golfistas y tres vueltas a un campo de doce hoyos. Ganó Willie Park con 174 golpes y su premio fue un cinturón de piel roja con hebilla de plata.",
+  "description_en": "The first Open was played on October 17, 1860, at Prestwick, Scotland, with only eight golfers and three rounds of a twelve-hole course. Willie Park won with 174 strokes, and his prize was a red leather belt with a silver buckle.",
+  "hashtags": [
+    "Golf",
+    "TheOpen",
+    "HistoriaDelGolf"
+  ],
+  "fuentes": [
+    "https://www.theopen.com/latest/2018/10/story-of-the-1st-open-on-its-158th-birthday",
+    "https://en.wikipedia.org/wiki/1860_Open_Championship",
+    "https://en.wikipedia.org/wiki/Challenge_Belt"
+  ],
+  "verificado": "2026-12-19: 17 oct 1860 en Prestwick, 8 jugadores, 3 vueltas a 12 hoyos (36), ganó Willie Park Sr. con 174, dos menos que Old Tom Morris (The Open, Wikipedia); premio: Challenge Belt de cuero rojo marroquí con hebilla de plata (The Open, Wikipedia Challenge Belt).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el premio del torneo de golf más antiguo del mundo era un cinturón?",
+      "narration_en": "Did you know the prize at the world's oldest golf tournament was a belt?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Se jugó en Escocia, en mil ochocientos sesenta, en un campo llamado Prestwick.",
+      "narration_en": "It was played in Scotland, in eighteen sixty, on a course called Prestwick.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1860"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1860",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Solo jugaron ocho golfistas, y dieron tres vueltas a un campo de doce hoyos.",
+      "narration_en": "Only eight golfers played, and they went around a twelve-hole course three times.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8",
+        "contar": true
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "GOLFISTAS",
+          "etiqueta_en": "GOLFERS"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Ganó Willie Park, con ciento setenta y cuatro golpes en total.",
+      "narration_en": "Willie Park won, with one hundred seventy-four strokes in total.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "174"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "presentar",
+        "cifra": {
+          "valor": "174",
+          "etiqueta": "GOLPES",
+          "etiqueta_en": "STROKES"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Su premio no fue dinero ni copa: fue un cinturón de piel roja con hebilla de plata.",
+      "narration_en": "His prize wasn't money or a cup: it was a red leather belt with a silver buckle.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Hoy ese torneo se llama The Open. ¿Qué premio te gustaría ganar a ti? Cuéntame en los comentarios.",
+      "narration_en": "Today that tournament is called The Open. What prize would you like to win? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

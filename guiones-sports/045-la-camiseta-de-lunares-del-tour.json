@@ -1,0 +1,107 @@
+{
+  "slug": "la-camiseta-de-lunares-del-tour",
+  "deporte": "ciclismo",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué el mejor escalador del Tour viste de lunares? 🚴",
+  "title_en": "Why does the Tour's best climber wear polka dots? 🚴",
+  "miniatura": "La camiseta de lunares",
+  "description_es": "El Tour de Francia premia al mejor en la montaña desde 1933, pero la camiseta blanca con lunares rojos llegó en 1975, cuando el premio lo patrocinaba la marca de chocolates Poulain.",
+  "description_en": "The Tour de France has rewarded its best climber since 1933, but the white jersey with red polka dots arrived in 1975, when the prize was sponsored by the Poulain chocolate brand.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrance",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://cyclingarchives.com/tour-de-france-polka-dot-jersey-king-of-the-mountains-history/",
+    "https://en.wikipedia.org/wiki/Chocolat_Poulain",
+    "https://www.procyclingstats.com/key-event/zoetemelk-first-bearer-of-the-polkadot-jersey"
+  ],
+  "verificado": "2026-12-19: clasificación de la montaña desde 1933 (Cycling Archives); camiseta de lunares desde 1975 con patrocinio de Chocolat Poulain (Wikipedia, ProCyclingStats, Cycling Archives). Las fuentes no coinciden en si el diseño copió el empaque de Poulain, por eso el guion no lo dice.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el mejor escalador del Tour de Francia viste una camiseta con lunares rojos?",
+      "narration_en": "Why does the best climber in the Tour de France wear a jersey with red polka dots?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "camiseta_amarilla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El Tour premia al mejor en las montañas desde mil novecientos treinta y tres.",
+      "narration_en": "The Tour has rewarded the best rider in the mountains since nineteen thirty-three.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1933"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "1933",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Pero la camiseta blanca con lunares rojos llegó mucho después, en mil novecientos setenta y cinco.",
+      "narration_en": "But the white jersey with red polka dots came much later, in nineteen seventy-five.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1933",
+          "1975"
+        ]
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "1975",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Ese año, el premio de la montaña lo patrocinaba una marca francesa de chocolates.",
+      "narration_en": "That year, the mountain prize was sponsored by a French chocolate brand.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "FRA"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Desde entonces, quien sube mejor las montañas se pone la camiseta de lunares.",
+      "narration_en": "Since then, whoever climbs the mountains best gets to wear the polka dot jersey.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te gusta más la camiseta amarilla o la de lunares? Cuéntame en los comentarios.",
+      "narration_en": "Do you like the yellow jersey or the polka dot one better? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
