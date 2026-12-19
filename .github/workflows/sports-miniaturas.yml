@@ -1,10 +1,12 @@
 name: Sports · Poner miniaturas a los Shorts y videos largos
 
 # YouTube solo deja miniaturas personalizadas en canales verificados. Esto le pone la portada a los Shorts y
-# largos de Enty Sports que se subieron sin ella. Corre a mano y cada día después de producir el largo.
+# largos de Enty Sports que se subieron sin ella. Pone UNA por corrida y nunca antes de 10 min desde la anterior
+# (campo miniatura_en del historial), porque YouTube responde 429 («demasiadas miniaturas») si se suben muchas
+# de un jalón. Corre cada 10 minutos; si no hay pendientes termina en segundos.
 on:
   schedule:
-    - cron: "30 9 * * *"   # 3:30 am Ciudad de México
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       ya:
@@ -14,7 +16,7 @@ on:
 permissions:
   contents: write
 
-concurrency: ${{ inputs.ya && format('miniatura-{0}', inputs.ya) || 'enty-sports-largos' }}
+concurrency: ${{ inputs.ya && format('miniatura-{0}', inputs.ya) || 'enty-sports-miniaturas' }}
 
 jobs:
   miniaturas:
@@ -44,11 +46,26 @@ jobs:
         with:
           path: ~/.cache/enty-actores
           key: enty-actores-rain-v1
+      - name: ¿Hay miniaturas pendientes?
+        id: hay
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          n = 0
+          for f in ("data/sports/historial.json", "data/sports/historial_largos.json"):
+              p = pathlib.Path(f)
+              if p.exists():
+                  n += sum(1 for h in json.loads(p.read_text()) if h.get("youtube_id") and not h.get("miniatura_puesta"))
+          print(f"pendientes={n}")
+          PY
       - uses: actions/setup-python@v5
+        if: inputs.ya || steps.hay.outputs.pendientes != '0'
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y libcairo2
-      - run: pip install pillow cairosvg numpy requests google-api-python-client google-auth
+      - if: inputs.ya || steps.hay.outputs.pendientes != '0'
+        run: sudo apt-get update && sudo apt-get install -y libcairo2
+      - if: inputs.ya || steps.hay.outputs.pendientes != '0'
+        run: pip install pillow cairosvg cairocffi numpy requests google-api-python-client google-auth
       - name: Miniatura 3D de un Short ya subido
         if: inputs.ya
         env:
@@ -60,7 +77,7 @@ jobs:
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
         run: python -m sports.portada --ya "${{ inputs.ya }}"
       - name: Poner miniaturas
-        if: ${{ !inputs.ya }}
+        if: ${{ !inputs.ya && steps.hay.outputs.pendientes != '0' }}
         env:
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
@@ -71,6 +88,6 @@ jobs:
           python -m sports.largo miniaturas || rc=1
           exit $rc
       - name: Guardar historial
-        if: always() && !inputs.ya
+        if: always() && !inputs.ya && steps.hay.outputs.pendientes != '0'
         run: >-
           python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial.json data/sports/historial_largos.json

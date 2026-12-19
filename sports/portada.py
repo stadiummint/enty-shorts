@@ -5,8 +5,10 @@
 """
 import argparse
 import json
+import os
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter
@@ -125,7 +127,41 @@ def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> P
     return out
 
 
-def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None) -> bool:
+# YouTube responde 429 («demasiadas miniaturas recientes») si se suben muchas seguidas. Por eso se pone una a la
+# vez y nunca antes de SPORTS_MINIATURA_PAUSA (10 min) desde la anterior; la hora de cada una queda en el
+# historial (`miniatura_en`) para que la respeten todos los flujos. Lo que quede pendiente lo pone
+# sports-miniaturas, que corre cada 10 minutos, siempre antes de que el Short se publique.
+PAUSA_S = int(os.getenv("SPORTS_MINIATURA_PAUSA", "600"))
+PAUSA_LIMITE_S = int(os.getenv("SPORTS_MINIATURA_PAUSA_429", "3600"))   # tras un 429, una hora sin intentar
+LIMITE = "limite"
+
+
+def _ahora() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def falta_para_poner(hist: list[dict]) -> float:
+    """Segundos que faltan para poder poner otra miniatura (0 si ya se puede)."""
+    todos = list(hist)
+    try:
+        from .largo import load_history as cargar_historial_largos
+        todos += cargar_historial_largos()
+    except Exception:  # noqa: BLE001
+        pass
+    ahora = datetime.now(timezone.utc)
+
+    def falta(campo: str, pausa: int) -> float:
+        horas = [h[campo] for h in todos if h.get(campo)]
+        if not horas:
+            return 0.0
+        ultima = datetime.strptime(max(horas), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return max(0.0, pausa - (ahora - ultima).total_seconds())
+
+    return max(falta("miniatura_en", PAUSA_S), falta("miniatura_429_en", PAUSA_LIMITE_S))
+
+
+def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None):
+    """Pone la miniatura. Devuelve True si quedó, LIMITE si YouTube pidió esperar (429) y False si falló."""
     from googleapiclient.http import MediaFileUpload
 
     arte = G.ruta_arte_portada(C.OUT / "prep" / slug) if slug else None
@@ -135,7 +171,11 @@ def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None)
         print(f"   Miniatura puesta a {video_id}.")
         return True
     except Exception as exc:  # noqa: BLE001 — sin canal verificado YouTube no deja poner miniaturas
-        print(f"   (No se pudo poner la miniatura a {video_id}: {str(exc)[:200]})")
+        texto = str(exc)
+        print(f"   (No se pudo poner la miniatura a {video_id}: {texto[:200]})")
+        if "429" in texto or "too many thumbnails" in texto.lower():
+            print("   YouTube pidió esperar: queda pendiente para la siguiente corrida.")
+            return LIMITE
         return False
 
 
@@ -150,13 +190,33 @@ def pendientes() -> None:
     if not pend:
         print("Todos los Shorts ya tienen miniatura.")
         return
+    espera = falta_para_poner(hist)
+    if espera > 0:
+        print(f"{len(pend)} Shorts sin miniatura; la anterior se puso hace poco, la siguiente en {espera / 60:.0f} min.")
+        return
+    # una por corrida, la que se publica primero
+    pend.sort(key=lambda h: h.get("publicar_en") or "")
+    h = pend[0]
+    print(f"{len(pend)} Shorts sin miniatura; va la de {h['slug']} (sale {h.get('publicar_en')}).")
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
     fallos = 0
-    for h in pend:
-        if poner(yt, h["youtube_id"], h.get("title_es", ""), h.get("deporte") or "futbol"):
-            h["miniatura_puesta"] = True
-        else:
-            fallos += 1
+    slug = None
+    if C.ESTILO == "ilustrado":         # el mismo arte 2D que habría puesto la producción
+        gp = next((q for q in C.GUIONES.glob("*.json")
+                   if json.loads(q.read_text(encoding="utf-8")).get("slug") == h["slug"]), None)
+        if gp:
+            from . import ilustrado
+            g = json.loads(gp.read_text(encoding="utf-8"))
+            ilustrado.arte_portada(g, G.ruta_arte_portada(C.OUT / "prep" / h["slug"]))
+            slug = h["slug"]
+    r = poner(yt, h["youtube_id"], h.get("miniatura") or h.get("title_es", ""), h.get("deporte") or "futbol", slug)
+    h["miniatura_en"] = _ahora()
+    if r is True:
+        h["miniatura_puesta"] = True
+    elif r is LIMITE:
+        h["miniatura_429_en"] = _ahora()   # YouTube pidió esperar: la siguiente, en una hora
+    else:
+        fallos += 1
     path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     if fallos:
         sys.exit(1)
@@ -177,7 +237,7 @@ def ya(slug: str) -> None:
     dep = g.get("deporte") or "futbol"
     G.render_arte_portada(dep, False, G.ruta_arte_portada(C.OUT / "prep" / slug))
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
-    if not poner(yt, h["youtube_id"], g.get("miniatura") or g["title_es"], dep, slug):
+    if poner(yt, h["youtube_id"], g.get("miniatura") or g["title_es"], dep, slug) is not True:
         sys.exit(1)
     h["miniatura_puesta"] = True
     path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")

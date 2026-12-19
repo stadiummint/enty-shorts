@@ -16,7 +16,7 @@ import math
 import os
 import subprocess
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -500,6 +500,7 @@ def upload(ep: dict, res: dict, when: str | None) -> str:
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()
         res["miniatura_puesta"] = True
+        res["miniatura_en"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         print("   Miniatura puesta.")
     except Exception as exc:  # noqa: BLE001 — sin canal verificado YouTube no deja poner miniaturas; elige una sola
         print(f"   (No se pudo poner la miniatura: {exc})")
@@ -518,10 +519,16 @@ def poner_miniaturas() -> None:
     if not pend:
         print("Todos los largos ya tienen miniatura.")
         return
+    from .portada import falta_para_poner
+    from .guion import load_history as historial_shorts
+    espera = falta_para_poner(historial_shorts())
+    if espera > 0:      # una miniatura cada 10 min entre Shorts y largos, para que YouTube no responda 429
+        print(f"{len(pend)} largos sin miniatura; la siguiente en {espera / 60:.0f} min.")
+        return
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
     guiones = {load(p).get("slug"): p for p in LARGOS.glob("*.json")}
     fallos = 0
-    for h in pend:
+    for h in pend[:1]:
         if h["slug"] not in guiones:
             print(f"   Sin guion para {h['slug']}; lo salto.")
             continue
@@ -529,6 +536,7 @@ def poner_miniaturas() -> None:
         try:
             yt.thumbnails().set(videoId=h["youtube_id"], media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
             h["miniatura_puesta"] = True
+            h["miniatura_en"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             print(f"   Miniatura puesta a {h['youtube_id']} ({h['slug']}).")
         except Exception as exc:  # noqa: BLE001
             fallos += 1
@@ -647,7 +655,8 @@ def main() -> None:
             hist.append({"date": date.today().isoformat(), "slug": ep["slug"], "title_es": ep["title_es"],
                          "youtube_id": vid, "publicar_en": when, "segundos": res["seconds"],
                          "description_es": ep["description_es"], "largo": True,
-                         **({"miniatura_puesta": True} if res.get("miniatura_puesta") else {})})
+                         **({"miniatura_puesta": True, "miniatura_en": res["miniatura_en"]}
+                            if res.get("miniatura_puesta") else {})})
             save_history(hist)
 
 
