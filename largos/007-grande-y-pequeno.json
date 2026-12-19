@@ -1,0 +1,1954 @@
+{
+ "slug": "grande-y-pequeno",
+ "tema": "grande y pequeño (opuestos)",
+ "title_es": "Grande y pequeño con Enty 🐻 | Aprende los opuestos | Video educativo para niños",
+ "miniatura": "¡Grande y pequeño!",
+ "description_es": "Aprende los opuestos con Enty y sus amigos: grande y pequeño, mucho y poco, rápido y lento, pesado y ligero. Tus hijos comparan, ordenan por tamaño, cuentan y escuchan un cuento sobre jugar juntos. Incluye baile de los opuestos, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "grande y pequeño",
+  "opuestos para niños",
+  "aprender los opuestos",
+  "mucho y poco",
+  "rápido y lento",
+  "video educativo preescolar"
+ ],
+ "hashtags": [
+  "#OpuestosParaNiños",
+  "#GrandeYPequeño",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a jugar con cosas grandes y cosas pequeñas. ¡Y con otros opuestos muy divertidos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Grande y pequeño!",
+    "items": [
+     "pelota:rojo",
+     "oso",
+     "abeja",
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Opuestos son dos cosas muy, muy diferentes. Como grande y pequeño. Como mucho y poco. Como rápido y lento.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Los opuestos!",
+    "items": [
+     "sol",
+     "luna",
+     "conejo",
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Tú vas a jugar conmigo con todo tu cuerpo. Cuando yo diga grande, abres los brazos. Cuando diga pequeño, te haces bolita. ¿Listo? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Juega conmigo!",
+    "items": [
+     "globo:azul",
+     "globo:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Primera palabra: grande. Dilo conmigo: ¡gran-de! ¡Grande! Abre tus brazos muy, muy anchos, así de grande.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Grande",
+    "color": "azul",
+    "item": "oso",
+    "sub": "El oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Grande y pequeño",
+   "sonido": "boing",
+   "pausa": 1.5
+  },
+  {
+   "texto": "El oso es grande. Tiene patas grandes, una panza grande y un abrazo enorme. ¡Grande, grande, grande!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Grande",
+    "color": "cafe",
+    "item": "oso",
+    "sub": "Oso grande"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora la otra palabra: pequeño. Dilo conmigo: ¡pe-que-ño! ¡Pequeño! Hazte chiquitito, como una bolita.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pequeño",
+    "color": "amarillo",
+    "item": "abeja",
+    "sub": "La abeja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La abeja es pequeña. Tan pequeña que cabe en una flor. ¡Bzz, bzz! Pequeña, pequeña, pequeña.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pequeña",
+    "color": "amarillo",
+    "item": "abeja",
+    "sub": "Abeja pequeña"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Mira estas dos pelotas. Una es grande y otra es pequeña. ¿Cuál es la grande? ¡Señálala con tu dedito!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.45,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.75,
+      "tamano": "pequeno"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Muy bien! La roja es la grande. Y la azul es la pequeña. ¡Grande y pequeño son opuestos!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.45,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.75,
+      "tamano": "pequeno"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Ahora tú. Cuando yo diga grande, abres los brazos. ¿Preparado? ¡Grande! ¡Muy bien, qué grandote!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Grande!",
+    "items": [
+     "oso",
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y cuando yo diga pequeño, te haces bolita. ¡Pequeño! ¡Ja, ja! Qué bolita tan chiquita.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Pequeño!",
+    "items": [
+     "abeja",
+     "mariquita"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Grande! ¡Pequeño! ¡Grande! ¡Pequeño! Eres rapidísimo. ¡Qué bien juegas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Otra vez!",
+    "items": [
+     "pelota:rojo",
+     "pelota:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.0,
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Mira tu cuerpo. Tus manos son pequeñas. Las manos de mamá o de papá son grandes. ¡Junten sus manos y compárenlas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Tus manos!",
+    "items": [
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "En tu casa también hay cosas grandes y pequeñas. La cama es grande. La cuchara es pequeña. La puerta es grande. El botón es pequeño.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "lapiz"
+    ],
+    "etiquetas": [
+     "Casa grande",
+     "Lápiz pequeño"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora mira este árbol. ¡Es grande, grande! Y esta hoja que se cayó es pequeña, pequeña.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "arbol",
+      "x": 0.55,
+      "tamano": "grande"
+     },
+     {
+      "item": "hoja",
+      "x": 0.85,
+      "tamano": "pequeno"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y este hongo… ¿será grande o pequeño? ¡Pequeño! Mucho más pequeño que el árbol.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "arbol",
+      "x": 0.55,
+      "tamano": "grande"
+     },
+     {
+      "item": "hongo",
+      "x": 0.85,
+      "tamano": "pequeno"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Lo grande y lo pequeño cambia según con qué lo comparas. El gato es pequeño junto al oso…",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gato",
+     "oso"
+    ],
+    "etiquetas": [
+     "Pequeño",
+     "Grande"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "…pero el mismo gato es grande junto a la mariquita. ¡Qué curioso! Depende de quién esté al lado.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gato",
+     "mariquita"
+    ],
+    "etiquetas": [
+     "Grande",
+     "Pequeña"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Vamos a ordenar del más pequeño al más grande. Primero, el más pequeñito: la mariquita.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita"
+    ],
+    "etiquetas": [
+     "Pequeñita"
+    ],
+    "texto": "Del pequeño al grande"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Ordenamos por tamaño"
+  },
+  {
+   "texto": "Después, un poco más grande: el pollito. ¡Pío, pío!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita",
+     "pollito"
+    ],
+    "etiquetas": [
+     "Pequeñita",
+     "Mediano"
+    ],
+    "texto": "Del pequeño al grande"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Luego, más grande todavía: el perro. ¡Guau!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita",
+     "pollito",
+     "perro"
+    ],
+    "etiquetas": [
+     "Pequeñita",
+     "Mediano",
+     "Grande"
+    ],
+    "texto": "Del pequeño al grande"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Y el más grande de todos: ¡el oso! Dilo conmigo: pequeño, mediano, grande, ¡enorme!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita",
+     "pollito",
+     "perro",
+     "oso"
+    ],
+    "etiquetas": [
+     "Pequeñita",
+     "Mediano",
+     "Grande",
+     "Enorme"
+    ],
+    "texto": "Del pequeño al grande"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Mediano quiere decir ni grande ni pequeño, justo en medio. Como tú: ni bebé, ni adulto. ¡Tú eres mediano!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Mediano!",
+    "items": [
+     "pollito"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora otro par de opuestos: mucho y poco. Dilo conmigo: ¡mu-cho! ¡Mucho! Y ahora: ¡po-co! ¡Poco!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Mucho y poco!",
+    "items": [
+     "fresa",
+     "fresa",
+     "fresa",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Mucho y poco",
+   "sonido": "whoosh",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Mira, aquí hay poquitas fresas. Vamos a contarlas con tu dedito. Una… y dos.",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Solo dos fresas. ¡Eso es poco! Poquito, poquito. Casi no alcanza para compartir.",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "triste",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora llegan más fresas. Cuenta conmigo: tres, cuatro, cinco, seis, siete, ocho.",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 8
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.0
+  },
+  {
+   "texto": "¡Ocho fresas! Eso es mucho. ¡Muchas, muchas fresas! Ahora sí alcanza para todos los amigos.",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 8
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "Poco es cuando hay casi nada. Mucho es cuando hay un montón. Abre los brazos y di: ¡mucho! Junta tus deditos y di: ¡poco!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Mucho! ¡Poco!",
+    "items": [
+     "uva",
+     "uva",
+     "uva",
+     "fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Miremos al cielo. Aquí hay una sola nube. ¿Hay muchas nubes o pocas? ¡Pocas! Solo una.",
+   "visual": {
+    "tipo": "contar",
+    "item": "nube",
+    "n": 1
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y ahora se juntan más nubes: dos, tres, cuatro, cinco, seis. ¡Muchas nubes! Seguro va a llover.",
+   "visual": {
+    "tipo": "contar",
+    "item": "nube",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "En el jardín hay muchas flores. Cuenta conmigo: una, dos, tres, cuatro, cinco, seis, siete. ¡Muchas flores!",
+   "visual": {
+    "tipo": "contar",
+    "item": "flor",
+    "n": 7
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "¿Y en tu plato? A veces hay mucha comida y a veces poca. Si tienes mucha hambre, ¡pides mucho!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Mucho o poco?",
+    "items": [
+     "manzana",
+     "platano",
+     "zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Juego rápido. Mira el estanque. Aquí nadan unos peces azules. ¿Son muchos o son pocos? Piénsalo…",
+   "visual": {
+    "tipo": "contar",
+    "item": "pez:azul",
+    "n": 9
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Son muchos! Nueve peces azules, un montón. Si solo hubiera uno, serían poquitos. ¡Muchos peces!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pez:azul",
+    "n": 9
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota"
+  },
+  {
+   "texto": "¡Otro par de opuestos! Rápido y lento. Dilo conmigo, muy rápido: ¡rápido! Y ahora muy despacito: ¡leeeen-to!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Rápido y lento!",
+    "items": [
+     "conejo",
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Rápido y lento",
+   "sonido": "zum",
+   "pausa": 1.5
+  },
+  {
+   "texto": "El conejo es rápido. Salta, salta y en un ratito ya llegó lejos. ¡Zum! ¡Rápido!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rápido",
+    "color": "gris",
+    "item": "conejo",
+    "sub": "Conejo rápido"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum"
+  },
+  {
+   "texto": "El caracol es lento. Camina despacito, despacito, con su casita en la espalda. Leeento.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Lento",
+    "color": "verde",
+    "item": "caracol",
+    "sub": "Caracol lento"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora tú. Mueve tus manos muy rápido, ¡rápido, rápido, rápido! ¡Qué veloz!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Rápido!",
+    "items": [
+     "conejo",
+     "carro"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Y ahora muy lento, como el caracol. Despacito… despacito… despacito. ¡Muy bien!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Leeento…",
+    "items": [
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "El carro va rápido por la calle. ¡Rrrum! Y el caracol va lento por el jardín. ¡Él es el campeón de lento!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "carro",
+     "caracol"
+    ],
+    "etiquetas": [
+     "Rápido",
+     "Lento"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¿Sabías que ser lento no es malo? El caracol va lento, pero mira todo con calma. Y siempre llega.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Lento",
+    "color": "verde",
+    "item": "caracol",
+    "sub": "¡Siempre llega!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora un cuento. Se llama: la pelota más grande del mundo. Tito encontró una pelota enorme en el jardín.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.3,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.8,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.55,
+      "tamano": "grande"
+     }
+    ],
+    "habla": "enty"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Cuento: la pelota de Tito",
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Qué pelota tan grande! —dijo Tito—. Quiero jugar con ella, pero pesa mucho. No la puedo patear solo.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.3,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.8,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.55,
+      "tamano": "grande"
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Entonces llegó Kiki volando, con una pelota pequeñita. —Mi pelota es pequeña. ¡La puedo llevar en mis patitas!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.2,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.85,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.35,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.65,
+      "tamano": "pequeno",
+      "lugar": "aire"
+     }
+    ],
+    "habla": "kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "—Pero la pelota pequeña rueda muy lejos —dijo Kiki—. ¡Y yo soy muy pequeño para correr tras ella!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.2,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.5,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.85,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.35,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.9,
+      "tamano": "pequeno"
+     }
+    ],
+    "habla": "kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Enty tuvo una idea. —¿Y si jugamos juntos? Tito empuja la pelota grande, y Kiki y yo jugamos con la pequeña.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.2,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.35,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.65,
+      "tamano": "pequeno"
+     }
+    ],
+    "habla": "enty"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Llegaron Lumi y Nubi y ayudaron a empujar. ¡Uno, dos, tres! La pelota grande rodó despacito, lenta, lenta.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "caminar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.55,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.72,
+      "tamano": "grande"
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "Y la pelota pequeña rebotaba rápido, rápido, ¡boing, boing, boing! Todos se rieron muchísimo.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:azul",
+      "x": 0.35,
+      "tamano": "pequeno",
+      "lugar": "aire"
+     },
+     {
+      "item": "pelota:rojo",
+      "x": 0.65,
+      "tamano": "grande"
+     }
+    ],
+    "habla": "enty"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "—Lo grande y lo pequeño juntos son más divertidos —dijo Tito—. ¡Y jugar con amigos es lo mejor! Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.72,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.45,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.8,
+      "tamano": "pequeno"
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "campanita",
+   "pausa": 1.0
+  },
+  {
+   "texto": "Del cuento aprendimos otro opuesto: pesado y ligero. Dilo conmigo: ¡pe-sa-do! Y ahora: ¡li-ge-ro!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Pesado y ligero!",
+    "items": [
+     "piedra",
+     "hoja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   },
+   "capitulo": "Pesado y ligero",
+   "sonido": "whoosh",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La piedra es pesada. Cuesta mucho levantarla. ¡Uf, uf! Haz como que levantas una piedra pesada.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pesado",
+    "color": "gris",
+    "item": "piedra",
+    "sub": "Piedra pesada"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "La hoja es ligera. Sopla el viento y ¡fiu! la hoja vuela. Sopla tú también: ¡fiuuu!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Ligero",
+    "color": "verde",
+    "item": "hoja",
+    "sub": "Hoja ligera"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh",
+   "pausa": 2.0
+  },
+  {
+   "texto": "El globo también es ligero. Sube, sube y flota en el aire. ¡Qué ligero!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.5,
+      "lugar": "aire"
+     },
+     {
+      "item": "globo:amarillo",
+      "x": 0.7,
+      "lugar": "aire"
+     },
+     {
+      "item": "piedra",
+      "x": 0.85,
+      "tamano": "grande"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y la piedra se queda en el suelo, porque es pesada. Lo pesado baja. Lo ligero flota.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.5,
+      "lugar": "aire"
+     },
+     {
+      "item": "globo:amarillo",
+      "x": 0.7,
+      "lugar": "aire"
+     },
+     {
+      "item": "piedra",
+      "x": 0.85,
+      "tamano": "grande"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "En tu casa, una almohada es ligera y una mochila llena de libros es pesada. ¡Por eso papá la carga!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "libro",
+     "libro",
+     "libro"
+    ],
+    "etiquetas": [
+     "Pesado",
+     "Pesado",
+     "¡Uf!"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Es hora de moverse! Vamos a bailar el baile de los opuestos. Ponte de pie, amiguito. ¡Arriba!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "El baile de los opuestos",
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando diga grande, estírate hasta el cielo. ¡Grande! Estira tus brazos, sube en puntitas. ¡Muy alto!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Grande!",
+    "items": [
+     "arbol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Cuando diga pequeño, agáchate y hazte bolita. ¡Pequeño! Bolita, bolita. ¡Qué bien!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Pequeño!",
+    "items": [
+     "semilla"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora rápido: aplaude rápido, rápido, rápido. ¡Plas, plas, plas, plas! ¡Qué ruido tan alegre!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Rápido!",
+    "items": [
+     "conejo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 2.0
+  },
+  {
+   "texto": "Y ahora lento: aplaude despacito… plas… plas… plas. Muy suave, como el caracol.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Lento…",
+    "items": [
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Ahora salta como algo pesado: ¡pum! ¡pum! Pies fuertes en el piso. ¡Como un oso!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Pesado!",
+    "items": [
+     "oso"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2.0
+  },
+  {
+   "texto": "Y ahora muévete ligero, como una hoja en el viento. Gira despacito, muy suave. ¡Fiuuu!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Ligero!",
+    "items": [
+     "hoja",
+     "mariposa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "sonido": "whoosh",
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Una vez más, todo junto! ¡Grande! ¡Pequeño! ¡Rápido! ¡Lento! ¡Ja, ja! Eres el mejor bailarín.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Todo junto!",
+    "items": [
+     "oso",
+     "abeja",
+     "conejo",
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora respira profundo. Llena tu pancita grande de aire… y sácalo despacito. Muy bien. Ya estamos tranquilos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Respira…",
+    "items": [
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Vamos a repasar todo lo que aprendimos hoy. ¿Me ayudas? ¡Dilo conmigo!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Repaso!",
+    "items": [
+     "oso",
+     "abeja",
+     "fresa",
+     "conejo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   },
+   "capitulo": "Repaso",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Grande y pequeño. El oso es grande. La abeja es pequeña. ¡Grande y pequeño!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "abeja"
+    ],
+    "etiquetas": [
+     "Grande",
+     "Pequeño"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Mucho y poco. Muchas fresas, poquitas uvas. ¡Mucho y poco!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "fresa",
+     "fresa",
+     "uva"
+    ],
+    "etiquetas": [
+     "Mucho",
+     "Mucho",
+     "Mucho",
+     "Poco"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Rápido y lento. El conejo va rápido. El caracol va lento. ¡Rápido y lento!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "conejo",
+     "caracol"
+    ],
+    "etiquetas": [
+     "Rápido",
+     "Lento"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Pesado y ligero. La piedra es pesada. La hoja es ligera. ¡Pesado y ligero!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "piedra",
+     "hoja"
+    ],
+    "etiquetas": [
+     "Pesado",
+     "Ligero"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Y recuerda: pequeño, mediano, grande. La mariquita, el pollito y el oso. ¡Lo sabes todo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita",
+     "pollito",
+     "oso"
+    ],
+    "etiquetas": [
+     "Pequeño",
+     "Mediano",
+     "Grande"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Ahora, adivinanzas! Escucha bien y piensa. ¿Cuál de estos es el más grande?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "mariquita",
+     "casa",
+     "abeja"
+    ],
+    "respuesta": "casa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "tambor",
+   "pausa": 3
+  },
+  {
+   "texto": "¡La casa! La casa es grandísima. Adentro caben mamá, papá, tú y todos tus juguetes. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Grande",
+    "color": "azul",
+    "item": "casa",
+    "sub": "La casa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Siguiente. ¿Cuál de estos es el más lento?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "conejo",
+     "caracol",
+     "carro"
+    ],
+    "respuesta": "caracol"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El caracol! Despacito, despacito, con su casita. ¡Adivinaste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Lento",
+    "color": "verde",
+    "item": "caracol",
+    "sub": "El caracol"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Otra. ¿Cuál de estos es ligero y vuela con el viento?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "piedra",
+     "libro",
+     "hoja"
+    ],
+    "respuesta": "hoja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La hoja! Es tan ligera que el viento se la lleva. ¡Fiuuu! ¡Eres un genio!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Ligero",
+    "color": "verde",
+    "item": "hoja",
+    "sub": "La hoja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Última adivinanza. Aquí hay manzanas. Cuéntalas con tu dedito. ¿Son muchas o pocas?",
+   "visual": {
+    "tipo": "contar",
+    "item": "manzana",
+    "n": 10
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Diez manzanas! Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez. ¡Son muchas! ¡Ganaste todas las adivinanzas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "10",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "¡Muchas!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Una más de regalo! Yo soy pequeñita, roja con puntitos negros, y vivo en las hojas. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "mariquita",
+     "oso",
+     "perro"
+    ],
+    "respuesta": "mariquita"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La mariquita! Pequeña, pequeñita, con sus puntitos. ¡Qué bien lo hiciste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pequeña",
+    "color": "rojo",
+    "item": "mariquita",
+    "sub": "La mariquita"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Qué día tan divertido! Hoy aprendimos los opuestos: grande y pequeño, mucho y poco, rápido y lento, pesado y ligero.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota:rojo",
+      "x": 0.25,
+      "tamano": "grande"
+     },
+     {
+      "item": "pelota:azul",
+      "x": 0.75,
+      "tamano": "pequeno"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!",
+   "sonido": "campanita",
+   "pausa": 1.0,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Hoy en tu casa, busca algo grande y algo pequeño con tu familia. ¿Qué encontraste? ¡Cuéntaselo a mamá o a papá!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "casa",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Y recuerda lo que aprendió Tito: lo grande y lo pequeño juntos son más divertidos. ¡Como los amigos!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "corazon:rojo",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Mis amigos y yo nos despedimos con un abrazo grande, grande. ¡Adiós, amiguitos! Nos vemos pronto.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Y si a tu peque le gustó, pídele a un adulto que se suscriba al canal de Enty. ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "atardecer"
+   }
+  }
+ ]
+}
