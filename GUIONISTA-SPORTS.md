@@ -49,9 +49,9 @@ con `visual` (sale peor). Los subtítulos y la versión en inglés se hacen solo
 
 | Campo | Valores |
 |---|---|
-| `lugar` | `pregunta` (alguien pensando junto al objeto), `sala_tv` (familia viendo una tele de los 70), `taller` (pizarrón con un balón), `fabrica` (personas cosiendo/armando el objeto), `imprenta` (periódico gigante; `titulo_periodico`), `espacio` (satélite sobre la Tierra), `bandera` (`pais`: FRA, MEX, ITA, CRI, ARG, COL, ESP, ALE, BRA, USA, JPN), `objeto` (el objeto grande al centro), `comparacion` (`items` con `valor`, `unidad`), `estadio` (fútbol), `diamante` (béisbol), `hielo` (hockey/patinaje), `carretera` (ciclismo, el líder de amarillo adelante) |
+| `lugar` | `pregunta` (alguien pensando junto al objeto), `sala_tv` (familia viendo una tele de los 70), `taller` (pizarrón con un balón), `fabrica` (personas cosiendo/armando el objeto), `imprenta` (periódico gigante; `titulo_periodico`), `espacio` (satélite sobre la Tierra), `bandera` (`pais`: FRA, MEX, ITA, CRI, ARG, COL, ESP, ALE, BRA, USA, JPN), `objeto` (el objeto grande al centro), `comparacion` (`items` con `valor`, `unidad`), `parque` (un perro en el pasto; `accion` `olfatear` el objeto o `festejar` junto a él; `persona: true` agrega a alguien festejando), `estadio` (fútbol), `diamante` (béisbol), `hielo` (hockey/patinaje), `carretera` (ciclismo, el líder de amarillo adelante) |
 | `accion` | estadio: `patear`, `festejar` (`grupo`: 2-3), `presentar` (sostiene el `objeto`), `senalar`; hielo: `maquina`, `trabajar`, `patinar`; pregunta: `pensar` |
-| `objeto` | `balon`, `balon_cafe`, `pelota_beisbol`, `disco`, `periodico`, `cronometro`, `medalla`, `tele`, `camiseta_amarilla`, `bandera_XXX` |
+| `objeto` | `balon`, `balon_cafe`, `pelota_beisbol`, `disco`, `periodico`, `cronometro`, `medalla`, `tele`, `camiseta_amarilla`, `trofeo`, `perro`, `bandera_XXX`. En `estadio` con `festejar`, `perro: true` pone un perro festejando adelante |
 | `cifra` | `{"valor": "1970", "etiqueta": "MUNDIAL"}`: el número grande **con una palabra que diga qué es** (PUNTOS, GRAMOS, DÍAS, AÑO, MINUTOS…; si no está en la lista de traducciones de `sports/ilustrado.py`, agrega `etiqueta_en`). Nunca una sigla sola: un niño no lee «MEX» o «CRI»; para un país usa `lugar: bandera` |
 | `titulo` | un nombre propio corto que deba verse (TELSTAR) |
 

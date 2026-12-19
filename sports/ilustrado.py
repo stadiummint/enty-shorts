@@ -1010,6 +1010,56 @@ def medalla(ctx, x, y, r, t, color=(0.98, 0.78, 0.15)):
         ctx.restore()
 
 
+def perro(ctx, x, piso, s, t, mira: int = 1, olfatea: bool = False, salta: float = 0.0):
+    """Perro plano blanco con manchas negras (como Pickles): mueve la cola; si olfatea, baja la cabeza y la nariz
+    se mueve. `s` es el tamaño (el cuerpo mide unas 2.2 s de largo)."""
+    blanco, negro = (0.98, 0.97, 0.94), (0.16, 0.15, 0.2)
+    y = piso - 0.95 * s - salta * s
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(mira, 1)
+    # cola que se mueve
+    ang = -0.9 + 0.45 * math.sin(t * 12)
+    miembro(ctx, -1.0 * s, -0.15 * s, -1.0 * s - math.cos(ang) * 0.75 * s, -0.15 * s + math.sin(ang) * 0.75 * s,
+            0.18 * s, blanco, max(3, s * 0.06))
+    # patas (las de atrás un poco más oscuras para dar fondo)
+    for k, px in enumerate((-0.75, -0.45, 0.45, 0.75)):
+        paso = math.sin(t * 8 + k * 1.7) * 0.08 * s if salta == 0 and not olfatea else 0.0
+        miembro(ctx, px * s, 0.1 * s, px * s + paso, 0.95 * s, 0.2 * s, blanco if k % 2 else (0.9, 0.89, 0.86),
+                max(3, s * 0.06))
+    # cuerpo y mancha
+    ctx.new_path()
+    ctx.save()
+    ctx.scale(1.15, 0.55)
+    ctx.arc(0, 0, s, 0, 2 * math.pi)
+    ctx.restore()
+    relleno(ctx, blanco, max(4, s * 0.07))
+    ctx.new_path()
+    ctx.save()
+    ctx.translate(-0.25 * s, -0.12 * s)
+    ctx.scale(0.55, 0.32)
+    ctx.arc(0, 0, s, 0, 2 * math.pi)
+    ctx.restore()
+    relleno(ctx, negro, 0)
+    # cabeza: arriba y contenta, o abajo olfateando
+    hx_, hy = (1.15 * s, 0.25 * s + math.sin(t * 10) * 0.04 * s) if olfatea else (1.05 * s, -0.55 * s)
+    miembro(ctx, 0.8 * s, -0.15 * s, hx_ - 0.1 * s, hy, 0.42 * s, blanco, max(4, s * 0.07))   # cuello
+    circulo(ctx, hx_, hy, 0.42 * s, blanco, max(4, s * 0.07))
+    circulo(ctx, hx_ + 0.42 * s, hy + 0.1 * s, 0.22 * s, blanco, max(3, s * 0.06))             # hocico
+    circulo(ctx, hx_ + 0.6 * s, hy + 0.05 * s, 0.09 * s, negro, 0)                             # nariz
+    ctx.new_path()                                                                             # oreja negra caída
+    ctx.move_to(hx_ - 0.25 * s, hy - 0.3 * s)
+    ctx.curve_to(hx_ - 0.6 * s, hy - 0.2 * s, hx_ - 0.55 * s, hy + 0.35 * s, hx_ - 0.3 * s, hy + 0.3 * s)
+    ctx.close_path()
+    relleno(ctx, negro, max(3, s * 0.05))
+    circulo(ctx, hx_ + 0.12 * s, hy - 0.08 * s, 0.07 * s, negro, 0)                            # ojo
+    if not olfatea:                                                                             # lengua
+        ctx.new_path()
+        rect_r(ctx, hx_ + 0.3 * s, hy + 0.25 * s, 0.14 * s, 0.22 * s, 0.07 * s)
+        relleno(ctx, (0.95, 0.45, 0.5), max(2, s * 0.03))
+    ctx.restore()
+
+
 def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
     if nombre in ("balon", "balon_clasico", "futbol"):
@@ -1079,6 +1129,8 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         ctx.arc(0, 0, tam, 0, 2 * math.pi)
         relleno(ctx, (0.2, 0.2, 0.24), 6)
         ctx.restore()
+    elif nombre == "perro":
+        perro(ctx, x, y + tam * 0.9, tam * 0.6, t)
     elif nombre.startswith("bandera_"):
         bandera(ctx, x, y, tam * 2.4, t, nombre.split("_", 1)[1].upper())
 
@@ -1563,6 +1615,20 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             rect_r(ctx, x - 130, H * 0.86 - alto, 260, max(alto, 1), 22)
             relleno(ctx, (0.13, 0.78, 0.65) if i == 0 else (0.99, 0.78, 0.15), 8)
         cifra_y = H
+    elif lugar == "parque":   # un perro en el pasto: olfatea el objeto o celebra junto a él
+        fondo_cielo_campo(ctx, t)
+        obj = plan.get("objeto")
+        if accion == "olfatear":
+            perro(ctx, W * 0.36, H * 0.86, 120, t, mira=1, olfatea=True)
+            if obj:
+                objeto(ctx, obj, W * 0.74, H * 0.77, 110, t * 0.2, titulo=plan.get("titulo_periodico", ""))
+        else:
+            if plan.get("persona"):
+                gente[0].dibujar(ctx, W * 0.8, piso + 40, 110, t, {"brazos": "arriba", "boca": "abierta"})
+            if obj:
+                objeto(ctx, obj, W * 0.5, H * 0.56, 170 * pop(t, 0.1, 0.5), t)
+            perro(ctx, W * 0.26, H * 0.88, 120, t, mira=1, salta=abs(math.sin(t * 4)) * 0.35)
+        cifra_y = H * 0.36
     elif lugar == "objeto":   # el objeto del guion, grande y al centro, girando
         fondo_pregunta(ctx, t)
         objeto(ctx, plan.get("objeto", "balon"), W / 2, H * 0.6, 260 * pop(t, 0.1, 0.5), t,
@@ -1584,6 +1650,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                 x = W * (0.5 + (i - (n - 1) / 2) * 0.31)
                 gente[i].dibujar(ctx, x, piso - (i % 2) * 20, 105, t + i * 0.3,
                                  {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
+            if plan.get("perro"):     # el perro festeja adelante, brincando
+                perro(ctx, W * 0.5, H * 0.94, 105, t, mira=1, salta=abs(math.sin(t * 5)) * 0.4)
         else:
             p = gente[0]
             pose = {"brazos": "sostiene" if accion == "presentar" else "senala", "mira": 0, "boca": "sonrisa"}
