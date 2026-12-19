@@ -41,7 +41,7 @@
     "youtube_id": "IdJrQdWGuvk",
     "publicar_en": "2026-12-18T17:00:00Z",
     "segundos": 39.3,
-    "miniatura_puesta": false
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-18",
@@ -63,6 +63,6 @@
     "youtube_id": "0rmxZn2dmJ0",
     "publicar_en": "2026-12-19T02:00:00Z",
     "segundos": 38.4,
-    "miniatura_puesta": false
+    "miniatura_puesta": true
   }
 ]

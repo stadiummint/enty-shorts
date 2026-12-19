@@ -5,8 +5,10 @@
 """
 import argparse
 import json
+import os
 import re
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter
@@ -125,17 +127,34 @@ def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> P
     return out
 
 
-def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None) -> bool:
+# YouTube responde 429 («demasiadas miniaturas recientes») si se suben muchas seguidas. Por eso se ponen de una
+# en una, con pausa entre ellas, y lo que quede se reintenta en la siguiente corrida (cada hora).
+PAUSA_S = int(os.getenv("SPORTS_MINIATURA_PAUSA", "150"))
+POR_CORRIDA = int(os.getenv("SPORTS_MINIATURAS_POR_CORRIDA", "2"))
+_ULTIMA = [0.0]
+LIMITE = "limite"
+
+
+def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None):
+    """Pone la miniatura. Devuelve True si quedó, LIMITE si YouTube pidió esperar (429) y False si falló."""
     from googleapiclient.http import MediaFileUpload
 
+    espera = PAUSA_S - (time.time() - _ULTIMA[0])
+    if _ULTIMA[0] and espera > 0:       # nunca dos miniaturas de un jalón
+        time.sleep(espera)
     arte = G.ruta_arte_portada(C.OUT / "prep" / slug) if slug else None
     thumb = portada(titulo, deporte, Path("/tmp") / f"portada_{video_id}.jpg", arte)
+    _ULTIMA[0] = time.time()
     try:
         yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
         print(f"   Miniatura puesta a {video_id}.")
         return True
     except Exception as exc:  # noqa: BLE001 — sin canal verificado YouTube no deja poner miniaturas
-        print(f"   (No se pudo poner la miniatura a {video_id}: {str(exc)[:200]})")
+        texto = str(exc)
+        print(f"   (No se pudo poner la miniatura a {video_id}: {texto[:200]})")
+        if "429" in texto or "too many thumbnails" in texto.lower():
+            print("   YouTube pidió esperar: queda pendiente para la siguiente corrida (cada hora).")
+            return LIMITE
         return False
 
 
@@ -150,11 +169,17 @@ def pendientes() -> None:
     if not pend:
         print("Todos los Shorts ya tienen miniatura.")
         return
+    # las que salen primero, primero; pocas por corrida y con pausa, para no topar con el límite de YouTube
+    pend.sort(key=lambda h: h.get("publicar_en") or "")
+    print(f"{len(pend)} Shorts sin miniatura; en esta corrida van hasta {POR_CORRIDA}, una por una.")
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
     fallos = 0
-    for h in pend:
-        if poner(yt, h["youtube_id"], h.get("title_es", ""), h.get("deporte") or "futbol"):
+    for h in pend[:POR_CORRIDA]:
+        r = poner(yt, h["youtube_id"], h.get("miniatura") or h.get("title_es", ""), h.get("deporte") or "futbol")
+        if r is True:
             h["miniatura_puesta"] = True
+        elif r == LIMITE:
+            break                       # no insistir: la siguiente corrida sigue
         else:
             fallos += 1
     path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -177,7 +202,7 @@ def ya(slug: str) -> None:
     dep = g.get("deporte") or "futbol"
     G.render_arte_portada(dep, False, G.ruta_arte_portada(C.OUT / "prep" / slug))
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
-    if not poner(yt, h["youtube_id"], g.get("miniatura") or g["title_es"], dep, slug):
+    if poner(yt, h["youtube_id"], g.get("miniatura") or g["title_es"], dep, slug) is not True:
         sys.exit(1)
     h["miniatura_puesta"] = True
     path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
