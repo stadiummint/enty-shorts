@@ -38,7 +38,7 @@ Las contraseñas, llaves y tokens nunca se copian a un documento, aunque aparezc
 
 ## Errores: verlos una vez y que no regresen
 
-Cada error que se ve en un video (lo diga SM o lo encuentre la revisión de las 9:37 PM) se anota en `CALIDAD.md` con una regla que lo mida sola en `sports/calidad3d.py`, se corrige en el código y se resume en la sección «Catálogo de errores» de Parámetros de edición. Antes de fusionar un cambio de 3D, `python -m sports.calidad --matriz --cola` tiene que salir en 0 (el pull request lo corre solo). Este control nunca detiene ni retrasa una publicación: el video sale a su hora y la corrección es para los siguientes.
+Cada error que se ve en un video (lo diga SM o lo encuentre la revisión de las 9:37 PM) se anota en `CALIDAD.md` con una regla que lo mida sola en `sports/calidad2d.py` (Shorts) o `sports/calidad3d.py` (largos), se corrige en el código y se resume en la sección «Catálogo de errores» de Parámetros de edición. Los Shorts de Sports salen en 2D ilustrado (`sports/ilustrado.py`); sus errores llevan regla en `sports/calidad2d.py`. Antes de fusionar un cambio de Sports, `python -m sports.calidad2d --matriz --cola` (2D) y `python -m sports.calidad --matriz --cola` (3D, largos) tienen que salir en 0 (el pull request los corre solos). Este control nunca detiene ni retrasa una publicación: el video sale a su hora y la corrección es para los siguientes.
 
 ## Dónde está cada cosa
 

@@ -34,6 +34,25 @@ python -m sports.calidad guiones-sports/007-*.json
 | `PIE_BAJO_EL_PISO` | un pie se hunde más de 5% de la altura | festejo, tiro de básquet, remate de voleibol, carrera | piernas plantadas con cinemática inversa al agacharse y caer; la carrera sube el cuerpo si un pie se hunde |
 | `SALTO_MECANICO` | 3 o más brincos con el mismo ritmo exacto | festejos (SM: «saltan muy robóticamente») | `festejar`: anticipación, vuelo con gravedad, caída que amortigua, brazos que llegan tarde, y luego festejo en su lugar; cada personaje con su estilo y ritmo |
 
+## Reglas del 2D ilustrado (Shorts desde el 19 dic)
+
+Los Shorts de Sports salen en 2D (`sports/ilustrado.py`). `sports/calidad2d.py` dibuja cada escena de la matriz
+(11 deportes × 10 tipos) y de la cola, en español e inglés, en 5 momentos y con subtítulos, y mide:
+
+```bash
+python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre solo (trabajo revisar2d)
+```
+
+| Regla | Qué mide | Visto en | Corrección |
+|---|---|---|---|
+| `TEXTO_CORTADO` | un número, etiqueta, título, marcador o subtítulo se sale del cuadro (24 px de orilla) | prueba de la regla: título largo | `texto_con_borde` achica la letra hasta que cabe |
+| `TEXTO_EN_ZONA_UI` | número, etiqueta, título o marcador abajo del 80% de la altura, donde YouTube pone título y botones | comparación con `cifra` (se dibujaba en y = 1920) | en la comparación no se dibuja la cifra: los números ya van en las barras |
+| `SUBTITULO_TAPA_TEXTO` | el subtítulo se encima más de 8% con un número, título o marcador | subtítulos sobre el número (18 dic) | subtítulos en y = 285 y números más abajo |
+| `TEXTOS_ENCIMADOS` | dos textos fijos se enciman más de 15% | — | — |
+| `SIGLA_SUELTA` | la cifra es una sigla de 2 a 4 letras (MEX, NBA) en vez de bandera o palabra | regla de SM (no siglas sueltas) | código de país → escena `bandera`; si no, palabra completa |
+| `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
+| `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
+
 ## Errores que se corrigieron y todavía no tienen regla automática
 
 | Error | Visto en | Corrección |
