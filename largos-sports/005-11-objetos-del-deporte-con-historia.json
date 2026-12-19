@@ -1,0 +1,838 @@
+{
+  "slug": "11-objetos-del-deporte-con-historia",
+  "title_es": "11 objetos del deporte con una historia increíble 🏅",
+  "title_en": "11 sports objects with an amazing story 🏅",
+  "miniatura": "Objetos con historia secreta",
+  "description_es": "¿Por qué el balón de básquet es naranja, por qué el trofeo de Wimbledon tiene una piña y cómo se medía el tiempo en natación antes de las placas electrónicas? Once objetos del deporte con su historia real: natación, golf, básquet, medallas olímpicas, béisbol, tenis, fútbol americano, atletismo, fútbol, ciclismo y bádminton.",
+  "description_en": "Why is a basketball orange, why does the Wimbledon trophy have a pineapple, and how was swimming timed before electronic touchpads? Eleven sports objects with their real story: swimming, golf, basketball, Olympic medals, baseball, tennis, American football, track, soccer, cycling and badminton.",
+  "tags": [
+    "datos curiosos del deporte",
+    "historia del deporte",
+    "objetos del deporte",
+    "sports facts",
+    "Enty Sports"
+  ],
+  "hashtags": [
+    "Deportes",
+    "DatosCuriosos",
+    "EntySports"
+  ],
+  "verificado": "2026-12-19: cada dato confirmado en 2+ fuentes. Natación: Omega (touchpads 22 jul 1967, Panamericanos; en todos los Juegos de verano desde 1968; antes hasta 3 jueces por carril con cronómetro) y Wikipedia (Omega 1967, las olas no los activan). Golf: Future Museum (3 piezas de cuero, sombrero de copa de plumas, unas 3 al día), Sport Antiques (plumas de ganso, hasta 1850s) y Grunge (gutta-percha hacia 1848). Básquet: NBA.com Pacers (café oscuro, Hinkle con Spalding, probado en el Final Four de 1958) y Wikipedia (naranja a finales de los 50). Medalla: Wikipedia y RTÉ (92.5% plata, 6 g de oro; oro macizo 1904-1912). Béisbol: Slugger Museum, Wikipedia H&B y SABR (Bud a los 17 en 1884 es leyenda de la empresa, se dice como leyenda; taller de mantequilleras; nombre registrado en 1894). Tenis: Wimbledon (fact sheet: 1887, plata dorada, 44.5 cm, piña sin razón conocida, réplica a 3/4) y GMA/Tennis Canada (piña = lujo). Americano: NFL Operations (todos los balones desde 1941 cosidos a mano en Ada, Ohio; The Duke por Wellington Mara; 24,960 por temporada) y Amer Sports (20 pasos a mano). Atletismo: Guinness (bloques por primera vez en Londres 1948; antes cavaban hoyos) y World Athletics (palitas). Fútbol: Wikipedia Whistle (silbato Hudson en la FA Cup 1878-79) y Wikipedia Joseph Hudson (antes, pañuelos). Ciclismo: Wikipedia y BikeTips (lámpara roja del último vagón; Vansevenant 2006-2008). Bádminton: Leyes de la BWF en Tower Hamlets y worldbadminton (16 plumas, 62-70 mm, 4.74-5.50 g, base de corcho cubierta de piel).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que muchos objetos del deporte, como una medalla, un silbato o un balón, esconden una historia que casi nadie conoce?",
+      "narration_en": "Did you know that many sports objects, like a medal, a whistle or a ball, hide a story almost nobody knows?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te traigo once objetos de once momentos del deporte, con la historia real de cómo nacieron. Todo está verificado.",
+      "narration_en": "Today I bring you eleven objects from eleven moments in sports, with the real story of how they were born. Everything is verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11",
+        "objeto": "trofeo",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Busca un lugar cómodo y abre bien los ojos, porque algunos de estos objetos los has visto mil veces sin saber su secreto.",
+      "narration_en": "Find a comfy spot and open your eyes wide, because you've seen some of these objects a thousand times without knowing their secret.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Las placas que tocan los nadadores",
+      "capitulo_en": "The pads swimmers touch",
+      "deporte": "natacion",
+      "fuentes": [
+        "https://omegawatches.com/chronicle/1967-the-first-touchpads",
+        "https://en.wikipedia.org/wiki/Aquatic_timing_system"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Empezamos en la alberca. ¿Cómo sabe el reloj el momento exacto en que un nadador llega a la pared?",
+          "narration_en": "We start at the pool. How does the clock know the exact moment a swimmer reaches the wall?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes, en cada carril había hasta tres jueces con cronómetros en la mano, mirando con mucha atención el momento de la llegada.",
+          "narration_en": "Before, each lane had up to three judges holding stopwatches, watching very carefully for the moment of the finish.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "cronometro",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El problema es que cada juez apretaba el botón un poquito distinto, y a veces sus tiempos no coincidían.",
+          "narration_en": "The problem was that each judge pressed the button a little differently, and sometimes their times didn't match.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por eso se inventaron unas placas que van pegadas a la pared. Las olas no las activan; solo la mano del nadador.",
+          "narration_en": "So pads were invented that sit on the wall. Waves don't set them off; only the swimmer's hand does.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Se estrenaron en mil novecientos sesenta y siete, en los Juegos Panamericanos de Winnipeg, en Canadá. Así el nadador para el reloj él mismo.",
+          "narration_en": "They debuted in nineteen sixty-seven, at the Pan American Games in Winnipeg, Canada. That way the swimmer stops the clock themselves.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1967",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y desde los Juegos Olímpicos de México mil novecientos sesenta y ocho, se usan en todos los Juegos de verano.",
+          "narration_en": "And since the nineteen sixty-eight Olympics in Mexico, they've been used at every Summer Games.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1967",
+              "1968"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La pelota de golf rellena de plumas",
+      "capitulo_en": "The golf ball stuffed with feathers",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.futuremuseum.co.uk/collections/life-work/social-history/sports-entertainment/golf/featherie-golf-ball",
+        "https://sportantiques.co.uk/golf/balls-bags/feathery-golf-ball",
+        "https://grunge.com/1098824/why-golf-balls-were-filled-with-feathers-up-until-the-mid-19th-century"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora vamos al golf. ¿Te imaginas una pelota de golf rellena de plumas? Así eran las pelotas hace casi doscientos años.",
+          "narration_en": "Now let's go to golf. Can you imagine a golf ball stuffed with feathers? That's how balls were almost two hundred years ago.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaban «featherie». Se hacían cosiendo tres pedazos de cuero mojado, como una bolsita con un hoyito.",
+          "narration_en": "They were called featheries. They were made by sewing three pieces of wet leather, like a little pouch with a hole.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Por ese hoyito metían plumas de ganso mojadas. ¡La medida tradicional era un sombrero de copa lleno de plumas!",
+          "narration_en": "Through that hole they stuffed wet goose feathers. The traditional measure was a top hat full of feathers!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Luego la dejaban secar. El cuero se encogía, las plumas se inflaban, y la pelota quedaba dura como piedra.",
+          "narration_en": "Then they let it dry. The leather shrank, the feathers swelled, and the ball became hard as a rock.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Un artesano con mucha experiencia solo podía hacer unas tres pelotas al día, así que eran carísimas.",
+          "narration_en": "A very skilled craftsman could only make about three balls a day, so they were super expensive.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "A mediados del siglo diecinueve llegó una pelota nueva, de goma, mucho más barata, y las plumas se quedaron en la historia.",
+          "narration_en": "In the mid eighteen hundreds a new rubber-like ball arrived, much cheaper, and the feathers became history.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1848",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Por qué el balón de básquet es naranja",
+      "capitulo_en": "Why the basketball is orange",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.nba.com/pacers/news/10-things-know-about-tony-hinkle",
+        "https://en.wikipedia.org/wiki/Tony_Hinkle"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seguimos con el básquet. ¿Por qué el balón de básquet es naranja? No siempre fue de ese color.",
+          "narration_en": "Let's move on to basketball. Why is a basketball orange? It wasn't always that color.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Hasta los años cincuenta, los balones de básquet eran de color café oscuro, casi del mismo tono que la duela de madera.",
+          "narration_en": "Until the fifties, basketballs were dark brown, almost the same shade as the wooden court.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Eso era un problema: a los jugadores les costaba ver el balón rápido, y a la gente en las gradas también.",
+          "narration_en": "That was a problem: players had a hard time seeing the ball quickly, and so did fans in the stands.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Un entrenador de la universidad Butler, en Indiana, llamado Tony Hinkle, propuso algo sencillo: pintarlo de un color que se viera mucho más.",
+          "narration_en": "A coach at Butler University in Indiana, named Tony Hinkle, suggested something simple: make it a color that stood out much more.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Trabajó con una fábrica de balones y el balón naranja se probó en el Final Four universitario de mil novecientos cincuenta y ocho.",
+          "narration_en": "He worked with a ball maker, and the orange ball was tested at the nineteen fifty-eight college Final Four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1958",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Gustó tanto que se quedó. Hoy no podemos imaginar el básquet con otro color de balón.",
+          "narration_en": "People liked it so much that it stayed. Today we can't imagine basketball with any other ball color.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La medalla de oro que casi no es de oro",
+      "capitulo_en": "The gold medal that's barely gold",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Olympic_medal",
+        "https://www.rte.ie/sport/paris-2024/2021/0729/1237949-what-exactly-goes-into-an-olympic-gold-medal"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora, un secreto olímpico. ¿Sabías que una medalla de oro de los Juegos Olímpicos es casi toda de plata?",
+          "narration_en": "Now, an Olympic secret. Did you know an Olympic gold medal is almost all silver?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Las reglas dicen que la medalla de oro debe tener por lo menos noventa y dos punto cinco por ciento de plata.",
+          "narration_en": "The rules say the gold medal must be at least ninety-two point five percent silver.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "92.5",
+            "unidad": "%",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El oro va por fuera, como una capa brillante. En total lleva unos seis gramos de oro.",
+          "narration_en": "The gold goes on the outside, like a shiny coat. In total it has about six grams of gold.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6",
+            "unidad": "g",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero no siempre fue así. Hace más de cien años, las medallas de oro sí eran de oro puro, de principio a fin.",
+          "narration_en": "But it wasn't always like this. More than a hundred years ago, gold medals really were solid gold, all the way through.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las últimas medallas de oro macizo se entregaron en los Juegos de Estocolmo, en Suecia, en mil novecientos doce.",
+          "narration_en": "The last solid gold medals were given out at the Stockholm Games, in Sweden, in nineteen twelve.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1904",
+              "1912"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Aunque casi toda sea de plata, para un atleta esa medalla vale más que cualquier tesoro: es años de entrenamiento.",
+          "narration_en": "Even if it's mostly silver, for an athlete that medal is worth more than any treasure: it's years of training.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El bate que hizo un muchacho de 17 años",
+      "capitulo_en": "The bat a 17-year-old made",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.sluggermuseum.com/our-history",
+        "https://en.wikipedia.org/wiki/Hillerich_%26_Bradsby",
+        "https://sabr.org/journal/article/hunting-for-the-first-louisville-slugger-a-look-at-the-pete-browning-myth/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos al béisbol. ¿Te imaginas que el bate más famoso del mundo empezó en un taller que quería hacer mantequilleras?",
+          "narration_en": "Let's go to baseball. Can you imagine the world's most famous bat started in a workshop that wanted to make butter churns?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Louisville, Estados Unidos, la familia Hillerich tenía un taller de madera. Hacían barandales, columnas y aparatos para batir mantequilla.",
+          "narration_en": "In Louisville, in the United States, the Hillerich family had a woodshop. They made railings, columns and machines for churning butter.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Bud, el hijo, tenía diecisiete años y amaba el béisbol. Según la empresa, en mil ochocientos ochenta y cuatro hizo un bate para un jugador estrella.",
+          "narration_en": "The son, Bud, was seventeen and loved baseball. As the company tells it, in eighteen eighty-four he made a bat for a star player.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "17",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La historia dice que con ese bate nuevo el jugador conectó tres hits. Los historiadores aclaran que es una leyenda difícil de comprobar.",
+          "narration_en": "The story says that with that new bat the player got three hits. Historians point out it's a legend that's hard to prove.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo que sí está comprobado es que el taller empezó a hacer bates para los peloteros, aunque al papá no le convencía mucho.",
+          "narration_en": "What is proven is that the shop started making bats for ballplayers, even though the dad wasn't very convinced.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa y cuatro registraron el nombre «Louisville Slugger». Hoy es uno de los bates más famosos del béisbol.",
+          "narration_en": "In eighteen ninety-four they registered the name Louisville Slugger. Today it's one of the most famous bats in baseball.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1894",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La piña del trofeo de Wimbledon",
+      "capitulo_en": "The pineapple on the Wimbledon trophy",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.wimbledon.com/pdf/7.%20Media%20Fact%20Sheet%20-%20Trophies%202023.pdf",
+        "https://www.goodmorningamerica.com/news/story/pineapples-perfection-fascinating-history-wimbledons-trophies-111877112",
+        "https://www.tenniscanada.com/news/rivard-englands-most-famous-pineapple/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Seguimos en el tenis. ¿Sabías que el trofeo de campeón de Wimbledon tiene una piña dorada en la punta?",
+          "narration_en": "On to tennis. Did you know the Wimbledon men's champion trophy has a golden pineapple on top?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es una copa de plata cubierta de oro, de cuarenta y cuatro centímetros y medio de alto, que se entrega desde mil ochocientos ochenta y siete.",
+          "narration_en": "It's a silver cup coated in gold, forty-four and a half centimeters tall, awarded since eighteen eighty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "44.5",
+            "unidad": "cm",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Y por qué una piña? Lo curioso es que ni el propio club sabe con certeza por qué la pusieron ahí.",
+          "narration_en": "And why a pineapple? The funny thing is that not even the club itself knows for sure why it was put there.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo que sí se sabe es que en esa época las piñas eran rarísimas y carísimas en Europa. Eran un símbolo de lujo.",
+          "narration_en": "What we do know is that back then pineapples were very rare and very expensive in Europe. They were a symbol of luxury.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Otro detalle: el campeón no se lleva la copa original a su casa. Recibe una copia más pequeña, de tres cuartas partes del tamaño.",
+          "narration_en": "Another detail: the champion doesn't take the original cup home. They get a smaller copy, three quarters the size.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3/4",
+            "objeto": "trofeo",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La original se queda en el club, con los nombres de todos los campeones grabados. ¡Una piña con más de cien años de historia!",
+          "narration_en": "The original stays at the club, with the names of all the champions engraved. A pineapple with more than a hundred years of history!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón americano que se cose a mano",
+      "capitulo_en": "The football that's sewn by hand",
+      "deporte": "americano",
+      "fuentes": [
+        "https://operations.nfl.com/learn-the-game/nfl-basics/terms-glossary/glossary-terms-list/wilson",
+        "https://www.amersports.com/newsroom/crafting-a-legacy-in-wilsons-new-football-factory-in-ada-ohio/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Pasamos al fútbol americano. ¿Te imaginas que cada balón de los partidos profesionales se cose a mano?",
+          "narration_en": "Let's switch to American football. Can you imagine that every ball in pro games is sewn by hand?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Desde mil novecientos cuarenta y uno, todos los balones de los partidos de la NFL se cosen a mano en un pueblo de Ohio llamado Ada.",
+          "narration_en": "Since nineteen forty-one, every ball used in NFL games has been hand sewn in a small Ohio town called Ada.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1941",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cada balón pasa por unos veinte pasos hechos por personas: cortar el cuero, coserlo, voltearlo y ponerle las agujetas.",
+          "narration_en": "Each ball goes through about twenty steps done by people: cutting the leather, sewing it, turning it inside out and lacing it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y son muchísimos: la fábrica entrega por lo menos veinticuatro mil novecientos sesenta balones a los equipos en cada temporada.",
+          "narration_en": "And there are tons of them: the factory delivers at least twenty-four thousand nine hundred sixty balls to the teams each season.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "24960",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El balón tiene apodo: se llama «The Duke», el Duque, en honor a un dueño de equipo al que le decían así.",
+          "narration_en": "The ball has a nickname: it's called The Duke, in honor of a team owner who had that nickname.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que la próxima vez que veas un pase largo, recuerda que ese balón lo cosieron unas manos con mucho cuidado.",
+          "narration_en": "So next time you see a long pass, remember that ball was sewn very carefully by someone's hands.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los hoyos antes de los bloques de salida",
+      "capitulo_en": "The holes before starting blocks",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/first-olympic-use-of-starting-blocks",
+        "https://worldathletics.org/heritage/news/1924-2024-changes-olympic-athletics-equipment-technology"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Vamos a la pista de atletismo. ¿Te imaginas que los velocistas tenían que cavar un hoyo antes de cada carrera?",
+          "narration_en": "Let's go to the track. Can you imagine sprinters had to dig a hole before every race?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Hoy los corredores apoyan los pies en unos bloques de metal para salir disparados. Pero hace cien años no existían.",
+          "narration_en": "Today runners put their feet on metal blocks to launch forward. But a hundred years ago they didn't exist.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En lugar de bloques, los velocistas llevaban una palita de jardín y cavaban dos hoyitos en la pista para apoyar los pies.",
+          "narration_en": "Instead of blocks, sprinters carried a little garden trowel and dug two small holes in the track to brace their feet.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Las pistas eran de ceniza y tierra, así que se podía escarbar. Cada corredor preparaba su propia salida.",
+          "narration_en": "Tracks were made of cinders and dirt, so you could dig into them. Each runner prepared their own start.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los bloques de salida se usaron por primera vez en unos Juegos Olímpicos en Londres, en mil novecientos cuarenta y ocho.",
+          "narration_en": "Starting blocks were used for the first time at an Olympics in London, in nineteen forty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1948",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hoy los bloques hasta están conectados al sistema de tiempo electrónico. ¡De la palita a la tecnología!",
+          "narration_en": "Today the blocks are even connected to the electronic timing system. From trowel to technology!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El silbato que reemplazó al pañuelo",
+      "capitulo_en": "The whistle that replaced the handkerchief",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Whistle",
+        "https://en.wikipedia.org/wiki/Joseph_Hudson_(inventor)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Ahora el fútbol. ¿Cómo paraba el árbitro un partido antes de que existiera el silbato?",
+          "narration_en": "Now soccer. How did the referee stop a game before the whistle existed?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "¡Con un pañuelo! En los primeros partidos, los jueces agitaban un pañuelo para avisar a los jugadores.",
+          "narration_en": "With a handkerchief! In the first games, officials waved a handkerchief to signal the players.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Imagínate a veintidós jugadores corriendo y gritando. Era muy difícil que todos vieran un pañuelo moverse.",
+          "narration_en": "Imagine twenty-two players running and shouting. It was really hard for all of them to see a waving handkerchief.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22",
+            "objeto": "balon",
+            "contar": true
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un inventor de Birmingham, en Inglaterra, llamado Joseph Hudson, fabricaba silbatos de metal en su pequeño taller.",
+          "narration_en": "An inventor from Birmingham, England, named Joseph Hudson, made metal whistles in his little workshop.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Uno de sus silbatos de latón se usó en un partido de la Copa de Inglaterra hacia mil ochocientos setenta y ocho.",
+          "narration_en": "One of his brass whistles was used in an English Cup match around eighteen seventy-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1878",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El sonido se oía en toda la cancha, y desde entonces el silbato es el mejor amigo del árbitro.",
+          "narration_en": "The sound could be heard across the whole field, and ever since, the whistle has been the referee's best friend.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La linterna roja del último lugar",
+      "capitulo_en": "The red lantern for last place",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Lanterne_rouge",
+        "https://biketips.com/lanterne-rouge/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Nos subimos a la bici. ¿Sabías que en el Tour de Francia el último lugar también tiene un nombre especial?",
+          "narration_en": "Let's get on the bike. Did you know that in the Tour de France, last place also has a special name?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se le llama «la linterna roja». No es un premio oficial, pero todo el mundo sabe quién la lleva.",
+          "narration_en": "It's called the red lantern. It's not an official prize, but everybody knows who has it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El nombre viene de los trenes: el último vagón llevaba una lámpara roja colgada atrás.",
+          "narration_en": "The name comes from trains: the last car had a red lamp hanging on the back.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así, los encargados de las vías sabían que el tren venía completo y que ningún vagón se había quedado suelto.",
+          "narration_en": "That way, the railway workers knew the train was complete and no car had come loose.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Terminar el Tour, aunque sea en último lugar, es una hazaña: son tres semanas de montañas y miles de kilómetros.",
+          "narration_en": "Finishing the Tour, even in last place, is a huge feat: it's three weeks of mountains and thousands of kilometers.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un ciclista belga, Wim Vansevenant, fue linterna roja tres años seguidos. ¡Y todos lo recuerdan por eso!",
+          "narration_en": "A Belgian cyclist, Wim Vansevenant, was the red lantern three years in a row. And everyone remembers him for it!",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "2006",
+              "2007",
+              "2008"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las dieciséis plumas del gallito",
+      "capitulo_en": "The sixteen feathers of the shuttlecock",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.towerhamlets.gov.uk/lgnl/leisure_and_culture/sport_and_physical_activity/Choose_a_sport/Badminton/Laws-of-Badminton.aspx",
+        "https://worldbadminton.com/laws/index.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Y terminamos con el bádminton. ¿Cuántas plumas crees que tiene un gallito de bádminton de competencia?",
+          "narration_en": "And we finish with badminton. How many feathers do you think a competition shuttlecock has?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "¡Exactamente dieciséis! Las reglas oficiales del bádminton dicen que deben ser dieciséis plumas, ni una más ni una menos.",
+          "narration_en": "Exactly sixteen! The official rules of badminton say there must be sixteen feathers, not one more, not one less.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "16",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Cada pluma mide entre sesenta y dos y setenta milímetros, y todas tienen que medir lo mismo para que vuele derechito.",
+          "narration_en": "Each feather is between sixty-two and seventy millimeters long, and they all have to match so it flies straight.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "62",
+                "valor": "62"
+              },
+              {
+                "etiqueta": "70",
+                "valor": "70"
+              }
+            ],
+            "unidad": "mm"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las plumas van clavadas en una base redonda de corcho, cubierta con una capita de piel delgada.",
+          "narration_en": "The feathers are fixed into a round cork base, covered with a thin layer of leather.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y es ligerísimo: pesa entre cuatro punto setenta y cuatro y cinco punto cincuenta gramos. ¡Menos que una moneda grande!",
+          "narration_en": "And it's super light: it weighs between four point seven four and five point five grams. Less than a big coin!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5.50",
+            "unidad": "g",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Por eso, aunque lo golpean muy fuerte, el gallito frena en el aire y cae suavecito del otro lado de la red.",
+          "narration_en": "That's why, even when it's hit really hard, the shuttlecock slows down in the air and floats down on the other side of the net.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: detrás de una medalla, un silbato o un gallito hay personas con ideas geniales.",
+      "narration_en": "Now you've seen it: behind a medal, a whistle or a shuttlecock there are people with brilliant ideas.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ahora dime: ¿cuál de estos once objetos te sorprendió más? Escríbelo en los comentarios. Y si aprendiste algo, suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Now tell me: which of these eleven objects surprised you the most? Write it in the comments. And if you learned something, subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}
