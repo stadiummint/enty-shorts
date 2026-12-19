@@ -1,4 +1,4 @@
-name: Sports · Control de calidad 3D
+name: Sports · Control de calidad (2D y 3D)
 
 # Arma cada escena 3D sin renderizar y mide cuadro por cuadro los errores del catálogo (CALIDAD.md):
 # cuerpos que se atraviesan, balón dentro del cuerpo, brazos dentro del tronco, codos y rodillas al revés,
@@ -60,6 +60,33 @@ jobs:
           name: calidad-3d
           path: out-sports/calidad/resumen.json
           retention-days: 14
+
+  # Shorts en 2D ilustrado (lo que sale hoy): dibuja cada escena de la matriz y de la cola, en ES y EN, con
+  # subtítulos, y mide textos cortados, subtítulos encima de números, textos en la zona que tapa YouTube, siglas
+  # sueltas y escenas vacías o que truenan (CALIDAD.md). Un minuto o dos.
+  revisar2d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update && sudo apt-get install -y libcairo2
+          pip install cairocffi pillow numpy requests
+      - name: Revisar 2D (matriz completa en PR; solo la cola al subir guiones)
+        run: |
+          set -o pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python -m sports.calidad2d --cola | tee calidad2d.txt || true
+          else
+            python -m sports.calidad2d --matriz --cola | tee calidad2d.txt
+          fi
+      - name: Resumen
+        if: always()
+        run: |
+          { echo '### Control de calidad 2D'; echo '```'; tail -60 calidad2d.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   # Miniaturas con el actor profesional (Blender 5.2): las arma en baja resolución y las deja para revisarlas.
   # Sale en rojo si el actor no cargó (la producción usaría el muñeco de respaldo).

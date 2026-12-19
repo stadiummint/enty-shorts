@@ -603,13 +603,21 @@ def fondo_pregunta(ctx, t):
 
 # ---------------------------------------------------------------- textos (Pillow)
 
+# Si es una lista, cada texto dibujado deja aquí su caja (x0, y0, x1, y1, tipo, texto) para sports.calidad2d.
+CAJAS: list | None = None
+
+
+def _anota(caja, tipo: str, txt: str) -> None:
+    if CAJAS is not None:
+        CAJAS.append((*[float(v) for v in caja], tipo, txt))
+
 @lru_cache(maxsize=64)
 def _fuente(ruta: str, tam: int):
     return ImageFont.truetype(ruta, tam)
 
 
 def texto_con_borde(img: Image.Image, txt: str, cx: float, cy: float, tam: int, color, borde=(28, 26, 46),
-                    grosor: int = 10, fuente=FUENTE_TITULO, escala: float = 1.0):
+                    grosor: int = 10, fuente=FUENTE_TITULO, escala: float = 1.0, tipo: str = "texto"):
     if escala <= 0.01:
         return
     tam = max(8, int(tam * escala))
@@ -617,17 +625,26 @@ def texto_con_borde(img: Image.Image, txt: str, cx: float, cy: float, tam: int, 
     d = ImageDraw.Draw(img)
     box = d.textbbox((0, 0), txt, font=f, stroke_width=grosor)
     w, h = box[2] - box[0], box[3] - box[1]
+    maximo = 2 * min(cx, W - cx) - 60          # nunca se sale del cuadro: si no cabe, la letra se achica
+    if w > maximo > 0:
+        tam = max(8, int(tam * maximo / w))
+        f = _fuente(str(fuente), tam)
+        box = d.textbbox((0, 0), txt, font=f, stroke_width=grosor)
+        w, h = box[2] - box[0], box[3] - box[1]
     d.text((cx - w / 2 - box[0], cy - h / 2 - box[1]), txt, font=f, fill=color, stroke_width=grosor,
            stroke_fill=borde)
+    if escala >= 0.99:          # solo el texto ya crecido: la animación de entrada no cuenta
+        _anota((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), tipo, txt)
 
 
 def cifra(img: Image.Image, valor: str, etiqueta: str, t: float, t0: float, cy: float, cx: float = W / 2):
     """Número grande con su etiqueta debajo (PUNTOS 38 al revés: aquí la etiqueta dice qué es el número)."""
     k = pop(t, t0, 0.4)
-    texto_con_borde(img, valor, cx, cy, 260, (255, 205, 40), grosor=14, escala=k)
+    texto_con_borde(img, valor, cx, cy, 260, (255, 205, 40), grosor=14, escala=k, tipo="cifra")
     if etiqueta:
         k2 = pop(t, t0 + 0.15, 0.35)
-        texto_con_borde(img, etiqueta.upper(), cx, cy + 175, 96, (255, 255, 255), grosor=10, escala=k2)
+        texto_con_borde(img, etiqueta.upper(), cx, cy + 175, 96, (255, 255, 255), grosor=10, escala=k2,
+                        tipo="etiqueta")
 
 
 SUBT_Y = 285            # debajo de la marca de agua (arriba a la izquierda, y = 150)
@@ -686,8 +703,10 @@ def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: flo
                 d.rounded_rectangle((b[0] - 14, b[1] - 10, b[2] + 14, b[3] + 12), radius=16, fill=(255, 205, 40),
                                     outline=(28, 26, 46), width=5)
                 d.text((x, y), linea[i], font=f, fill=(28, 26, 46))
+                _anota((b[0] - 14, b[1] - 10, b[2] + 14, b[3] + 12), "subt", linea[i])
             else:
                 d.text((x, y), linea[i], font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=(28, 26, 46))
+                _anota(d.textbbox((x, y), linea[i], font=f, stroke_width=7), "subt", linea[i])
             x += anchos[i] + espacio
         y += 96
 
@@ -1260,6 +1279,8 @@ def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: flo
     x0, y0 = W // 2 - w // 2, int(cy - h // 2)
     d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=int(36 * k), fill=(28, 26, 46), outline=(255, 205, 40),
                         width=max(2, int(10 * k)))
+    if k >= 0.99:
+        _anota((x0, y0, x0 + w, y0 + h), "marcador", f"{local} {gl}-{gv} {visita}")
     texto_con_borde(img, f"{gl} - {gv}", W / 2, cy + 20 * k, 150, (255, 205, 40), grosor=6, escala=k)
     texto_con_borde(img, local, W / 2 - 290 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
     texto_con_borde(img, visita, W / 2 + 290 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
@@ -1502,14 +1523,15 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             if plan.get("unidad"):
                 texto_con_borde(img, _etq(str(plan["unidad"]).upper(), idioma), x, H * 0.4 + 120, 70, (255, 205, 40), grosor=8,
                                 escala=pop(t, 0.4 + i * 0.25))
-    if plan.get("cifra"):
+    if plan.get("cifra") and lugar != "comparacion":     # en la comparación los números ya van en las barras
         c = plan["cifra"]
         cifra(img, str(c.get("valor", "")), _etq(str(c.get("etiqueta", "")), idioma, c.get("etiqueta_en")), t, 0.35,
               cifra_y, cifra_x)
     if lugar == "pregunta":
         texto_con_borde(img, "?", W * 0.72, H * 0.4, 330, (255, 205, 40), grosor=14, escala=pop(t, 0.3, 0.4))
     if plan.get("titulo"):
-        texto_con_borde(img, plan["titulo"], W / 2, cifra_y, 150, (255, 255, 255), grosor=12, escala=pop(t, 0.25))
+        texto_con_borde(img, plan["titulo"], W / 2, cifra_y, 150, (255, 255, 255), grosor=12, escala=pop(t, 0.25),
+                        tipo="titulo")
     return img
 
 
