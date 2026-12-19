@@ -73,7 +73,8 @@
       },
       "sonido": "punto",
       "dibujo": {
-        "lugar": "objeto",
+        "lugar": "parque",
+        "accion": "olfatear",
         "objeto": "periodico",
         "cifra": {
           "valor": "7",
@@ -91,8 +92,10 @@
       },
       "sonido": "publico",
       "dibujo": {
-        "lugar": "objeto",
-        "objeto": "trofeo"
+        "lugar": "parque",
+        "accion": "festejar",
+        "objeto": "trofeo",
+        "persona": true
       }
     },
     {
@@ -106,7 +109,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "festejar",
-        "grupo": 3
+        "grupo": 3,
+        "perro": true
       }
     },
     {
@@ -120,7 +124,8 @@
         "lugar": "estadio",
         "accion": "festejar",
         "grupo": 2,
-        "noche": false
+        "noche": false,
+        "perro": true
       }
     }
   ]
