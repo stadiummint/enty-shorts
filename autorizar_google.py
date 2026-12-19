@@ -13,7 +13,9 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube",
-          "https://www.googleapis.com/auth/drive.file"]
+          "https://www.googleapis.com/auth/drive.file",
+          # para leer retención y minutos vistos de cada video (data/analisis); sin esto Analytics responde 403
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]
 
 secret_file = sys.argv[1] if len(sys.argv) > 1 else "client_secret.json"
 flow = InstalledAppFlow.from_client_secrets_file(secret_file, SCOPES)
