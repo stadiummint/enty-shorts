@@ -2,7 +2,7 @@
   "fecha": "2026-12-19",
   "canal_youtube": {
     "subscriberCount": "9",
-    "viewCount": "2409",
+    "viewCount": "2424",
     "videoCount": "8"
   },
   "cuentas": {
@@ -21,7 +21,7 @@
       "publicar_en": "2026-12-17T17:00:00Z",
       "segundos": 36.1,
       "youtube": {
-        "vistas": 742,
+        "vistas": 743,
         "likes": 5,
         "estado": "public",
         "programado": null
@@ -35,7 +35,7 @@
       "publicar_en": "2026-12-17T21:00:00Z",
       "segundos": 31.8,
       "youtube": {
-        "vistas": 896,
+        "vistas": 897,
         "likes": 7,
         "estado": "public",
         "programado": null
@@ -63,7 +63,7 @@
       "publicar_en": "2026-12-18T17:00:00Z",
       "segundos": 39.3,
       "youtube": {
-        "vistas": 1413,
+        "vistas": 1411,
         "likes": 23,
         "estado": "public",
         "programado": null
@@ -77,7 +77,7 @@
       "publicar_en": "2026-12-18T21:00:00Z",
       "segundos": 34.8,
       "youtube": {
-        "vistas": 961,
+        "vistas": 962,
         "likes": 12,
         "estado": "public",
         "programado": null
@@ -91,10 +91,38 @@
       "publicar_en": "2026-12-19T02:00:00Z",
       "segundos": 38.4,
       "youtube": {
-        "vistas": 378,
-        "likes": 6,
+        "vistas": 554,
+        "likes": 5,
         "estado": "public",
         "programado": null
+      }
+    },
+    {
+      "slug": "las-108-puntadas-de-la-pelota",
+      "titulo": "Una pelota de béisbol tiene 108 puntadas cosidas a mano ⚾",
+      "tipo": "short",
+      "deporte": "beisbol",
+      "publicar_en": "2026-12-19T13:00:00Z",
+      "segundos": 42.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-19T13:00:00Z"
+      }
+    },
+    {
+      "slug": "por-que-el-lider-viste-de-amarillo",
+      "titulo": "¿Por qué el líder del Tour de Francia viste de amarillo? 🚴",
+      "tipo": "short",
+      "deporte": "ciclismo",
+      "publicar_en": "2026-12-19T15:00:00Z",
+      "segundos": 42.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-19T15:00:00Z"
       }
     },
     {
@@ -119,7 +147,7 @@
       "publicar_en": "2026-12-18T18:00:00Z",
       "segundos": 504.7,
       "youtube": {
-        "vistas": 7,
+        "vistas": 9,
         "likes": 2,
         "estado": "public",
         "programado": null
