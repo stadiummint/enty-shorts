@@ -90,7 +90,8 @@
         "valor": "1914"
       },
       "dibujo": {
-        "lugar": "alberca",
+        "lugar": "objeto",
+        "objeto": "tabla_surf",
         "cifra": {
           "valor": "1914",
           "etiqueta": "AÑO"
@@ -105,7 +106,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "alberca"
+        "lugar": "objeto",
+        "objeto": "tabla_surf"
       },
       "sonido": "campana"
     }
