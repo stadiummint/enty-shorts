@@ -1,0 +1,157 @@
+{
+  "fecha": "2026-12-19",
+  "canal_youtube": {
+    "subscriberCount": "9",
+    "viewCount": "2409",
+    "videoCount": "8"
+  },
+  "cuentas": {
+    "facebook_error": "[] Meta respondió 400: {\"message\": \"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission("
+  },
+  "analytics_error": "<HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-01&endDate=2026-12-19&metrics=views%2CestimatedMinutesWatched%2CaverageViewDur",
+  "viejos": {
+    "NqxHjN-sssY": null
+  },
+  "videos": [
+    {
+      "slug": "el-partido-de-tres-dias",
+      "titulo": "El partido de tenis que duró 3 días 🎾",
+      "tipo": "short",
+      "deporte": "tenis",
+      "publicar_en": "2026-12-17T17:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 742,
+        "likes": 5,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "canastas-de-duraznos",
+      "titulo": "El primer partido de básquet terminó 1 a 0 🏀",
+      "tipo": "short",
+      "deporte": "basquet",
+      "publicar_en": "2026-12-17T21:00:00Z",
+      "segundos": 31.8,
+      "youtube": {
+        "vistas": 896,
+        "likes": 7,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "por-que-el-maraton-mide-42-km",
+      "titulo": "¿Por qué el maratón mide 42,195 km? 🏃",
+      "tipo": "short",
+      "deporte": "atletismo",
+      "publicar_en": "2026-12-18T02:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 782,
+        "likes": 8,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-balon-estrella-de-la-tele",
+      "titulo": "Por qué el balón de fútbol era blanco y negro ⚽",
+      "tipo": "short",
+      "deporte": "futbol",
+      "publicar_en": "2026-12-18T17:00:00Z",
+      "segundos": 39.3,
+      "youtube": {
+        "vistas": 1413,
+        "likes": 23,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-nadadora-que-cruzo-el-canal",
+      "titulo": "La nadadora que cruzó el mar y venció a los hombres 🏊‍♀️",
+      "tipo": "short",
+      "deporte": "natacion",
+      "publicar_en": "2026-12-18T21:00:00Z",
+      "segundos": 34.8,
+      "youtube": {
+        "vistas": 961,
+        "likes": 12,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "por-que-el-golf-tiene-18-hoyos",
+      "titulo": "¿Por qué un campo de golf tiene 18 hoyos? ⛳",
+      "tipo": "short",
+      "deporte": "golf",
+      "publicar_en": "2026-12-19T02:00:00Z",
+      "segundos": 38.4,
+      "youtube": {
+        "vistas": 378,
+        "likes": 6,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "10-datos-increibles-del-deporte",
+      "titulo": "10 datos increíbles del deporte que casi nadie conoce 🏆",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-17T18:00:00Z",
+      "segundos": 507.7,
+      "youtube": {
+        "vistas": 7,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "10-inventos-geniales-del-deporte",
+      "titulo": "10 inventos del deporte que nacieron de una idea genial 💡",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-18T18:00:00Z",
+      "segundos": 504.7,
+      "youtube": {
+        "vistas": 7,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "10-records-que-parecian-imposibles",
+      "titulo": "10 récords del deporte que parecían imposibles 🏅",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-19T18:00:00Z",
+      "segundos": 512.3,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-19T18:00:00Z"
+      }
+    },
+    {
+      "slug": "las-medidas-secretas-de-las-canchas",
+      "titulo": "Las medidas secretas de 11 canchas del deporte 📏",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-19T19:00:00Z",
+      "segundos": 536.0,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-19T19:00:00Z"
+      }
+    }
+  ]
+}
