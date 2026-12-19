@@ -1,0 +1,224 @@
+{
+  "slug": "nubi-se-queda-cerquita",
+  "theme": "acompañar a un amigo triste",
+  "setting": "el bosque",
+  "moral_es": "a veces quedarse cerquita es la mejor manera de ayudar",
+  "title_es": "¿Por qué Tito está tan calladito? 🌸",
+  "title_en": "Why Is Tito So Quiet? 🌸",
+  "description_es": "¿Cómo acompañamos a alguien que está triste? Nubi no sabe qué decirle a Tito, así que se queda cerquita. Un cuento tierno sobre la empatía.",
+  "description_en": "How can we be there for someone who is sad? Nubi doesn't know what to say to Tito, so Nubi simply stays close. A gentle story about empathy.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Tito está tan calladito? Su flor favorita se puso tristona.",
+      "narration_en": "Why is Tito so quiet? His favorite flower is drooping and sad.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.62,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.32,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Tito la había cuidado muchos días, y ahora estaba agachadita y sin color.",
+      "narration_en": "Tito had cared for it for many days, and now it hung its head, all pale.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Nubi no sabía qué decir. Así que solo se quedó cerquita, sin hablar.",
+      "narration_en": "Nubi didn't know what to say. So Nubi just stayed close, without a word.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.18,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Al rato, Tito suspiró. —Gracias por quedarte conmigo, Nubi. Me siento menos solito.",
+      "narration_en": "After a while, Tito sighed. \"Thank you for staying with me, Nubi. I feel less alone.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.18,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi se puso tan contenta que soltó una lluvia suavecita sobre la flor.",
+      "narration_en": "Nubi felt so happy that a soft, gentle rain fell on the flower.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Y la flor levantó la cabecita, como diciendo: —¡Gracias a ti también!",
+      "narration_en": "And the flower lifted its head, as if to say, \"Thank you too!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    }
+  ]
+}

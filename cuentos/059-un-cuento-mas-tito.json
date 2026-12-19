@@ -1,0 +1,251 @@
+{
+  "slug": "un-cuento-mas-tito",
+  "theme": "aceptar que se acabó por hoy",
+  "setting": "la colina de noche",
+  "moral_es": "lo bonito también nos espera mañana",
+  "title_es": "¡Uno más, Tito! ¡Otro cuento! 📖",
+  "title_en": "One More, Tito! Another Story! 📖",
+  "description_es": "¿En su casa también piden «uno más» a la hora de dormir? Enty quiere otro cuento y Tito le enseña que los cuentos esperan hasta mañana. Ideal para leer antes de dormir.",
+  "description_en": "Does your child ask for \"just one more\" at bedtime? Enty wants another story, and Tito shows that stories wait until tomorrow. Perfect before sleep.",
+  "scenes": [
+    {
+      "narration_es": "—¡Otro cuento, Tito! ¡Uno más, uno más! —pidió Enty, saltando en la colina.",
+      "narration_en": "\"Another story, Tito! One more, one more!\" Enty begged, bouncing on the hill.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito leyó uno más. Y luego Enty pidió… ¡otro más!",
+      "narration_en": "Tito read one more. And then Enty asked for… another one!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Pero las estrellas ya bostezaban, y la luna se estaba poniendo su pijama.",
+      "narration_en": "But the stars were already yawning, and the moon was putting on its pajamas.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.8,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Tito cerró el libro despacito. —El cuento se queda aquí, esperándote hasta mañana.",
+      "narration_en": "Tito closed the book gently. \"The story will stay right here, waiting for you until tomorrow.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty abrazó el libro, se acurrucó y susurró: —Buenas noches, cuento.",
+      "narration_en": "Enty hugged the book, snuggled down and whispered, \"Good night, story.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Y el libro, cerradito, también se durmió. Shhh… mañana hay más.",
+      "narration_en": "And the book, closed tight, fell asleep too. Shhh… there's more tomorrow.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.3,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

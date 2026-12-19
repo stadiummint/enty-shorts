@@ -1,0 +1,241 @@
+{
+  "slug": "la-lluvia-toca-musica",
+  "theme": "días de lluvia",
+  "setting": "el jardín con lluvia",
+  "moral_es": "hasta un día aburrido esconde algo divertido si escuchas con atención",
+  "title_es": "¡La lluvia toca música! 🎶",
+  "title_en": "The Rain Is Playing Music! 🎶",
+  "description_es": "¿Qué hacen cuando llueve y no se puede salir? Kiki se aburre hasta que Tito le enseña a escuchar la música de la lluvia. Un cuento para los días en casa.",
+  "description_en": "What do you do on rainy days when you can't go outside? Kiki is bored until Tito teaches her to hear the rain's music. A story for days at home.",
+  "scenes": [
+    {
+      "narration_es": "¡Plic, plic, plic! Llovía y llovía, y nadie podía salir a jugar.",
+      "narration_en": "Drip, drip, drip! It rained and rained, and nobody could go out to play.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Qué aburrido! —se quejó Kiki, dando vueltas—. ¡No hay nada que hacer!",
+      "narration_en": "\"This is so boring!\" Kiki grumbled, zooming round and round. \"There's nothing to do!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito escuchó con atención. —Mmm… yo oigo música. ¿La oyes tú también?",
+      "narration_en": "Tito listened carefully. \"Hmm… I hear music. Can you hear it too?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Tin! sonaba en la piedra, ¡tan! en la hoja, ¡ton! en la concha.",
+      "narration_en": "Tink! went the stone, tank! went the leaf, tonk! went the shell.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Kiki bailó al ritmo: tin, tan, ton. ¡Y Enty tocó con sus hojitas!",
+      "narration_en": "Kiki danced to the beat: tink, tank, tonk. And Enty played along with leafy hands!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.32,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Cuando salió el sol, Kiki dijo: —¡Ay, no! ¡Se acabó el concierto!",
+      "narration_en": "When the sun came out, Kiki said, \"Oh no! The concert is over!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "kiki"
+    }
+  ]
+}

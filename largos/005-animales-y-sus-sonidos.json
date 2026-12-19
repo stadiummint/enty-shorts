@@ -1,0 +1,1823 @@
+{
+ "slug": "animales-y-sus-sonidos",
+ "tema": "animales y sus sonidos",
+ "title_es": "Los animales y sus sonidos con Enty 🐶 | Guau, miau, cuac y más | Video educativo para niños",
+ "miniatura": "¿Cómo suenan?",
+ "description_es": "Aprende cómo suenan los animales con Enty y sus amigos: el perro, el gato, el pollito, el pato, la rana, la abeja, el oso, el pez y los animales silenciosos. Incluye un cuento sobre un concierto, movimientos de animales para hacer en casa, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "animales y sus sonidos",
+  "sonidos de animales para niños",
+  "aprender animales",
+  "animales de la granja",
+  "video educativo preescolar"
+ ],
+ "hashtags": [
+  "#AnimalesParaNiños",
+  "#SonidosDeAnimales",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "huerto",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, hola, amiguitos! Soy Enty. Escuchen bien… ¿oyeron eso? ¡Guau! ¡Miau! ¡Cuac! Hoy vamos a aprender los animales y sus sonidos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Los animales!",
+    "items": [
+     "perro",
+     "gato",
+     "pato",
+     "rana"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Cada animal tiene su propia voz. Unos ladran, otros maúllan, otros croan. Y algunos… ¡casi no hacen ruido! Ya verás.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Cómo suenan?",
+    "items": [
+     "pollito",
+     "abeja",
+     "oso"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Tú vas a ser mi ayudante. Cuando yo diga el animal, tú haces su sonido muy fuerte. ¿Listo? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Dilo conmigo!",
+    "items": [
+     "perro",
+     "gato",
+     "pollito"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "El primer amigo mueve la colita y cuida la casa. Es el perro. El perro dice: ¡guau, guau! Dilo conmigo: ¡guau, guau!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Guau!",
+    "color": "cafe",
+    "item": "perro",
+    "sub": "Perro"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "El perro y el gato",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Uy, llegaron más perritos! Vamos a contarlos con tu dedito: uno, dos, tres. Tres perritos dicen: ¡guau, guau, guau!",
+   "visual": {
+    "tipo": "contar",
+    "item": "perro",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Algunos perritos son grandotes y ladran fuerte: ¡GUAU! Otros son chiquitos y ladran bajito: guau. Hazlo tú: fuerte… y bajito.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro:cafe",
+     "perro:gris"
+    ],
+    "etiquetas": [
+     "¡GUAU!",
+     "guau"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Los perritos ladran cuando están contentos, cuando juegan o cuando alguien toca la puerta. ¿Tú conoces un perrito?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "casa",
+     "pelota"
+    ],
+    "etiquetas": [
+     "Perro",
+     "Casa",
+     "Pelota"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora alguien camina despacito, en puntitas, y se lame la patita. Es el gato. El gato dice: ¡miau, miau! Dilo suavecito: ¡miau!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Miau!",
+    "color": "naranja",
+    "item": "gato",
+    "sub": "Gato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando el gato está muy contento, hace otro sonido bajito, como un motorcito: rrrr, rrrr. ¡Ronronea! Inténtalo tú: rrrr.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rrrr",
+    "color": "naranja",
+    "item": "gato",
+    "sub": "Ronronea"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Mira, ¡llegaron dos gatitos a dormir la siesta! Uno, dos. Dos gatitos haciendo miau… y luego rrrr, rrrr.",
+   "visual": {
+    "tipo": "contar",
+    "item": "gato",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Repasamos: el perro dice guau, y el gato dice miau. Guau, miau. Guau, miau. ¡Qué bien lo haces!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato"
+    ],
+    "etiquetas": [
+     "¡Guau!",
+     "¡Miau!"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "Ahora vamos a la granja. Algo chiquito y amarillo sale de su cascarón. Es el pollito. El pollito dice: ¡pío, pío, pío!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Pío!",
+    "color": "amarillo",
+    "item": "pollito",
+    "sub": "Pollito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Animales de la granja",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Los pollitos siempre caminan juntitos detrás de su mamá. Contemos: uno, dos, tres, cuatro. ¡Cuatro pollitos dicen pío, pío!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pollito",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y la mamá del pollito es la gallina. Cuando llama a sus pollitos dice: ¡co, co, co! Y ellos corren: ¡pío, pío!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pollito",
+     "pollito",
+     "pollito"
+    ],
+    "texto": "¡Co, co, co!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Junto al agua nada alguien con patas anaranjadas. Es el pato. El pato dice: ¡cuac, cuac! Dilo conmigo: ¡cuac, cuac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Cuac!",
+    "color": "amarillo",
+    "item": "pato",
+    "sub": "Pato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "El pato camina moviendo la colita de un lado al otro, así, así. Y cuando se mete al agua, ¡nada muy rapidito!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pato",
+     "gota:azul"
+    ],
+    "etiquetas": [
+     "Pato",
+     "Agua"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "Una mamá pata va con sus patitos en fila. Cuenta conmigo: uno, dos, tres, cuatro, cinco. ¡Cinco patitos!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pato",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "En una hoja verde del estanque salta alguien. ¡Boing! Es la rana. La rana dice: ¡croac, croac! Dilo conmigo: ¡croac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Croac!",
+    "color": "verde",
+    "item": "rana",
+    "sub": "Rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Las ranas cantan mucho cuando llueve. Contemos las ranitas: una, dos, tres, cuatro, cinco. ¡Cinco ranas cantando croac!",
+   "visual": {
+    "tipo": "contar",
+    "item": "rana",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "A ver si te acuerdas. El pollito dice pío, el pato dice cuac y la rana dice croac. ¡Pío, cuac, croac!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pollito",
+     "pato",
+     "rana"
+    ],
+    "etiquetas": [
+     "¡Pío!",
+     "¡Cuac!",
+     "¡Croac!"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora escucha: bzzz, bzzz. ¿Quién vuela cerca de las flores? ¡Es la abeja! La abeja dice: ¡bzzz, bzzz! Dilo conmigo.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Bzzz!",
+    "color": "amarillo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Animales del jardín y del bosque",
+   "sonido": "zum",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La abeja vuela de flor en flor. Visita una flor, dos flores, tres flores… ¡y siempre va zumbando!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "flor:rosa",
+     "flor:morado",
+     "flor:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "La abeja hace la miel con lo que toma de las flores. Si ves una abeja, la miras de lejos y la dejas trabajar.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "flor:amarillo"
+    ],
+    "etiquetas": [
+     "Abeja",
+     "Flor"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "En el bosque vive alguien grandote y peludito. Es el oso. El oso hace un gruñidito: ¡grrr, grrr! Pero este oso es amigable.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Grrr!",
+    "color": "cafe",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Al osito le encanta comer miel y dormir una siesta larga, larga. Cuando bosteza hace: ¡aaaah! Bosteza como el oso.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "abeja",
+     "luna"
+    ],
+    "etiquetas": [
+     "Oso",
+     "Miel",
+     "Siesta"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Y el pez? El pez vive en el agua y no ladra ni maúlla. Hace burbujitas con la boca: glu, glu, glu.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Glu glu!",
+    "color": "azul",
+    "item": "pez",
+    "sub": "Pez"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Hay muchos peces en el estanque. Contemos: uno, dos, tres, cuatro, cinco, seis. ¡Seis pececitos haciendo burbujas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pez",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Pon tus labios así, redonditos, como pez. Ábrelos y ciérralos: glu, glu, glu. ¡Eres un pececito!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Glu",
+    "color": "celeste",
+    "item": "pez:naranja",
+    "sub": "Boquita de pez"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora te cuento un secreto: hay animales que casi no hacen ruido. Son muy, muy silenciosos. Shhh… escucha.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Shhh!",
+    "items": [
+     "conejo",
+     "mariposa",
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Los animales silenciosos",
+   "sonido": "brillo"
+  },
+  {
+   "texto": "El conejo no ladra ni canta. Mueve su naricita: snif, snif. Y da saltos: ¡hop, hop! Salta como conejo.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Hop!",
+    "color": "gris",
+    "item": "conejo",
+    "sub": "Conejo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La mariposa tampoco hace ruido. Abre y cierra sus alas, muy despacito, y vuela sin decir nada.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Shhh!",
+    "color": "morado",
+    "item": "mariposa",
+    "sub": "Mariposa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Y el caracol… va lento, lento, con su casita en la espalda. No dice nada. Solo va dejando un caminito brillante.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Shhh!",
+    "color": "rosa",
+    "item": "caracol",
+    "sub": "Caracol"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Los animales silenciosos nos enseñan algo: a veces, para escuchar cosas bonitas, hay que quedarse calladito.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "conejo",
+     "mariposa",
+     "caracol"
+    ],
+    "etiquetas": [
+     "Conejo",
+     "Mariposa",
+     "Caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Unos animales hacen mucho ruido y otros son silenciosos. ¡Y todos son importantes! Ninguno es mejor que otro.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "rana",
+     "conejo",
+     "caracol"
+    ],
+    "etiquetas": [
+     "¡Guau!",
+     "¡Croac!",
+     "Shhh",
+     "Shhh"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora una pregunta muy interesante: ¿dónde vive cada animal? Unos en la casa, otros en el agua y otros en el campo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Dónde viven?",
+    "items": [
+     "casa",
+     "gota:azul",
+     "arbol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "¿Dónde viven los animales?",
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "En la casa, con las familias, viven el perro y el gato. Son mascotas: comen, juegan y duermen con nosotros.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "perro",
+     "gato"
+    ],
+    "etiquetas": [
+     "Casa",
+     "Perro",
+     "Gato"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "En el agua viven el pez, el pato y la rana. El pez nunca sale; el pato y la rana entran y salen.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota:azul",
+     "pez",
+     "pato",
+     "rana"
+    ],
+    "etiquetas": [
+     "Agua",
+     "Pez",
+     "Pato",
+     "Rana"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "En el campo y en el bosque viven el conejo, el oso y el caracol, entre árboles, hojas y piedras.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "arbol",
+     "conejo",
+     "oso",
+     "caracol"
+    ],
+    "etiquetas": [
+     "Bosque",
+     "Conejo",
+     "Oso",
+     "Caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y entre las flores, volando, viven la abeja y la mariposa. ¡Les encanta el sol!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor:rosa",
+     "abeja",
+     "mariposa",
+     "sol"
+    ],
+    "etiquetas": [
+     "Flores",
+     "Abeja",
+     "Mariposa",
+     "Sol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "A ver, ¿quién vive en el agua? Señálalo con tu dedito.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "gato",
+     "pez",
+     "conejo"
+    ],
+    "respuesta": "pez"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pez! El pez vive siempre en el agua. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pez",
+    "color": "azul",
+    "item": "pez",
+    "sub": "En el agua"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota"
+  },
+  {
+   "texto": "Ahora un cuento. Una tarde, Enty tuvo una idea. —¡Hagamos un concierto de animales! Cada quien imita a uno.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.7,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "enty"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Cuento: el concierto de los animales",
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Kiki salió volando primero. —¡Yo soy el pollito! ¡Pío, pío, pío! —Y voló en círculos, rapidísimo, piando sin parar.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pollito",
+      "x": 0.8
+     }
+    ],
+    "habla": "kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "zum",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Nubi infló sus cachetes. —¡Yo soy la rana! ¡Croac, croac! —Y de pura alegría cayeron unas gotitas sobre el huerto.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "nubi",
+      "x": 0.45,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "rana",
+      "x": 0.78
+     }
+    ],
+    "habla": "nubi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Lumi habló bajito. —Yo soy la abeja: bzzz, bzzz. —Y su pancita brilló como un rayito de miel.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "abeja",
+      "x": 0.8,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "lumi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Pero Tito no decía nada. —Yo soy el caracol —dijo—, y el caracol no hace ruido. Creo que no puedo cantar.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.72,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.28,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "caracol",
+      "x": 0.5
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Enty pensó y pensó. —¡Tito, tú eres el más importante! Al final del concierto, alguien tiene que decir: ¡shhh!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.28,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.72,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "enty"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Todos cantaron: pío, croac, bzzz. Y al final Tito dijo: —Shhh… —Todos se quedaron callados, y se oyó la noche llegar.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.6,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.38,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.85,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "¡Qué lindo concierto! El silencio de Tito también fue música. ¿Qué animal te gustaría ser tú en el concierto?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pollito",
+     "rana",
+     "abeja",
+     "caracol"
+    ],
+    "etiquetas": [
+     "¡Pío!",
+     "¡Croac!",
+     "¡Bzzz!",
+     "Shhh"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Ahora a movernos como animales! Párate, haz espacio a tu alrededor y prepárate. ¿Listo? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "conejo",
+     "pato",
+     "mariposa",
+     "pez"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos como animales!",
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡Salta como conejo! Junta tus pies y salta: hop, hop, hop. Una, dos, tres veces. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Hop!",
+    "color": "gris",
+    "item": "conejo",
+    "sub": "Salta"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Camina como pato! Pon tus manos en la cintura como alitas, mueve la colita y di: cuac, cuac, cuac.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Cuac!",
+    "color": "amarillo",
+    "item": "pato",
+    "sub": "Camina"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Vuela como mariposa! Abre tus brazos muy despacito, ciérralos, ábrelos… y da una vueltita suave.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Vuela!",
+    "color": "morado",
+    "item": "mariposa",
+    "sub": "Vuela"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "whoosh",
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Nada como pez! Junta tus manos adelante y muévelas de un lado al otro. Haz burbujitas: glu, glu.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Glu glu!",
+    "color": "azul",
+    "item": "pez",
+    "sub": "Nada"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Camina como oso! Pon las manos y los pies en el suelo y camina despacito, pesado, pesado: grrr.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Grrr!",
+    "color": "cafe",
+    "item": "oso",
+    "sub": "Camina"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Vuela como abeja! Mueve tus bracitos rapidito, rapidito, y zumba por toda la sala: bzzz, bzzz, bzzz.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Bzzz!",
+    "color": "amarillo",
+    "item": "abeja",
+    "sub": "Zumba"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "zum",
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Salta como rana! Agáchate, pon las manos en el suelo y… ¡salta! Croac. Otra vez: ¡croac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Croac!",
+    "color": "verde",
+    "item": "rana",
+    "sub": "Salta"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2.0
+  },
+  {
+   "texto": "Y ahora, como caracol: muy lento, lento, lento… y siéntate en el suelo. Respira hondo. ¡Shhh! Qué tranquilos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Shhh!",
+    "color": "rosa",
+    "item": "caracol",
+    "sub": "Despacito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Lo hiciste increíble! Saltaste, nadaste y volaste como los animales. ¡Choca esos cinco!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Muy bien!",
+    "items": [
+     "conejo",
+     "pato",
+     "mariposa",
+     "pez",
+     "oso",
+     "caracol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Hagamos un repaso rapidito. Yo enseño el animal y tú dices su sonido. El perro dice… ¡guau! El gato dice… ¡miau!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato"
+    ],
+    "etiquetas": [
+     "Guau",
+     "Miau"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Repaso",
+   "pausa": 1.2
+  },
+  {
+   "texto": "El pollito dice… ¡pío! El pato dice… ¡cuac! Y la rana dice… ¡croac!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato",
+     "pollito",
+     "pato",
+     "rana"
+    ],
+    "etiquetas": [
+     "Guau",
+     "Miau",
+     "Pío",
+     "Cuac",
+     "Croac"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "La abeja dice… ¡bzzz! El oso dice… ¡grrr! Y el pez hace burbujas… ¡glu, glu!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato",
+     "pollito",
+     "pato",
+     "rana",
+     "abeja",
+     "oso",
+     "pez"
+    ],
+    "etiquetas": [
+     "Guau",
+     "Miau",
+     "Pío",
+     "Cuac",
+     "Croac",
+     "Bzzz",
+     "Grrr",
+     "Glu"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Y los silenciosos: el conejo, la mariposa y el caracol. ¿Cómo suenan? Muy bajito: ¡shhh!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "conejo",
+     "mariposa",
+     "caracol"
+    ],
+    "etiquetas": [
+     "Shhh",
+     "Shhh",
+     "Shhh"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "¿Y te acuerdas dónde viven? El perro y el gato, en la casa. El pez y la rana, en el agua. El oso, en el bosque.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "gota:azul",
+     "arbol"
+    ],
+    "etiquetas": [
+     "Casa",
+     "Agua",
+     "Bosque"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Un juego rapidito: el sonido fuerte, fuerte, como el perro grandote: ¡GUAU! Y ahora bajito, bajito, como un gatito dormido: miau.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Fuerte y bajito!",
+    "items": [
+     "perro",
+     "gato"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Otra vez! Fuerte como el pato: ¡CUAC! Y bajito como el pez en el agua: glu, glu. ¡Qué bien escuchas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Fuerte y bajito!",
+    "items": [
+     "pato",
+     "pez"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Ahora las adivinanzas! Escucha con atención, piensa, y cuando sepas, señala al animal en la pantalla.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas!",
+    "items": [
+     "perro",
+     "pato",
+     "abeja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "pop"
+  },
+  {
+   "texto": "Primera adivinanza. ¿Quién dice miau? ¿El perro, el gato o el pez? Señálalo.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "perro",
+     "gato",
+     "pez"
+    ],
+    "respuesta": "gato"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El gato! El gato dice miau, miau. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Miau!",
+    "color": "naranja",
+    "item": "gato",
+    "sub": "Gato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Segunda: tengo patas anaranjadas, me encanta nadar y digo cuac, cuac. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "oso",
+     "pato",
+     "conejo"
+    ],
+    "respuesta": "pato"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pato! Cuac, cuac. ¡Lo adivinaste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Cuac!",
+    "color": "amarillo",
+    "item": "pato",
+    "sub": "Pato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota"
+  },
+  {
+   "texto": "Tercera: zumbo, vuelo de flor en flor y digo bzzz. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "mariposa",
+     "pollito",
+     "abeja"
+    ],
+    "respuesta": "abeja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La abeja! Bzzz, bzzz. ¡Qué buen oído tienes!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Bzzz!",
+    "color": "amarillo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum"
+  },
+  {
+   "texto": "Cuarta, la de los silenciosos: tengo orejas largas, muevo la naricita y salto: hop, hop. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "conejo",
+     "rana",
+     "gato"
+    ],
+    "respuesta": "conejo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El conejo! No hace ruido, pero salta muy alto. ¡Eres un campeón!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Hop!",
+    "color": "gris",
+    "item": "conejo",
+    "sub": "Conejo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "Quinta: soy grandote y peludito, me encanta la miel y hago grrr, pero soy amigable. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "oso",
+     "perro",
+     "pollito"
+    ],
+    "respuesta": "oso"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El oso! Grrr, grrr. Un oso dormilón y amigable. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Grrr!",
+    "color": "cafe",
+    "item": "oso",
+    "sub": "Oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Sexta: soy chiquito y amarillo, camino detrás de mi mamá y digo pío, pío. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pato",
+     "pollito",
+     "abeja"
+    ],
+    "respuesta": "pollito"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pollito! Pío, pío, pío. ¡Qué buena memoria!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Pío!",
+    "color": "amarillo",
+    "item": "pollito",
+    "sub": "Pollito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Última adivinanza, la más difícil. Vivo en el estanque, salto en las hojas y canto cuando llueve. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pez",
+     "rana",
+     "pato"
+    ],
+    "respuesta": "rana"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La rana! Croac, croac. ¡Adivinaste todas! Eres experto en animales.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Croac!",
+    "color": "verde",
+    "item": "rana",
+    "sub": "Rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Qué día tan divertido! Hoy aprendimos cómo suenan los animales, y que el silencio también es bonito.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "perro",
+      "x": 0.3
+     },
+     {
+      "item": "gato",
+      "x": 0.7
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!",
+   "sonido": "campanita",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Hoy en tu casa, escucha bien: ¿oyes algún perrito, un pajarito o un gato? Cuéntale a tu familia qué animal escuchaste.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Gracias por hacer todos los sonidos conmigo. Fuiste el mejor ayudante del concierto. ¡Eres increíble!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pollito",
+      "x": 0.3
+     },
+     {
+      "item": "rana",
+      "x": 0.7
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Mis amigos y yo nos despedimos con nuestro sonido favorito: ¡pío, croac, bzzz… y shhh! ¡Adiós, amiguitos!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "caracol",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Y si te gustó, pídele a un adulto que se suscriba al canal de Enty. ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "atardecer"
+   }
+  }
+ ]
+}

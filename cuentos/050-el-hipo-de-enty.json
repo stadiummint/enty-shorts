@@ -1,0 +1,200 @@
+{
+  "slug": "el-hipo-de-enty",
+  "theme": "calma ante un problemita",
+  "setting": "la cueva",
+  "moral_es": "con calma y con amigos, los problemitas pasan",
+  "title_es": "¡Enty no puede parar el hipo! 🫢",
+  "title_en": "Enty Can't Stop Hiccuping! 🫢",
+  "description_es": "¿Qué hacen en casa cuando les da hipo? Enty prueba de todo hasta que Tito le enseña a respirar con calma. Un cuento divertido sobre tranquilizarse y dejarse ayudar.",
+  "description_en": "What do you do at home when the hiccups come? Enty tries everything until Tito shows a slow, calm breath. A funny story about calming down and accepting help.",
+  "scenes": [
+    {
+      "narration_es": "¡Hip! ¡Hip! ¡Hip! La cueva repetía el hipo de Enty: ¡hip, hip!",
+      "narration_en": "Hic! Hic! Hic! The cave echoed Enty's hiccups: hic, hic!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Enty quería cantar con sus amigos, pero el hipo no lo dejaba.",
+      "narration_en": "Enty wanted to sing with friends, but the hiccups kept getting in the way.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Kiki voló en círculos. —¡Salta, Enty, salta! —Pero el hipo saltó también.",
+      "narration_en": "Kiki zoomed in circles. \"Jump, Enty, jump!\" But the hiccups jumped too.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito llegó despacito. —Respira hondo, muy lento… y cuenta conmigo hasta tres.",
+      "narration_en": "Tito came along slowly. \"Take a deep breath, nice and slow… and count to three with me.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Uno… dos… tres… Silencio. ¡El hipo se fue! Todos aplaudieron muy felices.",
+      "narration_en": "One… two… three… Silence. The hiccups were gone! Everyone clapped happily.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Y entonces se oyó: ¡hip! Ahora la del hipo… ¡era Kiki!",
+      "narration_en": "And then they heard: hic! Now the one with hiccups… was Kiki!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    }
+  ]
+}

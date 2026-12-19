@@ -1,0 +1,253 @@
+{
+  "slug": "la-casita-de-tito",
+  "theme": "invitar a los amigos",
+  "setting": "el jardín al atardecer",
+  "moral_es": "cuando algo no alcanza, juntos lo hacemos más grande",
+  "title_es": "¡No cabemos en la casita de Tito! 🐌",
+  "title_en": "We Don't Fit in Tito's Little House! 🐌",
+  "description_es": "¿A sus hijos les gusta invitar amigos a casa? Tito quiere invitar a todos, pero su concha es chiquitita. Un cuento sobre la hospitalidad y las ideas en equipo.",
+  "description_en": "Does your child love having friends over? Tito wants to invite everyone in, but his shell is tiny. A story about hospitality and teamwork ideas.",
+  "scenes": [
+    {
+      "narration_es": "¡Toc, toc! —¿Podemos entrar a tu casita, Tito? —preguntó Enty.",
+      "narration_en": "Knock, knock! \"Can we come into your little house, Tito?\" asked Enty.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito quería invitarlos, pero su concha era chiquitita. ¡Solo cabía él!",
+      "narration_en": "Tito wanted to invite them in, but the shell was teeny-tiny. Only Tito fit!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.65,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Kiki metió la cabeza. ¡Plop! Se le atoró el piquito. —¡Uy, uy, uy!",
+      "narration_en": "Kiki poked her head in. Plop! Her little beak got stuck. \"Oops, oops, oops!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty tuvo una idea. —¡Hagamos una casita grande con hojas para todos!",
+      "narration_en": "Enty had an idea. \"Let's build a big leaf house for everyone!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Juntaron hojas rojas, amarillas y cafés. Hoja aquí, hoja allá… ¡lista la casita!",
+      "narration_en": "They gathered red, yellow and brown leaves. A leaf here, a leaf there… the house was ready!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Y Tito, muy contento, fue el primero en invitar: —¡Pasen, pasen, amigos!",
+      "narration_en": "And Tito, beaming, was the first to say: \"Come in, come in, friends!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.42,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "tito"
+    }
+  ]
+}

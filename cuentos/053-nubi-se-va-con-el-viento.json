@@ -1,0 +1,223 @@
+{
+  "slug": "nubi-se-va-con-el-viento",
+  "theme": "extrañar a un amigo",
+  "setting": "el estanque al atardecer",
+  "moral_es": "extrañar a alguien es una forma de quererlo",
+  "title_es": "¡El viento se lleva a Nubi! 🍃",
+  "title_en": "The Wind Carries Nubi Away! 🍃",
+  "description_es": "¿Sus hijos extrañan a alguien que vive lejos? Nubi se va de viaje con el viento y sus amigos aprenden que extrañar también es querer. Un cuento tierno sobre las despedidas.",
+  "description_en": "Does your child miss someone who lives far away? Nubi travels off with the wind, and the friends learn that missing someone is a way of loving them. A tender story about goodbyes.",
+  "scenes": [
+    {
+      "narration_es": "¡Fiuuu! Un viento fuerte empujó a Nubi lejos del estanque.",
+      "narration_en": "Whoooosh! A big gust of wind pushed Nubi away from the pond.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—Tengo que irme de viaje con el viento —dijo Nubi—. Voy a extrañarlos.",
+      "narration_en": "\"I have to go on a trip with the wind,\" said Nubi. \"I'm going to miss you.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Enty sintió un nudito en el pecho. —Nosotros también te vamos a extrañar.",
+      "narration_en": "Enty felt a little knot inside. \"We're going to miss you too.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi le dio un abrazo de luz, y Tito le regaló una hojita.",
+      "narration_en": "Lumi gave a hug full of light, and Tito gave a little leaf to keep.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Cuando vuelva, les voy a regar todas las flores —prometió Nubi, y voló.",
+      "narration_en": "\"When I come back, I'll water all your flowers,\" Nubi promised, and floated away.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Días después, plic, plic… una lluvia feliz cayó en el estanque. ¡Era Nubi!",
+      "narration_en": "Days later, drip, drop… a happy rain fell on the pond. It was Nubi!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.38,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    }
+  ]
+}
