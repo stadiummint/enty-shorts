@@ -115,9 +115,17 @@ def main() -> None:
         from googleapiclient.discovery import build
 
         from . import portada
-        yt = build("youtube", "v3", credentials=publicar._creds(), cache_discovery=False)
-        if portada.poner(yt, vid, g.get("miniatura") or g["title_es"], g.get("deporte") or "futbol", g["slug"]) is True:
-            extra["miniatura_puesta"] = True
+        espera = portada.falta_para_poner(guion_mod.load_history())
+        if espera > 0:     # una miniatura cada 10 min: esta la pone sports-miniaturas antes de que se publique
+            print(f"   Miniatura en espera ({espera / 60:.0f} min desde la anterior); la pone sports-miniaturas.")
+        else:
+            yt = build("youtube", "v3", credentials=publicar._creds(), cache_discovery=False)
+            r = portada.poner(yt, vid, g.get("miniatura") or g["title_es"], g.get("deporte") or "futbol", g["slug"])
+            extra["miniatura_en"] = portada._ahora()
+            if r is True:
+                extra["miniatura_puesta"] = True
+            elif r is portada.LIMITE:
+                extra["miniatura_429_en"] = extra["miniatura_en"]
     except Exception as exc:  # noqa: BLE001 — la miniatura nunca debe tumbar la subida
         print(f"   (sin miniatura: {str(exc)[:200]})")
     guion_mod.save_to_history(g, youtube_id=vid, publicar_en=when, segundos=res["seconds"], **extra)
