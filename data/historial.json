@@ -275,7 +275,8 @@
     "youtube_id": "PxsWrOKXJDE",
     "description_es": "¿Tu peque se preocupa cuando las cosas cambian? Nubi cree que el árbol está triste porque se le caen las hojas, y descubre la magia del otoño. Un cuento corto sobre los cambios.",
     "publicar_en": "2026-12-20T13:00:00Z",
-    "segundos": 35.0
+    "segundos": 35.0,
+    "en_lista": true
   },
   {
     "date": "2026-12-19",
