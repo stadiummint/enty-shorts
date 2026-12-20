@@ -288,7 +288,8 @@
     "youtube_id": "-I0j9ORMabw",
     "description_es": "¿Cómo terminar el día con calma? Enty da las buenas noches a cada amigo y agradece lo bonito del día. Un cuento tranquilo para antes de dormir.",
     "publicar_en": "2026-12-20T15:00:00Z",
-    "segundos": 31.6
+    "segundos": 31.6,
+    "en_lista": true
   },
   {
     "date": "2026-12-19",
