@@ -1,0 +1,289 @@
+{
+  "fecha": "2026-12-20",
+  "canal_youtube": {
+    "subscriberCount": "18",
+    "viewCount": "5571",
+    "videoCount": "17"
+  },
+  "cuentas": {
+    "facebook_error": "[] Meta respondió 400: {\"message\": \"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission("
+  },
+  "analytics_error": "<HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-01&endDate=2026-12-20&metrics=views%2CestimatedMinutesWatched%2CaverageViewDur",
+  "viejos": {
+    "NqxHjN-sssY": null,
+    "suCluAj5nLU": {
+      "vistas": 0,
+      "likes": 0,
+      "estado": "private",
+      "programado": null
+    }
+  },
+  "videos": [
+    {
+      "slug": "el-partido-de-tres-dias",
+      "titulo": "El partido de tenis que duró 3 días 🎾",
+      "tipo": "short",
+      "deporte": "tenis",
+      "publicar_en": "2026-12-17T17:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 1236,
+        "likes": 8,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "canastas-de-duraznos",
+      "titulo": "El primer partido de básquet terminó 1 a 0 🏀",
+      "tipo": "short",
+      "deporte": "basquet",
+      "publicar_en": "2026-12-17T21:00:00Z",
+      "segundos": 31.8,
+      "youtube": {
+        "vistas": 1263,
+        "likes": 9,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "por-que-el-maraton-mide-42-km",
+      "titulo": "¿Por qué el maratón mide 42,195 km? 🏃",
+      "tipo": "short",
+      "deporte": "atletismo",
+      "publicar_en": "2026-12-18T02:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 1168,
+        "likes": 14,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-balon-estrella-de-la-tele",
+      "titulo": "Por qué el balón de fútbol era blanco y negro ⚽",
+      "tipo": "short",
+      "deporte": "futbol",
+      "publicar_en": "2026-12-18T17:00:00Z",
+      "segundos": 39.3,
+      "youtube": {
+        "vistas": 1551,
+        "likes": 26,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-nadadora-que-cruzo-el-canal",
+      "titulo": "La nadadora que cruzó el mar y venció a los hombres 🏊‍♀️",
+      "tipo": "short",
+      "deporte": "natacion",
+      "publicar_en": "2026-12-18T21:00:00Z",
+      "segundos": 34.8,
+      "youtube": {
+        "vistas": 976,
+        "likes": 13,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "por-que-el-golf-tiene-18-hoyos",
+      "titulo": "¿Por qué un campo de golf tiene 18 hoyos? ⛳",
+      "tipo": "short",
+      "deporte": "golf",
+      "publicar_en": "2026-12-19T02:00:00Z",
+      "segundos": 38.4,
+      "youtube": {
+        "vistas": 950,
+        "likes": 13,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "las-108-puntadas-de-la-pelota",
+      "titulo": "Una pelota de béisbol tiene 108 puntadas cosidas a mano ⚾",
+      "tipo": "short",
+      "deporte": "beisbol",
+      "publicar_en": "2026-12-19T13:00:00Z",
+      "segundos": 42.2,
+      "youtube": {
+        "vistas": 1124,
+        "likes": 13,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "por-que-el-lider-viste-de-amarillo",
+      "titulo": "¿Por qué el líder del Tour de Francia viste de amarillo? 🚴",
+      "tipo": "short",
+      "deporte": "ciclismo",
+      "publicar_en": "2026-12-19T15:00:00Z",
+      "segundos": 42.7,
+      "youtube": {
+        "vistas": 1146,
+        "likes": 11,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-maquina-que-alisa-el-hielo",
+      "titulo": "La máquina que deja el hielo del hockey como un espejo 🏒",
+      "tipo": "short",
+      "deporte": "hockey",
+      "publicar_en": "2026-12-19T17:00:00Z",
+      "segundos": 43.0,
+      "youtube": {
+        "vistas": 986,
+        "likes": 15,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-voleibol-se-llamaba-mintonette",
+      "titulo": "El voleibol nació con otro nombre: mintonette 🏐",
+      "tipo": "short",
+      "deporte": "voleibol",
+      "publicar_en": "2026-12-19T21:00:00Z",
+      "segundos": 39.1,
+      "youtube": {
+        "vistas": 1004,
+        "likes": 10,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "los-958-segundos-de-bolt",
+      "titulo": "Los 100 metros más rápidos de la historia: 9.58 segundos 🏃",
+      "tipo": "short",
+      "deporte": "atletismo",
+      "publicar_en": "2026-12-19T23:00:00Z",
+      "segundos": 34.2,
+      "youtube": {
+        "vistas": 885,
+        "likes": 6,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-perro-que-encontro-la-copa",
+      "titulo": "El perro que encontró la copa del Mundial robada ⚽",
+      "tipo": "short",
+      "deporte": "futbol",
+      "publicar_en": "2026-12-20T01:00:00Z",
+      "segundos": 37.6,
+      "youtube": {
+        "vistas": 818,
+        "likes": 10,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "por-que-la-pelota-de-tenis-es-amarilla",
+      "titulo": "¿Por qué las pelotas de tenis son amarillas? 🎾",
+      "tipo": "short",
+      "deporte": "tenis",
+      "publicar_en": "2026-12-20T03:00:00Z",
+      "segundos": 34.4,
+      "youtube": {
+        "vistas": 757,
+        "likes": 8,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "10-datos-increibles-del-deporte",
+      "titulo": "10 datos increíbles del deporte que casi nadie conoce 🏆",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-17T18:00:00Z",
+      "segundos": 507.7,
+      "youtube": {
+        "vistas": 10,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "10-inventos-geniales-del-deporte",
+      "titulo": "10 inventos del deporte que nacieron de una idea genial 💡",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-18T18:00:00Z",
+      "segundos": 504.7,
+      "youtube": {
+        "vistas": 18,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "10-records-que-parecian-imposibles",
+      "titulo": "10 récords del deporte que parecían imposibles 🏅",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-19T18:00:00Z",
+      "segundos": 512.3,
+      "youtube": {
+        "vistas": 6,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "las-medidas-secretas-de-las-canchas",
+      "titulo": "Las medidas secretas de 11 canchas del deporte 📏",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-19T19:00:00Z",
+      "segundos": 536.0,
+      "youtube": {
+        "vistas": 4,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "11-objetos-del-deporte-con-historia",
+      "titulo": "11 objetos del deporte con una historia increíble 🏅",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-20T19:00:00Z",
+      "segundos": 541.6,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-20T19:00:00Z"
+      }
+    },
+    {
+      "slug": "10-tradiciones-curiosas-del-deporte",
+      "titulo": "10 tradiciones curiosas del deporte y cómo empezaron 🏆",
+      "tipo": "largo",
+      "deporte": null,
+      "publicar_en": "2026-12-21T19:00:00Z",
+      "segundos": 521.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-21T19:00:00Z"
+      }
+    }
+  ]
+}
