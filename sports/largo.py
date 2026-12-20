@@ -529,7 +529,7 @@ def poner_miniaturas() -> None:
     from .publicar import _creds
 
     hist = load_history()
-    pend = [h for h in hist if h.get("youtube_id") and not h.get("miniatura_puesta")]
+    pend = [h for h in hist if h.get("youtube_id") and not h.get("miniatura_puesta") and not h.get("ya_no_existe")]
     if not pend:
         print("Todos los largos ya tienen miniatura.")
         return
@@ -565,7 +565,10 @@ def poner_miniaturas() -> None:
             print(f"   Miniatura puesta a {h['youtube_id']} ({h['slug']}).")
         except Exception as exc:  # noqa: BLE001
             h["miniatura_en"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            if "429" in str(exc) or "RateLimit" in str(exc):
+            if "404" in str(exc) or "videoNotFound" in str(exc):
+                h["ya_no_existe"] = True   # lo borraron de YouTube: no se vuelve a intentar
+                print(f"   ({h['youtube_id']} ya no está en YouTube; se deja de intentar su miniatura)")
+            elif "429" in str(exc) or "RateLimit" in str(exc):
                 h["miniatura_429_en"] = h["miniatura_en"]   # YouTube pidió esperar: la siguiente, en una hora
                 print(f"   (YouTube pidió esperar para {h['youtube_id']}; se reintenta en una hora)")
             else:

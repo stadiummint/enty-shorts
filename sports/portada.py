@@ -135,6 +135,7 @@ def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> P
 PAUSA_S = int(os.getenv("SPORTS_MINIATURA_PAUSA", "600"))
 PAUSA_LIMITE_S = int(os.getenv("SPORTS_MINIATURA_PAUSA_429", "3600"))   # tras un 429, una hora sin intentar
 LIMITE = "limite"
+BORRADO = "borrado"
 # La miniatura se pone poco antes de que salga cada video (SM, 19 dic): una por video, espaciadas por el horario
 # de publicación (~2 h), para que YouTube no limite. Ventana: desde 40 min antes de publicarse.
 VENTANA_S = int(os.getenv("SPORTS_MINIATURA_ANTES", "2400"))
@@ -183,6 +184,9 @@ def poner(yt, video_id: str, titulo: str, deporte: str, slug: str | None = None)
     except Exception as exc:  # noqa: BLE001 — sin canal verificado YouTube no deja poner miniaturas
         texto = str(exc)
         print(f"   (No se pudo poner la miniatura a {video_id}: {texto[:200]})")
+        if "404" in texto or "videoNotFound" in texto:
+            print("   El video ya no está en YouTube: se deja de intentar.")
+            return BORRADO
         if "429" in texto or "too many thumbnails" in texto.lower():
             print("   YouTube pidió esperar: queda pendiente para la siguiente corrida.")
             return LIMITE
@@ -196,7 +200,7 @@ def pendientes() -> None:
 
     path = C.HISTORY_FILE
     hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    pend = [h for h in hist if h.get("youtube_id") and not h.get("miniatura_puesta")]
+    pend = [h for h in hist if h.get("youtube_id") and not h.get("miniatura_puesta") and not h.get("ya_no_existe")]
     if not pend:
         print("Todos los Shorts ya tienen miniatura.")
         return
@@ -235,6 +239,8 @@ def pendientes() -> None:
     h["miniatura_en"] = _ahora()
     if r is True:
         h["miniatura_puesta"] = True
+    elif r is BORRADO:
+        h["ya_no_existe"] = True
     elif r is LIMITE:
         h["miniatura_429_en"] = _ahora()   # YouTube pidió esperar: la siguiente, en una hora
     else:
