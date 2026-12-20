@@ -1,0 +1,218 @@
+{
+  "slug": "la-concha-que-camina",
+  "theme": "hacer un amigo nuevo",
+  "setting": "la playa",
+  "moral_es": "a veces el otro también es tímido; un pasito basta para ser amigos",
+  "title_es": "¡Una concha que camina sola! 🦀",
+  "title_en": "A Seashell That Walks by Itself! 🦀",
+  "description_es": "¿A sus hijos les cuesta hablar con niños nuevos? Lumi, muy tímida, conoce a un cangrejito igual de tímido. Un cuento sobre hacer amigos nuevos.",
+  "description_en": "Is it hard for your child to talk to new kids? Shy Lumi meets a little crab who is just as shy. A story about making new friends.",
+  "scenes": [
+    {
+      "narration_es": "¡Mira! ¡Una concha que camina sola por la arena! ¿Cómo puede ser?",
+      "narration_en": "Look! A seashell walking all by itself across the sand! How can that be?",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Adentro había un cangrejito tímido. Lumi también era tímida. —Ho… hola —susurró.",
+      "narration_en": "Inside was a shy little crab. Lumi was shy too. \"H… hi,\" she whispered.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "El cangrejito se escondió. Lumi bajó la mirada. —No quiere ser mi amigo.",
+      "narration_en": "The little crab hid. Lumi looked down. \"He doesn't want to be my friend.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty le dijo bajito: —A lo mejor él también es tímido. Inténtalo otra vez.",
+      "narration_en": "Enty said softly, \"Maybe he's shy too. Try one more time.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi hizo brillar su pancita, despacito. ¡Plin! El cangrejito asomó una patita.",
+      "narration_en": "Lumi made her tummy glow, gently. Ping! The little crab peeked out one tiny leg.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Desde ese día, en la playa hay dos tímidos… ¡que juegan juntos!",
+      "narration_en": "Since that day, there are two shy friends on the beach… who play together!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

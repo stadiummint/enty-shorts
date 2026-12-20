@@ -1,0 +1,208 @@
+{
+  "slug": "kiki-vuela-hacia-atras",
+  "theme": "practicar",
+  "setting": "los girasoles",
+  "moral_es": "practicando poquito a poquito, se aprende",
+  "title_es": "¡Kiki quiere volar hacia atrás! 🌻",
+  "title_en": "Kiki Wants to Fly Backwards! 🌻",
+  "description_es": "¿Sus hijos se desesperan cuando algo no les sale? Kiki quiere volar hacia atrás y Tito le enseña a practicar poquito a poquito. Un cuento sobre la constancia.",
+  "description_en": "Do your little ones get frustrated when something is hard? Kiki wants to fly backwards, and Tito shows how to practice bit by bit. A story about perseverance.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum! Kiki intentó volar hacia atrás… ¡y chocó con un girasol!",
+      "narration_en": "Zoom! Kiki tried to fly backwards… and bumped right into a sunflower!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—¡Los colibríes podemos volar hacia atrás! ¡Pero a mí no me sale! —dijo Kiki.",
+      "narration_en": "\"Hummingbirds can fly backwards! But I just can't do it!\" said Kiki.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.62,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito la miró con calma. —Poquito a poquito. Primero, un aleteo chiquito.",
+      "narration_en": "Tito looked up calmly. \"Little by little. First, one tiny flap.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki practicó: un aleteo, dos aleteos… ¡Plop! Cayó en una flor. Y otra vez.",
+      "narration_en": "Kiki practiced: one flap, two flaps… Plop! She landed in a flower. And tried again.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.25,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Uno, dos, tres… ¡Lo logró! Kiki voló hacia atrás, despacito y feliz.",
+      "narration_en": "One, two, three… She did it! Kiki flew backwards, slowly and happily.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Mira, Tito! —Y siguió hacia atrás… hasta chocar con el mismo girasol. ¡Jijí!",
+      "narration_en": "\"Look, Tito!\" And backwards she went… right into the same sunflower. Hee hee!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

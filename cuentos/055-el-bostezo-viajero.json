@@ -1,0 +1,216 @@
+{
+  "slug": "el-bostezo-viajero",
+  "theme": "hora de dormir",
+  "setting": "el huerto de noche",
+  "moral_es": "descansar juntos es la mejor manera de terminar el día",
+  "title_es": "El bostezo viajero de Kiki 😴",
+  "title_en": "Kiki's Traveling Yawn 😴",
+  "description_es": "¿En su casa también se contagian los bostezos? Un bostezo de Kiki viaja de amigo en amigo hasta que todos se duermen. Un cuento tranquilo para la hora de dormir.",
+  "description_en": "Are yawns contagious at your house too? Kiki's yawn travels from friend to friend until everyone falls asleep. A calm story for bedtime.",
+  "scenes": [
+    {
+      "narration_es": "¡Aaaah! Kiki bostezó tan grande que se le vio hasta la lengüita.",
+      "narration_en": "Aaaah! Kiki yawned so big you could see her tiny tongue.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Yo no tengo sueño! —dijo Kiki—. ¡Quiero jugar toda la noche!",
+      "narration_en": "\"I'm not sleepy!\" said Kiki. \"I want to play all night long!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.62,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Pero el bostezo voló hasta Nubi. —Aaaah… —hizo Nubi, muy suavecito.",
+      "narration_en": "But the yawn floated over to Nubi. \"Aaaah…\" went Nubi, very softly.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Luego llegó a Tito, que bostezó despacito, despacito: aaaaaah.",
+      "narration_en": "Then it reached Tito, who yawned slowly, sloooowly: aaaaaah.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Lumi bostezó, Enty bostezó, y todos se acurrucaron juntitos bajo la luna.",
+      "narration_en": "Lumi yawned, Enty yawned, and everyone snuggled up together under the moon.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Kiki fue la última. —No tengo sue… —Zzz. ¿Tú también bostezaste?",
+      "narration_en": "Kiki was the last one. \"I'm not slee…\" Zzz. Did you just yawn too?",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

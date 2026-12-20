@@ -55,6 +55,9 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `OTRO_DEPORTE` | un deporte que no es fútbol dibujado con el estadio o el balón de fútbol; balón o pelota en atletismo, natación o ciclismo | revisión del 18 dic: 49 escenas de la cola (voleibol, tenis, americano, básquet) salían con balón de fútbol y todos los cierres en el estadio de fútbol | `_plan` usa el lugar y el objeto de cada deporte, también en el cierre; balones nuevos de voleibol, básquet y americano; el estadio dibuja el objeto del plan |
 | `TEXTO_TAPA_CARA` | número, etiqueta o título encima de la cara de un personaje (más de 5% de la cabeza) | revisión del 18 dic: «1966 AÑO», «3 KILOS» y «1986 WIMBLEDON» sobre la cabeza de quien señala | cuando alguien señala o sostiene algo a la izquierda, la cifra va a la derecha (x = 64% del ancho); en béisbol a 66% |
 
+| `PROTAGONISTA_CAMBIA` | quien señala, presenta o piensa tiene otra piel o pelo en otra escena del mismo Short | revisión del 19 dic: en voleibol, Bolt, Pickles, hockey y tenis el protagonista cambiaba de cara en cada escena (regla de SM: «el mismo protagonista de principio a fin») | `ilustrado.semillas()`: el protagonista sale de la semilla del `slug`, no de la escena; los demás cambian y nunca se le parecen. El control usa las mismas semillas que el render |
+| `COLOR_CONTRADICE` | la voz dice «pelotas blancas/negras/amarillas» y se dibuja una pelota de otro color | revisión del 19 dic: tenis decía «se jugó con pelotas blancas» y «Wimbledon siguió con pelotas blancas» con la pelota amarilla en pantalla | objetos `pelota_tenis_blanca` y `pelota_tenis_negra`; la guía de Sports pide el color que dice la voz |
+
 ## Reglas de Enty Stories (Shorts de cuentos)
 
 `enty/calidad.py` calcula, sin renderizar, dónde queda cada personaje, el sol y la marca de agua en cada escena de los
@@ -70,6 +73,7 @@ python -m enty.calidad --cola
 | `SOL_TAPA_PERSONAJE` | el sol (con su halo) toca a un personaje | revisión del 18 dic: al atardecer el sol quedaba en la cabeza de Enty (cometa, concha, regalo, abrazo en la nieve) | `scene.sol()`: el sol y la luna van siempre arriba a la derecha (y = 300), por encima de donde vuelan Kiki, Lumi y Nubi; la luz del atardecer entra por ese lado |
 | `MARCA_TAPA_PERSONAJE` | la marca de agua toca a un personaje | revisión del 18 dic: abajo a la derecha tapaba a Tito casi en cada cuento | marca de agua arriba a la izquierda (40 px, 170 px), en el cielo |
 | `PERSONAJES_ENCIMADOS` | Enty y Tito (los del suelo) se enciman, contando lo que caminan y saltan | revisión del 18 dic: Tito delante de Enty en el regalo y en la concha | `animate.colocar()`: si el guion los pone muy cerca se reparten a 28% y 72%; quien camina se detiene antes de chocar |
+| `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 50 px de la orilla | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al cuadro según su ancho |
 
 ## Errores que se corrigieron y todavía no tienen regla automática
@@ -92,6 +96,11 @@ python -m enty.calidad --cola
 | El actor no se bajaba en GitHub (HTTP 403) | prueba de miniaturas, 18 dic | Blender Studio rechaza al cliente de Python: se baja con curl y queda en caché (`enty-actores-rain-v1`). El trabajo `portadas` del control sale en rojo si el actor no cargó |
 
 ## Lo que sigue (para llegar a calidad de película)
+
+- Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
+  que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
+- Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo
+  mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
 
 - La escena tiene que mostrar lo que dice la voz: hoy hay jugadas, números y festejos genéricos. Faltan objetos
   y lugares del guion (televisor antiguo, satélite, mar abierto para la nadadora del Canal, etc.).

@@ -1,0 +1,212 @@
+{
+  "slug": "ningun-copo-es-igual",
+  "theme": "cada uno es único",
+  "setting": "la nieve de noche",
+  "moral_es": "cada uno es único y especial, como cada copito",
+  "title_es": "¿Todos los copos son iguales, Nubi? ❄️",
+  "title_en": "Are All Snowflakes the Same, Nubi? ❄️",
+  "description_es": "¿Sabían que ningún copo de nieve es igual a otro? Nubi lo descubre con la luz de Lumi. Un cuento tranquilo para la noche sobre lo especial que es cada uno.",
+  "description_en": "Did you know no two snowflakes are alike? Nubi finds out with Lumi's gentle glow. A calm bedtime story about how special each of us is.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que ningún copo de nieve es igual a otro? ¡Ninguno!",
+      "narration_en": "Did you know that no two snowflakes are ever the same? Not one!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Nubi soltaba copos sobre la colina blanca. —Todos son iguales —dijo, aburrida.",
+      "narration_en": "Nubi was sprinkling snow over the white hill. \"They're all the same,\" Nubi sighed.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Lumi atrapó un copito y lo iluminó con su pancita, despacito.",
+      "narration_en": "Lumi caught one little snowflake and lit it up softly with a glowing tummy.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Mira, Nubi —susurró Lumi—. Este tiene puntitas, como una estrellita.",
+      "narration_en": "\"Look, Nubi,\" Lumi whispered. \"This one has little points, like a tiny star.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Uno parecía flor; otro, corazón. —¡Y todos los hice yo! —rió Nubi.",
+      "narration_en": "One looked like a flower, another like a heart. \"And I made them all!\" Nubi laughed.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.45,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "corazon",
+          "x": 0.85,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Y esa noche nevó despacito: cada copito distinto, cada copito especial.",
+      "narration_en": "That night the snow fell softly: every flake different, every flake special.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

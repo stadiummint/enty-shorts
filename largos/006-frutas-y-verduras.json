@@ -1,0 +1,1822 @@
+{
+ "slug": "frutas-y-verduras",
+ "tema": "frutas y verduras",
+ "title_es": "Aprende las frutas con Enty 🍓 | Manzana, plátano, fresa, sandía y más | Video educativo para niños",
+ "miniatura": "¡Frutas de colores!",
+ "description_es": "Aprende las frutas con Enty y sus amigos: manzana, plátano, fresa, uvas, naranja, pera y sandía, y una verdura, la zanahoria. Tus hijos cuentan, ordenan por colores y escuchan un cuento sobre probar cosas nuevas. Incluye baile de las frutas, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "frutas para niños",
+  "aprender las frutas",
+  "frutas y verduras",
+  "nombres de frutas",
+  "video educativo preescolar"
+ ],
+ "hashtags": [
+  "#FrutasParaNiños",
+  "#AprendeLasFrutas",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "huerto",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, amiguitos! Soy Enty. ¡Mmm, qué rico huele aquí! Hoy vamos a conocer las frutas y una verdura muy especial.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Las frutas!",
+    "items": [
+     "manzana",
+     "platano",
+     "fresa",
+     "uva",
+     "naranja",
+     "sandia"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Las frutas son dulces, jugosas y de muchos colores. Nos dan energía para jugar, correr y crecer grandes y fuertes.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Ricas y de colores!",
+    "items": [
+     "pera",
+     "naranja",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Tú vas a decir el nombre de cada fruta conmigo, fuerte y claro. Y tu barriguita va a decir: ¡mmm! ¿Listo? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Dilo conmigo!",
+    "items": [
+     "manzana",
+     "fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   }
+  },
+  {
+   "texto": "La primera fruta es redonda, crujiente y roja. ¡Es la manzana! Dilo conmigo: man-za-na. ¡Manzana!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Manzana",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Roja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Manzana, plátano y fresa",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Sabías que también hay manzanas verdes y amarillas? Rojas, verdes y amarillas. ¡Todas son manzanas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana:rojo",
+     "manzana:verde",
+     "manzana:amarillo"
+    ],
+    "etiquetas": [
+     "Roja",
+     "Verde",
+     "Amarilla"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Las manzanas crecen en los árboles. Contemos las que cayeron: una, dos, tres, cuatro. ¡Cuatro manzanas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "manzana",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Cuando muerdes una manzana suena: ¡crunch! Haz como que muerdes una manzana: ¡crunch, crunch! ¡Qué rica!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Crunch!",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Crujiente"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "La manzana tiene un tallito arriba y semillitas escondidas adentro. ¡Si plantas una semillita, puede crecer un árbol!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "semilla",
+     "arbol"
+    ],
+    "etiquetas": [
+     "Manzana",
+     "Semilla",
+     "Árbol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora una fruta larga, curvita y amarilla, como una sonrisa. ¡Es el plátano! Dilo conmigo: plá-ta-no.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Plátano",
+    "color": "amarillo",
+    "item": "platano",
+    "sub": "Amarillo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "El plátano trae su propia chaqueta: la cáscara. La quitamos así, de arriba hacia abajo, ¡y listo para comer!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "platano",
+     "platano"
+    ],
+    "etiquetas": [
+     "Con cáscara",
+     "¡A comer!"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Los plátanos crecen juntitos, en racimos. Contemos: uno, dos, tres, cuatro, cinco. ¡Cinco plátanos!",
+   "visual": {
+    "tipo": "contar",
+    "item": "platano",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "El plátano es suavecito, por eso es perfecto para los bebés y para los niños grandes también. ¡Mmm!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Mmm!",
+    "color": "amarillo",
+    "item": "platano",
+    "sub": "Suavecito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Ahora una fruta chiquita, roja, con puntitos y una hojita verde de sombrero. ¡Es la fresa! Dilo: fre-sa.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Fresa",
+    "color": "rojo",
+    "item": "fresa",
+    "sub": "Roja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "A Kiki le encantan las fresas. Contemos las que encontró: una, dos, tres, cuatro, cinco, seis. ¡Seis fresas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Las fresas crecen muy cerquita del suelo, escondidas entre hojitas verdes. Hay que buscarlas con cuidado.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hoja:verde",
+     "fresa",
+     "hoja:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ya conocemos tres frutas: la manzana roja, el plátano amarillo y la fresa roja. ¡Dilas conmigo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "platano",
+     "fresa"
+    ],
+    "etiquetas": [
+     "Manzana",
+     "Plátano",
+     "Fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Siguiente fruta: chiquitas, redonditas, y vienen muchas juntas. ¡Son las uvas! Dilo conmigo: u-vas.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Uvas",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Moradas"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Uva, naranja y pera",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Hay uvas moradas y uvas verdes. Las dos son dulces. ¿Cuáles te gustan más a ti? ¡Dímelo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva:morado",
+     "uva:verde"
+    ],
+    "etiquetas": [
+     "Moradas",
+     "Verdes"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Contemos uvas una por una: una, dos, tres, cuatro, cinco, seis, siete. ¡Siete uvitas! Qué bien cuentas.",
+   "visual": {
+    "tipo": "contar",
+    "item": "uva",
+    "n": 7
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora una fruta redonda y de un color que se llama igual que ella. ¡Es la naranja! Dilo: na-ran-ja.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Naranja",
+    "color": "naranja",
+    "item": "naranja",
+    "sub": "Naranja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Si exprimes la naranja, sale jugo: ¡squish, squish! El jugo de naranja es fresco y un poquito ácido.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "naranja",
+     "gota:naranja"
+    ],
+    "etiquetas": [
+     "Naranja",
+     "Jugo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Contemos naranjas: una, dos, tres. ¡Tres naranjas para un jugo bien rico para el desayuno!",
+   "visual": {
+    "tipo": "contar",
+    "item": "naranja",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Adentro de la naranja hay gajos, como pedacitos para compartir. Uno para ti, uno para mamá, uno para papá.",
+   "visual": {
+    "tipo": "contar",
+    "item": "naranja",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Esta fruta es verde, suavecita y tiene forma de gotita gordita. ¡Es la pera! Dilo conmigo: pe-ra.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pera",
+    "color": "verde",
+    "item": "pera",
+    "sub": "Verde"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Las peras también crecen en los árboles. Contemos: una, dos, tres, cuatro. ¡Cuatro peras jugosas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pera",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Repasamos: la uva, la naranja y la pera. ¡Uva, naranja, pera! Muy bien, lo dijiste perfecto.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva",
+     "naranja",
+     "pera"
+    ],
+    "etiquetas": [
+     "Uva",
+     "Naranja",
+     "Pera"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora, ¡la fruta más grandota de todas! Por fuera es verde y por dentro roja. ¡Es la sandía! Dilo: san-dí-a.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Sandía",
+    "color": "verde",
+    "item": "sandia",
+    "sub": "¡Grandota!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La sandía y la zanahoria",
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La sandía tiene mucha agua adentro. Por eso es tan fresca en los días de calor. ¡Y tiene semillitas negras!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sandia",
+     "gota:azul",
+     "sol"
+    ],
+    "etiquetas": [
+     "Sandía",
+     "Agua",
+     "Calor"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Una sandía es tan grande que se comparte con toda la familia. ¡Una rebanada para ti, otra para mí!",
+   "visual": {
+    "tipo": "contar",
+    "item": "sandia",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Y ahora conoce a una amiga especial. No es fruta, es una verdura. Es larga y naranja. ¡Es la zanahoria!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Zanahoria",
+    "color": "naranja",
+    "item": "zanahoria",
+    "sub": "Verdura"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La zanahoria crece escondida debajo de la tierra. Solo se ven sus hojitas verdes arriba. ¡Hay que jalarla para sacarla!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hoja:verde",
+     "zanahoria"
+    ],
+    "etiquetas": [
+     "Hojitas",
+     "Zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "A los conejos les encantan las zanahorias. Contemos: una, dos, tres, cuatro, cinco. ¡Cinco zanahorias crujientes!",
+   "visual": {
+    "tipo": "contar",
+    "item": "zanahoria",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Las frutas son dulces. Las verduras, como la zanahoria, también son ricas y nos ayudan a crecer. ¡Las dos son nuestras amigas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "zanahoria"
+    ],
+    "etiquetas": [
+     "Fruta",
+     "Verdura"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Ahora vamos a jugar a los sabores. Unas frutas son muy dulces y otras son un poquito ácidas. ¿Qué es ácido?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Dulce o ácido?",
+    "items": [
+     "platano",
+     "naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "¿Dulce o ácido?",
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Ácido es cuando pruebas algo y tu carita hace así: ¡uy! Arrugas la nariz y cierras los ojitos. ¡Hazlo conmigo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Uy!",
+    "color": "naranja",
+    "item": "naranja",
+    "sub": "Ácido"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "temblar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Muy dulces son el plátano, la sandía y las uvas. Cuando las pruebas, tu carita sonríe: ¡mmm!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "platano",
+     "sandia",
+     "uva"
+    ],
+    "etiquetas": [
+     "Dulce",
+     "Dulce",
+     "Dulce"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Un poquito ácidas pueden ser la naranja y algunas fresas. ¡Pero también son muy ricas! ¿Cuál es tu favorita?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "naranja",
+     "fresa"
+    ],
+    "etiquetas": [
+     "Ácida",
+     "Ácida"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¿Cuándo comemos frutas? ¡A cualquier hora! En el desayuno, en el recreo y de postre. Vamos a ver.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Frutas todo el día!",
+    "items": [
+     "sol",
+     "platano",
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "capitulo": "Frutas todo el día",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "En el desayuno, un plátano y un jugo de naranja. ¡Así empiezas el día con mucha energía!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "platano",
+     "naranja"
+    ],
+    "etiquetas": [
+     "Mañana",
+     "Plátano",
+     "Jugo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "En el recreo, unas uvas o una manzana en tu lonchera. ¡Fáciles de llevar y muy ricas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva",
+     "manzana"
+    ],
+    "etiquetas": [
+     "Uvas",
+     "Manzana"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y de postre, después de comer, unas fresas o una rebanada de sandía fresquita. ¡Mmm!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "sandia",
+     "pastel"
+    ],
+    "etiquetas": [
+     "Fresas",
+     "Sandía",
+     "Postre"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora una suma de frutas. Tengo dos fresas… y llegan dos más. ¿Cuántas fresas hay ahora? Cuenta conmigo.",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.0
+  },
+  {
+   "texto": "Una, dos, tres, cuatro. ¡Cuatro fresas! Dos y dos son cuatro. ¡Qué bien sumas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Ahora vamos a ordenar las frutas por color. ¿Qué frutas son rojas? ¡La manzana y la fresa!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Por colores!",
+    "items": [
+     "manzana",
+     "fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Frutas de colores",
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "¿Y amarillas? ¡El plátano! ¿Y naranja? ¡La naranja y la zanahoria! Qué fácil, se llama igual que su color.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "platano",
+     "naranja",
+     "zanahoria"
+    ],
+    "etiquetas": [
+     "Amarillo",
+     "Naranja",
+     "Naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "¿Y verdes? ¡La pera y la sandía por fuera! ¿Y moradas? ¡Las uvas! Mira cuántos colores.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pera",
+     "sandia",
+     "uva"
+    ],
+    "etiquetas": [
+     "Verde",
+     "Verde",
+     "Morado"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Si juntamos todas, ¡tenemos un arcoíris de frutas! Rojo, naranja, amarillo, verde y morado.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "naranja",
+     "platano",
+     "pera",
+     "uva",
+     "arcoiris"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ahora un cuento. Los amigos iban a preparar una ensalada de frutas. Cada quien trajo su fruta favorita.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.65,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "fresa",
+      "x": 0.45
+     },
+     {
+      "item": "platano",
+      "x": 0.85
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Cuento: la ensalada de Nubi",
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Enty trajo una sandía enorme y la partió. —¡Prueba, Nubi! —Pero Nubi frunció su naricita. —Es verde. No me va a gustar.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.28,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.68,
+      "expresion": "triste",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "sandia",
+      "x": 0.5
+     }
+    ],
+    "habla": "nubi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Y de lo preocupada que estaba, Nubi empezó a soltar gotitas. Plic, plic, plic. —Uy, ¡está lloviendo en la ensalada!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "triste",
+      "accion": "temblar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.82,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "kiki"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Tito se acercó despacito. —Nubi, mira por dentro. —La sandía era rojita, roja, con semillitas negras. —¡Oh! —dijo Nubi.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "tito",
+      "x": 0.25,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.65,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "sandia",
+      "x": 0.45
+     }
+    ],
+    "habla": "tito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—Puedes probar un pedacito muy pequeño —dijo Lumi bajito—. Si no te gusta, no pasa nada.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.3,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.68,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "habla": "lumi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Nubi probó. Ñam… ñam… —¡Es dulce! ¡Y fresquita! —Y de pura alegría, Nubi regó todo el huerto con una lluvia feliz.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "nubi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.82,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "sandia",
+      "x": 0.35
+     }
+    ],
+    "habla": "nubi"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Al final, la ensalada tuvo fresa, plátano, uvas, pera… ¡y sandía, gracias a Nubi! Todos comieron juntos y felices.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.87,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "fresa",
+      "x": 0.25
+     },
+     {
+      "item": "uva",
+      "x": 0.5
+     },
+     {
+      "item": "pera",
+      "x": 0.78
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Qué rico cuento! Nubi aprendió que vale la pena probar cosas nuevas. ¿Qué fruta nueva te gustaría probar a ti?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sandia",
+     "pera",
+     "uva"
+    ],
+    "etiquetas": [
+     "Sandía",
+     "Pera",
+     "Uva"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Ahora a movernos en el huerto! Párate, haz espacio y prepárate para el baile de las frutas. ¿Listo?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "manzana",
+     "zanahoria",
+     "naranja",
+     "sandia"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡El baile de las frutas!",
+   "sonido": "tambor"
+  },
+  {
+   "texto": "¡Estírate muy alto, alto, alto, para alcanzar una manzana del árbol! Ponte de puntitas… ¡la agarraste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Arriba!",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Estírate"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh",
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora agáchate hasta el suelo y jala la zanahoria: uno, dos, tres… ¡jala! ¡Salió la zanahoria!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Jala!",
+    "color": "naranja",
+    "item": "zanahoria",
+    "sub": "Agáchate"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora exprime una naranja con tus dos manos: aprieta, aprieta, ¡squish! Otra vez: ¡squish, squish!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Squish!",
+    "color": "naranja",
+    "item": "naranja",
+    "sub": "Aprieta"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Ahora eres una uva redondita: abrázate las rodillas y rueda despacito de un lado al otro.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Rueda!",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Redondita"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "¡Pela un plátano! Sube las manos y bájalas como la cáscara: una tira, otra tira, otra tira… ¡listo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Pela!",
+    "color": "amarillo",
+    "item": "platano",
+    "sub": "Pela"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.0
+  },
+  {
+   "texto": "Y ahora salta como fresas en una canasta: ¡hop, hop, hop! Uno, dos, tres saltos. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Hop!",
+    "color": "rojo",
+    "item": "fresa",
+    "sub": "Salta"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2.0
+  },
+  {
+   "texto": "Para terminar, frota tu barriguita y di: ¡mmm, qué rico! Respira hondo y descansa un poquito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Mmm!",
+    "color": "verde",
+    "item": "pera",
+    "sub": "Descansa"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Hagamos un repaso rápido. Yo enseño la fruta y tú dices su nombre. ¿Listo? ¡Empezamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Repaso!",
+    "items": [
+     "manzana",
+     "platano",
+     "fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "saludar"
+   },
+   "capitulo": "Repaso"
+  },
+  {
+   "texto": "Roja y crujiente… ¡la manzana! Amarillo y curvito… ¡el plátano! Chiquita con puntitos… ¡la fresa!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "platano",
+     "fresa"
+    ],
+    "etiquetas": [
+     "Manzana",
+     "Plátano",
+     "Fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "Chiquitas y juntitas… ¡las uvas! Redonda y jugosa… ¡la naranja! Verde y suavecita… ¡la pera!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "platano",
+     "fresa",
+     "uva",
+     "naranja",
+     "pera"
+    ],
+    "etiquetas": [
+     "Manzana",
+     "Plátano",
+     "Fresa",
+     "Uva",
+     "Naranja",
+     "Pera"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "La más grandota… ¡la sandía! Y la verdura que crece bajo la tierra… ¡la zanahoria! ¡Las sabes todas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sandia",
+     "zanahoria"
+    ],
+    "etiquetas": [
+     "Sandía",
+     "Zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.2
+  },
+  {
+   "texto": "¡Ahora las adivinanzas! Escucha bien, piensa, y señala la respuesta en la pantalla con tu dedito.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas!",
+    "items": [
+     "manzana",
+     "uva",
+     "zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "pop"
+  },
+  {
+   "texto": "Primera: soy amarillo, largo y curvito, y tengo cáscara. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "platano",
+     "manzana",
+     "uva"
+    ],
+    "respuesta": "platano"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El plátano! Amarillo y curvito como una sonrisa. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Plátano",
+    "color": "amarillo",
+    "item": "platano",
+    "sub": "¡Bien!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Segunda: soy chiquita y roja, con puntitos y una hojita de sombrero. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "naranja",
+     "fresa",
+     "pera"
+    ],
+    "respuesta": "fresa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La fresa! Roja con puntitos. ¡Qué bien lo hiciste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Fresa",
+    "color": "rojo",
+    "item": "fresa",
+    "sub": "¡Bien!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Tercera: no soy fruta, soy verdura. Soy naranja y crezco debajo de la tierra. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "naranja",
+     "zanahoria",
+     "sandia"
+    ],
+    "respuesta": "zanahoria"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La zanahoria! Ojo, la naranja también es naranja, pero es fruta. ¡Lo adivinaste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Zanahoria",
+    "color": "naranja",
+    "item": "zanahoria",
+    "sub": "Verdura"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Cuarta: vengo en racimo, somos muchas, chiquitas y moradas. ¿Quiénes somos?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "uva",
+     "pera",
+     "manzana"
+    ],
+    "respuesta": "uva"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Las uvas! Muchas uvitas moradas. ¡Eres un campeón!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Uvas",
+    "color": "morado",
+    "item": "uva",
+    "sub": "¡Bien!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Quinta: soy grandota, verde por fuera y roja por dentro. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "fresa",
+     "sandia",
+     "platano"
+    ],
+    "respuesta": "sandia"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La sandía! La fruta que probó Nubi. ¡Qué buena memoria!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Sandía",
+    "color": "verde",
+    "item": "sandia",
+    "sub": "¡Bien!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Sexta: soy verde, suavecita, y tengo forma de gotita gordita. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pera",
+     "uva",
+     "platano"
+    ],
+    "respuesta": "pera"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La pera! Verde y jugosa. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pera",
+    "color": "verde",
+    "item": "pera",
+    "sub": "¡Bien!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota"
+  },
+  {
+   "texto": "Última adivinanza, de contar. Mira las peras con atención y cuéntalas en silencio. ¿Cuántas hay?",
+   "visual": {
+    "tipo": "contar",
+    "item": "pera",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Tres peras! Una, dos, tres. ¡Adivinaste todas! Eres experto en frutas.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "3",
+    "color": "verde",
+    "item": "pera",
+    "sub": "Tres peras"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¡Qué día tan rico! Hoy aprendimos las frutas, sus colores y una verdura: la zanahoria. ¡Y que vale la pena probar cosas nuevas!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "manzana",
+      "x": 0.25
+     },
+     {
+      "item": "fresa",
+      "x": 0.5
+     },
+     {
+      "item": "zanahoria",
+      "x": 0.75
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!",
+   "sonido": "campanita",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Un consejo de Enty: antes de comer una fruta, la lavamos con agua. ¡Y también nos lavamos las manitas!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Hoy en tu casa, busca una fruta con tu familia. ¿De qué color es? ¿Es dulce o un poquito ácida? ¡Pruébala!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "naranja",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Mis amigos y yo nos despedimos con un ¡mmm, qué rico! ¡Adiós, amiguitos! Nos vemos pronto.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.35,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.67,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "sandia",
+      "x": 0.5
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "Y si te gustó, pídele a un adulto que se suscriba al canal de Enty. ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "atardecer"
+   }
+  }
+ ]
+}

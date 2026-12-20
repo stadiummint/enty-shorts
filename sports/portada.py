@@ -8,7 +8,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter
@@ -134,10 +134,19 @@ def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> P
 PAUSA_S = int(os.getenv("SPORTS_MINIATURA_PAUSA", "600"))
 PAUSA_LIMITE_S = int(os.getenv("SPORTS_MINIATURA_PAUSA_429", "3600"))   # tras un 429, una hora sin intentar
 LIMITE = "limite"
+# La miniatura se pone poco antes de que salga cada video (SM, 19 dic): una por video, espaciadas por el horario
+# de publicación (~2 h), para que YouTube no limite. Ventana: desde 40 min antes de publicarse.
+VENTANA_S = int(os.getenv("SPORTS_MINIATURA_ANTES", "2400"))
 
 
 def _ahora() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def ya_toca(h: dict) -> bool:
+    """True si el video sale en menos de VENTANA_S (o ya salió): es momento de ponerle la miniatura."""
+    limite = (datetime.now(timezone.utc) + timedelta(seconds=VENTANA_S)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (h.get("publicar_en") or "") <= limite
 
 
 def falta_para_poner(hist: list[dict]) -> float:
@@ -190,12 +199,24 @@ def pendientes() -> None:
     if not pend:
         print("Todos los Shorts ya tienen miniatura.")
         return
+    luego = [h for h in pend if not ya_toca(h)]
+    pend = [h for h in pend if ya_toca(h)]
+    if not pend:
+        sig = min(luego, key=lambda h: h.get("publicar_en") or "")
+        print(f"{len(luego)} Shorts sin miniatura, ninguno sale en los próximos {VENTANA_S // 60} min; "
+              f"la siguiente es {sig['slug']} (sale {sig.get('publicar_en')}).")
+        return
     espera = falta_para_poner(hist)
     if espera > 0:
         print(f"{len(pend)} Shorts sin miniatura; la anterior se puso hace poco, la siguiente en {espera / 60:.0f} min.")
         return
-    # una por corrida, la que se publica primero
-    pend.sort(key=lambda h: h.get("publicar_en") or "")
+    # una por corrida: primero las que todavía no se publican (la más próxima primero); las ya publicadas al final,
+    # para que un video viejo atorado (429) nunca deje sin miniatura a uno que está por salir
+    ahora = _ahora()
+    por_salir = sorted((h for h in pend if (h.get("publicar_en") or "") > ahora), key=lambda h: h["publicar_en"])
+    ya_salieron = sorted((h for h in pend if (h.get("publicar_en") or "") <= ahora),
+                         key=lambda h: h.get("publicar_en") or "", reverse=True)
+    pend = por_salir + ya_salieron
     h = pend[0]
     print(f"{len(pend)} Shorts sin miniatura; va la de {h['slug']} (sale {h.get('publicar_en')}).")
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)

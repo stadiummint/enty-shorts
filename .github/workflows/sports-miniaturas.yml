@@ -3,14 +3,21 @@ name: Sports · Poner miniaturas a los Shorts y videos largos
 # YouTube solo deja miniaturas personalizadas en canales verificados. Esto le pone la portada a los Shorts y
 # largos de Enty Sports que se subieron sin ella. Pone UNA por corrida y nunca antes de 10 min desde la anterior
 # (campo miniatura_en del historial), porque YouTube responde 429 («demasiadas miniaturas») si se suben muchas
-# de un jalón. Corre cada 10 minutos; si no hay pendientes termina en segundos.
+# de un jalón. Desde el 19 dic cada miniatura se pone poco antes de que salga su video (40 min antes como mucho),
+# así quedan espaciadas por el horario (~2 h). Corre cada 10 minutos; si no toca ninguna termina en segundos.
 on:
   schedule:
     - cron: "*/10 * * * *"
+    # además, dos corridas fijas antes de cada horario (7, 9, 11 AM, 1, 3, 5, 7 y 9 PM de CDMX), porque GitHub
+    # a veces se salta la de cada 10 min
+    - cron: "25,40 0,2,12,14,16,18,20,22 * * *"
   workflow_dispatch:
     inputs:
       ya:
         description: "Slug de un Short ya subido: le hace ahora la miniatura 3D y la pone (reemplaza la que tenga)"
+        required: false
+      quitar:
+        description: "Id de YouTube de un largo duplicado: lo deja en privado y sin programar (no toca el del historial)"
         required: false
 
 permissions:
@@ -50,21 +57,26 @@ jobs:
         id: hay
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, pathlib
+          import json, os, pathlib
+          from datetime import datetime, timedelta, timezone
+          # solo cuentan los que salen en los próximos 40 min (o ya salieron): la miniatura va poco antes de publicarse
+          antes = int(os.getenv("SPORTS_MINIATURA_ANTES", "2400"))
+          limite = (datetime.now(timezone.utc) + timedelta(seconds=antes)).strftime("%Y-%m-%dT%H:%M:%SZ")
           n = 0
           for f in ("data/sports/historial.json", "data/sports/historial_largos.json"):
               p = pathlib.Path(f)
               if p.exists():
-                  n += sum(1 for h in json.loads(p.read_text()) if h.get("youtube_id") and not h.get("miniatura_puesta"))
+                  n += sum(1 for h in json.loads(p.read_text()) if h.get("youtube_id") and not h.get("miniatura_puesta")
+                           and (h.get("publicar_en") or "") <= limite)
           print(f"pendientes={n}")
           PY
       - uses: actions/setup-python@v5
-        if: inputs.ya || steps.hay.outputs.pendientes != '0'
+        if: inputs.ya || inputs.quitar || steps.hay.outputs.pendientes != '0'
         with:
           python-version: "3.12"
-      - if: inputs.ya || steps.hay.outputs.pendientes != '0'
+      - if: inputs.ya || inputs.quitar || steps.hay.outputs.pendientes != '0'
         run: sudo apt-get update && sudo apt-get install -y libcairo2
-      - if: inputs.ya || steps.hay.outputs.pendientes != '0'
+      - if: inputs.ya || inputs.quitar || steps.hay.outputs.pendientes != '0'
         run: pip install pillow cairosvg cairocffi numpy requests google-api-python-client google-auth
       - name: Miniatura 3D de un Short ya subido
         if: inputs.ya
@@ -76,18 +88,26 @@ jobs:
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
         run: python -m sports.portada --ya "${{ inputs.ya }}"
-      - name: Poner miniaturas
-        if: ${{ !inputs.ya && steps.hay.outputs.pendientes != '0' }}
+      - name: Quitar un largo duplicado
+        if: inputs.quitar
         env:
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+        run: python -m sports.largo quitar "${{ inputs.quitar }}"
+      - name: Poner miniaturas
+        if: ${{ !inputs.ya && !inputs.quitar && steps.hay.outputs.pendientes != '0' }}
+        env:
+          SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
+          SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           rc=0
           python -m sports.portada || rc=1
           python -m sports.largo miniaturas || rc=1
           exit $rc
       - name: Guardar historial
-        if: always() && !inputs.ya && steps.hay.outputs.pendientes != '0'
+        if: always() && !inputs.ya && !inputs.quitar && steps.hay.outputs.pendientes != '0'
         run: >-
           python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial.json data/sports/historial_largos.json
