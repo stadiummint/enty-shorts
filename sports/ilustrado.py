@@ -226,6 +226,12 @@ class Persona:
         self._pelo_frente(ctx, x, cab_y, cab_r)
         self.cabeza = (x, cab_y, cab_r)
         _anota((x - cab_r, cab_y - cab_r, x + cab_r, cab_y + cab_r), "cabeza", "")
+        if getattr(self, "protagonista", False):   # para que el control vea que es el mismo en todas las escenas
+            _anota((x - cab_r, cab_y - cab_r, x + cab_r, cab_y + cab_r), "protagonista", self.rasgos())
+
+    def rasgos(self) -> str:
+        """Lo que hace reconocible al personaje: piel, pelo y color de pelo."""
+        return f"{self.piel}|{self.pelo}|{self.color_pelo}"
 
     def _brazo(self, brazos, lado, hom, s, t, cab_y, x):
         ola = math.sin(t * 7 + self.fase) * 0.18
@@ -1060,8 +1066,12 @@ def perro(ctx, x, piso, s, t, mira: int = 1, olfatea: bool = False, salta: float
     ctx.restore()
 
 
+COLOR_TENIS = {"tenis": (0.85, 0.95, 0.25), "blanca": (0.97, 0.97, 0.95), "negra": (0.16, 0.16, 0.18)}
+
+
 def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
+    _anota((x - tam, y - tam, x + tam, y + tam), "objeto", nombre)
     if nombre in ("balon", "balon_clasico", "futbol"):
         balon_clasico(ctx, x, y, tam, t * 0.8)
     elif nombre in ("pelota_beisbol", "beisbol"):
@@ -1084,12 +1094,13 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         tele_antigua(ctx, x, y, tam * 2.4, t)
     elif nombre == "camiseta_amarilla":
         camiseta(ctx, x, y, tam * 2, (0.99, 0.84, 0.1), t)
-    elif nombre == "pelota_tenis":
-        circulo(ctx, x, y, tam, (0.85, 0.95, 0.25), max(4, tam * 0.07))
+    elif nombre.startswith("pelota_tenis"):   # pelota_tenis (amarilla), pelota_tenis_blanca, pelota_tenis_negra
+        color = COLOR_TENIS.get(nombre.rsplit("_", 1)[-1], COLOR_TENIS["tenis"])
+        circulo(ctx, x, y, tam, color, max(4, tam * 0.07))
         for lado in (-1, 1):
             ctx.new_path()
             ctx.arc(x + lado * tam * 1.3, y, tam * 0.95, math.pi * (0.7 if lado > 0 else -0.3), math.pi * (1.3 if lado > 0 else 0.3))
-            ctx.set_source_rgb(1, 1, 1)
+            ctx.set_source_rgb(*((0.55, 0.56, 0.62) if nombre.endswith("blanca") else (1, 1, 1)))
             ctx.set_line_width(tam * 0.09)
             ctx.stroke()
     elif nombre == "pelota_golf":
@@ -1131,11 +1142,112 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         ctx.restore()
     elif nombre == "perro":
         perro(ctx, x, y + tam * 0.9, tam * 0.6, t)
+    elif nombre == "pulpo":
+        pulpo(ctx, x, y, tam, t)
+    elif nombre == "cinturon":
+        cinturon(ctx, x, y, tam, t)
+    elif nombre == "camiseta_lunares":   # la del mejor escalador del Tour: blanca con lunares rojos
+        camiseta(ctx, x, y, tam * 2, (0.98, 0.98, 0.97), t, lunares=(0.86, 0.12, 0.15))
+    elif nombre == "tabla_surf":
+        tabla_surf(ctx, x, y, tam, t)
     elif nombre.startswith("bandera_"):
         bandera(ctx, x, y, tam * 2.4, t, nombre.split("_", 1)[1].upper())
 
 
-def camiseta(ctx, x, y, w, color, t, numero=""):
+def pulpo(ctx, x, y, tam, t):
+    """Pulpo morado de caricatura: cabeza redonda, ojos grandes y ocho brazos que ondulan."""
+    color = (0.62, 0.30, 0.62)
+    for i in range(8):
+        ang = math.pi * (0.08 + 0.84 * i / 7)          # los ocho brazos abiertos hacia abajo
+        ctx.new_path()
+        x0, y0 = x + math.cos(ang) * tam * 0.45, y + tam * 0.15
+        ctx.move_to(x0, y0)
+        for k in range(1, 7):
+            d = tam * 0.17 * k
+            ola = math.sin(t * 3 + i * 0.9 + k * 0.8) * tam * 0.06 * k / 3
+            ctx.line_to(x0 + math.cos(ang) * d * 1.1 - math.sin(ang) * ola,
+                        y0 + math.sin(ang) * d * 0.95 + math.cos(ang) * ola)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(tam * 0.2 + 8)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke_preserve()
+        ctx.set_source_rgb(*color)
+        ctx.set_line_width(tam * 0.2)
+        ctx.stroke()
+    ctx.new_path()
+    ctx.save()
+    ctx.translate(x, y - tam * 0.2)
+    ctx.scale(1, 1.12)
+    ctx.arc(0, 0, tam * 0.62, 0, 2 * math.pi)
+    ctx.restore()
+    relleno(ctx, color, 8)
+    for lado in (-1, 1):
+        circulo(ctx, x + lado * tam * 0.24, y - tam * 0.22, tam * 0.15, (1, 1, 1), 5)
+        circulo(ctx, x + lado * tam * 0.22, y - tam * 0.2, tam * 0.07, TINTA, 0)
+    ctx.new_path()
+    ctx.arc(x, y - tam * 0.02, tam * 0.16, 0.15 * math.pi, 0.85 * math.pi)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(max(4, tam * 0.04))
+    ctx.stroke()
+
+
+def cinturon(ctx, x, y, tam, t):
+    """Cinturón de campeón de piel roja con hebilla de plata (el premio del primer Open, 1860)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.sin(t * 1.3) * 0.05)
+    ctx.new_path()
+    rect_r(ctx, -tam * 1.6, -tam * 0.28, tam * 3.2, tam * 0.56, tam * 0.12)
+    relleno(ctx, (0.78, 0.12, 0.14), 8)
+    for lado in (-1, 1):            # costuras
+        ctx.new_path()
+        ctx.move_to(-tam * 1.5, lado * tam * 0.18)
+        ctx.line_to(tam * 1.5, lado * tam * 0.18)
+        ctx.set_source_rgba(1, 0.85, 0.6, 0.8)
+        ctx.set_line_width(max(3, tam * 0.025))
+        ctx.set_dash([tam * 0.08, tam * 0.06])
+        ctx.stroke()
+        ctx.set_dash([])
+    ctx.new_path()
+    ctx.save()
+    ctx.scale(1.25, 1)
+    ctx.arc(0, 0, tam * 0.55, 0, 2 * math.pi)
+    ctx.restore()
+    relleno(ctx, (0.82, 0.84, 0.88), 8)
+    ctx.new_path()
+    ctx.save()
+    ctx.scale(1.25, 1)
+    ctx.arc(0, 0, tam * 0.32, 0, 2 * math.pi)
+    ctx.restore()
+    relleno(ctx, (0.99, 0.80, 0.2), 6)
+    if math.sin(t * 3) > -0.4:     # destello de la hebilla
+        circulo(ctx, -tam * 0.18, -tam * 0.12, tam * 0.06, (1, 1, 1), 0)
+    ctx.restore()
+
+
+def tabla_surf(ctx, x, y, tam, t):
+    """Tabla de surf de madera larga (como la de Duke Kahanamoku), inclinada y meciéndose."""
+    ctx.save()
+    ctx.translate(x, y + math.sin(t * 2) * tam * 0.05)
+    ctx.rotate(-0.35 + math.sin(t * 1.5) * 0.04)
+    ctx.new_path()
+    L, A = tam * 1.9, tam * 0.42
+    ctx.move_to(-L, 0)
+    ctx.curve_to(-L * 0.6, -A, L * 0.6, -A, L, 0)
+    ctx.curve_to(L * 0.6, A, -L * 0.6, A, -L, 0)
+    ctx.close_path()
+    relleno(ctx, (0.80, 0.56, 0.30), 8)
+    ctx.new_path()
+    ctx.move_to(-L * 0.9, 0)
+    ctx.line_to(L * 0.9, 0)
+    ctx.set_source_rgb(0.55, 0.33, 0.15)
+    ctx.set_line_width(max(4, tam * 0.05))
+    ctx.stroke()
+    ctx.restore()
+
+
+def camiseta(ctx, x, y, w, color, t, numero="", lunares=None):
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(math.sin(t * 1.4) * 0.04)
@@ -1152,7 +1264,35 @@ def camiseta(ctx, x, y, w, color, t, numero=""):
     ctx.line_to(-w * 0.42, -h * 0.12)
     ctx.line_to(-w * 0.5, -h * 0.38)
     ctx.close_path()
-    relleno(ctx, color, 8)
+    if lunares:   # lunares recortados a la forma de la camiseta
+        ctx.save()
+        ctx.clip_preserve()
+        ctx.set_source_rgb(*color)
+        ctx.paint()
+        for i in range(-5, 6):
+            for j in range(-5, 6):
+                ctx.new_path()
+                ctx.arc(i * w * 0.14 + (j % 2) * w * 0.07, j * h * 0.13, w * 0.045, 0, 2 * math.pi)
+                ctx.set_source_rgb(*lunares)
+                ctx.fill()
+        ctx.restore()
+        ctx.new_path()
+        ctx.move_to(-w * 0.22, -h / 2)
+        ctx.curve_to(-w * 0.1, -h * 0.38, w * 0.1, -h * 0.38, w * 0.22, -h / 2)
+        ctx.line_to(w * 0.5, -h * 0.38)
+        ctx.line_to(w * 0.42, -h * 0.12)
+        ctx.line_to(w * 0.3, -h * 0.17)
+        ctx.line_to(w * 0.3, h / 2)
+        ctx.line_to(-w * 0.3, h / 2)
+        ctx.line_to(-w * 0.3, -h * 0.17)
+        ctx.line_to(-w * 0.42, -h * 0.12)
+        ctx.line_to(-w * 0.5, -h * 0.38)
+        ctx.close_path()
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(8)
+        ctx.stroke()
+    else:
+        relleno(ctx, color, 8)
     if numero:
         _texto_cairo(ctx, numero, 0, h * 0.08, h * 0.38, TINTA)
     ctx.restore()
@@ -1471,7 +1611,15 @@ def _etq(texto: str, idioma: str, en: str | None = None) -> str:
     return en or EN.get(texto.upper(), texto)
 
 
-def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es") -> Image.Image:
+def semillas(slug: str, idx: int) -> tuple[int, int]:
+    """(semilla de la escena, semilla del protagonista). La escena cambia a los demás personajes; el protagonista es
+    el mismo en todo el Short (regla de SM: «el mismo protagonista de principio a fin»)."""
+    base = sum(map(ord, slug or "x"))
+    return base + idx * 7, base
+
+
+def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es",
+                   prota: int | None = None) -> Image.Image:
     sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(sup)
     # cámara: un acercamiento lento (y en escenas pares se aleja) para que nada esté quieto
@@ -1486,6 +1634,13 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
     num = str(plan.get("numero", ""))
     gente = [Persona(semilla + i, cam if i == 0 else list(CAMISETAS.values())[(semilla + i) % 7], num if i == 0 else "")
              for i in range(4)]
+    gente[0] = Persona(semilla if prota is None else prota, cam, num)
+    gente[0].protagonista = True
+    for i in range(1, 4):   # nadie más se parece al protagonista (misma piel y mismo pelo)
+        k = 0
+        while gente[i].rasgos() == gente[0].rasgos() or (gente[i].piel, gente[i].pelo) == (gente[0].piel, gente[0].pelo):
+            k += 1
+            gente[i] = Persona(semilla + i + 100 * k, gente[i].camiseta)
     piso = H * 0.86
     cifra_y, cifra_x = H * 0.36, W / 2
     if lugar == "sala_tv":
@@ -1696,7 +1851,8 @@ def arte_portada(guion: dict, out: Path) -> Path:
               and 0 < k < len(planes) - 1), 0)
     p = dict(planes[i])
     p.pop("cifra", None)                    # en la miniatura el número grande lo pone el título
-    img = dibujar_escena(p, 1.6, 4.0, i, sum(map(ord, guion.get("slug", "x"))) + i * 7)
+    sem, prota = semillas(guion.get("slug", "x"), i)
+    img = dibujar_escena(p, 1.6, 4.0, i, sem, prota=prota)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
     return out
@@ -1707,15 +1863,15 @@ def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es", 
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
-    semilla = sum(map(ord, guion.get("slug", "x")))
     for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
+        sem, prota = semillas(guion.get("slug", "x"), idx)
         plan = _plan(sc, idx, sc.get("deporte", guion.get("deporte", "futbol")))
         frase = sc.get(f"narration_{idioma}", "")
         inicio = 0.3 if idx == 0 else 0.0
         habla = max(0.5, dur - config.SCENE_PAD_S - inicio)
         for f in range(int(round(dur * FPS))):
             t = f / FPS
-            img = dibujar_escena(plan, t, dur, idx, semilla + idx * 7, idioma)
+            img = dibujar_escena(plan, t, dur, idx, sem, idioma, prota=prota)
             if subt:
                 subtitulos(img, frase, t, habla, inicio)
             proc.stdin.write(img.tobytes())

@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import config
-from .animate import BASE_HEIGHT, BORDE, FLYERS, PASO, SIZE, ancho, colocar
+from .animate import BASE_HEIGHT, BORDE, FLYERS, LUGARES_OBJETO, PASO, SIZE, ancho, colocar
 from .render import MARCA_ANCHO, MARCA_X, MARCA_Y
 from .scene import BG_W, GROUND_Y, sol
 
@@ -80,6 +80,10 @@ def revisar_escena(sc: dict) -> list[str]:
     for n, k in cajas:
         if k[0] < BORDE - 1 or k[2] > BG_W - BORDE + 1:
             errores.append(f"PERSONAJE_CORTADO {n}")
+
+    for o in sc.get("objetos", []):
+        if o.get("lugar", "suelo") not in LUGARES_OBJETO:
+            errores.append(f"OBJETO_SIN_LUGAR {o.get('nombre')} en «{o.get('lugar')}» (se dibujaría en el suelo)")
 
     lado = config.WIDTH * MARCA_ANCHO
     marca = (MARCA_X * ESCALA, MARCA_Y * ESCALA, (MARCA_X + lado) * ESCALA, (MARCA_Y + lado) * ESCALA)

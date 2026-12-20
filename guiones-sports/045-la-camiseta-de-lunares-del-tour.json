@@ -28,7 +28,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "camiseta_amarilla"
+        "objeto": "camiseta_lunares"
       },
       "sonido": "silbato"
     },
@@ -59,7 +59,8 @@
         ]
       },
       "dibujo": {
-        "lugar": "carretera",
+        "lugar": "objeto",
+        "objeto": "camiseta_lunares",
         "cifra": {
           "valor": "1975",
           "etiqueta": "AÑO"
@@ -88,7 +89,8 @@
         "objeto": "bandera_meta"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "objeto",
+        "objeto": "camiseta_lunares"
       },
       "sonido": "punto"
     },

@@ -6,7 +6,8 @@
 
 Dibuja cada escena en varios momentos, con sus subtítulos, y mide las reglas 2D de CALIDAD.md: textos cortados en
 la orilla, subtítulos encima de un número o título, números en la zona que tapa YouTube, siglas sueltas, escenas
-vacías y escenas que truenan. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
+vacías, escenas que truenan, un protagonista que cambia de cara entre escenas y una pelota de
+otro color del que dice la voz. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
 """
 from __future__ import annotations
 
@@ -53,8 +54,15 @@ def _choca(a, b) -> float:
     return w * h / menor
 
 
-def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, idioma: str) -> list[dict]:
+COLOR_DICHO = re.compile(r"pelotas?\s+(?:de\s+tenis\s+)?(blanc|negr|amarill)[oa]s?", re.I)
+COLOR_OBJETO = {"pelota_tenis": "amarill", "pelota_tenis_blanca": "blanc", "pelota_tenis_negra": "negr"}
+
+
+def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, idioma: str,
+                   semilla: int | None = None, prota: int | None = None, rostros: dict | None = None) -> list[dict]:
+    """`rostros` junta los rasgos del protagonista de cada escena de un guion (para PROTAGONISTA_CAMBIA)."""
     errores: list[dict] = []
+    dichos = {m.group(1).lower() for m in COLOR_DICHO.finditer(frase)} if idioma == "es" else set()
 
     def err(regla, detalle, t):
         if not any(e["regla"] == regla and e["detalle"] == detalle for e in errores):
@@ -75,7 +83,8 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     for t in momentos:
         ilustrado.CAJAS = []
         try:
-            img = ilustrado.dibujar_escena(plan, t, dur, idx, 11 + idx * 7, idioma)
+            img = ilustrado.dibujar_escena(plan, t, dur, idx, 11 + idx * 7 if semilla is None else semilla, idioma,
+                                           prota=prota)
             ilustrado.subtitulos(img, frase, t, habla)
         except Exception:
             err("ESCENA_FALLA", traceback.format_exc(limit=2).strip().splitlines()[-1][:160], t)
@@ -85,7 +94,12 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         if max(ImageStat.Stat(img.convert("L")).stddev) < 6:
             err("ESCENA_VACIA", "el cuadro es casi de un solo color", t)
         caras = [c for c in cajas if c[4] == "cabeza"]
-        cajas = [c for c in cajas if c[4] != "cabeza"]
+        for c in cajas:
+            if c[4] == "protagonista" and rostros is not None:
+                rostros.setdefault(c[5], set()).add(idx)
+            if c[4] == "objeto" and dichos and c[5] in COLOR_OBJETO and COLOR_OBJETO[c[5]] not in dichos:
+                err("COLOR_CONTRADICE", f"la voz dice pelota {'/'.join(sorted(dichos))}… y se dibuja {c[5]}", t)
+        cajas = [c for c in cajas if c[4] not in ("cabeza", "protagonista", "objeto")]
         for c in cajas:
             if c[4] in ("cifra", "etiqueta", "titulo") and any(_choca(c, k) > 0.05 for k in caras):
                 err("TEXTO_TAPA_CARA", f"{c[4]} «{c[5]}» encima de la cara de un personaje", t)
@@ -113,11 +127,27 @@ def _escenas_guion(ruta: Path) -> list[tuple]:
     out = []
     for i, sc in enumerate(g["scenes"]):
         dep = sc.get("deporte", g.get("deporte", "futbol"))
+        sem, prota = ilustrado.semillas(g.get("slug", "x"), i)     # las mismas que usa render_video
         for idioma in ("es", "en"):
             frase = sc.get(f"narration_{idioma}", "")
             dur = max(2.5, len(frase.split()) * 0.36 + config.SCENE_PAD_S)
-            out.append((f"{g['slug']}#{i}", {**ilustrado._plan(sc, i, dep), "_deporte": dep}, frase, dur, i, idioma))
+            out.append((f"{g['slug']}#{i}", {**ilustrado._plan(sc, i, dep), "_deporte": dep}, frase, dur, i, idioma,
+                        sem, prota))
     return out
+
+
+def revisar_guion(ruta: Path) -> list[dict]:
+    """Todas las escenas de un guion y, además, que el protagonista sea el mismo en todas."""
+    rostros: dict = {}
+    errores = []
+    for e in _escenas_guion(ruta):
+        errores += revisar_escena(*e, rostros=rostros)
+    if len(rostros) > 1:
+        slug = json.loads(ruta.read_text(encoding="utf-8")).get("slug", ruta.stem)
+        detalle = "; ".join(f"escenas {sorted(v)}: {k}" for k, v in rostros.items())
+        errores.append({"escena": slug, "idioma": "es", "regla": "PROTAGONISTA_CAMBIA",
+                        "detalle": f"el protagonista cambia de cara entre escenas ({detalle})", "segundo": 0})
+    return errores
 
 
 def _matriz() -> list[tuple]:
@@ -143,14 +173,15 @@ def main() -> None:
         hechos = {h["slug"] for h in load_history()}
         rutas += [p for p in sorted(config.GUIONES.glob("*.json"))
                   if json.loads(p.read_text(encoding="utf-8")).get("slug") not in hechos]
-    for r in rutas:
-        escenas += _escenas_guion(r)
     errores = []
     for e in escenas:
         errores += revisar_escena(*e)
+    for r in rutas:
+        errores += revisar_guion(r)
+    total = len(escenas) + sum(len(json.loads(r.read_text(encoding="utf-8"))["scenes"]) * 2 for r in rutas)
     for e in errores:
         print(f"✗ {e['escena']} [{e['idioma']}] {e['regla']}: {e['detalle']} (segundo {e['segundo']})")
-    print(f"\nEscenas 2D revisadas: {len(escenas)} (ES y EN) · errores: {len(errores)}")
+    print(f"\nEscenas 2D revisadas: {total} (ES y EN) · errores: {len(errores)}")
     base = config.OUT / "calidad"
     base.mkdir(parents=True, exist_ok=True)
     (base / "resumen2d.json").write_text(json.dumps(errores, ensure_ascii=False, indent=1), encoding="utf-8")

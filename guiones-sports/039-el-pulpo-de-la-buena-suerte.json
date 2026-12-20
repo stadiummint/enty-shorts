@@ -27,7 +27,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "disco"
+        "objeto": "pulpo"
       },
       "sonido": "silbato"
     },
@@ -77,8 +77,8 @@
         "contar": true
       },
       "dibujo": {
-        "lugar": "hielo",
-        "accion": "patinar",
+        "lugar": "objeto",
+        "objeto": "pulpo",
         "cifra": {
           "valor": "8",
           "etiqueta": "BRAZOS",
