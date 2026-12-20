@@ -1,0 +1,226 @@
+{
+  "slug": "lumi-prueba-la-manzana",
+  "theme": "probar comida nueva",
+  "setting": "el huerto al atardecer",
+  "moral_es": "probar un poquito puede darnos una sorpresa rica",
+  "title_es": "¡Lumi no quiere probar la manzana! 🍎",
+  "title_en": "Lumi Won't Try the Apple! 🍎",
+  "description_es": "¿A sus hijos les cuesta probar comida nueva? Tito invita a Lumi a dar solo un mordisquito, y Lumi descubre un sabor dulce. Un cuento sobre animarse a probar.",
+  "description_en": "Is it hard for your kids to try new foods? Tito invites Lumi to take just one tiny bite, and Lumi discovers a sweet surprise. A story about being brave enough to taste.",
+  "scenes": [
+    {
+      "narration_es": "¡Crunch! Tito mordió una manzana roja y brillante en el huerto.",
+      "narration_en": "Crunch! Tito bit into a shiny red apple in the garden.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¿Quieres probar, Lumi? Lumi negó con la cabeza: —Se ve muy rara.",
+      "narration_en": "\"Want a taste, Lumi?\" Lumi shook her head. \"It looks so strange.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.48,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Solo un mordisquito chiquito —dijo Tito—. Si no te gusta, no pasa nada.",
+      "narration_en": "\"Just one teeny bite,\" said Tito. \"If you don't like it, that's okay.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.48,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Lumi se acercó despacito… olió la manzana… y le dio una mordidita.",
+      "narration_en": "Lumi came closer slowly… sniffed the apple… and took a tiny bite.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.55,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Crunch! —¡Mmm! ¡Sabe dulce, como el sol de la tarde! —dijo Lumi.",
+      "narration_en": "Crunch! \"Mmm! It tastes sweet, like the afternoon sun!\" said Lumi.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Y su pancita brilló de felicidad. ¡Otra mordidita, por favor!",
+      "narration_en": "And her tummy glowed with happiness. Another little bite, please!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.65,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.45,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

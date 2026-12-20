@@ -1,0 +1,248 @@
+{
+  "slug": "la-ultima-fresa",
+  "theme": "repartir en partes iguales",
+  "setting": "el jardín al atardecer",
+  "moral_es": "cuando hay poquito, repartirlo alcanza para los dos",
+  "title_es": "¡Solo queda una fresa! 🍓",
+  "title_en": "Only One Strawberry Left! 🍓",
+  "description_es": "¿Se pelean sus hijos por lo último que queda? Nubi y Kiki quieren la misma fresa, y Tito les da una idea justa. Un cuento sobre repartir.",
+  "description_en": "Do your kids argue over the last one? Nubi and Kiki both want the same strawberry, and Tito has a fair idea. A story about sharing equally.",
+  "scenes": [
+    {
+      "narration_es": "¿Una sola fresa? ¡Nubi y Kiki la vieron al mismo tiempo!",
+      "narration_en": "Only one strawberry? Nubi and Kiki spotted it at the same time!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Es mía! —dijo Kiki. —¡No, mía! —dijo Nubi, y empezó a lloviznar.",
+      "narration_en": "\"It's mine!\" said Kiki. \"No, mine!\" said Nubi, and it started to drizzle.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito llegó despacito y sonrió: —¿Y si la parten a la mitad?",
+      "narration_en": "Tito came along slowly and smiled. \"How about you cut it in half?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki y Nubi se miraron. ¡Una mitad para cada quien! ¡Trato hecho!",
+      "narration_en": "Kiki and Nubi looked at each other. Half for each of them! It's a deal!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "¡Ñam, ñam! Era la mitad más dulce del mundo, dijo Nubi.",
+      "narration_en": "Yum, yum! It was the sweetest half in the whole world, said Nubi.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Y Nubi, feliz, regó el jardín. ¡Mañana habrá muchas fresas más!",
+      "narration_en": "And happy Nubi watered the garden. Tomorrow there will be lots more strawberries!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    }
+  ]
+}

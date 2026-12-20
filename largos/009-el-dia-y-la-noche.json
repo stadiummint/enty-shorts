@@ -1,0 +1,2143 @@
+{
+  "slug": "el-dia-y-la-noche",
+  "tema": "el día y la noche",
+  "title_es": "El día y la noche con Enty 🌙 | El sol, la luna y las estrellas | Video educativo para niños",
+  "miniatura": "¡El día y la noche!",
+  "description_es": "Aprende el día y la noche con Enty y sus amigos: el sol, el atardecer, la luna y las estrellas, qué hacemos de día y qué hacemos antes de dormir, y los animales de día y de noche. Incluye un cuento tranquilo, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+  "tags": [
+    "el día y la noche",
+    "el sol y la luna",
+    "rutina para dormir",
+    "video educativo preescolar",
+    "aprender con Enty",
+    "videos para niños"
+  ],
+  "hashtags": [
+    "#DíaYNoche",
+    "#AprendeConEnty",
+    "#VideosEducativos"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a aprender algo que pasa todos los días: ¡el día y la noche!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡El día y la noche!",
+        "items": [
+          "sol",
+          "luna",
+          "estrella:amarillo",
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Vamos a ver cuándo sale el sol, cuándo sale la luna, qué hacemos de día y qué hacemos de noche. ¿Listo?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Sol o luna?",
+        "items": [
+          "sol",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Juega conmigo. Cuando diga día, abre los brazos como un sol grande. Cuando diga noche, cierra los ojitos. ¡Vamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Juega conmigo!",
+        "items": [
+          "sol",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "¡Día! Abre los brazos. ¡Noche! Cierra los ojitos. ¡Día! ¡Noche! ¡Muy bien, qué rápido!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Día! ¡Noche!",
+        "items": [
+          "sol",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Empecemos por el día. Dilo conmigo: ¡dí-a! ¡Día! De día, en el cielo brilla el sol.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Día",
+        "color": "amarillo",
+        "item": "sol",
+        "sub": "El sol"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "El día",
+      "sonido": "brillo",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "El sol es una estrella gigante y calientita. Nos da luz para ver y calor para estar contentos.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Sol",
+        "color": "naranja",
+        "item": "sol",
+        "sub": "Luz y calor"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Cuando el sol sale en la mañana, decimos: ¡buenos días! Dilo conmigo, con tu voz más alegre: ¡buenos días!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Buenos días!",
+        "items": [
+          "sol",
+          "flor"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "En la mañana el sol está bajito. Al mediodía sube muy alto, arriba de tu cabeza. ¡Mira hacia arriba!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Mañana y mediodía",
+        "items": [
+          "sol",
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "De día el cielo es azul y a veces tiene nubes blancas, esponjosas, como mi amiga Nubi.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cielo azul",
+        "items": [
+          "nube",
+          "nube:blanco",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¿Qué hacemos de día? ¡Muchas cosas! Vamos a verlas una por una.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué hacemos de día?",
+        "items": [
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Qué hacemos de día",
+      "sonido": "pop",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "De día nos despertamos, nos estiramos muy alto y desayunamos rico. ¡Una manzana o un plátano!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "manzana",
+          "platano"
+        ],
+        "etiquetas": [
+          "Despertar",
+          "Desayunar",
+          "¡Mmm!"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "De día jugamos con la pelota, corremos en el parque y vamos a la escuela a aprender.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "manzana",
+          "platano",
+          "pelota:rojo",
+          "libro"
+        ],
+        "etiquetas": [
+          "Despertar",
+          "Desayunar",
+          "¡Mmm!",
+          "Jugar",
+          "Aprender"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Y también comemos con la familia y paseamos para ver las flores y las mariposas.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "manzana",
+          "platano",
+          "pelota:rojo",
+          "libro",
+          "flor"
+        ],
+        "etiquetas": [
+          "Despertar",
+          "Desayunar",
+          "¡Mmm!",
+          "Jugar",
+          "Aprender",
+          "Pasear"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¿Tú qué haces de día? ¿Juegas? ¿Pintas? ¿Cantas? Cuéntaselo a mamá o a papá ahora mismo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Y tú?",
+        "items": [
+          "pelota:azul",
+          "lapiz",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Hay animalitos que se despiertan con el sol. ¡Son animales de día! Vamos a conocerlos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Animales de día",
+        "items": [
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "El pollito dice pío, pío en la mañana. La abeja busca flores. La mariposa vuela entre los girasoles.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pollito",
+          "abeja",
+          "mariposa"
+        ],
+        "etiquetas": [
+          "Pollito",
+          "Abeja",
+          "Mariposa"
+        ],
+        "texto": "Animales de día"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Y el perro sale a pasear contigo. ¡Guau, guau! A todos ellos les gusta el sol.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pollito",
+          "abeja",
+          "mariposa",
+          "perro"
+        ],
+        "etiquetas": [
+          "Pollito",
+          "Abeja",
+          "Mariposa",
+          "Perro"
+        ],
+        "texto": "Animales de día"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Muy importante: nunca miramos el sol directo, porque es muy fuerte para los ojitos. ¡Lo saludamos sin mirarlo fijo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Cuida tus ojitos!",
+        "items": [
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Después de jugar mucho, el sol se cansa y empieza a bajar, bajar, bajar. ¡Ya es la tarde!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "La tarde",
+        "items": [
+          "sol",
+          "nube:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "El atardecer",
+      "sonido": "whoosh",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Cuando el sol se esconde, el cielo se pinta de naranja, rosa y morado. Eso se llama atardecer.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Atardecer",
+        "color": "naranja",
+        "item": "sol",
+        "sub": "¡Qué colores!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Dilo conmigo: ¡a-tar-de-cer! ¡Atardecer! Es el momento en que el día se despide.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Atardecer!",
+        "items": [
+          "sol",
+          "nube:rosa",
+          "nube:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "En la tarde regresamos a casa, nos lavamos las manitas y cenamos con la familia.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "A casa",
+        "items": [
+          "casa",
+          "gota:azul",
+          "pastel"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "El sol no se va para siempre. Se va a dormir al otro lado del mundo, y mañana regresa.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Mañana vuelve!",
+        "items": [
+          "sol",
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Y cuando el sol se esconde del todo… ¡llega la noche! Dilo conmigo: ¡no-che! ¡Noche!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Noche",
+        "color": "azul",
+        "item": "luna",
+        "sub": "La noche"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "La noche",
+      "sonido": "campanita",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "De noche, en el cielo sale la luna. La luna brilla suavecito, como una lamparita en el cielo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Luna",
+        "color": "amarillo",
+        "item": "luna",
+        "sub": "La luna"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "La luna cambia de forma. A veces es redonda, redonda, y a veces es delgadita como una sonrisa.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "La luna cambia",
+        "items": [
+          "luna",
+          "circulo:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Y con la luna salen las estrellas. Vamos a contarlas: una, dos, tres, cuatro, cinco, seis, siete, ocho.",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 8
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Mira, salieron más! Nueve, diez. ¡Diez estrellitas brillando en el cielo oscuro!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 10
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "De noche el cielo es azul oscuro, casi negro. Por eso vemos mejor las estrellas y la luna.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cielo oscuro",
+        "items": [
+          "luna",
+          "estrella:amarillo",
+          "estrella:blanco"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Cuando llega la noche, decimos: ¡buenas noches! Dilo conmigo, bajito, bajito: buenas noches.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Buenas noches",
+        "items": [
+          "luna",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¿Qué hacemos de noche? Vamos a verlo despacito, porque la noche es tranquila.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué hacemos de noche?",
+        "items": [
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Qué hacemos de noche",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "De noche nos damos un baño calientito, nos ponemos la pijama y nos lavamos los dientes.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "corazon:celeste",
+          "estrella:blanco"
+        ],
+        "etiquetas": [
+          "Bañarse",
+          "Pijama",
+          "Dientes"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Luego leemos un cuento con mamá o papá, nos damos un abrazo y apagamos la luz.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "corazon:celeste",
+          "estrella:blanco",
+          "libro",
+          "corazon:rojo",
+          "farol"
+        ],
+        "etiquetas": [
+          "Bañarse",
+          "Pijama",
+          "Dientes",
+          "Cuento",
+          "Abrazo",
+          "Luz"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Y luego… dormimos. Dormir es muy importante. Mientras duermes, tu cuerpo descansa y crece.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "A dormir",
+        "items": [
+          "luna",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Hay animalitos que se despiertan de noche. ¡Son animales de noche! Shhh, vamos a verlos bajito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Animales de noche",
+        "items": [
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "La rana canta croac, croac junto al estanque. El gato pasea calladito. Y las luciérnagas brillan como Lumi.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "rana",
+          "gato",
+          "estrella:amarillo"
+        ],
+        "etiquetas": [
+          "Rana",
+          "Gato",
+          "Luciérnaga"
+        ],
+        "texto": "Animales de noche"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Mientras tú duermes, ellos cuidan la noche. Y cuando sale el sol, ellos se van a dormir. ¡Qué curioso!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Qué curioso!",
+        "items": [
+          "rana",
+          "gato",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Ahora, un cuento. Se llama: Nubi no quiere que llegue la noche. Era la tarde y el sol empezaba a esconderse.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.65,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.45
+          }
+        ],
+        "habla": "enty"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Cuento: Nubi y la noche",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡No te vayas, sol! —dijo Nubi—. Si llega la noche, se acaba la diversión y todo se pone oscuro.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.65,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "nubi"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Nubi se puso tan triste que empezó a llover un poquito. Plic, plic, plic.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "nubi",
+            "x": 0.5,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Entonces llegó Lumi, con su pancita encendida. —Nubi, ven conmigo. Te voy a enseñar algo bonito de la noche.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "nubi",
+            "x": 0.3,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.7,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "lumi"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Nubi miró hacia arriba. ¡El cielo estaba lleno de estrellas! Y una luna redonda les sonreía.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "nubi",
+            "x": 0.3,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.7,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "luna",
+            "x": 0.5,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.8,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Tito dijo despacito: —La noche no se lleva la diversión. La guarda para mañana, mientras descansamos.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.2,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.5,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.8,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.6,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "tito"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Nubi sonrió. Ya no llovía. —¡Buenas noches, luna! ¡Buenas noches, estrellas! Mañana te veo, sol.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.15,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.45,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.75,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "luna",
+            "x": 0.6,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "nubi"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Y todos los amigos se durmieron juntitos, bajo las estrellas. Y a la mañana siguiente… ¡el sol volvió! Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "sol",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡Qué bonito! Nubi aprendió que la noche también es linda, y que el sol siempre regresa en la mañana.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡El sol regresa!",
+        "items": [
+          "luna",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡Vamos a jugar a «¿día o noche?»! Yo te digo algo y tú me dices si pasa de día o de noche.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Día o noche?",
+        "items": [
+          "sol",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "¿Día o noche?",
+      "sonido": "tambor",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Primera: el pollito sale a picotear y dice pío, pío. ¿Es de día o de noche?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Día o noche?",
+        "items": [
+          "pollito"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡De día! El pollito se despierta con el sol. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Día",
+        "color": "amarillo",
+        "item": "pollito",
+        "sub": "¡De día!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Segunda: te pones la pijama y tus papás apagan la luz. ¿Es de día o de noche?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Día o noche?",
+        "items": [
+          "farol"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡De noche! Pijama, cuento y a dormir. ¡Qué bien lo sabes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Noche",
+        "color": "azul",
+        "item": "luna",
+        "sub": "¡De noche!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Tercera: vas al parque, corres y juegas con la pelota bajo el cielo azul. ¿Día o noche?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Día o noche?",
+        "items": [
+          "pelota:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡De día! Con sol y cielo azul jugamos en el parque. ¡Excelente!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Día",
+        "color": "rojo",
+        "item": "pelota",
+        "sub": "¡De día!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Cuarta: el cielo está oscuro y brillan muchas estrellitas. ¿Día o noche?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Día o noche?",
+        "items": [
+          "estrella:amarillo",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡De noche! Las estrellas salen cuando el cielo está oscuro. ¡Eres un campeón del día y la noche!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Noche",
+        "color": "amarillo",
+        "item": "estrella",
+        "sub": "¡De noche!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¿Sabías que cuando aquí es de noche, en otros lugares del mundo es de día? ¡Allá los niños están jugando mientras tú duermes!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Qué curioso!",
+        "items": [
+          "sol",
+          "casa",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¡Hora de moverse! Ponte de pie. Vamos a jugar al día y la noche con todo el cuerpo. ¡Arriba!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "sol",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Cuando diga sol, salta y estira los brazos muy alto. ¡Sol! ¡Salta, salta, como el sol en el cielo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Sol!",
+        "items": [
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Cuando diga luna, agáchate despacito y pon tus manos como almohada. ¡Luna! Shhh, qué tranquilo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Luna!",
+        "items": [
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Cuando diga estrellas, abre y cierra tus manitas así: brilla, brilla, brilla. ¡Estrellas!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Estrellas!",
+        "items": [
+          "estrella:amarillo",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 2.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Rápido! ¡Sol! ¡Luna! ¡Estrellas! ¡Sol! ¡Luna! ¡Ja, ja! Eres el mejor jugando.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Sol, luna, estrellas!",
+        "items": [
+          "sol",
+          "luna",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Ahora estírate como cuando despiertas en la mañana. Brazos arriba… ¡aaah! Y bosteza como en la noche. ¡Aaaum!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Estírate!",
+        "items": [
+          "sol",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Respira profundo, como el viento suave de la noche. Inhala… y exhala despacito. Muy bien.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "nube",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Vamos a repasar todo lo que aprendimos hoy. ¿Me ayudas? ¡Dilo conmigo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Repaso!",
+        "items": [
+          "sol",
+          "luna",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      },
+      "capitulo": "Repaso",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "De día sale el sol. El cielo es azul. Decimos: ¡buenos días!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol"
+        ],
+        "etiquetas": [
+          "Día"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "En la tarde, el sol se esconde y el cielo se pinta de colores. ¡Es el atardecer!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "nube:naranja"
+        ],
+        "etiquetas": [
+          "Día",
+          "Atardecer"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "De noche sale la luna y salen las estrellas. Decimos: ¡buenas noches!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "nube:naranja",
+          "luna"
+        ],
+        "etiquetas": [
+          "Día",
+          "Atardecer",
+          "Noche"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "De día jugamos, comemos y aprendemos. De noche nos bañamos, leemos un cuento y dormimos.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pelota:rojo",
+          "libro"
+        ],
+        "etiquetas": [
+          "Día: jugar",
+          "Noche: cuento"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Animales de día: el pollito, la abeja y la mariposa. Animales de noche: la rana, el gato y la luciérnaga.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pollito",
+          "abeja",
+          "mariposa",
+          "rana",
+          "gato",
+          "estrella:amarillo"
+        ],
+        "etiquetas": [
+          "Día",
+          "Día",
+          "Día",
+          "Noche",
+          "Noche",
+          "Noche"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Y lo más importante: después de la noche, siempre vuelve el día. ¡Todos los días, todos los días!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Siempre vuelve!",
+        "items": [
+          "luna",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡Ahora, adivinanzas! Escucha bien. ¿Quién brilla en el cielo de día y nos da calor?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "luna",
+          "sol",
+          "estrella:amarillo"
+        ],
+        "respuesta": "sol"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "tambor",
+      "pausa": 3,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡El sol! El sol brilla de día y nos da luz y calor. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Sol",
+        "color": "amarillo",
+        "item": "sol",
+        "sub": "¡De día!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Siguiente. Soy redonda o delgadita, y salgo de noche a cuidar tus sueños. ¿Quién soy?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "sol",
+          "nube",
+          "luna"
+        ],
+        "respuesta": "luna"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡La luna! Sale de noche y brilla suavecito. ¡Adivinaste!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Luna",
+        "color": "amarillo",
+        "item": "luna",
+        "sub": "¡De noche!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Otra. ¿Qué hacemos justo antes de dormir? ¿Jugamos pelota, leemos un cuento o desayunamos?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "pelota:rojo",
+          "libro",
+          "manzana"
+        ],
+        "respuesta": "libro"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Leemos un cuento! Antes de dormir, un cuento con mamá o papá. ¡Qué rico!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Cuento",
+        "color": "azul",
+        "item": "libro",
+        "sub": "¡Antes de dormir!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Última adivinanza. ¿Cuál de estos animalitos canta croac, croac de noche, junto al estanque?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "pollito",
+          "mariposa",
+          "rana"
+        ],
+        "respuesta": "rana"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡La rana! Croac, croac, canta de noche. ¡Ganaste todas las adivinanzas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Rana",
+        "color": "verde",
+        "item": "rana",
+        "sub": "¡De noche!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Una de regalo! Cuenta las estrellas del cielo. ¿Cuántas hay? Cuenta con tu dedito…",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 7
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Siete estrellas! Una, dos, tres, cuatro, cinco, seis, siete. ¡Qué bien cuentas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "7",
+        "color": "amarillo",
+        "item": "estrella",
+        "sub": "Siete"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Qué día tan bonito! Hoy aprendimos el día y la noche: el sol, el atardecer, la luna y las estrellas.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "sol",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "luna",
+            "x": 0.7,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Hoy, cuando llegue la noche, sal a la ventana con tu familia y busca la luna. ¿Está redonda o delgadita?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "luna",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Y recuerda lo que aprendió Nubi: la noche es para descansar, y el sol siempre regresa en la mañana.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "luna",
+            "x": 0.7,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "corazon:rojo",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Adiós, amiguitos! Buenos días, buenas tardes y buenas noches. ¡Nos vemos pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "luna",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.7,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche"
+      }
+    }
+  ]
+}

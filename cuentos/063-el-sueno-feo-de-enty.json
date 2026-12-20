@@ -1,0 +1,189 @@
+{
+  "slug": "el-sueno-feo-de-enty",
+  "theme": "después de un sueño feo",
+  "setting": "el bosque de noche",
+  "moral_es": "un sueño feo pasa pensando en algo bonito y con compañía",
+  "title_es": "¡Enty tuvo un sueño feo! 🌙",
+  "title_en": "Enty Had a Bad Dream! 🌙",
+  "description_es": "¿Su hijo despierta a veces por un sueño feo? Lumi acompaña a Enty y le enseña a pensar en algo bonito para volver a dormir. Un cuento tranquilo para antes de dormir.",
+  "description_en": "Does your child sometimes wake up from a bad dream? Lumi keeps Enty company and shows him how to think of something nice to fall back asleep. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum! Enty despertó de golpe en medio del bosque oscuro.",
+      "narration_en": "Thump! Enty woke up suddenly in the middle of the dark forest.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Había soñado algo feo y su corazón latía muy rapidito.",
+      "narration_en": "He had a bad dream, and his heart was beating very fast.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "Una lucecita se acercó. —¿Estás bien, Enty? —susurró Lumi.",
+      "narration_en": "A tiny light came closer. \"Are you okay, Enty?\" Lumi whispered.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Fue solo un sueño —dijo Lumi—. Piensa en algo bonito, bonito.",
+      "narration_en": "\"It was only a dream,\" said Lumi. \"Think of something nice, really nice.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty pensó en fresas, en risas y en sus amigos. Su corazón se calmó.",
+      "narration_en": "Enty thought of strawberries, of giggles, and of his friends. His heart grew calm.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "Lumi se quedó brillando bajito. Y Enty soñó con fresas toda la noche.",
+      "narration_en": "Lumi stayed, glowing softly. And Enty dreamed of strawberries all night long.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

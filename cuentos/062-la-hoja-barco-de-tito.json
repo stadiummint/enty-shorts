@@ -1,0 +1,226 @@
+{
+  "slug": "la-hoja-barco-de-tito",
+  "theme": "pedir permiso",
+  "setting": "el estanque al atardecer",
+  "moral_es": "antes de usar algo de otro, se pide permiso",
+  "title_es": "¡Nubi se llevó la hoja de Tito! 🍃",
+  "title_en": "Nubi Took Tito's Leaf! 🍃",
+  "description_es": "¿Sus hijos toman cosas sin preguntar? Nubi se sube a la hoja-barco de Tito sin pedirla, y aprende que preguntar abre la puerta para jugar juntos. Un cuento sobre pedir permiso.",
+  "description_en": "Do your kids take things without asking? Nubi hops on Tito's leaf boat without asking, and learns that asking opens the door to playing together. A story about asking permission.",
+  "scenes": [
+    {
+      "narration_es": "¡Plop! Una hoja grandota cayó al estanque, justo frente a Nubi.",
+      "narration_en": "Plop! A big leaf landed in the pond, right in front of Nubi.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Nubi se subió y navegó feliz. Pero era la hoja-barco de Tito.",
+      "narration_en": "Nubi hopped on and sailed happily. But it was Tito's leaf boat.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.85,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¿Dónde está mi barquito? —preguntó Tito, buscando por toda la orilla.",
+      "narration_en": "\"Where's my little boat?\" Tito asked, searching all along the shore.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.3,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi se puso colorada. Regresó remando y dijo: —Tito, ¿me la prestas?",
+      "narration_en": "Nubi blushed, paddled back and said, \"Tito, may I borrow it?\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—¡Claro que sí! —dijo Tito—. Pero, ¿y si navegamos juntos?",
+      "narration_en": "\"Of course!\" said Tito. \"But how about we sail together?\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Y la hoja-barco llevó a los dos, ¡plop, plop!, hasta el atardecer.",
+      "narration_en": "And the leaf boat carried them both, plop, plop, into the sunset.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    }
+  ]
+}

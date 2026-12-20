@@ -1,0 +1,218 @@
+{
+  "slug": "la-pelota-perdida-en-la-playa",
+  "theme": "devolver lo que encuentras",
+  "setting": "la playa",
+  "moral_es": "lo que encuentras se devuelve a su dueño",
+  "title_es": "¡Enty encontró una pelota en la playa! 🏝️",
+  "title_en": "Enty Found a Ball on the Beach! 🏝️",
+  "description_es": "¿Qué hacen sus hijos cuando encuentran algo que no es suyo? Enty encuentra una pelota preciosa y la devuelve a Kiki. Un cuento sobre la honestidad.",
+  "description_en": "What do your kids do when they find something that isn't theirs? Enty finds a lovely ball and returns it to Kiki. A story about honesty.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing! Una pelota de colores rodó hasta los pies de Enty.",
+      "narration_en": "Boing! A colorful ball rolled right up to Enty's feet.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Qué bonita! ¿Me la quedo? —pensó Enty—. Pero… ¿de quién será?",
+      "narration_en": "\"So pretty! Can I keep it?\" Enty wondered. \"But… whose could it be?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "A lo lejos, Kiki buscaba por toda la arena, muy tristona.",
+      "narration_en": "Far away, Kiki was searching all over the sand, looking very sad.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.42,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Enty corrió con la pelota. —¿Es tuya, Kiki? ¡La encontré!",
+      "narration_en": "Enty ran over with the ball. \"Is this yours, Kiki? I found it!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Mi pelota! —gritó Kiki, dando vueltas de alegría—. ¡Gracias, Enty!",
+      "narration_en": "\"My ball!\" Kiki cried, spinning with joy. \"Thank you, Enty!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Y desde ese día, la pelota rebota entre los dos. ¡Boing, boing!",
+      "narration_en": "And ever since, the ball bounces back and forth between them. Boing, boing!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

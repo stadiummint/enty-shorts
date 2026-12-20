@@ -1,0 +1,193 @@
+{
+  "slug": "el-eco-de-lumi",
+  "theme": "confiar en tu voz",
+  "setting": "la cueva",
+  "moral_es": "tu voz importa, aunque sea bajita",
+  "title_es": "¿Quién repite todo lo que dice Lumi? ✨",
+  "title_en": "Who Repeats Everything Lumi Says? ✨",
+  "description_es": "¿Tienen en casa un niño que habla muy bajito? Lumi descubre el eco de la cueva y se anima a usar su voz. Un cuento sobre la confianza.",
+  "description_en": "Do you have a child who speaks very softly? Lumi discovers the echo in the cave and finds the courage to use her voice. A story about confidence.",
+  "scenes": [
+    {
+      "narration_es": "—Hola —susurró Lumi en la cueva. Y la cueva contestó: —Hola, hola.",
+      "narration_en": "\"Hello,\" Lumi whispered in the cave. And the cave answered, \"Hello, hello.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Lumi se asustó. Hablaba tan bajito que casi nadie la escuchaba nunca.",
+      "narration_en": "Lumi was startled. She spoke so softly that almost no one ever heard her.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¡Es el eco! —rio Enty—. La cueva repite lo que dices. ¡Prueba!",
+      "narration_en": "\"It's an echo!\" Enty laughed. \"The cave repeats what you say. Try it!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi tomó aire y dijo un poquito más fuerte: —¡Soy Lumi!",
+      "narration_en": "Lumi took a breath and said a little louder, \"I'm Lumi!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¡Soy Lumi, Lumi, Lumi! —repitió la cueva. ¡Su vocecita llenó todo!",
+      "narration_en": "\"I'm Lumi, Lumi, Lumi!\" the cave repeated. Her little voice filled everything!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Desde ese día, cuando Lumi habla, todos se acercan a escucharla. ¡Lumi, Lumi!",
+      "narration_en": "Since that day, when Lumi speaks, everyone comes closer to listen. Lumi, Lumi!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}
