@@ -32,7 +32,7 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial: compilación de cuentos" data/historial_largos.json
+          python -m salud.guardar "Historial: compilación de cuentos" data/historial_largos.json data/limites.json
       - name: Guardar el video para Facebook
         if: always()
         env:

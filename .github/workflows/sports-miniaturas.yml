@@ -3,14 +3,11 @@ name: Sports · Poner miniaturas a los Shorts y videos largos
 # YouTube solo deja miniaturas personalizadas en canales verificados. Esto le pone la portada a los Shorts y
 # largos de Enty Sports que se subieron sin ella. Pone UNA por corrida y nunca antes de 10 min desde la anterior
 # (campo miniatura_en del historial), porque YouTube responde 429 («demasiadas miniaturas») si se suben muchas
-# de un jalón. Desde el 19 dic cada miniatura se pone poco antes de que salga su video (40 min antes como mucho),
-# así quedan espaciadas por el horario (~2 h). Corre cada 10 minutos; si no toca ninguna termina en segundos.
+# de un jalón. Cada miniatura se pone poco antes de que salga su video (40 min antes como mucho), así quedan
+# espaciadas por el horario. Lo lanza el Reloj de Enty 35 y 20 minutos antes de cada publicación de Sports (horas
+# en salud/programa.py); no tiene horario propio, porque el de GitHub llega horas tarde. Si no toca ninguna,
+# termina en segundos.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
-    # además, dos corridas fijas antes de cada horario (7, 9, 11 AM, 1, 3, 5, 7 y 9 PM de CDMX), porque GitHub
-    # a veces se salta la de cada 10 min
-    - cron: "25,40 0,2,12,14,16,18,20,22 * * *"
   workflow_dispatch:
     inputs:
       ya:

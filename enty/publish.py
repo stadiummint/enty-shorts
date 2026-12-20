@@ -47,9 +47,14 @@ def notes_file(story: dict, result: dict, path: Path) -> Path:
 
 
 def upload_youtube(story: dict, video: Path, publish_at: str | None = None) -> str:
+    from salud import limites
+
     try:
         return _upload_youtube(story, video, publish_at)
     except Exception as exc:
+        if limites.es_limite_subidas(exc):   # límite diario del canal: se anota y no se insiste (también es un 400)
+            limites.anotar("stories")
+            raise
         # solo si YouTube rechazó la fecha (error 400); si fue la red o la cuota, no se reintenta aquí
         if not publish_at or getattr(getattr(exc, "resp", None), "status", None) != 400:
             raise

@@ -130,7 +130,8 @@ def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> P
 # YouTube responde 429 («demasiadas miniaturas recientes») si se suben muchas seguidas. Por eso se pone una a la
 # vez y nunca antes de SPORTS_MINIATURA_PAUSA (10 min) desde la anterior; la hora de cada una queda en el
 # historial (`miniatura_en`) para que la respeten todos los flujos. Lo que quede pendiente lo pone
-# sports-miniaturas, que corre cada 10 minutos, siempre antes de que el Short se publique.
+# sports-miniaturas, que el Reloj de Enty lanza 35 y 20 minutos antes de cada publicación de Sports
+# (salud/programa.py), siempre antes de que el video se publique.
 PAUSA_S = int(os.getenv("SPORTS_MINIATURA_PAUSA", "600"))
 PAUSA_LIMITE_S = int(os.getenv("SPORTS_MINIATURA_PAUSA_429", "3600"))   # tras un 429, una hora sin intentar
 LIMITE = "limite"

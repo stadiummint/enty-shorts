@@ -8,6 +8,11 @@ from .guion import load, load_history
 
 
 def elegidos() -> list:
+    from salud import limites
+
+    if limites.en_pausa("sports", fresco=True):   # YouTube ya no deja subir hoy: no se graban voces en vano
+        print(limites.texto_pausa("sports"))
+        return []
     hist = load_history()
     done = {h["slug"] for h in hist}
     from datetime import date

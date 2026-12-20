@@ -76,6 +76,30 @@ python -m enty.calidad --cola
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 50 px de la orilla | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al cuadro según su ancho |
 
+## Programación (qué corre y a qué hora)
+
+Los horarios de GitHub están en un solo archivo, `salud/programa.py`, y el Reloj de Enty (`reloj.yml`) es el único
+que arranca flujos. Las tareas programadas de Claude y el porqué de cada horario están en el documento
+[Programación](https://claude.ai/artifact/H1sSmiA8KjpidByTQW7hG5). Un error de programación se trata igual que uno
+de video: se anota aquí con una regla que lo mide sola.
+
+```bash
+python -m salud.programa --comprobar     # las reglas; el PR lo corre solo (.github/workflows/programacion-calidad.yml)
+python -m unittest discover -s tests     # el Reloj, el límite de YouTube y la copia a redes, sin tocar la red
+python -m salud.programa --tabla         # la programación del día
+```
+
+| Qué mide | Visto en | Corrección |
+|---|---|---|
+| Un flujo que no es el Reloj ni el chequeo de salud tiene horario propio (`schedule`) | 19 dic: el horario de GitHub llegó de 4 a 6.5 horas tarde y repitió lo que el Reloj ya había lanzado; el largo de Sports arrancó 4 veces en un día | Solo `reloj.yml` y `salud.yml` llevan `schedule`; todo lo demás lo lanza el Reloj con las horas de `salud/programa.py` |
+| Un flujo de producción arranca con un `push` | 19 dic: cada guion subido lanzaba otra producción; con el colchón de un mes eso son varias al día | Subir guiones solo llena la cola; la producción la arranca el Reloj una vez al día |
+| Las horas de publicación no coinciden entre `salud/programa.py`, `enty/config.py`, `sports/config.py`, los largos, `sports-diario.yml` y `salud/chequeo.py` | Cambio a 7 Shorts (18 dic): las horas estaban copiadas en 6 archivos y en el comentario del Reloj | La regla compara todos contra `salud/programa.py` |
+| Dos horarios del Reloj a menos de 5 minutos | Riesgo: el Reloj tarda en relanzarse y se saltaría el segundo | Regla de 5 minutos y marca del último horario lanzado (`--desde`): si la corrida nueva tarda hasta 20 minutos, lanza lo que pasó |
+| El chequeo de salud exige los videos de hoy antes de que termine la producción, o no hay chequeo antes del primer Short | 19 dic: Shorts de Sports producidos a las 4:20 y 7:30 AM; el de las 7:00 AM no tenía margen | Shorts primero (1:00, 1:10 y 3:00 AM), largos después; chequeo a las 4:50 AM con 2 horas de margen |
+| El largo de Sports usa más de 14 máquinas a la vez | 19 dic: sus 40 partes en 3D dejaron a un largo de Stories una hora esperando máquina (GitHub da 20 a la vez) | `max-parallel: 14` en `sports-largo.yml` |
+| Se sigue produciendo después de que YouTube rechazó una subida por el límite diario | 19 dic, Sports, dos veces en la madrugada: cada intento producía un video entero y fallaba al subirlo | `salud/limites.py`: al primer rechazo se anota, la corrida se detiene y hay 3 horas de pausa; el chequeo no relanza durante la pausa (pruebas `Limites`, `Pendientes`) |
+| La copia a redes falla video por video cuando la llave de Meta no puede publicar | 17 a 19 dic: 64 corridas en rojo al día y un aviso por cada video | `redes.bloqueo()`: una línea y termina bien; el chequeo avisa una vez por canal y no relanza (pruebas `Redes`, `Chequeo`) |
+
 ## Errores que se corrigieron y todavía no tienen regla automática
 
 | Error | Visto en | Corrección |

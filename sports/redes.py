@@ -48,18 +48,31 @@ def caption(e: dict) -> str:
 
 
 def _due(e: dict, now: str, slug: str | None) -> bool:
-    """Le toca si ya llegó su hora y no tiene más de 36 h (así, al conectar las redes, no se sube todo de golpe)."""
+    """Le toca si ya llegó su hora. Lo de más de 36 h solo entra si es de ATRASADOS_DESDE en adelante, y
+    luego `_repartir` lo deja salir de uno en uno (así, al volver las redes, no se sube todo de golpe)."""
     if slug:
         return e.get("slug") == slug
-    desde = (datetime.strptime(now, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return bool(e.get("publicar_en") and desde <= e["publicar_en"] <= now)
+    return bool(e.get("publicar_en") and e["publicar_en"] <= now
+                and (not R.es_atrasado(e, now) or e["publicar_en"] >= R.ATRASADOS_DESDE))
+
+
+def _repartir(todo: list[dict], now: str, slug: str | None) -> list[dict]:
+    if slug:
+        return todo
+    return R.repartir(todo, now, max((v.get("atrasado_en") or "" for v in _estado().values()), default=""))
+
+
+def _marcar(rec: dict, e: dict, now: str, slug: str | None) -> None:
+    if not slug and R.es_atrasado(e, now):
+        rec["atrasado_en"] = now
 
 
 def shorts(slug: str | None, now: str) -> int:
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
     nets = [("Facebook", "facebook_id")] + ([("Instagram", "instagram_id")] if IG_ID else [])
     st = _estado()
-    todo = [e for e in hist if _due(e, now, slug) and any(not st.get(e["slug"], {}).get(k) for _, k in nets)]
+    todo = _repartir([e for e in hist if _due(e, now, slug) and any(not st.get(e["slug"], {}).get(k) for _, k in nets)],
+                     now, slug)
     print(f"{len(todo)} Short(s) por publicar en {' e '.join(n for n, _ in nets)}.")
     failed = 0
     for e in todo:
@@ -77,6 +90,7 @@ def shorts(slug: str | None, now: str) -> int:
                 rec[key] = R.facebook_reel(video, caption(e)) if key == "facebook_id" else \
                     R.instagram_reel(video, caption(e), e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({rec[key]})")
+                _marcar(rec, e, now, slug)
             except Exception as exc:  # noqa: BLE001 — seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
                 failed += 1
@@ -87,14 +101,17 @@ def shorts(slug: str | None, now: str) -> int:
 def largos(slug: str | None, now: str) -> int:
     hist = json.loads(HIST_LARGOS.read_text(encoding="utf-8")) if HIST_LARGOS.exists() else []
     st = _estado()
-    todo = [e for e in hist if _due(e, now, slug) and not st.get(e["slug"], {}).get("facebook_id")]
+    todo = _repartir([e for e in hist if _due(e, now, slug) and not st.get(e["slug"], {}).get("facebook_id")],
+                     now, slug)
     print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
     failed = 0
     for e in todo:
         try:
             video = R.download_video(e["slug"], config.OUT / "redes")
             fid = R.facebook_video(video, e["title_es"], caption(e).replace(" #Reels", ""))
+            st = _estado()  # releer: shorts/largos comparten la marca del último atrasado
             st.setdefault(e["slug"], {})["facebook_id"] = fid
+            _marcar(st[e["slug"]], e, now, slug)
             _guardar(st)
             print(f"  ✓ Facebook (largo): {e['title_es']} ({fid})")
         except Exception as exc:  # noqa: BLE001
@@ -119,6 +136,11 @@ def main() -> None:
         exp = dbg.get("expires_at")
         print(f"Token OK para la página «{info.get('name')}». Caduca: {'nunca' if exp == 0 else exp}")
         return
+    if not a.slug:
+        motivo = R.bloqueo()
+        if motivo:
+            print(R.AVISO_BLOQUEO.format(canal="Enty Sports", motivo=motivo))
+            return
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     failed = largos(a.slug, now) + shorts(a.slug, now)
     if failed:

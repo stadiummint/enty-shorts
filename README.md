@@ -15,10 +15,12 @@ Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el 
 
 ## Funciona solo: reloj, reintentos y chequeo de salud
 
-- **Reloj de Enty** (`reloj.yml`): lanza a su hora los flujos de los dos canales (el reloj de GitHub se salta corridas). Si la cadena se rompe, la retoma un respaldo cada hora y el chequeo de salud.
+- **Reloj de Enty** (`reloj.yml`): es el **único arrancador**. Lanza a su hora los flujos de los dos canales y se vuelve a lanzar a sí mismo. Los horarios están en un solo archivo, `salud/programa.py` (`python -m salud.programa --tabla` los imprime); ningún flujo de producción tiene horario propio ni arranca al subir guiones, porque el horario de GitHub llega horas tarde y repetía lo que el Reloj ya había lanzado. Si la cadena se rompe, la retoma un respaldo cada hora y el chequeo de salud. El porqué de cada horario está en el documento [Programación](https://claude.ai/artifact/H1sSmiA8KjpidByTQW7hG5).
+- **Reglas de la programación** (`python -m salud.programa --comprobar` y `python -m unittest discover -s tests`): corren en cada pull request (`programacion-calidad.yml`) para que un flujo no vuelva a tener dos arrancadores ni dos archivos digan horas distintas (catálogo en «Programación» de `CALIDAD.md`).
+- **Límite de subidas de YouTube** (`salud/limites.py`): cuando YouTube dice que el canal ya no puede subir más videos hoy, se anota en `data/limites.json`, la corrida se detiene y durante 3 horas nadie produce ni sube en ese canal (antes se producía y fallaba video por video).
 - **Reintentos**: la subida a YouTube reintenta sola si YouTube o la red fallan un momento; si un guion falla al producirse se reintenta y, si vuelve a fallar, se pasa al siguiente para no dejar un horario vacío; las subidas al release y los relanzamientos del reloj también reintentan.
 - **Historial sin choques** (`salud/guardar.py`): cuando dos flujos guardan el historial al mismo tiempo, se fusiona por video en lugar de fallar. Así nunca se pierde el registro de lo subido (evita videos duplicados y cuota gastada).
-- **Chequeo de salud** (`salud.yml`, 6 veces al día): revisa que el reloj siga vivo, que las llaves de YouTube y Meta sirvan y no estén por caducar, que cada horario de hoy tenga su video, que YouTube los haya aceptado y que lo publicado esté en Facebook e Instagram. Lo que puede, lo repara solo (vuelve a lanzar el flujo que toca). Si algo necesita a SM, abre el issue **"⚠️ Enty necesita tu ayuda"** asignado al dueño (GitHub manda correo) y lo cierra solo cuando todo vuelve a estar bien.
+- **Chequeo de salud** (`salud.yml`, 7 veces al día por el Reloj y 3 por su propio horario, que es el vigilante independiente): revisa que el reloj siga vivo, que las llaves de YouTube y Meta sirvan y no estén por caducar, que cada horario de hoy tenga su video, que YouTube los haya aceptado y que lo publicado esté en Facebook e Instagram. Lo que puede, lo repara solo (vuelve a lanzar el flujo que toca). Si algo necesita a SM, abre el issue **"⚠️ Enty necesita tu ayuda"** asignado al dueño (GitHub manda correo) y lo cierra solo cuando todo vuelve a estar bien. Una alarma conocida se avisa una sola vez: si la llave de Meta no puede publicar hay un aviso por canal (no uno por video) y la copia a redes termina sin intentar nada hasta que haya llave nueva.
 - Probar sin tocar nada: Actions → Chequeo de salud de Enty → Run workflow → marcar "Solo revisar".
 
 ---
@@ -27,7 +29,7 @@ Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el 
 
 1. Crea el canal **Enty Sports** en YouTube (puede ser un canal de marca en la misma cuenta de Google).
 2. En tu computadora: `python autorizar_google.py client_secret.json` y, al elegir cuenta, **elige el canal Enty Sports**. Guarda el token que imprime como secret `SPORTS_GOOGLE_REFRESH_TOKEN` en GitHub.
-3. Cuota de YouTube: los dos canales comparten la misma app de Google (10,000 unidades al día; según la guía de cuotas de YouTube, las subidas ya se cuentan en una cuota diaria aparte). Cada canal sube **7 Shorts al día** (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00; `ENTY_MAX_DIARIO` y `SPORTS_MAX_DIARIO`) más su video largo (13:00). Sports produce sus Shorts en dos tandas, de 4 y de 3 (4:20 y 7:30 am, `SPORTS_MAX_CORRIDA`) para que el 3D no pase el límite de tiempo de GitHub. Sports puede usar su propia app de Google con `SPORTS_GOOGLE_CLIENT_ID` y `SPORTS_GOOGLE_CLIENT_SECRET`.
+3. Cuota de YouTube: los dos canales comparten la misma app de Google (10,000 unidades al día; según la guía de cuotas de YouTube, las subidas ya se cuentan en una cuota diaria aparte). Cada canal sube **7 Shorts al día** (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00; `ENTY_MAX_DIARIO` y `SPORTS_MAX_DIARIO`) más su video largo (13:00). Sports produce sus Shorts en dos tandas, de 4 y de 3 (`SPORTS_MAX_CORRIDA`; las horas están en `salud/programa.py`) para no pasar el límite de tiempo de GitHub. Sports puede usar su propia app de Google con `SPORTS_GOOGLE_CLIENT_ID` y `SPORTS_GOOGLE_CLIENT_SECRET`.
 4. Probar sin subir: `python -m sports --guion guiones-sports/001-el-partido-de-tres-dias.json --no-publish` (con `--voz-demo` para no cargar el modelo de voz).
 5. La marca (logo, perfil, banner, marca de agua) se genera con `python -m sports.marca`.
 
@@ -38,8 +40,9 @@ Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el 
 Cada día salen 7 Shorts originales y animados de Enty y sus amigos, listos en YouTube Studio para que los apruebes. No hay que descargar nada.
 
 ```
-6:00 AM  Claude (tarea programada) escribe 3 cuentos → cuentos/*.json → push a main
-         GitHub Actions: voz ES/EN con Chatterbox → escenas vectoriales animadas → video 1080x1920
+Tarde    Claude (tarea programada «Guiones de Enty Stories») escribe los cuentos que falten → cuentos/*.json
+         → push a main (solo llena la cola)
+1:00 AM  El Reloj de Enty lanza la producción: voz ES/EN con Chatterbox → escenas vectoriales animadas → video 1080x1920
          → sube a YouTube como privado y marcado "hecho para niños"
 7 AM / 9 AM / 11 AM / 3 PM / 5 PM / 7 PM / 9 PM  los publicas desde Studio (o se publican solos si activas ENTY_AUTO_SCHEDULE=1)
 ```
@@ -102,7 +105,7 @@ Para publicar un video a mano: Actions → "Copiar a Facebook e Instagram" → R
 
 ## Video largo educativo diario (1:00 pm)
 
-- Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Una tarea programada de Claude escribe uno al día si hay menos de 3 en cola.
-- El flujo **Producir video largo de Enty** (1:00 am, o al subir un guion) graba las voces en 8 máquinas a la vez, arma el video horizontal (Enty narrando junto a una pizarra animada) y lo programa en YouTube para la 1:00 pm (categoría Educación, hecho para niños, con capítulos y miniatura).
+- Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Los escribe la tarea programada de Claude «Guiones de Enty Stories» (colchón de 30 en cola, hasta 2 al día).
+- El flujo **Producir video largo de Enty** (lo lanza el Reloj en la madrugada; subir un guion solo llena la cola) graba las voces en 8 máquinas a la vez, arma el video horizontal (Enty narrando junto a una pizarra animada) y lo programa en YouTube para la 1:00 pm (categoría Educación, hecho para niños, con capítulos y miniatura).
 - A la 1:02 pm, **Copiar a Facebook e Instagram** lo sube a la página de Facebook como video normal.
 - Probar sin voces: `python -m enty.largo voces largos/001-*.json --demo && python -m enty.largo montar largos/001-*.json --demo --limite 10`

@@ -1,13 +1,10 @@
 name: Stories · Producir Shorts de Enty
 
-# Claude escribe los cuentos (cuentos/*.json) y los sube al repositorio.
-# Este flujo convierte cada cuento nuevo en un Short y lo entrega para aprobación.
+# Claude escribe los cuentos (cuentos/*.json) y los sube al repositorio: eso solo llena la cola.
+# Este flujo convierte los cuentos en cola en Shorts (máximo 7 al día) y los deja programados en YouTube.
+# Lo lanza el Reloj de Enty a la hora que dice salud/programa.py. No tiene horario propio ni arranca al subir
+# cuentos: así cada día se produce una sola vez (ver «Programación» en CALIDAD.md).
 on:
-  push:
-    branches: [main]
-    paths: ["cuentos/**.json"]
-  schedule:
-    - cron: "5 9 * * *"   # 3:05 am Ciudad de México: sigue con los cuentos que quedaron en cola
   workflow_dispatch:
 
 permissions:
@@ -45,7 +42,7 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial: Shorts producidos" data/historial.json
+          python -m salud.guardar "Historial: Shorts producidos" data/historial.json data/limites.json
       - name: Guardar los videos para Facebook e Instagram
         if: always()
         env:

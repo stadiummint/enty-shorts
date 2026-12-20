@@ -40,7 +40,7 @@ TIMEZONE = os.getenv("SPORTS_TZ", "America/Mexico_City")
 AUTO_SCHEDULE = os.getenv("SPORTS_AUTO_SCHEDULE", "1") == "1"
 MAX_DIARIO = int(os.getenv("SPORTS_MAX_DIARIO", "7"))  # 7 Shorts al día (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00)
 # Shorts por corrida: el 3D de 3 Shorts tarda unas 2 h 20 min por máquina; con 7 pasaría el límite de 5 h de
-# GitHub. Por eso se producen en dos tandas (4:20 y 7:30 am, Ciudad de México): 4 y luego 3.
+# GitHub. Por eso se producen en dos tandas (las horas están en salud/programa.py): 4 y luego 3.
 MAX_CORRIDA = int(os.getenv("SPORTS_MAX_CORRIDA", "4"))
 # Crédito que pide la licencia CC-BY 4.0 del personaje 3D (Blender Studio); va al final de cada descripción.
 # Estilo de los Shorts: "ilustrado" = 2D ilustrado (desde el 19 dic, pedido de SM); "" = 3D con físicas

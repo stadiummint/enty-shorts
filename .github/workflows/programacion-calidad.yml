@@ -1,0 +1,47 @@
+name: Programación · Control de calidad
+
+# Revisa que la programación siga ordenada (reglas en salud/programa.py, catálogo en «Programación» de CALIDAD.md):
+# un solo arrancador (el Reloj), ningún flujo con horario propio ni que arranque al subir guiones, las mismas horas
+# de publicación en todos los archivos, y las pruebas del Reloj, del límite de subidas de YouTube y del silencio
+# cuando Meta no deja publicar. Tarda segundos.
+#
+# - En cada pull request que toque flujos o código: si un cambio regresa un error ya corregido, sale en rojo y no
+#   se fusiona.
+# - Al llegar a main un cambio de flujos o de salud/, vuelve a revisar: así se nota si dos cambios que por separado
+#   estaban bien, juntos rompen una regla. NUNCA detiene ni retrasa una publicación.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "salud/**"
+      - "enty/**"
+      - "sports/**"
+      - "tests/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - "salud/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy requests   # lo justo: las pruebas no tocan la red ni renderizan
+      - name: Reglas de la programación
+        run: python -m salud.programa --comprobar
+      - name: Pruebas del Reloj, del límite de YouTube y de la copia a redes
+        run: python -m unittest discover -s tests -v
+      - name: La programación del día
+        if: always()
+        run: |
+          { echo '### Programación del día (hora de Ciudad de México)'; python -m salud.programa --tabla; } >> "$GITHUB_STEP_SUMMARY"

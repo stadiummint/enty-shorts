@@ -1,18 +1,10 @@
 name: Sports · Copiar a Facebook e Instagram
 
-# A la hora en que cada video de Enty Sports se hace público en YouTube, lo sube a la página de Facebook de
-# Enty Sports (Shorts como Reel, el largo como video normal) y los Shorts también a su Instagram.
+# Un minuto después de que cada video de Enty Sports se hace público en YouTube, lo sube a la página de Facebook
+# de Enty Sports (Shorts como Reel, el largo como video normal), los Shorts también a su Instagram, y lo mete en su
+# lista de YouTube. Lo lanza el Reloj de Enty (horas en salud/programa.py); no tiene horario propio.
+# Si la llave de Meta no puede publicar, termina en segundos sin intentar nada (el chequeo de salud avisa una vez).
 on:
-  schedule:
-    - cron: "*/15 * * * *"  # cada 15 min revisa si ya toca publicar algo
-    - cron: "3 13 * * *"    # 7:00 Ciudad de México
-    - cron: "3 15 * * *"    # 9:00
-    - cron: "3 17 * * *"    # 11:00
-    - cron: "4 19 * * *"    # 13:00, el video largo
-    - cron: "3 21 * * *"    # 15:00
-    - cron: "3 23 * * *"    # 17:00
-    - cron: "3 1 * * *"     # 19:00
-    - cron: "3 3 * * *"     # 21:00
   workflow_dispatch:
     inputs:
       slug:

@@ -12,6 +12,7 @@ import sys
 
 from . import config
 from .story import load_history
+from salud import limites
 from salud.refrescar import al_dia
 
 
@@ -22,6 +23,9 @@ def _ya_subido(path) -> bool:
 
 def main() -> None:
     al_dia(config.HISTORY_FILE)  # otra corrida pudo subir videos mientras esta esperaba en la cola
+    if limites.en_pausa("stories", fresco=True):
+        print(limites.texto_pausa("stories"))
+        return
     hist = load_history()
     done = {h["slug"] for h in hist}
     cap = int(os.getenv("ENTY_MAX_DIARIO", "7"))
@@ -49,8 +53,13 @@ def main() -> None:
             if r.returncode == 0:
                 ok += 1
                 break
+            if limites.en_pausa("stories"):   # YouTube ya no deja subir hoy: producir el siguiente sería en vano
+                break
         else:
             failed += 1
+        if limites.en_pausa("stories"):
+            print(f"\n{limites.texto_pausa('stories')} Se subieron {ok}; los demás salen en la siguiente corrida.")
+            return
     if failed:
         sys.exit(f"{failed} cuento(s) fallaron; se subieron {ok}")
 

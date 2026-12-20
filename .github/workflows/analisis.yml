@@ -1,10 +1,10 @@
 name: Analisis de redes (Stories y Sports)
 
 # Lee las estadísticas de YouTube, Facebook e Instagram (no publica nada) y las guarda en data/analisis/.
+# Lo lanza el Reloj de Enty a las 9:10 pm (salud/programa.py); no tiene horario propio (el 18 dic el de GitHub
+# no corrió a su hora y hubo que lanzarlo a mano).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "10 3 * * *"   # 9:10 pm Ciudad de México, antes de la revisión diaria
 
 permissions:
   contents: write
