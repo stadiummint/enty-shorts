@@ -97,13 +97,17 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
     canvas.paste(img, (int(x + dx - img.width / 2), int(base_y + dy - img.height)), img)
 
 
+# dónde puede ir un objeto del cuento; «cielo» lo usan los guiones para lo que está arriba (antes caía al suelo)
+LUGARES_OBJETO = {"suelo": "suelo", "aire": "aire", "cielo": "aire", "arriba": "aire", "arbol": "aire"}
+
+
 def _props(canvas: Image.Image, props: list[dict], t: float, time: str):
     for i, p in enumerate(props or []):
         name = p.get("nombre", "")
         scale = {"pequeno": 0.9, "normal": 1.15, "grande": 1.6}.get(p.get("tamano", "normal"), 1.0)
         img = prop(name, scale, time)
         x = float(p.get("x", 0.5)) * BG_W
-        if p.get("lugar") == "aire":
+        if LUGARES_OBJETO.get(p.get("lugar", "suelo")) == "aire":
             y = GROUND_Y - 500 + 20 * math.sin(2 * math.pi * t / 2 + i)
         else:
             y = GROUND_Y + 210
