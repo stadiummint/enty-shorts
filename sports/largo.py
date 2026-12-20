@@ -556,8 +556,11 @@ def quitar(video_id: str) -> None:
     if any(h.get("youtube_id") == video_id for h in hist):
         sys.exit(f"{video_id} es el que está en el historial; no lo quito.")
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
-    yt.videos().update(part="status", body={"id": video_id, "status": {
-        "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+    # Solo con «private» YouTube conserva la fecha programada (publishAt). Pasarlo a «no listado» borra la fecha, y
+    # luego se regresa a privado: queda privado y sin programar.
+    for estado in ("unlisted", "private"):
+        yt.videos().update(part="status", body={"id": video_id, "status": {
+            "privacyStatus": estado, "selfDeclaredMadeForKids": False}}).execute()
     st = yt.videos().list(part="status,snippet", id=video_id).execute()["items"][0]
     print(f"{video_id} ({st['snippet']['title']}): {st['status']['privacyStatus']}, "
           f"programado: {st['status'].get('publishAt') or 'no'}")
