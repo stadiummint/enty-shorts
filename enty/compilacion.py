@@ -16,14 +16,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from salud import limites
+from salud import limites, programa
 
 from . import config
 from .largo import H, W, _actor, _bg, _fit_text, _paste_center, _wrap, text_img
 
 HORA = os.getenv("ENTY_HORA_COMPILACION", "18:00")
 HIST = config.DATA / "historial_largos.json"
-MIN_CUENTOS, MAX_CUENTOS = 10, 18
+MIN_CUENTOS, MAX_CUENTOS = programa.MIN_CUENTOS_COMPILACION, 18
 VID_H = 1000                       # alto del Short dentro del cuadro horizontal
 VID_W = round(VID_H * 9 / 16 / 2) * 2
 PANEL_L = (W - VID_W) // 2         # ancho de cada lado
@@ -40,9 +40,7 @@ def _load(p: Path) -> list[dict]:
 
 
 def candidatos() -> list[dict]:
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return [e for e in _load(config.HISTORY_FILE)
-            if e.get("youtube_id") and e.get("publicar_en", "") <= now and e.get("facebook_id")]
+    return programa.cuentos_para_compilar(_load(config.HISTORY_FILE))   # la misma regla que usa el chequeo de salud
 
 
 def elegir(shorts: list[dict], k: int) -> list[dict]:

@@ -9,6 +9,7 @@ Revisa:
   2. Que las llaves de YouTube (de cada canal) y de Meta sigan sirviendo y no estén por caducar.
   3. Que cada horario de hoy (Shorts 7:00, 9:00, 11:00, 15:00, 17:00, 19:00, 21:00 y largo 13:00) ya tenga su video programado.
      Si falta y hay guiones en cola, vuelve a lanzar la producción. Si no hay guiones, avisa.
+     También la compilación de Stories (18:00), cuando ya hay cuentos suficientes para armarla.
   4. Que YouTube haya aceptado los videos programados (que no estén rechazados ni con error de proceso).
   5. Que lo que ya llegó a su hora esté en Facebook e Instagram. Si no, vuelve a lanzar la copia a redes.
   6. Que haya guiones en cola para los próximos días.
@@ -27,6 +28,7 @@ import argparse
 import json
 import os
 import subprocess
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -137,8 +139,22 @@ def local(iso: str) -> str:
 
 # ---------------------------------------------------------------- 1. reloj
 
+RELEVO_S = 40   # lo que se espera al Reloj antes de darlo por detenido
+
+
+def reloj_activo() -> bool:
+    """El Reloj lanza este chequeo y unos segundos después se relanza a sí mismo: entre una corrida y la siguiente
+    GitHub no muestra ninguna. Por eso, antes de darlo por detenido, se vuelve a mirar durante RELEVO_S."""
+    fin = time.monotonic() + RELEVO_S
+    while not flujo_activo("reloj.yml"):
+        if time.monotonic() >= fin:
+            return False
+        time.sleep(10)
+    return True
+
+
 def revisar_reloj(rep: Reporte, solo_ver: bool) -> None:
-    if flujo_activo("reloj.yml"):
+    if reloj_activo():
         rep.ok.append("El Reloj de Enty está corriendo.")
     else:
         lanzar("reloj.yml", rep, "El Reloj de Enty se había detenido", solo_ver)
@@ -331,6 +347,41 @@ def revisar_horarios(linea: dict, rep: Reporte, solo_ver: bool) -> None:
         rep.info.append(f"{linea['nombre']}: quedan {cola} guion(es) en cola (lo normal es {linea['colchon']} o más).")
 
 
+# ---------------------------------------------------------------- 3b. compilación de Stories
+
+COMPILACION = {"nombre": "Enty Stories · compilación", "canal": "stories", "flujo": "compilacion.yml",
+               "hist": "data/historial_largos.json", "cuentos": "data/historial.json"}
+MARGEN_COMPILACION_MIN = 90   # el tope de tiempo del flujo: con menos margen ya no alcanza a salir hoy
+
+
+def revisar_compilacion(rep: Reporte, solo_ver: bool) -> None:
+    """La compilación se arma una vez al día. Si a esa hora el canal está en pausa por el límite de subidas de
+    YouTube, la corrida termina sin hacer nada y nadie más la lanza: aquí se retoma cuando pasa la pausa."""
+    from . import programa
+    c, now = COMPILACION, ahora()
+    loc = now.astimezone(TZ)
+    if loc.strftime("%H:%M") < programa.LISTO_DESDE:
+        return
+    h, m = map(int, programa.HORA_COMPILACION.split(":"))
+    sale = loc.replace(hour=h, minute=m, second=0, microsecond=0)
+    if sale < now + timedelta(minutes=MARGEN_COMPILACION_MIN):
+        return
+    hoy, iso = loc.date().isoformat(), sale.astimezone(UTC).strftime(ISO)
+    if any(e.get("compilacion") and (e.get("publicar_en") == iso or e.get("date") == hoy)
+           for e in leer_json(c["hist"], [])):
+        rep.ok.append(f"{c['nombre']}: la de hoy ya está programada.")
+        return
+    if len(programa.cuentos_para_compilar(leer_json(c["cuentos"], []), now)) < programa.MIN_CUENTOS_COMPILACION:
+        return   # todavía no empieza: no hay nada que retomar ni que decir
+    motivo = f"{c['nombre']}: faltaba la de hoy ({programa.HORA_COMPILACION})"
+    fin = limites.hasta(c["canal"])
+    if fin:
+        rep.info.append(f"{motivo}, pero YouTube alcanzó el límite diario de subidas de este canal. No la lanzo "
+                        f"hasta las {fin.astimezone(TZ):%H:%M}; el siguiente chequeo la retoma.")
+    else:
+        lanzar(c["flujo"], rep, motivo, solo_ver)
+
+
 # ---------------------------------------------------------------- 4. estado en YouTube
 
 def revisar_youtube(linea: dict, yt, rep: Reporte) -> None:
@@ -503,6 +554,10 @@ def main() -> None:
             revisar_youtube(linea, yts.get(linea["canal"]), rep)
         except Exception as exc:  # noqa: BLE001 — un error del chequeo no debe tapar lo demás
             rep.info.append(f"{linea['nombre']}: el chequeo tuvo un error ({exc}).")
+    try:
+        revisar_compilacion(rep, a.solo_ver)
+    except Exception as exc:  # noqa: BLE001
+        rep.info.append(f"Compilación: el chequeo tuvo un error ({exc}).")
     try:
         revisar_redes(rep, a.solo_ver, meta_ok)
     except Exception as exc:  # noqa: BLE001

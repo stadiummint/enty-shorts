@@ -301,6 +301,83 @@ class Chequeo(unittest.TestCase):
             chequeo.revisar_reloj(rep, True)
         self.assertTrue(any("salud/programa.py" in x for x in rep.alertas))
 
+    # --- el relevo del Reloj (20 dic: el chequeo de las 6:15 AM dijo «el Reloj se había detenido» y no era cierto)
+
+    def _reloj(self, vistas):
+        rep = chequeo.Reporte()
+        with mock.patch.object(chequeo, "flujo_activo", side_effect=vistas) as activo, \
+                mock.patch.object(chequeo.time, "sleep") as dormir, \
+                mock.patch.object(chequeo.time, "monotonic", side_effect=range(0, 1000, 10)), \
+                mock.patch.object(chequeo, "lanzar") as lanzar:
+            chequeo.revisar_reloj(rep, False)
+        return rep, lanzar, activo, dormir
+
+    def test_el_relevo_del_reloj_no_es_un_reloj_detenido(self):
+        rep, lanzar, _, dormir = self._reloj([False, True])   # entre una corrida y la siguiente no se ve ninguna
+        lanzar.assert_not_called()
+        dormir.assert_called_once()
+        self.assertIn("El Reloj de Enty está corriendo.", rep.ok)
+        self.assertEqual(rep.info, [])
+
+    def test_si_el_reloj_no_aparece_tras_la_espera_se_lanza(self):
+        rep, lanzar, activo, _ = self._reloj([False] * 20)
+        lanzar.assert_called_once()
+        self.assertEqual(lanzar.call_args.args[0], "reloj.yml")
+        self.assertGreaterEqual(activo.call_count, 3)          # miró varias veces antes de darlo por detenido
+
+    # --- la compilación (20 dic: la pausa por el límite de YouTube la frenó a las 3:40 AM y nadie la retomaba)
+
+    def _compilacion(self, cuentos=12, hecha=False, pausa=None, ahora=None):
+        ahora = ahora or self.AHORA
+        shorts = [self._hist(30 + i, facebook_id="f") for i in range(cuentos)]
+        largos = [{"compilacion": True, "date": "2026-12-20", "youtube_id": "y",
+                   "publicar_en": "2026-12-21T00:00:00Z"}] if hecha else []
+        datos = {"data/historial.json": shorts, "data/historial_largos.json": largos}
+        rep = chequeo.Reporte()
+        with mock.patch.object(chequeo, "ahora", return_value=ahora), \
+                mock.patch.object(chequeo, "leer_json", side_effect=lambda rel, d: datos.get(rel, d)), \
+                mock.patch.object(limites, "hasta", return_value=pausa), \
+                mock.patch.object(chequeo, "lanzar") as lanzar:
+            chequeo.revisar_compilacion(rep, False)
+        return rep, lanzar
+
+    def test_la_compilacion_que_falta_se_vuelve_a_lanzar(self):
+        rep, lanzar = self._compilacion()
+        lanzar.assert_called_once()
+        self.assertEqual(lanzar.call_args.args[0], "compilacion.yml")
+
+    def test_la_compilacion_no_se_lanza_durante_la_pausa_de_youtube(self):
+        rep, lanzar = self._compilacion(pausa=self.AHORA + timedelta(hours=1))
+        lanzar.assert_not_called()
+        self.assertTrue(any("límite diario de subidas" in x for x in rep.info))
+
+    def test_la_compilacion_ya_hecha_no_se_repite(self):
+        rep, lanzar = self._compilacion(hecha=True)
+        lanzar.assert_not_called()
+        self.assertTrue(any("compilación" in x for x in rep.ok))
+
+    def test_sin_cuentos_suficientes_no_hay_compilacion_que_retomar_ni_ruido(self):
+        rep, lanzar = self._compilacion(cuentos=programa.MIN_CUENTOS_COMPILACION - 1)
+        lanzar.assert_not_called()
+        self.assertEqual((rep.ok, rep.info, rep.alertas, rep.reparado), ([], [], [], []))
+
+    def test_la_compilacion_no_se_lanza_si_ya_no_alcanza_a_salir(self):
+        tarde = datetime(2026, 12, 20, 23, 0, tzinfo=UTC)      # 5:00 PM: sale a las 6:00 PM
+        temprano = datetime(2026, 12, 20, 9, 0, tzinfo=UTC)    # 3:00 AM: todavía no se produce
+        for cuando in (tarde, temprano):
+            rep, lanzar = self._compilacion(ahora=cuando)
+            lanzar.assert_not_called()
+
+    def test_cuentos_para_compilar_ya_publicados_y_copiados_a_facebook(self):
+        hist = [self._hist(5, facebook_id="f"), self._hist(4), self._hist(-3, facebook_id="f"),
+                {"slug": "sin-subir", "publicar_en": "2026-12-01T00:00:00Z", "facebook_id": "f"}]
+        self.assertEqual([e["slug"] for e in programa.cuentos_para_compilar(hist, self.AHORA)], ["v5"])
+
+    def test_cada_flujo_de_produccion_tiene_quien_lo_retome(self):
+        """Un flujo que la pausa de YouTube (o un fallo) deja sin hacer lo vuelve a lanzar el chequeo de salud."""
+        retoma = {linea["flujo"] for linea in chequeo.LINEAS} | {chequeo.COMPILACION["flujo"]}
+        self.assertEqual({flujo for _, flujo, *_ in programa.PRODUCCION} - retoma, set())
+
 
 if __name__ == "__main__":
     unittest.main()
