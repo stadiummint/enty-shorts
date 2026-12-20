@@ -63,7 +63,7 @@ jobs:
           for f in ("data/sports/historial.json", "data/sports/historial_largos.json"):
               p = pathlib.Path(f)
               if p.exists():
-                  n += sum(1 for h in json.loads(p.read_text()) if h.get("youtube_id") and not h.get("miniatura_puesta")
+                  n += sum(1 for h in json.loads(p.read_text()) if h.get("youtube_id") and not h.get("miniatura_puesta") and not h.get("ya_no_existe")
                            and (h.get("publicar_en") or "") <= limite)
           print(f"pendientes={n}")
           PY
