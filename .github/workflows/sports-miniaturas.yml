@@ -12,6 +12,9 @@ on:
       ya:
         description: "Slug de un Short ya subido: le hace ahora la miniatura 3D y la pone (reemplaza la que tenga)"
         required: false
+      quitar:
+        description: "Id de YouTube de un largo duplicado: lo deja en privado y sin programar (no toca el del historial)"
+        required: false
 
 permissions:
   contents: write
@@ -59,12 +62,12 @@ jobs:
           print(f"pendientes={n}")
           PY
       - uses: actions/setup-python@v5
-        if: inputs.ya || steps.hay.outputs.pendientes != '0'
+        if: inputs.ya || inputs.quitar || steps.hay.outputs.pendientes != '0'
         with:
           python-version: "3.12"
-      - if: inputs.ya || steps.hay.outputs.pendientes != '0'
+      - if: inputs.ya || inputs.quitar || steps.hay.outputs.pendientes != '0'
         run: sudo apt-get update && sudo apt-get install -y libcairo2
-      - if: inputs.ya || steps.hay.outputs.pendientes != '0'
+      - if: inputs.ya || inputs.quitar || steps.hay.outputs.pendientes != '0'
         run: pip install pillow cairosvg cairocffi numpy requests google-api-python-client google-auth
       - name: Miniatura 3D de un Short ya subido
         if: inputs.ya
@@ -76,8 +79,15 @@ jobs:
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
         run: python -m sports.portada --ya "${{ inputs.ya }}"
+      - name: Quitar un largo duplicado
+        if: inputs.quitar
+        env:
+          SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
+          SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
+          SPORTS_GOOGLE_REFRESH_TOKEN: ${{ secrets.SPORTS_GOOGLE_REFRESH_TOKEN }}
+        run: python -m sports.largo quitar "${{ inputs.quitar }}"
       - name: Poner miniaturas
-        if: ${{ !inputs.ya && steps.hay.outputs.pendientes != '0' }}
+        if: ${{ !inputs.ya && !inputs.quitar && steps.hay.outputs.pendientes != '0' }}
         env:
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
           SPORTS_GOOGLE_CLIENT_SECRET: ${{ secrets.SPORTS_GOOGLE_CLIENT_SECRET }}
@@ -88,6 +98,6 @@ jobs:
           python -m sports.largo miniaturas || rc=1
           exit $rc
       - name: Guardar historial
-        if: always() && !inputs.ya && steps.hay.outputs.pendientes != '0'
+        if: always() && !inputs.ya && !inputs.quitar && steps.hay.outputs.pendientes != '0'
         run: >-
           python -m salud.guardar "Historial Sports: miniaturas puestas" data/sports/historial.json data/sports/historial_largos.json

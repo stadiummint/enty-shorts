@@ -721,18 +721,41 @@ def siguiente() -> Path | None:
     return None
 
 
+def quitar(video_id: str) -> None:
+    """Deja en privado y sin fecha un largo que se subió de más (no lo borra). Nunca toca el que está en el historial."""
+    from googleapiclient.discovery import build
+
+    from .publish import _creds
+
+    if any(h.get("youtube_id") == video_id for h in load_history()):
+        sys.exit(f"{video_id} es el que está en el historial; no lo quito.")
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    yt.videos().update(part="status", body={"id": video_id, "status": {
+        "privacyStatus": "private", "selfDeclaredMadeForKids": True}}).execute()
+    st = yt.videos().list(part="status,snippet", id=video_id).execute()["items"][0]
+    print(f"{video_id} ({st['snippet']['title']}): {st['status']['privacyStatus']}, "
+          f"programado: {st['status'].get('publishAt') or 'no'}")
+    if st["status"].get("publishAt"):
+        sys.exit("Sigue programado; revisa en YouTube Studio.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.largo")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sg = sub.add_parser("siguiente"); sg.add_argument("--slug")
     v = sub.add_parser("voces"); v.add_argument("guion"); v.add_argument("--parte", type=int, default=0)
     v.add_argument("--de", type=int, default=1); v.add_argument("--demo", action="store_true")
+    q = sub.add_parser("quitar"); q.add_argument("video_id")
     m = sub.add_parser("montar"); m.add_argument("guion"); m.add_argument("--publicar", action="store_true")
+    m.add_argument("--rehacer", action="store_true", help="reemplazar el que ya está en YouTube")
     m.add_argument("--demo", action="store_true"); m.add_argument("--limite", type=int)
     s = sub.add_parser("muestra"); s.add_argument("guion"); s.add_argument("--salida", default="/tmp/muestra_largo.png")
     val = sub.add_parser("validar"); val.add_argument("guiones", nargs="*")
     a = ap.parse_args()
 
+    if a.cmd == "quitar":
+        quitar(a.video_id)
+        return
     if a.cmd == "siguiente":
         p = next((x for x in sorted(LARGOS.glob("*.json")) if load(x)["slug"] == a.slug), None) if a.slug else siguiente()
         rel = p.relative_to(config.ROOT) if p else ""
@@ -776,8 +799,11 @@ def main() -> None:
         if a.publicar and os.getenv("GOOGLE_REFRESH_TOKEN"):
             hist = load_history()
             prev = next((h for h in hist if h["slug"] == ep["slug"]), None)
-            if prev:
+            if prev and a.rehacer:
                 return reemplazar(ep, res, hist, prev)
+            if prev:   # otra corrida ya lo subió (p. ej. mientras esta esperaba máquina): no se sube dos veces
+                print("   Ya estaba subido; no lo vuelvo a subir (usa rehacer para reemplazarlo).")
+                return
             when = next_slot({h.get("publicar_en") for h in hist})
             vid = upload(ep, res, when)
             print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when} UTC)")

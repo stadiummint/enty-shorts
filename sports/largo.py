@@ -546,6 +546,25 @@ def poner_miniaturas() -> None:
         sys.exit(1)
 
 
+def quitar(video_id: str) -> None:
+    """Deja en privado y sin fecha un largo que se subió de más (no lo borra). Nunca toca el que está en el historial."""
+    from googleapiclient.discovery import build
+
+    from .publicar import _creds
+
+    hist = load_history()
+    if any(h.get("youtube_id") == video_id for h in hist):
+        sys.exit(f"{video_id} es el que está en el historial; no lo quito.")
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    yt.videos().update(part="status", body={"id": video_id, "status": {
+        "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+    st = yt.videos().list(part="status,snippet", id=video_id).execute()["items"][0]
+    print(f"{video_id} ({st['snippet']['title']}): {st['status']['privacyStatus']}, "
+          f"programado: {st['status'].get('publishAt') or 'no'}")
+    if st["status"].get("publishAt"):
+        sys.exit("Sigue programado; revisa en YouTube Studio.")
+
+
 def siguiente() -> Path | None:
     done = {h["slug"] for h in load_history()}
     for path in sorted(LARGOS.glob("*.json")):
@@ -591,10 +610,15 @@ def main() -> None:
     td = sub.add_parser("tresd"); td.add_argument("guion"); td.add_argument("--parte", type=int, default=0)
     td.add_argument("--de", type=int, default=1)
     sub.add_parser("miniaturas", help="pone la miniatura a los largos ya subidos que aún no la tienen")
+    q = sub.add_parser("quitar", help="deja en privado (sin programar) un largo duplicado, por su id de YouTube")
+    q.add_argument("video_id")
     a = ap.parse_args()
 
     if a.cmd == "miniaturas":
         poner_miniaturas()
+        return
+    if a.cmd == "quitar":
+        quitar(a.video_id)
         return
 
     if a.cmd == "siguiente":

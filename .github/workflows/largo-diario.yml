@@ -17,6 +17,9 @@ on:
       voces_previas:
         description: "Reusar las voces buenas de esta corrida (id); las que salieron mal se graban de nuevo"
         required: false
+      quitar:
+        description: "Id de YouTube de un largo duplicado: lo deja en privado y sin programar (no toca el del historial)"
+        required: false
 
 permissions:
   contents: write
@@ -25,7 +28,22 @@ permissions:
 concurrency: enty-largos
 
 jobs:
+  quitar:
+    if: inputs.quitar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow cairosvg requests google-api-python-client google-auth
+      - env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python -m enty.largo quitar "${{ inputs.quitar }}"
   elegir:
+    if: ${{ !inputs.quitar }}
     runs-on: ubuntu-latest
     outputs:
       guion: ${{ steps.sig.outputs.guion }}
@@ -122,7 +140,10 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: |
           ls out/largos/*/voces/*.wav | wc -l
-          python -m enty.largo montar "${{ needs.elegir.outputs.guion }}" --publicar
+          # el historial de main al momento de subir: si otra corrida ya subió este guion mientras esta esperaba
+          # (el 19 dic dos corridas subieron el mismo largo), aquí se ve y no se sube dos veces
+          git fetch -q origin main && git show origin/main:data/historial_largos.json > data/historial_largos.json || true
+          python -m enty.largo montar "${{ needs.elegir.outputs.guion }}" --publicar ${{ inputs.rehacer && '--rehacer' || '' }}
       - name: Guardar historial
         if: always()
         run: |
