@@ -226,6 +226,12 @@ class Persona:
         self._pelo_frente(ctx, x, cab_y, cab_r)
         self.cabeza = (x, cab_y, cab_r)
         _anota((x - cab_r, cab_y - cab_r, x + cab_r, cab_y + cab_r), "cabeza", "")
+        if getattr(self, "protagonista", False):   # para que el control vea que es el mismo en todas las escenas
+            _anota((x - cab_r, cab_y - cab_r, x + cab_r, cab_y + cab_r), "protagonista", self.rasgos())
+
+    def rasgos(self) -> str:
+        """Lo que hace reconocible al personaje: piel, pelo y color de pelo."""
+        return f"{self.piel}|{self.pelo}|{self.color_pelo}"
 
     def _brazo(self, brazos, lado, hom, s, t, cab_y, x):
         ola = math.sin(t * 7 + self.fase) * 0.18
@@ -1060,8 +1066,12 @@ def perro(ctx, x, piso, s, t, mira: int = 1, olfatea: bool = False, salta: float
     ctx.restore()
 
 
+COLOR_TENIS = {"tenis": (0.85, 0.95, 0.25), "blanca": (0.97, 0.97, 0.95), "negra": (0.16, 0.16, 0.18)}
+
+
 def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
+    _anota((x - tam, y - tam, x + tam, y + tam), "objeto", nombre)
     if nombre in ("balon", "balon_clasico", "futbol"):
         balon_clasico(ctx, x, y, tam, t * 0.8)
     elif nombre in ("pelota_beisbol", "beisbol"):
@@ -1084,12 +1094,13 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         tele_antigua(ctx, x, y, tam * 2.4, t)
     elif nombre == "camiseta_amarilla":
         camiseta(ctx, x, y, tam * 2, (0.99, 0.84, 0.1), t)
-    elif nombre == "pelota_tenis":
-        circulo(ctx, x, y, tam, (0.85, 0.95, 0.25), max(4, tam * 0.07))
+    elif nombre.startswith("pelota_tenis"):   # pelota_tenis (amarilla), pelota_tenis_blanca, pelota_tenis_negra
+        color = COLOR_TENIS.get(nombre.rsplit("_", 1)[-1], COLOR_TENIS["tenis"])
+        circulo(ctx, x, y, tam, color, max(4, tam * 0.07))
         for lado in (-1, 1):
             ctx.new_path()
             ctx.arc(x + lado * tam * 1.3, y, tam * 0.95, math.pi * (0.7 if lado > 0 else -0.3), math.pi * (1.3 if lado > 0 else 0.3))
-            ctx.set_source_rgb(1, 1, 1)
+            ctx.set_source_rgb(*((0.55, 0.56, 0.62) if nombre.endswith("blanca") else (1, 1, 1)))
             ctx.set_line_width(tam * 0.09)
             ctx.stroke()
     elif nombre == "pelota_golf":
@@ -1471,7 +1482,15 @@ def _etq(texto: str, idioma: str, en: str | None = None) -> str:
     return en or EN.get(texto.upper(), texto)
 
 
-def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es") -> Image.Image:
+def semillas(slug: str, idx: int) -> tuple[int, int]:
+    """(semilla de la escena, semilla del protagonista). La escena cambia a los demás personajes; el protagonista es
+    el mismo en todo el Short (regla de SM: «el mismo protagonista de principio a fin»)."""
+    base = sum(map(ord, slug or "x"))
+    return base + idx * 7, base
+
+
+def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es",
+                   prota: int | None = None) -> Image.Image:
     sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(sup)
     # cámara: un acercamiento lento (y en escenas pares se aleja) para que nada esté quieto
@@ -1486,6 +1505,13 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
     num = str(plan.get("numero", ""))
     gente = [Persona(semilla + i, cam if i == 0 else list(CAMISETAS.values())[(semilla + i) % 7], num if i == 0 else "")
              for i in range(4)]
+    gente[0] = Persona(semilla if prota is None else prota, cam, num)
+    gente[0].protagonista = True
+    for i in range(1, 4):   # nadie más se parece al protagonista (misma piel y mismo pelo)
+        k = 0
+        while gente[i].rasgos() == gente[0].rasgos() or (gente[i].piel, gente[i].pelo) == (gente[0].piel, gente[0].pelo):
+            k += 1
+            gente[i] = Persona(semilla + i + 100 * k, gente[i].camiseta)
     piso = H * 0.86
     cifra_y, cifra_x = H * 0.36, W / 2
     if lugar == "sala_tv":
@@ -1696,7 +1722,8 @@ def arte_portada(guion: dict, out: Path) -> Path:
               and 0 < k < len(planes) - 1), 0)
     p = dict(planes[i])
     p.pop("cifra", None)                    # en la miniatura el número grande lo pone el título
-    img = dibujar_escena(p, 1.6, 4.0, i, sum(map(ord, guion.get("slug", "x"))) + i * 7)
+    sem, prota = semillas(guion.get("slug", "x"), i)
+    img = dibujar_escena(p, 1.6, 4.0, i, sem, prota=prota)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
     return out
@@ -1707,15 +1734,15 @@ def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es", 
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
-    semilla = sum(map(ord, guion.get("slug", "x")))
     for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
+        sem, prota = semillas(guion.get("slug", "x"), idx)
         plan = _plan(sc, idx, sc.get("deporte", guion.get("deporte", "futbol")))
         frase = sc.get(f"narration_{idioma}", "")
         inicio = 0.3 if idx == 0 else 0.0
         habla = max(0.5, dur - config.SCENE_PAD_S - inicio)
         for f in range(int(round(dur * FPS))):
             t = f / FPS
-            img = dibujar_escena(plan, t, dur, idx, semilla + idx * 7, idioma)
+            img = dibujar_escena(plan, t, dur, idx, sem, idioma, prota=prota)
             if subt:
                 subtitulos(img, frase, t, habla, inicio)
             proc.stdin.write(img.tobytes())
