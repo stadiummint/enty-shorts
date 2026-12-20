@@ -1,0 +1,121 @@
+{
+  "slug": "el-ingeniero-que-invento-la-red",
+  "deporte": "futbol",
+  "tema": "inventos",
+  "title_es": "El ingeniero que le puso red a las porterías ⚽",
+  "title_en": "The engineer who put nets on soccer goals ⚽",
+  "miniatura": "Porterías sin red",
+  "description_es": "Antes, las porterías no tenían red y era difícil saber si un balón había entrado. En 1889, después de un gol que no se le contó al Everton, el ingeniero de Liverpool John Brodie inventó la red: una bolsa que atrapa el balón cuando pasa la línea.",
+  "description_en": "Goals used to have no nets, and it was hard to tell if the ball went in. In 1889, after Everton had a goal disallowed, Liverpool engineer John Brodie invented the net: a pocket that catches the ball once it crosses the line.",
+  "hashtags": [
+    "Futbol",
+    "Inventos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/John_Alexander_Brodie",
+    "https://sportinglandmarks.co.uk/liverpools-19th-century-contribution-to-goal-line-technology/",
+    "https://www.talesfromthetopflight.com/2025/11/06/the-tale-of-john-alexander-brodie-the-engineer-who-invented-the-football-net/"
+  ],
+  "verificado": "2026-12-20: Brodie, ingeniero de Liverpool, inventó la red en 1889 (Wikipedia, Sporting Landmarks, Tales from the Top Flight); la idea vino de un gol del Everton que el árbitro no dio (Sporting Landmarks, Tales from the Top Flight; difieren en el estadio, por eso no se dice); la describió como una bolsa donde se queda el balón (Sporting Landmarks, Tales).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas un partido de fútbol con porterías sin red?",
+      "narration_en": "Can you imagine a soccer game with goals that have no net?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Así se jugaba antes, y a veces era difícil saber si había sido gol.",
+      "narration_en": "That's how it used to be, and sometimes it was hard to know if it was a goal.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En mil ochocientos ochenta y nueve, el Everton creyó que había anotado, pero el árbitro dijo que no.",
+      "narration_en": "In eighteen eighty-nine, Everton thought they had scored, but the referee said no.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1889"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1889",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Un joven ingeniero de Liverpool, John Brodie, pensó: ¿y si la portería tuviera red?",
+      "narration_en": "A young engineer from Liverpool, John Brodie, thought: what if the goal had a net?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "La red funcionaba como una bolsa que atrapa el balón cuando entra.",
+      "narration_en": "The net worked like a pocket that catches the ball when it goes in.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Así ya no habría dudas: si el balón se quedaba en la red, era gol.",
+      "narration_en": "So there'd be no more doubt: if the ball stayed in the net, it was a goal.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Qué te gusta más, el balón en la red o en el poste? Cuéntame en los comentarios.",
+      "narration_en": "What do you like more, the ball in the net or off the post? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

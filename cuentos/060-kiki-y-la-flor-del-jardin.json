@@ -1,0 +1,234 @@
+{
+  "slug": "kiki-y-la-flor-del-jardin",
+  "theme": "cuidar las plantas",
+  "setting": "el jardín",
+  "moral_es": "las flores se cuidan donde crecen",
+  "title_es": "¡Kiki quiere arrancar una flor! 🌷",
+  "title_en": "Kiki Wants to Pick a Flower! 🌷",
+  "description_es": "¿Sus hijos quieren llevarse todas las flores que ven? Kiki quiere arrancar una para Lumi, y Enty le enseña una idea mejor. Un cuento sobre cuidar las plantas.",
+  "description_en": "Does your little one want to pick every flower they see? Kiki wants to pick one for Lumi, and Enty shows a better idea. A story about caring for plants.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum! Kiki encontró la flor más bonita de todo el jardín.",
+      "narration_en": "Zoom! Kiki found the prettiest flower in the whole garden.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—¡La voy a arrancar para Lumi! —dijo Kiki, jalando muy fuerte.",
+      "narration_en": "\"I'll pick it for Lumi!\" said Kiki, tugging really hard.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Espera! —dijo Enty—. Si la arrancas, mañana estará tristona y sin agua.",
+      "narration_en": "\"Wait!\" said Enty. \"If you pick it, tomorrow it will be droopy and thirsty.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Kiki se quedó pensando. ¿Y si mejor traía a Lumi hasta la flor?",
+      "narration_en": "Kiki stopped to think. What if she brought Lumi to the flower instead?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Zum, zum! Kiki voló y volvió con Lumi de la manita.",
+      "narration_en": "Zoom, zoom! Kiki flew off and came back holding Lumi's hand.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.85,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "La flor brilló con la pancita de Lumi. ¡Y mañana seguirá ahí, esperándolas!",
+      "narration_en": "The flower glowed in Lumi's light. And tomorrow it will still be there, waiting for them!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.15,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.42,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    }
+  ]
+}

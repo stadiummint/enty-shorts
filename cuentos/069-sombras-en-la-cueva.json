@@ -1,0 +1,198 @@
+{
+  "slug": "sombras-en-la-cueva",
+  "theme": "las sombras no asustan",
+  "setting": "la cueva de noche",
+  "moral_es": "lo que asusta en la oscuridad a veces es solo una sombra",
+  "title_es": "¡Un conejo en la pared de la cueva! 🐰",
+  "title_en": "A Bunny on the Cave Wall! 🐰",
+  "description_es": "¿A sus hijos les dan miedo las sombras de noche? Tito y Lumi le enseñan a Kiki que con una lucecita las sombras se vuelven un juego. Un cuento tranquilo para dormir.",
+  "description_en": "Are your kids afraid of shadows at night? Tito and Lumi show Kiki that with a little light, shadows turn into a game. A calm bedtime story.",
+  "scenes": [
+    {
+      "narration_es": "¡Ay! Kiki vio una sombra gigante moviéndose en la pared de la cueva.",
+      "narration_en": "Oh! Kiki saw a giant shadow moving on the cave wall.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Kiki se escondió detrás de Lumi, temblando como una hojita.",
+      "narration_en": "Kiki hid behind Lumi, shaking like a little leaf.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Tito se rio bajito: —Es tu propia sombra, Kiki. Mira, te enseño.",
+      "narration_en": "Tito chuckled softly. \"It's your own shadow, Kiki. Look, I'll show you.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.47,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Lumi brilló, Tito levantó su cabecita… ¡y en la pared apareció un conejito!",
+      "narration_en": "Lumi glowed, Tito lifted his head… and a little bunny appeared on the wall!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Kiki aleteó junto a la luz. ¡Una mariposa enorme bailaba en la pared!",
+      "narration_en": "Kiki fluttered by the light. A giant butterfly was dancing on the wall!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Y jugaron a las sombras, bajito, bajito, hasta quedarse dormidos. Buenas noches.",
+      "narration_en": "And they played shadow games, softly, softly, until they fell asleep. Good night.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "slug": "kiki-termina-su-cometa",
+  "theme": "terminar lo que empiezas",
+  "setting": "los girasoles",
+  "moral_es": "terminar lo que empiezas se siente muy bien",
+  "title_es": "¡Kiki deja todo a la mitad! 🪁",
+  "title_en": "Kiki Leaves Everything Half Done! 🪁",
+  "description_es": "¿Sus hijos empiezan mil cosas y no terminan ninguna? Enty ayuda a Kiki a terminar su cometa y juntos la ven volar. Un cuento sobre la constancia.",
+  "description_en": "Do your kids start a thousand things and finish none? Enty helps Kiki finish her kite, and together they watch it fly. A story about sticking with it.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum, zum, zum! Kiki empezaba mil cosas y no terminaba ninguna.",
+      "narration_en": "Zoom, zoom, zoom! Kiki started a thousand things and finished none.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "libro",
+          "x": 0.18,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Una cometa sin cola, un libro a la mitad… ¡y ahora estaba aburrida!",
+      "narration_en": "A kite with no tail, a book half read… and now she was bored!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "libro",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Enty levantó la cometa. —¿Y si terminamos esta, Kiki? Solo esta.",
+      "narration_en": "Enty picked up the kite. \"How about we finish this one, Kiki? Just this one.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Kiki pegó la colita, poquito a poquito, sin irse volando a otra cosa.",
+      "narration_en": "Kiki stuck on the tail, bit by bit, without zooming off to something else.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Whoosh! La cometa subió y subió, más alto que los girasoles.",
+      "narration_en": "Whoosh! The kite went up and up, higher than the sunflowers.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Terminar se siente genial! —gritó Kiki—. ¿Ahora terminamos el libro?",
+      "narration_en": "\"Finishing feels great!\" Kiki shouted. \"Now can we finish the book?\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

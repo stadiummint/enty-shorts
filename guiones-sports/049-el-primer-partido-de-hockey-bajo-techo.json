@@ -1,0 +1,145 @@
+{
+  "slug": "el-primer-partido-de-hockey-bajo-techo",
+  "deporte": "hockey",
+  "tema": "historia",
+  "title_es": "El primer hockey bajo techo se jugó con un trozo de madera 🏒",
+  "title_en": "The first indoor hockey game was played with a block of wood 🏒",
+  "miniatura": "Hockey con un trozo de madera",
+  "description_es": "El 3 de marzo de 1875, en la pista Victoria de Montreal, dos equipos de nueve jugadores jugaron el primer partido de hockey bajo techo. En vez de pelota usaron un pedazo plano de madera, para que no saliera volando hacia el público. Ganó el equipo de James Creighton, 2 a 1.",
+  "description_en": "On March 3, 1875, at Montreal's Victoria Skating Rink, two teams of nine played the first indoor hockey game. Instead of a ball they used a flat piece of wood, so it wouldn't fly into the crowd. James Creighton's team won 2-1.",
+  "hashtags": [
+    "Hockey",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/First_indoor_ice_hockey_game",
+    "https://www.nhl.com/news/first-indoor-hockey-game-played-142-years-ago-287304824"
+  ],
+  "verificado": "2026-12-20: 3 de marzo de 1875, Victoria Skating Rink de Montreal, nueve por lado, pedazo plano de madera en vez de pelota para cuidar al público y los vidrios, ganó el equipo de Creighton 2 a 1 (Wikipedia y NHL.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas el primer partido de hockey bajo techo, jugado sin disco de goma?",
+      "narration_en": "Can you imagine the first indoor hockey game, played without a rubber puck?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "disco"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue el tres de marzo de mil ochocientos setenta y cinco, en una pista de patinaje de Montreal, en Canadá.",
+      "narration_en": "It was on March third, eighteen seventy-five, at a skating rink in Montreal, Canada.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1875"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1875",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Jugaron dos equipos de nueve jugadores cada uno.",
+      "narration_en": "Two teams of nine players each took the ice.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "A",
+            "valor": 9
+          },
+          {
+            "etiqueta": "B",
+            "valor": 9
+          }
+        ]
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "9",
+          "etiqueta": "JUGADORES",
+          "etiqueta_en": "PLAYERS"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Y en lugar de una pelota, usaron un pedazo plano de madera.",
+      "narration_en": "And instead of a ball, they used a flat piece of wood.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "disco"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Así no saldría volando hacia el público ni rompería los vidrios de la pista.",
+      "narration_en": "That way it wouldn't fly into the crowd or break the rink's windows.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "objeto": "disco"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ganó el equipo de James Creighton, dos a uno.",
+      "narration_en": "James Creighton's team won, two to one.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "A",
+            "valor": 2
+          },
+          {
+            "etiqueta": "B",
+            "valor": 1
+          }
+        ],
+        "gana": "mayor"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "2-1",
+          "etiqueta": "GOLES"
+        }
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Te gustaría jugar hockey con un disco de madera? Cuéntame en los comentarios.",
+      "narration_en": "Would you like to play hockey with a wooden puck? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

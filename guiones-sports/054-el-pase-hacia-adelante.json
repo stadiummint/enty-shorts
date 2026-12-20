@@ -1,0 +1,122 @@
+{
+  "slug": "el-pase-hacia-adelante",
+  "deporte": "americano",
+  "tema": "reglas",
+  "title_es": "En el fútbol americano antes no se podía pasar hacia adelante 🏈",
+  "title_en": "Forward passes used to be illegal in American football 🏈",
+  "miniatura": "Prohibido pasar adelante",
+  "description_es": "Durante sus primeros años, el fútbol americano se jugaba casi solo a empujones y carreras. En 1906 se permitió por fin el pase hacia adelante, para hacer el juego más seguro y más abierto.",
+  "description_en": "In its early years, American football was played almost only by pushing and running. In 1906 the forward pass was finally allowed, to make the game safer and more open.",
+  "hashtags": [
+    "FutbolAmericano",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Forward_pass",
+    "https://www.history.com/articles/forward-pass-football-invented-origins"
+  ],
+  "verificado": "2026-12-20: pase hacia adelante legal desde 1906 (Wikipedia: 6 de abril de 1906; History.com); se permitió para hacer el juego más seguro (History.com); el juego era muy rudo (History.com). Quién lanzó el primer pase legal está en duda (Wikipedia), por eso no se dice.",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas el fútbol americano sin pases hacia adelante?",
+      "narration_en": "Can you imagine American football without forward passes?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Así se jugó durante sus primeros años: el balón avanzaba a empujones y carreras.",
+      "narration_en": "That's how it was played in its early years: the ball moved forward by pushing and running.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "objeto": "balon_americano"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Era un juego tan rudo que muchos pedían cambiar las reglas para hacerlo más seguro.",
+      "narration_en": "It was such a rough game that many people asked to change the rules to make it safer.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "balon_americano"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y en mil novecientos seis, por fin se permitió lanzar el balón hacia adelante.",
+      "narration_en": "And in nineteen oh six, throwing the ball forward was finally allowed.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1906"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "objeto": "balon_americano",
+        "cifra": {
+          "valor": "1906",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Con el pase, el juego se abrió: ya no todo era empujar, también había que lanzar y atrapar.",
+      "narration_en": "With the pass, the game opened up: it wasn't all pushing anymore, you also had to throw and catch.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Hoy es difícil imaginar un partido sin un pase largo.",
+      "narration_en": "Today it's hard to imagine a game without a long pass.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Qué te gusta más, correr con el balón o lanzarlo lejos? Cuéntame en los comentarios.",
+      "narration_en": "What do you like more, running with the ball or throwing it far? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "el-tenis-se-jugaba-con-la-mano",
+  "deporte": "tenis",
+  "tema": "orígenes",
+  "title_es": "El tenis empezó sin raqueta: ¡con la mano! 🎾",
+  "title_en": "Tennis started without a racket: by hand! 🎾",
+  "miniatura": "Tenis sin raqueta",
+  "description_es": "El abuelo del tenis es el jeu de paume, un juego francés cuyo nombre quiere decir «juego de la palma»: al principio se le pegaba a la pelota con la mano. Luego llegaron los guantes y, con el tiempo, las raquetas.",
+  "description_en": "Tennis comes from jeu de paume, a French game whose name means 'palm game': at first players hit the ball with their hands. Then came gloves and, in time, rackets.",
+  "hashtags": [
+    "Tenis",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Jeu_de_paume",
+    "https://www.world.tennis/en/news-and-media/articles/history-of-tennis/"
+  ],
+  "verificado": "2026-12-20: jeu de paume = «juego de la palma/de la mano» (Wikipedia, ITF); al principio se jugaba con la mano y luego con guantes (Wikipedia); después llegaron las raquetas (Wikipedia: estándar a finales del siglo XVII; ITF: siglo XVI). Como las fuentes no coinciden en el siglo, el guion no lo dice.",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas jugar tenis sin raqueta, pegándole a la pelota con la mano?",
+      "narration_en": "Can you imagine playing tennis without a racket, hitting the ball with your hand?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Así empezó un juego muy antiguo de Francia, el abuelo del tenis.",
+      "narration_en": "That's how a very old game from France began, the grandfather of tennis.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "FRA"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Se llamaba jeu de paume, que quiere decir «juego de la palma», por la palma de la mano.",
+      "narration_en": "It was called jeu de paume, which means 'palm game', after the palm of your hand.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Con el tiempo, los jugadores se pusieron guantes para cuidar sus manos.",
+      "narration_en": "Over time, players started wearing gloves to protect their hands.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y después llegaron las raquetas, que le pegaban mucho más fuerte a la pelota.",
+      "narration_en": "And then came rackets, which hit the ball much harder.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y el juego siguió llamándose así, aunque ya se jugaba con raqueta.",
+      "narration_en": "And the game kept that name, even when it was played with rackets.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Tú le pegarías a la pelota con la mano o con raqueta? Cuéntame en los comentarios.",
+      "narration_en": "Would you hit the ball with your hand or a racket? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

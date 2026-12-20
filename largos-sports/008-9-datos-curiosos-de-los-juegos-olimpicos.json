@@ -1,0 +1,867 @@
+{
+  "slug": "9-datos-curiosos-de-los-juegos-olimpicos",
+  "title_es": "9 datos curiosos de los Juegos Olímpicos que casi nadie conoce 🏅",
+  "title_en": "9 curious Olympic Games facts almost nobody knows 🏅",
+  "miniatura": "Secretos de los Juegos Olímpicos",
+  "description_es": "¿Sabías que en los primeros Juegos el campeón recibía una medalla de plata, que hubo medallas por pintar y escribir, y que jalar la cuerda fue deporte olímpico? Nueve datos verificados de la historia de los Juegos Olímpicos y Paralímpicos.",
+  "description_en": "Did you know that at the first Games the winner got a silver medal, that there were medals for painting and writing, and that tug of war was an Olympic sport? Nine verified facts from the history of the Olympic and Paralympic Games.",
+  "tags": [
+    "datos curiosos de los juegos olimpicos",
+    "historia de los juegos olimpicos",
+    "datos curiosos del deporte",
+    "olympic facts",
+    "enty sports"
+  ],
+  "hashtags": [
+    "JuegosOlimpicos",
+    "Deportes",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-20: cada dato con 2+ fuentes. Atenas 1896: 241 atletas de 14 países, todos hombres, del 6 al 15 de abril (Wikipedia, olympics.com; Wikipedia aclara que las cifras se discuten). Premios de 1896: plata y rama de olivo al ganador, cobre y laurel al segundo, nada al tercero (Wikipedia, olympics.com). París 1900: primeras mujeres, 22 de 997 (olympics.com), Charlotte Cooper primera campeona individual el 11 de julio (Wikipedia, olympics.com). París 1900 duró del 14 de mayo al 28 de octubre, junto a la Exposición Universal (Wikipedia, olympics.com: cinco meses). Arte 1912 a 1948, cinco categorías (Wikipedia, olympics.com). Coubertin, oro de literatura en 1912 con «Oda al deporte» bajo seudónimo (Wikipedia, olympics.com). Jalar la cuerda en 1900, 1904, 1908, 1912 y 1920 (Wikipedia, olympics.com). Lema adoptado en 1894, idea del padre Didon; «juntos» se agregó en julio de 2021 (olympics.com, Olympedia). Roma 1960: del 18 al 25 de septiembre, 400 atletas de 23 países (paralympic.org, Wikipedia).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que en los primeros Juegos Olímpicos el campeón no se llevaba una medalla de oro?",
+      "narration_en": "Did you know that at the first Olympic Games, the champion didn't get a gold medal?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te cuento nueve datos curiosos de la historia de los Juegos Olímpicos, y todos están verificados.",
+      "narration_en": "Today I'll tell you nine curious facts from the history of the Olympic Games, and all of them are verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9",
+        "objeto": "medalla",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Quédate hasta el final, porque el último dato es de los más bonitos de toda la historia del deporte.",
+      "narration_en": "Stay until the end, because the last fact is one of the most beautiful in all of sports history.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Hay medallas por pintar, un deporte de jalar la cuerda y unos Juegos que duraron casi medio año. Al final te pregunto cuál te sorprendió más.",
+      "narration_en": "There are medals for painting, a tug of war event and Games that lasted almost half a year. At the end I'll ask which one surprised you most.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Los primeros Juegos modernos",
+      "capitulo_en": "The first modern Games",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+        "https://olympics.com/en/olympic-games/athens-1896"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Empezamos por el principio. ¿Dónde y cuándo fueron los primeros Juegos Olímpicos modernos?",
+          "narration_en": "Let's start at the beginning. Where and when were the first modern Olympic Games?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fueron en Atenas, la capital de Grecia, en abril de mil ochocientos noventa y seis.",
+          "narration_en": "They were held in Athens, the capital of Greece, in April eighteen ninety-six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1896",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Compitieron unos doscientos cuarenta y un atletas de catorce países, aunque los historiadores todavía discuten las cifras exactas.",
+          "narration_en": "About two hundred forty-one athletes from fourteen countries competed, although historians still debate the exact numbers.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "241",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y todos eran hombres: en esos primeros Juegos todavía no compitieron mujeres. Eso cambiaría muy pronto.",
+          "narration_en": "And they were all men: no women competed at those first Games yet. That would change very soon.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los Juegos duraron diez días, del seis al quince de abril, y hasta se movió la clausura un día por la lluvia.",
+          "narration_en": "The Games lasted ten days, from April sixth to fifteenth, and the closing ceremony was even moved a day because of rain.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Piénsalo: hoy van miles de atletas a cada edición, pero todo empezó con un grupo de poco más de doscientos.",
+          "narration_en": "Think about it: today thousands of athletes go to every Games, but it all began with a group of just over two hundred.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y no fue casualidad que empezaran en Grecia, porque ahí nacieron los Juegos Olímpicos de la antigüedad, hace muchísimos siglos.",
+          "narration_en": "And it was no accident they started in Greece, because that's where the ancient Olympic Games were born, many centuries ago.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Desde entonces, los Juegos de verano se han hecho en muchas ciudades del mundo.",
+          "narration_en": "Since then, the Summer Games have been held in many cities around the world.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El campeón que ganaba plata",
+      "capitulo_en": "The champion who won silver",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+        "https://olympics.com/en/olympic-games/athens-1896/medal-design"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué recibía el campeón en aquellos primeros Juegos de mil ochocientos noventa y seis?",
+          "narration_en": "What did the champion receive at those first Games in eighteen ninety-six?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "No era una medalla de oro. El ganador se llevaba una medalla de plata.",
+          "narration_en": "It wasn't a gold medal. The winner took home a silver medal.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Además recibía una rama de olivo y un diploma, como en la Grecia antigua.",
+          "narration_en": "He also received an olive branch and a diploma, like in ancient Greece.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El segundo lugar ganaba una medalla de cobre, una rama de laurel y también un diploma.",
+          "narration_en": "Second place won a copper medal, a laurel branch and a diploma too.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Y el tercer lugar? En esos Juegos, el tercero no recibía ningún premio, ni medalla ni rama.",
+          "narration_en": "And third place? At those Games, third place got no prize at all, no medal and no branch.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Imagina subir al primer lugar del podio y que te cuelguen una medalla de plata. Hoy, eso sería el premio del segundo lugar.",
+          "narration_en": "Imagine standing on the top step and getting a silver medal. Today, that would be the prize for second place.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La rama de olivo era un recuerdo de los Juegos antiguos, donde los campeones recibían coronas de olivo.",
+          "narration_en": "The olive branch was a reminder of the ancient Games, where champions received olive wreaths.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así que, si hubieras ganado en Atenas, habrías presumido una medalla de plata y una rama de olivo.",
+          "narration_en": "So if you had won in Athens, you'd have shown off a silver medal and an olive branch.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las primeras mujeres olímpicas",
+      "capitulo_en": "The first women Olympians",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1900_Summer_Olympics",
+        "https://www.olympics.com/ioc/news/the-first-women-olympians",
+        "https://www.olympics.com/ioc/news/paris-1900-games-at-the-centre-of-the-world"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿En qué año compitieron mujeres por primera vez en los Juegos Olímpicos modernos? La respuesta te va a sorprender.",
+          "narration_en": "In what year did women first compete at the modern Olympic Games? The answer will surprise you.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en París, en mil novecientos, en los segundos Juegos modernos.",
+          "narration_en": "It was in Paris, in nineteen hundred, at the second modern Games.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "De casi mil atletas que compitieron en esos Juegos, solo veintidós eran mujeres. Eran muy pocas, pero hicieron historia.",
+          "narration_en": "Out of almost a thousand athletes at those Games, only twenty-two were women. There were very few, but they made history.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Compitieron en tenis, vela, croquet, equitación y golf. El croquet es un juego de pasto donde se golpean bolas con un mazo.",
+          "narration_en": "They competed in tennis, sailing, croquet, horse riding and golf. Croquet is a lawn game where you hit balls with a mallet.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y el once de julio de mil novecientos, la británica Charlotte Cooper ganó el torneo de tenis individual.",
+          "narration_en": "And on July eleventh, nineteen hundred, Britain's Charlotte Cooper won the singles tennis tournament.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así se convirtió en la primera mujer de la historia en ganar un título olímpico individual.",
+          "narration_en": "That made her the first woman in history to win an individual Olympic title.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Piénsalo así: de cada cuarenta y cinco atletas que había en París, solo una era mujer.",
+          "narration_en": "Think of it this way: out of every forty-five athletes in Paris, only one was a woman.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "45",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Esas veintidós deportistas abrieron la puerta para millones de niñas que hoy sueñan con ir a unos Juegos.",
+          "narration_en": "Those twenty-two athletes opened the door for millions of girls who dream of going to the Games today.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Juegos que duraron cinco meses",
+      "capitulo_en": "The Games that lasted five months",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1900_Summer_Olympics",
+        "https://www.olympics.com/ioc/news/paris-1900-games-at-the-centre-of-the-world"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Hoy los Juegos duran unas dos semanas. ¿Te imaginas unos Juegos que duraran casi medio año?",
+          "narration_en": "Today the Games last about two weeks. Can you imagine Games that lasted almost half a year?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Eso pasó en París, en mil novecientos, en los mismos Juegos donde compitieron las primeras mujeres.",
+          "narration_en": "That happened in Paris, in nineteen hundred, at the same Games where the first women competed.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los Juegos empezaron el catorce de mayo y terminaron hasta el veintiocho de octubre.",
+          "narration_en": "The Games started on May fourteenth and didn't end until October twenty-eighth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Eso es más de cinco meses de competencias, casi la mitad de un año entero.",
+          "narration_en": "That's more than five months of competition, almost half a whole year.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Por qué tanto tiempo? Porque se hicieron junto con la Exposición Universal, una feria enorme que se hizo en París ese año.",
+          "narration_en": "Why so long? Because they were held together with the World's Fair, a huge exhibition held in Paris that year.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Para que te des una idea, es como empezar los Juegos en primavera y terminarlos cuando ya caen las hojas del otoño.",
+          "narration_en": "To give you an idea, it's like starting the Games in spring and finishing them when the autumn leaves are falling.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy sería imposible: los Juegos se hacen en pocas semanas, con todas las pruebas una tras otra.",
+          "narration_en": "Today that would be impossible: the Games happen in a few weeks, with every event one after another.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las pruebas se fueron repartiendo entre los meses de la feria, una por aquí y otra por allá.",
+          "narration_en": "The events were spread out over the months of the fair, one here and another there.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Medallas por pintar y escribir",
+      "capitulo_en": "Medals for painting and writing",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Art_competitions_at_the_Summer_Olympics",
+        "https://olympics.com/en/news/look-to-the-past-when-olympic-medals-were-awarded-for-architecture-music-and-lit"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que hubo medallas olímpicas por pintar un cuadro o escribir un libro?",
+          "narration_en": "Did you know there were Olympic medals for painting a picture or writing a book?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Desde mil novecientos doce hasta mil novecientos cuarenta y ocho, los Juegos tuvieron concursos de arte.",
+          "narration_en": "From nineteen twelve to nineteen forty-eight, the Games had art competitions.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1912",
+              "1948"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Había cinco categorías: arquitectura, literatura, música, pintura y escultura. Cada una entregaba medallas, igual que el atletismo o la natación.",
+          "narration_en": "There were five categories: architecture, literature, music, painting and sculpture. Each one gave out medals, just like athletics or swimming.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las obras tenían que estar inspiradas en el deporte, y los ganadores recibían medallas como los atletas.",
+          "narration_en": "The works had to be inspired by sport, and the winners received medals just like the athletes.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Después, esos concursos se cambiaron por exposiciones de arte, donde las obras se muestran al público pero ya no ganan medallas.",
+          "narration_en": "Later, those contests were replaced by art exhibitions, where the works are shown to the public but no longer win medals.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagina ganar una medalla olímpica por pintar un partido de fútbol o por componer una canción sobre una carrera.",
+          "narration_en": "Imagine winning an Olympic medal for painting a soccer game or composing a song about a race.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y tú, ¿en qué categoría competirías: pintura, música, escultura o escribiendo una historia?",
+          "narration_en": "And you, which category would you compete in: painting, music, sculpture or writing a story?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así que durante casi cuarenta años, un pintor o un músico también podía ser campeón olímpico.",
+          "narration_en": "So for almost forty years, a painter or a musician could also be an Olympic champion.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El fundador que ganó con un poema",
+      "capitulo_en": "The founder who won with a poem",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Art_competitions_at_the_Summer_Olympics",
+        "https://olympics.com/en/news/look-to-the-past-when-olympic-medals-were-awarded-for-architecture-music-and-lit"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Y hablando de arte, ¿sabes quién ganó la medalla de oro de literatura en mil novecientos doce?",
+          "narration_en": "And speaking of art, do you know who won the literature gold medal in nineteen twelve?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue Pierre de Coubertin, el francés que fundó los Juegos Olímpicos modernos y soñó con ellos durante años.",
+          "narration_en": "It was Pierre de Coubertin, the Frenchman who founded the modern Olympic Games and dreamed of them for years.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Escribió un poema llamado «Oda al deporte», dedicado al deporte, como dice su nombre.",
+          "narration_en": "He wrote a poem called 'Ode to Sport', dedicated to sport, just as its name says.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero no lo firmó con su nombre: usó un nombre falso para que nadie supiera que era suyo.",
+          "narration_en": "But he didn't sign it with his own name: he used a pen name so nobody would know it was his.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El poema ganó la medalla de oro de literatura en los Juegos de Estocolmo, en Suecia, en mil novecientos doce.",
+          "narration_en": "The poem won the literature gold medal at the Stockholm Games, in Sweden, in nineteen twelve.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1912",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Nadie en el jurado sabía que el autor del poema era el mismísimo fundador de los Juegos.",
+          "narration_en": "Nobody on the jury knew the poem's author was the founder of the Games himself.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así que su poema compitió como cualquier otra obra, sin ayuda de su fama.",
+          "narration_en": "So his poem competed like any other entry, without help from his fame.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así, el creador de los Juegos también se llevó su propia medalla de oro.",
+          "narration_en": "So the creator of the Games also took home his own gold medal.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Jalar la cuerda era olímpico",
+      "capitulo_en": "Tug of war was Olympic",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+        "https://olympics.com/en/news/antwerp-1920-tug-of-war-and-a-72-year-old-medallist"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Alguna vez has jugado a jalar la cuerda? ¿Sabías que fue deporte olímpico?",
+          "narration_en": "Have you ever played tug of war? Did you know it was an Olympic sport?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Dos equipos jalaban una cuerda gruesa, cada uno hacia su lado, hasta arrastrar al otro.",
+          "narration_en": "Two teams pulled a thick rope, each toward its own side, until they dragged the other team over.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Estuvo en los Juegos de mil novecientos, mil novecientos cuatro, mil novecientos ocho, mil novecientos doce y mil novecientos veinte.",
+          "narration_en": "It was at the Games in nineteen hundred, nineteen oh four, nineteen oh eight, nineteen twelve and nineteen twenty.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1900",
+              "1908",
+              "1920"
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En total, jalar la cuerda fue deporte olímpico cinco veces, a lo largo de veinte años.",
+          "narration_en": "In all, tug of war was an Olympic sport five times, over twenty years.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La última vez fue en Amberes, Bélgica, en mil novecientos veinte. Después ya nunca volvió a los Juegos.",
+          "narration_en": "The last time was in Antwerp, Belgium, in nineteen twenty. After that, it never came back to the Games.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1920",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ganaba el equipo que lograba arrastrar al otro, con pura fuerza y mucho trabajo en equipo.",
+          "narration_en": "The team that managed to drag the other one won, with pure strength and lots of teamwork.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Imagina a algunos de los atletas más fuertes del mundo jalando una cuerda frente a todo un estadio.",
+          "narration_en": "Imagine some of the strongest athletes in the world pulling a rope in front of a whole stadium.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy se sigue jugando en todo el mundo, en escuelas, fiestas y torneos, aunque ya no en los Juegos.",
+          "narration_en": "Today it's still played all over the world, at schools, parties and tournaments, just not at the Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Más rápido, más alto, más fuerte y juntos",
+      "capitulo_en": "Faster, higher, stronger and together",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://olympics.com/ioc/news/-faster-higher-stronger-together-ioc-session-approves-historic-change-in-olympic-motto",
+        "https://www.olympedia.org/definitions/15"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Conoces el lema de los Juegos Olímpicos, la frase que resume lo que buscan todos los atletas?",
+          "narration_en": "Do you know the Olympic motto, the phrase that sums up what every athlete is aiming for?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En latín dice «Citius, Altius, Fortius», que quiere decir «más rápido, más alto, más fuerte».",
+          "narration_en": "In Latin it says 'Citius, Altius, Fortius', which means 'faster, higher, stronger'.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pierre de Coubertin lo tomó de un sacerdote y maestro francés, el padre Didon, que lo usaba con sus alumnos.",
+          "narration_en": "Pierre de Coubertin took it from a French priest and teacher, Father Didon, who used it with his students.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Se adoptó en mil ochocientos noventa y cuatro, el mismo año en que nació el movimiento olímpico moderno.",
+          "narration_en": "It was adopted in eighteen ninety-four, the same year the modern Olympic movement was born.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1894",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y en julio de dos mil veintiuno se le agregó una palabra nueva: «Communiter», que quiere decir «juntos».",
+          "narration_en": "And in July twenty twenty-one, a new word was added: 'Communiter', which means 'together'.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1894",
+              "2021"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cada palabra habla de mejorar: correr más rápido, saltar más alto y ser más fuerte.",
+          "narration_en": "Each word is about getting better: running faster, jumping higher and being stronger.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La palabra «juntos» se agregó para recordar que el deporte también es compartir y apoyarse unos a otros.",
+          "narration_en": "The word 'together' was added as a reminder that sport is also about sharing and supporting each other.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ahora el lema completo es: más rápido, más alto, más fuerte, juntos. ¡Cuatro palabras que valen oro!",
+          "narration_en": "Now the full motto is: faster, higher, stronger, together. Four words worth gold!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los primeros Juegos Paralímpicos",
+      "capitulo_en": "The first Paralympic Games",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.paralympic.org/feature/celebrating-60-years-rome-1960-first-paralympic-games",
+        "https://en.wikipedia.org/wiki/1960_Summer_Paralympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Para terminar, un dato muy especial: ¿dónde se hicieron los primeros Juegos Paralímpicos?",
+          "narration_en": "To finish, a very special fact: where were the first Paralympic Games held?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fueron en Roma, en Italia, en mil novecientos sesenta, hace más de sesenta años.",
+          "narration_en": "They were held in Rome, Italy, in nineteen sixty, more than sixty years ago.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1960",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Duraron poco más de una semana, del dieciocho al veinticinco de septiembre.",
+          "narration_en": "They lasted just over a week, from September eighteenth to twenty-fifth.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Participaron cuatrocientos atletas de veintitrés países, todos listos para demostrar de lo que eran capaces.",
+          "narration_en": "Four hundred athletes from twenty-three countries took part, all ready to show what they could do.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "400",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Compitieron en ocho deportes, entre ellos natación, tiro con arco y tenis de mesa.",
+          "narration_en": "They competed in eight sports, including swimming, archery and table tennis.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Fueron los primeros Juegos internacionales para atletas con discapacidad, con medallas y competencias de verdad.",
+          "narration_en": "They were the first international Games for athletes with disabilities, with real medals and real competition.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy los Juegos Paralímpicos reúnen a miles de atletas, y todo empezó con esos cuatrocientos en Roma.",
+          "narration_en": "Today the Paralympic Games bring together thousands of athletes, and it all started with those four hundred in Rome.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "400",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Desde entonces, los Juegos Paralímpicos se hacen cada cuatro años y cada vez son más grandes.",
+          "narration_en": "Since then, the Paralympic Games have been held every four years and keep getting bigger.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: medallas de plata para el campeón, poemas con oro, una cuerda olímpica y unos Juegos de cinco meses.",
+      "narration_en": "Now you've seen it: silver medals for the champion, poems that won gold, an Olympic rope and five-month-long Games.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Los Juegos Olímpicos modernos tienen más de cien años de historia, y cada edición deja nuevos datos curiosos para contar.",
+      "narration_en": "The modern Olympic Games have more than a hundred years of history, and every edition leaves new curious facts to tell.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y si quieres más, en Enty Sports subimos Shorts todos los días con datos curiosos de muchos deportes.",
+      "narration_en": "And if you want more, Enty Sports posts Shorts every day with curious facts from lots of sports.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Ahora dime: ¿cuál de estos nueve datos te sorprendió más? Escríbelo en los comentarios. Y si aprendiste algo, suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Now tell me: which of these nine facts surprised you the most? Write it in the comments. And if you learned something, subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

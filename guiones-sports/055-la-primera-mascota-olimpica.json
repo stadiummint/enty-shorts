@@ -1,0 +1,119 @@
+{
+  "slug": "la-primera-mascota-olimpica",
+  "deporte": "general",
+  "tema": "historia",
+  "title_es": "La primera mascota olímpica fue un perro salchicha 🐶",
+  "title_en": "The first Olympic mascot was a dachshund 🐶",
+  "miniatura": "La primera mascota olímpica",
+  "description_es": "Waldi, un perro salchicha, fue la primera mascota oficial de unos Juegos Olímpicos de verano, en Múnich 1972. Tenía la cabeza y la cola azul claro y el cuerpo de rayas de colores, y hasta el recorrido del maratón tenía su forma.",
+  "description_en": "Waldi, a dachshund, was the first official mascot of a Summer Olympics, at Munich 1972. He had a light blue head and tail and a striped, colorful body, and even the marathon route was shaped like him.",
+  "hashtags": [
+    "JuegosOlimpicos",
+    "Mascotas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://olympics.com/en/olympic-games/munich-1972/mascot",
+    "https://olympics.com/en/news/munich-1972-mascot",
+    "https://en.wikipedia.org/wiki/Waldi"
+  ],
+  "verificado": "2026-12-20: Waldi, perro salchicha, primera mascota oficial de unos Juegos de verano, Múnich 1972 (olympics.com y Wikipedia; Wikipedia anota una mascota no oficial en 1968, por eso se dice «oficial»); cabeza y cola azul claro y cuerpo a rayas de colores (olympics.com; Wikipedia: azul, amarillo, naranja y verde); recorrido del maratón con la forma de Waldi (olympics.com y Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes cuál fue la primera mascota oficial de los Juegos Olímpicos?",
+      "narration_en": "Do you know what the first official Olympic mascot was?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue Waldi, un perro salchicha, en los Juegos de Múnich de mil novecientos setenta y dos.",
+      "narration_en": "It was Waldi, a dachshund, at the Munich Games in nineteen seventy-two.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1972"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ALE"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Tenía la cabeza y la cola azul claro, y el cuerpo con rayas de colores.",
+      "narration_en": "He had a light blue head and tail, and a body with colorful stripes.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "parque",
+        "accion": "festejar",
+        "objeto": "perro"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Y algo muy curioso: el recorrido del maratón de esos Juegos tenía la forma de Waldi.",
+      "narration_en": "And here's something curious: the marathon route at those Games was shaped like Waldi.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "objeto": "perro"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Los corredores, sin saberlo, le dieron la vuelta a un perro salchicha gigante.",
+      "narration_en": "Without knowing it, the runners went all the way around a giant dachshund.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "parque",
+        "accion": "festejar",
+        "objeto": "perro",
+        "persona": true
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Después de Waldi llegaron muchas mascotas más, pero él fue la primera.",
+      "narration_en": "After Waldi came many more mascots, but he was the first.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "perro"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Qué animal elegirías tú como mascota olímpica? Cuéntame en los comentarios.",
+      "narration_en": "What animal would you choose as an Olympic mascot? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "parque",
+        "accion": "festejar",
+        "objeto": "perro",
+        "persona": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}

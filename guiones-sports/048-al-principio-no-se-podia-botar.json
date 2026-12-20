@@ -1,0 +1,124 @@
+{
+  "slug": "al-principio-no-se-podia-botar",
+  "deporte": "basquet",
+  "tema": "orígenes",
+  "title_es": "Al principio, en el básquet no se podía botar el balón 🏀",
+  "title_en": "At first, you couldn't dribble in basketball 🏀",
+  "miniatura": "Prohibido botar",
+  "description_es": "Las primeras reglas de James Naismith decían que un jugador no podía correr con el balón: tenía que lanzarlo desde donde lo atrapaba. El bote se permitió hasta 1901, y al principio solo una vez.",
+  "description_en": "James Naismith's first rules said a player couldn't run with the ball: he had to throw it from where he caught it. Dribbling was allowed only in 1901, and at first just once.",
+  "hashtags": [
+    "Basquet",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Rules_of_basketball",
+    "https://www.history.com/news/how-a-canadian-invented-basketball",
+    "https://www.mentalfloss.com/sports/baseball/9-things-you-need-know-about-origins-basketball",
+    "https://nfhs.org/stories/the-original-rules-of-basketball-how-little-they-have-changed"
+  ],
+  "verificado": "2026-12-20: regla original «un jugador no puede correr con el balón», se lanza desde donde se atrapa (Wikipedia, History.com, Mental Floss); bote permitido en 1901 (Wikipedia, History.com; Mental Floss: cuatro años después de 1897), al principio una vez por posesión (Wikipedia, Mental Floss); correr sin botar hoy se llama caminar (NFHS).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas jugar básquet sin poder botar el balón?",
+      "narration_en": "Can you imagine playing basketball without being allowed to dribble?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Así era al principio: las primeras reglas decían que nadie podía correr con el balón.",
+      "narration_en": "That's how it was at first: the very first rules said nobody could run with the ball.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Quien lo atrapaba tenía que lanzarlo desde ahí, así que solo avanzaba con pases.",
+      "narration_en": "Whoever caught it had to throw it from right there, so it only moved with passes.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "El bote se permitió hasta mil novecientos uno, y al principio solo se podía botar una vez.",
+      "narration_en": "Dribbling was only allowed in nineteen oh one, and at first you could bounce it just once.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1891",
+          "1901"
+        ]
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1901",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con los años, los jugadores ya pudieron botar muchas veces y correr por toda la cancha.",
+      "narration_en": "Over the years, players were allowed to dribble many times and run all over the court.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Pero la regla vieja sigue: si corres sin botar el balón, se llama caminar.",
+      "narration_en": "But the old rule lives on: if you run without dribbling, it's called traveling.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "silbato"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Podrías jugar un partido entero solo con pases? Cuéntame en los comentarios.",
+      "narration_en": "Could you play a whole game with only passes? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

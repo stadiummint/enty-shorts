@@ -1,0 +1,1963 @@
+{
+  "slug": "contamos-del-10-al-20",
+  "tema": "contar del 10 al 20",
+  "title_es": "Aprende a contar del 10 al 20 con Enty ⭐ | Once, doce, trece y más | Video educativo para niños",
+  "miniatura": "¡Contamos del 10 al 20!",
+  "description_es": "Aprende a contar del 10 al 20 con Enty y sus amigos: el once, el doce, el secreto del diez escondido en el trece, catorce y quince, y los «dieci» hasta el veinte. Tus hijos cuentan con los dedos, saltan, aplauden, escuchan un cuento sobre contar estrellas y resuelven adivinanzas. Ideal para niños de 3 a 6 años.",
+  "tags": [
+    "contar del 10 al 20",
+    "números del 10 al 20",
+    "aprender a contar",
+    "números para niños",
+    "once doce trece",
+    "video educativo preescolar"
+  ],
+  "hashtags": [
+    "#NúmerosParaNiños",
+    "#AprendeConEnty",
+    "#VideosEducativos"
+  ],
+  "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a contar números más grandes. ¡Del diez hasta el veinte!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Del 10 al 20!",
+        "items": [
+          "estrella:amarillo",
+          "globo:rojo",
+          "manzana",
+          "pez:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Sabes contar hasta diez? ¡Seguro que sí! Hoy vamos a seguir contando, más y más, hasta llegar al veinte.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Más números!",
+        "items": [
+          "estrella:amarillo",
+          "estrella:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Prepara tus deditos y tu voz. Vamos a contar, a aplaudir, a saltar y a escuchar un cuento. ¿Listo? ¡Vamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A contar!",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "Primero, calentamos. Cuenta conmigo con tus deditos: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez!",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana",
+        "n": 10
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "capitulo": "Calentamos hasta el 10",
+      "sonido": "pop",
+      "pausa": 1.0
+    },
+    {
+      "texto": "¡Diez! Diez manzanas. Y mira tus manos: tienes diez deditos. ¡Levántalos todos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "10",
+        "color": "rojo",
+        "item": "manzana",
+        "sub": "Diez"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "El diez es muy importante. Tiene un uno y un cero. Dilo conmigo: ¡diez!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "10",
+        "color": "azul",
+        "item": "estrella",
+        "sub": "Diez"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "Ahora, ¿qué número viene después del diez? Piensa, piensa… ¡Vamos a descubrirlo juntos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué sigue?",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.0
+    },
+    {
+      "texto": "Aquí tenemos diez peces. Ahora llega un pez más nadando. ¡Splash! Diez y uno más…",
+      "visual": {
+        "tipo": "contar",
+        "item": "pez:azul",
+        "n": 11
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "El once y el doce",
+      "sonido": "gota"
+    },
+    {
+      "texto": "¡Once! Diez y uno son once. Dilo conmigo: ¡on-ce! ¡Once!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "11",
+        "color": "azul",
+        "item": "pez",
+        "sub": "Once"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Vamos a contar los once peces con tu dedito: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, ¡once!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pez:azul",
+        "n": 11
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "Y ahora llega otro pez más. ¡Splash! Once y uno más…",
+      "visual": {
+        "tipo": "contar",
+        "item": "pez:azul",
+        "n": 12
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "gota"
+    },
+    {
+      "texto": "¡Doce! Once y uno son doce. Dilo conmigo: ¡do-ce! ¡Doce!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "12",
+        "color": "morado",
+        "item": "pez",
+        "sub": "Doce"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Doce es una docena. En la tienda, a veces los huevos vienen de doce en doce. ¡Una docena!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Una docena!",
+        "items": [
+          "pollito",
+          "pollito"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Repite conmigo: diez, once, doce. ¡Otra vez! Diez, once, doce. ¡Muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 · 11 · 12",
+        "items": [
+          "pez:azul",
+          "pez:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Del trece al veinte hay un secreto. Casi todos empiezan con un diez escondido. ¡Vamos a encontrarlo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Un secreto!",
+        "items": [
+          "estrella:amarillo",
+          "regalo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Del trece al quince",
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Diez y tres son… ¡trece! Dilo conmigo: ¡tre-ce! ¡Trece!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "13",
+        "color": "verde",
+        "item": "rana",
+        "sub": "Trece"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Trece ranitas saltan en el estanque. ¡Croac, croac! Trece, trece, trece.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "13",
+        "color": "verde",
+        "item": "rana",
+        "sub": "Trece ranas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Diez y cuatro son… ¡catorce! Dilo conmigo: ¡ca-tor-ce! ¡Catorce!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "14",
+        "color": "naranja",
+        "item": "naranja",
+        "sub": "Catorce"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Catorce naranjas jugosas para hacer un jugo rico. ¡Catorce!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "14",
+        "color": "naranja",
+        "item": "naranja",
+        "sub": "Catorce naranjas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Diez y cinco son… ¡quince! Dilo conmigo: ¡quin-ce! ¡Quince!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "15",
+        "color": "rosa",
+        "item": "mariposa",
+        "sub": "Quince"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Quince mariposas vuelan sobre los girasoles. ¡Qué bonitas! Quince.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "15",
+        "color": "rosa",
+        "item": "mariposa",
+        "sub": "Quince mariposas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Repite conmigo: trece, catorce, quince. ¡Otra vez, más fuerte! Trece, catorce, quince. ¡Excelente!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "13 · 14 · 15",
+        "items": [
+          "rana",
+          "naranja",
+          "mariposa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora los números que suenan a diez. Escucha bien: dieci-seis, dieci-siete, dieci-ocho, dieci-nueve. ¿Oyes el diez?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Dieci…!",
+        "items": [
+          "estrella:amarillo",
+          "estrella:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Del dieciséis al diecinueve",
+      "sonido": "brillo",
+      "pausa": 1.0
+    },
+    {
+      "texto": "Diez y seis… ¡dieciséis! Dilo conmigo: ¡die-ci-séis! ¡Dieciséis!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "16",
+        "color": "amarillo",
+        "item": "abeja",
+        "sub": "Dieciséis"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Dieciséis abejitas hacen bzz, bzz alrededor de las flores. ¡Dieciséis!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "16",
+        "color": "amarillo",
+        "item": "abeja",
+        "sub": "Dieciséis abejas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Diez y siete… ¡diecisiete! Dilo conmigo: ¡die-ci-sie-te! ¡Diecisiete!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "17",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "Diecisiete"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Diecisiete fresas rojas en la canasta. ¡Qué rico huelen! Diecisiete.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "17",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "Diecisiete fresas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Diez y ocho… ¡dieciocho! Dilo conmigo: ¡die-ci-o-cho! ¡Dieciocho!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "18",
+        "color": "celeste",
+        "item": "globo",
+        "sub": "Dieciocho"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Dieciocho globos para una fiesta muy grande. ¡Dieciocho!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "18",
+        "color": "celeste",
+        "item": "globo",
+        "sub": "Dieciocho globos"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Diez y nueve… ¡diecinueve! Dilo conmigo: ¡die-ci-nue-ve! ¡Diecinueve!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "19",
+        "color": "morado",
+        "item": "uva",
+        "sub": "Diecinueve"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Diecinueve uvas moradas, redonditas y dulces. ¡Diecinueve!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "19",
+        "color": "morado",
+        "item": "uva",
+        "sub": "Diecinueve uvas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Y después del diecinueve viene un número muy especial. Es dos veces diez. ¿Sabes cuál es?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cuál sigue?",
+        "items": [
+          "estrella:amarillo",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "¡El veinte!",
+      "sonido": "tambor",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Veinte! Dilo conmigo: ¡vein-te! ¡Veinte! Diez y diez son veinte.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "20",
+        "color": "turquesa",
+        "item": "estrella",
+        "sub": "Veinte"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Sabes dónde tienes veinte? Diez deditos en las manos y diez deditos en los pies. ¡Veinte deditos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡20 deditos!",
+        "items": [
+          "corazon:rosa",
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "Mueve los diez deditos de tus manos. ¡Muy bien! Ahora mueve los diez deditos de tus pies. ¡Qué cosquillas!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Muévelos!",
+        "items": [
+          "mariposa",
+          "mariposa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.0
+    },
+    {
+      "texto": "Diez más diez, veinte. Veinte es un número grande. ¡Ya sabes contar hasta veinte!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Veinte!",
+        "items": [
+          "estrella:amarillo",
+          "corazon:rojo",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Ahora contamos todo seguido, del diez al veinte. Usa tu voz más bonita. ¿Listo?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Del 10 al 20!",
+        "items": [
+          "globo:rojo",
+          "globo:azul",
+          "globo:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Contamos todo seguido",
+      "pausa": 1.0
+    },
+    {
+      "texto": "Diez, once, doce, trece, catorce, quince… ¡sigue conmigo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 al 15",
+        "items": [
+          "pez:azul",
+          "rana",
+          "naranja",
+          "mariposa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 0.8
+    },
+    {
+      "texto": "…dieciséis, diecisiete, dieciocho, diecinueve, ¡veinte! ¡Lo hiciste increíble!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "16 al 20",
+        "items": [
+          "abeja",
+          "fresa",
+          "globo:celeste",
+          "uva",
+          "estrella:turquesa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.0
+    },
+    {
+      "texto": "Ahora más despacito, como Tito el caracol. Diez… once… doce… trece… catorce… quince…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Despacito…",
+        "items": [
+          "caracol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "…dieciséis… diecisiete… dieciocho… diecinueve… veinte. ¡Muy bien, despacito también se llega!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "…hasta 20",
+        "items": [
+          "caracol",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "Ahora un juego de vecinos. Cada número tiene un vecino antes y un vecino después. ¡Vamos a encontrarlos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Antes o después?",
+        "items": [
+          "casa",
+          "casa",
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Antes y después",
+      "sonido": "pop",
+      "pausa": 1.0
+    },
+    {
+      "texto": "Mira: el doce vive en medio. Antes del doce está el once, y después del doce está el trece.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pez:azul",
+          "pez:morado",
+          "rana"
+        ],
+        "etiquetas": [
+          "11",
+          "12",
+          "13"
+        ],
+        "texto": "Vecinos"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Dime tú: ¿qué número viene después del catorce? Piensa en las naranjas… catorce, y luego…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "14 y…",
+        "items": [
+          "naranja",
+          "mariposa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Quince! Después del catorce viene el quince. Catorce, quince. ¡Qué bien lo pensaste!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "15",
+        "color": "rosa",
+        "item": "mariposa",
+        "sub": "Quince"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Ahora, ¿qué número viene antes del dieciocho? Cuenta para atrás, despacito… dieciocho, y antes…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "… y 18",
+        "items": [
+          "fresa",
+          "globo:celeste"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Diecisiete! Antes del dieciocho está el diecisiete. Diecisiete, dieciocho. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "17",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "Diecisiete"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Y quién vive justo antes del veinte? Es el último de los «dieci». Dilo tú…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "… y 20",
+        "items": [
+          "uva",
+          "estrella:turquesa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Diecinueve! Diecinueve y luego veinte. ¡Ya conoces a todos los vecinos del diez al veinte!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "19",
+        "color": "morado",
+        "item": "uva",
+        "sub": "Diecinueve"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "¿Sabías que en tu casa hay muchos números? Vamos a buscarlos juntos. ¡Mira a tu alrededor!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "En tu casa",
+        "items": [
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Números en tu casa"
+    },
+    {
+      "texto": "En la cocina puede haber doce huevos, una docena. Y en el frutero, a lo mejor, quince uvas. ¡Cuenta con mamá o papá!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "En la cocina",
+        "items": [
+          "pollito",
+          "uva",
+          "platano"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "En tu cuarto, ¿cuántos juguetes tienes? Pon tus pelotas, tus carritos y tus muñecos en fila y cuéntalos hasta veinte.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "En tu cuarto",
+        "items": [
+          "pelota:rojo",
+          "carro",
+          "libro"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Y en la escalera, ¿cuántos escalones hay? Súbelos contando: uno, dos, tres… ¡a lo mejor llegas al veinte!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Escalones!",
+        "items": [
+          "casa",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.0
+    },
+    {
+      "texto": "Ahora, un cuento. Se llama: las estrellas de Kiki. Era de noche en la colina y el cielo estaba lleno de estrellas.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.7,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.45,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.6,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.8,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "enty"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Cuento: las estrellas de Kiki",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "—¡Voy a contar todas las estrellas! —dijo Kiki—. Unodostrescuatrocincoseisiete… ¡ay, me perdí!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.65,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.45,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.8,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "kiki"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "zum",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Kiki contaba tan rápido que se le revolvían los números. Lo intentó otra vez, y otra vez. ¡Y se perdía!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.5,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.7,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Tito llegó despacito. —Kiki, si cuentas despacio y con amigos, es más fácil. Cada uno cuenta un poquito.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.2,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.7,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "tito"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Lumi encendió su pancita y señaló: —Yo cuento hasta diez. Uno, dos, tres… ¡diez!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.15,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.45,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.8,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.6,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.3,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "lumi"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Nubi siguió: —¡Once, doce, trece, catorce, quince! Y Enty dijo: —¡Dieciséis, diecisiete, dieciocho, diecinueve!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.82,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.35,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.65,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "nubi"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "Y Kiki, feliz, gritó la última: —¡Veinte! ¡Contamos veinte estrellas juntos! Y todos se rieron. Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.6,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.75,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "kiki"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "campanita",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Qué bonito cuento! Kiki aprendió que contando despacito y con amigos, se llega hasta veinte.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Juntos!",
+        "items": [
+          "estrella:amarillo",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Hora de moverse! Ponte de pie, amiguito. Vamos a contar con todo el cuerpo. ¡Arriba!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "estrella:amarillo",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Vamos a dar diez saltos. Salta conmigo: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡10 saltos!",
+        "items": [
+          "conejo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Ahora no paramos! Sigue saltando: once, doce, trece, catorce, quince. ¡Uf, qué rápido!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Sigue!",
+        "items": [
+          "conejo",
+          "rana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Y los últimos: dieciséis, diecisiete, dieciocho, diecinueve, ¡veinte! ¡Veinte saltos, campeón!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡20 saltos!",
+        "items": [
+          "conejo",
+          "rana",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora aplaudimos del diez al veinte. ¡Plas! Diez. ¡Plas! Once. ¡Plas! Doce. ¡Plas! Trece. ¡Plas! Catorce. ¡Plas! Quince.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Aplaude!",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 1.0
+    },
+    {
+      "texto": "¡Plas! Dieciséis. ¡Plas! Diecisiete. ¡Plas! Dieciocho. ¡Plas! Diecinueve. ¡Plas! ¡Veinte! ¡Qué ritmo tienes!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Plas, plas!",
+        "items": [
+          "corazon:rojo",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora respira profundo. Inhala, uno, dos, tres. Exhala despacito… Muy bien. Ya estamos tranquilos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Vamos a repasar los números nuevos. Yo te muestro el número y tú lo dices. ¿Me ayudas?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Repaso!",
+        "items": [
+          "pez:azul",
+          "rana",
+          "abeja",
+          "globo:celeste"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      },
+      "capitulo": "Repaso",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Qué número es este? Dilo fuerte…",
+      "visual": {
+        "tipo": "grande",
+        "texto": "11",
+        "color": "azul",
+        "item": "pez",
+        "sub": "Diez y uno"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Once! Diez y uno, once. Como los once peces azules que nadaban en el estanque. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "11",
+        "color": "azul",
+        "item": "pez",
+        "sub": "Once"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Y este número? Piensa en el secreto del diez…",
+      "visual": {
+        "tipo": "grande",
+        "texto": "13",
+        "color": "verde",
+        "item": "rana",
+        "sub": "Diez y tres"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Trece! Diez y tres, trece. Como las trece ranitas que hacían croac, croac. ¡Lo sabes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "13",
+        "color": "verde",
+        "item": "rana",
+        "sub": "Trece"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Y este? Tiene un uno y un cinco…",
+      "visual": {
+        "tipo": "grande",
+        "texto": "15",
+        "color": "rosa",
+        "item": "mariposa",
+        "sub": "Diez y cinco"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Quince! Diez y cinco, quince. Como las quince mariposas sobre los girasoles. ¡Eres un genio!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "15",
+        "color": "rosa",
+        "item": "mariposa",
+        "sub": "Quince"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Este suena a diez y a ocho. ¿Cuál es?",
+      "visual": {
+        "tipo": "grande",
+        "texto": "18",
+        "color": "celeste",
+        "item": "globo",
+        "sub": "Diez y ocho"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Dieciocho! Dieci-ocho. Como los dieciocho globos de la fiesta. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "18",
+        "color": "celeste",
+        "item": "globo",
+        "sub": "Dieciocho"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Y el último, el más grande de hoy. Diez y diez…",
+      "visual": {
+        "tipo": "grande",
+        "texto": "20",
+        "color": "turquesa",
+        "item": "estrella",
+        "sub": "Diez y diez"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Veinte! ¡Como tus veinte deditos! ¡Lo hiciste perfecto!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "20",
+        "color": "turquesa",
+        "item": "estrella",
+        "sub": "Veinte"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¡Ahora, adivinanzas! ¿Qué número viene después del diez? ¿Nueve, once o veinte? Piensa…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 y… ¿?",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "tambor",
+      "pausa": 3
+    },
+    {
+      "texto": "¡Once! Después del diez viene el once. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "11",
+        "color": "verde",
+        "item": "rana",
+        "sub": "¡Once!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Otra. Cuenta las manzanas con tu dedito. ¿Cuántas hay? Cuenta despacito…",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana",
+        "n": 12
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Doce manzanas! Una docena, como los huevos en la tienda. ¡Contaste muy bien, con tu dedito y con calma!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "12",
+        "color": "rojo",
+        "item": "manzana",
+        "sub": "Doce"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Escucha bien. Diez y cuatro… ¿cuántos son? ¿Catorce o diecisiete?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 + 4 = ?",
+        "items": [
+          "naranja",
+          "fresa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Catorce! Diez y cuatro son catorce. ¡Adivinaste!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "14",
+        "color": "naranja",
+        "item": "naranja",
+        "sub": "Catorce"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Última adivinanza. ¿Cuántos deditos tienes entre manos y pies? Cuéntalos todos…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cuántos deditos?",
+        "items": [
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Veinte deditos! Diez en las manos y diez en los pies. ¡Ganaste todas las adivinanzas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "20",
+        "color": "rosa",
+        "item": "corazon",
+        "sub": "¡Veinte!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "¡Una de regalo! ¿Qué animalito acompañaba al número dieciséis? ¿La abeja, la rana o el pez?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "abeja",
+          "rana",
+          "pez:azul"
+        ],
+        "respuesta": "abeja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La abeja! Dieciséis abejitas haciendo bzz, bzz. ¡Qué buena memoria tienes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "16",
+        "color": "amarillo",
+        "item": "abeja",
+        "sub": "Dieciséis"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¡Qué día tan divertido! Hoy contamos del diez al veinte: once, doce, trece… ¡hasta veinte!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "estrella:amarillo",
+            "x": 0.7,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita",
+      "pausa": 1.0,
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Hoy en tu casa, cuenta veinte cosas con tu familia: veinte pasos, veinte juguetes o veinte besitos.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "corazon:rojo",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Y recuerda lo que aprendió Kiki: contando despacito y con amigos, se llega muy lejos.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Mamá, papá: si les gustó contar con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "corazon:rojo",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      },
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¡Adiós, amiguitos! Nos vemos pronto para seguir aprendiendo. ¡Diez, veinte, mil besos!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.35,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.67,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.3,
+            "lugar": "aire"
+          },
+          {
+            "item": "corazon:rojo",
+            "x": 0.7,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer"
+      }
+    }
+  ]
+}
