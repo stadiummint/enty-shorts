@@ -94,8 +94,8 @@
         "objeto": "medalla"
       },
       "dibujo": {
-        "lugar": "golf",
-        "accion": "festejar"
+        "lugar": "objeto",
+        "objeto": "cinturon"
       },
       "sonido": "punto"
     },
