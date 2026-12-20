@@ -1,0 +1,133 @@
+{
+  "slug": "el-voleibol-de-playa-llego-a-los-olimpicos",
+  "deporte": "voleibol",
+  "tema": "historia",
+  "title_es": "El voleibol de playa llegó a los Juegos Olímpicos en 1996 🏐",
+  "title_en": "Beach volleyball reached the Olympics in 1996 🏐",
+  "miniatura": "De la playa a los Olímpicos",
+  "description_es": "El voleibol nació en 1895 y con los años se empezó a jugar en la arena. El primer partido de dos contra dos se jugó en Santa Mónica, California, y el voleibol de playa tuvo su primera competencia olímpica en Atlanta 1996.",
+  "description_en": "Volleyball was born in 1895 and over the years people began playing it on sand. The first two-on-two game was played in Santa Monica, California, and beach volleyball had its first Olympic competition at Atlanta 1996.",
+  "hashtags": [
+    "Voleibol",
+    "VoleibolDePlaya",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.fivb.com/beach-volleyball/the-game/history/",
+    "https://www.olympics.com/ioc/news/net-gains-the-evolution-of-beach-volleyball"
+  ],
+  "verificado": "2026-12-20: voleibol de 1895 (IOC); primer partido de dos contra dos en Santa Mónica, California (FIVB e IOC; ninguna da el año, por eso no se dice); primera competencia olímpica en Atlanta 1996 (FIVB e IOC). El origen exacto del voleibol de playa no está claro (FIVB menciona Waikiki), por eso no se dice dónde nació.",
+  "scenes": [
+    {
+      "narration_es": "¿Desde cuándo el voleibol de playa se juega en los Juegos Olímpicos?",
+      "narration_en": "Since when has beach volleyball been played at the Olympics?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El voleibol nació en mil ochocientos noventa y cinco, y con los años también se empezó a jugar en la arena.",
+      "narration_en": "Volleyball was born in eighteen ninety-five, and over the years people started playing it on sand too.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1895"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1895",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "El primer partido de dos contra dos se jugó en una playa de Santa Mónica, en California.",
+      "narration_en": "The first two-on-two game was played on a beach in Santa Monica, California.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "A",
+            "valor": 2
+          },
+          {
+            "etiqueta": "B",
+            "valor": 2
+          }
+        ]
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "USA"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Por muchos años fue un juego de playa, con los pies en la arena.",
+      "narration_en": "For many years it was a beach game, with your feet in the sand.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Hasta que en mil novecientos noventa y seis tuvo su primera competencia olímpica, en Atlanta.",
+      "narration_en": "Until nineteen ninety-six, when it had its first Olympic competition, in Atlanta.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1895",
+          "1996"
+        ]
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1996",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ahí compitieron equipos de hombres y de mujeres.",
+      "narration_en": "Men's and women's teams competed there.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Prefieres el voleibol en gimnasio o en la playa? Cuéntame en los comentarios.",
+      "narration_en": "Do you prefer volleyball indoors or on the beach? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

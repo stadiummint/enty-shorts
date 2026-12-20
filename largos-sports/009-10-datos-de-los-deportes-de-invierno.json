@@ -1,0 +1,972 @@
+{
+  "slug": "10-datos-de-los-deportes-de-invierno",
+  "title_es": "10 datos de los deportes de invierno que te van a sorprender ⛸️",
+  "title_en": "10 winter sports facts that will surprise you ⛸️",
+  "miniatura": "Secretos del hielo y la nieve",
+  "description_es": "¿Sabías que el patinaje y el hockey estuvieron primero en los Juegos de verano, que casi todas las piedras de curling olímpicas salen de una isla sin gente y que las mujeres esperaron 90 años para saltar en esquí en los Juegos? Diez datos verificados de los deportes de invierno.",
+  "description_en": "Did you know figure skating and hockey were first played at the Summer Games, that Olympic curling stones come from an uninhabited island, and that women waited 90 years to ski jump at the Games? Ten verified winter sports facts.",
+  "tags": [
+    "datos curiosos deportes de invierno",
+    "juegos olimpicos de invierno",
+    "datos curiosos del deporte",
+    "winter sports facts",
+    "enty sports"
+  ],
+  "hashtags": [
+    "DeportesDeInvierno",
+    "JuegosOlimpicos",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-20: cada dato con 2+ fuentes. Chamonix 1924, del 25 de enero al 5 de febrero, organizado como semana de deportes de invierno y nombrado olímpico después (Wikipedia, olympics.com). Patinaje artístico en Londres 1908, en octubre, en el Prince's Skating Club (olympics.com, Wikipedia). Hockey en Amberes 1920, en abril, siete por lado, oro de Canadá (Wikipedia, olympics.com). Salto Salchow: Ulrich Salchow, sueco, diez veces campeón del mundo, lo creó en 1909 (Wikipedia, ISU). Piedras de curling de granito de Ailsa Craig, isla sin habitantes, Kays las únicas aprobadas para los Juegos (Wikipedia, World Curling). Bobsleigh: Saint-Moritz, primer club en 1897, nombre por mecerse adelante y atrás, debut olímpico en 1924 (Wikipedia, olympics.com; el año de origen difiere, por eso no se dice). Luge olímpico desde Innsbruck 1964 con tres pruebas (olympics.com, Wikipedia). Snowboard olímpico desde Nagano 1998 con cuatro pruebas (Wikipedia, History.com). Salto de esquí femenino olímpico desde Sochi 2014; los hombres saltaban desde los primeros Juegos de Invierno (NPR, SI). Jamaica debutó en Calgary 1988 solo en bobsleigh, con trineo de dos y de cuatro (Wikipedia, olympics.com).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que el patinaje sobre hielo fue olímpico antes de que existieran los Juegos de Invierno?",
+      "narration_en": "Did you know figure skating was an Olympic sport before the Winter Games even existed?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te cuento diez datos de los deportes de invierno, del hielo a la nieve, y todos están verificados.",
+      "narration_en": "Today I'll tell you ten winter sports facts, from the ice to the snow, and all of them are verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "medalla",
+        "contar": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Abrígate bien, porque vamos a viajar por pistas de hielo, montañas nevadas y una isla muy especial.",
+      "narration_en": "Bundle up, because we're traveling across ice rinks, snowy mountains and a very special island.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Hay una isla sin gente, un salto con nombre de persona y un equipo que llegó de un país sin nieve.",
+      "narration_en": "There's an island with no people, a jump named after a person and a team from a country with no snow.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Al final te pregunto cuál te gustó más, así que pon mucha atención.",
+      "narration_en": "At the end I'll ask which one you liked most, so pay close attention.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "punto"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Los primeros Juegos de Invierno",
+      "capitulo_en": "The first Winter Games",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1924_Winter_Olympics",
+        "https://olympics.com/en/olympic-games/chamonix-1924"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Dónde y cuándo fueron los primeros Juegos Olímpicos de Invierno, con patines, esquís y trineos?",
+          "narration_en": "Where and when were the first Olympic Winter Games, with skates, skis and sleds?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fueron en Chamonix, un pueblo de montaña en Francia, en mil novecientos veinticuatro.",
+          "narration_en": "They were held in Chamonix, a mountain town in France, in nineteen twenty-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1924",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Duraron del veinticinco de enero al cinco de febrero, en pleno invierno.",
+          "narration_en": "They ran from January twenty-fifth to February fifth, in the middle of winter.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Lo curioso es que no se llamaban Juegos Olímpicos: eran una «semana de deportes de invierno».",
+          "narration_en": "The funny thing is, they weren't called the Olympic Games: they were a 'winter sports week'.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hasta mil novecientos veintiséis los nombraron oficialmente los primeros Juegos Olímpicos de Invierno.",
+          "narration_en": "Only in nineteen twenty-six were they officially named the first Olympic Winter Games.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1924",
+              "1926"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagínate: unos Juegos que al principio ni siquiera sabían que eran olímpicos.",
+          "narration_en": "Imagine that: Games that at first didn't even know they were Olympic.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Desde entonces, los Juegos de Invierno se hacen cada cuatro años, con frío, nieve y mucho hielo.",
+          "narration_en": "Since then, the Winter Games have been held every four years, with cold, snow and lots of ice.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hubo patinaje de velocidad, hockey, salto en esquí y otras pruebas sobre hielo y nieve.",
+          "narration_en": "There was speed skating, hockey, ski jumping and other events on ice and snow.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Patinaje en los Juegos de verano",
+      "capitulo_en": "Skating at the Summer Games",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://olympics.com/ioc/news/figure-skating-and-ice-hockey-make-their-olympic-debut-at-the-summer-games",
+        "https://en.wikipedia.org/wiki/Figure_skating_at_the_1908_Summer_Olympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas ver patinaje sobre hielo en unos Juegos Olímpicos de verano, con calor y sol?",
+          "narration_en": "Can you imagine watching figure skating at a Summer Olympics, with heat and sunshine?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pasó en Londres, en mil novecientos ocho, dieciséis años antes de los primeros Juegos de Invierno.",
+          "narration_en": "It happened in London, in nineteen oh eight, sixteen years before the first Winter Games.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El patinaje artístico fue el primer deporte de invierno en llegar a los Juegos.",
+          "narration_en": "Figure skating was the first winter sport to make it to the Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las pruebas se hicieron en una pista techada de Londres, el Prince's Skating Club.",
+          "narration_en": "The events were held at an indoor rink in London, the Prince's Skating Club.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y no fue en verano: se patinó a finales de octubre, meses después de que empezaran esos Juegos.",
+          "narration_en": "And it wasn't in summer: the skating took place in late October, months after those Games began.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1908",
+              "1924"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Mientras otros atletas habían competido al aire libre, los patinadores esperaron hasta el otoño para salir a la pista.",
+          "narration_en": "While other athletes had competed outdoors, the skaters waited until autumn to take to the rink.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Por eso, cuando nacieron los Juegos de Invierno, el patinaje ya tenía experiencia olímpica.",
+          "narration_en": "That's why, when the Winter Games were born, figure skating already had Olympic experience.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así que el patinaje fue olímpico antes de que existieran los Juegos de Invierno.",
+          "narration_en": "So figure skating was Olympic before the Winter Games even existed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El hockey olímpico empezó en abril",
+      "capitulo_en": "Olympic hockey started in April",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Ice_hockey_at_the_1920_Summer_Olympics",
+        "https://olympics.com/ioc/news/figure-skating-and-ice-hockey-make-their-olympic-debut-at-the-summer-games"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y el hockey sobre hielo? ¿Cuándo y dónde jugó su primer torneo olímpico?",
+          "narration_en": "And ice hockey? When and where did it play its first Olympic tournament?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "También en unos Juegos de verano: en Amberes, Bélgica, en mil novecientos veinte.",
+          "narration_en": "Also at a Summer Games: in Antwerp, Belgium, in nineteen twenty.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1920",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pero no se jugó en verano. Como era difícil tener hielo con calor, el hockey se jugó en abril.",
+          "narration_en": "But it wasn't played in summer. Since it was hard to keep ice in the heat, hockey was played in April.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cada equipo tenía siete jugadores en el hielo, uno más que hoy.",
+          "narration_en": "Each team had seven players on the ice, one more than today.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1920",
+                "valor": 7
+              },
+              {
+                "etiqueta": "HOY",
+                "valor": 6
+              }
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El oro se lo llevó Canadá, con un equipo llamado los Halcones de Winnipeg.",
+          "narration_en": "Canada took the gold, with a team called the Winnipeg Falcons.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los partidos se jugaron entre el veintitrés y el veintinueve de abril.",
+          "narration_en": "The games were played between April twenty-third and twenty-ninth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Imagínate: partidos de hockey sobre hielo mientras afuera ya se sentía la primavera.",
+          "narration_en": "Picture it: ice hockey games while outside you could already feel the spring.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Desde mil novecientos veinticuatro, el hockey se juega en los Juegos de Invierno.",
+          "narration_en": "Since nineteen twenty-four, hockey has been played at the Winter Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El salto que lleva un nombre",
+      "capitulo_en": "The jump that has a name",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Ulrich_Salchow",
+        "https://www.isu-skating.com/figure-skating/news/figure-skating-jumps-explained/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que uno de los saltos del patinaje se llama como una persona?",
+          "narration_en": "Did you know one of figure skating's jumps is named after a person?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llama Salchow, por el patinador sueco Ulrich Salchow, uno de los grandes campeones de su época.",
+          "narration_en": "It's called the Salchow, after Swedish skater Ulrich Salchow, one of the great champions of his time.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Él lo hizo por primera vez en una competencia en mil novecientos nueve.",
+          "narration_en": "He first did it in a competition in nineteen oh nine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1909",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En el Salchow, el patinador despega con un pie y cae con el otro, girando en el aire.",
+          "narration_en": "In the Salchow, the skater takes off from one foot and lands on the other, spinning in the air.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ulrich Salchow fue campeón del mundo diez veces. ¡Diez campeonatos mundiales!",
+          "narration_en": "Ulrich Salchow was world champion ten times. Ten world championships!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10",
+            "contar": true
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Se ve rápido, pero requiere mucha práctica: hay que girar en el aire y caer en equilibrio sobre un solo pie.",
+          "narration_en": "It looks quick, but it takes lots of practice: you spin in the air and land balanced on one foot.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Imagínate que un movimiento que tú inventaste se llame como tú para siempre.",
+          "narration_en": "Imagine a move you invented being named after you forever.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy, más de cien años después, los patinadores siguen haciendo su salto y diciendo su nombre.",
+          "narration_en": "Today, more than a hundred years later, skaters still do his jump and say his name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La isla de las piedras de curling",
+      "capitulo_en": "The curling stone island",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Ailsa_Craig",
+        "https://worldcurling.org/2026/02/olympic-curling-stone-feature/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde salen las piedras que se deslizan en el curling de los Juegos Olímpicos?",
+          "narration_en": "Where do the stones that slide in Olympic curling come from?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Salen de Ailsa Craig, una pequeña isla de Escocia donde no vive nadie.",
+          "narration_en": "They come from Ailsa Craig, a small island in Scotland where nobody lives.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Esa isla tiene un granito especial, una roca muy dura que casi no deja pasar el agua.",
+          "narration_en": "That island has a special granite, a very hard rock that barely lets water through.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Solo una empresa familiar escocesa, Kays, tiene permiso para sacar ese granito.",
+          "narration_en": "Only one Scottish family company, Kays, is allowed to take that granite.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Con él hace a mano las piedras, y son las únicas aprobadas para los Juegos Olímpicos de Invierno.",
+          "narration_en": "It makes the stones by hand, and they're the only ones approved for the Olympic Winter Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cada piedra se trabaja con mucho cuidado para que se deslice suave y derecha sobre el hielo.",
+          "narration_en": "Each stone is worked very carefully so it glides smoothly and straight across the ice.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Imagínate: una isla sin casas que surte a los mejores jugadores de curling del mundo.",
+          "narration_en": "Picture it: an island without houses supplying the best curling players in the world.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así que cada piedra que se desliza en el curling olímpico empezó en una isla sin gente.",
+          "narration_en": "So every stone sliding in Olympic curling started on an island with no people.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Por qué se llama bobsleigh",
+      "capitulo_en": "Why it's called bobsleigh",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Bobsleigh",
+        "https://olympics.com/en/news/description-of-bobsleigh"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el trineo del bobsleigh tiene ese nombre tan raro? Te lo cuento.",
+          "narration_en": "Why does the bobsleigh have such a strange name? Let me tell you.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El bobsleigh nació en Saint-Moritz, un pueblo de montaña en Suiza, rodeado de nieve.",
+          "narration_en": "Bobsleigh was born in St. Moritz, a mountain town in Switzerland, surrounded by snow.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ahí, visitantes del invierno empezaron a bajar las montañas en trineos para divertirse.",
+          "narration_en": "There, winter visitors started riding sleds down the mountains for fun.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa y siete se fundó ahí el primer club de bobsleigh del mundo.",
+          "narration_en": "In eighteen ninety-seven, the world's first bobsleigh club was founded there.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1897",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Y el nombre? Los equipos se mecían hacia adelante y hacia atrás para agarrar velocidad. En inglés, ese movimiento es «bob».",
+          "narration_en": "And the name? Crews rocked back and forth to pick up speed. In English, that movement is 'bob'.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagínate a cuatro personas meciéndose al mismo tiempo dentro de un trineo para salir más rápido.",
+          "narration_en": "Picture four people rocking at the same time inside a sled to start faster.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4",
+            "contar": true
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy el bobsleigh es una de las carreras más rápidas de los Juegos de Invierno.",
+          "narration_en": "Today bobsleigh is one of the fastest races at the Winter Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El bobsleigh de cuatro estuvo en los primeros Juegos de Invierno, en mil novecientos veinticuatro.",
+          "narration_en": "The four-man bobsleigh was at the first Winter Games, in nineteen twenty-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El luge llegó en 1964",
+      "capitulo_en": "Luge arrived in 1964",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://olympics.com/ioc/news/on-4-february-1964-thomas-kohler-and-ortrun-enderlein-became-the-first-olympic-champions-in-luge",
+        "https://en.wikipedia.org/wiki/Luge_at_the_1964_Winter_Olympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Conoces el luge, el trineo pequeño que baja a toda velocidad por una pista de hielo?",
+          "narration_en": "Do you know luge, the small sled that races down an icy track?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Llegó a los Juegos Olímpicos en mil novecientos sesenta y cuatro, en Innsbruck, Austria.",
+          "narration_en": "It came to the Olympic Games in nineteen sixty-four, in Innsbruck, Austria.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1964",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ese año hubo tres pruebas: individual de hombres, individual de mujeres y dobles.",
+          "narration_en": "That year there were three events: men's singles, women's singles and doubles.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las carreras fueron entre el treinta de enero y el cuatro de febrero.",
+          "narration_en": "The races were held between January thirtieth and February fourth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y desde el principio compitieron mujeres, con su propia prueba individual en la pista de hielo.",
+          "narration_en": "And women competed from the very start, with their own singles event on the ice track.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En el luge, cada instante cuenta: una pequeña falla en una curva puede costar la medalla.",
+          "narration_en": "In luge, every instant counts: one small mistake on a curve can cost you the medal.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "¿Te animarías a bajar por una pista de hielo en un trineo tan pequeño?",
+          "narration_en": "Would you dare to go down an ice track on such a small sled?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Desde entonces, el luge está en todos los Juegos de Invierno, y se gana por milésimas de segundo.",
+          "narration_en": "Since then, luge has been at every Winter Games, and it's won by thousandths of a second.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El snowboard llegó en 1998",
+      "capitulo_en": "Snowboarding arrived in 1998",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Snowboarding_at_the_1998_Winter_Olympics",
+        "https://www.history.com/articles/how-snowboarding-became-a-mainstream-olympic-event"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Desde cuándo el snowboard, el deporte de bajar la nieve sobre una tabla, es olímpico?",
+          "narration_en": "Since when has snowboarding, the sport of riding down the snow on a board, been Olympic?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es de los más nuevos: llegó en mil novecientos noventa y ocho, en Nagano, Japón.",
+          "narration_en": "It's one of the newest: it arrived in nineteen ninety-eight, in Nagano, Japan.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1998",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ese año hubo cuatro pruebas, dos para hombres y dos para mujeres.",
+          "narration_en": "That year there were four events, two for men and two for women.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4",
+            "objeto": "medalla",
+            "contar": true
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Una era el slalom gigante: bajar lo más rápido posible esquivando banderas por toda la montaña.",
+          "narration_en": "One was the giant slalom: going down as fast as possible, dodging flags all the way down the mountain.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La otra era el halfpipe: una pista en forma de U para saltar y dar giros en el aire.",
+          "narration_en": "The other was the halfpipe: a U-shaped course for jumping and spinning in the air.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagina bajar una montaña parado sobre una sola tabla, como si surfearas en la nieve.",
+          "narration_en": "Imagine riding down a mountain standing on a single board, like surfing on snow.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así, uno de los deportes más jóvenes se ganó su lugar junto a los clásicos del invierno.",
+          "narration_en": "And so one of the youngest sports earned its place next to the winter classics.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy el snowboard tiene muchas pruebas más y es de los favoritos del público.",
+          "narration_en": "Today snowboarding has many more events and is a crowd favorite.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las saltadoras que esperaron 90 años",
+      "capitulo_en": "The jumpers who waited 90 years",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://www.npr.org/sections/theedge/2014/02/11/275239948/female-ski-jumpers-finally-make-their-olympic-debut",
+        "https://www.si.com/olympics/2014/02/12/womens-ski-jump-sarah-hendrickson-carina-vogt",
+        "https://en.wikipedia.org/wiki/1924_Winter_Olympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que las mujeres tardaron noventa años en poder saltar en esquí en los Juegos?",
+          "narration_en": "Did you know women had to wait ninety years to ski jump at the Games?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Los hombres saltaban desde los primeros Juegos de Invierno, en mil novecientos veinticuatro.",
+          "narration_en": "Men had been jumping since the first Winter Games, in nineteen twenty-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1924",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pero la prueba de mujeres llegó hasta dos mil catorce, en Sochi, Rusia.",
+          "narration_en": "But the women's event only arrived in twenty fourteen, in Sochi, Russia.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1924",
+              "2014"
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La primera en saltar en unos Juegos fue la estadounidense Sarah Hendrickson.",
+          "narration_en": "The first woman to jump at the Games was American Sarah Hendrickson.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y la primera campeona olímpica de la historia fue la alemana Carina Vogt.",
+          "narration_en": "And the first Olympic champion in history was Germany's Carina Vogt.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Piénsalo: es casi lo que dura la vida de una abuela, esperando un lugar en los Juegos.",
+          "narration_en": "Think about it: that's almost a grandmother's whole lifetime, waiting for a place at the Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy, niñas de todo el mundo pueden soñar con volar en esquís en unos Juegos Olímpicos.",
+          "narration_en": "Today, girls all over the world can dream of flying on skis at the Olympic Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Noventa años de espera, para volar por fin sobre la nieve olímpica.",
+          "narration_en": "Ninety years of waiting, to finally fly over the Olympic snow.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "90",
+            "contar": true
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Jamaica en la nieve",
+      "capitulo_en": "Jamaica in the snow",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Jamaica_at_the_1988_Winter_Olympics",
+        "https://olympics.com/en/news/jamaican-bobsleigh-team-1988-winter-olympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas un equipo de bobsleigh de una isla del Caribe donde no hay nieve?",
+          "narration_en": "Can you imagine a bobsleigh team from a Caribbean island with no snow?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Eso pasó en Calgary, Canadá, en los Juegos de Invierno de mil novecientos ochenta y ocho.",
+          "narration_en": "That happened in Calgary, Canada, at the nineteen eighty-eight Winter Games.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1988",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Jamaica fue por primera vez a unos Juegos de Invierno, y solo compitió en bobsleigh.",
+          "narration_en": "Jamaica went to a Winter Games for the first time, and competed only in bobsleigh.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Llevó dos trineos: uno para dos personas y otro para cuatro personas.",
+          "narration_en": "It brought two sleds: one for two people and another for four people.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "A",
+                "valor": 2
+              },
+              {
+                "etiqueta": "B",
+                "valor": 4
+              }
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "No ganaron medallas, pero se animaron a intentarlo, y su historia se hizo famosa en todo el mundo.",
+          "narration_en": "They didn't win medals, but they dared to try, and their story became famous all over the world.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Para un país con calor todo el año, llegar al hielo de Calgary ya era una gran victoria.",
+          "narration_en": "For a country that's warm all year round, just reaching the ice in Calgary was a big victory.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "¿Tú te animarías a probar un deporte que casi no se practica en tu país?",
+          "narration_en": "Would you dare to try a sport that's hardly played in your country?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su historia demuestra que no necesitas nieve en casa para soñar con los Juegos de Invierno.",
+          "narration_en": "Their story shows you don't need snow at home to dream of the Winter Games.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: patinaje en verano, piedras de una isla sin gente, un salto con nombre y un equipo del Caribe en la nieve.",
+      "narration_en": "Now you've seen it: skating in summer, stones from an empty island, a jump with a name and a Caribbean team in the snow.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Los deportes de invierno tienen hielo, nieve, velocidad y mucha valentía, y cada edición de los Juegos deja historias nuevas.",
+      "narration_en": "Winter sports have ice, snow, speed and lots of courage, and every edition of the Games leaves new stories.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y si quieres más, en Enty Sports subimos Shorts todos los días con datos curiosos de muchos deportes.",
+      "narration_en": "And if you want more, Enty Sports posts Shorts every day with curious facts from lots of sports.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Ahora dime: ¿cuál de estos diez datos te gustó más? Escríbelo en los comentarios. Y si aprendiste algo, suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Now tell me: which of these ten facts did you like most? Write it in the comments. And if you learned something, subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

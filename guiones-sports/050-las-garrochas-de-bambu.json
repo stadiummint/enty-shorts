@@ -1,0 +1,122 @@
+{
+  "slug": "las-garrochas-de-bambu",
+  "deporte": "atletismo",
+  "tema": "ciencia",
+  "title_es": "Antes, los saltadores de garrocha usaban palos de bambú 🏃",
+  "title_en": "Pole vaulters used to jump with bamboo poles 🏃",
+  "miniatura": "Saltar con bambú",
+  "description_es": "Las garrochas del salto empezaron siendo de madera dura y pesada. A principios del siglo XX llegaron las de bambú, después de 1945 se probaron las de aluminio y acero, y luego las de fibra de vidrio, que se doblan y lanzan más alto al saltador.",
+  "description_en": "Vaulting poles started out as heavy hardwood. Bamboo arrived in the early 1900s, aluminum and steel were tried after 1945, and then came fiberglass, which bends and throws the vaulter higher.",
+  "hashtags": [
+    "Atletismo",
+    "SaltoConGarrocha",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Pole_vault",
+    "https://illumin.usc.edu/2702-2/"
+  ],
+  "verificado": "2026-12-20: primero madera dura (fresno, nogal) pesada (Wikipedia, Illumin USC); bambú desde 1904 o principios del siglo XX (Wikipedia, Illumin); aluminio y acero después de 1945 (Wikipedia; Illumin: años cincuenta y sesenta); fibra de vidrio a finales de los cincuenta y en los sesenta (Wikipedia, Illumin: 1956 en EE. UU.).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabes de qué estaban hechas las garrochas de los saltadores hace más de cien años?",
+      "narration_en": "Do you know what pole vaulters' poles were made of more than a hundred years ago?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Al principio eran de madera dura, muy pesadas y casi nada flexibles.",
+      "narration_en": "At first they were made of hardwood, very heavy and barely flexible.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "medalla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "A principios del siglo veinte llegaron las de bambú, mucho más ligeras.",
+      "narration_en": "In the early twentieth century, bamboo poles arrived, much lighter.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1904"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1904",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Después de mil novecientos cuarenta y cinco se probaron garrochas de aluminio y de acero.",
+      "narration_en": "After nineteen forty-five, aluminum and steel poles were tried.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1904",
+          "1945"
+        ]
+      },
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "medalla"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Luego llegaron las de fibra de vidrio, que se doblan como resorte y lanzan más alto.",
+      "narration_en": "Then came fiberglass poles, which bend like a spring and launch you higher.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "objeto": "medalla"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Por eso hoy los saltadores vuelan mucho más alto que en los tiempos del bambú.",
+      "narration_en": "That's why today's vaulters fly much higher than in the bamboo days.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "¿Tú te animarías a saltar con una garrocha de bambú? Cuéntame en los comentarios.",
+      "narration_en": "Would you dare to jump with a bamboo pole? Tell me in the comments.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}
