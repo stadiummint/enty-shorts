@@ -147,5 +147,35 @@
     "segundos": 34.4,
     "miniatura_en": "2026-12-19T19:23:14Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-20",
+    "slug": "los-hoyitos-de-la-pelota-de-golf",
+    "title_es": "¿Por qué la pelota de golf tiene hoyitos? ⛳",
+    "deporte": "golf",
+    "tema": "ciencia",
+    "youtube_id": "XjGuObtwJOA",
+    "publicar_en": "2026-12-20T13:00:00Z",
+    "segundos": 28.1
+  },
+  {
+    "date": "2026-12-20",
+    "slug": "el-gol-de-los-once-segundos",
+    "title_es": "El gol más rápido de un Mundial: ¡11 segundos! ⚽",
+    "deporte": "futbol",
+    "tema": "récords",
+    "youtube_id": "wOiDgDv-JZw",
+    "publicar_en": "2026-12-20T15:00:00Z",
+    "segundos": 38.1
+  },
+  {
+    "date": "2026-12-20",
+    "slug": "el-pasto-de-ocho-milimetros",
+    "title_es": "El pasto de Wimbledon se corta a 8 milímetros exactos 🎾",
+    "deporte": "tenis",
+    "tema": "ciencia",
+    "youtube_id": "VuqPGonVa18",
+    "publicar_en": "2026-12-20T17:00:00Z",
+    "segundos": 44.3
   }
 ]
