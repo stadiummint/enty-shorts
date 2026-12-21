@@ -1,6 +1,6 @@
 # Guía para escribir los guiones de Enty Sports
 
-Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas del deporte**, en español (audio principal) e inglés (doblaje). Sano, positivo y educativo, para toda la familia.
+Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas del deporte**, en español (audio principal) e inglés (doblaje). Sano y positivo, escrito para adultos que siguen el deporte: el 65 % del público tiene de 25 a 44 años (YouTube Analytics, 20 dic). Tono de plática entre aficionados, sin hablarle a un niño; apto para toda la familia.
 
 Esta guía la sigue Claude en la tarea programada **«Guiones de Enty Sports»** (una vez al día): escribe los guiones de Short y de video largo que falten, los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. Subirlos solo llena la cola: el Reloj de Enty lanza la producción en la madrugada y GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa (7 Shorts al día: 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00; 1 largo a las 13:00).
 
@@ -29,13 +29,18 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 - Sí: récords, orígenes de deportes y reglas, anécdotas históricas, ciencia del deporte, juego limpio, superación, deportes de todo el mundo y de mujeres y hombres por igual.
 - No: apuestas, polémicas, peleas, lesiones graves, política, chismes de la vida privada, burlas a atletas o países.
 - Varía el deporte: no repitas el mismo deporte dos guiones seguidos.
+- **Más fútbol**: es lo que más retiene y más suscriptores trae. Al menos 1 de cada 4 Shorts es de fútbol, de preferencia con historias de México y Argentina (de ahí viene la mitad del público), sin repetir deporte seguido.
 
-## Formato del Short (30 a 45 segundos)
+## Formato del Short (20 a 30 segundos)
 
-- **5 a 7 escenas**, de 6 a 20 palabras cada una. Total en español: **60 a 100 palabras**.
+Por qué (Analytics del 20 dic): la mitad del público desliza en el primer segundo y casi todos se van entre el segundo 4 y el 9 de Shorts de 35 a 43 s. Los que más se ven (golf, maratón) son los que se repiten porque el final regresa al inicio.
+
+- **5 escenas**, de 5 a 18 palabras cada una. Total en español: **55 a 70 palabras** (la voz lee ~2.5 palabras por segundo: 22 a 28 s). El validador lo exige al escribir.
+- **El dato más fuerte va en la primera frase**, dentro de la pregunta o justo después: «¿Sabías que el penal lo inventó un portero?», no «¿Sabes quién inventó el penal?» y el dato tres escenas después.
+- Sin introducciones, sin «hoy te cuento», sin relleno entre escenas: cada escena agrega un dato nuevo.
 - **Abre siempre con una pregunta que presente el tema**: la primera frase del video es una pregunta que dice de qué deporte y de qué historia se trata ("¿Te imaginas un partido de tenis que dura tres días?", "¿Por qué un campo de golf tiene dieciocho hoyos?", "¿Te imaginas cruzar nadando el mar entre Francia e Inglaterra?"). Quien llega sin contexto debe entender en el primer segundo de qué va el Short. No arranques contando la historia a medias ("En 1926, una joven…"), ni con "Hoy te voy a contar", ni con un "¿Sabías que…?" flojo. El dato más sorprendente puede ir justo después de la pregunta, en la misma escena. El validador rechaza el guion si la escena 1 no abre con pregunta en español y en inglés.
-- Una sola historia por video, contada en orden, con un número o momento fuerte en el medio.
-- **Cierre** que invite a comentar o a verlo otra vez (una pregunta al espectador).
+- Una sola historia por video, contada en orden.
+- **Cierre corto** (última escena): una pregunta al espectador que termine en «Comenta.» y, cuando se pueda, una frase que regrese al gancho del inicio para que el Short se vuelva a ver («…Por eso el home tiene cinco lados.»).
 - Inglés: adaptación natural, mismo largo aproximado. Los números se escriben **con palabras** en la narración ("once horas", "eleven hours") para que la voz los lea bien.
 
 ## Lo que sale en pantalla
