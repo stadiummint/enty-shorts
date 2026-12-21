@@ -45,8 +45,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "En el año dos mil, un buzo la llevó bajo el agua, y no se apagó.",
-      "narration_en": "In the year two thousand, a diver carried it underwater, and it didn't go out.",
+      "narration_es": "En el año dos mil, un buzo la llevó bajo el agua sin apagarla.",
+      "narration_en": "In the year two thousand, a diver carried it underwater without it going out.",
       "visual": {
         "tipo": "numero",
         "valor": "2000"

@@ -36,8 +36,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Se jugó al aire libre, en una cancha de tierra. Casi nadie podía botar el balón.",
-      "narration_en": "It was played outdoors, on a dirt court. Hardly anyone could dribble the ball.",
+      "narration_es": "Se jugó al aire libre, en tierra. Casi nadie podía botar el balón.",
+      "narration_en": "It was played outdoors, on dirt. Hardly anyone could dribble.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
