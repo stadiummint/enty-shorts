@@ -24,7 +24,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_basquet"
+      }
     },
     {
       "narration_es": "Fue en mil novecientos treinta y seis, cuando el básquet llegó a los Juegos.",
@@ -33,7 +38,16 @@
         "tipo": "numero",
         "valor": "1936"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "senalar",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "1936",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Se jugó al aire libre, en tierra. Casi nadie podía botar el balón.",
@@ -43,7 +57,12 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "presentar",
+        "objeto": "balon_basquet"
+      }
     },
     {
       "narration_es": "Estados Unidos le ganó a Canadá diecinueve a ocho.",
@@ -56,7 +75,17 @@
         "goles_visitante": "8",
         "extra": "1936"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "festejar",
+        "marcador": [
+          "USA",
+          "CAN",
+          "19",
+          "8"
+        ]
+      }
     },
     {
       "narration_es": "Las medallas las entregó James Naismith, el inventor del básquet. ¿Jugarías en el lodo? Comenta.",
@@ -65,7 +94,12 @@
         "tipo": "icono",
         "objeto": "medalla"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "presentar",
+        "objeto": "medalla"
+      }
     }
   ]
 }

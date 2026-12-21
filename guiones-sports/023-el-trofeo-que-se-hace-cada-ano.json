@@ -25,7 +25,11 @@
         "tipo": "icono",
         "objeto": "trofeo"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "trofeo"
+      }
     },
     {
       "narration_es": "Se llama trofeo Vince Lombardi y tiene arriba un balón de tamaño real.",
@@ -35,7 +39,13 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_americano",
+        "noche": false
+      }
     },
     {
       "narration_es": "Es de plata y pesa unos tres kilos.",
@@ -45,7 +55,15 @@
         "valor": "3",
         "unidad": "kg"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "trofeo",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "KILOS"
+        }
+      }
     },
     {
       "narration_es": "Los artesanos tardan unos cuatro meses en hacerlo a mano, pieza por pieza.",
@@ -55,7 +73,16 @@
         "valor": "4",
         "contar": true
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "trofeo",
+        "grupo": 3,
+        "cifra": {
+          "valor": "4",
+          "etiqueta": "MESES"
+        }
+      }
     },
     {
       "narration_es": "¿Dónde lo pondrías tú? Comenta. Y el próximo campeón recibirá otro trofeo nuevo.",
@@ -63,7 +90,12 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      }
     }
   ]
 }

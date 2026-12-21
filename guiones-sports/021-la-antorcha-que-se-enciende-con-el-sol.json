@@ -24,7 +24,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "antorcha"
+      }
     },
     {
       "narration_es": "En Olimpia, Grecia, un espejo curvo junta los rayos del sol hasta que la antorcha prende.",
@@ -33,7 +38,11 @@
         "tipo": "icono",
         "objeto": "trofeo"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "antorcha"
+      }
     },
     {
       "narration_es": "Desde mil novecientos treinta y seis, la llama viaja de mano en mano.",
@@ -42,7 +51,16 @@
         "tipo": "numero",
         "valor": "1936"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "sostiene",
+        "objeto": "antorcha",
+        "cifra": {
+          "valor": "1936",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "En el año dos mil, un buzo la llevó bajo el agua sin apagarla.",
@@ -51,7 +69,14 @@
         "tipo": "numero",
         "valor": "2000"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "2000",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "¿Tú la cargarías? Comenta. Todo empieza con un espejo y el sol.",
@@ -59,7 +84,12 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "sostiene",
+        "objeto": "antorcha"
+      }
     }
   ]
 }

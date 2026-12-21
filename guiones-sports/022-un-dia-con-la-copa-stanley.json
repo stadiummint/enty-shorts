@@ -25,7 +25,12 @@
         "tipo": "icono",
         "objeto": "trofeo"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "trofeo"
+      }
     },
     {
       "narration_es": "Desde mil novecientos noventa y cinco, cada jugador campeón tiene su propio día con la Copa Stanley.",
@@ -34,7 +39,15 @@
         "tipo": "numero",
         "valor": "1995"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1995",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Unos la llevan a su pueblo, otros a hospitales, y algunos hasta comen de ella.",
@@ -43,7 +56,11 @@
         "tipo": "icono",
         "objeto": "trofeo"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "trofeo"
+      }
     },
     {
       "narration_es": "Y nunca viaja sola: siempre la cuidan sus guardianes.",
@@ -53,7 +70,11 @@
         "valor": "1",
         "contar": false
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar"
+      }
     },
     {
       "narration_es": "¿A dónde la llevarías tú? Comenta.",
@@ -61,7 +82,11 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "trofeo"
+      }
     }
   ]
 }

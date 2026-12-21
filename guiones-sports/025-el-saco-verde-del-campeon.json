@@ -24,7 +24,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "saco_verde"
+      }
     },
     {
       "narration_es": "Es el Masters de Augusta, en Estados Unidos.",
@@ -34,29 +39,47 @@
         "valor": "USA",
         "contar": false
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "USA"
+      }
     },
     {
-      "narration_es": "En mil novecientos cuarenta y nueve se lo dieron por primera vez al campeón, Sam Snead.",
-      "narration_en": "In nineteen forty-nine it was first given to the champion, Sam Snead.",
+      "narration_es": "Antes, desde mil novecientos treinta y siete, solo lo usaban los socios del club.",
+      "narration_en": "Before that, since nineteen thirty-seven, only the club's members wore it.",
       "visual": {
-        "tipo": "linea_tiempo",
-        "anios": [
-          "1937",
-          "1949"
-        ]
+        "tipo": "numero",
+        "valor": "1937"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "presentar",
+        "objeto": "saco_verde",
+        "cifra": {
+          "valor": "1937",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "En mil novecientos cuarenta y nueve se lo dieron al campeón, Sam Snead.",
       "narration_en": "In nineteen forty-nine it went to the champion, Sam Snead.",
       "visual": {
         "tipo": "numero",
-        "valor": "1",
-        "contar": false
+        "valor": "1949"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "presentar",
+        "objeto": "saco_verde",
+        "cifra": {
+          "valor": "1949",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "¿Saco o copa? Comenta. En el Masters, el premio es un saco verde.",
@@ -64,7 +87,11 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar"
+      }
     }
   ]
 }

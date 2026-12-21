@@ -26,7 +26,15 @@
         "valor": "42",
         "contar": false
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "diamante",
+        "numero": "42",
+        "cifra": {
+          "valor": "42",
+          "etiqueta": "NÚMERO"
+        }
+      }
     },
     {
       "narration_es": "Es el número de Jackie Robinson, que debutó en mil novecientos cuarenta y siete.",
@@ -35,7 +43,15 @@
         "tipo": "numero",
         "valor": "1947"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "diamante",
+        "numero": "42",
+        "cifra": {
+          "valor": "1947",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Fue el primer jugador afroamericano de las Grandes Ligas modernas.",
@@ -45,7 +61,11 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "diamante",
+        "numero": "42"
+      }
     },
     {
       "narration_es": "Hoy el cuarenta y dos está retirado en todos los equipos.",
@@ -57,7 +77,12 @@
           "1997"
         ]
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "diamante",
+        "numero": "42",
+        "objeto": "pelota_beisbol"
+      }
     },
     {
       "narration_es": "Pero cada quince de abril, todos se lo ponen. ¿Qué número usarías tú? Comenta.",
@@ -67,7 +92,15 @@
         "valor": "42",
         "contar": false
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "diamante",
+        "numero": "42",
+        "cifra": {
+          "valor": "15",
+          "etiqueta": "ABRIL"
+        }
+      }
     }
   ]
 }

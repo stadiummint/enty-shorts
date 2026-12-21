@@ -26,7 +26,11 @@
         "valor": "JPN",
         "contar": false
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "JPN"
+      }
     },
     {
       "narration_es": "Fue en Tokio, en mil novecientos sesenta y cuatro, el año en que el voleibol llegó a los Juegos.",
@@ -35,7 +39,16 @@
         "tipo": "numero",
         "valor": "1964"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "1964",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "En todo el torneo perdieron un solo set.",
@@ -45,7 +58,16 @@
         "valor": "1",
         "contar": false
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "presentar",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "SET PERDIDO"
+        }
+      }
     },
     {
       "narration_es": "En la final vencieron a la Unión Soviética, tres sets a cero.",
@@ -58,7 +80,17 @@
         "goles_visitante": "0",
         "extra": "1964"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "marcador": [
+          "JPN",
+          "URS",
+          "3",
+          "0"
+        ]
+      }
     },
     {
       "narration_es": "Ocho de cada diez japoneses lo vieron en la tele. ¿Tú lo hubieras visto? Comenta.",
@@ -68,7 +100,14 @@
         "valor": "80",
         "unidad": "%"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "sala_tv",
+        "cifra": {
+          "valor": "80",
+          "etiqueta": "%"
+        }
+      }
     }
   ]
 }

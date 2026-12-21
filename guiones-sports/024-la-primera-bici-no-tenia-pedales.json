@@ -25,7 +25,12 @@
         "tipo": "icono",
         "objeto": "rueda"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "draisiana"
+      }
     },
     {
       "narration_es": "La inventó Karl Drais en Alemania y la llamó máquina para correr.",
@@ -35,7 +40,11 @@
         "valor": "GER",
         "contar": false
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "GER"
+      }
     },
     {
       "narration_es": "Dos ruedas de madera, un asiento y un manubrio. Te sentabas y dabas zancadas largas.",
@@ -44,7 +53,11 @@
         "tipo": "icono",
         "objeto": "rueda"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "draisiana"
+      }
     },
     {
       "narration_es": "En mil ochocientos diecisiete hizo su primer viaje: catorce kilómetros en una hora.",
@@ -54,7 +67,15 @@
         "valor": "14",
         "unidad": "km"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "draisiana",
+        "cifra": {
+          "valor": "14",
+          "etiqueta": "KILÓMETROS"
+        }
+      }
     },
     {
       "narration_es": "¿Tú aprendiste con o sin pedales? Comenta. Porque la bici empezó así: sin pedales.",
@@ -62,7 +83,10 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "carretera"
+      }
     }
   ]
 }

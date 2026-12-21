@@ -29,7 +29,19 @@
         "goles_visitante": "0",
         "extra": "1872"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "objeto": "balon",
+        "noche": false,
+        "marcador": [
+          "SCO",
+          "ENG",
+          "0",
+          "0"
+        ]
+      }
     },
     {
       "narration_es": "Fue en mil ochocientos setenta y dos, en Glasgow: Escocia contra Inglaterra.",
@@ -38,7 +50,16 @@
         "tipo": "numero",
         "valor": "1872"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "noche": false,
+        "cifra": {
+          "valor": "1872",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Inglaterra salió con ocho delanteros, y aun así no anotó.",
@@ -48,7 +69,17 @@
         "valor": "8",
         "contar": true
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "noche": false,
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "DELANTEROS"
+        }
+      }
     },
     {
       "narration_es": "La portería tenía una cinta en vez de travesaño. Un tiro escocés pasó encima y no contó.",
@@ -58,7 +89,13 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "objeto": "balon",
+        "noche": false
+      }
     },
     {
       "narration_es": "¿Ese gol debió contar? Comenta. Por eso el primer partido entre países terminó cero a cero.",
@@ -66,7 +103,13 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "noche": false
+      }
     }
   ]
 }

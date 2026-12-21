@@ -26,7 +26,11 @@
         "valor": "FRA",
         "contar": false
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "FRA"
+      }
     },
     {
       "narration_es": "Desde mil novecientos setenta y cinco llega a los Campos Elíseos.",
@@ -35,7 +39,14 @@
         "tipo": "numero",
         "valor": "1975"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "1975",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Dan varias vueltas junto al Arco del Triunfo, pedaleando sobre adoquines.",
@@ -44,7 +55,10 @@
         "tipo": "icono",
         "objeto": "rueda"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "carretera"
+      }
     },
     {
       "narration_es": "Solo una vez no terminó ahí: en dos mil veinticuatro acabó en Niza, porque París tenía los Juegos Olímpicos.",
@@ -56,7 +70,14 @@
           "2024"
         ]
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "2024",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "¿Te gustaría pedalear ahí? Comenta.",
@@ -64,7 +85,10 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "carretera"
+      }
     }
   ]
 }
