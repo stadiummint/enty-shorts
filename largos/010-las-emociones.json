@@ -1,0 +1,1654 @@
+{
+  "slug": "las-emociones",
+  "tema": "las emociones",
+  "title_es": "Aprende las emociones con Enty 💛 | Alegría, tristeza, miedo, enojo y calma | Video para niños",
+  "miniatura": "¡Las emociones!",
+  "description_es": "Aprende las emociones con Enty y sus amigos: la alegría, la tristeza, la sorpresa, el miedo, el enojo y la calma. Incluye un ejercicio de respiración para calmarse, un cuento, baile, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+  "tags": [
+    "las emociones para niños",
+    "emociones básicas",
+    "alegría tristeza miedo enojo calma",
+    "respiración para niños",
+    "video educativo preescolar",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#EmocionesParaNiños",
+    "#AprendeConEnty",
+    "#VideosEducativos"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a aprender algo que vive dentro de ti: ¡las emociones!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Las emociones!",
+        "items": [
+          "corazon:rojo",
+          "corazon:amarillo",
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Vamos a conocer la alegría, la tristeza, la sorpresa, el miedo, el enojo y la calma. ¿Listo?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cómo te sientes?",
+        "items": [
+          "corazon:amarillo",
+          "corazon:azul",
+          "corazon:naranja",
+          "corazon:morado",
+          "corazon:rojo",
+          "corazon:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Pon tu manita en el pecho. ¿Sientes tu corazón? Pum, pum, pum. Ahí se sienten muchas emociones.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Pum, pum, pum",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Una emoción es lo que sentimos cuando pasa algo. Todas son buenas compañeras, porque nos cuentan cosas.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué es una emoción?",
+        "items": [
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Empecemos con la alegría. Dilo conmigo: ¡a-le-grí-a! ¡Alegría! Su color de hoy es el amarillo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Alegría",
+        "color": "amarillo",
+        "item": "sol",
+        "sub": "¡Estoy feliz!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "La alegría",
+      "sonido": "brillo",
+      "pausa": 1.2
+    },
+    {
+      "texto": "Mira mi cara. Cuando estoy feliz, sonrío, mis ojos brillan y me dan ganas de saltar.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cara feliz",
+        "items": [
+          "corazon:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Ahora tú. Haz tu cara más feliz. ¡Una sonrisa enorme, de oreja a oreja! ¡Qué bonita!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Tu cara feliz!",
+        "items": [
+          "sol",
+          "corazon:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¿Qué nos pone felices? Jugar con la pelota, comer pastel y recibir un regalo.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pelota:rojo",
+          "pastel",
+          "regalo"
+        ],
+        "etiquetas": [
+          "Jugar",
+          "Pastel",
+          "Regalo"
+        ],
+        "texto": "Me pone feliz"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "También un abrazo, un cuento con papá y un paseo con mi perro. ¡Guau, guau!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "corazon:rojo",
+          "libro",
+          "perro"
+        ],
+        "etiquetas": [
+          "Abrazo",
+          "Cuento",
+          "Paseo"
+        ],
+        "texto": "Me pone feliz"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "¿Y a ti qué te pone feliz? Díselo a la persona que está contigo. ¡Te escucho!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Y a ti?",
+        "items": [
+          "corazon:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "A Kiki le pone feliz volar rapidísimo entre las flores. ¡Zum! ¡Mira cómo baila!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "texto": "La alegría se contagia. Si tú sonríes, otra persona también sonríe. ¡Haz la prueba hoy!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Se contagia!",
+        "items": [
+          "sol",
+          "sol",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Cuando estés feliz, puedes decirlo cantando: ¡estoy feliz, feliz, feliz! A ver, cántalo tú con tu propia tonadita.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Feliz, feliz, feliz!",
+        "items": [
+          "sol",
+          "corazon:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Ahora, la tristeza. Dilo conmigo, suavecito: tris-te-za. Tristeza. Su color de hoy es el azul.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Tristeza",
+        "color": "azul",
+        "item": "gota",
+        "sub": "Estoy triste"
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      },
+      "capitulo": "La tristeza",
+      "sonido": "gota",
+      "pausa": 1.2
+    },
+    {
+      "texto": "Mira mi cara. Cuando estoy triste, mi boquita baja, me muevo despacito y a veces lloro.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cara triste",
+        "items": [
+          "gota:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Haz tú una cara triste. Baja la boquita, así. Muy bien. Ahora sacúdela y vuelve a sonreír.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Tu cara triste",
+        "items": [
+          "gota:azul",
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¿Cuándo nos ponemos tristes? Cuando se rompe un juguete, o cuando un amigo se va a su casa.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "carro:rojo",
+          "casa"
+        ],
+        "etiquetas": [
+          "Se rompió",
+          "Se fue"
+        ],
+        "texto": "Me pone triste"
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Cuando Nubi está triste, llueve un poquito. Plic, plic. ¡Y está bien! Llorar ayuda a sacar la tristeza.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.28,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "Llorar no es malo. Lloran los niños, las niñas y también los grandes. Después nos sentimos más ligeros.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Llorar está bien",
+        "items": [
+          "gota:celeste",
+          "corazon:celeste"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Qué ayuda cuando estás triste? Un abrazo, platicarlo con mamá o papá, y un cuento calientito.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "corazon:rojo",
+          "casa",
+          "libro"
+        ],
+        "etiquetas": [
+          "Abrazo",
+          "Platicar",
+          "Cuento"
+        ],
+        "texto": "Me ayuda"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Date un abrazo tú mismo. Cruza los bracitos y aprieta suave. Mmm, ¡qué rico se siente!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Un abrazo!",
+        "items": [
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Y si ves a un amigo triste, puedes sentarte a su lado y preguntarle: ¿quieres que te acompañe? Eso ayuda muchísimo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Te acompaño?",
+        "items": [
+          "corazon:azul",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "¡Oh! Ahora viene… ¡la sorpresa! Dilo conmigo: ¡sor-pre-sa! Su color de hoy es el naranja.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Sorpresa",
+        "color": "naranja",
+        "item": "regalo",
+        "sub": "¡Oh!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "La sorpresa",
+      "sonido": "pop",
+      "pausa": 1.2
+    },
+    {
+      "texto": "Mira mi cara. Cuando algo me sorprende, abro grandes los ojos y la boca. ¡Ooooh!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cara de sorpresa",
+        "items": [
+          "estrella:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Ahora tú. Ojos grandes, boca abierta… ¡ooooh! ¡Qué buena cara de sorpresa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Ooooh!",
+        "items": [
+          "estrella:naranja",
+          "regalo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¿Jugamos? Voy a esconder algo. Cierra los ojos… Uno, dos, tres. ¡Ábrelos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Uno, dos, tres…",
+        "items": [
+          "regalo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Un pollito! ¡Pío, pío! ¿Te sorprendiste? ¡Yo sí!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "¡Pío!",
+        "color": "amarillo",
+        "item": "pollito",
+        "sub": "¡Un pollito!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "sonido": "boing"
+    },
+    {
+      "texto": "Otra vez. Cierra los ojos… Uno, dos, tres. ¡Ábrelos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Uno, dos, tres…",
+        "items": [
+          "regalo:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Una rana! ¡Croac! Ja, ja, ja. La sorpresa dura poquito, y luego puede volverse risa.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "¡Croac!",
+        "color": "verde",
+        "item": "rana",
+        "sub": "¡Una rana!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing"
+    },
+    {
+      "texto": "Hay sorpresas que nos gustan, como un regalo. Y hay otras que nos asustan un poquito, como un ruido fuerte.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "regalo",
+          "nube:gris"
+        ],
+        "etiquetas": [
+          "Me gusta",
+          "Me asusta"
+        ],
+        "texto": "Sorpresas"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Sigue el miedo. Dilo conmigo: mie-do. Miedo. Su color de hoy es el morado.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Miedo",
+        "color": "morado",
+        "item": "nube",
+        "sub": "Tengo miedo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "El miedo",
+      "pausa": 1.2
+    },
+    {
+      "texto": "Cuando tenemos miedo, el corazón va rápido y queremos escondernos. Todos sentimos miedo a veces. ¡Yo también!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Todos sentimos miedo",
+        "items": [
+          "corazon:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "A unos les da miedo la oscuridad. A otros, los truenos o un perro muy grande.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "luna",
+          "nube:gris",
+          "perro"
+        ],
+        "etiquetas": [
+          "Oscuridad",
+          "Truenos",
+          "Perro"
+        ],
+        "texto": "Me da miedo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "A Lumi le daba miedo hablar fuerte. ¿Sabes qué hizo? Tomó aire y pidió ayuda a sus amigos.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "lumi",
+            "x": 0.3,
+            "expresion": "sorpresa",
+            "accion": "temblar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.7,
+            "expresion": "feliz",
+            "accion": "saludar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      }
+    },
+    {
+      "texto": "El miedo nos cuida. Nos dice: ¡ten cuidado! Y se hace chiquito cuando lo contamos a alguien.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "El miedo nos cuida",
+        "items": [
+          "corazon:morado",
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Si tienes miedo, dilo así: tengo miedo, ¿me acompañas? Vamos a practicar. ¡Dilo conmigo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Me acompañas?",
+        "items": [
+          "corazon:morado",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "También ayuda prender una lucecita, abrazar a tu osito favorito o tomar la mano de alguien que te quiere.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Me siento seguro",
+        "items": [
+          "farol",
+          "oso",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Ahora, el enojo. Dilo conmigo: e-no-jo. Enojo. Su color de hoy es el rojo, como un tomate.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Enojo",
+        "color": "rojo",
+        "item": "corazon",
+        "sub": "Estoy enojado"
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      },
+      "capitulo": "El enojo",
+      "sonido": "tambor",
+      "pausa": 1.2
+    },
+    {
+      "texto": "Cuando estamos enojados, arrugamos la frente, apretamos las manos y sentimos calor en la carita.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cara de enojo",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Haz tu cara de enojo. Arruga la frente… grrr. Ahora suéltala y ríete. ¡Ja, ja, ja!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Grrr!",
+        "items": [
+          "corazon:rojo",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Nos enojamos cuando nos quitan un juguete o cuando algo no sale como queríamos.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "carro:azul",
+          "lapiz"
+        ],
+        "etiquetas": [
+          "Me lo quitó",
+          "No me sale"
+        ],
+        "texto": "Me enoja"
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Sentir enojo está bien. Pegar o gritar, no. Podemos decir: estoy enojado, necesito un momento.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Lo digo con palabras",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Te enseño un truco: la flor y el pastel. Primero huele la flor… mmm. Respira hondo por la nariz.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Huele la flor",
+        "items": [
+          "flor"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Y ahora sopla las velitas del pastel, despacito… fuuuu. ¡Muy bien! ¿Sientes cómo baja el enojo?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Sopla las velitas",
+        "items": [
+          "pastel"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Otra vez. Huele la flor… y sopla las velitas. Fuuuu. Tu cuerpo ya está más tranquilo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Flor y pastel",
+        "items": [
+          "flor",
+          "pastel"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Cuando ya estás tranquilo, puedes arreglar las cosas. Puedes decir: ¿me lo prestas cuando termines? ¡Con palabras es mucho mejor!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Con palabras!",
+        "items": [
+          "carro:azul",
+          "corazon:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Y así llega la calma. Dilo conmigo, bajito: cal-ma. Calma. Su color de hoy es el verde.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Calma",
+        "color": "verde",
+        "item": "hoja",
+        "sub": "Estoy tranquilo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "La calma",
+      "sonido": "brillo",
+      "pausa": 1.2
+    },
+    {
+      "texto": "Con calma, el corazón late despacito, los hombros bajan y la carita descansa. ¡Qué rico!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cara tranquila",
+        "items": [
+          "corazon:verde",
+          "hoja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Tito es experto en la calma. Camina despacio, mira las hojas y respira. Hagamos como Tito.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.7,
+            "expresion": "feliz",
+            "accion": "caminar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja",
+            "x": 0.48
+          }
+        ],
+        "habla": "enty"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora, un cuento. Se llama: Kiki y sus muchas emociones. Una mañana, Kiki despertó muy, muy feliz.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.25
+          },
+          {
+            "item": "flor",
+            "x": 0.75
+          }
+        ]
+      },
+      "capitulo": "Cuento: el día de Kiki",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Era el día del picnic. —¡Yupi! ¡Voy a llevar mi fresa más grande! —cantó Kiki.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.4,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "fresa",
+            "x": 0.62
+          }
+        ],
+        "habla": "kiki"
+      }
+    },
+    {
+      "texto": "Pero al volar tan rápido… ¡plop! La fresa se cayó al agua. Kiki abrió mucho los ojos.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.45,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "fresa",
+            "x": 0.65
+          },
+          {
+            "item": "gota:azul",
+            "x": 0.75
+          }
+        ]
+      },
+      "sonido": "gota"
+    },
+    {
+      "texto": "Primero sintió enojo. —¡Grrr! ¡Fresa resbalosa! Y luego, tristeza. Una lagrimita rodó por su pico.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.5,
+            "expresion": "triste",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "gota:azul",
+            "x": 0.65
+          }
+        ],
+        "habla": "kiki"
+      }
+    },
+    {
+      "texto": "Tito llegó despacio. —¿Qué sientes, Kiki? —Siento enojo y tristeza, las dos juntas.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.65,
+            "expresion": "triste",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      }
+    },
+    {
+      "texto": "—Eso pasa —dijo Tito—. Huele la flor, sopla las velitas. Kiki respiró… y llegó la calma.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.65,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.45
+          }
+        ],
+        "habla": "tito"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Entonces todos llegaron con algo rico. —¡Sorpresa! ¡Compartimos! —Y Kiki volvió a sentirse feliz. Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "fresa",
+            "x": 0.42
+          },
+          {
+            "item": "manzana",
+            "x": 0.6
+          }
+        ]
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "¿Viste? Kiki sintió muchas emociones en un solo día. ¡Eso nos pasa a todos! Vienen y se van.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Vienen y se van",
+        "items": [
+          "corazon:amarillo",
+          "corazon:rojo",
+          "corazon:azul",
+          "corazon:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Vamos a movernos! Ponte de pie. Vamos a bailar cada emoción con todo el cuerpo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "corazon:amarillo",
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "El baile de las emociones",
+      "sonido": "tambor"
+    },
+    {
+      "texto": "¡Alegría! Salta con los brazos arriba. ¡Salta, salta, salta!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Alegría!",
+        "items": [
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Tristeza! Camina despacito, con los brazos colgando. Lento… muy lento…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Tristeza…",
+        "items": [
+          "gota:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Sorpresa! Da un brinquito y abre los brazos. ¡Ooooh!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Sorpresa!",
+        "items": [
+          "regalo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "pausa": 2,
+      "sonido": "pop"
+    },
+    {
+      "texto": "¡Miedo! Hazte chiquito, como una bolita. Ahora asómate poquito a poquito. ¡Ya pasó!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Miedo",
+        "items": [
+          "nube:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Enojo! Da pisotones fuertes, como un gigante. Pum, pum, pum. ¡Sácalo todo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Enojo!",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "saltar"
+      },
+      "pausa": 2,
+      "sonido": "tambor"
+    },
+    {
+      "texto": "Y calma. Siéntate, cierra los ojitos y respira. Huele la flor… sopla las velitas.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Calma",
+        "items": [
+          "hoja",
+          "flor"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Vamos a repasar. Amarillo, la alegría. Azul, la tristeza. Naranja, la sorpresa.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "corazon:amarillo",
+          "corazon:azul",
+          "corazon:naranja"
+        ],
+        "etiquetas": [
+          "Alegría",
+          "Tristeza",
+          "Sorpresa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso"
+    },
+    {
+      "texto": "Morado, el miedo. Rojo, el enojo. Y verde, la calma. ¡Seis emociones!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "corazon:amarillo",
+          "corazon:azul",
+          "corazon:naranja",
+          "corazon:morado",
+          "corazon:rojo",
+          "corazon:verde"
+        ],
+        "etiquetas": [
+          "Alegría",
+          "Tristeza",
+          "Sorpresa",
+          "Miedo",
+          "Enojo",
+          "Calma"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Cuéntalas conmigo: una, dos, tres, cuatro, cinco, seis. ¡Seis corazones, seis emociones!",
+      "visual": {
+        "tipo": "contar",
+        "item": "corazon:rojo",
+        "n": 6
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Y recuerda: ninguna emoción es mala. Todas nos ayudan a saber qué necesitamos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Todas ayudan!",
+        "items": [
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Y puedes sentir dos emociones al mismo tiempo, como Kiki. Por ejemplo, alegría y nervios en tu primer día de escuela.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Dos a la vez!",
+        "items": [
+          "corazon:amarillo",
+          "corazon:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Hora de adivinar! Escucha bien y dime qué emoción es. Piensa antes de contestar.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivinanzas!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Me regalaron un perrito. Sonrío y doy saltos. ¿Qué siento?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué siento?",
+        "items": [
+          "perro"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Alegría! Estoy muy feliz con mi perrito. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Alegría",
+        "color": "amarillo",
+        "item": "sol",
+        "sub": "¡Feliz!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Mi globo se fue volando al cielo. Me salen lagrimitas. ¿Qué siento?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué siento?",
+        "items": [
+          "globo:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "triste",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Tristeza! Extraño mi globo. Un abrazo me va a ayudar.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Tristeza",
+        "color": "azul",
+        "item": "gota",
+        "sub": "Triste"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Está muy oscuro y quiero que me acompañen. Mi corazón va rápido. ¿Qué siento?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué siento?",
+        "items": [
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Miedo! Se lo cuento a mamá o a papá, y el miedo se hace chiquito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Miedo",
+        "color": "morado",
+        "item": "nube",
+        "sub": "¿Me acompañas?"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Ahora mira los dibujos. Si estoy enojado, ¿qué puedo oler para respirar hondo?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "carro",
+          "flor",
+          "pelota"
+        ],
+        "respuesta": "flor"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La flor! Huelo la flor y soplo las velitas. ¡Eres un experto en emociones!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Flor",
+        "color": "rosa",
+        "item": "flor",
+        "sub": "¡Respira!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Última. ¿Quién llueve un poquito cuando está triste, como nuestra amiga Nubi?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "sol",
+          "nube",
+          "estrella:amarillo"
+        ],
+        "respuesta": "nube"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La nube! Plic, plic, plic. Y cuando está feliz, riega las flores. ¡Excelente!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Nube",
+        "color": "celeste",
+        "item": "nube",
+        "sub": "¡Como Nubi!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Antes de irnos, piensa: ¿cómo te sientes ahora mismo? ¿Feliz? ¿Tranquilo? Dilo en voz alta.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cómo te sientes hoy?",
+        "items": [
+          "corazon:amarillo",
+          "corazon:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Qué bien jugaste! Hoy aprendimos la alegría, la tristeza, la sorpresa, el miedo, el enojo y la calma.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Esta noche, cuéntale a tu familia una cosa que te puso feliz hoy. ¡Y pregúntales a ellos también!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "¡Adiós, amiguitos! Les mando un abrazo muy, muy grande. ¡Nos vemos pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "corazon:rojo",
+            "x": 0.42,
+            "lugar": "aire"
+          },
+          {
+            "item": "corazon:rosa",
+            "x": 0.6,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "sonido": "campanita"
+    }
+  ]
+}

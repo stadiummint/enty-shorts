@@ -1,0 +1,229 @@
+{
+  "slug": "el-primer-dia-de-lumi",
+  "theme": "primer día de escuela",
+  "setting": "el bosque",
+  "moral_es": "lo nuevo da nervios, y con un amigo se vuelve divertido",
+  "title_es": "¡El primer día de escuela de Lumi! 🎒",
+  "title_en": "Lumi's First Day of School! 🎒",
+  "description_es": "¿Su hijo está por empezar la escuela? Lumi siente cosquillas de nervios en su primer día con el maestro Tito, y un amigo le ayuda a dar el primer paso. Un cuento sobre la confianza.",
+  "description_en": "Is your child about to start school? Lumi has nervous tickles on her first day with teacher Tito, and a friend helps her take the first step. A story about confidence.",
+  "scenes": [
+    {
+      "narration_es": "¡Tilín, tilín! ¡Hoy empieza la escuelita del bosque! Pero Lumi no quería entrar.",
+      "narration_en": "Ding, ding! Forest school starts today! But Lumi didn't want to go in.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—Siento cosquillas en la pancita —susurró—. ¿Y si no conozco a nadie?",
+      "narration_en": "\"I have tickles in my tummy,\" she whispered. \"What if I don't know anyone?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¡Yo también tengo cosquillas! —dijo Enty—. ¿Entramos juntos? Uno, dos… ¡tres!",
+      "narration_en": "\"I have tickles too!\" said Enty. \"Shall we go in together? One, two… three!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "El maestro Tito abrió un libro grandote y los saludó por su nombre.",
+      "narration_en": "Teacher Tito opened a great big book and greeted them by name.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.44,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.6,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Lumi brilló para alumbrar los dibujos, ¡y todos hicieron «ooooh»!",
+      "narration_en": "Lumi glowed to light up the pictures, and everyone went \"ooooh!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Al salir, Lumi preguntó: —¿Ya es mañana? ¡Quiero volver a la escuelita!",
+      "narration_en": "On the way out, Lumi asked, \"Is it tomorrow yet? I want to go back to school!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    }
+  ]
+}

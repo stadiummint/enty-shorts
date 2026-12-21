@@ -1,0 +1,1779 @@
+{
+  "slug": "arriba-abajo-adentro-afuera",
+  "tema": "arriba y abajo, adentro y afuera",
+  "title_es": "Arriba y abajo, adentro y afuera con Enty 🎈 | Aprende los opuestos | Video educativo para niños",
+  "miniatura": "¡Arriba y abajo!",
+  "description_es": "Aprende arriba, abajo, adentro y afuera con Enty y sus amigos, con ejemplos de la casa, el cuerpo y el jardín. Incluye un cuento para buscar el farol de Lumi, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+  "tags": [
+    "arriba y abajo",
+    "adentro y afuera",
+    "opuestos para niños",
+    "nociones espaciales preescolar",
+    "video educativo preescolar",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#ArribaYAbajo",
+    "#AprendeConEnty",
+    "#VideosEducativos"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a jugar con cuatro palabras: ¡arriba, abajo, adentro y afuera!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Arriba y abajo!",
+        "items": [
+          "globo:rojo",
+          "flor",
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Estas palabras nos dicen dónde están las cosas. Con ellas puedes encontrar tu pelota, tu zapato ¡y hasta a Kiki!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Dónde está?",
+        "items": [
+          "pelota:rojo",
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Antes de empezar, despierta tu cuerpo. Mueve las manitas, mueve los pies. ¡Ya estás listo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Listo?",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "La primera palabra es arriba. Dilo conmigo: ¡a-rri-ba! ¡Arriba! Estira los brazos hasta el cielo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Arriba",
+        "color": "celeste",
+        "item": "globo",
+        "sub": "¡Hasta el cielo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Arriba",
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Mira. El sol está arriba. La nube está arriba. ¡Yo tengo que levantar la cabeza para verlos!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "nube",
+            "x": 0.52,
+            "lugar": "aire"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Nubi flota arriba, muy arriba. ¡Hola, Nubi! Salúdala con tu manita levantada.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Qué más vemos arriba? La cometa baila con el viento, y de noche brillan la luna y las estrellas.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "cometa:rojo",
+          "luna",
+          "estrella:amarillo"
+        ],
+        "etiquetas": [
+          "Cometa",
+          "Luna",
+          "Estrella"
+        ],
+        "texto": "Arriba"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "En tu casa también hay cosas arriba. Mira el techo. ¿Ves la luz? ¡La luz está arriba!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Arriba en tu casa",
+        "items": [
+          "casa",
+          "farol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Las manzanas también crecen arriba, en las ramas del árbol. Para alcanzarlas, le pedimos ayuda a alguien más alto.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "arbol",
+          "manzana"
+        ],
+        "etiquetas": [
+          "Árbol",
+          "Manzana"
+        ],
+        "texto": "Arriba"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Qué tienes arriba de tu cabeza? ¡Tu pelo! Tócalo con las dos manos. ¡Muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Toca tu cabeza!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "La segunda palabra es abajo. Dilo conmigo: ¡a-ba-jo! ¡Abajo! Toca el piso con tus manitas.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Abajo",
+        "color": "verde",
+        "item": "piedra",
+        "sub": "¡Hasta el piso!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Abajo",
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Mira. La flor está abajo. La piedra está abajo. Para verlas, yo miro hacia el suelo.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.55
+          },
+          {
+            "item": "piedra",
+            "x": 0.78
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Tito camina abajo, despacito, por el suelo. ¡Hola, Tito! Él conoce todas las hojitas.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "feliz",
+            "accion": "caminar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja",
+            "x": 0.5
+          }
+        ],
+        "habla": "enty"
+      }
+    },
+    {
+      "texto": "¿Qué más vemos abajo? Los hongos del bosque, las conchas de la playa y las hojas que caen.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "hongo",
+          "concha",
+          "hoja"
+        ],
+        "etiquetas": [
+          "Hongo",
+          "Concha",
+          "Hoja"
+        ],
+        "texto": "Abajo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Mira el piso de tu casa. ¿Qué hay abajo? ¿Un tapete? ¿Un juguete? ¿Un zapato? Señálalo y dime: ¡abajo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Abajo en tu casa",
+        "items": [
+          "carro:rojo",
+          "pelota:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¿Qué tienes abajo, abajo, en tu cuerpo? ¡Tus pies! Mueve los deditos. ¡Hola, deditos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Tus pies!",
+        "items": [
+          "corazon:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Arriba está tu cabeza. Abajo están tus pies. ¡Y en medio está tu pancita! Dale palmaditas.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Cabeza, panza y pies",
+        "items": [
+          "sol",
+          "corazon:rojo",
+          "piedra"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Ahora los dos juntos. Yo digo y tú señalas con tu dedito. ¿Preparado? ¡Vamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Arriba o abajo?",
+        "items": [
+          "globo:azul",
+          "flor"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      },
+      "capitulo": "¿Arriba o abajo?"
+    },
+    {
+      "texto": "El globo vuela por el cielo. ¿Está arriba o abajo? Señálalo.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "globo:rojo",
+            "x": 0.68,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Arriba! El globo está arriba porque flota en el aire. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Arriba",
+        "color": "rojo",
+        "item": "globo",
+        "sub": "¡Está arriba!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "La fresa está en el suelo. ¿Está arriba o abajo? Señálala.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "fresa",
+            "x": 0.68
+          }
+        ]
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Abajo! La fresa está abajo, cerquita de la tierra. ¡Qué listo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Abajo",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "¡Está abajo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Mira bien: hay una estrella y una pelota. ¿Cuál está arriba?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "estrella:amarillo",
+            "x": 0.55,
+            "lugar": "aire"
+          },
+          {
+            "item": "pelota:azul",
+            "x": 0.78
+          }
+        ]
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La estrella! La estrella está arriba y la pelota está abajo. ¡Excelente!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Arriba",
+        "color": "amarillo",
+        "item": "estrella:amarillo",
+        "sub": "¡La estrella!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Una más, con tu cuerpo. Tus rodillas, ¿están arriba o abajo de tu pancita? Tócalas despacito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Y tus rodillas?",
+        "items": [
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Abajo! Tus rodillas están abajo de tu pancita. Y tu nariz está arriba. ¡Qué bien conoces tu cuerpo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Abajo",
+        "color": "azul",
+        "item": "corazon:azul",
+        "sub": "¡Tus rodillas!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Las cosas también suben y bajan. Subir es ir hacia arriba. Bajar es ir hacia abajo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Subir y bajar",
+        "items": [
+          "globo:verde",
+          "hoja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "La cometa sube, sube, sube con el viento. Sube tú también, de puntitas. ¡Más arriba!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.78,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "enty"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Y la hojita baja, baja, baja, dando vueltas. Baja tú también, hasta quedar sentadito.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja",
+            "x": 0.55,
+            "lugar": "aire"
+          },
+          {
+            "item": "hoja",
+            "x": 0.75
+          }
+        ]
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "En las escaleras también subimos y bajamos. Siempre despacito, un escalón a la vez y de la mano de un adulto.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Un escalón a la vez",
+        "items": [
+          "casa",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Subamos cinco escalones de mentiritas. Levanta las rodillas y cuenta: uno, dos, tres, cuatro, cinco. ¡Llegamos arriba!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "La tercera palabra es adentro. Dilo conmigo: ¡a-den-tro! ¡Adentro! Es como meterse en un abrazo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Adentro",
+        "color": "naranja",
+        "item": "casa",
+        "sub": "Dentro de casa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adentro",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Cuando estás adentro de tu casa, hay paredes, hay techo y estás calientito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Adentro de la casa",
+        "items": [
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Qué hacemos adentro de la casa? Comemos, leemos un cuento y dormimos en la cama.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "manzana",
+          "libro",
+          "luna"
+        ],
+        "etiquetas": [
+          "Comer",
+          "Leer",
+          "Dormir"
+        ],
+        "texto": "Adentro"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Qué hay adentro del regalo? ¡No se ve! Está escondido. Vamos a abrirlo juntos: uno, dos…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué hay adentro?",
+        "items": [
+          "regalo:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Tres! ¡Adentro había un osito! Hola, osito. ¡Qué calladito estabas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "¡Un osito!",
+        "color": "cafe",
+        "item": "oso",
+        "sub": "¡Estaba adentro!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "sonido": "pop"
+    },
+    {
+      "texto": "La semilla está adentro de la manzana. Las uvas tienen jugo adentro. ¡Qué rico!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "semilla",
+          "manzana",
+          "uva"
+        ],
+        "etiquetas": [
+          "Semilla",
+          "Manzana",
+          "Uva"
+        ],
+        "texto": "Adentro"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Los juguetes también tienen su lugar. Cuando terminas de jugar, los guardas adentro de su caja. ¡Buenas noches, juguetes!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A guardar!",
+        "items": [
+          "pelota:rojo",
+          "carro:azul",
+          "oso"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Haz una casita con tus manos, así, cerradita. Mete un dedito. ¡Tu dedito está adentro!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Casita de manos",
+        "items": [
+          "casa",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Y la cuarta palabra es afuera. Dilo conmigo: ¡a-fue-ra! ¡Afuera! Abre los brazos muy grandes.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Afuera",
+        "color": "verde",
+        "item": "arbol",
+        "sub": "¡Al aire libre!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Afuera",
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Afuera está el jardín. Hay viento, hay sol y hay mucho espacio para correr.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "arbol",
+            "x": 0.62
+          },
+          {
+            "item": "flor",
+            "x": 0.82
+          }
+        ]
+      }
+    },
+    {
+      "texto": "¿Qué hay afuera? Árboles, mariposas y flores. ¡Y muchos amigos para jugar!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "arbol",
+          "mariposa",
+          "flor"
+        ],
+        "etiquetas": [
+          "Árbol",
+          "Mariposa",
+          "Flor"
+        ],
+        "texto": "Afuera"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Si puedes, asómate a la ventana. ¿Qué ves allá afuera? ¿Un árbol? ¿Un carro? ¿Una nube? ¡Cuéntamelo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Qué ves afuera?",
+        "items": [
+          "arbol",
+          "carro:rojo",
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¿Y tu dedito? Sácalo de la casita de manos. ¡Pop! ¡Ahora tu dedito está afuera!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Pop!",
+        "items": [
+          "corazon:rojo",
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2,
+      "sonido": "pop"
+    },
+    {
+      "texto": "Otra vez. Adentro… afuera. Adentro… afuera. ¡Ja, ja! Tu dedito juega a las escondidas.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Adentro, afuera",
+        "items": [
+          "casa",
+          "arbol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Para ir afuera, siempre vamos con un adulto de la mano. ¡Así todos estamos seguros!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "De la mano",
+        "items": [
+          "corazon:rojo",
+          "arbol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Mira a Tito. Su casita va con él. Cuando tiene sueño, se mete adentro.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      }
+    },
+    {
+      "texto": "Y cuando quiere jugar, sale. ¡Hola, Tito! Adentro duerme, afuera juega.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "pelota:azul",
+            "x": 0.5
+          }
+        ],
+        "habla": "enty"
+      }
+    },
+    {
+      "texto": "Los animales también tienen un adentro. El conejo duerme adentro de su madriguera, y va afuera a comer zanahorias.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "El conejo",
+        "items": [
+          "conejo",
+          "zanahoria"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Jugamos a adivinar? Yo te digo algo y tú me dices: ¡adentro! o ¡afuera!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Adentro o afuera?",
+        "items": [
+          "casa",
+          "arbol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "saltar"
+      },
+      "capitulo": "¿Adentro o afuera?"
+    },
+    {
+      "texto": "Estás en tu cama, con tu cobija y tu almohada. ¿Estás adentro o afuera de la casa?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Adentro o afuera?",
+        "items": [
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Adentro! La cama está adentro de la casa. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Adentro",
+        "color": "naranja",
+        "item": "casa",
+        "sub": "¡Adentro!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Estás en el parque y ves un árbol muy alto. ¿Estás adentro o afuera?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Adentro o afuera?",
+        "items": [
+          "arbol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Afuera! El parque está afuera, al aire libre. ¡Lo sabes todo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Afuera",
+        "color": "verde",
+        "item": "arbol",
+        "sub": "¡Afuera!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Las semillitas de la sandía, ¿están adentro o afuera de la sandía?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Adentro o afuera?",
+        "items": [
+          "sandia"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Adentro! Por eso las vemos cuando la partimos. ¡Mmm, qué rica!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Adentro",
+        "color": "rojo",
+        "item": "sandia",
+        "sub": "¡Adentro!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: ¿Dónde está el farol de Lumi? Era de tardecita y Lumi buscaba algo.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "lumi",
+            "x": 0.5,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.25
+          }
+        ]
+      },
+      "capitulo": "Cuento: el farol de Lumi",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—Perdí mi farol —dijo Lumi bajito—. ¿Me ayudan a buscarlo antes de que llegue la noche?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "lumi",
+            "x": 0.3,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.72,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "lumi"
+      },
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Yo busco arriba! —dijo Kiki. Voló entre las ramas. Encontró una hoja, pero no el farol.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.45,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja",
+            "x": 0.7,
+            "lugar": "aire"
+          },
+          {
+            "item": "arbol",
+            "x": 0.82
+          }
+        ],
+        "habla": "kiki"
+      },
+      "sonido": "zum",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—Yo busco abajo —dijo Tito. Miró entre las piedras. Encontró un hongo, pero no el farol.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.3,
+            "expresion": "feliz",
+            "accion": "caminar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "piedra",
+            "x": 0.58
+          },
+          {
+            "item": "hongo",
+            "x": 0.78
+          }
+        ],
+        "habla": "tito"
+      },
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Yo busco afuera del bosque! —dijo Nubi. Vio el campo entero. Pero tampoco estaba el farol.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "nubi",
+            "x": 0.5,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor",
+            "x": 0.25
+          },
+          {
+            "item": "flor",
+            "x": 0.78
+          }
+        ],
+        "habla": "nubi"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Entonces yo pregunté: —¿Y adentro? ¿Ya buscamos adentro de la cueva? Todos entramos, de puntitas.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "caminar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.7,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "pausa": 1,
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Ahí estaba! El farol brillaba adentro de la cueva, calientito. —¡Gracias, amigos! —dijo Lumi. Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.45,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "farol",
+            "x": 0.62
+          }
+        ],
+        "habla": "lumi"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche"
+      }
+    },
+    {
+      "texto": "¡Qué buen equipo! Buscaron arriba, abajo, afuera y adentro. ¡Así se encuentran las cosas!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Lo encontraron!",
+        "items": [
+          "farol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Cuando pierdas un juguete, haz lo mismo: busca arriba, busca abajo, busca adentro y busca afuera.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A buscar!",
+        "items": [
+          "carro:rojo",
+          "pelota:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Hora de moverse! Ponte de pie. Vamos a bailar con nuestras cuatro palabras.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "globo:rojo",
+          "pelota:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor"
+    },
+    {
+      "texto": "¡Arriba! Brazos al cielo, de puntitas, como un globo. ¡Más alto, más alto!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Arriba!",
+        "items": [
+          "globo:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Abajo! Agáchate y toca el piso, como un caracol chiquito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Abajo!",
+        "items": [
+          "caracol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Adentro! Abrázate fuerte, como si estuvieras adentro de un regalo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adentro!",
+        "items": [
+          "regalo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Afuera! Abre los brazos y da una vuelta, como una mariposa en el jardín.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Afuera!",
+        "items": [
+          "mariposa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Más rápido! ¡Arriba! ¡Abajo! ¡Adentro! ¡Afuera! ¡Ja, ja, ja! ¡Qué divertido!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Más rápido!",
+        "items": [
+          "globo",
+          "caracol",
+          "regalo",
+          "mariposa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2,
+      "sonido": "boing"
+    },
+    {
+      "texto": "Ahora descansa. Respira y siente cómo el aire entra, adentro… y sale, afuera. Otra vez. Muy bien.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "nube",
+          "hoja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Vamos a repasar. Arriba: el globo. Abajo: la piedra.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "globo:rojo",
+          "piedra"
+        ],
+        "etiquetas": [
+          "Arriba",
+          "Abajo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso"
+    },
+    {
+      "texto": "Adentro: la casa. Afuera: el árbol. ¡Ya sabes cuatro palabras nuevas!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "globo:rojo",
+          "piedra",
+          "casa",
+          "arbol"
+        ],
+        "etiquetas": [
+          "Arriba",
+          "Abajo",
+          "Adentro",
+          "Afuera"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Arriba y abajo son contrarios. Adentro y afuera también son contrarios. ¡Dilo conmigo: con-tra-rios!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Contrarios!",
+        "items": [
+          "globo:rojo",
+          "piedra",
+          "casa",
+          "arbol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Ahora, adivinanzas! Mira los dibujos, piensa y señala con tu dedito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivinanzas!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Cuál de estas cosas vemos arriba, en el cielo?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "hongo",
+          "luna",
+          "piedra"
+        ],
+        "respuesta": "luna"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La luna! La luna está arriba, muy arriba. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Luna",
+        "color": "amarillo",
+        "item": "luna",
+        "sub": "¡Arriba!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "¿Quién camina abajo, por el suelo, con su casita?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "caracol",
+          "nube",
+          "cometa"
+        ],
+        "respuesta": "caracol"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡El caracol! Va por el suelo, despacito, igual que Tito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Caracol",
+        "color": "cafe",
+        "item": "caracol",
+        "sub": "¡Abajo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Si llueve mucho y no quieres mojarte, ¿adentro de cuál de estas te metes?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "flor",
+          "casa",
+          "pelota"
+        ],
+        "respuesta": "casa"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Adentro de la casa! Ahí estás seco y calientito. ¡Excelente!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Casa",
+        "color": "naranja",
+        "item": "casa",
+        "sub": "¡Adentro!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Última. ¿Cuál de estos crece afuera, en el parque, y da sombra?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "lapiz",
+          "pastel",
+          "arbol"
+        ],
+        "respuesta": "arbol"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡El árbol! Crece afuera y nos regala su sombra. ¡Ganaste todas las adivinanzas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Árbol",
+        "color": "verde",
+        "item": "arbol",
+        "sub": "¡Afuera!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "¡Qué bien jugaste hoy! Aprendimos arriba, abajo, adentro y afuera.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Hoy, en tu casa, busca una cosa que esté arriba, una que esté abajo y una que esté adentro de algo. ¡Enséñaselas a tu familia!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "¡Adiós, amiguitos! Manitas arriba… manitas abajo… ¡y un beso hacia afuera! ¡Nos vemos pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "sonido": "campanita"
+    }
+  ]
+}

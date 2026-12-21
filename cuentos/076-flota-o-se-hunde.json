@@ -1,0 +1,245 @@
+{
+  "slug": "flota-o-se-hunde",
+  "theme": "curiosidad y decir no sé",
+  "setting": "el estanque",
+  "moral_es": "decir «no sé» es el comienzo de descubrir",
+  "title_es": "¿Flota o se hunde, Tito? 🍎",
+  "title_en": "Will It Float or Sink, Tito? 🍎",
+  "description_es": "¿Su hijo pregunta «¿por qué?» todo el día? Enty y Tito prueban qué flota y qué se hunde en el estanque. Un cuento sobre la curiosidad y decir «no sé» sin pena.",
+  "description_en": "Does your child ask why all day long? Enty and Tito test what floats and what sinks in the pond. A story about curiosity and saying I don't know.",
+  "scenes": [
+    {
+      "narration_es": "¡Plop! La piedra se hundió. ¿Y la manzana, también se hunde?",
+      "narration_en": "Plop! The stone sank. Will the apple sink too?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—Tito, tú sabes todo. ¿Flota o se hunde? —preguntó Enty.",
+      "narration_en": "\"Tito, you know everything. Does it float or sink?\" asked Enty.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito se acomodó los lentes: —Pues… ¡no sé! ¡Vamos a probar!",
+      "narration_en": "Tito fixed his glasses. \"Well… I don't know! Let's try it!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "La hoja: ¡flota! La concha: ¡plop, se hunde! ¿Y la manzana…?",
+      "narration_en": "The leaf: it floats! The shell: plop, it sinks! And the apple…?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.38,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "¡La manzana flotó como un barquito rojo! —¡Lo descubrimos juntos!",
+      "narration_en": "The apple floated like a little red boat! \"We found out together!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¿Y yo floto? —preguntó Tito. Enty sonrió: —Pues… ¡no sé!",
+      "narration_en": "\"And do I float?\" asked Tito. Enty smiled. \"Well… I don't know!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "slug": "kiki-hace-trampa",
+  "theme": "jugar limpio",
+  "setting": "el huerto",
+  "moral_es": "jugar limpio hace que ganar sea divertido de verdad",
+  "title_es": "¡Kiki hizo trampa en las escondidas! 🙈",
+  "title_en": "Kiki Peeked at Hide-and-Seek! 🙈",
+  "description_es": "¿A su hijo le cuesta seguir las reglas del juego? Kiki abre un ojito en las escondidas y descubre que así no tiene chiste. Un cuento sobre jugar limpio.",
+  "description_en": "Does your child find game rules hard? Kiki peeks during hide-and-seek and finds out it's no fun that way. A story about playing fair.",
+  "scenes": [
+    {
+      "narration_es": "¡Uno, dos, tres! Kiki cuenta para las escondidas… ¡con un ojito abierto!",
+      "narration_en": "One, two, three! Kiki counts for hide-and-seek… with one eye open!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¡Te encontré, Enty! ¡Te encontré, Nubi! —gritó en un segundo.",
+      "narration_en": "\"Found you, Enty! Found you, Nubi!\" she shouted in one second.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Ganó tres veces seguidas, pero sus amigos ya no se reían.",
+      "narration_en": "She won three times in a row, but her friends had stopped laughing.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Kiki bajó la cabecita: —Hice trampa. Abrí un ojito. ¿Empezamos otra vez?",
+      "narration_en": "Kiki lowered her little head. \"I peeked. I'm sorry. Can we start again?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Ahora sí contó con los ojos bien cerrados… ¡y buscó, buscó y buscó!",
+      "narration_en": "This time she counted with her eyes shut tight… and she searched and searched!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¡Nubi estaba justo arriba de ella! ¡Ja, ja! ¡Esa sí fue divertida!",
+      "narration_en": "Nubi was right above her! Ha, ha! Now that was fun!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    }
+  ]
+}

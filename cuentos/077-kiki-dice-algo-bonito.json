@@ -1,0 +1,208 @@
+{
+  "slug": "kiki-dice-algo-bonito",
+  "theme": "decir algo bonito de los demás",
+  "setting": "la nieve",
+  "moral_es": "una palabra bonita hace brillar a los demás",
+  "title_es": "¡Kiki solo habla de Kiki! ❄️",
+  "title_en": "Kiki Only Talks About Kiki! ❄️",
+  "description_es": "¿Cómo enseñar a reconocer lo bueno de los demás? Kiki presume sin parar, hasta que dice algo bonito de Lumi y la hace brillar. Un cuento sobre las palabras amables.",
+  "description_en": "How do you teach kids to notice the good in others? Kiki shows off nonstop, until she says something nice about Lumi and makes her glow. A story about kind words.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum! —¡Mírenme! ¡Soy la más rápida de toda la nieve! —gritó Kiki.",
+      "narration_en": "Zoom! \"Look at me! I'm the fastest in all the snow!\" shouted Kiki.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Y la que gira mejor! ¡Y la que canta más! Lumi se fue apagando.",
+      "narration_en": "\"And the best at spinning! And the loudest singer!\" Lumi's light began to fade.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Enty preguntó bajito: —Kiki, ¿y qué hace bonito Lumi?",
+      "narration_en": "Enty asked softly, \"Kiki, what does Lumi do beautifully?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Kiki se quedó quieta, por primera vez, y miró a su amiga.",
+      "narration_en": "Kiki stayed still, for the very first time, and looked at her friend.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Lumi, tu luz es la más bonita del mundo. ¡Y Lumi brilló!",
+      "narration_en": "\"Lumi, your light is the prettiest in the world.\" And Lumi glowed!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "grande"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Kiki sonrió: —¡Mírenla! ¡Es la que más brilla de toda la nieve!",
+      "narration_en": "Kiki smiled. \"Look at her! She's the brightest in all the snow!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

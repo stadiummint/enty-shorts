@@ -1,0 +1,227 @@
+{
+  "slug": "el-achis-de-enty",
+  "theme": "dejarse cuidar",
+  "setting": "los girasoles al atardecer",
+  "moral_es": "cuando te sientes mal, dejarte cuidar te ayuda a sanar",
+  "title_es": "¡Achís! Enty está resfriado 🤧",
+  "title_en": "Achoo! Enty Has a Cold 🤧",
+  "description_es": "¿Su pequeño está enfermito? Enty quiere seguir jugando aunque estornuda sin parar, y sus amigos lo consienten hasta que mejora. Un cuento sobre descansar y dejarse cuidar.",
+  "description_en": "Is your little one feeling sick? Enty wants to keep playing even though he can't stop sneezing, and his friends look after him. A story about rest and being cared for.",
+  "scenes": [
+    {
+      "narration_es": "¡Aaa… aaa… achís! ¡Enty estornudó y todos los girasoles se despeinaron!",
+      "narration_en": "Aaa… aaa… achoo! Enty sneezed and messed up all the sunflowers' hair!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.25,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Estoy bien, quiero jugar! —dijo, pero su hojita estaba caída.",
+      "narration_en": "\"I'm fine, I want to play!\" he said, but his little leaf was droopy.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Hoy te toca descansar —dijo Nubi—. Nosotros te cuidamos.",
+      "narration_en": "\"Today you get to rest,\" said Nubi. \"We'll take care of you.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Kiki trajo fresas, Lumi le dio calorcito y Nubi cantó bajito.",
+      "narration_en": "Kiki brought strawberries, Lumi kept him warm and Nubi sang softly.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.33,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Enty durmió y durmió… y despertó con la hojita bien paradita.",
+      "narration_en": "Enty slept and slept… and woke up with his little leaf standing tall.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Gracias, amigos! Ya no estornu… aaa… ¡achís! ¡Ay, fue la flor!",
+      "narration_en": "\"Thank you, friends! No more snee… aaa… achoo! Oh, it was the flower!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.53,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "enty"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "slug": "el-camino-de-piedritas",
+  "theme": "perdonar",
+  "setting": "la nieve al atardecer",
+  "moral_es": "perdonar a un amigo abre la puerta a algo más bonito",
+  "title_es": "¡Nubi deshizo el camino de Enty! ❄️",
+  "title_en": "Nubi Messed Up Enty's Path! ❄️",
+  "description_es": "¿Cómo enseñar a perdonar? Nubi arruina sin querer el camino de piedritas de Enty, y al arreglarlo juntos aparece una sorpresa. Un cuento sobre el perdón entre amigos.",
+  "description_en": "How do you teach forgiveness? Nubi ruins Enty's pebble path by accident, and fixing it together brings a surprise. A story about forgiving a friend.",
+  "scenes": [
+    {
+      "narration_es": "¡Fuuu! Nubi sopló muy fuerte, ¡y las piedritas de Enty salieron volando!",
+      "narration_en": "Whoosh! Nubi blew too hard, and Enty's pebbles went flying!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.45,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.58,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Era su caminito en la nieve. Enty se quedó calladito, muy triste.",
+      "narration_en": "It was his little path in the snow. Enty went quiet, and very sad.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.68,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.45,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.88,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Perdón, Enty. Fue sin querer —dijo Nubi con una lagrimita.",
+      "narration_en": "\"I'm sorry, Enty. I didn't mean to,\" said Nubi with a little tear.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Enty respiró, la miró y sonrió: —Te perdono. ¿Lo hacemos juntos?",
+      "narration_en": "Enty took a breath, looked at her and smiled. \"I forgive you. Shall we make it together?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Piedrita por aquí, piedrita por allá… ¡y el camino formó un corazón!",
+      "narration_en": "A pebble here, a pebble there… and the path made a heart!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.38,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.62,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Quedó más bonito que antes! —rio Enty—. Nubi, ¡pero ya no soples!",
+      "narration_en": "\"It's even prettier than before!\" laughed Enty. \"But Nubi, no more blowing!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    }
+  ]
+}

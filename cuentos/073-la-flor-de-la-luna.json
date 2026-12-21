@@ -1,0 +1,241 @@
+{
+  "slug": "la-flor-de-la-luna",
+  "theme": "observar en silencio",
+  "setting": "el huerto de noche",
+  "moral_es": "hay cosas hermosas que solo se ven con calma",
+  "title_es": "La flor que despierta de noche, Enty 🌙",
+  "title_en": "Enty and the Flower That Wakes at Night 🌙",
+  "description_es": "¿Buscan un cuento tranquilo para dormir? Enty y Tito esperan en silencio a que una flor se abra con la luna. Un cuento sobre observar con calma.",
+  "description_en": "Looking for a quiet bedtime story? Enty and Tito wait in silence for a flower to open under the moon. A story about watching calmly.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… ¿oyes eso? En el huerto, una florecita está a punto de despertar.",
+      "narration_en": "Shhh… do you hear that? In the garden, a little flower is about to wake up.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.65,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¿Despierta de noche? —preguntó Enty—. ¡Pero si todas las flores duermen!",
+      "narration_en": "\"It wakes up at night?\" asked Enty. \"But all the flowers are asleep!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Esta espera a la luna —dijo Tito bajito—. Siéntate y mira.",
+      "narration_en": "\"This one waits for the moon,\" Tito said softly. \"Sit down and watch.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Esperaron calladitos. Un grillo cantó. El viento pasó de puntitas.",
+      "narration_en": "They waited quietly. A cricket sang. The wind tiptoed by.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Y entonces, despacio, muy despacio… la flor se abrió, grande y hermosa.",
+      "narration_en": "And then, slowly, so slowly… the flower opened, big and beautiful.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Buenos días, florecita —susurró Enty bostezando—. Y para mí… buenas noches.",
+      "narration_en": "\"Good morning, little flower,\" whispered Enty with a yawn. \"And for me… good night.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    }
+  ]
+}

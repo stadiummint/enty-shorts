@@ -1,0 +1,260 @@
+{
+  "slug": "a-que-jugamos",
+  "theme": "ponerse de acuerdo",
+  "setting": "la colina",
+  "moral_es": "cuando dos ideas se juntan, sale un juego mejor",
+  "title_es": "¡Kiki y Enty no se ponen de acuerdo! ⚽",
+  "title_en": "Kiki and Enty Can't Agree! ⚽",
+  "description_es": "¿En casa todos quieren jugar a algo distinto? Kiki quiere pelota y Enty quiere cometa, hasta que juntan sus ideas. Un cuento sobre ponerse de acuerdo.",
+  "description_en": "Does everyone at home want to play something different? Kiki wants the ball and Enty wants the kite, until they mix their ideas. A story about finding agreement.",
+  "scenes": [
+    {
+      "narration_es": "—¡Pelota! —¡Cometa! —¡Pelota! —¡Cometa! ¿Qué está pasando en la colina?",
+      "narration_en": "\"Ball!\" \"Kite!\" \"Ball!\" \"Kite!\" What is going on up on the hill?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.12,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "cometa",
+          "x": 0.88,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Kiki quería la pelota y Enty la cometa. Nadie jugaba a nada.",
+      "narration_en": "Kiki wanted the ball and Enty wanted the kite. So nobody played anything.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.12,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "cometa",
+          "x": 0.88,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "Tito llegó despacito: —¿Y si juntan las dos ideas?",
+      "narration_en": "Tito came along slowly. \"What if you put both ideas together?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.48,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Zum! La pelota voló alto, muy alto, ¡y la cometa bajó a tocarla!",
+      "narration_en": "Zoom! The ball flew high, so high, and the kite swooped down to tap it!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.45,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "cometa",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Inventamos la pelocometa! —gritó Kiki, muerta de risa.",
+      "narration_en": "\"We invented kite-ball!\" shouted Kiki, giggling and giggling.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Y mañana, ¿a qué jugamos? —¡Pelota! —¡Cometa! ¡Ja, ja, ja!",
+      "narration_en": "\"And what shall we play tomorrow?\" \"Ball!\" \"Kite!\" Ha, ha, ha!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "slug": "te-puedo-dar-un-abrazo",
+  "theme": "preguntar antes de abrazar",
+  "setting": "los girasoles",
+  "moral_es": "cada quien elige cómo le gusta que le den cariño",
+  "title_es": "¿Te puedo dar un abrazo, Lumi? 💛",
+  "title_en": "Can I Give You a Hug, Lumi? 💛",
+  "description_es": "¿Cómo enseñar a respetar el espacio de los demás? Enty aprende a preguntar antes de abrazar, y Lumi elige su propio saludo. Un cuento sobre el cariño con respeto.",
+  "description_en": "How do you teach kids to respect personal space? Enty learns to ask before hugging, and Lumi picks her own greeting. A story about caring with respect.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing! ¡Abrazo para Nubi! ¡Boing! ¡Hoy Enty reparte abrazos a todos!",
+      "narration_en": "Boing! A hug for Nubi! Boing! Today Enty is giving hugs to everyone!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Corrió hacia Lumi con los brazos abiertos, ¡y Lumi se hizo para atrás!",
+      "narration_en": "He ran to Lumi with open arms, and Lumi backed away!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¿Ya no me quieres? —preguntó Enty. —Sí, pero hoy no quiero abrazos.",
+      "narration_en": "\"Don't you like me anymore?\" asked Enty. \"I do, but no hugs today.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty pensó un poquito: —Entonces te pregunto. ¿Cómo quieres que te salude?",
+      "narration_en": "Enty thought for a bit. \"Then I'll ask you. How would you like me to say hello?\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Con un bailecito! Dos vueltas, un saltito y ¡tilín! Lumi brilló.",
+      "narration_en": "\"With a little dance!\" Two twirls, one hop and ding! Lumi glowed.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Ahora Enty siempre pregunta primero. ¿Y tú, cómo quieres que te salude?",
+      "narration_en": "Now Enty always asks first. And you, how would you like him to say hello?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

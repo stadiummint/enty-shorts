@@ -1,0 +1,226 @@
+{
+  "slug": "kiki-no-puede-dormir",
+  "theme": "relajar el cuerpo",
+  "setting": "la playa de noche",
+  "moral_es": "aflojar el cuerpo poquito a poquito trae el sueño",
+  "title_es": "Kiki no puede dormir 🌊",
+  "title_en": "Kiki Can't Fall Asleep 🌊",
+  "description_es": "¿A su hijo le cuesta dormirse? Kiki aprende con las olas a soltar sus alitas, su pancita y sus ojitos. Un cuento de calma para la hora de dormir.",
+  "description_en": "Does your child have trouble falling asleep? With the waves, Kiki learns to relax her wings, her tummy and her eyes. A calm story for bedtime.",
+  "scenes": [
+    {
+      "narration_es": "¿Y tú, ya tienes sueño? Kiki no. ¡Sus alitas no se quieren dormir!",
+      "narration_en": "Are you sleepy yet? Kiki isn't. Her little wings won't go to sleep!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—Escucha las olas —dijo Tito—. Vienen… y se van.",
+      "narration_en": "\"Listen to the waves,\" said Tito. \"In they come… and out they go.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Viene la ola… y se aflojan las alitas. Shhh…",
+      "narration_en": "In comes the wave… and her little wings go soft. Shhh…",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Viene otra ola… y se afloja la pancita. Shhh…",
+      "narration_en": "In comes another wave… and her little tummy goes soft. Shhh…",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Viene la última, chiquitita… y se cierran los ojitos. Shhh…",
+      "narration_en": "In comes the last one, so tiny… and her little eyes close. Shhh…",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.55,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¿Kiki? —preguntó Tito. Kiki no contestó. Ya soñaba con el mar.",
+      "narration_en": "\"Kiki?\" asked Tito. Kiki didn't answer. She was already dreaming of the sea.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.52,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.38,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "tito"
+    }
+  ]
+}
