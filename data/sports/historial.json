@@ -272,5 +272,25 @@
     "youtube_id": "3gQQ7O-6RNk",
     "publicar_en": "2026-12-21T21:00:00Z",
     "segundos": 34.8
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "el-saco-verde-del-campeon",
+    "title_es": "El premio más famoso del golf es… ¡un saco verde! ⛳",
+    "deporte": "golf",
+    "tema": "tradiciones",
+    "youtube_id": "Hcvdhqd6FPY",
+    "publicar_en": "2026-12-21T23:00:00Z",
+    "segundos": 26.9
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "el-primer-oro-olimpico-del-voleibol",
+    "title_es": "El primer oro olímpico del voleibol femenino 🏐",
+    "deporte": "voleibol",
+    "tema": "superación",
+    "youtube_id": "29xXp-v28BQ",
+    "publicar_en": "2026-12-22T01:00:00Z",
+    "segundos": 28.9
   }
 ]
