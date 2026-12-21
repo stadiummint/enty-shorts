@@ -25,7 +25,14 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "METROS"
+        }
+      }
     },
     {
       "narration_es": "Nadando rápido vas mirando al fondo, y no ves la pared que viene.",
@@ -34,7 +41,10 @@
         "tipo": "icono",
         "objeto": "cronometro"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "alberca"
+      }
     },
     {
       "narration_es": "La línea oscura te guía derecho, como un camino en el agua.",
@@ -44,7 +54,12 @@
         "valor": "50",
         "unidad": "m"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      }
     },
     {
       "narration_es": "Al ver la T, el nadador sabe cuándo dar la vuelta sin perder un segundo.",
@@ -53,7 +68,14 @@
         "tipo": "icono",
         "objeto": "medalla"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "SEGUNDO"
+        }
+      }
     },
     {
       "narration_es": "¿Ya te habías fijado en la T? Comenta.",
@@ -61,7 +83,10 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "alberca"
+      }
     }
   ]
 }

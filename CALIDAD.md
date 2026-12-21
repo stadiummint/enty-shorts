@@ -57,6 +57,8 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 
 | `PROTAGONISTA_CAMBIA` | quien señala, presenta o piensa tiene otra piel o pelo en otra escena del mismo Short | revisión del 19 dic: en voleibol, Bolt, Pickles, hockey y tenis el protagonista cambiaba de cara en cada escena (regla de SM: «el mismo protagonista de principio a fin») | `ilustrado.semillas()`: el protagonista sale de la semilla del `slug`, no de la escena; los demás cambian y nunca se le parecen. El control usa las mismas semillas que el render |
 | `COLOR_CONTRADICE` | la voz dice «pelotas blancas/negras/amarillas» y se dibuja una pelota de otro color | revisión del 19 dic: tenis decía «se jugó con pelotas blancas» y «Wimbledon siguió con pelotas blancas» con la pelota amarilla en pantalla | objetos `pelota_tenis_blanca` y `pelota_tenis_negra`; la guía de Sports pide el color que dice la voz |
+| `BANDERA_EN_BLANCO` | una escena `bandera` (o un objeto `bandera_XXX`) de un país que el dibujo no conoce: saldría una tela blanca | revisión del 20 dic: en «El campeón que nadó en el mar» la bandera de Hungría (HUN) salió blanca | `ilustrado.FRANJAS` agrega HUN, GER, ENG, SCO, JAM, NED y CAN (todos los países de la cola) |
+| `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
@@ -123,6 +125,10 @@ python -m salud.programa --tabla         # la programación del día
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- Stories (revisión del 20 dic): en el estanque, los objetos que la voz pone «sobre el agua» salen en el pasto («El barquito
+  de Tito»: la hoja y Tito nunca flotan; «La piedrita que saltó más lejos»: las piedras no saltan en el agua) y las flores de
+  adorno salen dentro del estanque. Falta un `lugar: agua` para objetos y personajes y que el adorno respete el estanque.
+- Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
 - Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo

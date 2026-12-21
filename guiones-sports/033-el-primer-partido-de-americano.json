@@ -26,7 +26,17 @@
         "valor": "25",
         "contar": true
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "noche": false,
+        "cifra": {
+          "valor": "25",
+          "etiqueta": "JUGADORES"
+        }
+      }
     },
     {
       "narration_es": "Fue en mil ochocientos sesenta y nueve, entre Rutgers y Princeton.",
@@ -35,7 +45,16 @@
         "tipo": "numero",
         "valor": "1869"
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "noche": false,
+        "cifra": {
+          "valor": "1869",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "El balón era redondo y se pegaba con los pies, las manos o los puños.",
@@ -45,7 +64,13 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "objeto": "balon_cafe",
+        "noche": false
+      }
     },
     {
       "narration_es": "Lo vieron unas cien personas, y Rutgers ganó seis a cuatro.",
@@ -58,7 +83,19 @@
         "goles_visitante": "4",
         "extra": "1869"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2,
+        "noche": false,
+        "marcador": [
+          "RUT",
+          "PRI",
+          "6",
+          "4"
+        ]
+      }
     },
     {
       "narration_es": "Hoy juegan once por lado. ¿Te imaginas veinticinco? Comenta.",
@@ -76,7 +113,21 @@
           }
         ]
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1869",
+            "valor": "25"
+          },
+          {
+            "etiqueta": "HOY",
+            "valor": "11"
+          }
+        ],
+        "unidad": "JUGADORES"
+      }
     }
   ]
 }

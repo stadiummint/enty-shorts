@@ -26,7 +26,15 @@
         "valor": "15",
         "objeto": "medalla"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "cifra": {
+          "valor": "15",
+          "etiqueta": "CORREDORES"
+        }
+      }
     },
     {
       "narration_es": "Fue en mil ochocientos noventa y siete, un año después del primer maratón olímpico.",
@@ -38,7 +46,15 @@
           "1897"
         ]
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1897",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "Ganó John McDermott en dos horas y cincuenta y cinco minutos. Solo diez llegaron a la meta.",
@@ -49,7 +65,16 @@
         "objeto": "cronometro",
         "contar": false
       },
-      "sonido": "publico"
+      "sonido": "publico",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "objeto": "cronometro",
+        "cifra": {
+          "valor": "2:55",
+          "etiqueta": "HORAS"
+        }
+      }
     },
     {
       "narration_es": "Hoy salen decenas de miles, y se corre cada año desde entonces.",
@@ -58,7 +83,11 @@
         "tipo": "icono",
         "objeto": "medalla"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      }
     },
     {
       "narration_es": "¿Tú correrías un maratón? Comenta. Todo empezó con quince corredores.",
@@ -66,7 +95,11 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar"
+      }
     }
   ]
 }

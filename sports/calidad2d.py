@@ -6,8 +6,9 @@
 
 Dibuja cada escena en varios momentos, con sus subtítulos, y mide las reglas 2D de CALIDAD.md: textos cortados en
 la orilla, subtítulos encima de un número o título, números en la zona que tapa YouTube, siglas sueltas, escenas
-vacías, escenas que truenan, un protagonista que cambia de cara entre escenas y una pelota de
-otro color del que dice la voz. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
+vacías, escenas que truenan, un protagonista que cambia de cara entre escenas, una pelota de
+otro color del que dice la voz, banderas que no se saben dibujar y escenas de un
+guion sin `dibujo`. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
 """
 from __future__ import annotations
 
@@ -73,6 +74,12 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
             err("SIGLA_SUELTA", f"«{etq}» en la cifra: usa la bandera o la palabra completa", 0)
     dep = plan.get("_deporte", "")
     obj = str(plan.get("objeto", ""))
+    paises = [str(plan.get("pais", "")).upper()] if plan.get("lugar") == "bandera" else []
+    if obj.startswith("bandera_"):
+        paises.append(obj.split("_", 1)[1].upper())
+    for pais in paises:
+        if pais not in ilustrado.FRANJAS:
+            err("BANDERA_EN_BLANCO", f"la bandera de «{pais}» no está dibujada: saldría una tela blanca", 0)
     estadio_ajeno = plan.get("lugar") == "estadio" and dep not in ("futbol", "americano")   # americano usa la cancha
     if dep and dep != "futbol" and (estadio_ajeno or obj in ("balon", "balon_clasico", "futbol")):
         err("OTRO_DEPORTE", f"{dep} dibujado con {'el estadio' if plan.get('lugar') == 'estadio' else 'el balón'} de fútbol", 0)
@@ -140,6 +147,12 @@ def revisar_guion(ruta: Path) -> list[dict]:
     """Todas las escenas de un guion y, además, que el protagonista sea el mismo en todas."""
     rostros: dict = {}
     errores = []
+    g = json.loads(ruta.read_text(encoding="utf-8"))
+    for i, sc in enumerate(g["scenes"]):   # obligatorio desde el 19 dic: sin él la escena sale genérica
+        if not sc.get("dibujo"):
+            errores.append({"escena": f"{g.get('slug', ruta.stem)}#{i}", "idioma": "es", "regla": "ESCENA_SIN_DIBUJO",
+                            "detalle": "la escena no trae `dibujo`: se arma uno genérico que no muestra lo que dice la voz",
+                            "segundo": 0})
     for e in _escenas_guion(ruta):
         errores += revisar_escena(*e, rostros=rostros)
     if len(rostros) > 1:

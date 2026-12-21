@@ -24,7 +24,13 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_tenis",
+        "camiseta": "blanco"
+      }
     },
     {
       "narration_es": "Es el torneo más antiguo, y la regla viene de la época victoriana.",
@@ -34,7 +40,11 @@
         "valor": "ENG",
         "contar": false
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ENG"
+      }
     },
     {
       "narration_es": "Entonces se veía de mala educación que se notara el sudor en la ropa.",
@@ -44,7 +54,14 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "redoble"
+      "sonido": "redoble",
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "accion": "presentar",
+        "objeto": "pelota_tenis",
+        "camiseta": "blanco"
+      }
     },
     {
       "narration_es": "La regla es tan estricta que hasta las suelas y las agujetas deben ser casi blancas.",
@@ -53,7 +70,13 @@
         "tipo": "icono",
         "objeto": "trofeo"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "accion": "senalar",
+        "camiseta": "blanco"
+      }
     },
     {
       "narration_es": "¿Te parece justa la regla? Comenta. En Wimbledon, todo es blanco por el sudor.",
@@ -61,7 +84,13 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "accion": "festejar",
+        "camiseta": "blanco"
+      }
     }
   ]
 }

@@ -904,17 +904,28 @@ def maquina_hielo(ctx, x, piso, s, t, persona=None):
         persona.dibujar(ctx, x + w * 0.18, piso - h - 0.3 * s, s * 0.75, t, {"sentado": True, "brazos": "sostiene", "mira": -1})
 
 
+FRANJAS = {"FRA": ("v", [hx("0055a4"), (1, 1, 1), hx("ef4135")]),
+           "MEX": ("v", [hx("006847"), (1, 1, 1), hx("ce1126")]),
+           "ITA": ("v", [hx("009246"), (1, 1, 1), hx("ce2b37")]),
+           "CRI": ("h", [hx("002b7f"), (1, 1, 1), hx("ce1126"), hx("ce1126"), (1, 1, 1), hx("002b7f")]),
+           "ARG": ("h", [hx("74acdf"), (1, 1, 1), hx("74acdf")]),
+           "COL": ("h", [hx("fcd116"), hx("fcd116"), hx("003893"), hx("ce1126")]),
+           "ESP": ("h", [hx("aa151b"), hx("f1bf00"), hx("f1bf00"), hx("aa151b")]),
+           "ALE": ("h", [(0.1, 0.1, 0.1), hx("dd0000"), hx("ffce00")]),
+           "BRA": ("h", [hx("009c3b")]), "USA": ("usa", []), "JPN": ("jpn", []),
+           "GER": ("h", [(0.1, 0.1, 0.1), hx("dd0000"), hx("ffce00")]),
+           "HUN": ("h", [hx("ce2939"), (1, 1, 1), hx("477050")]),
+           "NED": ("h", [hx("ae1c28"), (1, 1, 1), hx("21468b")]),
+           "CAN": ("v", [hx("d80621"), (1, 1, 1), (1, 1, 1), hx("d80621")]),
+           "ENG": ("cruz", [(1, 1, 1), hx("ce1124")]),
+           "SCO": ("aspa", [hx("005eb8"), (1, 1, 1)]),
+           "JAM": ("aspa", [hx("009b3a"), hx("fed100")])}
+
+
 def bandera(ctx, x, y, w, t, pais: str):
-    """Banderas sencillas de franjas (las que salen en los guiones); otras: blanca con el código."""
-    franjas = {"FRA": ("v", [hx("0055a4"), (1, 1, 1), hx("ef4135")]),
-               "MEX": ("v", [hx("006847"), (1, 1, 1), hx("ce1126")]),
-               "ITA": ("v", [hx("009246"), (1, 1, 1), hx("ce2b37")]),
-               "CRI": ("h", [hx("002b7f"), (1, 1, 1), hx("ce1126"), hx("ce1126"), (1, 1, 1), hx("002b7f")]),
-               "ARG": ("h", [hx("74acdf"), (1, 1, 1), hx("74acdf")]),
-               "COL": ("h", [hx("fcd116"), hx("fcd116"), hx("003893"), hx("ce1126")]),
-               "ESP": ("h", [hx("aa151b"), hx("f1bf00"), hx("f1bf00"), hx("aa151b")]),
-               "ALE": ("h", [(0.1, 0.1, 0.1), hx("dd0000"), hx("ffce00")]),
-               "BRA": ("h", [hx("009c3b")]), "USA": ("usa", []), "JPN": ("jpn", [])}
+    """Banderas sencillas (las que salen en los guiones). Un país que no está aquí saldría en blanco: el control
+    lo marca (`BANDERA_EN_BLANCO`, revisión del 20 dic: Hungría salió como una tela blanca)."""
+    franjas = FRANJAS
     h = w * 0.66
     miembro(ctx, x - w / 2 - 12, y - h / 2 - 20, x - w / 2 - 12, y + h * 1.6, 14, (0.6, 0.6, 0.65), 4)
     ctx.save()
@@ -967,6 +978,32 @@ def bandera(ctx, x, y, w, t, pais: str):
         ctx.arc(0, 0, h * 0.28, 0, 2 * math.pi)
         ctx.set_source_rgb(*hx("bc002d"))
         ctx.fill()
+    elif modo == "cruz":     # Inglaterra: cruz roja sobre blanco
+        ctx.rectangle(-w, -h, w * 2, h * 2)
+        ctx.set_source_rgb(*cols[0])
+        ctx.fill()
+        ctx.rectangle(-w, -h * 0.1, w * 2, h * 0.2)
+        ctx.rectangle(-h * 0.1, -h, h * 0.2, h * 2)
+        ctx.set_source_rgb(*cols[1])
+        ctx.fill()
+    elif modo == "aspa":     # Escocia y Jamaica: un aspa (X) de esquina a esquina
+        ctx.rectangle(-w, -h, w * 2, h * 2)
+        ctx.set_source_rgb(*cols[0])
+        ctx.fill()
+        for a, b in ((-1, -1), (-1, 1)):
+            ctx.move_to(a * w / 2, b * h / 2)
+            ctx.line_to(-a * w / 2, -b * h / 2)
+        ctx.set_source_rgb(*cols[1])
+        ctx.set_line_width(h * 0.2)
+        ctx.stroke()
+        if pais == "JAM":    # triángulos negros a los lados
+            for lado in (-1, 1):
+                ctx.move_to(lado * w / 2, -h / 2 + h * 0.12)
+                ctx.line_to(lado * w * 0.1, 0)
+                ctx.line_to(lado * w / 2, h / 2 - h * 0.12)
+                ctx.close_path()
+            ctx.set_source_rgb(0.05, 0.05, 0.05)
+            ctx.fill()
     else:
         ctx.rectangle(-w, -h, w * 2, h * 2)
         ctx.set_source_rgb(1, 1, 1)
@@ -1094,6 +1131,8 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         tele_antigua(ctx, x, y, tam * 2.4, t)
     elif nombre == "camiseta_amarilla":
         camiseta(ctx, x, y, tam * 2, (0.99, 0.84, 0.1), t)
+    elif nombre == "saco_verde":     # el saco verde del campeón del Masters
+        camiseta(ctx, x, y, tam * 2, (0.05, 0.42, 0.22), t)
     elif nombre.startswith("pelota_tenis"):   # pelota_tenis (amarilla), pelota_tenis_blanca, pelota_tenis_negra
         color = COLOR_TENIS.get(nombre.rsplit("_", 1)[-1], COLOR_TENIS["tenis"])
         circulo(ctx, x, y, tam, color, max(4, tam * 0.07))
@@ -1152,6 +1191,49 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         tabla_surf(ctx, x, y, tam, t)
     elif nombre.startswith("bandera_"):
         bandera(ctx, x, y, tam * 2.4, t, nombre.split("_", 1)[1].upper())
+    elif nombre == "antorcha":       # antorcha olímpica: mango dorado y llama que tiembla
+        antorcha(ctx, x, y, tam, t)
+    elif nombre == "draisiana":      # la primera bici (1817): dos ruedas de madera, sin pedales
+        draisiana(ctx, x, y, tam, t)
+
+
+def antorcha(ctx, x, y, tam, t):
+    ctx.new_path()
+    ctx.move_to(x - tam * 0.32, y - tam * 0.2)
+    ctx.line_to(x + tam * 0.32, y - tam * 0.2)
+    ctx.line_to(x + tam * 0.1, y + tam)
+    ctx.line_to(x - tam * 0.1, y + tam)
+    ctx.close_path()
+    relleno(ctx, (0.93, 0.74, 0.25), max(4, tam * 0.05))
+    vaiven = math.sin(t * 9) * tam * 0.06
+    for k, color in ((1.0, (0.98, 0.45, 0.12)), (0.62, (1.0, 0.82, 0.2))):
+        ctx.new_path()
+        ctx.move_to(x - tam * 0.3 * k, y - tam * 0.22)
+        ctx.curve_to(x - tam * 0.4 * k, y - tam * 0.6 * k, x + vaiven, y - tam * 0.75 * k,
+                     x + vaiven * 1.5, y - tam * (0.3 + 0.75 * k))
+        ctx.curve_to(x + vaiven, y - tam * 0.75 * k, x + tam * 0.4 * k, y - tam * 0.6 * k, x + tam * 0.3 * k, y - tam * 0.22)
+        ctx.close_path()
+        relleno(ctx, color, max(3, tam * 0.04) if k == 1.0 else 0)
+
+
+def draisiana(ctx, x, y, tam, t):
+    madera = (0.62, 0.40, 0.20)
+    for dx in (-0.7, 0.7):
+        cx, cy = x + dx * tam, y + tam * 0.3
+        circulo(ctx, cx, cy, tam * 0.45, (0.96, 0.92, 0.84), max(5, tam * 0.07))
+        for k in range(6):   # rayos de madera que giran
+            a = k * math.pi / 3 + t * 1.5
+            ctx.move_to(cx, cy)
+            ctx.line_to(cx + math.cos(a) * tam * 0.42, cy + math.sin(a) * tam * 0.42)
+        ctx.set_source_rgb(*madera)
+        ctx.set_line_width(max(3, tam * 0.05))
+        ctx.stroke()
+    miembro(ctx, x - tam * 0.7, y + tam * 0.3, x + tam * 0.75, y - tam * 0.15, tam * 0.14, madera, 5)
+    miembro(ctx, x + tam * 0.7, y + tam * 0.3, x + tam * 0.62, y - tam * 0.55, tam * 0.1, madera, 5)   # horquilla
+    miembro(ctx, x + tam * 0.45, y - tam * 0.58, x + tam * 0.85, y - tam * 0.52, tam * 0.08, (0.3, 0.3, 0.32), 4)
+    ctx.new_path()
+    rect_r(ctx, x - tam * 0.35, y - tam * 0.2, tam * 0.5, tam * 0.16, tam * 0.06)   # asiento
+    relleno(ctx, (0.35, 0.22, 0.12), 4)
 
 
 def pulpo(ctx, x, y, tam, t):
@@ -1429,8 +1511,35 @@ def fondo_pista(ctx, t):
         ctx.stroke()
 
 
-def fondo_tenis(ctx, t):
-    fondo_cielo_campo(ctx, t, pasto=(0.25, 0.55, 0.80), horizonte=0.55)
+def fondo_lodo(ctx, t):
+    """Cancha de tierra al aire libre, con charcos y lluvia (la final de básquet de 1936)."""
+    fondo_cielo_campo(ctx, t, pasto=(0.52, 0.38, 0.24), horizonte=0.55)
+    for cx, cy, rx in ((0.22, 0.72, 150), (0.7, 0.8, 190), (0.45, 0.93, 130)):   # charcos
+        ctx.save()
+        ctx.translate(W * cx, H * cy)
+        ctx.scale(1, 0.28)
+        ctx.arc(0, 0, rx, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.set_source_rgba(0.40, 0.30, 0.22, 0.9)
+        ctx.fill()
+    ctx.new_path()
+    for k in range(60):   # lluvia que cae
+        px = (k * 97 + t * 40) % W
+        py = (k * 173 + t * 900) % H
+        ctx.move_to(px, py)
+        ctx.line_to(px - 8, py + 38)
+    ctx.set_source_rgba(0.85, 0.9, 1.0, 0.55)
+    ctx.set_line_width(3)
+    ctx.stroke()
+
+
+SUPERFICIES_TENIS = {"dura": (0.25, 0.55, 0.80), "pasto": (0.36, 0.68, 0.33), "arcilla": (0.80, 0.45, 0.28)}
+
+
+def fondo_tenis(ctx, t, superficie: str = "dura"):
+    """Cancha dura azul; `superficie: pasto` (Wimbledon) es verde y `arcilla` (Roland Garros) naranja.
+    Revisión del 20 dic: «el pasto de Wimbledon» se dibujaba en una cancha azul."""
+    fondo_cielo_campo(ctx, t, pasto=SUPERFICIES_TENIS.get(superficie, SUPERFICIES_TENIS["dura"]), horizonte=0.55)
     ctx.move_to(W * 0.1, H * 0.95)
     ctx.line_to(W * 0.3, H * 0.6)
     ctx.line_to(W * 0.7, H * 0.6)
@@ -1602,7 +1711,9 @@ def _plan(sc: dict, idx: int, deporte: str = "futbol") -> dict:
 EN = {"PUNTADAS": "STITCHES", "GRAMOS": "GRAMS", "DÍAS": "DAYS", "MINUTOS": "MINUTES", "PERSONA": "PERSON",
       "AÑO": "YEAR", "MUNDIAL": "WORLD CUP", "GAJOS": "PANELS", "KILÓMETROS": "KILOMETERS", "HORAS": "HOURS",
       "SEGUNDOS": "SECONDS", "METROS": "METERS", "KILOS": "KILOS", "PUNTOS": "POINTS", "GOLES": "GOALS",
-      "PERSONAS": "PEOPLE", "AÑOS": "YEARS", "VECES": "TIMES", "HOYOS": "HOLES", "CENTÍMETROS": "CENTIMETERS"}
+      "PERSONAS": "PEOPLE", "AÑOS": "YEARS", "VECES": "TIMES", "HOYOS": "HOLES", "CENTÍMETROS": "CENTIMETERS",
+      "JUGADORES": "PLAYERS", "CORREDORES": "RUNNERS", "MESES": "MONTHS", "DELANTEROS": "FORWARDS",
+      "NÚMERO": "NUMBER", "ABRIL": "APRIL", "SEGUNDO": "SECOND", "SET PERDIDO": "SET LOST"}
 
 
 def _etq(texto: str, idioma: str, en: str | None = None) -> str:
@@ -1721,7 +1832,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             objeto(ctx, plan.get("objeto", "pelota_beisbol"), mx, my - 30, 52, t * 0.3 + i)
             hilo_y = my - 30 - 52 * math.sin(t * 6 + i)   # la aguja sube y baja
             miembro(ctx, mx + 40, my - 20, mx + 90, hilo_y - 40, 5, (0.85, 0.15, 0.15), 0)
-        cifra_y = H * 0.3
+        cifra_y = H * 0.36   # a 0.3 el subtítulo de dos renglones la tapaba (revisión del 20 dic)
     elif lugar == "imprenta":
         fondo_imprenta(ctx, t)
         periodico(ctx, W * 0.55, H * (0.64 if plan.get("cifra") else 0.56), (460 if plan.get("cifra") else 560) * pop(t, 0.1, 0.5), t, titulo=plan.get("titulo_periodico", "L'AUTO"))
@@ -1730,9 +1841,14 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         fondo_cielo_campo(ctx, t)
         bandera(ctx, W * 0.55, H * 0.5, 560, t, str(plan.get("pais", "")).upper())
         gente[0].dibujar(ctx, W * 0.22, piso + 40, 120, t, {"brazos": "arriba", "boca": "abierta"})
-    elif lugar in ("pista", "tenis", "golf", "gimnasio", "alberca"):
-        {"pista": fondo_pista, "tenis": fondo_tenis, "golf": fondo_golf, "gimnasio": fondo_gimnasio,
-         "alberca": fondo_alberca}[lugar](ctx, t)
+    elif lugar in ("pista", "tenis", "golf", "gimnasio", "alberca", "lodo"):
+        if lugar == "tenis":
+            fondo_tenis(ctx, t, plan.get("superficie", "dura"))
+        elif lugar == "lodo":
+            fondo_lodo(ctx, t)
+        else:
+            {"pista": fondo_pista, "golf": fondo_golf, "gimnasio": fondo_gimnasio,
+             "alberca": fondo_alberca}[lugar](ctx, t)
         if accion not in ("festejar", "correr") and lugar != "alberca":   # quien señala o sostiene va a la izquierda:
             cifra_x = W * 0.64                                             # la cifra al centro le tapaba la cara (18 dic)
         if lugar == "alberca":

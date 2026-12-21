@@ -26,7 +26,12 @@
         "objeto": "balon",
         "accion": "presentar"
       },
-      "sonido": "silbato"
+      "sonido": "silbato",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "presentar",
+        "objeto": "pelota_golf"
+      }
     },
     {
       "narration_es": "Antes, los golfistas hacían un montoncito de arena mojada y ponían la pelota encima.",
@@ -34,7 +39,12 @@
       "visual": {
         "tipo": "pregunta"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "objeto": "pelota_golf"
+      }
     },
     {
       "narration_es": "George Grant, un dentista de Boston, inventó un palito de madera con punta de hule.",
@@ -44,7 +54,11 @@
         "valor": "USA",
         "contar": false
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "USA"
+      }
     },
     {
       "narration_es": "Lo patentó en mil ochocientos noventa y nueve: la primera patente de un tee en Estados Unidos.",
@@ -53,7 +67,15 @@
         "tipo": "numero",
         "valor": "1899"
       },
-      "sonido": "punto"
+      "sonido": "punto",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1899",
+          "etiqueta": "AÑO"
+        }
+      }
     },
     {
       "narration_es": "¿Qué inventarías tú para tu deporte? Comenta.",
@@ -61,7 +83,11 @@
       "visual": {
         "tipo": "cierre"
       },
-      "sonido": "campana"
+      "sonido": "campana",
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar"
+      }
     }
   ]
 }
