@@ -24,7 +24,7 @@ def main() -> None:
     viejos = [v for e in entries for v in e.get("youtube_viejos", [])]
     yt = A.youtube([e["youtube_id"] for e in entries if e.get("youtube_id")] + viejos, _creds)
     rep = {"fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": {},
-           "analytics_error": yt.get("_analytics_error"), "viejos": {v: yt.get(v) for v in viejos}, "videos": []}
+           "analytics_error": yt.get("_analytics_error"), "profundo": yt.get("_profundo"), "viejos": {v: yt.get(v) for v in viejos}, "videos": []}
     tok = os.getenv("SPORTS_META_PAGE_TOKEN", "")
     if tok and PAGE_ID:
         os.environ["META_PAGE_TOKEN"] = tok
