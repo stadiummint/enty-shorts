@@ -19,8 +19,8 @@
   "verificado": "2026-12-20: pase hacia adelante legal desde 1906 (Wikipedia: 6 de abril de 1906; History.com); se permitió para hacer el juego más seguro (History.com); el juego era muy rudo (History.com). Quién lanzó el primer pase legal está en duda (Wikipedia), por eso no se dice.",
   "scenes": [
     {
-      "narration_es": "¿Te imaginas el fútbol americano sin pases hacia adelante?",
-      "narration_en": "Can you imagine American football without forward passes?",
+      "narration_es": "¿Sabías que en el fútbol americano antes no se podía pasar el balón hacia adelante?",
+      "narration_en": "Did you know forward passes used to be illegal in American football?",
       "visual": {
         "tipo": "pregunta"
       },
@@ -32,8 +32,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Así se jugó durante sus primeros años: el balón avanzaba a empujones y carreras.",
-      "narration_en": "That's how it was played in its early years: the ball moved forward by pushing and running.",
+      "narration_es": "El balón avanzaba a empujones y carreras.",
+      "narration_en": "The ball moved by pushing and running.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon"
@@ -46,8 +46,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Era un juego tan rudo que muchos pedían cambiar las reglas para hacerlo más seguro.",
-      "narration_en": "It was such a rough game that many people asked to change the rules to make it safer.",
+      "narration_es": "Era tan rudo que muchos pedían cambiar las reglas para hacerlo más seguro.",
+      "narration_en": "It was so rough that many asked for rule changes to make it safer.",
       "visual": {
         "tipo": "icono",
         "objeto": "silbato"
@@ -59,8 +59,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Y en mil novecientos seis, por fin se permitió lanzar el balón hacia adelante.",
-      "narration_en": "And in nineteen oh six, throwing the ball forward was finally allowed.",
+      "narration_es": "En mil novecientos seis, por fin se permitió lanzarlo hacia adelante.",
+      "narration_en": "In nineteen oh six, throwing it forward was finally allowed.",
       "visual": {
         "tipo": "numero",
         "valor": "1906"
@@ -77,37 +77,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Con el pase, el juego se abrió: ya no todo era empujar, también había que lanzar y atrapar.",
-      "narration_en": "With the pass, the game opened up: it wasn't all pushing anymore, you also had to throw and catch.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "balon",
-        "accion": "presentar"
-      },
-      "dibujo": {
-        "lugar": "estadio",
-        "accion": "presentar",
-        "objeto": "balon_americano"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "narration_es": "Hoy es difícil imaginar un partido sin un pase largo.",
-      "narration_en": "Today it's hard to imagine a game without a long pass.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "trofeo"
-      },
-      "dibujo": {
-        "lugar": "estadio",
-        "accion": "festejar",
-        "grupo": 3
-      },
-      "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Qué te gusta más, correr con el balón o lanzarlo lejos? Cuéntame en los comentarios.",
-      "narration_en": "What do you like more, running with the ball or throwing it far? Tell me in the comments.",
+      "narration_es": "Hoy no hay partido sin pase largo. ¿Correr o lanzar? Comenta.",
+      "narration_en": "Today there's no game without a long pass. Run or throw? Comment below.",
       "visual": {
         "tipo": "cierre"
       },

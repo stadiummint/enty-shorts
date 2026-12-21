@@ -19,8 +19,8 @@
   "verificado": "2026-12-20: voleibol de 1895 (IOC); primer partido de dos contra dos en Santa Mónica, California (FIVB e IOC; ninguna da el año, por eso no se dice); primera competencia olímpica en Atlanta 1996 (FIVB e IOC). El origen exacto del voleibol de playa no está claro (FIVB menciona Waikiki), por eso no se dice dónde nació.",
   "scenes": [
     {
-      "narration_es": "¿Desde cuándo el voleibol de playa se juega en los Juegos Olímpicos?",
-      "narration_en": "Since when has beach volleyball been played at the Olympics?",
+      "narration_es": "¿Sabías que el voleibol de playa llegó a los Juegos Olímpicos hasta mil novecientos noventa y seis?",
+      "narration_en": "Did you know beach volleyball only reached the Olympics in nineteen ninety-six?",
       "visual": {
         "tipo": "pregunta"
       },
@@ -32,25 +32,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "El voleibol nació en mil ochocientos noventa y cinco, y con los años también se empezó a jugar en la arena.",
-      "narration_en": "Volleyball was born in eighteen ninety-five, and over the years people started playing it on sand too.",
-      "visual": {
-        "tipo": "numero",
-        "valor": "1895"
-      },
-      "dibujo": {
-        "lugar": "gimnasio",
-        "accion": "senalar",
-        "cifra": {
-          "valor": "1895",
-          "etiqueta": "AÑO"
-        }
-      },
-      "sonido": "publico"
-    },
-    {
-      "narration_es": "El primer partido de dos contra dos se jugó en una playa de Santa Mónica, en California.",
-      "narration_en": "The first two-on-two game was played on a beach in Santa Monica, California.",
+      "narration_es": "El primer partido de dos contra dos se jugó en Santa Mónica, California.",
+      "narration_en": "The first two-on-two game was played in Santa Monica, California.",
       "visual": {
         "tipo": "comparacion",
         "items": [
@@ -71,8 +54,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Por muchos años fue un juego de playa, con los pies en la arena.",
-      "narration_en": "For many years it was a beach game, with your feet in the sand.",
+      "narration_es": "Durante décadas fue solo un juego de playa.",
+      "narration_en": "For decades it was just a beach game.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon"
@@ -84,8 +67,8 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Hasta que en mil novecientos noventa y seis tuvo su primera competencia olímpica, en Atlanta.",
-      "narration_en": "Until nineteen ninety-six, when it had its first Olympic competition, in Atlanta.",
+      "narration_es": "Su primera competencia olímpica fue en Atlanta, con hombres y mujeres.",
+      "narration_en": "Its first Olympic competition was in Atlanta, with men and women.",
       "visual": {
         "tipo": "linea_tiempo",
         "anios": [
@@ -104,21 +87,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Ahí compitieron equipos de hombres y de mujeres.",
-      "narration_en": "Men's and women's teams competed there.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "medalla"
-      },
-      "dibujo": {
-        "lugar": "objeto",
-        "objeto": "medalla"
-      },
-      "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Prefieres el voleibol en gimnasio o en la playa? Cuéntame en los comentarios.",
-      "narration_en": "Do you prefer volleyball indoors or on the beach? Tell me in the comments.",
+      "narration_es": "¿Lo prefieres en gimnasio o en la playa? Comenta.",
+      "narration_en": "Do you prefer it indoors or on the beach? Comment below.",
       "visual": {
         "tipo": "cierre"
       },

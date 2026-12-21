@@ -20,8 +20,8 @@
   "verificado": "2026-12-20: goggles en los Juegos Olímpicos hasta 1976 en Montreal (Kiefer: no se usaron antes de 1976; SwimOutlet: en 1976 por fin se permitieron); antes de finales de los sesenta casi nadie los usaba y los pequeños de plástico llegaron hacia 1965 (SwimSwam, Gary Hall Sr.); Wilkie los usó en la final de 200 pecho de Montreal 1976 (SwimSwam).",
   "scenes": [
     {
-      "narration_es": "¿Te imaginas nadar en los Juegos Olímpicos sin goggles para cuidar tus ojos?",
-      "narration_en": "Can you imagine swimming at the Olympics without goggles to protect your eyes?",
+      "narration_es": "¿Sabías que en los Juegos Olímpicos se nadó sin goggles hasta mil novecientos setenta y seis?",
+      "narration_en": "Did you know Olympic swimmers raced without goggles until nineteen seventy-six?",
       "visual": {
         "tipo": "pregunta"
       },
@@ -33,21 +33,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Durante muchos años, casi ningún nadador usaba goggles en las competencias.",
-      "narration_en": "For many years, almost no swimmers wore goggles in races.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "cronometro"
-      },
-      "dibujo": {
-        "lugar": "alberca",
-        "accion": "senalar"
-      },
-      "sonido": "publico"
-    },
-    {
-      "narration_es": "A finales de los años sesenta llegaron unos goggles pequeños de plástico, y algunos nadadores empezaron a probarlos.",
-      "narration_en": "In the late sixties, small plastic goggles arrived, and some swimmers started trying them.",
+      "narration_es": "A finales de los sesenta llegaron goggles pequeños de plástico, y algunos los probaron.",
+      "narration_en": "In the late sixties, small plastic goggles appeared, and some swimmers tried them.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
@@ -59,8 +46,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Pero en los Juegos Olímpicos se vieron hasta mil novecientos setenta y seis, en Montreal.",
-      "narration_en": "But they didn't show up at the Olympics until nineteen seventy-six, in Montreal.",
+      "narration_es": "Pero en unos Juegos se vieron hasta Montreal, en mil novecientos setenta y seis.",
+      "narration_en": "But they only showed up at the Games in Montreal, in nineteen seventy-six.",
       "visual": {
         "tipo": "numero",
         "valor": "1976"
@@ -76,8 +63,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Ahí, el nadador británico David Wilkie los usó en una final de pecho.",
-      "narration_en": "There, British swimmer David Wilkie wore them in a breaststroke final.",
+      "narration_es": "Ahí, el británico David Wilkie los usó en una final de pecho.",
+      "narration_en": "There, Britain's David Wilkie wore them in a breaststroke final.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
@@ -90,21 +77,8 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Así, unos lentes pequeños de plástico cambiaron cómo se ve debajo del agua.",
-      "narration_en": "And so, small plastic lenses changed how swimmers see underwater.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "cronometro"
-      },
-      "dibujo": {
-        "lugar": "objeto",
-        "objeto": "medalla"
-      },
-      "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Tú nadas con goggles o sin ellos? Cuéntame en los comentarios.",
-      "narration_en": "Do you swim with goggles or without them? Tell me in the comments.",
+      "narration_es": "¿Tú nadas con goggles o sin ellos? Comenta.",
+      "narration_en": "Do you swim with goggles or without? Comment below.",
       "visual": {
         "tipo": "cierre"
       },
