@@ -75,7 +75,9 @@ python -m sports.lab3d --revisar --cola        # el control 3D (las reglas de ar
 python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # hoja con un cuadro de cada escena
 ```
 
-El 3D está listo para el salto cuando el medidor da 100% y `--revisar` da 0. Lo que falta sale ordenado de lo que más
+El 3D está listo para el salto cuando el medidor da 100% y `--revisar` da 0. La tarea diaria «Laboratorio 3D de Enty Sports»
+(5:43 PM) hace la hoja de muestra con el actor Rain, la critica con la skill `design-critique` (pedido de SM del 21 dic:
+«hasta llegar a un nivel profesional»), corrige lo que salga y suma lo siguiente del medidor. Lo que falta sale ordenado de lo que más
 escenas destraba a lo que menos; se ataca en ese orden.
 
 | Error | Visto en | Corrección |

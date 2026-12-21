@@ -32,6 +32,7 @@ Ninguna conversación depende del historial de otra. Se empieza por este archivo
 |---|---|---|
 | Guiones diarios (Shorts y largos de los dos canales) | La guía de guion del repo; «Reglas de dirección que pidió SM» en Parámetros de edición; «Lo que dicen los números» y «Plan para seguir mejorando» en Análisis y plan | Guiones por canal: fila y texto de cada guion nuevo |
 | Edición, render, sonido o revisión diaria de videos | Parámetros de edición: valores del canal, reglas de dirección y últimas filas del registro; `CALIDAD.md` (catálogo de errores) | Parámetros de edición: fila en «Registro de cambios» y valor corregido en su tabla; cada error nuevo, en `CALIDAD.md` y en «Catálogo de errores» de Parámetros de edición |
+| Laboratorio 3D (mejora diaria del 3D, sin entrar a los videos) | «Laboratorio 3D» de `CALIDAD.md`; «Reglas de dirección que pidió SM» y últimas filas del registro en Parámetros de edición | `CALIDAD.md` (errores del laboratorio y «Lo que sigue») y una fila en «Registro de cambios» de Parámetros de edición con el porcentaje del medidor |
 | Números, crecimiento y monetización | Análisis y plan hacia la meta | Análisis y plan: «Registro diario», tablas y plan |
 | Cuentas, perfiles o un canal nuevo | Documento maestro | Documento maestro: la sección que cambie y «Pendientes» |
 | Horarios, flujos de GitHub o tareas programadas de Claude | Programación (el documento) y `salud/programa.py` | Programación: la tabla que cambie y «Registro de cambios»; lo que ya no aplica se borra, no se deja junto a lo nuevo |
