@@ -60,6 +60,31 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `BANDERA_EN_BLANCO` | una escena `bandera` (o un objeto `bandera_XXX`) de un país que el dibujo no conoce: saldría una tela blanca | revisión del 20 dic: en «El campeón que nadó en el mar» la bandera de Hungría (HUN) salió blanca | `ilustrado.FRANJAS` agrega HUN, GER, ENG, SCO, JAM, NED y CAN (todos los países de la cola) |
 | `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
 
+## Laboratorio 3D (sin entrar a los videos)
+
+Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo.
+`sports/lab3d.py` y `sports/escena_lab3d.py` hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
+pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
+protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
+con la copa o la antorcha en alto. Solo se enciende con `ENTY_3D_LAB=1`, que pone únicamente la prueba manual
+`sports-prueba-3d.yml` (no publica); `tests/test_lab3d.py` falla si otro flujo lo enciende.
+
+```bash
+python -m sports.lab3d --cola                  # medidor: % de escenas de la cola que el 3D ya muestra igual que el 2D
+python -m sports.lab3d --revisar --cola        # el control 3D (las reglas de arriba) sobre las escenas del laboratorio
+python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # hoja con un cuadro de cada escena
+```
+
+El 3D está listo para el salto cuando el medidor da 100% y `--revisar` da 0. Lo que falta sale ordenado de lo que más
+escenas destraba a lo que menos; se ataca en ese orden.
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Objetos planos (cronómetro, medalla, silbato) de canto: no se reconocían al girar | hoja del laboratorio, 21 dic | `PLANOS`: se mecen ±20° de frente en vez de dar la vuelta |
+| Al unir piezas, el giro de la primera se perdía (el silbato salía acostado y flotando) | hoja del laboratorio, 21 dic | `_unir` aplica rotación y escala antes de girar el objeto |
+| Balones blancos sin textura en el laboratorio | hoja del laboratorio, 21 dic | escena3d corre como `__main__`: el laboratorio recibe ese módulo y usa sus texturas y medidas |
+| Una escena «en la alberca» de un Short de deporte general salía en el estadio de fútbol | `021` escena 4 | `lab3d.deporte_de`: el lugar del dibujo decide la cancha |
+
 ## Reglas de Enty Stories (Shorts de cuentos)
 
 `enty/calidad.py` calcula, sin renderizar, dónde queda cada personaje, el sol y la marca de agua en cada escena de los
@@ -134,8 +159,10 @@ python -m salud.programa --tabla         # la programación del día
 - Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo
   mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
 
-- La escena tiene que mostrar lo que dice la voz: hoy hay jugadas, números y festejos genéricos. Faltan objetos
-  y lugares del guion (televisor antiguo, satélite, mar abierto para la nadadora del Canal, etc.).
+- La escena tiene que mostrar lo que dice la voz: en el laboratorio 3D (21 dic) ya se actúa el `dibujo` en la mitad
+  de la cola. Falta, en orden: la palabra de la cifra (MUNDIAL, KILOS; va encima en el montaje para tener español e
+  inglés), lodo, fábrica, taller, sala con tele, imprenta, parque y los objetos draisiana, saco verde, perro, pulpo,
+  tabla de surf, camiseta de lunares y cinturón (`python -m sports.lab3d --cola` da la lista al día).
 - Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
   niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
 - Expresiones de cara: hay sonrisa, alegría y asombro fijos por escena y la mirada sigue la cabeza. Falta parpadeo y
