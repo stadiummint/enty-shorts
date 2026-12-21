@@ -232,5 +232,45 @@
     "segundos": 44.9,
     "miniatura_en": "2026-12-21T02:25:28Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "la-antorcha-que-se-enciende-con-el-sol",
+    "title_es": "La antorcha olímpica se enciende con el sol y un espejo 🔥",
+    "deporte": "general",
+    "tema": "orígenes",
+    "youtube_id": "FzwedPEt99o",
+    "publicar_en": "2026-12-21T13:00:00Z",
+    "segundos": 28.4
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "un-dia-con-la-copa-stanley",
+    "title_es": "Cada campeón de hockey se lleva la copa a casa un día 🏒",
+    "deporte": "hockey",
+    "tema": "tradiciones",
+    "youtube_id": "U8RzB5ZEISA",
+    "publicar_en": "2026-12-21T15:00:00Z",
+    "segundos": 23.8
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "el-trofeo-que-se-hace-cada-ano",
+    "title_es": "El trofeo del Super Bowl es nuevo cada año 🏈",
+    "deporte": "americano",
+    "tema": "curiosidades",
+    "youtube_id": "wWaEfvrRf0M",
+    "publicar_en": "2026-12-21T17:00:00Z",
+    "segundos": 27.0
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "la-primera-bici-no-tenia-pedales",
+    "title_es": "La primera bicicleta no tenía pedales 🚲",
+    "deporte": "ciclismo",
+    "tema": "orígenes",
+    "youtube_id": "3gQQ7O-6RNk",
+    "publicar_en": "2026-12-21T21:00:00Z",
+    "segundos": 34.8
   }
 ]
