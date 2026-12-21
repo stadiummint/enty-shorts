@@ -44,6 +44,45 @@ def youtube(ids: list[str], _creds=None) -> dict:
                              for r in rep.get("rows", [])}
     except Exception as exc:  # noqa: BLE001
         out["_analytics_error"] = str(exc)[:200]
+        return out
+    out["_profundo"] = profundo(ya, [i for i in ids if i in out["_analytics"]])
+    return out
+
+
+def profundo(ya, ids: list[str], desde: str = "2026-12-01") -> dict:
+    """Lo que dice por qué un video crece o se queda: de dónde llegan las vistas, quién las ve,
+    en qué parte del video se va la gente y cuánta gente lo eligió ver en el feed (no lo deslizó).
+    Cada consulta va aparte: si YouTube rechaza una, las demás salen igual."""
+    hoy = date.today().isoformat()
+
+    def q(**kw):
+        try:
+            rep = ya.reports().query(ids="channel==MINE", startDate=desde, endDate=hoy, **kw).execute()
+            cols = [h["name"] for h in rep["columnHeaders"]]
+            return [dict(zip(cols, r)) for r in rep.get("rows", [])]
+        except Exception as exc:  # noqa: BLE001
+            return {"error": str(exc)[:200]}
+
+    out = {
+        "fuentes": q(metrics="views,estimatedMinutesWatched", dimensions="insightTrafficSourceType", sort="-views"),
+        "fuentes_por_video": {},
+        "paises": q(metrics="views,averageViewPercentage", dimensions="country", sort="-views", maxResults=15),
+        "edad_genero": q(metrics="viewerPercentage", dimensions="ageGroup,gender"),
+        "dias": q(metrics="views,subscribersGained,estimatedMinutesWatched", dimensions="day", sort="day"),
+        "dispositivos": q(metrics="views", dimensions="deviceType", sort="-views"),
+        "feed": q(metrics="engagedViews,views", dimensions="video", sort="-views", maxResults=50),
+        "interaccion": q(metrics="views,likes,shares,comments,subscribersGained", dimensions="video",
+                         sort="-views", maxResults=50),
+        "retencion": {},
+    }
+    for vid in ids[:60]:
+        r = q(metrics="audienceWatchRatio,relativeRetentionPerformance", dimensions="elapsedVideoTimeRatio",
+              filters=f"video=={vid}")
+        if isinstance(r, list):  # 100 puntos; se guardan 20 (cada 5 % del video) para que el JSON no crezca
+            r = [x for x in r if round(x["elapsedVideoTimeRatio"] * 100) % 5 == 0]
+        out["retencion"][vid] = r
+        out["fuentes_por_video"][vid] = q(metrics="views", dimensions="insightTrafficSourceType",
+                                          filters=f"video=={vid}", sort="-views")
     return out
 
 
@@ -96,7 +135,7 @@ def main() -> None:
     except (SystemExit, Exception) as exc:  # noqa: BLE001
         cts, meta_error = {}, str(exc)[:300]
     rep = {"viejos": {v: yt.get(v) for v in viejos}, "fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": cts,
-           "meta_error": meta_error, "analytics_error": yt.get("_analytics_error"), "videos": []}
+           "meta_error": meta_error, "analytics_error": yt.get("_analytics_error"), "profundo": yt.get("_profundo"), "videos": []}
     for e in entries:
         row = {"slug": e["slug"], "titulo": e["title_es"], "tipo": e["tipo"], "publicar_en": e.get("publicar_en"),
                "segundos": e.get("segundos")}
