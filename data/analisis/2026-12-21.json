@@ -1,0 +1,478 @@
+{
+  "viejos": {
+    "E1CAHNCFDX4": null,
+    "rPUkmMSDWh8": null,
+    "f72INUzWO6I": {
+      "vistas": 0,
+      "likes": 0,
+      "estado": "private",
+      "programado": null
+    }
+  },
+  "fecha": "2026-12-21",
+  "canal_youtube": {
+    "subscriberCount": "4",
+    "viewCount": "1006",
+    "videoCount": "30"
+  },
+  "cuentas": {},
+  "meta_error": "[] Meta respondió 400: {\"message\": \"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\", \"type\": \"OAuthException\", \"code\": ",
+  "analytics_error": "<HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-12-01&endDate=2026-12-21&metrics=views%2CestimatedMinutesWatched%2CaverageViewDur",
+  "videos": [
+    {
+      "slug": "kiki-y-la-fresa-mas-dulce",
+      "titulo": "Kiki y la fresa más dulce",
+      "tipo": "short",
+      "publicar_en": null,
+      "segundos": null,
+      "youtube": {
+        "vistas": 17,
+        "likes": 4,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-estornudo-de-burbujas-de-nubi",
+      "titulo": "¡Nubi estornuda burbujas! 🫧",
+      "tipo": "short",
+      "publicar_en": "2026-12-16T17:00:00Z",
+      "segundos": 33.3,
+      "youtube": {
+        "vistas": 10,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "kiki-y-la-pelota-de-todos",
+      "titulo": "¡Kiki no quiere prestar su pelota! ⚽",
+      "tipo": "short",
+      "publicar_en": "2026-12-16T21:00:00Z",
+      "segundos": 33.7,
+      "youtube": {
+        "vistas": 9,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-luz-cansada-de-lumi",
+      "titulo": "La pancita de Lumi ya no brilla 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T02:00:00Z",
+      "segundos": 36.0,
+      "youtube": {
+        "vistas": 8,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-carrera-de-tito",
+      "titulo": "¿Un caracol puede ganar una carrera? 🐌",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T17:00:00Z",
+      "segundos": 34.2,
+      "youtube": {
+        "vistas": 4,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "enty-y-la-semilla-perdida",
+      "titulo": "Enty perdió algo muy importante 🌱",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T21:00:00Z",
+      "segundos": 30.9,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "nubi-y-la-noche-oscura",
+      "titulo": "Nubi le tiene miedo a la noche 🌧️",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T02:00:00Z",
+      "segundos": 31.2,
+      "youtube": {
+        "vistas": 5,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "kiki-rompio-la-cometa",
+      "titulo": "¡Kiki rompió la cometa de Enty! 🪁",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T17:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-concha-que-canta",
+      "titulo": "¡Una concha que canta! 🐚",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T21:00:00Z",
+      "segundos": 32.5,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-estrellita-que-se-cayo",
+      "titulo": "¡Se cayó una estrella del cielo! ⭐",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T02:00:00Z",
+      "segundos": 32.2,
+      "youtube": {
+        "vistas": 2,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-libro-de-tito",
+      "titulo": "¡Kiki no puede quedarse quieta! 📖",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T17:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 2,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "nubi-y-los-girasoles",
+      "titulo": "Los girasoles tienen mucha sed 🌻",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T21:00:00Z",
+      "segundos": 31.9,
+      "youtube": {
+        "vistas": 2,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-eco-de-la-cueva",
+      "titulo": "¿Quién habla dentro de la cueva? 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T23:00:00Z",
+      "segundos": 33.2,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-regalo-secreto-para-tito",
+      "titulo": "¡Kiki casi arruina la sorpresa! 🎁",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T01:00:00Z",
+      "segundos": 33.3,
+      "youtube": {
+        "vistas": 2,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "un-abrazo-en-la-nieve",
+      "titulo": "¡Lumi tiene mucho frío! ❄️",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T03:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 6,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "lumi-y-el-farol",
+      "titulo": "Lumi no se atreve a pedir ayuda 🏮",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T13:00:00Z",
+      "segundos": 32.7,
+      "youtube": {
+        "vistas": 2,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-cometa-sin-viento",
+      "titulo": "¡La cometa no quiere volar! 🪁",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T15:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 2,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-hongo-paraguas",
+      "titulo": "¡Un hongo para todos! 🍄",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T23:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 3,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "contando-estrellas-con-tito",
+      "titulo": "¿Cuántas estrellas hay en el cielo? ✨",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T01:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 1,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-manzana-mas-alta",
+      "titulo": "¡La manzana está altísima! 🍎",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T03:00:00Z",
+      "segundos": 32.7,
+      "youtube": {
+        "vistas": 1,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "nubi-y-las-hojas-de-otono",
+      "titulo": "¿Por qué se caen las hojas? 🍂",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T13:00:00Z",
+      "segundos": 35.0,
+      "youtube": {
+        "vistas": 2,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "buenas-noches-a-todos",
+      "titulo": "Buenas noches, Enty 💚",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T15:00:00Z",
+      "segundos": 31.6,
+      "youtube": {
+        "vistas": 2,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "nubi-y-la-pelota-de-la-playa",
+      "titulo": "¡Nubi no puede atrapar la pelota! 🏖️",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T17:00:00Z",
+      "segundos": 34.2,
+      "youtube": {
+        "vistas": 1,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "tito-prueba-la-nieve",
+      "titulo": "¡Tito no quiere salir a la nieve! ❄️",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T21:00:00Z",
+      "segundos": 34.0,
+      "youtube": {
+        "vistas": 3,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "shhh-los-girasoles-duermen",
+      "titulo": "¡Shhh! Los girasoles están dormidos 😴",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T23:00:00Z",
+      "segundos": 37.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-barquito-de-tito",
+      "titulo": "¡Tito no puede saltar en el estanque! 🍃",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T01:00:00Z",
+      "segundos": 32.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-21T01:00:00Z"
+      }
+    },
+    {
+      "slug": "kiki-respira-hondo",
+      "titulo": "¡Kiki se enoja con su torre! 🍓",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T03:00:00Z",
+      "segundos": 35.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-21T03:00:00Z"
+      }
+    },
+    {
+      "slug": "nubi-duerme-fuera-de-casa",
+      "titulo": "¿Dónde está la camita de Nubi? 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T13:00:00Z",
+      "segundos": 36.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-21T13:00:00Z"
+      }
+    },
+    {
+      "slug": "me-toca-me-toca",
+      "titulo": "¡Me toca, me toca! dice Kiki 🌼",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T15:00:00Z",
+      "segundos": 37.6,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-21T15:00:00Z"
+      }
+    },
+    {
+      "slug": "la-piedrita-que-salto-mas-lejos",
+      "titulo": "¡La piedrita de Nubi saltó más lejos! 💧",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T17:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "estado": "private",
+        "programado": "2026-12-21T17:00:00Z"
+      }
+    },
+    {
+      "slug": "contamos-del-1-al-10",
+      "titulo": "Aprende los números del 1 al 10 con Enty 🍎 | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-17T03:31:12Z",
+      "segundos": 540.9,
+      "youtube": {
+        "vistas": 18,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "aprendemos-los-colores",
+      "titulo": "Aprende los colores con Enty 🎈 | Rojo, azul, amarillo y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-17T18:00:00Z",
+      "segundos": 574.6,
+      "youtube": {
+        "vistas": 13,
+        "likes": 1,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "aprendemos-las-formas",
+      "titulo": "Aprende las formas con Enty ⭐ | Círculo, cuadrado, triángulo y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-18T18:00:00Z",
+      "segundos": 670.2,
+      "youtube": {
+        "vistas": 286,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "aprendemos-las-vocales",
+      "titulo": "Las vocales A E I O U con Enty 🐝 | Aprende las vocales | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-19T19:00:00Z",
+      "segundos": 767.3,
+      "youtube": {
+        "vistas": 637,
+        "likes": 3,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "animales-y-sus-sonidos",
+      "titulo": "Los animales y sus sonidos con Enty 🐶 | Guau, miau, cuac y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-20T19:00:00Z",
+      "segundos": 706.6,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "estado": "public",
+        "programado": null
+      }
+    }
+  ]
+}
