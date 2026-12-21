@@ -17,12 +17,18 @@ on:
         description: "Deportes donde actúa el personaje profesional (futbol,basquet… o todos); vacío = muñeco"
         required: false
         default: ""
+      laboratorio:
+        description: "si = 3D del laboratorio (cada escena actúa su dibujo, sports/lab3d.py); no = el 3D de los largos"
+        required: false
+        default: "si"
 
 permissions:
   contents: write
 
 env:
   SPORTS_3D: "1"
+  # El laboratorio 3D solo se enciende aquí: este flujo no publica (pedido de SM del 21 dic, tests/test_lab3d.py)
+  ENTY_3D_LAB: ${{ inputs.laboratorio == 'si' && '1' || '' }}
 
 jobs:
   preparar:
@@ -62,12 +68,12 @@ jobs:
         with:
           python-version: "3.11"
       - run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
           ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow numpy requests
+      - run: pip install pillow numpy requests cairocffi
       - uses: actions/download-artifact@v4
         with:
           name: prep-prueba

@@ -1552,6 +1552,13 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         SUBE_TEXTO, FONDO_TEXTO = -1.3, 0.6
     a_un_lado = lateral and (tipo == "numero" or (tipo == "icono" and bool(v.get("texto"))))
     x_jugada, x_texto = (-2.0, 3.9) if a_un_lado else (0.0, 0.0)
+    if v.get("dibujo") and os.getenv("ENTY_3D_LAB") == "1":   # laboratorio (sports/lab3d.py): nunca en producción
+        from sports import escena_lab3d
+        antes = SUBE_TEXTO, FONDO_TEXTO
+        r = escena_lab3d.escena(v["dibujo"], deporte, frames, fps, sys.modules[__name__])
+        if r is not None:
+            return r
+        SUBE_TEXTO, FONDO_TEXTO = antes     # lo que el laboratorio aún no hace sale con la jugada de siempre
 
     def jugada() -> dict:
         if T.es_travelling(v, deporte):
@@ -1832,6 +1839,9 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
            muestras=24, campo_png: Path | None = None, escala=100, cuadros: list[int] | None = None,
            revisar: bool = False) -> None:
     global _TEX
+    if v.get("dibujo") and os.getenv("ENTY_3D_LAB") == "1":    # laboratorio: la jugada lleva la cifra del dibujo
+        from sports import lab3d
+        v = lab3d.visual_de_jugada(v)
     limpiar()
     _TEX = _texturas()
     _tribuna(deporte)
@@ -1870,7 +1880,7 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     dep_viaje = deporte if deporte in T.TRAVELLING else "atletismo"
     avance = T.VEL_REAL[dep_viaje] * ESCALA_ATLETA[dep_viaje] * segundos if viaje else None
     cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance,
-                    noche=v.get("tipo") == "cierre")
+                    noche=v.get("tipo") == "cierre" or bool((v.get("dibujo") or {}).get("noche")))
     import sports.personaje3d as P
     P.vestir(dep_viaje if viaje else deporte)    # calzado, medias y traje del deporte; y quién es el protagonista
     pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")

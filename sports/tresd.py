@@ -5,7 +5,7 @@
 import argparse
 import json
 
-from . import config, graficos as G
+from . import config, graficos as G, lab3d
 from .guion import load
 
 
@@ -20,9 +20,12 @@ def main() -> None:
         g = load(config.ROOT / plan["guion"])
         portadas.append((g["slug"], g.get("deporte", "futbol")))
         for idx, (sc, dur) in enumerate(zip(g["scenes"], plan["durs"])):
-            lista.append({"carpeta": str(G.carpeta_3d(g["slug"], idx)), "visual": sc.get("visual", {}),
-                          "deporte": sc.get("deporte", g.get("deporte", "general")), "idx": idx,
-                          "horizontal": False, "dur": dur})
+            visual, deporte = sc.get("visual", {}), sc.get("deporte", g.get("deporte", "general"))
+            if lab3d.ACTIVO:   # solo la prueba manual (ENTY_3D_LAB=1): la escena actúa su `dibujo`
+                dibujo = lab3d.plan_3d(sc, idx, deporte, g["slug"])
+                visual, deporte = {**visual, "dibujo": dibujo}, lab3d.deporte_de(dibujo, deporte)
+            lista.append({"carpeta": str(G.carpeta_3d(g["slug"], idx)), "visual": visual,
+                          "deporte": deporte, "idx": idx, "horizontal": False, "dur": dur})
     mias = [u for k, u in enumerate(G.unidades_3d(lista)) if k % a.de == a.parte]
     print(f"Pedazos 3D para esta máquina: {len(mias)}", flush=True)
     for k, u in enumerate(mias, 1):

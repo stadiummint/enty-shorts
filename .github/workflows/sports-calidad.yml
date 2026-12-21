@@ -88,6 +88,38 @@ jobs:
         run: |
           { echo '### Control de calidad 2D'; echo '```'; tail -60 calidad2d.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+  # Laboratorio 3D (sports/lab3d.py): el 3D que actúa el `dibujo` de cada escena, sin entrar a los videos (pedido de
+  # SM del 21 dic). Dice qué porcentaje de la cola ya muestra igual que el 2D y revisa sus escenas con el mismo
+  # control 3D. No toca la producción; en un pull request sale en rojo si una escena del laboratorio tiene errores.
+  lab3d:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - id: py311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update && sudo apt-get install -y libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cairocffi pillow numpy requests
+      - name: Qué tan listo está el 3D y control de sus escenas
+        env:
+          ENTY_BLENDER_PYTHON: ${{ steps.py311.outputs.python-path }}
+        run: |
+          set -o pipefail
+          python -m sports.lab3d --cola | tee lab3d.txt
+          python -m sports.lab3d --revisar --cola | tee -a lab3d.txt
+      - name: Resumen
+        if: always()
+        run: |
+          { echo '### Laboratorio 3D'; echo '```'; head -30 lab3d.txt 2>/dev/null; tail -15 lab3d.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   # Miniaturas con el actor profesional (Blender 5.2): las arma en baja resolución y las deja para revisarlas.
   # Sale en rojo si el actor no cargó (la producción usaría el muñeco de respaldo).
   portadas:
