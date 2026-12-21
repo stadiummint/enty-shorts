@@ -66,6 +66,11 @@ def check(g: dict, seen: set[str] | None = None, al_escribir: bool = False) -> l
     errs += check_scenes(scenes)
     if scenes and scenes[0].get("visual", {}).get("tipo") not in ("pregunta", "numero", "marcador", "icono"):
         errs.append("la escena 1 debe ser un gancho: pregunta, numero, marcador o icono")
+    if al_escribir:  # Shorts de 20 a 30 s (Analytics del 20 dic: se van entre el segundo 4 y el 9)
+        if len(scenes) != 5:
+            errs.append(f"tiene {len(scenes)} escenas; un Short nuevo lleva 5")
+        if not 55 <= words <= 70:
+            errs.append(f"la narración en español tiene {words} palabras; un Short nuevo lleva de 55 a 70 (22 a 28 s)")
     if al_escribir and scenes:
         es, en = (str(scenes[0].get(k, "")).strip() for k in ("narration_es", "narration_en"))
         if not es.startswith("¿") or "?" not in es or "?" not in en:
