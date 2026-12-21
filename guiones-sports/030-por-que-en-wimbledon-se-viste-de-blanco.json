@@ -27,8 +27,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Wimbledon es el torneo de tenis más antiguo, y la regla viene de la época victoriana.",
-      "narration_en": "Wimbledon is the oldest tennis tournament, and the rule dates back to Victorian times.",
+      "narration_es": "Es el torneo más antiguo, y la regla viene de la época victoriana.",
+      "narration_en": "It's the oldest tournament, and the rule dates back to Victorian times.",
       "visual": {
         "tipo": "numero",
         "valor": "ENG",

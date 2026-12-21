@@ -54,8 +54,8 @@
       "sonido": "punto"
     },
     {
-      "narration_es": "¿Tú la cargarías? Comenta. Y recuerda: todo empieza con un espejo y el sol.",
-      "narration_en": "Would you carry it? Comment below. And remember: it all starts with a mirror and the sun.",
+      "narration_es": "¿Tú la cargarías? Comenta. Todo empieza con un espejo y el sol.",
+      "narration_en": "Would you carry it? Comment below. It all starts with a mirror and the sun.",
       "visual": {
         "tipo": "cierre"
       },

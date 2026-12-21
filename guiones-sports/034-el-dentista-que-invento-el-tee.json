@@ -29,8 +29,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Antes, los golfistas hacían un montoncito de arena mojada con la mano y ponían la pelota encima.",
-      "narration_en": "Before, golfers made a little pile of wet sand by hand and set the ball on top.",
+      "narration_es": "Antes, los golfistas hacían un montoncito de arena mojada y ponían la pelota encima.",
+      "narration_en": "Before, golfers made a little pile of wet sand and set the ball on top.",
       "visual": {
         "tipo": "pregunta"
       },

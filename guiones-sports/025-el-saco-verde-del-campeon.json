@@ -49,8 +49,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "La regla curiosa: el campeón solo se lo lleva a casa un año. Luego regresa al club.",
-      "narration_en": "The odd rule: the champion only takes it home for one year. Then it goes back to the club.",
+      "narration_es": "En mil novecientos cuarenta y nueve se lo dieron al campeón, Sam Snead.",
+      "narration_en": "In nineteen forty-nine it went to the champion, Sam Snead.",
       "visual": {
         "tipo": "numero",
         "valor": "1",

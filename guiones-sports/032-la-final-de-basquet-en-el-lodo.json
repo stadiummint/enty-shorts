@@ -59,8 +59,8 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Y las medallas las entregó James Naismith, el inventor del básquet. ¿Tú jugarías en el lodo? Comenta.",
-      "narration_en": "And the medals were handed out by James Naismith, basketball's inventor. Would you play in the mud? Comment below.",
+      "narration_es": "Las medallas las entregó James Naismith, el inventor del básquet. ¿Jugarías en el lodo? Comenta.",
+      "narration_en": "The medals were handed out by James Naismith, basketball's inventor. Would you play in the mud? Comment below.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
