@@ -1,0 +1,102 @@
+{
+  "slug": "el-estadio-de-pele-y-maradona",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "El estadio donde Pelé y Maradona fueron campeones ⚽",
+  "title_en": "The stadium where Pelé and Maradona became champions ⚽",
+  "miniatura": "Pelé y Maradona, un estadio",
+  "description_es": "El estadio Azteca, en la Ciudad de México, vio a Pelé ganar la final de 1970 y a Maradona la de 1986. En 2026 se convirtió en el primer estadio con partidos en tres Mundiales.",
+  "description_en": "Mexico City's Azteca Stadium saw Pelé win the 1970 final and Maradona win the 1986 one. In 2026 it became the first stadium with matches at three World Cups.",
+  "hashtags": [
+    "Futbol",
+    "EstadioAzteca",
+    "Mundial"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Estadio_Azteca",
+    "https://www.aljazeera.com/amp/sports/2026/6/11/the-world-cups-most-storied-stadium-prepares-for-another-chapter"
+  ],
+  "verificado": "2026-12-21: finales de 1970 (Brasil 4-1 Italia) y 1986 (Argentina 3-2 Alemania Federal), Pelé y Maradona campeones ahí, y primer estadio con partidos en tres Mundiales, 2026 (Wikipedia, Al Jazeera).",
+  "scenes": [
+    {
+      "narration_es": "¿En qué estadio fueron campeones del mundo Pelé y Maradona? En el Azteca, en México.",
+      "narration_en": "Which stadium saw both Pelé and Maradona become world champions? The Azteca, in Mexico.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos setenta, Brasil le ganó la final a Italia, cuatro a uno.",
+      "narration_en": "In nineteen seventy, Brazil beat Italy in the final, four to one.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "BRA",
+        "visitante": "ITA",
+        "goles_local": 4,
+        "goles_visitante": 1,
+        "extra": "1970"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "BRA"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En mil novecientos ochenta y seis, Argentina venció a Alemania Federal, tres a dos.",
+      "narration_en": "In nineteen eighty-six, Argentina beat West Germany, three to two.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "ARG",
+        "visitante": "RFA",
+        "goles_local": 3,
+        "goles_visitante": 2,
+        "extra": "1986"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ARG"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y en dos mil veintiséis fue el primer estadio en llegar a tres Mundiales.",
+      "narration_en": "And in twenty twenty-six it became the first stadium to reach three World Cups.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2026"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "MUNDIALES",
+          "etiqueta_en": "WORLD CUPS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Pelé o Maradona? Comenta. Los dos fueron campeones en el Azteca.",
+      "narration_en": "Pelé or Maradona? Comment below. They both became champions at the Azteca.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

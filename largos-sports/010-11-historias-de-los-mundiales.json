@@ -1,0 +1,983 @@
+{
+  "slug": "11-historias-de-los-mundiales",
+  "title_es": "11 historias de los Mundiales de fútbol que casi nadie conoce ⚽",
+  "title_en": "11 World Cup stories almost nobody knows ⚽",
+  "miniatura": "Historias secretas del Mundial",
+  "description_es": "Una copa escondida en una caja de zapatos, un goleador con botines prestados, un Mundial sin final y un futbolista que jugó finales con dos países. Once historias verificadas de los Mundiales de fútbol.",
+  "description_en": "A trophy hidden in a shoebox, a top scorer in borrowed boots, a World Cup with no final and a player who reached finals with two countries. Eleven verified World Cup stories.",
+  "tags": [
+    "historias de los mundiales",
+    "mundial de futbol",
+    "datos curiosos del futbol",
+    "world cup facts",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Mundial",
+    "Futbol",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-21: cada dato con 2 fuentes abiertas. Barassi y la caja de zapatos (Wikipedia: Barassi y trofeo). Monti, finales de 1930 con Argentina y 1934 con Italia (Guinness, Wikipedia). 1950 sin final, a Brasil le bastaba empatar, Uruguay 2-1 (Wikipedia, ESPN; la asistencia varía según la fuente, por eso se dice «más de ciento setenta mil»). Austria 7-5 Suiza, 26 jun 1954, de 0-3 a 5-3, casi 40 grados (FIFA, Wikipedia). Fontaine, 13 goles en 6 partidos con botines de Stéphane Bruey (FIFA, Daily Star). Willie 1966, Reg Hoye, su hijo Leo (Guinness, FourFourTwo). Puzach, primer cambio, 31 may 1970 (Guinness, Wikipedia). Mundial femenil 1991, 80 minutos, 12 equipos, EUA 2-1 Noruega (U.S. Soccer, Football BH). Milla, 38 años y 4 goles en 1990, 42 años y 39 días en 1994 (Guinness, Wikipedia). Salenko, 5 goles a Camerún, 6-1, 28 jun 1994 (Olympics.com, Wikipedia). Silverdome 1994, primer partido bajo techo, 1,900 charolas hexagonales (Universidad de Wisconsin, Wikipedia).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que la copa del Mundial pasó una guerra escondida en una caja de zapatos?",
+      "narration_en": "Did you know the World Cup trophy spent a war hidden in a shoebox?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy van once historias de los Mundiales de fútbol, y todas están verificadas.",
+      "narration_en": "Here are eleven World Cup stories, and all of them are verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un goleador con botines prestados, un Mundial que no tuvo final y un delantero de cuarenta y dos años que festejaba bailando.",
+      "narration_en": "There's a top scorer in borrowed boots, a World Cup with no final and a forty-two-year-old striker who celebrated by dancing.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Quédate hasta la última, porque para jugar ese partido hubo que meter el pasto a un estadio con techo.",
+      "narration_en": "Stay until the last one, because for that match they had to bring the grass inside a covered stadium.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "sonido": "redoble"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "La copa en la caja de zapatos",
+      "capitulo_en": "The trophy in the shoebox",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Ottorino_Barassi",
+        "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Dónde esconderías el trofeo más famoso del fútbol para que nadie lo encuentre?",
+          "narration_en": "Where would you hide soccer's most famous trophy so nobody could find it?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Italia ganó el Mundial de mil novecientos treinta y ocho, así que la copa se quedó en Roma.",
+          "narration_en": "Italy won the nineteen thirty-eight World Cup, so the trophy stayed in Rome.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1938",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Luego llegó la Segunda Guerra Mundial, y el trofeo estaba guardado en un banco.",
+          "narration_en": "Then came the Second World War, and the trophy was being kept in a bank.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ottorino Barassi, un dirigente del fútbol italiano, lo sacó de ahí en secreto y se lo llevó a su casa.",
+          "narration_en": "Ottorino Barassi, an Italian soccer official, secretly took it out and carried it home.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Lo metió en una caja de zapatos y lo guardó debajo de su cama.",
+          "narration_en": "He put it in a shoebox and kept it under his bed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo hizo para que las tropas nazis que estaban en Italia no encontraran el trofeo.",
+          "narration_en": "He did it so the Nazi troops in Italy wouldn't find the trophy.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Nadie se imaginó que la copa del mundo dormía ahí, a unos centímetros de él.",
+          "narration_en": "Nobody imagined the World Cup was sleeping there, just inches away from him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La copa sobrevivió, y en mil novecientos cincuenta volvió a jugarse un Mundial.",
+          "narration_en": "The trophy survived, and in nineteen fifty the World Cup was played again.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1938",
+              "1950"
+            ]
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El finalista con dos países",
+      "capitulo_en": "The finalist with two countries",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/481266-most-fifa-world-cup-final-matches-appeared-in-by-a-football-soccer-player-for-d",
+        "https://en.wikipedia.org/wiki/Luis_Monti"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede jugar una final del Mundial con un país y la siguiente con otro?",
+          "narration_en": "Can you play one World Cup final for one country and the next for another?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Luis Monti lo hizo. En mil novecientos treinta jugó la primera final con Argentina, contra Uruguay.",
+          "narration_en": "Luis Monti did it. In nineteen thirty he played the first final for Argentina, against Uruguay.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Argentina perdió cuatro a dos, y después Monti se fue a jugar a la Juventus, en Italia.",
+          "narration_en": "Argentina lost four to two, and then Monti went to play for Juventus, in Italy.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "URU",
+            "visitante": "ARG",
+            "goles_local": 4,
+            "goles_visitante": 2,
+            "extra": "1930"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Como su familia tenía raíces italianas, pudo vestir también esa camiseta.",
+          "narration_en": "Since his family had Italian roots, he could wear that shirt as well.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos treinta y cuatro volvió a una final, y esta vez la ganó: Italia dos, Checoslovaquia uno.",
+          "narration_en": "In nineteen thirty-four he reached another final, and this time he won: Italy two, Czechoslovakia one.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ITA",
+            "visitante": "TCH",
+            "goles_local": 2,
+            "goles_visitante": 1,
+            "extra": "1934"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Según Guinness, así quedó en los libros: dos finales seguidas del Mundial con dos selecciones diferentes, una perdida y la otra ganada.",
+          "narration_en": "According to Guinness, that's how he entered the record books: two World Cup finals in a row for two different teams, one lost and one won.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1930",
+              "1934"
+            ]
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En Argentina le decían «doble ancho», porque parecía cubrir toda la cancha él solo.",
+          "narration_en": "In Argentina they called him 'double wide', because he seemed to cover the whole field by himself.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El Mundial que no tuvo final",
+      "capitulo_en": "The World Cup with no final",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Uruguay_v_Brazil_(1950_FIFA_World_Cup)",
+        "https://www.espn.com/soccer/story/_/id/37363933"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Un Mundial sin partido final? Pasó en Brasil, en mil novecientos cincuenta.",
+          "narration_en": "A World Cup without a final match? It happened in Brazil, in nineteen fifty.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1950",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ese año, los cuatro mejores jugaron un grupo, todos contra todos, y ganaba quien sumara más puntos.",
+          "narration_en": "That year the best four played in one group, everyone against everyone, and most points won.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Por casualidad, el último partido decidía todo: Brasil contra Uruguay, en el Maracaná.",
+          "narration_en": "By chance, the last match decided everything: Brazil against Uruguay, at the Maracanã.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "A Brasil le bastaba con empatar, y en las tribunas había más de ciento setenta mil personas.",
+          "narration_en": "A draw was enough for Brazil, and there were more than one hundred seventy thousand people in the stands.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Brasil anotó primero, pero Uruguay empató y, a once minutos del final, Ghiggia metió el segundo.",
+          "narration_en": "Brazil scored first, but Uruguay equalized and, with eleven minutes left, Ghiggia got the second.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "URU",
+            "visitante": "BRA",
+            "goles_local": 2,
+            "goles_visitante": 1,
+            "extra": "1950"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagina ese silencio: un estadio gigante listo para la fiesta, y de pronto casi nadie sabía qué decir ni a dónde mirar.",
+          "narration_en": "Imagine that silence: a giant stadium ready to party, and suddenly hardly anyone knew what to say or where to look.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Uruguay fue campeón, y a ese partido todavía le dicen el Maracanazo.",
+          "narration_en": "Uruguay were champions, and people still call that match the Maracanazo.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El partido de los doce goles",
+      "capitulo_en": "The twelve-goal match",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://inside.fifa.com/news/12-days-to-go-goals-galore-switzerland-1954-2952383",
+        "https://en.wikipedia.org/wiki/Austria_v_Switzerland_(1954_FIFA_World_Cup)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuántos goles caben en un solo partido del Mundial? En mil novecientos cincuenta y cuatro cupieron doce.",
+          "narration_en": "How many goals fit in a single World Cup match? In nineteen fifty-four, twelve did.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en Lausana, en cuartos de final, entre Suiza, que jugaba en casa, y Austria.",
+          "narration_en": "It was in Lausanne, in the quarterfinals, between Switzerland, playing at home, and Austria.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hacía casi cuarenta grados, y a los diecinueve minutos Suiza ya ganaba tres a cero.",
+          "narration_en": "It was almost forty degrees Celsius, and after nineteen minutes Switzerland already led three to nil.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "SUI",
+            "visitante": "AUT",
+            "goles_local": 3,
+            "goles_visitante": 0,
+            "extra": "19'"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Parecía resuelto. Pero dieciséis minutos después, Austria iba ganando cinco a tres.",
+          "narration_en": "It looked settled. But sixteen minutes later, Austria were winning five to three.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "SUI",
+            "visitante": "AUT",
+            "goles_local": 3,
+            "goles_visitante": 5,
+            "extra": "35'"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El partido terminó siete a cinco para Austria, sin tiempo extra.",
+          "narration_en": "The match ended seven to five for Austria, with no extra time.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "AUT",
+            "visitante": "SUI",
+            "goles_local": 7,
+            "goles_visitante": 5,
+            "extra": "1954"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Austria fue también el primer equipo en la historia de los Mundiales que se levantó de un tres a cero en contra para ganar.",
+          "narration_en": "Austria were also the first team in World Cup history to come back from three goals down and win.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Nunca se habían visto tantos goles en un partido de Copa del Mundo.",
+          "narration_en": "Nobody had ever seen so many goals in one World Cup match.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El goleador de los botines prestados",
+      "capitulo_en": "The top scorer in borrowed boots",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://inside.fifa.com/news/fontaine-s-record-13-goal-haul-2837513",
+        "https://en.wikipedia.org/wiki/Just_Fontaine",
+        "https://online-d11.thedailystar.net/sports/football/news/borrowed-boots-boundless-brilliance-fontaines-13-goal-world-cup-4134806"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas romper un récord del Mundial con zapatos que no son tuyos?",
+          "narration_en": "Can you imagine breaking a World Cup record in shoes that aren't yours?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Le pasó al francés Just Fontaine en el Mundial de mil novecientos cincuenta y ocho, en Suecia: sus botines se rompieron.",
+          "narration_en": "It happened to Frenchman Just Fontaine at the nineteen fifty-eight World Cup, in Sweden: his boots fell apart.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1958",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Stéphane Bruey, un compañero suplente que calzaba igual, le prestó los suyos.",
+          "narration_en": "Stéphane Bruey, a backup teammate with the same shoe size, lent him his own.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Con ellos metió trece goles en solo seis partidos, más de dos por juego.",
+          "narration_en": "In them he scored thirteen goals in just six matches, more than two per game.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "13"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Cuatro fueron en el partido por el tercer lugar, contra Alemania Federal.",
+          "narration_en": "Four of them came in the third-place match, against West Germany.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hasta entonces, ningún jugador había metido tantos goles en un solo Mundial, y muchos años después le dieron un botín de platino por aquella marca.",
+          "narration_en": "Until then, no player had scored so many goals at a single World Cup, and many years later he was given a platinum boot for that mark.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1958",
+              "2014"
+            ]
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Fontaine bromeaba con que algunos goles salieron de juntar dos espíritus en el mismo zapato.",
+          "narration_en": "Fontaine joked that some goals came from combining two spirits in the same shoe.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Willie, la primera mascota",
+      "capitulo_en": "Willie, the first mascot",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/481402-first-fifa-world-cup-official-mascot",
+        "https://fourfourtwo.com/features/world-cup-willie-story-1966-mascot",
+        "https://en.wikipedia.org/wiki/World_Cup_Willie"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuál fue la primera mascota de un Mundial de fútbol? Un león llamado Willie.",
+          "narration_en": "Which was the first World Cup mascot? A lion named Willie.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació para Inglaterra, en mil novecientos sesenta y seis, con una camiseta de la bandera británica.",
+          "narration_en": "He was created for England, in nineteen sixty-six, wearing a British flag shirt.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo dibujó Reg Hoye, un ilustrador inglés, y su primer boceto le tomó unos cinco minutos.",
+          "narration_en": "Illustrator Reg Hoye drew him, and the first sketch took him about five minutes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "unidad": "min"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Para inventarlo se inspiró en alguien muy cercano: su propio hijo, Leo.",
+          "narration_en": "To create him he was inspired by someone very close: his own son, Leo.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Willie hasta tuvo su canción, y salió en posavasos, mancuernillas, dulces y hasta en colchas para la cama.",
+          "narration_en": "Willie even had his own song, and he appeared on beer mats, cufflinks, toffees and even bedspreads.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En pocas semanas ya había más de diez millones de artículos con su cara. A Hoye, en cambio, solo le pagaron una vez por el dibujo.",
+          "narration_en": "Within weeks there were more than ten million items with his face on them. Hoye, however, was paid only once for the drawing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Desde entonces, cada Mundial ha querido tener su propia mascota.",
+          "narration_en": "Ever since, every World Cup has wanted a mascot of its own.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El primer cambio de un Mundial",
+      "capitulo_en": "The first World Cup substitution",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/481757-first-substitution-at-a-fifa-world-cup",
+        "https://en.wikipedia.org/wiki/1970_FIFA_World_Cup"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que antes, en los Mundiales, no se podía cambiar a ningún jugador?",
+          "narration_en": "Did you know that World Cup teams once couldn't substitute any player?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Si alguien se cansaba o se lastimaba, su equipo terminaba como pudiera.",
+          "narration_en": "If someone got tired or hurt, his team had to finish as best it could.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Eso cambió en México, en mil novecientos setenta, en el partido inaugural, en el estadio Azteca.",
+          "narration_en": "That changed in Mexico, in nineteen seventy, in the opening match, at Azteca Stadium.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1970",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "México jugaba contra la Unión Soviética y, al medio tiempo, entró Anatoliy Puzach.",
+          "narration_en": "Mexico were playing the Soviet Union and, at halftime, Anatoliy Puzach came on.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Reemplazó a Viktor Serebryanikov, y así se convirtió en el primer suplente en la historia de los Mundiales.",
+          "narration_en": "He replaced Viktor Serebryanikov, and so became the first substitute in World Cup history.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El partido terminó cero a cero, así que lo más recordado de aquella tarde no fue un gol, sino un jugador que entró desde la banca.",
+          "narration_en": "The match ended nil-nil, so the most remembered thing about that day wasn't a goal, but a player who came on from the bench.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "MEX",
+            "visitante": "URS",
+            "goles_local": 0,
+            "goles_visitante": 0,
+            "extra": "1970"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ese mismo torneo también estrenó las tarjetas amarillas y rojas en un Mundial. ¡Dos novedades de golpe!",
+          "narration_en": "That same tournament also introduced yellow and red cards to the World Cup. Two novelties at once!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El Mundial de los ochenta minutos",
+      "capitulo_en": "The eighty-minute World Cup",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://ussoccer.com/stories/2021/11/the-first-star",
+        "https://footballbh.net/2019/06/05/story-of-womens-world-cup-part-1-1990s",
+        "https://en.wikipedia.org/wiki/1991_FIFA_Women%27s_World_Cup"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuánto dura un partido de fútbol? En el primer Mundial femenil, solo ochenta minutos.",
+          "narration_en": "How long is a soccer match? At the first Women's World Cup, only eighty minutes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "80",
+            "unidad": "min"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en China, en mil novecientos noventa y uno, con doce selecciones de todo el mundo.",
+          "narration_en": "It was in China, in nineteen ninety-one, with twelve teams from all over the world.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1991",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "A la final llegaron Estados Unidos y Noruega, ante sesenta y tres mil personas.",
+          "narration_en": "The United States and Norway reached the final, in front of sixty-three thousand people.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "63000"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Iban uno a uno cuando, a dos minutos del final, apareció Michelle Akers.",
+          "narration_en": "It was one to one when, two minutes from the end, Michelle Akers showed up.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Akers metió su segundo gol de la tarde, y Estados Unidos fue el primer campeón.",
+          "narration_en": "Akers scored her second goal of the match, and the United States became the first champions.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "USA",
+            "visitante": "NOR",
+            "goles_local": 2,
+            "goles_visitante": 1,
+            "extra": "1991"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Michelle Akers fue además la goleadora del torneo, con diez goles, en un Mundial que muy poca gente recuerda que fue más corto.",
+          "narration_en": "Michelle Akers was also the tournament's top scorer, with ten goals, at a World Cup few people remember was played in shorter matches.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Para el siguiente Mundial, en mil novecientos noventa y cinco, los partidos ya fueron de noventa minutos.",
+          "narration_en": "By the next World Cup, in nineteen ninety-five, matches were already ninety minutes long.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1991",
+              "1995"
+            ]
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El goleador que bailaba a los 42",
+      "capitulo_en": "The scorer who danced at 42",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/oldest-goalscorer-in-a-football-(soccer)-fifa-world-cup",
+        "https://en.wikipedia.org/wiki/Roger_Milla"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Meter un gol en un Mundial a los cuarenta y dos años? Roger Milla, de Camerún, lo hizo.",
+          "narration_en": "Scoring at a World Cup at forty-two? Roger Milla, from Cameroon, did it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "42"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Milla ya se había retirado de su selección cuando lo llamó el presidente de su país.",
+          "narration_en": "Milla had already retired from his national team when his country's president called him.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Volvió para Italia, en mil novecientos noventa, con treinta y ocho años, y metió cuatro goles entrando de cambio.",
+          "narration_en": "He came back for Italy, in nineteen ninety, aged thirty-eight, and scored four goals coming off the bench.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los festejaba bailando junto al banderín de la esquina, y todo el mundo quiso imitarlo.",
+          "narration_en": "He celebrated by dancing next to the corner flag, and everybody wanted to copy him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Con él, Camerún llegó hasta los cuartos de final.",
+          "narration_en": "With him, Cameroon made it all the way to the quarterfinals.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Parecía el final perfecto para su carrera, pero Milla todavía no terminaba: a los cuarenta y dos años lo volvieron a llamar para otro Mundial.",
+          "narration_en": "It looked like the perfect ending to his career, but Milla wasn't done yet: at forty-two he was called up for another World Cup.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "42"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Cuatro años después anotó otra vez, contra Rusia. Nadie de más edad había metido un gol en un Mundial.",
+          "narration_en": "Four years later he scored again, against Russia. Nobody older had ever scored at a World Cup.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1990",
+              "1994"
+            ]
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Cinco goles en un partido",
+      "capitulo_en": "Five goals in one match",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://olympics.com/en/news/most-goals-scored-fifa-world-cup-match",
+        "https://en.wikipedia.org/wiki/Oleg_Salenko"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y si te digo que en ese mismo partido un jugador ruso metió cinco goles?",
+          "narration_en": "What if I told you that in that same match a Russian player scored five goals?",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue el veintiocho de junio de mil novecientos noventa y cuatro, en Estados Unidos.",
+          "narration_en": "It was June twenty-eighth, nineteen ninety-four, in the United States.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1994",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Oleg Salenko anotó tres en el primer tiempo, uno de ellos de penal.",
+          "narration_en": "Oleg Salenko scored three in the first half, one of them from the penalty spot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En el segundo tiempo metió dos más en apenas tres minutos.",
+          "narration_en": "In the second half he added two more in barely three minutes.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Rusia ganó seis a uno, pero aun así los dos equipos quedaron eliminados.",
+          "narration_en": "Russia won six to one, but even so both teams were knocked out.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "RUS",
+            "visitante": "CMR",
+            "goles_local": 6,
+            "goles_visitante": 1,
+            "extra": "1994"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Antes de esa tarde, varios jugadores habían llegado a cuatro goles en un partido de Mundial, pero ninguno había podido meter el quinto.",
+          "narration_en": "Before that day, several players had reached four goals in a World Cup match, but none had managed to get the fifth.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Salenko terminó con seis goles y compartió el premio al máximo goleador con el búlgaro Hristo Stoichkov.",
+          "narration_en": "Salenko finished with six goals and shared the top scorer award with Bulgaria's Hristo Stoichkov.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El pasto que entró a un estadio con techo",
+      "capitulo_en": "The grass that went indoors",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://ecals.cals.wisc.edu/2010/06/11/john-stiers-portable-turf-helped-make-world-cup-history/",
+        "https://en.wikipedia.org/wiki/Pontiac_Silverdome"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cómo pones pasto de verdad en un estadio con techo, donde casi no entra el sol?",
+          "narration_en": "How do you put real grass in a covered stadium, where hardly any sunlight gets in?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ese era el problema del Silverdome, cerca de Detroit, para el Mundial de mil novecientos noventa y cuatro.",
+          "narration_en": "That was the problem at the Silverdome, near Detroit, for the nineteen ninety-four World Cup.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1994",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Científicos de la Universidad Estatal de Míchigan trabajaron dos años para resolverlo.",
+          "narration_en": "Scientists from Michigan State University worked for two years to solve it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Armaron la cancha como un rompecabezas: mil novecientas charolas de seis lados llenas de pasto.",
+          "narration_en": "They built the field like a jigsaw puzzle: nineteen hundred six-sided trays full of grass.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las charolas pasaban tiempo afuera, al aire libre, y luego entraban al estadio en camiones.",
+          "narration_en": "The trays spent time outside, in the open air, and then went into the stadium on trucks.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Un año antes hicieron un ensayo con un partido entre Inglaterra y Alemania, y el pasto aguantó. La cancha estaba lista para el Mundial.",
+          "narration_en": "A year earlier they ran a trial with a match between England and Germany, and the grass held up. The field was ready for the World Cup.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1993",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ahí empataron Estados Unidos y Suiza, uno a uno, en el primer partido mundialista bajo techo.",
+          "narration_en": "That's where the United States and Switzerland drew one to one, in the first indoor World Cup match.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "USA",
+            "visitante": "SUI",
+            "goles_local": 1,
+            "goles_visitante": 1,
+            "extra": "1994"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: una caja de zapatos, unos botines prestados y una cancha armada como rompecabezas.",
+      "narration_en": "There you have it: a shoebox, some borrowed boots and a field built like a jigsaw puzzle.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Detrás de cada Mundial hay gente que resolvió problemas con ingenio y mucho amor por el fútbol.",
+      "narration_en": "Behind every World Cup there are people who solved problems with ingenuity and a lot of love for soccer.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Cuál de las once historias no conocías? Escríbela en los comentarios y suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Which of the eleven stories was new to you? Write it in the comments and subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "la-final-de-los-dos-balones",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "La primera final del Mundial se jugó con 2 balones ⚽",
+  "title_en": "The first World Cup final was played with 2 balls ⚽",
+  "miniatura": "Una final, dos balones",
+  "description_es": "En la final de 1930, Argentina y Uruguay querían usar su propio balón. Se jugó un tiempo con cada uno: con el argentino, Argentina se fue al descanso ganando 2-1; con el uruguayo, Uruguay terminó ganando 4-2.",
+  "description_en": "In the 1930 final, Argentina and Uruguay each wanted to use their own ball. They played one half with each: with Argentina's ball, Argentina led 2-1 at the break; with Uruguay's, Uruguay ended up winning 4-2.",
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "Argentina"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_final",
+    "https://inside.fifa.com/news/world-first-for-uruguay-2053846"
+  ],
+  "verificado": "2026-12-21: un balón distinto en cada tiempo, primero el argentino, 2-1 para Argentina al descanso (FIFA, Wikipedia); 4-2 final para Uruguay (Wikipedia; los goles que nombra FIFA suman lo mismo). Difieren en cómo se decidió (sorteo o acuerdo), por eso no se dice.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que la primera final del Mundial se jugó con dos balones?",
+      "narration_en": "Did you know the first World Cup final was played with two balls?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_cafe"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en mil novecientos treinta: Uruguay y Argentina querían usar cada uno el suyo.",
+      "narration_en": "It was nineteen thirty: Uruguay and Argentina each wanted to use their own.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1930"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_cafe",
+        "cifra": {
+          "valor": "1930",
+          "etiqueta": "MUNDIAL"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La solución fue jugar un tiempo con cada balón. Primero, el argentino.",
+      "narration_en": "The solution was to play one half with each ball. Argentina's went first.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ARG"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Al descanso ganaba Argentina, dos a uno. Con el otro balón, Uruguay ganó cuatro a dos.",
+      "narration_en": "Argentina led two to one at the break. With the other ball, Uruguay won four to two.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "URU",
+        "visitante": "ARG",
+        "goles_local": 4,
+        "goles_visitante": 2,
+        "extra": "1930"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "4-2",
+          "etiqueta": "GOLES"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Fue el balón o fue el juego? Comenta. Una final, dos balones.",
+      "narration_en": "Was it the ball or was it the game? Comment below. One final, two balls.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_cafe"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "el-tibio-munoz",
+  "deporte": "natacion",
+  "tema": "superación",
+  "title_es": "Le decían «el Tibio» y ganó el oro en México 68 🏊",
+  "title_en": "They called him 'Lukewarm' and he won gold in 1968 🏊",
+  "miniatura": "El Tibio, campeón olímpico",
+  "description_es": "Felipe Muñoz pedía de niño que el agua de la alberca estuviera tibia, y de ahí salió su apodo. A los 17 años ganó el oro olímpico en 200 metros pecho en México 68: iba cuarto a la mitad y rebasó a tres rivales al final.",
+  "description_en": "As a boy, Felipe Muñoz wanted the pool water lukewarm, and that's where his nickname came from. At 17 he won Olympic gold in the 200-meter breaststroke at Mexico 68: he was fourth at halfway and passed three rivals at the end.",
+  "hashtags": [
+    "Natacion",
+    "Mexico68",
+    "JuegosOlimpicos"
+  ],
+  "fuentes": [
+    "https://www.mexicodesconocido.com.mx/felipe-tibio-munoz.html",
+    "https://www.olympedia.org/athletes/49220",
+    "https://en.wikipedia.org/wiki/Felipe_Mu%C3%B1oz"
+  ],
+  "verificado": "2026-12-21: apodo por pedir el agua tibia (México Desconocido, que aclara que la versión de los padres de Aguascalientes y Río Frío es invento; Wikipedia recoge las dos); oro en 200 m pecho en 1968 con 17 años, cuarto a los 100 m y tres rebasados en los últimos 50 (Olympedia, México Desconocido).",
+  "scenes": [
+    {
+      "narration_es": "¿Cómo termina un campeón olímpico llamándose «el Tibio»? Pregúntale a Felipe Muñoz.",
+      "narration_en": "How does an Olympic champion end up being called 'Lukewarm'? Ask Felipe Muñoz.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "De niño se quejaba del agua de la alberca: la quería tibiecita.",
+      "narration_en": "As a boy he complained about the pool water: he wanted it nice and lukewarm.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "En México sesenta y ocho, a los diecisiete años, llegó a la final de doscientos metros pecho.",
+      "narration_en": "At Mexico sixty-eight, aged seventeen, he reached the two hundred meter breaststroke final.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "17"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "1968",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "A la mitad iba cuarto. En los últimos cincuenta metros rebasó a tres.",
+      "narration_en": "At halfway he was fourth. In the last fifty meters he passed three swimmers.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "50",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "50",
+          "etiqueta": "METROS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Oro para México. ¿Agua fría o tibia? Comenta, como «el Tibio».",
+      "narration_en": "Gold for Mexico. Cold water or lukewarm? Comment below, just like 'Lukewarm'.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "el-tour-que-se-gano-por-ocho-segundos",
+  "deporte": "ciclismo",
+  "tema": "récords",
+  "title_es": "Ganó el Tour de Francia por solo 8 segundos 🚴",
+  "title_en": "He won the Tour de France by just 8 seconds 🚴",
+  "miniatura": "Por 8 segundos",
+  "description_es": "En 1989, Greg LeMond llegó a la última etapa del Tour de Francia 50 segundos detrás de Laurent Fignon. En la contrarreloj de Versalles a París le dio la vuelta y ganó por 8 segundos, después de 3,285 kilómetros.",
+  "description_en": "In 1989, Greg LeMond started the last stage of the Tour de France 50 seconds behind Laurent Fignon. In the time trial from Versailles to Paris he turned it around and won by 8 seconds, after 3,285 kilometers.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrancia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/1989_Tour_de_France",
+    "https://www.irishtimes.com/sport/other-sports/sporting-upsets-eight-eternal-seconds-between-lemond-and-fignon-1.4347984"
+  ],
+  "verificado": "2026-12-21: 8 segundos de ventaja final, 50 de desventaja antes de la contrarreloj Versalles-París, 3,285 km en total y margen más corto de la historia (Wikipedia, The Irish Times).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas ganar el Tour de Francia por solo ocho segundos?",
+      "narration_en": "Can you imagine winning the Tour de France by just eight seconds?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "SEGUNDOS"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos ochenta y nueve, Greg LeMond empezó el último día cincuenta segundos atrás.",
+      "narration_en": "In nineteen eighty-nine, Greg LeMond started the last day fifty seconds behind.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "50",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "50",
+          "etiqueta": "SEGUNDOS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Quedaba una carrera contra el reloj, de Versalles a París.",
+      "narration_en": "All that was left was a race against the clock, from Versailles to Paris.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Tras más de tres mil kilómetros, superó a Laurent Fignon por ocho segundos.",
+      "narration_en": "After more than two thousand miles, he beat Laurent Fignon by eight seconds.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3285",
+        "unidad": "km"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "3285",
+          "etiqueta": "KILÓMETROS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Nadie había ganado el Tour por tan poco. ¿Qué haces tú en ocho segundos? Comenta.",
+      "narration_en": "Nobody had ever won the Tour by so little. What can you do in eight seconds? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

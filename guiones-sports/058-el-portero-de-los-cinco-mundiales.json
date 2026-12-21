@@ -1,0 +1,101 @@
+{
+  "slug": "el-portero-de-los-cinco-mundiales",
+  "deporte": "futbol",
+  "tema": "récords",
+  "title_es": "El primer futbolista que jugó 5 Mundiales fue mexicano ⚽",
+  "title_en": "The first player at 5 World Cups was Mexican ⚽",
+  "miniatura": "El Cinco Copas",
+  "description_es": "Antonio Carbajal, portero de México, jugó los Mundiales de 1950, 1954, 1958, 1962 y 1966. Fue el primer futbolista en llegar a cinco, y Lothar Matthäus lo igualó hasta 1998.",
+  "description_en": "Antonio Carbajal, Mexico's goalkeeper, played at the 1950, 1954, 1958, 1962 and 1966 World Cups. He was the first player to reach five, and Lothar Matthäus only matched him in 1998.",
+  "hashtags": [
+    "Futbol",
+    "SeleccionMexicana",
+    "Mundial"
+  ],
+  "fuentes": [
+    "https://inside.fifa.com/es/news/homenaje-a-antonio-carbajal-historico-arquero-mexicano",
+    "https://en.wikipedia.org/wiki/Antonio_Carbajal"
+  ],
+  "verificado": "2026-12-21: primer jugador en cinco Mundiales, de 1950 a 1966, debut mundialista contra Brasil en 1950 y apodo «El Cinco Copas» (FIFA, Wikipedia); Matthäus lo igualó (FIFA) en 1998 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el primer futbolista en jugar cinco Mundiales fue un portero mexicano?",
+      "narration_en": "Did you know the first player to appear at five World Cups was a Mexican goalkeeper?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "verde"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antonio Carbajal empezó en Brasil, en mil novecientos cincuenta, contra los anfitriones.",
+      "narration_en": "Antonio Carbajal started in Brazil, in nineteen fifty, against the hosts.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1950"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "verde",
+        "cifra": {
+          "valor": "1950",
+          "etiqueta": "MUNDIAL"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Siguieron Suiza, Suecia, Chile e Inglaterra, hasta mil novecientos sesenta y seis.",
+      "narration_en": "Then came Switzerland, Sweden, Chile and England, up to nineteen sixty-six.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1954",
+          "1958",
+          "1962",
+          "1966"
+        ]
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "camiseta": "verde"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Le decían «el Cinco Copas», y nadie lo igualó hasta mil novecientos noventa y ocho.",
+      "narration_en": "They called him 'Five Cups', and nobody matched him until nineteen ninety-eight.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1998"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "MEX"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Quién es el mejor portero mexicano? Comenta. Carbajal fue el primero de los cinco Mundiales.",
+      "narration_en": "Who's the best Mexican goalkeeper ever? Comment below. Carbajal was the first to play five World Cups.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "camiseta": "verde"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

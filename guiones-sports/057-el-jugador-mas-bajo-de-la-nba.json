@@ -1,0 +1,120 @@
+{
+  "slug": "el-jugador-mas-bajo-de-la-nba",
+  "deporte": "basquet",
+  "tema": "superación",
+  "title_es": "Medía 1.60 y jugó 14 temporadas en la NBA 🏀",
+  "title_en": "He was 5'3\" and played 14 NBA seasons 🏀",
+  "miniatura": "1.60 en la NBA",
+  "description_es": "Muggsy Bogues, de 1.60 metros, es el jugador más bajo en la historia de la NBA. En su primera temporada, 1987-88, compartió equipo con Manute Bol, de 2.31 metros: 71 centímetros de diferencia.",
+  "description_en": "Muggsy Bogues, at 5 feet 3 inches, is the shortest player in NBA history. In his first season, 1987-88, his teammate was Manute Bol, 7 feet 7 inches tall: a 28-inch difference.",
+  "hashtags": [
+    "Basquetbol",
+    "NBA",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+    "https://www.npr.org/2014/10/25/358358540/the-nbas-shortest-player-never-gave-up",
+    "https://www.mentalfloss.com/posts/muggsy-bogues-shortest-nba-player"
+  ],
+  "verificado": "2026-12-21: 1.60 m y jugador más bajo de la historia de la NBA (Wikipedia, NPR, Mental Floss); compañero de Manute Bol en Washington en 1987-88 (Wikipedia, Mental Floss; este da 7'6\" o 7'7\" según la fuente, se usa el 2.31 m oficial); 14 temporadas, 1987 a 2001 (Wikipedia; retiro tras 2000-01 en Mental Floss).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas jugar en la NBA midiendo un metro con sesenta? Muggsy Bogues lo hizo.",
+      "narration_en": "Can you imagine playing in the NBA at five foot three? Muggsy Bogues did it.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1.60",
+        "unidad": "m",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "1.60",
+          "etiqueta": "METROS"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Es el jugador más bajo en la historia de la liga.",
+      "narration_en": "He's the shortest player in the history of the league.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En su primer equipo jugó con Manute Bol, de dos metros treinta y uno.",
+      "narration_en": "On his first team he played with Manute Bol, who was seven foot seven.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "A",
+            "valor": "1.60"
+          },
+          {
+            "etiqueta": "B",
+            "valor": "2.31"
+          }
+        ],
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "valor": "1.60"
+          },
+          {
+            "valor": "2.31"
+          }
+        ],
+        "unidad": "METROS"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Eran setenta y un centímetros de diferencia, con el mismo uniforme.",
+      "narration_en": "That's a twenty-eight inch difference, in the same uniform.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "71",
+        "unidad": "cm"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "71",
+          "etiqueta": "CENTÍMETROS",
+          "etiqueta_en": "CENTIMETERS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Bogues jugó catorce temporadas en la NBA. ¿Qué le dirías a quien se cree bajito? Comenta.",
+      "narration_en": "Bogues played fourteen seasons in the NBA. What would you tell someone who feels too short? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

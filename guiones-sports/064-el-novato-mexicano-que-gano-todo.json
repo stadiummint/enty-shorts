@@ -1,0 +1,97 @@
+{
+  "slug": "el-novato-mexicano-que-gano-todo",
+  "deporte": "beisbol",
+  "tema": "superación",
+  "title_es": "El novato mexicano que ganó dos premios en un año ⚾",
+  "title_en": "The Mexican rookie who won two awards in one year ⚾",
+  "miniatura": "Un novato, dos premios",
+  "description_es": "Fernando Valenzuela, de Etchohuaquila, Sonora, empezó 1981 con ocho victorias seguidas para los Dodgers. Ese año ganó el Novato del Año y el Cy Young, algo que nadie había logrado en una misma temporada.",
+  "description_en": "Fernando Valenzuela, from Etchohuaquila, Sonora, opened 1981 with eight straight wins for the Dodgers. That year he won Rookie of the Year and the Cy Young, something nobody had done in the same season.",
+  "hashtags": [
+    "Beisbol",
+    "Mexico",
+    "Dodgers"
+  ],
+  "fuentes": [
+    "https://sabr.org/bioproj/person/Fernando-Valenzuela",
+    "https://en.wikipedia.org/wiki/Fernando_Valenzuela"
+  ],
+  "verificado": "2026-12-21: Etchohuaquila, Sonora; menor de los hombres en una familia de 12 hijos; 8-0 en 1981 con cinco blanqueadas; único con Novato del Año y Cy Young en la misma temporada (SABR, Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que un novato mexicano fue también el mejor pitcher de su liga?",
+      "narration_en": "Did you know a Mexican rookie was also the best pitcher in his league?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fernando Valenzuela creció en Etchohuaquila, un pueblo de Sonora, en una familia de doce hijos.",
+      "narration_en": "Fernando Valenzuela grew up in Etchohuaquila, a village in Sonora, in a family of twelve children.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "MEX"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "En mil novecientos ochenta y uno empezó con ocho victorias seguidas para los Dodgers.",
+      "narration_en": "In nineteen eighty-one he started with eight straight wins for the Dodgers.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "VICTORIAS",
+          "etiqueta_en": "WINS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Fue Novato del Año y ganó el Cy Young, al mejor pitcher. Nadie había juntado los dos.",
+      "narration_en": "He was Rookie of the Year and won the Cy Young, for best pitcher. Nobody had ever won both.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1981"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "PREMIOS",
+          "etiqueta_en": "AWARDS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Quién es tu pitcher favorito? Comenta. Este empezó como novato.",
+      "narration_en": "Who's your favorite pitcher? Comment below. This one started as a rookie.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

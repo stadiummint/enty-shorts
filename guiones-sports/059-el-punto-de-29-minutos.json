@@ -1,0 +1,105 @@
+{
+  "slug": "el-punto-de-29-minutos",
+  "deporte": "tenis",
+  "tema": "récords",
+  "title_es": "Un solo punto de tenis duró 29 minutos 🎾",
+  "title_en": "One single tennis point lasted 29 minutes 🎾",
+  "miniatura": "Un punto de 29 minutos",
+  "description_es": "En 1984, en Richmond, Estados Unidos, Vicki Nelson y Jean Hepner jugaron un punto de 29 minutos y 643 golpes, el más largo que se conoce en el tenis profesional. El partido duró más de seis horas.",
+  "description_en": "In 1984, in Richmond, Virginia, Vicki Nelson and Jean Hepner played a 29-minute, 643-shot point, the longest known in professional tennis. The match lasted more than six hours.",
+  "hashtags": [
+    "Tenis",
+    "Records",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/1984_Central_Fidelity_Banks_International",
+    "https://www.tennisnet.com/en/news/why-there-was-a-professional-ball-change-that-lasted-29-minutes"
+  ],
+  "verificado": "2026-12-21: Richmond 1984, 29 minutos y 643 golpes, Nelson ganó 6-4 y 7-6 (Wikipedia, Tennisnet; el conteo lo hizo un periodista y puede variar en uno, por eso se dice «unas»); Nelson ganó el punto (Tennisnet); duración de 6:31 o 6:43 según la fuente, por eso se dice «más de seis horas».",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas un solo punto de tenis que dura veintinueve minutos?",
+      "narration_en": "Can you imagine one single tennis point that lasts twenty-nine minutes?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "29",
+        "unidad": "min"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis",
+        "cifra": {
+          "valor": "29",
+          "etiqueta": "MINUTOS"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Pasó en Richmond, Estados Unidos, en mil novecientos ochenta y cuatro.",
+      "narration_en": "It happened in Richmond, in the United States, in nineteen eighty-four.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1984"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1984",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Vicki Nelson y Jean Hepner cruzaron la pelota unas seiscientas cuarenta y tres veces.",
+      "narration_en": "Vicki Nelson and Jean Hepner hit the ball over the net about six hundred forty-three times.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "643"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "643",
+          "etiqueta": "GOLPES",
+          "etiqueta_en": "SHOTS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El partido completo pasó de seis horas, y solo tuvo dos sets.",
+      "narration_en": "The whole match went past six hours, and it only had two sets.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro",
+        "cifra": {
+          "valor": "6",
+          "etiqueta": "HORAS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Nelson ganó ese punto y también el partido. ¿Cuántos golpes seguidos aguantas tú? Comenta.",
+      "narration_en": "Nelson won that point and the match too. How many shots in a row can you last? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

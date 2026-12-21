@@ -1,0 +1,104 @@
+{
+  "slug": "la-nfl-en-el-estadio-azteca",
+  "deporte": "americano",
+  "tema": "récords",
+  "title_es": "El partido de la NFL que llenó el Azteca con 103,467 🏈",
+  "title_en": "The NFL game that drew 103,467 fans in Mexico 🏈",
+  "miniatura": "103,467 en el Azteca",
+  "description_es": "El 2 de octubre de 2005, Arizona y San Francisco jugaron en el estadio Azteca el primer partido de temporada regular de la NFL fuera de Estados Unidos. Fueron 103,467 personas, récord de la liga en temporada regular en ese momento.",
+  "description_en": "On October 2, 2005, Arizona and San Francisco played the first NFL regular-season game outside the United States at Azteca Stadium. The crowd was 103,467, a regular-season league record at the time.",
+  "hashtags": [
+    "FutbolAmericano",
+    "NFL",
+    "EstadioAzteca"
+  ],
+  "fuentes": [
+    "https://www.guinnessworldrecords.com/world-records/first-nfl-regular-season-game-played-outside-the-usa-amf",
+    "https://www.espn.com/nfl/story/_/id/35047633/how-nfl-first-international-regular-season-game-mexico-city-changed-league-course",
+    "https://en.wikipedia.org/wiki/Estadio_Azteca"
+  ],
+  "verificado": "2026-12-21: 2 de octubre de 2005, Azteca, Arizona 31-14 San Francisco, 103,467 personas, primero de temporada regular fuera de Estados Unidos (Guinness, ESPN); récord de asistencia en temporada regular hasta 2009 (ESPN, Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Dónde fue el primer partido oficial de la NFL fuera de Estados Unidos? En México.",
+      "narration_en": "Where was the first NFL regular-season game outside the United States? In Mexico.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en el estadio Azteca, el dos de octubre de dos mil cinco.",
+      "narration_en": "It was at Azteca Stadium, on October second, two thousand five.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2005"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "MEX"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Llegaron ciento tres mil cuatrocientas sesenta y siete personas.",
+      "narration_en": "One hundred three thousand, four hundred sixty-seven people showed up.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "103467"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_americano",
+        "cifra": {
+          "valor": "103,467"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En ese momento era el récord de la liga en temporada regular.",
+      "narration_en": "At the time, that was the league's regular-season record.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_americano",
+        "cifra": {
+          "valor": "2005",
+          "etiqueta": "RÉCORD",
+          "etiqueta_en": "RECORD"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Arizona le ganó a San Francisco, treinta y uno a catorce. ¿Irías al Azteca a ver la NFL? Comenta.",
+      "narration_en": "Arizona beat San Francisco, thirty-one to fourteen. Would you go see the NFL at the Azteca? Comment below.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "ARI",
+        "visitante": "SF",
+        "goles_local": 31,
+        "goles_visitante": 14,
+        "extra": "2005"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_americano",
+        "cifra": {
+          "valor": "31-14",
+          "etiqueta": "PUNTOS"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

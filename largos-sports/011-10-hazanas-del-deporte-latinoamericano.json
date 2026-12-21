@@ -1,0 +1,927 @@
+{
+  "slug": "10-hazanas-del-deporte-latinoamericano",
+  "title_es": "10 hazañas del deporte latinoamericano que hay que conocer 🌎",
+  "title_en": "10 Latin American sports feats everyone should know 🌎",
+  "miniatura": "Hazañas de Latinoamérica",
+  "description_es": "Fangio, Lorena Ochoa, Vilas, Clemente, Soraya Jiménez, la Generación Dorada y las Morenas del Caribe: diez hazañas verificadas de deportistas de América Latina que hicieron historia.",
+  "description_en": "Fangio, Lorena Ochoa, Vilas, Clemente, Soraya Jiménez, Argentina's Golden Generation and Cuba's volleyball team: ten verified feats by Latin American athletes who made history.",
+  "tags": [
+    "deporte latinoamericano",
+    "datos curiosos del deporte",
+    "deportistas mexicanos",
+    "deportistas argentinos",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Latinoamerica",
+    "Deportes",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-21: cada dato con 2 fuentes abiertas. Fangio, cinco títulos con cuatro equipos, 46 años, récord de 46 años, Nürburgring 1957 (Formula1.com, Guinness, Wikipedia). Soraya Jiménez, 18 sep 2000, 58 kg, 222.5 kg, último envión de 127.5 (Claro Sports, México Desconocido). Vilas 1977, 16 títulos, Roland Garros, US Open, 46 seguidos (El Gráfico, Wikipedia; el total de victorias varía, no se dice). Clemente, hit 3,000 el 30 sep 1972, primer latinoamericano en el Salón de la Fama en 1973 (Salón de la Fama, Wikipedia). Cuba, tres oros 1992, 1996 y 2000, final 3-2 a Rusia tras ir 0-2 (ESPN, ESPN Deportes). Juantorena, 800 en 1:43.50 y 400 en 44.26 en Montreal 1976 (World Athletics, Wikipedia). Ochoa, St Andrews 2007 por cuatro golpes, 158 semanas número uno (AIG Women's Open, Wikipedia). Argentina 2004, 89-81 a Estados Unidos y 84-69 a Italia (El Gráfico, Wikipedia). Bernal, 22 años, primer sudamericano en ganar el Tour, 2019 (PBS, Wikipedia). Jefferson Pérez, oro en Atlanta 1996 a los 22, primera medalla de Ecuador, 459 km de Quito a Cuenca (Andscape, Wikipedia; difieren en el año de la caminata, por eso no se dice).",
+  "intro": [
+    {
+      "narration_es": "¿Qué tienen en común un mecánico de Balcarce, una golfista de Guadalajara y un marchista de Cuenca?",
+      "narration_en": "What do a mechanic from Balcarce, a golfer from Guadalajara and a race walker from Cuenca have in common?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Los tres hicieron historia, y los tres nacieron en América Latina.",
+      "narration_en": "All three made history, and all three were born in Latin America.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy van diez hazañas del deporte latinoamericano, todas verificadas, de México hasta Argentina.",
+      "narration_en": "Here are ten feats of Latin American sport, all verified, from Mexico to Argentina.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "objeto": "medalla"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Fíjate bien, porque al final te voy a pedir que elijas la más grande.",
+      "narration_en": "Pay close attention, because at the end I'll ask you to pick the greatest one.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "trofeo"
+      },
+      "sonido": "redoble"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El mecánico que ganó cinco títulos",
+      "capitulo_en": "The mechanic who won five titles",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.formula1.com/en/drivers/hall-of-fame/Juan_Manuel_Fangio.html",
+        "https://www.guinnessworldrecords.com/news/2015/8/60/1957-oldest-ever-f1-world-champion-393024",
+        "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede ser campeón de Fórmula Uno a los cuarenta y seis años? Juan Manuel Fangio lo fue.",
+          "narration_en": "Can you be Formula One champion at forty-six? Juan Manuel Fangio was.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "46",
+            "objeto": "rueda"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació en Balcarce, Argentina, y desde niño trabajó en un taller mecánico.",
+          "narration_en": "He was born in Balcarce, Argentina, and worked in a garage from childhood.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ganó cinco campeonatos del mundo en los años cincuenta, con cuatro equipos distintos.",
+          "narration_en": "He won five world championships in the nineteen fifties, with four different teams.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "objeto": "rueda"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y siete, en Alemania, perdió casi un minuto por una parada lenta en los pits.",
+          "narration_en": "In nineteen fifty-seven, in Germany, he lost almost a minute because of a slow pit stop.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1957",
+            "contar": false,
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Salió a perseguir a los dos Ferrari de adelante, rompió el récord de la pista y los rebasó.",
+          "narration_en": "He set off after the two Ferraris ahead, broke the lap record and passed them both.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ese día aseguró su quinto título. Muchos, incluido el piloto Stirling Moss, dicen que es la mejor carrera que alguien ha manejado en la Fórmula Uno.",
+          "narration_en": "That day he clinched his fifth title. Many people, including driver Stirling Moss, call it the greatest drive in Formula One history.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "objeto": "rueda"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Corrió cincuenta y una carreras de campeonato y ganó veinticuatro: casi una de cada dos.",
+          "narration_en": "He started fifty-one championship races and won twenty-four: almost one out of every two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "24",
+            "objeto": "rueda"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Su marca de cinco títulos duró cuarenta y seis años, hasta que llegó Michael Schumacher.",
+          "narration_en": "His mark of five titles lasted forty-six years, until Michael Schumacher came along.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "46",
+            "objeto": "rueda"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El último levantamiento de Soraya",
+      "capitulo_en": "Soraya's final lift",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.clarosports.com/olimpicos/a-25-anos-del-oro-de-soraya-jimenez-en-sydney-2000-la-primera-mujer-mexicana-campeona-olimpica/",
+        "https://www.mexicodesconocido.com.mx/soraya-jimenez-biografia-medallista-olimpica-mexicana.html",
+        "https://en.wikipedia.org/wiki/Soraya_Jim%C3%A9nez"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién fue la primera mexicana en ganar un oro olímpico? Soraya Jiménez, levantando pesas.",
+          "narration_en": "Who was the first Mexican woman to win Olympic gold? Soraya Jiménez, in weightlifting.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "De niña jugaba básquetbol y bádminton, y a los once años descubrió la halterofilia.",
+          "narration_en": "As a girl she played basketball and badminton, and at eleven she discovered weightlifting.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Llegó a los Juegos de Sídney, en el año dos mil, en la categoría de cincuenta y ocho kilos.",
+          "narration_en": "She reached the Sydney Games, in the year two thousand, in the fifty-eight kilo class.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2000",
+            "contar": false,
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su gran rival era la norcoreana Ri Song Hui, dueña del récord mundial.",
+          "narration_en": "Her great rival was North Korea's Ri Song Hui, who held the world record.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En su último intento, Soraya levantó ciento veintisiete kilos y medio: más del doble de su categoría.",
+          "narration_en": "On her last attempt, Soraya lifted one hundred twenty-seven and a half kilos: more than double her weight class.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "127.5",
+            "unidad": "kg",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Antes de ese intento las dos estaban empatadas en doscientos veinte kilos. Todo dependía de una sola barra y de unos cuantos segundos.",
+          "narration_en": "Before that attempt the two of them were tied at two hundred twenty kilos. It all came down to one bar and a few seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "220",
+            "unidad": "kg",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ganó por dos kilos y medio, y México tuvo a su primera campeona olímpica.",
+          "narration_en": "She won by two and a half kilos, and Mexico had its first female Olympic champion.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2.5",
+            "unidad": "kg",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los dieciséis títulos de Vilas",
+      "capitulo_en": "Vilas and his sixteen titles",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://elgrafico.com.ar/articulo/guillermo-vilas/43200/los-tres-records-imposibles-de-guillermo-vilas",
+        "https://en.wikipedia.org/wiki/Guillermo_Vilas"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuántos torneos de tenis se pueden ganar en un solo año? Guillermo Vilas ganó dieciséis.",
+          "narration_en": "How many tennis tournaments can you win in one year? Guillermo Vilas won sixteen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "16"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Para que te des una idea, son más torneos que meses tiene el año, y para ganar cada uno hay que vencer a varios rivales.",
+          "narration_en": "To give you an idea, that's more tournaments than there are months in a year, and to win each one you have to beat several opponents.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Fue en mil novecientos setenta y siete, y ese año el argentino parecía invencible.",
+          "narration_en": "It was nineteen seventy-seven, and that year the Argentine looked unbeatable.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1977",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En París ganó Roland Garros, y en la final apenas perdió tres juegos.",
+          "narration_en": "In Paris he won the French Open, and he lost only three games in the final.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En Nueva York ganó el Abierto de Estados Unidos, contra el local Jimmy Connors.",
+          "narration_en": "In New York he won the US Open, against home favorite Jimmy Connors.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Entre un torneo y otro juntó cuarenta y seis partidos seguidos sin perder, en todas las canchas.",
+          "narration_en": "From one tournament to the next he put together forty-six straight wins, on all surfaces.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "46"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "También sumó cincuenta y tres victorias seguidas en polvo de ladrillo, una marca que duró casi treinta años, hasta que la rompió Rafael Nadal.",
+          "narration_en": "He also won fifty-three matches in a row on clay, a mark that lasted almost thirty years, until Rafael Nadal broke it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "53"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La racha terminó contra Ilie Nastase, que usó una raqueta con doble encordado, después prohibida.",
+          "narration_en": "The streak ended against Ilie Nastase, who used a double-strung racket that was later banned.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los tres mil hits de Clemente",
+      "capitulo_en": "Clemente and his 3,000 hits",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://baseballhall.org/discover/inside-pitch/clemente-final-hit",
+        "https://en.wikipedia.org/wiki/Roberto_Clemente"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas terminar tu carrera con exactamente tres mil hits? Es la historia de Roberto Clemente.",
+          "narration_en": "Can you imagine ending your career with exactly three thousand hits? That's Roberto Clemente's story.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3000"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació en Carolina, Puerto Rico, y jugó toda su carrera de Grandes Ligas con los Piratas de Pittsburgh.",
+          "narration_en": "He was born in Carolina, Puerto Rico, and played his whole major league career for the Pittsburgh Pirates.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El treinta de septiembre de mil novecientos setenta y dos, contra los Mets, conectó un doble.",
+          "narration_en": "On September thirtieth, nineteen seventy-two, against the Mets, he hit a double.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1972",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Era su hit número tres mil, y también fue el último de su carrera en temporada regular.",
+          "narration_en": "It was hit number three thousand, and also the last one of his regular season career.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Además ganó doce Guantes de Oro seguidos, por su defensa en los jardines.",
+          "narration_en": "He also won twelve straight Gold Gloves for his defense in the outfield.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy, cada año, las Grandes Ligas entregan un premio con su nombre a un pelotero que ayuda a los demás fuera del campo.",
+          "narration_en": "Today, every year, Major League Baseball gives an award with his name to a player who helps others off the field.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil novecientos setenta y tres fue el primer latinoamericano elegido al Salón de la Fama del béisbol.",
+          "narration_en": "In nineteen seventy-three he became the first Latin American elected to the Baseball Hall of Fame.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1973",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las Morenas del Caribe",
+      "capitulo_en": "The Caribbean dynasty",
+      "deporte": "voleibol",
+      "fuentes": [
+        "https://africa.espn.com/oly/summer00/news/2000/0929/790721.html",
+        "https://espndeportes.espn.com/otros-deportes/nota/_/id/3444888/a-25-anos-del-1-oro-olimpico-del-mejor-equipo-latinoamericano-de-todos-los-tiempos",
+        "https://en.wikipedia.org/wiki/Cuba_women%27s_national_volleyball_team"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué equipo de voleibol ganó tres oros olímpicos seguidos? El femenil de Cuba.",
+          "narration_en": "Which volleyball team won three Olympic golds in a row? Cuba's women.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Les decían las Espectaculares Morenas del Caribe, y su primer oro llegó en Barcelona.",
+          "narration_en": "They were known as the Spectacular Caribbean Girls, and their first gold came in Barcelona.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1992",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ya habían sido campeonas del mundo, y las dirigía Eugenio George, uno de los entrenadores que armó aquel equipo.",
+          "narration_en": "They had already been world champions, and they were led by Eugenio George, one of the coaches who built that team.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Repitieron en Atlanta, en mil novecientos noventa y seis, y en Sídney buscaban el tercero.",
+          "narration_en": "They did it again in Atlanta, in nineteen ninety-six, and in Sydney they wanted a third.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1992",
+              "1996",
+              "2000"
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero en la final Rusia ganó los dos primeros sets, el segundo por treinta y cuatro a treinta y dos.",
+          "narration_en": "But in the final Russia won the first two sets, the second by thirty-four to thirty-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "34"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Una derrota más y se acababa. Cuba ganó el tercero, ganó el cuarto y se fue al quinto.",
+          "narration_en": "One more lost set and it was over. Cuba won the third, won the fourth and went to a fifth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Venía de perder dos sets larguísimos y tenía enfrente a un equipo enorme, pero en lugar de rendirse empezó a jugar cada vez mejor.",
+          "narration_en": "They had just lost two very long sets against a huge team, but instead of giving up they kept playing better and better.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo ganó quince a siete, y ningún equipo femenil había juntado tres oros seguidos.",
+          "narration_en": "They won it fifteen to seven, and no women's team had ever collected three golds in a row.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El doblete imposible de Juantorena",
+      "capitulo_en": "Juantorena's impossible double",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/heritage/news/montreal-1976-olympics-richter-juantorena",
+        "https://en.wikipedia.org/wiki/Alberto_Juantorena"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede ganar en los mismos Juegos la carrera de cuatrocientos y la de ochocientos metros?",
+          "narration_en": "Can you win both the four hundred and the eight hundred meters at the same Games?",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Una pide velocidad pura y la otra pide resistencia, así que son dos maneras muy distintas de correr.",
+          "narration_en": "One needs pure speed and the other needs endurance, so they're two very different ways to run.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El cubano Alberto Juantorena había empezado en el básquetbol y casi no tenía experiencia en ochocientos.",
+          "narration_en": "Cuba's Alberto Juantorena had started out in basketball and had very little experience over eight hundred.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su entrenador lo convenció con un truco: le dijo que solo necesitaban a alguien que marcara el paso.",
+          "narration_en": "His coach convinced him with a trick: he said they just needed somebody to set the pace.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En Montreal, en mil novecientos setenta y seis, ganó los ochocientos con récord mundial.",
+          "narration_en": "In Montreal, in nineteen seventy-six, he won the eight hundred with a world record.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1976",
+            "contar": false,
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Corrió en un minuto, cuarenta y tres segundos y medio, y los favoritos, especialistas en esa distancia, terminaron detrás de él.",
+          "narration_en": "He ran it in one minute, forty-three and a half seconds, and the favorites, specialists at that distance, finished behind him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Pocos días después ganó también los cuatrocientos. Era un doblete que nadie había logrado así.",
+          "narration_en": "A few days later he won the four hundred as well. It was an unprecedented double.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Lorena Ochoa en la cuna del golf",
+      "capitulo_en": "Lorena Ochoa at the home of golf",
+      "deporte": "golf",
+      "fuentes": [
+        "https://aigwomensopen.com/news/2024/03/lorena-ochoa-st-andrews-2007",
+        "https://en.wikipedia.org/wiki/Lorena_Ochoa"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién ganó el primer Abierto Británico femenil profesional jugado en St Andrews? Una mexicana.",
+          "narration_en": "Who won the first professional Women's British Open played at St Andrews? A Mexican.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lorena Ochoa nació en Guadalajara y empezó a jugar golf a los cinco años.",
+          "narration_en": "Lorena Ochoa was born in Guadalajara and took up golf at the age of five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En dos mil siete ya era la número uno del mundo, pero le faltaba ganar un torneo grande.",
+          "narration_en": "By two thousand seven she was already world number one, but she still hadn't won a major.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2007",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Fue líder de principio a fin en el campo más famoso del planeta, y ganó por cuatro golpes.",
+          "narration_en": "She led from start to finish on the most famous course on the planet, and won by four shots.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Se mantuvo como número uno durante ciento cincuenta y ocho semanas seguidas, unos tres años.",
+          "narration_en": "She stayed at number one for one hundred fifty-eight weeks in a row, about three years.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "158"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Durante su carrera ganó veintisiete torneos del circuito femenil de Estados Unidos, y al año siguiente de St Andrews sumó otro torneo grande.",
+          "narration_en": "In her career she won twenty-seven LPGA Tour events, and the year after St Andrews she added another major.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "27"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y se retiró en dos mil diez, a los veintiocho años, cuando todavía era la mejor.",
+          "narration_en": "And she retired in twenty ten, aged twenty-eight, while she was still the best.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2010",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La Generación Dorada",
+      "capitulo_en": "The Golden Generation",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.elgrafico.com.ar/articulo/1088/1011/seleccion-basquet-jjoo-2004",
+        "https://en.wikipedia.org/wiki/Basketball_at_the_2004_Summer_Olympics_%E2%80%93_Men%27s_tournament"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién le quitó el oro olímpico de básquet a las estrellas de la NBA? Argentina, en Atenas.",
+          "narration_en": "Who took the Olympic basketball gold away from the NBA stars? Argentina, in Athens.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2004",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Todo empezó con un milagro: en el primer partido, Manu Ginóbili anotó volando con el tiempo encima.",
+          "narration_en": "It all started with a miracle: in the first game, Manu Ginóbili scored in mid-air as time ran out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En la semifinal le tocó Estados Unidos, y Ginóbili metió veintinueve puntos.",
+          "narration_en": "In the semifinal they faced the United States, and Ginóbili scored twenty-nine points.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "29"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Argentina ganó ochenta y nueve a ochenta y uno, y dejó al favorito sin final.",
+          "narration_en": "Argentina won eighty-nine to eighty-one, and kept the favorites out of the final.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "USA",
+            "goles_local": 89,
+            "goles_visitante": 81,
+            "extra": "2004"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y en la gran final venció a Italia, ochenta y cuatro a sesenta y nueve, con veinticinco puntos de Luis Scola.",
+          "narration_en": "And in the big final they beat Italy, eighty-four to sixty-nine, with twenty-five points from Luis Scola.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "ITA",
+            "goles_local": 84,
+            "goles_visitante": 69,
+            "extra": "2004"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En unos cuantos días había pasado de salvarse en el último segundo a ganarle a los mejores del mundo, uno detrás de otro.",
+          "narration_en": "In a matter of days they had gone from surviving at the last second to beating the best in the world, one after another.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Era el oro olímpico, y a ese equipo todavía le dicen la Generación Dorada.",
+          "narration_en": "It was Olympic gold, and that team is still called the Golden Generation.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El colombiano que conquistó el Tour",
+      "capitulo_en": "The Colombian who conquered the Tour",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://www.pbs.org/newshour/world/egan-bernal-wins-tour-de-france",
+        "https://en.wikipedia.org/wiki/Egan_Bernal"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuánto tardó un sudamericano en ganar el Tour de Francia? Más de cien años.",
+          "narration_en": "How long did it take a South American to win the Tour de France? More than a hundred years.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100",
+            "objeto": "rueda"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El primer Tour fue en mil novecientos tres, y Egan Bernal lo ganó en dos mil diecinueve.",
+          "narration_en": "The first Tour was in nineteen oh three, and Egan Bernal won it in twenty nineteen.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1903",
+              "2019"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Creció en Zipaquirá, Colombia, en plena montaña, y empezó en la bicicleta de montaña.",
+          "narration_en": "He grew up in Zipaquirá, Colombia, high in the mountains, and started out in mountain biking.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Antes de la ruta ya había ganado dos medallas en mundiales juveniles de esa especialidad.",
+          "narration_en": "Before road racing he had already won two medals at junior world championships in that discipline.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Recorrió tres mil trescientos sesenta y seis kilómetros, de Bruselas a París.",
+          "narration_en": "He covered three thousand, three hundred sixty-six kilometers, from Brussels to Paris.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3366",
+            "unidad": "km",
+            "objeto": "rueda"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuando llegó de amarillo a la capital francesa, en Colombia lo festejaron como si todo el país hubiera pedaleado con él.",
+          "narration_en": "When he rode into the French capital in yellow, Colombia celebrated as if the whole country had been pedaling with him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Tenía veintidós años: el campeón más joven del Tour en más de un siglo.",
+          "narration_en": "He was twenty-two: the youngest Tour champion in more than a century.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22",
+            "objeto": "rueda"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La promesa de Jefferson Pérez",
+      "capitulo_en": "Jefferson Pérez and his long walk",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://andscape.com/features/on-this-day-in-latinx-history-olympian-jefferson-perez-retires/",
+        "https://en.wikipedia.org/wiki/Jefferson_P%C3%A9rez",
+        "https://www.elcomercio.com/deportes/jeffersonperez-atletismo-atlanta-oro-zapato/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cómo celebras la primera medalla olímpica de tu país? Jefferson Pérez, caminando.",
+          "narration_en": "How do you celebrate your country's first Olympic medal? Jefferson Pérez did it by walking.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Atlanta, en mil novecientos noventa y seis, compitió en los veinte kilómetros de marcha.",
+          "narration_en": "In Atlanta, in nineteen ninety-six, he competed in the twenty kilometer race walk.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20",
+            "unidad": "km",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Llegó a la meta con el zapato izquierdo partido por la mitad y casi sin suela.",
+          "narration_en": "He reached the finish with his left shoe split in half and almost without a sole.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ganó el oro a los veintidós años, y fue la primera medalla olímpica de Ecuador.",
+          "narration_en": "He won gold at twenty-two, and it was Ecuador's first Olympic medal.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En la marcha no se puede correr: siempre tiene que haber un pie en contacto con el suelo, y los jueces lo vigilan todo el tiempo.",
+          "narration_en": "In race walking you can't run: one foot must always be in contact with the ground, and the judges are watching the whole time.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "También hizo una caminata de cuatrocientos cincuenta y nueve kilómetros, desde Quito hasta Cuenca, su ciudad.",
+          "narration_en": "He also made a four hundred fifty-nine kilometer walk, from Quito to Cuenca, his hometown.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "459",
+            "unidad": "km",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "También ganó tres campeonatos del mundo seguidos, en dos mil tres, dos mil cinco y dos mil siete.",
+          "narration_en": "He also won three straight world championships, in two thousand three, two thousand five and two thousand seven.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "2003",
+              "2005",
+              "2007"
+            ]
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Doce años después de su oro volvió al podio olímpico, con una plata en Pekín.",
+          "narration_en": "Twelve years after his gold he returned to the Olympic podium, with a silver in Beijing.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1996",
+              "2008"
+            ]
+          },
+          "sonido": "publico"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un taller, una barra de pesas, una bicicleta y un zapato roto: así de distintas empiezan las grandes hazañas.",
+      "narration_en": "A garage, a barbell, a bicycle and a broken shoe: great feats can start in very different ways.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Ahora sí, elige: ¿cuál de las diez hazañas es la más grande? ¿Y cuál agregarías de tu país?",
+      "narration_en": "Now it's time to choose: which of the ten feats is the greatest? And which one would you add from your country?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Escríbelo en los comentarios y suscríbete a Enty Sports, que hay datos nuevos todos los días. ¡Nos vemos!",
+      "narration_en": "Write it in the comments and subscribe to Enty Sports, with new facts every day. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
