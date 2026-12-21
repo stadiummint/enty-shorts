@@ -19,8 +19,8 @@
   "verificado": "2026-12-18: Plata esterlina, unas siete libras (≈3 kg), hecho por Tiffany & Co. cada año desde 1967, unos cuatro meses de trabajo, el equipo ganador se lo queda (Sports Illustrated, NBC New York); balón de tamaño reglamentario en posición de patada (NBC New York). No se da la altura porque las fuentes difieren (20.75 y 21 pulgadas).",
   "scenes": [
     {
-      "narration_es": "¿Sabías que el trofeo del Super Bowl no se pasa de un campeón a otro? ¡Hacen uno nuevo cada año!",
-      "narration_en": "Did you know the Super Bowl trophy isn't handed from one champion to the next? They make a new one every year!",
+      "narration_es": "¿Sabías que el trofeo del Super Bowl es nuevo cada año? El campeón se lo queda para siempre.",
+      "narration_en": "Did you know the Super Bowl trophy is brand new every year? The champion keeps it forever.",
       "visual": {
         "tipo": "icono",
         "objeto": "trofeo"
@@ -28,8 +28,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Se llama trofeo Vince Lombardi, en honor a un famoso entrenador, y arriba tiene un balón de tamaño real.",
-      "narration_en": "It's called the Vince Lombardi Trophy, after a famous coach, and on top it has a real-size football.",
+      "narration_es": "Se llama trofeo Vince Lombardi y tiene arriba un balón de tamaño real.",
+      "narration_en": "It's called the Vince Lombardi Trophy, with a real-size football on top.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
@@ -38,8 +38,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Está hecho de plata y pesa unos tres kilos. ¡Como cargar tres botellas grandes de agua!",
-      "narration_en": "It's made of silver and weighs about seven pounds. Like carrying three big bottles of water!",
+      "narration_es": "Es de plata y pesa unos tres kilos.",
+      "narration_en": "It's made of silver and weighs about seven pounds.",
       "visual": {
         "tipo": "numero",
         "valor": "3",
@@ -49,7 +49,7 @@
     },
     {
       "narration_es": "Los artesanos tardan unos cuatro meses en hacerlo a mano, pieza por pieza.",
-      "narration_en": "The silversmiths take about four months to make it by hand, piece by piece.",
+      "narration_en": "Silversmiths spend about four months making it by hand, piece by piece.",
       "visual": {
         "tipo": "numero",
         "valor": "4",
@@ -58,17 +58,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Y el equipo que gana se lo queda para siempre. Por eso cada campeón tiene su propio trofeo en su estadio.",
-      "narration_en": "And the winning team keeps it forever. That's why every champion has its own trophy at its stadium.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "trofeo"
-      },
-      "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Dónde pondrías tú ese trofeo? Cuéntame en los comentarios.",
-      "narration_en": "Where would you put that trophy? Tell me in the comments.",
+      "narration_es": "¿Dónde lo pondrías tú? Comenta. Y el próximo campeón recibirá otro trofeo nuevo.",
+      "narration_en": "Where would you put it? Comment below. And next year's champion gets a brand new one.",
       "visual": {
         "tipo": "cierre"
       },

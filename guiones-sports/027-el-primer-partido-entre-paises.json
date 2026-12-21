@@ -19,8 +19,8 @@
   "verificado": "2026-12-18: 30 de noviembre de 1872, Hamilton Crescent (campo de críquet) en Glasgow, 0-0, unas 4,000 personas, entrada de un chelín (The FA, Wikipedia); sin travesaño, una cinta, y un tiro escocés cayó encima (The FA); Inglaterra jugó con ocho delanteros (The FA, Wikipedia).",
   "scenes": [
     {
-      "narration_es": "¿Sabes cómo terminó el primer partido de fútbol entre dos países? ¡Cero a cero!",
-      "narration_en": "Do you know how the first soccer match between two countries ended? Zero to zero!",
+      "narration_es": "¿Sabes cómo terminó el primer partido de fútbol entre dos países? Cero a cero.",
+      "narration_en": "Do you know how the first soccer match between two countries ended? Zero to zero.",
       "visual": {
         "tipo": "marcador",
         "local": "SCO",
@@ -32,8 +32,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Fue en mil ochocientos setenta y dos, en Glasgow: Escocia contra Inglaterra, en un campo de críquet.",
-      "narration_en": "It was in eighteen seventy-two, in Glasgow: Scotland against England, on a cricket field.",
+      "narration_es": "Fue en mil ochocientos setenta y dos, en Glasgow: Escocia contra Inglaterra.",
+      "narration_en": "It was in eighteen seventy-two, in Glasgow: Scotland against England.",
       "visual": {
         "tipo": "numero",
         "valor": "1872"
@@ -41,8 +41,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Inglaterra salió con ocho delanteros. ¡Casi todo el equipo quería atacar!",
-      "narration_en": "England played with eight forwards. Almost the whole team wanted to attack!",
+      "narration_es": "Inglaterra salió con ocho delanteros, y aun así no anotó.",
+      "narration_en": "England played eight forwards, and still didn't score.",
       "visual": {
         "tipo": "numero",
         "valor": "8",
@@ -51,8 +51,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "La portería no tenía travesaño: arriba había una cinta. Al final, un tiro de Escocia cayó encima de la cinta… ¡y no contó!",
-      "narration_en": "The goal had no crossbar: there was a tape on top. Near the end, a Scottish shot landed on top of the tape… and it didn't count!",
+      "narration_es": "La portería tenía una cinta en vez de travesaño. Un tiro escocés pasó encima y no contó.",
+      "narration_en": "The goal had a tape instead of a crossbar. A Scottish shot went over it and didn't count.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
@@ -61,18 +61,8 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Unas cuatro mil personas vieron ese partido, el abuelo de todos los partidos entre selecciones.",
-      "narration_en": "About four thousand people watched that game, the grandfather of every match between national teams.",
-      "visual": {
-        "tipo": "numero",
-        "valor": "4000",
-        "objeto": "balon"
-      },
-      "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Cuál es tu selección favorita? Cuéntame en los comentarios.",
-      "narration_en": "What's your favorite national team? Tell me in the comments.",
+      "narration_es": "¿Ese gol debió contar? Comenta. Por eso el primer partido entre países terminó cero a cero.",
+      "narration_en": "Should that goal have counted? Comment below. That's why the first international match ended zero to zero.",
       "visual": {
         "tipo": "cierre"
       },

@@ -19,8 +19,8 @@
   "verificado": "2026-12-18: Debut olímpico del voleibol en 1964 (Olympics.com); Japón venció 3-0 a la URSS (15-11, 15-8, 15-13) el 23 de octubre y perdió un solo set en todo el torneo, 15-13 ante Polonia (Olympics.com, Wikipedia); 6 equipos (Wikipedia); lo vio el 80% del país (Olympics.com).",
   "scenes": [
     {
-      "narration_es": "¿Sabes qué país ganó la primera medalla de oro olímpica del voleibol femenino? ¡Japón, en su propia casa!",
-      "narration_en": "Do you know which country won the first Olympic gold in women's volleyball? Japan, on home soil!",
+      "narration_es": "¿Qué país ganó el primer oro olímpico del voleibol femenino? Japón, en su propia casa.",
+      "narration_en": "Which country won the first Olympic gold in women's volleyball? Japan, on home soil.",
       "visual": {
         "tipo": "numero",
         "valor": "JPN",
@@ -29,8 +29,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Fue en los Juegos Olímpicos de Tokio, en mil novecientos sesenta y cuatro, el año en que el voleibol llegó a los Juegos.",
-      "narration_en": "It was at the Tokyo Olympic Games, in nineteen sixty-four, the year volleyball arrived at the Olympics.",
+      "narration_es": "Fue en Tokio, en mil novecientos sesenta y cuatro, el año en que el voleibol llegó a los Juegos.",
+      "narration_en": "It was in Tokyo, in nineteen sixty-four, the year volleyball arrived at the Olympics.",
       "visual": {
         "tipo": "numero",
         "valor": "1964"
@@ -38,8 +38,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Las japonesas entrenaban durísimo y jugaban como un reloj. En todo el torneo perdieron un solo set.",
-      "narration_en": "The Japanese players trained super hard and played like clockwork. In the whole tournament they lost just one set.",
+      "narration_es": "En todo el torneo perdieron un solo set.",
+      "narration_en": "In the whole tournament they lost just one set.",
       "visual": {
         "tipo": "numero",
         "valor": "1",
@@ -48,8 +48,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "En el último partido vencieron a la Unión Soviética, tres sets a cero.",
-      "narration_en": "In the last match they beat the Soviet Union, three sets to nothing.",
+      "narration_es": "En la final vencieron a la Unión Soviética, tres sets a cero.",
+      "narration_en": "In the final they beat the Soviet Union, three sets to nothing.",
       "visual": {
         "tipo": "marcador",
         "local": "JPN",
@@ -61,22 +61,14 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "¡Ocho de cada diez personas en Japón lo vieron por televisión! Fue una fiesta en todo el país.",
-      "narration_en": "Eight out of ten people in Japan watched it on TV! The whole country celebrated.",
+      "narration_es": "Ocho de cada diez japoneses lo vieron en la tele. ¿Tú lo hubieras visto? Comenta.",
+      "narration_en": "Eight out of ten people in Japan watched it on TV. Would you have watched? Comment below.",
       "visual": {
         "tipo": "numero",
         "valor": "80",
         "unidad": "%"
       },
       "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Te gusta más el voleibol de sala o el de playa? Cuéntame en los comentarios.",
-      "narration_en": "Do you like indoor or beach volleyball better? Tell me in the comments.",
-      "visual": {
-        "tipo": "cierre"
-      },
-      "sonido": "campana"
     }
   ]
 }
