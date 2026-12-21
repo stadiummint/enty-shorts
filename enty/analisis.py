@@ -30,6 +30,7 @@ def youtube(ids: list[str], _creds=None) -> dict:
         for it in res.get("items", []):
             s = it.get("statistics", {})
             out[it["id"]] = {"vistas": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
+                             "comentarios": int(s.get("commentCount", 0)),
                              "estado": it["status"].get("privacyStatus"),
                              "programado": it["status"].get("publishAt")}
     ch = yt.channels().list(part="statistics,snippet", mine=True).execute().get("items", [{}])[0]
