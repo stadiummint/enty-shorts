@@ -20,16 +20,16 @@
   "verificado": "2026-12-18: La línea de cada carril termina a 2 m de la pared con una línea cruzada de 1 m (DLGSC, guía de dimensiones de Australia Occidental); la T avisa que se acerca la pared para dar la vuelta o llegar (U.S. Masters Swimming, SwimSwam). No se da la distancia de las banderitas de dorso porque solo una fuente la confirma.",
   "scenes": [
     {
-      "narration_es": "¿Has visto la T negra al final de cada carril de la alberca? ¡No es un adorno, es una señal!",
-      "narration_en": "Have you seen the black T at the end of every pool lane? It's not a decoration, it's a signal!",
+      "narration_es": "¿Para qué sirve la T negra al final de cada carril? Avisa que la pared está a dos metros.",
+      "narration_en": "What's the black T at the end of every lane for? It warns the wall is two meters away.",
       "visual": {
         "tipo": "pregunta"
       },
       "sonido": "silbato"
     },
     {
-      "narration_es": "Cuando nadas rápido, vas mirando hacia abajo, al fondo. No puedes ver la pared que viene adelante.",
-      "narration_en": "When you swim fast, you're looking down at the bottom. You can't see the wall coming up ahead.",
+      "narration_es": "Nadando rápido vas mirando al fondo, y no ves la pared que viene.",
+      "narration_en": "Swimming fast, you're looking at the bottom, and can't see the wall coming.",
       "visual": {
         "tipo": "icono",
         "objeto": "cronometro"
@@ -37,8 +37,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Por eso cada carril tiene una línea oscura que te guía derechito, como un camino en el agua.",
-      "narration_en": "That's why every lane has a dark line that guides you straight, like a road in the water.",
+      "narration_es": "La línea oscura te guía derecho, como un camino en el agua.",
+      "narration_en": "The dark line guides you straight, like a road in the water.",
       "visual": {
         "tipo": "numero",
         "valor": "50",
@@ -47,18 +47,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Y esa línea termina en una T, a dos metros de la pared. Cuando la ves, ¡ya sabes que la pared está cerquita!",
-      "narration_en": "And that line ends in a T, two meters from the wall. When you see it, you know the wall is really close!",
-      "visual": {
-        "tipo": "numero",
-        "valor": "2",
-        "unidad": "m"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "narration_es": "Así los nadadores saben justo cuándo dar la vuelta, sin chocar y sin perder ni un segundo.",
-      "narration_en": "That way swimmers know exactly when to turn, without bumping and without losing a second.",
+      "narration_es": "Al ver la T, el nadador sabe cuándo dar la vuelta sin perder un segundo.",
+      "narration_en": "When swimmers see the T, they know when to turn without losing a second.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
@@ -66,8 +56,8 @@
       "sonido": "punto"
     },
     {
-      "narration_es": "¿Tú ya te habías fijado en la T? Cuéntame en los comentarios.",
-      "narration_en": "Had you ever noticed the T? Tell me in the comments.",
+      "narration_es": "¿Ya te habías fijado en la T? Comenta.",
+      "narration_en": "Had you ever noticed the T? Comment below.",
       "visual": {
         "tipo": "cierre"
       },

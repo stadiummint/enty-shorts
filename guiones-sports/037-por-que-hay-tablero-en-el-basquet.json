@@ -19,8 +19,8 @@
   "verificado": "2026-12-19: al principio la canasta iba en un poste o barandal sin tablero; los aficionados se inclinaban y desviaban o bloqueaban tiros; el tablero se creó para impedirlo (Sports History Network); tableros de malla de alambre 'to prevent spectators in the balconies from interfering' (Hoop Tactics). El año exacto varía según la fuente (1895 o 1906), por eso el guion no lo dice.",
   "scenes": [
     {
-      "narration_es": "¿Sabes por qué hay un tablero detrás del aro de básquet? ¡Por culpa del público!",
-      "narration_en": "Do you know why there's a backboard behind the basketball hoop? Because of the fans!",
+      "narration_es": "¿Por qué hay un tablero detrás del aro de básquet? Por culpa del público.",
+      "narration_en": "Why is there a backboard behind the basketball hoop? Because of the fans.",
       "visual": {
         "tipo": "pregunta"
       },
@@ -32,8 +32,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Al principio, la canasta colgaba de un barandal, y la gente miraba desde un balcón muy cerquita.",
-      "narration_en": "At first, the basket hung from a railing, and people watched from a balcony very close by.",
+      "narration_es": "Al principio la canasta colgaba de un barandal, junto a un balcón lleno de gente.",
+      "narration_en": "At first the basket hung from a railing, right next to a crowded balcony.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon"
@@ -45,8 +45,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Algunos aficionados estiraban la mano y desviaban los tiros, ¡o empujaban la pelota para adentro!",
-      "narration_en": "Some fans reached out and knocked the shots away, or pushed the ball right in!",
+      "narration_es": "Algunos aficionados estiraban la mano y desviaban los tiros, o metían la pelota.",
+      "narration_en": "Some fans reached out and knocked shots away, or pushed the ball in.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon"
@@ -58,7 +58,7 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Para que nadie pudiera meter la mano, pusieron una tabla detrás del aro: el tablero.",
+      "narration_es": "Para que nadie metiera la mano, pusieron una tabla detrás del aro: el tablero.",
       "narration_en": "So nobody could reach in, they put a board behind the hoop: the backboard.",
       "visual": {
         "tipo": "icono",
@@ -73,22 +73,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Los primeros eran de malla de alambre. Y con el tiempo se volvió parte del juego: ¡los tiros rebotan en él!",
-      "narration_en": "The first ones were made of wire mesh. Over time it became part of the game: shots bounce off it!",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "balon"
-      },
-      "dibujo": {
-        "lugar": "gimnasio",
-        "accion": "senalar",
-        "objeto": "balon_basquet"
-      },
-      "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Tú tiras directo al aro o usas el tablero? Cuéntame en los comentarios.",
-      "narration_en": "Do you shoot straight at the hoop or use the backboard? Tell me in the comments.",
+      "narration_es": "¿Tú tiras directo o usas el tablero? Comenta.",
+      "narration_en": "Do you shoot straight or use the backboard? Comment below.",
       "visual": {
         "tipo": "cierre"
       },

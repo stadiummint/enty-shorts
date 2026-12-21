@@ -19,16 +19,16 @@
   "verificado": "2026-12-18: El código blanco viene de la época victoriana: el sudor visible se veía impropio y el blanco lo disimula (Sports Illustrated, NBC DFW); los tenis deben ser casi totalmente blancos, incluidas suelas y agujetas (NBC DFW); desde 2023 las mujeres pueden usar shorts interiores oscuros (Sports Illustrated). No se da el año exacto de la regla porque las fuentes difieren.",
   "scenes": [
     {
-      "narration_es": "¿Por qué en Wimbledon todos los tenistas juegan vestidos de blanco? ¡Es una regla obligatoria!",
-      "narration_en": "Why do all the players at Wimbledon dress in white? It's a required rule!",
+      "narration_es": "¿Por qué en Wimbledon todos juegan de blanco? Por el sudor.",
+      "narration_en": "Why does everyone play in white at Wimbledon? Because of sweat.",
       "visual": {
         "tipo": "pregunta"
       },
       "sonido": "silbato"
     },
     {
-      "narration_es": "Wimbledon es el torneo de tenis más antiguo del mundo, y la regla viene de hace muchísimo tiempo, de la época victoriana.",
-      "narration_en": "Wimbledon is the oldest tennis tournament in the world, and the rule goes way back, to Victorian times.",
+      "narration_es": "Wimbledon es el torneo de tenis más antiguo, y la regla viene de la época victoriana.",
+      "narration_en": "Wimbledon is the oldest tennis tournament, and the rule dates back to Victorian times.",
       "visual": {
         "tipo": "numero",
         "valor": "ENG",
@@ -37,8 +37,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "En esos años se pensaba que era de mala educación que se notara el sudor en la ropa.",
-      "narration_en": "Back then, people thought it was bad manners for sweat to show on your clothes.",
+      "narration_es": "Entonces se veía de mala educación que se notara el sudor en la ropa.",
+      "narration_en": "Back then, it was seen as bad manners for sweat to show on your clothes.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
@@ -47,18 +47,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Y la ropa blanca disimula el sudor mucho mejor que la ropa oscura. ¡Por eso todo de blanco!",
-      "narration_en": "And white clothes hide sweat much better than dark ones. That's why everything is white!",
-      "visual": {
-        "tipo": "numero",
-        "valor": "100",
-        "unidad": "%"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "narration_es": "La regla es tan estricta que hasta las suelas y las agujetas de los tenis tienen que ser casi totalmente blancas.",
-      "narration_en": "The rule is so strict that even the soles and laces of the shoes have to be almost entirely white.",
+      "narration_es": "La regla es tan estricta que hasta las suelas y las agujetas deben ser casi blancas.",
+      "narration_en": "The rule is so strict that even soles and laces must be almost entirely white.",
       "visual": {
         "tipo": "icono",
         "objeto": "trofeo"
@@ -66,8 +56,8 @@
       "sonido": "punto"
     },
     {
-      "narration_es": "¿De qué color te vestirías tú para jugar tenis? Cuéntame en los comentarios.",
-      "narration_en": "What color would you wear to play tennis? Tell me in the comments.",
+      "narration_es": "¿Te parece justa la regla? Comenta. En Wimbledon, todo es blanco por el sudor.",
+      "narration_en": "Is that rule fair? Comment below. At Wimbledon, it's all white because of sweat.",
       "visual": {
         "tipo": "cierre"
       },

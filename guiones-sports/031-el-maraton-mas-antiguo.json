@@ -19,8 +19,8 @@
   "verificado": "2026-12-18: 19 de abril de 1897, 15 corredores en la salida, ganó John J. McDermott en 2:55:10, 24.5 millas (B.A.A., History.com); el maratón anual más antiguo del mundo (B.A.A.); idea de John Graham tras el maratón de Atenas 1896 (History.com); terminaron 10 (History.com). No se dice el sentido del recorrido porque las fuentes lo dan al revés.",
   "scenes": [
     {
-      "narration_es": "¿Sabes cuántos corredores salieron en el primer Maratón de Boston, el más antiguo del mundo? ¡Solo quince!",
-      "narration_en": "Do you know how many runners started the first Boston Marathon, the oldest in the world? Just fifteen!",
+      "narration_es": "¿Cuántos corredores salieron en el primer Maratón de Boston, el más antiguo del mundo? Solo quince.",
+      "narration_en": "How many runners started the first Boston Marathon, the oldest in the world? Just fifteen.",
       "visual": {
         "tipo": "numero",
         "valor": "15",
@@ -29,8 +29,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Fue el diecinueve de abril de mil ochocientos noventa y siete, un año después del maratón de los primeros Juegos Olímpicos modernos.",
-      "narration_en": "It was April nineteenth, eighteen ninety-seven, one year after the marathon at the first modern Olympic Games.",
+      "narration_es": "Fue en mil ochocientos noventa y siete, un año después del primer maratón olímpico.",
+      "narration_en": "It was in eighteen ninety-seven, a year after the first Olympic marathon.",
       "visual": {
         "tipo": "linea_tiempo",
         "anios": [
@@ -41,18 +41,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "El recorrido era más corto que hoy: unos treinta y nueve kilómetros, contra los cuarenta y dos de hoy.",
-      "narration_en": "The course was shorter than today: about thirty-nine kilometers, compared to forty-two today.",
-      "visual": {
-        "tipo": "numero",
-        "valor": "39",
-        "unidad": "km"
-      },
-      "sonido": "redoble"
-    },
-    {
-      "narration_es": "Ganó John McDermott, en dos horas y cincuenta y cinco minutos. ¡Y solo diez llegaron a la meta!",
-      "narration_en": "John McDermott won, in two hours and fifty-five minutes. And only ten made it to the finish!",
+      "narration_es": "Ganó John McDermott en dos horas y cincuenta y cinco minutos. Solo diez llegaron a la meta.",
+      "narration_en": "John McDermott won in two hours fifty-five minutes. Only ten reached the finish.",
       "visual": {
         "tipo": "numero",
         "valor": "2:55",
@@ -62,8 +52,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Desde entonces se corre cada año. Hoy salen miles de corredores, y sigue siendo el maratón anual más antiguo del mundo.",
-      "narration_en": "It's been run every year since. Today thousands of runners start, and it's still the oldest annual marathon in the world.",
+      "narration_es": "Hoy salen decenas de miles, y se corre cada año desde entonces.",
+      "narration_en": "Today tens of thousands start, and it has been run every year since.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
@@ -71,8 +61,8 @@
       "sonido": "punto"
     },
     {
-      "narration_es": "¿Algún día correrías un maratón? Cuéntame en los comentarios.",
-      "narration_en": "Would you ever run a marathon? Tell me in the comments.",
+      "narration_es": "¿Tú correrías un maratón? Comenta. Todo empezó con quince corredores.",
+      "narration_en": "Would you run a marathon? Comment below. It all started with fifteen runners.",
       "visual": {
         "tipo": "cierre"
       },

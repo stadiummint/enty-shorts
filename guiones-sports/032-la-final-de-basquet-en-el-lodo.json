@@ -19,16 +19,16 @@
   "verificado": "2026-12-18: Final de 1936 al aire libre en canchas de tenis de tierra, con lluvia, tan lodosa que casi no se podía botar el balón; EUA 19-8 Canadá (15-4 al medio tiempo); Naismith entregó las medallas (Olympics.com, The Canadian Encyclopedia).",
   "scenes": [
     {
-      "narration_es": "¿Te imaginas una final olímpica de básquet jugada en el lodo y bajo la lluvia? ¡Así fue la primera!",
-      "narration_en": "Can you imagine an Olympic basketball final played in the mud and the rain? That's how the first one went!",
+      "narration_es": "¿Una final olímpica de básquet jugada en el lodo y bajo la lluvia? Así fue la primera.",
+      "narration_en": "An Olympic basketball final played in mud and rain? That's how the first one went.",
       "visual": {
         "tipo": "pregunta"
       },
       "sonido": "silbato"
     },
     {
-      "narration_es": "Fue en los Juegos de mil novecientos treinta y seis, cuando el básquet llegó por primera vez a los Juegos Olímpicos.",
-      "narration_en": "It was at the nineteen thirty-six Games, when basketball came to the Olympics for the very first time.",
+      "narration_es": "Fue en mil novecientos treinta y seis, cuando el básquet llegó a los Juegos.",
+      "narration_en": "It was in nineteen thirty-six, when basketball arrived at the Olympics.",
       "visual": {
         "tipo": "numero",
         "valor": "1936"
@@ -36,8 +36,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "La final se jugó al aire libre, en una cancha de tierra. Llovió tanto que casi nadie podía botar el balón.",
-      "narration_en": "The final was played outdoors, on a dirt court. It rained so much that hardly anyone could dribble the ball.",
+      "narration_es": "Se jugó al aire libre, en una cancha de tierra. Casi nadie podía botar el balón.",
+      "narration_en": "It was played outdoors, on a dirt court. Hardly anyone could dribble the ball.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
@@ -46,8 +46,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Estados Unidos le ganó a Canadá diecinueve a ocho. ¡Un marcador bajísimo para el básquet!",
-      "narration_en": "The United States beat Canada nineteen to eight. A super low score for basketball!",
+      "narration_es": "Estados Unidos le ganó a Canadá diecinueve a ocho.",
+      "narration_en": "The United States beat Canada nineteen to eight.",
       "visual": {
         "tipo": "marcador",
         "local": "USA",
@@ -59,21 +59,13 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Y las medallas las entregó James Naismith, el señor que había inventado el básquet cuarenta y cinco años antes.",
-      "narration_en": "And the medals were handed out by James Naismith, the man who had invented basketball forty-five years earlier.",
+      "narration_es": "Y las medallas las entregó James Naismith, el inventor del básquet. ¿Tú jugarías en el lodo? Comenta.",
+      "narration_en": "And the medals were handed out by James Naismith, basketball's inventor. Would you play in the mud? Comment below.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
       },
       "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Tú jugarías básquet bajo la lluvia? Cuéntame en los comentarios.",
-      "narration_en": "Would you play basketball in the rain? Tell me in the comments.",
-      "visual": {
-        "tipo": "cierre"
-      },
-      "sonido": "campana"
     }
   ]
 }

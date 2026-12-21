@@ -19,8 +19,8 @@
   "verificado": "2026-12-18: Debut el 15 de abril de 1947 con los Dodgers de Brooklyn (Salón de la Fama, Wikipedia); el 42 se retiró en todas las Grandes Ligas el 15 de abril de 1997 y Mariano Rivera fue el último en usarlo, hasta 2013 (Salón de la Fama); desde 2009 todo el personal uniformado usa el 42 ese día (Wikipedia).",
   "scenes": [
     {
-      "narration_es": "¿Sabías que hay un día en que todos los peloteros de las Grandes Ligas usan el mismo número? ¡El cuarenta y dos!",
-      "narration_en": "Did you know there's one day when every big-league player wears the same number? Forty-two!",
+      "narration_es": "¿Un día en que todos los peloteros de Grandes Ligas usan el mismo número? Sí: el cuarenta y dos.",
+      "narration_en": "One day when every big-league player wears the same number? Yes: forty-two.",
       "visual": {
         "tipo": "numero",
         "valor": "42",
@@ -29,8 +29,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Es el número de Jackie Robinson, que el quince de abril de mil novecientos cuarenta y siete debutó con los Dodgers de Brooklyn.",
-      "narration_en": "It's Jackie Robinson's number, who debuted with the Brooklyn Dodgers on April fifteenth, nineteen forty-seven.",
+      "narration_es": "Es el número de Jackie Robinson, que debutó en mil novecientos cuarenta y siete.",
+      "narration_en": "It's the number of Jackie Robinson, who debuted in nineteen forty-seven.",
       "visual": {
         "tipo": "numero",
         "valor": "1947"
@@ -38,8 +38,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Fue el primer jugador afroamericano de las Grandes Ligas modernas, y abrió la puerta para muchísimos más.",
-      "narration_en": "He was the first African American player in modern Major League Baseball, and he opened the door for so many more.",
+      "narration_es": "Fue el primer jugador afroamericano de las Grandes Ligas modernas.",
+      "narration_en": "He was the first African American player in modern Major League Baseball.",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
@@ -48,8 +48,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "En mil novecientos noventa y siete, la liga retiró el cuarenta y dos en todos los equipos. Nadie nuevo puede usarlo.",
-      "narration_en": "In nineteen ninety-seven, the league retired forty-two for every team. No new player can wear it.",
+      "narration_es": "Hoy el cuarenta y dos está retirado en todos los equipos.",
+      "narration_en": "Today forty-two is retired across every team.",
       "visual": {
         "tipo": "linea_tiempo",
         "anios": [
@@ -60,22 +60,14 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Pero cada quince de abril, jugadores, entrenadores y umpires se lo ponen juntos para recordarlo.",
-      "narration_en": "But every April fifteenth, players, coaches and umpires all put it on together to remember him.",
+      "narration_es": "Pero cada quince de abril, todos se lo ponen. ¿Qué número usarías tú? Comenta.",
+      "narration_en": "But every April fifteenth, everyone wears it. What number would you wear? Comment below.",
       "visual": {
         "tipo": "numero",
         "valor": "42",
         "contar": false
       },
       "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Qué número usarías tú en tu camiseta? Cuéntame en los comentarios.",
-      "narration_en": "What number would you wear on your jersey? Tell me in the comments.",
-      "visual": {
-        "tipo": "cierre"
-      },
-      "sonido": "campana"
     }
   ]
 }

@@ -20,7 +20,7 @@
   "scenes": [
     {
       "narration_es": "¿Sabías que el tee, el palito donde se pone la pelota de golf, lo inventó un dentista?",
-      "narration_en": "Did you know the tee, the little peg you put the golf ball on, was invented by a dentist?",
+      "narration_en": "Did you know the tee, the little peg for the golf ball, was invented by a dentist?",
       "visual": {
         "tipo": "icono",
         "objeto": "balon",
@@ -29,26 +29,16 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Antes, para el primer golpe, los golfistas hacían un montoncito de arena mojada con la mano y ponían la pelota encima.",
-      "narration_en": "Before, for the first shot, golfers made a little pile of wet sand by hand and set the ball on top.",
+      "narration_es": "Antes, los golfistas hacían un montoncito de arena mojada con la mano y ponían la pelota encima.",
+      "narration_en": "Before, golfers made a little pile of wet sand by hand and set the ball on top.",
       "visual": {
         "tipo": "pregunta"
       },
       "sonido": "whoosh"
     },
     {
-      "narration_es": "En cada hoyo había una caja de arena. ¡Las manos terminaban todas sucias!",
-      "narration_en": "Every hole had a box of sand. Their hands ended up all dirty!",
-      "visual": {
-        "tipo": "numero",
-        "valor": "1",
-        "contar": false
-      },
-      "sonido": "redoble"
-    },
-    {
-      "narration_es": "Entonces el doctor George Grant, un dentista de Boston, inventó un palito de madera con la punta de hule.",
-      "narration_en": "So Doctor George Grant, a dentist from Boston, invented a little wooden peg with a rubber top.",
+      "narration_es": "George Grant, un dentista de Boston, inventó un palito de madera con punta de hule.",
+      "narration_en": "George Grant, a Boston dentist, invented a wooden peg with a rubber top.",
       "visual": {
         "tipo": "numero",
         "valor": "USA",
@@ -57,8 +47,8 @@
       "sonido": "golpe"
     },
     {
-      "narration_es": "Lo patentó en mil ochocientos noventa y nueve. Fue la primera patente de un tee en Estados Unidos.",
-      "narration_en": "He patented it in eighteen ninety-nine. It was the first tee patent in the United States.",
+      "narration_es": "Lo patentó en mil ochocientos noventa y nueve: la primera patente de un tee en Estados Unidos.",
+      "narration_en": "He patented it in eighteen ninety-nine: the first tee patent in the United States.",
       "visual": {
         "tipo": "numero",
         "valor": "1899"
@@ -66,8 +56,8 @@
       "sonido": "punto"
     },
     {
-      "narration_es": "¿Qué inventarías tú para tu deporte favorito? Cuéntame en los comentarios.",
-      "narration_en": "What would you invent for your favorite sport? Tell me in the comments.",
+      "narration_es": "¿Qué inventarías tú para tu deporte? Comenta.",
+      "narration_en": "What would you invent for your sport? Comment below.",
       "visual": {
         "tipo": "cierre"
       },

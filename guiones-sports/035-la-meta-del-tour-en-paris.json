@@ -19,8 +19,8 @@
   "verificado": "2026-12-18: Primera llegada a los Campos Elíseos en 1975 (Wikipedia, Cycling Weekly); en 2024 terminó en Niza por los Juegos de París, la primera vez desde 1974 que no llegó ahí (Wikipedia); vueltas por las Tullerías, la Concordia y alrededor del Arco del Triunfo, con adoquines (Cycling Weekly); en 2025 fue la llegada número 50 (Wikipedia).",
   "scenes": [
     {
-      "narration_es": "¿Sabes dónde termina cada año la carrera de bicis más famosa del mundo? ¡En una avenida de París!",
-      "narration_en": "Do you know where the world's most famous bike race ends every year? On an avenue in Paris!",
+      "narration_es": "¿Dónde termina cada año el Tour de Francia, la carrera de bicis más famosa? En una avenida de París.",
+      "narration_en": "Where does the Tour de France, the most famous bike race, end every year? On an avenue in Paris.",
       "visual": {
         "tipo": "numero",
         "valor": "FRA",
@@ -29,8 +29,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Desde mil novecientos setenta y cinco, el Tour de Francia llega a los Campos Elíseos, la avenida más famosa de la ciudad.",
-      "narration_en": "Since nineteen seventy-five, the Tour de France has finished on the Champs-Élysées, the city's most famous avenue.",
+      "narration_es": "Desde mil novecientos setenta y cinco llega a los Campos Elíseos.",
+      "narration_en": "Since nineteen seventy-five, it has finished on the Champs-Élysées.",
       "visual": {
         "tipo": "numero",
         "valor": "1975"
@@ -38,8 +38,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Los ciclistas dan varias vueltas, pasan junto al Arco del Triunfo y pedalean sobre piedras redondas: ¡adoquines!",
-      "narration_en": "The riders do several laps, pass the Arc de Triomphe and pedal over round stones: cobblestones!",
+      "narration_es": "Dan varias vueltas junto al Arco del Triunfo, pedaleando sobre adoquines.",
+      "narration_en": "Riders do laps past the Arc de Triomphe, pedaling over cobblestones.",
       "visual": {
         "tipo": "icono",
         "objeto": "rueda"
@@ -47,17 +47,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Al final viene un sprint rapidísimo. Ganar ahí es uno de los sueños más grandes de cualquier ciclista.",
-      "narration_en": "At the end comes a super fast sprint. Winning there is one of every cyclist's biggest dreams.",
-      "visual": {
-        "tipo": "icono",
-        "objeto": "bandera_meta"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "narration_es": "Solo una vez no llegó ahí: en dos mil veinticuatro terminó en Niza, porque París tenía los Juegos Olímpicos.",
-      "narration_en": "Only once did it not finish there: in twenty twenty-four it ended in Nice, because Paris was hosting the Olympics.",
+      "narration_es": "Solo una vez no terminó ahí: en dos mil veinticuatro acabó en Niza, porque París tenía los Juegos Olímpicos.",
+      "narration_en": "Only once did it not end there: in twenty twenty-four it finished in Nice, because Paris hosted the Olympics.",
       "visual": {
         "tipo": "linea_tiempo",
         "anios": [
@@ -68,8 +59,8 @@
       "sonido": "punto"
     },
     {
-      "narration_es": "¿Te gustaría pedalear en los Campos Elíseos? Cuéntame en los comentarios.",
-      "narration_en": "Would you like to ride on the Champs-Élysées? Tell me in the comments.",
+      "narration_es": "¿Te gustaría pedalear ahí? Comenta.",
+      "narration_en": "Would you like to ride there? Comment below.",
       "visual": {
         "tipo": "cierre"
       },

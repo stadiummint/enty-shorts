@@ -19,8 +19,8 @@
   "verificado": "2026-12-19: Bikila corrió descalzo en Roma 1960 porque los zapatos no le quedaban (Olympics.com) o le sacaban ampollas (Wikipedia); ganó con récord mundial (2:15:16.2), llegó de noche junto al Arco de Constantino (Wikipedia); repitió oro en Tokio 1964 con zapatos (ambas). Primer oro olímpico de Etiopía (Wikipedia).",
   "scenes": [
     {
-      "narration_es": "¿Te imaginas ganar el maratón olímpico corriendo descalzo? ¡Abebe Bikila lo hizo!",
-      "narration_en": "Can you imagine winning the Olympic marathon running barefoot? Abebe Bikila did it!",
+      "narration_es": "¿Ganar el maratón olímpico corriendo descalzo? Abebe Bikila lo hizo.",
+      "narration_en": "Win the Olympic marathon running barefoot? Abebe Bikila did it.",
       "visual": {
         "tipo": "icono",
         "objeto": "medalla"
@@ -32,8 +32,8 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Fue en los Juegos Olímpicos de Roma, en mil novecientos sesenta. Él venía de Etiopía.",
-      "narration_en": "It was at the Rome Olympics, in nineteen sixty. He came from Ethiopia.",
+      "narration_es": "Fue en Roma, en mil novecientos sesenta. Venía de Etiopía.",
+      "narration_en": "It was in Rome, in nineteen sixty. He came from Ethiopia.",
       "visual": {
         "tipo": "numero",
         "valor": "1960"
@@ -49,8 +49,8 @@
       "sonido": "publico"
     },
     {
-      "narration_es": "Los zapatos nuevos no le quedaban bien, así que corrió como entrenaba: sin zapatos.",
-      "narration_en": "His new shoes didn't fit well, so he ran the way he trained: with no shoes.",
+      "narration_es": "Los zapatos nuevos no le quedaban, así que corrió como entrenaba: sin zapatos.",
+      "narration_en": "The new shoes didn't fit, so he ran the way he trained: barefoot.",
       "visual": {
         "tipo": "icono",
         "objeto": "cronometro"
@@ -62,8 +62,8 @@
       "sonido": "whoosh"
     },
     {
-      "narration_es": "Corrió más de cuarenta y dos kilómetros y llegó de noche, junto a un arco antiguo iluminado.",
-      "narration_en": "He ran more than forty-two kilometers and finished at night, next to an ancient lit-up arch.",
+      "narration_es": "Más de cuarenta y dos kilómetros, y llegó de noche junto a un arco antiguo iluminado.",
+      "narration_en": "More than forty-two kilometers, finishing at night beside an ancient lit-up arch.",
       "visual": {
         "tipo": "numero",
         "valor": "42",
@@ -80,8 +80,8 @@
       "sonido": "redoble"
     },
     {
-      "narration_es": "Ganó el oro con récord mundial. ¡Y cuatro años después volvió a ganar, ahora con zapatos!",
-      "narration_en": "He won gold with a world record. And four years later he won again, this time with shoes!",
+      "narration_es": "Ganó el oro con récord mundial. Cuatro años después volvió a ganar, con zapatos. ¿Tú correrías descalzo? Comenta.",
+      "narration_en": "He won gold with a world record. Four years later he won again, with shoes. Would you run barefoot? Comment below.",
       "visual": {
         "tipo": "linea_tiempo",
         "anios": [
@@ -98,18 +98,6 @@
         }
       },
       "sonido": "punto"
-    },
-    {
-      "narration_es": "¿Tú podrías correr descalzo tanto tiempo? Cuéntame en los comentarios.",
-      "narration_en": "Could you run barefoot for that long? Tell me in the comments.",
-      "visual": {
-        "tipo": "cierre"
-      },
-      "dibujo": {
-        "lugar": "pista",
-        "accion": "festejar"
-      },
-      "sonido": "campana"
     }
   ]
 }
