@@ -45,7 +45,8 @@
         "cifra": {
           "valor": "1975",
           "etiqueta": "AÑO"
-        }
+        },
+        "arco": true
       }
     },
     {
@@ -57,7 +58,8 @@
       },
       "sonido": "whoosh",
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "arco": true
       }
     },
     {
@@ -87,7 +89,8 @@
       },
       "sonido": "campana",
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "arco": true
       }
     }
   ]

@@ -129,7 +129,8 @@
       "escenario": {
         "lugar": "colina",
         "hora": "dia",
-        "clima": "lluvia"
+        "clima": "lluvia",
+        "sol": true
       },
       "protagonista": "nubi",
       "personajes": [

@@ -53,6 +53,9 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet"
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato"}
+# objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
+# la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
+PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}

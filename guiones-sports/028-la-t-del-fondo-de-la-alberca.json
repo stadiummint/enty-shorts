@@ -31,7 +31,8 @@
         "cifra": {
           "valor": "2",
           "etiqueta": "METROS"
-        }
+        },
+        "vista": "fondo"
       }
     },
     {
@@ -56,9 +57,8 @@
       },
       "sonido": "redoble",
       "dibujo": {
-        "lugar": "pregunta",
-        "accion": "pensar",
-        "objeto": "cronometro"
+        "lugar": "alberca",
+        "vista": "fondo"
       }
     },
     {
@@ -71,10 +71,7 @@
       "sonido": "punto",
       "dibujo": {
         "lugar": "alberca",
-        "cifra": {
-          "valor": "1",
-          "etiqueta": "SEGUNDO"
-        }
+        "vista": "fondo"
       }
     },
     {
@@ -85,7 +82,8 @@
       },
       "sonido": "campana",
       "dibujo": {
-        "lugar": "alberca"
+        "lugar": "alberca",
+        "vista": "fondo"
       }
     }
   ]

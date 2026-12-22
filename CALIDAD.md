@@ -49,7 +49,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `TEXTO_EN_ZONA_UI` | número, etiqueta, título o marcador abajo del 80% de la altura, donde YouTube pone título y botones | comparación con `cifra` (se dibujaba en y = 1920) | en la comparación no se dibuja la cifra: los números ya van en las barras |
 | `SUBTITULO_TAPA_TEXTO` | el subtítulo se encima más de 8% con un número, título o marcador | subtítulos sobre el número (18 dic) | subtítulos en y = 285 y números más abajo |
 | `TEXTOS_ENCIMADOS` | dos textos fijos se enciman más de 15% | — | — |
-| `SIGLA_SUELTA` | la cifra es una sigla de 2 a 4 letras (MEX, NBA) en vez de bandera o palabra | regla de SM (no siglas sueltas) | código de país → escena `bandera`; si no, palabra completa |
+| `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `FRANJAS`; clubes y universidades, nombre completo |
 | `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
 | `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
 | `OTRO_DEPORTE` | un deporte que no es fútbol dibujado con el estadio o el balón de fútbol; balón o pelota en atletismo, natación o ciclismo | revisión del 18 dic: 49 escenas de la cola (voleibol, tenis, americano, básquet) salían con balón de fútbol y todos los cierres en el estadio de fútbol | `_plan` usa el lugar y el objeto de cada deporte, también en el cierre; balones nuevos de voleibol, básquet y americano; el estadio dibuja el objeto del plan |
@@ -59,6 +59,8 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `COLOR_CONTRADICE` | la voz dice «pelotas blancas/negras/amarillas» y se dibuja una pelota de otro color | revisión del 19 dic: tenis decía «se jugó con pelotas blancas» y «Wimbledon siguió con pelotas blancas» con la pelota amarilla en pantalla | objetos `pelota_tenis_blanca` y `pelota_tenis_negra`; la guía de Sports pide el color que dice la voz |
 | `BANDERA_EN_BLANCO` | una escena `bandera` (o un objeto `bandera_XXX`) de un país que el dibujo no conoce: saldría una tela blanca | revisión del 20 dic: en «El campeón que nadó en el mar» la bandera de Hungría (HUN) salió blanca | `ilustrado.FRANJAS` agrega HUN, GER, ENG, SCO, JAM, NED y CAN (todos los países de la cola) |
 | `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
+| `TROFEO_CONTRADICE` | la voz habla de la Copa Stanley o del trofeo del Super Bowl y se dibuja la copa dorada genérica | revisión del 21 dic: «el trofeo de plata con un balón arriba» y la Copa Stanley salían como la misma copa dorada | objetos `trofeo_americano` y `copa_hockey`; `trofeo` ahora tiene asas |
+| `OBJETO_SIN_DIBUJO` | un `objeto` que `ilustrado.objeto()` no conoce (no se dibujaría nada) | revisión del 21 dic, al agregar objetos | la guía de Sports trae la lista al día |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -115,6 +117,8 @@ python -m enty.calidad --cola
 | `PERSONAJES_ENCIMADOS` | Enty y Tito (los del suelo) se enciman, contando lo que caminan y saltan | revisión del 18 dic: Tito delante de Enty en el regalo y en la concha | `animate.colocar()`: si el guion los pone muy cerca se reparten a 28% y 72%; quien camina se detiene antes de chocar |
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 50 px de la orilla | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al cuadro según su ancho |
+| `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
+| `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás |
 
 ## Programación (qué corre y a qué hora)
 
@@ -161,11 +165,31 @@ python -m salud.programa --tabla         # la programación del día
 | Periódico amarillo con «L'AUTO» (el diario del Tour) en historias que no son del Tour | guion del perro Pickles, 18 dic | `objeto("periodico")` es un periódico blanco sin título; el amarillo de L'AUTO queda solo en la imprenta |
 | El actor no se bajaba en GitHub (HTTP 403) | prueba de miniaturas, 18 dic | Blender Studio rechaza al cliente de Python: se baja con curl y queda en caché (`enty-actores-rain-v1`). El trabajo `portadas` del control sale en rojo si el actor no cargó |
 
+## Corregidos el 21 dic, sin regla automática
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Tito caminaba de espaldas y le daba la espalda a quien le hablaba | «Nubi dice lo que siente», «Kiki saludó a una piedra» | `cast.MIRAN_IZQUIERDA`: su dibujo original mira a la izquierda y se voltea |
+| Brillo de Lumi cortado en línea recta abajo | «La promesa de Enty» | elipse que cabe en su dibujo |
+| El saco verde era una playera, del mismo verde que la del protagonista | «El saco verde del campeón» | `saco()` con mangas, solapas y botones; el protagonista va de blanco |
+| Hockey sin patines ni palo | «Un día con la Copa Stanley» | cuchillas, palo y disco en `hielo` |
+| Quien gana la carrera no era el protagonista y había dos ciclistas de amarillo | «La primera bici» | el líder es el protagonista y es el único de amarillo |
+| Antorcha diminuta sobre el pecho | «La antorcha que se enciende con el sol» | se lleva en alto y más grande |
+| Básquet y voleibol sin canasta ni red de lado a lado | cola, 037, 043, 048 | `tablero()` y `red_voleibol()` |
+| Canadá sin hoja de arce y México sin escudo (parecían Perú e Italia) | cola, 032 y 065 | `bandera()` los dibuja en sencillo |
+| La T de la alberca, el tee y el arco de París nunca se dibujaban | cola, 028, 034 y 035 | `vista: "fondo"`, objetos `tee` y `monton_arena`, `arco: true` |
+
 ## Lo que sigue (para llegar a calidad de película)
 
 - Stories (revisión del 20 dic): en el estanque, los objetos que la voz pone «sobre el agua» salen en el pasto («El barquito
-  de Tito»: la hoja y Tito nunca flotan; «La piedrita que saltó más lejos»: las piedras no saltan en el agua) y las flores de
-  adorno salen dentro del estanque. Falta un `lugar: agua` para objetos y personajes y que el adorno respete el estanque.
+  de Tito»: la hoja y Tito nunca flotan; «La piedrita que saltó más lejos»: las piedras no saltan en el agua). Falta un
+  `lugar: agua` para objetos y personajes.
+- Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha,
+  garrocha, guante de béisbol y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
+- Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con
+  el más parecido, `lab3d.PARECIDOS`), la vista de la T (`vista`) y el arco de París (`arco`).
+- Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol, y en
+  algunos cuadros se ve la orilla oscura del fondo.
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
