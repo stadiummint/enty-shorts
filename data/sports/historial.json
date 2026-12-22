@@ -356,5 +356,35 @@
     "youtube_id": "dmXPq7HfSZQ",
     "publicar_en": "2026-12-22T21:00:00Z",
     "segundos": 29.8
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "la-final-de-basquet-en-el-lodo",
+    "title_es": "La primera final olímpica de básquet se jugó… ¡en el lodo! 🏀",
+    "deporte": "basquet",
+    "tema": "curiosidades",
+    "youtube_id": "4mB-yHPnjoM",
+    "publicar_en": "2026-12-22T23:00:00Z",
+    "segundos": 28.4
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "el-primer-partido-de-americano",
+    "title_es": "El primer partido de fútbol americano tenía 25 por equipo 🏈",
+    "deporte": "americano",
+    "tema": "orígenes",
+    "youtube_id": "JK_uC_1R10E",
+    "publicar_en": "2026-12-23T01:00:00Z",
+    "segundos": 26.4
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "el-dentista-que-invento-el-tee",
+    "title_es": "El dentista que inventó el tee de golf ⛳",
+    "deporte": "golf",
+    "tema": "inventos",
+    "youtube_id": "fNDV_x59ovg",
+    "publicar_en": "2026-12-23T03:00:00Z",
+    "segundos": 28.2
   }
 ]
