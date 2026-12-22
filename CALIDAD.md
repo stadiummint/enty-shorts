@@ -179,6 +179,7 @@ python -m salud.programa --tabla         # la programación del día
 | Canadá sin hoja de arce y México sin escudo (parecían Perú e Italia) | cola, 032 y 065 | `bandera()` los dibuja en sencillo |
 | La T de la alberca, el tee y el arco de París nunca se dibujaban | cola, 028, 034 y 035 | `vista: "fondo"`, objetos `tee` y `monton_arena`, `arco: true` |
 | Una medida salía como gente (6 y 12 pies eran 6 y 12 personas, encimadas al llegar) | cola, Short 074 y largo 012 (22 dic, antes de producirse) | en 3D, una `comparacion` con `unidad` siempre lleva columnas; lo detectó `CUERPOS_SE_ATRAVIESAN` |
+| Los equipos de una `comparacion` esperaban encimados fuera de cuadro antes de entrar | largo 012 (22 dic, antes de producirse) | cada fila sale formada, a 1.2 de distancia; `CUERPOS_SE_ATRAVIESAN` |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -189,6 +190,8 @@ python -m salud.programa --tabla         # la programación del día
   garrocha y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
 - Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con
   el más parecido, `lab3d.PARECIDOS`), la vista de la T (`vista`) y el arco de París (`arco`).
+- Sports 3D (22 dic): en una `comparacion` de equipos con `gana`, los brazos del equipo que festeja todavía se rozan
+  (medido con 9 contra 9 y 5 contra 3; ningún guion en cola se revisó con ese caso en los largos).
 - Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol, y en
   algunos cuadros se ve la orilla oscura del fondo.
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
