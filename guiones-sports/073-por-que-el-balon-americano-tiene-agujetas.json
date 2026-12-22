@@ -1,0 +1,91 @@
+{
+  "slug": "por-que-el-balon-americano-tiene-agujetas",
+  "deporte": "americano",
+  "tema": "orígenes",
+  "title_es": "¿Por qué el balón de fútbol americano tiene agujetas? 🏈",
+  "title_en": "Why does an American football have laces? 🏈",
+  "miniatura": "¿Por qué tiene agujetas?",
+  "description_es": "Las agujetas cierran el cuero del balón con la cámara de aire adentro y, sobre todo, dan agarre: los dedos se apoyan ahí para lanzar en espiral.",
+  "description_en": "The laces close the leather around the air bladder and, above all, give grip: fingers press on them to throw a spiral.",
+  "hashtags": [
+    "FutbolAmericano",
+    "NFL",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.livescience.com/32808-nfl-football-spheroid-origins.html",
+    "https://www.nationalgeographic.com/photography/article/nfl-football-physics-design-super-bowl",
+    "https://www.designnews.com/industry/the-physics-behind-a-perfect-spiral-how-football-shape-and-spin-defeat-air-drag",
+    "https://www.sports-central.org/sports/2022/02/09/evolution_of_the_football_from_1869_to_2022.php"
+  ],
+  "verificado": "2026-12-22: las agujetas servían para cerrar el balón y hoy se usan para agarrarlo mejor (Live Science, Sports Central, Design News); en la fábrica se mete la cámara y se cierra a mano con ellas (National Geographic); el giro es clave en el pase (Design News).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el balón de fútbol americano tiene agujetas? Hoy, para agarrarlo mejor.",
+      "narration_en": "Why does an American football have laces? Today, for a better grip.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Pero nacieron por otra razón: cerraban el cuero con la bolsa de aire adentro.",
+      "narration_en": "But they started for another reason: they closed the leather around the air bladder.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "balon_americano"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "En la fábrica, el balón de la NFL todavía se cierra a mano con ellas.",
+      "narration_en": "At the factory, NFL balls are still laced shut by hand.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "balon_americano",
+        "grupo": 2
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los dedos se apoyan ahí para sujetar el balón y hacerlo girar en el aire.",
+      "narration_en": "Fingers press there to hold the ball and make it spin through the air.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿A ti te sale el pase en espiral? Comenta.",
+      "narration_en": "Can you throw a spiral? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_americano"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "el-pitcher-que-lanza-con-los-dos-brazos",
+  "deporte": "beisbol",
+  "tema": "reglas",
+  "title_es": "La regla que nació por un pitcher de dos brazos ⚾",
+  "title_en": "The rule born from a pitcher who throws with both arms ⚾",
+  "miniatura": "Lanza con los dos brazos",
+  "description_es": "Pat Venditte lanza con la derecha y con la izquierda. En 2008, él y un bateador ambidiestro cambiaron de lado una y otra vez, y las ligas menores escribieron una regla: el pitcher muestra primero con qué mano lanzará.",
+  "description_en": "Pat Venditte pitches right- and left-handed. In 2008, he and a switch-hitter kept changing sides over and over, and the minor leagues wrote a rule: the pitcher shows first which hand he'll use.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.milb.com/milb/news/vendittes-versatility-prompts-new-rule/c-426813",
+    "https://en.wikipedia.org/wiki/Pat_Venditte"
+  ],
+  "verificado": "2026-12-22: 19 jun 2008, Staten Island contra Brooklyn, Venditte y Ralph Henriquez; la regla salió el 2 jul 2008: el pitcher indica primero la mano y luego el bateador elige lado (MiLB, Wikipedia). Guante de seis dedos (Wikipedia). Debutó en Grandes Ligas el 5 jun 2015 con Oakland (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Qué pasa si un pitcher lanza con los dos brazos? Hubo que inventar una regla.",
+      "narration_en": "What if a pitcher throws with both arms? They had to invent a rule.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "guante_ambidiestro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En dos mil ocho, Pat Venditte enfrentó a un bateador que también cambiaba de lado.",
+      "narration_en": "In two thousand eight, Pat Venditte faced a hitter who also switched sides.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2008"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "2008",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Uno cambiaba el guante de mano, el otro cruzaba el plato, y así una y otra vez.",
+      "narration_en": "One switched his glove, the other crossed the plate, again and again.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guante_ambidiestro"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Regla nueva: primero el pitcher muestra con qué mano lanzará. Después elige el bateador.",
+      "narration_en": "New rule: first the pitcher shows which hand he'll use. Then the batter chooses.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "guante_ambidiestro"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Derecho, zurdo o los dos? Comenta.",
+      "narration_en": "Righty, lefty or both? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

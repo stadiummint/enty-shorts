@@ -1,0 +1,93 @@
+{
+  "slug": "por-que-los-boxeadores-usan-guantes",
+  "deporte": "general",
+  "tema": "orígenes",
+  "title_es": "¿Por qué los boxeadores usan guantes? 🥊",
+  "title_en": "Why do boxers wear gloves? 🥊",
+  "miniatura": "¿Por qué usan guantes?",
+  "description_es": "En 1747, el campeón inglés Jack Broughton abrió una escuela de boxeo en Londres y sus alumnos practicaban con guantes acolchados para no lastimarse. En los combates se siguió a puño limpio hasta que las reglas de Queensberry, de 1867, pidieron guantes.",
+  "description_en": "In 1747, English champion Jack Broughton opened a boxing school in London where students practiced with padded gloves to avoid injury. Real bouts stayed bare-knuckle until the Queensberry Rules of 1867 required gloves.",
+  "hashtags": [
+    "Boxeo",
+    "Guantes",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Jack_Broughton",
+    "https://en.wikipedia.org/wiki/Boxing_glove",
+    "https://encyclopedia.com/manufacturing/news-wires-white-papers-and-books/boxing-gloves",
+    "https://fightencyclopedia.com/blog/blog-bare-knuckle-vs-gloved-boxing-what-changes"
+  ],
+  "verificado": "2026-12-22: escuela de Broughton en Haymarket, Londres, 1747, con «mufflers» para no lastimarse (Wikipedia: Jack Broughton; Encyclopedia.com); guantes solo de práctica y obligatorios con las reglas de Queensberry de 1867 (Wikipedia: Boxing glove; Fight Encyclopedia). Una página da 1773 y 1865; se usan las fechas en que coinciden las demás. Protegen las manos de quien pega y la cara del otro de cortadas (Fight Encyclopedia); no se dice que eviten golpes al cerebro, porque no es así.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los boxeadores usan guantes? Al principio eran solo para practicar.",
+      "narration_en": "Why do boxers wear gloves? At first they were only for practice.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "campana"
+    },
+    {
+      "narration_es": "En mil setecientos cuarenta y siete, el inglés Jack Broughton abrió una escuela de boxeo.",
+      "narration_en": "In seventeen forty-seven, England's Jack Broughton opened a boxing school.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1747"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Para que sus alumnos no se lastimaran, les puso guantes acolchados.",
+      "narration_en": "So his students wouldn't get hurt, he gave them padded gloves.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los combates seguían a puño limpio. Las reglas pidieron guantes en mil ochocientos sesenta y siete.",
+      "narration_en": "Real bouts stayed bare-knuckle. The rules asked for gloves in eighteen sixty-seven.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1867"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guantes_boxeo",
+        "cifra": {
+          "valor": "1867",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Cuidan las manos de quien pega y la cara del otro. ¿Te los pondrías? Comenta.",
+      "narration_en": "They protect the puncher's hands and the other boxer's face. Would you put them on? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "el-defensa-que-cambio-el-fuera-de-lugar",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "El defensa que hizo cambiar el fuera de lugar ⚽",
+  "title_en": "The defender who got the offside rule changed ⚽",
+  "miniatura": "Cambió el fuera de lugar",
+  "description_es": "Bill McCracken, defensa del Newcastle, dominó tanto la trampa del fuera de lugar que ayudó a que la regla cambiara en 1925: de tres rivales a dos. En la liga inglesa los goles subieron de 4,700 a 6,373 en una temporada.",
+  "description_en": "Newcastle defender Bill McCracken mastered the offside trap so well that he helped bring about the 1925 rule change, from three opponents to two. Goals in the Football League jumped from 4,700 to 6,373 in one season.",
+  "hashtags": [
+    "Futbol",
+    "FueraDeLugar",
+    "HistoriaDelFutbol"
+  ],
+  "fuentes": [
+    "https://www.newcastleunited.com/en/hall-of-fame/bill-mccracken",
+    "https://en.wikipedia.org/wiki/Bill_McCracken",
+    "https://en.wikipedia.org/wiki/Offside_(association_football)",
+    "https://www.sportsjournalists.co.uk/sports-digest/the-season-that-it-rained-goals/"
+  ],
+  "verificado": "2026-12-22: la trampa de McCracken con sus compañeros forzó el cambio de 1925 (Newcastle United; Wikipedia: Bill McCracken); por eso se dice «en buena parte». De tres a dos rivales y goles de 4,700 a 6,373 en 1,848 partidos (Wikipedia: Offside; Sports Journalists).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué cambió la regla del fuera de lugar? En buena parte, por un defensa.",
+      "narration_en": "Why did the offside rule change? Largely because of one defender.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Bill McCracken, del Newcastle, daba un paso al frente y dejaba adelantados a los rivales.",
+      "narration_en": "Newcastle's Bill McCracken would step forward and leave opponents offside.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_cafe"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Antes debía haber tres rivales entre el atacante y la portería. En mil novecientos veinticinco bastaron dos.",
+      "narration_en": "There used to be three opponents between attacker and goal. In nineteen twenty-five, two were enough.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1924",
+          "1925"
+        ]
+      },
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1924",
+            "valor": "3"
+          },
+          {
+            "etiqueta": "1925",
+            "valor": "2"
+          }
+        ],
+        "unidad": "RIVALES"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "La liga inglesa pasó de cuatro mil setecientos goles a seis mil trescientos setenta y tres.",
+      "narration_en": "English league goals went from four thousand seven hundred to six thousand three hundred seventy-three.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "6373"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "cifra": {
+          "valor": "6,373"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Quitarías el fuera de lugar? Comenta.",
+      "narration_en": "Would you scrap the offside rule? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
