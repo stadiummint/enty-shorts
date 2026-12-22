@@ -13,6 +13,7 @@ guion sin `dibujo`. Sale con código 1 si hay errores. Nunca detiene ni retrasa 
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import re
 import sys
@@ -59,6 +60,11 @@ COLOR_DICHO = re.compile(r"pelotas?\s+(?:de\s+tenis\s+)?(blanc|negr|amarill)[oa]
 COLOR_OBJETO = {"pelota_tenis": "amarill", "pelota_tenis_blanca": "blanc", "pelota_tenis_negra": "negr"}
 
 
+# trofeos con forma propia: con la copa dorada la imagen contradice a la voz (revisión del 21 dic)
+TROFEO_DICHO = {r"Copa Stanley|Stanley Cup": "copa_hockey", r"Lombardi|Super Bowl": "trofeo_americano"}
+OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto)))   # los que `objeto` sabe dibujar
+
+
 def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, idioma: str,
                    semilla: int | None = None, prota: int | None = None, rostros: dict | None = None) -> list[dict]:
     """`rostros` junta los rasgos del protagonista de cada escena de un guion (para PROTAGONISTA_CAMBIA)."""
@@ -69,11 +75,19 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         if not any(e["regla"] == regla and e["detalle"] == detalle for e in errores):
             errores.append({"escena": nombre, "idioma": idioma, "regla": regla, "detalle": detalle, "segundo": round(t, 2)})
 
+    for dicho, bueno in TROFEO_DICHO.items():
+        if re.search(dicho, frase, re.I) and plan.get("objeto") == "trofeo":
+            err("TROFEO_CONTRADICE", f"la voz habla de otro trofeo y se dibuja la copa dorada: usa `{bueno}`", 0)
     for etq in [str((plan.get("cifra") or {}).get(k, "")) for k in ("valor", "etiqueta")]:
         if re.fullmatch(r"[A-Z]{2,4}", etq) and etq not in PALABRAS:
             err("SIGLA_SUELTA", f"«{etq}» en la cifra: usa la bandera o la palabra completa", 0)
+    for eq in (plan.get("marcador") or [])[:2]:
+        if re.fullmatch(r"[A-Z]{2,4}", str(eq)) and eq not in ilustrado.FRANJAS:
+            err("SIGLA_SUELTA", f"«{eq}» en el marcador: sin bandera dibujada va el nombre completo", 0)
     dep = plan.get("_deporte", "")
     obj = str(plan.get("objeto", ""))
+    if obj and not obj.startswith(("bandera_", "pelota_tenis")) and obj not in OBJETOS:
+        err("OBJETO_SIN_DIBUJO", f"«{obj}» no está en la lista de objetos: no se dibujaría nada", 0)
     paises = [str(plan.get("pais", "")).upper()] if plan.get("lugar") == "bandera" else []
     if obj.startswith("bandera_"):
         paises.append(obj.split("_", 1)[1].upper())

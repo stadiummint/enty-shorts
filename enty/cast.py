@@ -112,7 +112,7 @@ def enty(expr="feliz", closed=False):
 def lumi(expr="feliz", closed=False):
     body = f"""
 <defs><radialGradient id="g"><stop offset="0" stop-color="#FFF7B0" stop-opacity=".95"/><stop offset=".55" stop-color="#FFE55C" stop-opacity=".45"/><stop offset="1" stop-color="#FFE55C" stop-opacity="0"/></radialGradient></defs>
-<circle cx="200" cy="300" r="170" fill="url(#g)"/>
+<ellipse cx="200" cy="290" rx="180" ry="128" fill="url(#g)"/>
 <path d="M170 92 C160 60 140 40 118 34" stroke="{INK}" stroke-width="8" fill="none" stroke-linecap="round"/>
 <path d="M230 92 C240 60 260 40 282 34" stroke="{INK}" stroke-width="8" fill="none" stroke-linecap="round"/>
 <circle cx="116" cy="32" r="14" fill="#FFE55C" stroke="{INK}" stroke-width="7"/>
@@ -182,6 +182,7 @@ def kiki(expr="feliz", closed=False):
     return _wrap("0 0 400 420", body)
 
 
+MIRAN_IZQUIERDA = {"tito"}   # personajes cuyo dibujo original mira a la izquierda
 DRAW = {"enty": enty, "lumi": lumi, "nubi": nubi, "tito": tito, "kiki": kiki}
 
 
@@ -193,4 +194,7 @@ def sprite(name: str, expr: str = "feliz", closed: bool = False, height: int = 4
         expr = "feliz"
     svg = DRAW[name](expr, closed)
     png = cairosvg.svg2png(bytestring=svg.encode(), output_height=height)
-    return Image.open(BytesIO(png)).convert("RGBA")
+    img = Image.open(BytesIO(png)).convert("RGBA")
+    # Todos miran a la derecha si no se voltean. Tito está dibujado hacia la izquierda: sin esto caminaba de
+    # espaldas y le daba la espalda a quien le hablaba (revisión del 21 dic).
+    return img.transpose(Image.FLIP_LEFT_RIGHT) if name in MIRAN_IZQUIERDA else img

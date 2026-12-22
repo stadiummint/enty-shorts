@@ -10,7 +10,7 @@ from io import BytesIO
 from PIL import Image
 
 from .cast import INK
-from .scene import prop_svg_inline
+from .scene import CON_COLOR, prop_svg_inline
 
 COLORES = {
     "rojo": "#FF5A5F", "azul": "#4C8DF6", "amarillo": "#FFD23F", "verde": "#5CC93C", "naranja": "#FF9F43",
@@ -244,14 +244,18 @@ def svg(spec: str) -> str:
     elif name in THINGS:
         body = _thing(name, c)
     elif name in PROPS_OK:
-        body = prop_svg_inline(name, 150, 270, PROP_SCALE.get(name, 1.6))
+        body = prop_svg_inline(name, 150, 270, PROP_SCALE.get(name, 1.6), color=c)
     if body is None:
         raise ValueError(f"No sé dibujar «{spec}». Opciones: {', '.join(TODOS)}")
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="-12 -12 324 324">{body}</svg>'
 
 
 def valido(spec: str) -> bool:
-    return spec.partition(":")[0] in TODOS and (not spec.partition(":")[2] or spec.partition(":")[2] in COLORES)
+    """El dibujo existe y, si pide color, de verdad se pinta de ese color («manzana:verde» salía roja; 21 dic)."""
+    name, _, col = spec.partition(":")
+    if name not in TODOS or (col and col not in COLORES):
+        return False
+    return not col or name not in PROPS_OK or name in CON_COLOR
 
 
 @lru_cache(maxsize=256)

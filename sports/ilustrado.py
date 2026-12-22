@@ -192,6 +192,9 @@ class Persona:
             miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * 0.42,
                     pie[1] + (rod[1] - pie[1]) * 0.42, 0.44 * s, (0.97, 0.97, 0.97), 5)
             self._zapato(ctx, pie[0], pie[1] + 0.12 * s, s, lado)
+            if p.get("patines"):   # la cuchilla debajo de la bota
+                miembro(ctx, pie[0] - 0.3 * s, pie[1] + 0.24 * s, pie[0] + 0.42 * s, pie[1] + 0.24 * s, 0.07 * s,
+                        (0.80, 0.84, 0.89), 4)
         # torso (camiseta)
         ctx.new_path()
         ctx.move_to(x - 0.78 * s, hombro_y + 0.1 * s)
@@ -434,6 +437,8 @@ def balon_basquet(ctx, x, y, r, giro=0.0):
     ctx.move_to(0, -r)
     ctx.line_to(0, r)
     ctx.stroke()
+    ctx.arc(0, 0, r * 0.97, 0, 2 * math.pi)   # las costuras no se salen de la pelota
+    ctx.clip()
     for lado in (-1, 1):
         ctx.new_path()
         ctx.arc(lado * r * 1.25, 0, r * 0.8, math.pi * (0.62 if lado > 0 else -0.38), math.pi * (1.38 if lado > 0 else 0.38))
@@ -947,6 +952,26 @@ def bandera(ctx, x, y, w, t, pais: str):
             ctx.rectangle(-w / 2 + i * w / len(cols), -h, w / len(cols) + 1, h * 2)
             ctx.set_source_rgb(*c)
             ctx.fill()
+        if pais == "MEX":    # escudo en sencillo: sin él se leía como la bandera de Italia (21 dic)
+            ctx.arc(0, h * 0.02, h * 0.15, 0.05 * math.pi, 0.95 * math.pi)
+            ctx.set_source_rgb(*hx("4f7f3a"))
+            ctx.set_line_width(h * 0.035)
+            ctx.stroke()
+            aguila = ((-0.02, -0.15), (0.05, -0.13), (0.09, -0.09), (0.04, -0.08), (0.12, -0.02), (0.09, 0.07), (0.03, 0.05),
+                      (0.02, 0.11), (-0.03, 0.11), (-0.04, 0.05), (-0.11, 0.08), (-0.12, -0.03), (-0.05, -0.07))
+            for px, py in aguila:
+                ctx.line_to(px * h, py * h)
+            ctx.close_path()
+            ctx.set_source_rgb(*hx("8a5a2b"))
+            ctx.fill()
+        if pais == "CAN":    # la hoja de arce: sin ella se leía como la bandera de Perú (21 dic)
+            mitad = [(0, -0.36), (0.06, -0.24), (0.13, -0.28), (0.10, -0.08), (0.20, -0.17), (0.23, -0.11), (0.34, -0.13),
+                     (0.30, -0.02), (0.35, 0.02), (0.18, 0.15), (0.20, 0.21), (0.02, 0.19), (0.02, 0.36)]
+            for px, py in mitad + [(-a, b) for a, b in reversed(mitad)]:
+                ctx.line_to(px * h, py * h)
+            ctx.close_path()
+            ctx.set_source_rgb(*cols[0])
+            ctx.fill()
     elif modo == "h":
         for i, c in enumerate(cols):
             ctx.rectangle(-w, -h / 2 - 15 + i * (h + 30) / len(cols), w * 2, (h + 30) / len(cols) + 1)
@@ -1132,7 +1157,7 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     elif nombre == "camiseta_amarilla":
         camiseta(ctx, x, y, tam * 2, (0.99, 0.84, 0.1), t)
     elif nombre == "saco_verde":     # el saco verde del campeón del Masters
-        camiseta(ctx, x, y, tam * 2, (0.05, 0.42, 0.22), t)
+        saco(ctx, x, y, tam * 2, (0.05, 0.42, 0.22), t)
     elif nombre.startswith("pelota_tenis"):   # pelota_tenis (amarilla), pelota_tenis_blanca, pelota_tenis_negra
         color = COLOR_TENIS.get(nombre.rsplit("_", 1)[-1], COLOR_TENIS["tenis"])
         circulo(ctx, x, y, tam, color, max(4, tam * 0.07))
@@ -1152,17 +1177,28 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
                     ctx.set_source_rgba(0.6, 0.6, 0.65, 0.8)
                     ctx.fill()
     elif nombre == "trofeo":
+        trofeo(ctx, x, y, tam)
+    elif nombre == "trofeo_americano":   # el del Super Bowl: de plata, con un balón arriba
+        trofeo_americano(ctx, x, y, tam)
+    elif nombre == "copa_hockey":        # la Copa Stanley: de plata, tazón sobre un cuerpo de anillos
+        copa_hockey(ctx, x, y, tam)
+    elif nombre == "tee":                # la pelota de golf sobre su palito de madera
+        miembro(ctx, x, y + tam * 0.15, x, y + tam, tam * 0.16, (0.80, 0.58, 0.34), 5)
         ctx.new_path()
-        ctx.move_to(x - tam * 0.7, y - tam)
-        ctx.line_to(x + tam * 0.7, y - tam)
-        ctx.curve_to(x + tam * 0.7, y + tam * 0.1, x + tam * 0.2, y + tam * 0.3, x + tam * 0.15, y + tam * 0.5)
-        ctx.line_to(x - tam * 0.15, y + tam * 0.5)
-        ctx.curve_to(x - tam * 0.2, y + tam * 0.3, x - tam * 0.7, y + tam * 0.1, x - tam * 0.7, y - tam)
+        rect_r(ctx, x - tam * 0.26, y + tam * 0.02, tam * 0.52, tam * 0.16, tam * 0.07)
+        relleno(ctx, (0.80, 0.58, 0.34), 5)
+        objeto(ctx, "pelota_golf", x, y - tam * 0.45, tam * 0.5, t)
+    elif nombre == "monton_arena":       # antes del tee: la pelota sobre un montoncito de arena
+        ctx.new_path()
+        ctx.move_to(x - tam, y + tam * 0.9)
+        ctx.curve_to(x - tam * 0.45, y + tam * 0.75, x - tam * 0.4, y + tam * 0.1, x, y + tam * 0.1)
+        ctx.curve_to(x + tam * 0.4, y + tam * 0.1, x + tam * 0.45, y + tam * 0.75, x + tam, y + tam * 0.9)
         ctx.close_path()
-        relleno(ctx, (0.99, 0.80, 0.2), 7)
-        ctx.new_path()
-        rect_r(ctx, x - tam * 0.5, y + tam * 0.5, tam, tam * 0.45, tam * 0.08)
-        relleno(ctx, (0.45, 0.3, 0.18), 6)
+        relleno(ctx, (0.90, 0.78, 0.52), 7)
+        for k in range(14):   # granitos
+            gx = x + math.sin(k * 2.4) * tam * 0.5
+            circulo(ctx, gx, y + tam * (0.62 + 0.2 * ((k * 5) % 7) / 7), tam * 0.025, (0.70, 0.56, 0.32), 0)
+        objeto(ctx, "pelota_golf", x, y - tam * 0.3, tam * 0.45, t)
     elif nombre == "silbato":
         ctx.new_path()
         rect_r(ctx, x - tam, y - tam * 0.35, tam * 1.4, tam * 0.7, tam * 0.3)
@@ -1195,6 +1231,167 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         antorcha(ctx, x, y, tam, t)
     elif nombre == "draisiana":      # la primera bici (1817): dos ruedas de madera, sin pedales
         draisiana(ctx, x, y, tam, t)
+
+
+PLATA, PLATA_SOMBRA = (0.80, 0.84, 0.89), (0.62, 0.67, 0.75)
+
+
+def _brillo(ctx, x, y0, y1, grosor):
+    """Reflejo blanco vertical: hace que el metal se lea como metal."""
+    ctx.move_to(x, y0)
+    ctx.line_to(x, y1)
+    ctx.set_source_rgba(1, 1, 1, 0.65)
+    ctx.set_line_width(grosor)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.stroke()
+
+
+def trofeo(ctx, x, y, tam):
+    """Copa dorada con asas (antes era un vaso amarillo sin asas; revisión del 21 dic)."""
+    oro = (0.99, 0.80, 0.2)
+    for lado in (-1, 1):   # asas
+        for grosor, color in ((tam * 0.17 + 8, TINTA), (tam * 0.13, (0.93, 0.70, 0.12))):
+            ctx.new_path()
+            ctx.move_to(x + lado * tam * 0.6, y - tam * 0.8)
+            ctx.curve_to(x + lado * tam * 1.15, y - tam * 0.85, x + lado * tam * 1.05, y - tam * 0.1, x + lado * tam * 0.42, y - tam * 0.12)
+            ctx.set_source_rgb(*color)
+            ctx.set_line_width(grosor)
+            ctx.stroke()
+    ctx.new_path()
+    ctx.move_to(x - tam * 0.68, y - tam * 0.95)
+    ctx.line_to(x + tam * 0.68, y - tam * 0.95)
+    ctx.curve_to(x + tam * 0.68, y - tam * 0.05, x + tam * 0.3, y + tam * 0.2, x + tam * 0.12, y + tam * 0.3)
+    ctx.line_to(x + tam * 0.12, y + tam * 0.55)
+    ctx.line_to(x - tam * 0.12, y + tam * 0.55)
+    ctx.line_to(x - tam * 0.12, y + tam * 0.3)
+    ctx.curve_to(x - tam * 0.3, y + tam * 0.2, x - tam * 0.68, y - tam * 0.05, x - tam * 0.68, y - tam * 0.95)
+    ctx.close_path()
+    relleno(ctx, oro, max(3, tam * 0.045))
+    ctx.new_path()
+    rect_r(ctx, x - tam * 0.76, y - tam * 1.02, tam * 1.52, tam * 0.16, tam * 0.07)
+    relleno(ctx, (1.0, 0.88, 0.38), max(3, tam * 0.04))
+    _brillo(ctx, x - tam * 0.4, y - tam * 0.68, y - tam * 0.3, tam * 0.1)
+    ctx.new_path()
+    rect_r(ctx, x - tam * 0.34, y + tam * 0.5, tam * 0.68, tam * 0.14, tam * 0.05)
+    relleno(ctx, oro, max(3, tam * 0.04))
+    ctx.new_path()
+    rect_r(ctx, x - tam * 0.5, y + tam * 0.62, tam, tam * 0.36, tam * 0.07)
+    relleno(ctx, (0.45, 0.3, 0.18), max(3, tam * 0.04))
+
+
+def trofeo_americano(ctx, x, y, tam):
+    ctx.new_path()   # pie de tres caras que se adelgaza hacia arriba
+    ctx.move_to(x - tam * 0.12, y - tam * 0.3)
+    ctx.line_to(x + tam * 0.12, y - tam * 0.3)
+    ctx.curve_to(x + tam * 0.14, y + tam * 0.35, x + tam * 0.3, y + tam * 0.7, x + tam * 0.5, y + tam)
+    ctx.line_to(x - tam * 0.5, y + tam)
+    ctx.curve_to(x - tam * 0.3, y + tam * 0.7, x - tam * 0.14, y + tam * 0.35, x - tam * 0.12, y - tam * 0.3)
+    ctx.close_path()
+    relleno(ctx, PLATA, max(3, tam * 0.045))
+    ctx.new_path()
+    ctx.move_to(x + tam * 0.03, y - tam * 0.2)
+    ctx.curve_to(x + tam * 0.05, y + tam * 0.4, x + tam * 0.15, y + tam * 0.7, x + tam * 0.22, y + tam * 0.95)
+    ctx.set_source_rgb(*PLATA_SOMBRA)
+    ctx.set_line_width(max(3, tam * 0.04))
+    ctx.stroke()
+    ctx.save()   # el balón, de plata y un poco inclinado
+    ctx.translate(x, y - tam * 0.58)
+    ctx.rotate(-0.35)
+    ctx.new_path()
+    ctx.move_to(-tam * 0.66, 0)
+    ctx.curve_to(-tam * 0.35, -tam * 0.5, tam * 0.35, -tam * 0.5, tam * 0.66, 0)
+    ctx.curve_to(tam * 0.35, tam * 0.5, -tam * 0.35, tam * 0.5, -tam * 0.66, 0)
+    ctx.close_path()
+    relleno(ctx, PLATA, max(3, tam * 0.045))
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(max(2, tam * 0.035))
+    ctx.move_to(-tam * 0.24, -tam * 0.08)
+    ctx.line_to(tam * 0.24, -tam * 0.08)
+    for k in range(-2, 3):
+        ctx.move_to(k * tam * 0.1, -tam * 0.16)
+        ctx.line_to(k * tam * 0.1, 0)
+    ctx.stroke()
+    ctx.restore()
+
+
+def copa_hockey(ctx, x, y, tam):
+    borde = max(3, tam * 0.045)
+    for ancho_, y0, alto in ((1.0, 0.45, 0.55), (0.72, 0.0, 0.47), (0.44, -0.4, 0.42)):   # cuerpo de anillos
+        ctx.new_path()
+        rect_r(ctx, x - tam * ancho_ / 2, y + tam * y0, tam * ancho_, tam * alto, tam * 0.05)
+        relleno(ctx, PLATA, borde)
+        for k in (1, 2):
+            yy = y + tam * (y0 + alto * k / 3)
+            ctx.move_to(x - tam * ancho_ / 2 + borde, yy)
+            ctx.line_to(x + tam * ancho_ / 2 - borde, yy)
+        ctx.set_source_rgb(*PLATA_SOMBRA)
+        ctx.set_line_width(max(2, tam * 0.03))
+        ctx.stroke()
+        _brillo(ctx, x - tam * ancho_ * 0.32, y + tam * (y0 + 0.1), y + tam * (y0 + alto - 0.1), tam * 0.06)
+    ctx.new_path()   # tazón
+    ctx.move_to(x - tam * 0.5, y - tam)
+    ctx.line_to(x + tam * 0.5, y - tam)
+    ctx.curve_to(x + tam * 0.46, y - tam * 0.6, x + tam * 0.25, y - tam * 0.42, x, y - tam * 0.42)
+    ctx.curve_to(x - tam * 0.25, y - tam * 0.42, x - tam * 0.46, y - tam * 0.6, x - tam * 0.5, y - tam)
+    ctx.close_path()
+    relleno(ctx, PLATA, borde)
+    _brillo(ctx, x - tam * 0.28, y - tam * 0.86, y - tam * 0.68, tam * 0.07)
+
+
+def saco(ctx, x, y, w, color, t):
+    """Saco de vestir: mangas largas, solapas, camisa, corbata y botones (antes salía una playera; 21 dic)."""
+    h, borde = w * 1.05, max(3, w * 0.022)
+    oscuro = tuple(c * 0.72 for c in color)
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.sin(t * 1.4) * 0.03)
+    for lado in (-1, 1):   # mangas largas
+        ctx.new_path()
+        ctx.move_to(lado * w * 0.24, -h * 0.42)
+        ctx.curve_to(lado * w * 0.42, -h * 0.38, lado * w * 0.46, -h * 0.1, lado * w * 0.5, h * 0.3)
+        ctx.line_to(lado * w * 0.34, h * 0.33)
+        ctx.line_to(lado * w * 0.26, -h * 0.05)
+        ctx.close_path()
+        relleno(ctx, color, borde)
+    ctx.new_path()   # cuerpo
+    ctx.move_to(-w * 0.15, -h * 0.5)
+    ctx.line_to(w * 0.15, -h * 0.5)
+    ctx.line_to(w * 0.31, -h * 0.42)
+    ctx.line_to(w * 0.29, h * 0.5)
+    ctx.line_to(-w * 0.29, h * 0.5)
+    ctx.line_to(-w * 0.31, -h * 0.42)
+    ctx.close_path()
+    relleno(ctx, color, borde)
+    ctx.new_path()   # camisa
+    ctx.move_to(-w * 0.13, -h * 0.5)
+    ctx.line_to(w * 0.13, -h * 0.5)
+    ctx.line_to(0, h * 0.08)
+    ctx.close_path()
+    relleno(ctx, (0.98, 0.98, 0.98), borde * 0.8)
+    ctx.new_path()   # corbata
+    ctx.move_to(-w * 0.035, -h * 0.47)
+    ctx.line_to(w * 0.035, -h * 0.47)
+    ctx.line_to(w * 0.045, -h * 0.12)
+    ctx.line_to(0, h * 0.02)
+    ctx.line_to(-w * 0.045, -h * 0.12)
+    ctx.close_path()
+    relleno(ctx, (0.75, 0.16, 0.2), borde * 0.6)
+    for lado in (-1, 1):   # solapas
+        ctx.new_path()
+        ctx.move_to(lado * w * 0.13, -h * 0.5)
+        ctx.line_to(lado * w * 0.23, -h * 0.3)
+        ctx.line_to(lado * w * 0.17, -h * 0.25)
+        ctx.line_to(0, h * 0.1)
+        ctx.close_path()
+        relleno(ctx, oscuro, borde * 0.8)
+    ctx.move_to(0, h * 0.1)
+    ctx.line_to(0, h * 0.49)
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(borde * 0.8)
+    ctx.stroke()
+    for yy in (0.17, 0.32):
+        circulo(ctx, w * 0.045, h * yy, w * 0.025, (0.95, 0.80, 0.3), borde * 0.5)
+    ctx.restore()
 
 
 def antorcha(ctx, x, y, tam, t):
@@ -1464,6 +1661,29 @@ def fondo_carretera(ctx, t):
         ctx.fill()
 
 
+def arco_triunfo(ctx, x, piso, w):
+    """Un arco de piedra al fondo de la avenida (la meta del Tour en París)."""
+    piedra, sombra, h = (0.90, 0.84, 0.72), (0.76, 0.69, 0.56), w * 1.0
+    ctx.new_path()
+    ctx.rectangle(x - w / 2, piso - h, w, h)
+    relleno(ctx, piedra, 7)
+    ctx.new_path()   # el hueco
+    ctx.move_to(x - w * 0.18, piso)
+    ctx.line_to(x - w * 0.18, piso - h * 0.45)
+    ctx.arc(x, piso - h * 0.45, w * 0.18, math.pi, 2 * math.pi)
+    ctx.line_to(x + w * 0.18, piso)
+    ctx.close_path()
+    relleno(ctx, (0.62, 0.80, 0.93), 6)
+    for yy, alto, sobra in ((1.0, 0.07, 0.05), (0.78, 0.045, 0.03)):   # cornisas
+        ctx.new_path()
+        ctx.rectangle(x - w * (0.5 + sobra), piso - h * yy, w * (1 + 2 * sobra), h * alto)
+        relleno(ctx, sombra, 6)
+    for lado in (-1, 1):   # relieves
+        ctx.new_path()
+        rect_r(ctx, x + lado * w * 0.34 - w * 0.09, piso - h * 0.62, w * 0.18, h * 0.3, 8)
+        relleno(ctx, sombra, 5)
+
+
 def fondo_fabrica(ctx, t):
     gradiente_v(ctx, 0, 0, W, H * 0.62, (0.90, 0.88, 0.82), (0.82, 0.80, 0.74))
     for k in range(3):   # ventanas altas
@@ -1587,7 +1807,44 @@ def fondo_golf(ctx, t):
     relleno(ctx, (0.95, 0.25, 0.25), 5)
 
 
-def fondo_gimnasio(ctx, t, red=True):
+def tablero(ctx, x, y, w):
+    """Tablero, aro y red de básquet vistos de frente."""
+    miembro(ctx, x, y, x, H * 0.62, 20, (0.45, 0.47, 0.52), 4)
+    ctx.new_path()
+    rect_r(ctx, x - w / 2, y - w * 0.36, w, w * 0.68, 10)
+    relleno(ctx, (0.97, 0.97, 0.98), 6)
+    ctx.rectangle(x - w * 0.16, y - w * 0.12, w * 0.32, w * 0.26)
+    ctx.set_source_rgb(0.85, 0.25, 0.2)
+    ctx.set_line_width(6)
+    ctx.stroke()
+    for k in range(5):   # red
+        ctx.move_to(x + (k - 2) * w * 0.085, y + w * 0.18)
+        ctx.line_to(x + (k - 2) * w * 0.055, y + w * 0.46)
+    ctx.set_source_rgb(1, 1, 1)
+    ctx.set_line_width(5)
+    ctx.stroke()
+    miembro(ctx, x - w * 0.18, y + w * 0.18, x + w * 0.18, y + w * 0.18, 11, (0.95, 0.42, 0.12), 4)
+
+
+def red_voleibol(ctx):
+    """La red de lado a lado, detrás de los jugadores (antes era un poste solo en medio de la cancha)."""
+    y0, y1 = H * 0.5, H * 0.585
+    for x in (W * 0.04, W * 0.96):
+        miembro(ctx, x, H * 0.66, x, y0 - 14, 18, (0.5, 0.5, 0.55), 4)
+    for k in range(0, 27):
+        x = W * 0.04 + k * W * 0.92 / 26
+        ctx.move_to(x, y0)
+        ctx.line_to(x, y1)
+    for k in range(5):
+        ctx.move_to(W * 0.04, y0 + (y1 - y0) * k / 4)
+        ctx.line_to(W * 0.96, y0 + (y1 - y0) * k / 4)
+    ctx.set_source_rgba(0.25, 0.25, 0.32, 0.55)
+    ctx.set_line_width(3)
+    ctx.stroke()
+    miembro(ctx, W * 0.04, y0, W * 0.96, y0, 16, (1, 1, 1), 4)
+
+
+def fondo_gimnasio(ctx, t, deporte: str = "voleibol"):
     gradiente_v(ctx, 0, 0, W, H * 0.6, (0.88, 0.84, 0.76), (0.80, 0.75, 0.66))
     for k in range(4):
         ctx.new_path()
@@ -1600,12 +1857,10 @@ def fondo_gimnasio(ctx, t, red=True):
         ctx.set_source_rgba(0.6, 0.42, 0.22, 0.4)
         ctx.set_line_width(3)
         ctx.stroke()
-    if red:
-        miembro(ctx, W * 0.5, H * 0.88, W * 0.5, H * 0.52, 14, (0.5, 0.5, 0.55), 4)
-        ctx.new_path()
-        ctx.rectangle(W * 0.5 - 6, H * 0.52, 12, H * 0.12)
-        ctx.set_source_rgba(1, 1, 1, 0.8)
-        ctx.fill()
+    if deporte == "basquet":
+        tablero(ctx, W * 0.84, H * 0.51, 250)
+    elif deporte == "voleibol":
+        red_voleibol(ctx)
 
 
 def fondo_alberca(ctx, t):
@@ -1627,6 +1882,59 @@ def fondo_alberca(ctx, t):
         ctx.stroke()
 
 
+def fondo_carril(ctx, t):
+    """Un carril visto desde arriba: la pared, la línea negra del fondo que termina en T y las corcheras."""
+    pared = H * 0.47
+    gradiente_v(ctx, 0, 0, W, pared, (0.90, 0.92, 0.94), (0.80, 0.84, 0.88))   # orilla de losetas
+    for k in range(0, W, 135):
+        ctx.move_to(k, 0)
+        ctx.line_to(k, pared)
+    for k in range(0, int(pared), 135):
+        ctx.move_to(0, k)
+        ctx.line_to(W, k)
+    ctx.set_source_rgba(0.6, 0.66, 0.72, 0.5)
+    ctx.set_line_width(4)
+    ctx.stroke()
+    gradiente_v(ctx, 0, pared, W, H - pared, (0.45, 0.82, 0.96), (0.25, 0.66, 0.90))
+    ctx.rectangle(0, pared - 12, W, 24)
+    ctx.set_source_rgb(*TINTA)
+    ctx.fill()
+    ctx.set_source_rgb(0.08, 0.10, 0.20)   # la T: la línea del carril y su travesaño antes de la pared
+    ctx.rectangle(W * 0.5 - 34, H * 0.56, 68, H)
+    ctx.rectangle(W * 0.5 - 170, H * 0.56, 340, 62)
+    ctx.fill()
+    for x in (W * 0.1, W * 0.9):   # corcheras
+        for j in range(int(pared) + 40, H, 50):
+            circulo(ctx, x, j, 17, (0.95, 0.3, 0.3) if (j // 50) % 2 else (1, 1, 1), 3)
+    for k in range(9):   # luz en el agua
+        x, y = W * (0.18 + 0.08 * k), pared + 70 + (k * 211) % int(H - pared - 120)
+        ctx.move_to(x - 45, y)
+        ctx.curve_to(x - 20, y - 14 + math.sin(t * 2 + k) * 8, x + 20, y + 14, x + 45, y)
+        ctx.set_source_rgba(1, 1, 1, 0.45)
+        ctx.set_line_width(6)
+        ctx.stroke()
+
+
+def nadador_arriba(ctx, persona, x, y, s, t):
+    """Nadador de crol visto desde arriba, hacia la pared: brazos que alternan, patada y gorro."""
+    for lado in (-1, 1):
+        patea = math.sin(t * 12 + (0 if lado > 0 else math.pi)) * 0.25 * s
+        miembro(ctx, x + lado * 0.32 * s, y + 2.0 * s, x + lado * 0.4 * s, y + 3.9 * s + patea, 0.42 * s, persona.piel)
+        a = math.sin(t * 5 + (0 if lado > 0 else math.pi))      # 1 = brazo estirado al frente, -1 = atrás
+        miembro2(ctx, (x + lado * 0.6 * s, y + 0.2 * s), (x + lado * 1.15 * s, y - 0.5 * a * s),
+                 (x + lado * 0.8 * s, y - 1.7 * a * s), 0.36 * s, persona.piel)
+        circulo(ctx, x + lado * 0.45 * s, y + 4.4 * s, 0.28 * s, (1, 1, 1), 0)
+    ctx.new_path()
+    rect_r(ctx, x - 0.75 * s, y - 0.1 * s, 1.5 * s, 2.3 * s, 0.6 * s)
+    relleno(ctx, persona.camiseta)
+    circulo(ctx, x, y - 0.65 * s, 0.72 * s, (0.95, 0.25, 0.3))
+    ctx.move_to(x, y - 1.3 * s)
+    ctx.line_to(x, y - 0.05 * s)
+    ctx.set_source_rgba(1, 1, 1, 0.7)
+    ctx.set_line_width(0.12 * s)
+    ctx.stroke()
+
+
 def nadador(ctx, persona, x, y, s, t):
     """Nadador de crol visto de lado: cuerpo en el agua, brazo que da la vuelta, gorro."""
     ctx.new_path()
@@ -1646,6 +1954,16 @@ def nadador(ctx, persona, x, y, s, t):
         circulo(ctx, x - 2.6 * s - k * 0.5 * s, y + math.sin(t * 9 + k) * 0.2 * s, 0.25 * s, (1, 1, 1), 0)
 
 
+def _bandera_chica(pais: str, w: int) -> Image.Image:
+    """La bandera sola, sin asta, para el marcador."""
+    grande = 480
+    sup = cairo.ImageSurface(cairo.FORMAT_RGB24, grande, int(grande * 0.66))
+    bandera(cairo.Context(sup), grande / 2, grande * 0.33, grande + 40, 0, pais)
+    sup.flush()
+    img = Image.frombuffer("RGBA", (grande, int(grande * 0.66)), bytes(sup.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
+    return img.resize((w, int(w * 0.66)), Image.LANCZOS)
+
+
 def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: float, cy: float):
     d = ImageDraw.Draw(img)
     k = pop(t, 0.2, 0.4)
@@ -1658,8 +1976,12 @@ def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: flo
     if k >= 0.99:
         _anota((x0, y0, x0 + w, y0 + h), "marcador", f"{local} {gl}-{gv} {visita}")
     texto_con_borde(img, f"{gl} - {gv}", W / 2, cy + 20 * k, 150, (255, 205, 40), grosor=6, escala=k)
-    texto_con_borde(img, local, W / 2 - 290 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
-    texto_con_borde(img, visita, W / 2 + 290 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
+    for nombre, lado in ((local, -1), (visita, 1)):
+        if nombre.upper() in FRANJAS:     # un país va con su bandera, no con la sigla (regla de SM; 21 dic)
+            b = _bandera_chica(nombre.upper(), max(8, int(190 * k)))
+            img.paste(b, (int(W / 2 + lado * 275 * k - b.width / 2), int(cy + 10 * k - b.height / 2)))
+        else:
+            texto_con_borde(img, nombre, W / 2 + lado * 250 * k, cy - 95 * k, 60, (255, 255, 255), grosor=4, escala=k)
 
 
 # ---------------------------------------------------------------- escenas
@@ -1741,7 +2063,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
     ctx.translate(-W / 2, -H * 0.55)
     lugar = plan.get("lugar", "estadio")
     accion = plan.get("accion", "")
-    cam = CAMISETAS.get(plan.get("camiseta", "verde"), CAMISETAS["verde"])
+    # con el saco verde en las manos, playera blanca: verde sobre verde no se distinguía (21 dic)
+    cam = CAMISETAS.get(plan.get("camiseta", "blanco" if plan.get("objeto") == "saco_verde" else "verde"), CAMISETAS["verde"])
     num = str(plan.get("numero", ""))
     gente = [Persona(semilla + i, cam if i == 0 else list(CAMISETAS.values())[(semilla + i) % 7], num if i == 0 else "")
              for i in range(4)]
@@ -1770,10 +2093,11 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         cifra_y = H * 0.34
     elif lugar == "taller":
         fondo_taller(ctx, t)
-        balon_clasico(ctx, W * 0.66, 780, 170 * pop(t, 0.2, 0.5), t * 0.3)
+        objeto(ctx, plan.get("objeto", "balon"), W * 0.66, 780, 170 * pop(t, 0.2, 0.5), t * 0.3)   # lo que se estudia
         p = gente[0]
         p.dibujar(ctx, W * 0.28, piso, 135, t, {"brazos": "senala", "mira": 1, "boca": "sonrisa"})
-        balon_cafe(ctx, W * 0.78, H * 0.79, 85)
+        if plan.get("objeto", "balon") in ("balon", "balon_cafe"):   # el balón viejo de cuero solo va con fútbol
+            balon_cafe(ctx, W * 0.78, H * 0.79, 85)
         cifra_y, cifra_x = H * 0.36, W * 0.33
     elif lugar == "pregunta":
         fondo_pregunta(ctx, t)
@@ -1811,13 +2135,24 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                 miembro(ctx, mx, my, mx + 110 + math.sin(t * 5 + i) * 30, H * 0.88 - (i % 2) * 40, 14, (0.6, 0.45, 0.3), 4)
         else:
             for i in range(2):
-                x = (W * (0.3 + 0.4 * i) + t * 120 * (1 if i else -1)) % W
-                gente[i].dibujar(ctx, x, H * 0.88, 95, t, {"brazos": "abajo", "paso": t * 6, "mira": 1 if i else -1})
+                x = W * (0.24 + 0.52 * i) + math.sin(t * 1.1 + i) * 50   # siempre dentro del cuadro
+                lado = -1 if i else 1      # hacia dónde patina
+                gente[i].dibujar(ctx, x, H * 0.88, 95, t, {"brazos": "sostiene", "paso": t * 5, "mira": lado,
+                                                           "patines": True})
+                mx, my = gente[i].manos[1 if lado > 0 else 0]     # el palo de hockey, de las manos al hielo
+                px, py = mx + lado * 120, H * 0.885
+                miembro(ctx, mx - lado * 50, my - 70, px, py, 15, (0.78, 0.55, 0.30), 4)
+                miembro(ctx, px, py, px + lado * 62, py + 4, 20, (0.78, 0.55, 0.30), 4)
+                if i == 0:
+                    objeto(ctx, "disco", px + lado * 100, py + 6, 30, t)
     elif lugar == "carretera":
         fondo_carretera(ctx, t)
-        lider = Persona(semilla + 40, CAMISETAS["amarillo"], "", nina=False)
+        if plan.get("arco"):
+            arco_triunfo(ctx, W * 0.5, H * 0.7, 430)
+        lider = Persona(semilla if prota is None else prota, CAMISETAS["amarillo"], "")   # el protagonista del Short
         for i, dx in enumerate((-0.55, 0.15, -0.2)):   # el grupo atrás y el de amarillo adelante
             x = W * (0.5 + dx) + math.sin(t * 1.5 + i) * 20
+            (gente[i + 1] if i < 2 else gente[3]).camiseta = CAMISETAS[("azul", "rojo", "blanco")[i]]   # solo el líder, de amarillo
             ciclista(ctx, gente[i + 1] if i < 2 else gente[3], x - 160, H * 0.78, 62, t + i * 0.3,
                      list(CAMISETAS.values())[i])
         ciclista(ctx, lider, W * 0.68 + math.sin(t) * 25, H * 0.9, 78, t)
@@ -1847,11 +2182,17 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         elif lugar == "lodo":
             fondo_lodo(ctx, t)
         else:
-            {"pista": fondo_pista, "golf": fondo_golf, "gimnasio": fondo_gimnasio,
-             "alberca": fondo_alberca}[lugar](ctx, t)
+            if lugar == "gimnasio":
+                fondo_gimnasio(ctx, t, plan.get("_deporte") or ("basquet" if plan.get("objeto") == "balon_basquet" else "voleibol"))
+            elif lugar == "alberca" and plan.get("vista") == "fondo":
+                fondo_carril(ctx, t)
+            else:
+                {"pista": fondo_pista, "golf": fondo_golf, "alberca": fondo_alberca}[lugar](ctx, t)
         if accion not in ("festejar", "correr") and lugar != "alberca":   # quien señala o sostiene va a la izquierda:
             cifra_x = W * 0.64                                             # la cifra al centro le tapaba la cara (18 dic)
-        if lugar == "alberca":
+        if lugar == "alberca" and plan.get("vista") == "fondo":
+            nadador_arriba(ctx, gente[0], W * 0.5, H * (1.0 - 0.07 * (idx % 5) - 0.12 * ease(min(1, t / max(dur, 0.1)))), 66, t)
+        elif lugar == "alberca":
             for i in range(3):
                 nadador(ctx, gente[i], (W * (0.2 + 0.25 * i) + t * 140 * (1 + 0.15 * i)) % (W + 300) - 150,
                         H * (0.56 + i * 0.11) + 40, 62, t + i)
@@ -1866,9 +2207,13 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                                  {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
         else:
             p = gente[0]
-            p.dibujar(ctx, W * 0.32, piso, 135, t, {"brazos": "senala" if accion == "senalar" else "sostiene", "mira": 1})
+            antorcha_en_alto = plan.get("objeto") == "antorcha" and accion != "senalar"   # se lleva en alto, no en el pecho
+            p.dibujar(ctx, W * 0.32, piso, 135, t,
+                      {"brazos": "senala" if accion == "senalar" or antorcha_en_alto else "sostiene", "mira": 1})
             obj = plan.get("objeto") or OBJETO_DEPORTE.get({"tenis": "tenis", "golf": "golf"}.get(lugar, ""), "")
-            if obj and accion != "senalar":
+            if antorcha_en_alto:
+                antorcha(ctx, p.manos[1][0], p.manos[1][1] - 60, 130, t)
+            elif obj and accion != "senalar":
                 mx = sum(m[0] for m in p.manos) / 2
                 my = sum(m[1] for m in p.manos) / 2
                 objeto(ctx, obj, mx, my - 50, 70, t)
@@ -1962,7 +2307,7 @@ def arte_portada(guion: dict, out: Path) -> Path:
     la primera que no es la pregunta ni el cierre, sin subtítulos."""
     escenas = guion["scenes"]
     deporte = guion.get("deporte", "futbol")
-    planes = [_plan(sc, i, deporte) for i, sc in enumerate(escenas)]
+    planes = [{**_plan(sc, i, deporte), "_deporte": deporte} for i, sc in enumerate(escenas)]
     i = next((k for k, p in enumerate(planes) if p.get("lugar") not in ("pregunta", "comparacion")
               and 0 < k < len(planes) - 1), 0)
     p = dict(planes[i])
@@ -1981,7 +2326,8 @@ def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es", 
          "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
     for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
         sem, prota = semillas(guion.get("slug", "x"), idx)
-        plan = _plan(sc, idx, sc.get("deporte", guion.get("deporte", "futbol")))
+        dep = sc.get("deporte", guion.get("deporte", "futbol"))
+        plan = {**_plan(sc, idx, dep), "_deporte": dep}
         frase = sc.get(f"narration_{idioma}", "")
         inicio = 0.3 if idx == 0 else 0.0
         habla = max(0.5, dur - config.SCENE_PAD_S - inicio)

@@ -14,12 +14,14 @@ import sys
 from pathlib import Path
 
 from . import config
-from .animate import BASE_HEIGHT, BORDE, FLYERS, LUGARES_OBJETO, PASO, SIZE, ancho, colocar
+from .animate import (BASE_HEIGHT, BORDE, FLYERS, LUGARES_OBJETO, PASO, SIZE, ancho, caja_objeto, colocar, colocar_objetos,
+                      en_aire, sin_sol)
 from .render import MARCA_ANCHO, MARCA_X, MARCA_Y
 from .scene import BG_W, GROUND_Y, sol
 
 ESCALA = BG_W / config.WIDTH        # px del fondo por px del video
 RADIO_SOL = 130                     # con el halo
+OBJETO_ENCIMADO = 0.35              # parte del ancho de un objeto del suelo que puede quedar sobre otro
 # Parte del dibujo (de arriba abajo, en fracción del alto) que de verdad tiene trazo: el resto es transparente.
 ALTO_VISIBLE = {"enty": (0.02, 0.98), "tito": (0.19, 0.94), "lumi": (0.03, 1.0), "kiki": (0.17, 0.97),
                 "nubi": (0.24, 0.73)}
@@ -70,7 +72,7 @@ def revisar_escena(sc: dict) -> list[str]:
             if _cruza(k1, k2):
                 errores.append(f"PERSONAJES_ENCIMADOS {n1} y {n2}")
 
-    if esc.get("lugar") != "cueva":
+    if esc.get("lugar") != "cueva" and not sin_sol(esc):
         sx, sy = sol(esc.get("hora", "dia"))
         caja_sol = (sx - RADIO_SOL, sy - RADIO_SOL, sx + RADIO_SOL, sy + RADIO_SOL)
         for n, k in cajas:
@@ -84,6 +86,13 @@ def revisar_escena(sc: dict) -> list[str]:
     for o in sc.get("objetos", []):
         if o.get("lugar", "suelo") not in LUGARES_OBJETO:
             errores.append(f"OBJETO_SIN_LUGAR {o.get('nombre')} en «{o.get('lugar')}» (se dibujaría en el suelo)")
+
+    # Los objetos del suelo van delante de los personajes; lo que no puede pasar es que uno esconda a otro.
+    puestos = [(o.get("nombre"), caja_objeto(o)) for o in colocar_objetos(sc.get("objetos", []), chars) if not en_aire(o)]
+    for i, (n1, a) in enumerate(puestos):
+        for n2, b in puestos[i + 1:]:
+            if min(a[2], b[2]) - max(a[0], b[0]) > OBJETO_ENCIMADO * min(a[2] - a[0], b[2] - b[0]):
+                errores.append(f"OBJETO_TAPADO {n1} y {n2} no caben juntos en el suelo: quita uno")
 
     lado = config.WIDTH * MARCA_ANCHO
     marca = (MARCA_X * ESCALA, MARCA_Y * ESCALA, (MARCA_X + lado) * ESCALA, (MARCA_Y + lado) * ESCALA)

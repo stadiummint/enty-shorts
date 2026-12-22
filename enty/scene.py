@@ -23,6 +23,11 @@ SKIES = {
     "atardecer": ("#FF9E7A", "#FFE3B3"),
     "noche": ("#1B2350", "#3B3F87"),
 }
+SKIES_NUBLADO = {   # con lluvia: cielo gris y sin sol (revisión del 21 dic: llovía con el sol brillando)
+    "dia": ("#8FA9BF", "#D3E0EA"),
+    "atardecer": ("#A98A9A", "#E3C9BE"),
+    "noche": ("#1B2350", "#3B3F87"),
+}
 GROUNDS = {
     "jardin": ("#7ED957", "#5CC93C"), "bosque": ("#5DBB63", "#3E9C4A"), "estanque": ("#7ED957", "#5CC93C"),
     "playa": ("#FFE0A3", "#F6CB7A"), "nieve": ("#FFFFFF", "#DDE9FF"), "girasoles": ("#9BD86A", "#7CC24F"),
@@ -107,8 +112,11 @@ def sol(time: str, w: int = BG_W) -> tuple[float, float]:
     return w - 308, 300
 
 
-def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
-    """Fondo de BG_H de alto y `w` de ancho (BG_W para Shorts verticales, más ancho para videos largos)."""
+def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: bool = False,
+                   ocupado: tuple[tuple[int, int, int, int], ...] = ()) -> str:
+    """Fondo de BG_H de alto y `w` de ancho (BG_W para Shorts verticales, más ancho para videos largos).
+    `nublado`: cielo gris y sin sol ni luna. `ocupado`: cajas (x0, y0, x1, y1) de los personajes y objetos del
+    cuento; el adorno del suelo (flores, hongos, calabazas) no se pone ahí ni encima de otro adorno."""
     rnd = random.Random(seed)
     place = place if place in PLACES else "jardin"
     time = time if time in TIMES else "dia"
@@ -117,6 +125,23 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
     top, bottom = SKIES[time]
     if place == "cueva":
         top, bottom = "#2A2147", "#4A3B78"
+    elif nublado:
+        top, bottom = SKIES_NUBLADO[time]
+    cajas = list(ocupado)
+    if place == "estanque":   # las flores no crecen dentro del agua
+        mitad = 420 * min(f, 1.6)
+        cajas.append((w / 2 - mitad, GROUND_Y + 220, w / 2 + mitad, GROUND_Y + 560))
+
+    def adorno(ancho: float, alto: float, x0: float, x1: float, y0: float, y1: float, s0: float, s1: float):
+        """Lugar libre (x, y, escala) para un adorno de ese tamaño, o None si no cabe."""
+        for _ in range(25):
+            x, y, s = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(s0, s1)
+            c = (x - ancho * s / 2, y - alto * s, x + ancho * s / 2, y)
+            if not any(c[0] < k[2] and k[0] < c[2] and c[1] < k[3] and k[1] < c[3] for k in cajas):
+                cajas.append(c)
+                return x, y, s
+        return None
+
     parts = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
              f'<stop offset="1" stop-color="{bottom}"/></linearGradient></defs>',
              f'<rect width="{w}" height="{BG_H}" fill="url(#sky)"/>']
@@ -127,13 +152,16 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
             for _ in range(n(60)):
                 sx, sy, r = rnd.uniform(0, w), rnd.uniform(0, GROUND_Y - 500), rnd.uniform(2, 6)
                 parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{r:.1f}" fill="#FFF7D6" opacity="{rnd.uniform(.5, 1):.2f}"/>')
-            parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
-                         f'<circle cx="{sun_x + 50:.0f}" cy="{sun_y - 30}" r="100" fill="{top}"/>')
+            if not nublado:
+                parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
+                             f'<circle cx="{sun_x + 50:.0f}" cy="{sun_y - 30}" r="100" fill="{top}"/>')
         else:
-            parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="130" fill="#FFE07A" opacity=".45"/>'
-                         f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="95" fill="#FFD23F" stroke="{INK}" stroke-width="8"/>')
+            if not nublado:
+                parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="130" fill="#FFE07A" opacity=".45"/>'
+                             f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="95" fill="#FFD23F" stroke="{INK}" stroke-width="8"/>')
             for _ in range(n(3)):
-                parts.append(_cloud(rnd.uniform(100, w - 88), rnd.uniform(220, 800), rnd.uniform(.9, 1.5)))
+                parts.append(_cloud(rnd.uniform(100, w - 88), rnd.uniform(220, 800), rnd.uniform(.9, 1.5),
+                                    "#B9C7D3" if nublado else "#FFFFFF"))
 
     g1, g2 = (_night_tint(c, time) for c in GROUNDS[place])
     # colinas del fondo
@@ -181,8 +209,9 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
     # detalles del suelo
     if place in ("jardin", "colina", "estanque"):
         for _ in range(n(7)):
-            parts.append(_flower(rnd.uniform(40, w - 40), rnd.uniform(GROUND_Y + 60, BG_H - 150), rnd.uniform(.7, 1.1),
-                                 rnd.choice(["#FF8FA3", "#FFD166", "#C77DFF", "#FFFFFF", "#4CC9F0"]), time))
+            lugar = adorno(80, 135, 40, w - 40, GROUND_Y + 60, BG_H - 150, .7, 1.1)
+            if lugar:
+                parts.append(_flower(*lugar, rnd.choice(["#FF8FA3", "#FFD166", "#C77DFF", "#FFFFFF", "#4CC9F0"]), time))
     if place == "girasoles":
         k = n(6)
         step = (w - 160) / max(k - 1, 1)
@@ -190,10 +219,14 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
             parts.append(_sunflower(80 + i * step + rnd.uniform(-30, 30), GROUND_Y + rnd.uniform(40, 120), rnd.uniform(.9, 1.2), time))
     if place == "bosque":
         for _ in range(n(4)):
-            parts.append(_mushroom(rnd.uniform(60, w - 60), rnd.uniform(GROUND_Y + 80, BG_H - 160), rnd.uniform(.7, 1.1), time))
+            lugar = adorno(170, 130, 60, w - 60, GROUND_Y + 80, BG_H - 160, .7, 1.1)
+            if lugar:
+                parts.append(_mushroom(*lugar, time))
     if place == "huerto":
         for _ in range(n(5)):
-            parts.append(_pumpkin(rnd.uniform(80, w - 80), rnd.uniform(GROUND_Y + 120, BG_H - 120), rnd.uniform(.8, 1.2), time))
+            lugar = adorno(160, 140, 80, w - 80, GROUND_Y + 120, BG_H - 120, .8, 1.2)
+            if lugar:
+                parts.append(_pumpkin(*lugar, time))
     if place == "nieve":
         for _ in range(n(6)):
             x = rnd.uniform(40, w - 40); y = rnd.uniform(GROUND_Y + 80, BG_H - 120)
@@ -202,27 +235,33 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W) -> str:
     if place not in ("playa", "nieve", "cueva"):
         for _ in range(n(18)):
             x, y = rnd.uniform(0, w), rnd.uniform(GROUND_Y + 30, BG_H - 60)
+            if place == "estanque" and abs(x - w / 2) < mitad + 30 and GROUND_Y + 210 < y < GROUND_Y + 470:
+                continue   # dentro del agua no hay pasto
             parts.append(f'<path d="M{x:.0f} {y:.0f} l8 -26 l8 26 l8 -20 l6 20" stroke="{_night_tint(g2, "dia")}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{BG_H}" viewBox="0 0 {w} {BG_H}">{"".join(parts)}</svg>'
 
 
 @lru_cache(maxsize=32)
-def background(place: str, time: str, seed: int) -> Image.Image:
+def background(place: str, time: str, seed: int, nublado: bool = False,
+               ocupado: tuple[tuple[int, int, int, int], ...] = ()) -> Image.Image:
     import cairosvg
 
-    png = cairosvg.svg2png(bytestring=background_svg(place, time, seed).encode())
+    png = cairosvg.svg2png(bytestring=background_svg(place, time, seed, BG_W, nublado, ocupado).encode())
     return Image.open(BytesIO(png)).convert("RGB")
 
 
 # ---------- objetos que pueden aparecer en la historia ----------
 
-def prop_svg_inline(name, x, y, s, time="dia"):
+CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa")   # objetos que aceptan color («manzana:verde»)
+
+
+def prop_svg_inline(name, x, y, s, time="dia", color=None):
     t = lambda c: _night_tint(c, time)  # noqa: E731
     if name == "semilla":
         return f'<ellipse cx="{x}" cy="{y - 30 * s}" rx="{24 * s}" ry="{32 * s}" fill="{t("#C68B59")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 6 * s} {y - 48 * s} q6 -8 12 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'
     if name == "manzana":
-        return (f'<circle cx="{x}" cy="{y - 55 * s}" r="{55 * s}" fill="{t("#FF5A5F")}" stroke="{INK}" stroke-width="8"/>'
+        return (f'<circle cx="{x}" cy="{y - 55 * s}" r="{55 * s}" fill="{t(color or "#FF5A5F")}" stroke="{INK}" stroke-width="8"/>'
                 f'<path d="M{x} {y - 108 * s} q4 -24 16 -30" stroke="{INK}" stroke-width="8" fill="none"/>'
                 f'<path d="M{x + 6 * s} {y - 118 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="#7ED957" stroke="{INK}" stroke-width="6"/>'
                 f'<circle cx="{x - 22 * s}" cy="{y - 74 * s}" r="{12 * s}" fill="#fff" opacity=".5"/>')
@@ -231,7 +270,7 @@ def prop_svg_inline(name, x, y, s, time="dia"):
                 f'<path d="M{x - 60 * s} {y - 60 * s} Q{x} {y - 10 * s} {x + 60 * s} {y - 60 * s}" stroke="{t("#FFD166")}" stroke-width="{18 * s}" fill="none"/>'
                 f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="none" stroke="{INK}" stroke-width="8"/>')
     if name == "regalo":
-        return (f'<rect x="{x - 60 * s}" y="{y - 110 * s}" width="{120 * s}" height="{110 * s}" rx="10" fill="{t("#C77DFF")}" stroke="{INK}" stroke-width="8"/>'
+        return (f'<rect x="{x - 60 * s}" y="{y - 110 * s}" width="{120 * s}" height="{110 * s}" rx="10" fill="{t(color or "#C77DFF")}" stroke="{INK}" stroke-width="8"/>'
                 f'<rect x="{x - 12 * s}" y="{y - 110 * s}" width="{24 * s}" height="{110 * s}" fill="{t("#FFD166")}" stroke="{INK}" stroke-width="6"/>'
                 f'<path d="M{x} {y - 112 * s} q-50 -50 -40 -10 q10 14 40 10 q30 4 40 -10 q10 -40 -40 10Z" fill="{t("#FFD166")}" stroke="{INK}" stroke-width="6"/>')
     if name == "estrella":
@@ -239,13 +278,13 @@ def prop_svg_inline(name, x, y, s, time="dia"):
                        f"{y - 70 * s - math.sin(math.pi / 2 + i * math.pi / 5) * (60 if i % 2 == 0 else 26) * s:.1f}" for i in range(10))
         return f'<polygon points="{pts}" fill="#FFD23F" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
     if name == "flor":
-        return _flower(x, y, s * 1.6, "#FF8FA3", time)
+        return _flower(x, y, s * 1.6, color or "#FF8FA3", time)
     if name == "hongo":
         return _mushroom(x, y, s * 1.2, time)
     if name == "hoja":
-        return f'<path d="M{x - 60 * s} {y - 20 * s} Q{x - 10 * s} {y - 120 * s} {x + 70 * s} {y - 80 * s} Q{x + 20 * s} {y + 10 * s} {x - 60 * s} {y - 20 * s}Z" fill="{t("#FF9F43")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 50 * s} {y - 25 * s} L{x + 60 * s} {y - 78 * s}" stroke="{INK}" stroke-width="5"/>'
+        return f'<path d="M{x - 60 * s} {y - 20 * s} Q{x - 10 * s} {y - 120 * s} {x + 70 * s} {y - 80 * s} Q{x + 20 * s} {y + 10 * s} {x - 60 * s} {y - 20 * s}Z" fill="{t(color or "#FF9F43")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 50 * s} {y - 25 * s} L{x + 60 * s} {y - 78 * s}" stroke="{INK}" stroke-width="5"/>'
     if name == "cometa":
-        return (f'<path d="M{x} {y - 260 * s} L{x + 70 * s} {y - 170 * s} L{x} {y - 60 * s} L{x - 70 * s} {y - 170 * s}Z" fill="{t("#FF6B6B")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+        return (f'<path d="M{x} {y - 260 * s} L{x + 70 * s} {y - 170 * s} L{x} {y - 60 * s} L{x - 70 * s} {y - 170 * s}Z" fill="{t(color or "#FF6B6B")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
                 f'<path d="M{x} {y - 260 * s} L{x} {y - 60 * s} M{x - 70 * s} {y - 170 * s} L{x + 70 * s} {y - 170 * s}" stroke="{INK}" stroke-width="5"/>'
                 f'<path d="M{x} {y - 60 * s} q-30 40 0 80 q30 40 0 80" stroke="{INK}" stroke-width="5" fill="none"/>')
     if name == "piedra":

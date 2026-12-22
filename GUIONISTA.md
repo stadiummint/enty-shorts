@@ -81,12 +81,12 @@ Meta del canal: crecer rápido en Shorts. En Shorts gana el video que se ve comp
 Valores permitidos:
 - `lugar`: jardin, bosque, estanque, playa, nieve, girasoles, cueva, huerto, colina
 - `hora`: dia, atardecer, noche
-- `clima`: despejado, lluvia, nieve, hojas, luciernagas, burbujas
+- `clima`: despejado, lluvia, nieve, hojas, luciernagas, burbujas. Con `lluvia` el cielo sale gris y sin sol; si la voz dice que llueve con sol o hay arcoíris, agrega `"sol": true` al `escenario`.
 - `expresion`: feliz, triste, sorpresa, risa
 - `accion`: quieto, saltar, caminar, volar, temblar, bailar, saludar
 - `mirar`: derecha, izquierda
 - `tamano`: pequeno, normal, grande
-- `objetos.lugar`: `suelo` (en el piso) o `aire` (flota arriba: lo que está en un árbol, en el cielo o volando; `cielo` es lo mismo que `aire`). Si el cuento dice que algo está arriba, va `aire`.
+- `objetos.lugar`: `suelo` (en el piso) o `aire` (flota arriba: lo que está en un árbol, en el cielo o volando; `cielo` es lo mismo que `aire`). Si el cuento dice que algo está arriba, va `aire`. Los del suelo se dibujan delante de los personajes y se corren solos al hueco libre; si uno esconde a otro, el control marca `OBJETO_TAPADO`.
 - `objetos.nombre`: semilla, manzana, pelota, regalo, estrella, flor, hongo, hoja, cometa, piedra, fresa, concha, libro, farol, corazon
 - `x` va de 0.15 (izquierda) a 0.85 (derecha). Separa a los personajes al menos 0.25 entre sí; Enty y Tito, que van en el suelo, al menos 0.44 (si quedan más cerca el video los reparte solo a 0.28 y 0.72). Revisa con `python -m enty.calidad cuentos/NNN-*.json`: debe salir en 0.
 - Máximo 3 personajes por escena, salvo en la escena final, que puede tener hasta 5.

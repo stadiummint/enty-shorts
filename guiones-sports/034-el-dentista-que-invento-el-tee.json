@@ -30,7 +30,7 @@
       "dibujo": {
         "lugar": "golf",
         "accion": "presentar",
-        "objeto": "pelota_golf"
+        "objeto": "tee"
       }
     },
     {
@@ -41,9 +41,8 @@
       },
       "sonido": "whoosh",
       "dibujo": {
-        "lugar": "golf",
-        "accion": "senalar",
-        "objeto": "pelota_golf"
+        "lugar": "objeto",
+        "objeto": "monton_arena"
       }
     },
     {
@@ -56,8 +55,8 @@
       },
       "sonido": "golpe",
       "dibujo": {
-        "lugar": "bandera",
-        "pais": "USA"
+        "lugar": "objeto",
+        "objeto": "tee"
       }
     },
     {
@@ -74,7 +73,8 @@
         "cifra": {
           "valor": "1899",
           "etiqueta": "AÑO"
-        }
+        },
+        "objeto": "tee"
       }
     },
     {
