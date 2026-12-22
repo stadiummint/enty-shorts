@@ -1622,7 +1622,8 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         its += [{}] * (2 - len(its))
         nums = [_num(it.get("valor", d)) for it, d in zip(its, (5, 3, 1))]
         tres = len(its) == 3
-        personas = not tres and all(n == int(n) and 0 < n <= 12 for n in nums)
+        # una medida (6 y 12 pies) no son 6 y 12 personas: con unidad van columnas
+        personas = not tres and not v.get("unidad") and all(n == int(n) and 0 < n <= 12 for n in nums)
         mx = max(*nums, 1)
         # Quién festeja lo dice el guion ("gana": "mayor" o "menor"): no siempre gana el número más grande
         # (en un récord de tiempo gana el menor, y a veces solo se comparan dos cantidades). Sin eso, nadie.

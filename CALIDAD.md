@@ -178,6 +178,7 @@ python -m salud.programa --tabla         # la programación del día
 | Básquet y voleibol sin canasta ni red de lado a lado | cola, 037, 043, 048 | `tablero()` y `red_voleibol()` |
 | Canadá sin hoja de arce y México sin escudo (parecían Perú e Italia) | cola, 032 y 065 | `bandera()` los dibuja en sencillo |
 | La T de la alberca, el tee y el arco de París nunca se dibujaban | cola, 028, 034 y 035 | `vista: "fondo"`, objetos `tee` y `monton_arena`, `arco: true` |
+| Una medida salía como gente (6 y 12 pies eran 6 y 12 personas, encimadas al llegar) | cola, Short 074 y largo 012 (22 dic, antes de producirse) | en 3D, una `comparacion` con `unidad` siempre lleva columnas; lo detectó `CUERPOS_SE_ATRAVIESAN` |
 
 ## Lo que sigue (para llegar a calidad de película)
 
