@@ -1,0 +1,226 @@
+{
+  "slug": "el-picnic-se-muda",
+  "theme": "cambiar de plan",
+  "setting": "la cueva",
+  "moral_es": "cuando un plan cambia, puede salir otro igual de bonito",
+  "title_es": "¡La lluvia mojó el picnic de Enty! 🧺",
+  "title_en": "Rain Soaked Enty's Picnic! 🧺",
+  "description_es": "¿A tu peque le cuesta cuando cambian los planes? La lluvia moja el picnic y los amigos lo mudan de lugar. Un cuento sobre ser flexible.",
+  "description_en": "Is it hard for your child when plans change? Rain soaks the picnic, so the friends move it somewhere new. A story about being flexible.",
+  "scenes": [
+    {
+      "narration_es": "¡Plic, plic, plic! ¡La lluvia está mojando el picnic de Enty!",
+      "narration_en": "Plip, plip, plip! The rain is soaking Enty's picnic!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Ya se arruinó todo! —dijo Enty, con su hojita caída.",
+      "narration_en": "\"Everything is ruined!\" said Enty, with a droopy little leaf.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—El picnic no se arruinó. ¡Solo se muda de casa! —dijo Tito.",
+      "narration_en": "\"The picnic isn't ruined. It's just moving house!\" said Tito.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Zum! Kiki llevó las fresas a la cueva. ¡Ahí no llueve!",
+      "narration_en": "Zip! Kiki carried the strawberries to the cave. No rain in there!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Lumi prendió su pancita. ¡Qué bonito! ¡Un picnic con lucecitas!",
+      "narration_en": "Lumi lit up her tummy. How pretty! A picnic with twinkly lights!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Y cuando salió el sol, Enty preguntó: —¿Mañana también en la cueva?",
+      "narration_en": "And when the sun came out, Enty asked: \"Can we do the cave again tomorrow?\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    }
+  ]
+}

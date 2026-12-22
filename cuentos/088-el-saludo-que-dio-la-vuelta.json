@@ -1,0 +1,199 @@
+{
+  "slug": "el-saludo-que-dio-la-vuelta",
+  "theme": "saludar",
+  "setting": "la playa",
+  "moral_es": "un saludo bonito puede cambiarle el día a alguien",
+  "title_es": "¡El saludo de Nubi dio la vuelta! 👋",
+  "title_en": "Nubi's Hello Went All Around! 👋",
+  "description_es": "¿Cómo animar a tu peque a saludar? El buenos días de Nubi pasa de amigo en amigo hasta regresar. Un cuento alegre sobre la amabilidad.",
+  "description_en": "How do you encourage your child to say hello? Nubi's good morning hops from friend to friend and comes right back. A cheerful story about kindness.",
+  "scenes": [
+    {
+      "narration_es": "—¡Buenos días! —cantó Nubi. Y el saludo salió volando: ¡fiuuu!",
+      "narration_en": "\"Good morning!\" sang Nubi. And her hello went flying: wheee!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Pero Kiki despertó de malas y no quería hablar con nadie.",
+      "narration_en": "But Kiki woke up grumpy and didn't want to talk to anyone.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—No tienes que hablar. Solo vine a darte una sonrisa —dijo Nubi.",
+      "narration_en": "\"You don't have to talk. I just came to give you a smile,\" said Nubi.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "A Kiki se le escapó otra sonrisa. ¡Y voló a saludar a Enty!",
+      "narration_en": "A smile slipped out of Kiki too. And she flew off to greet Enty!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Enty saludó a Tito. Y Tito, despacito, saludó… ¡a una concha!",
+      "narration_en": "Enty greeted Tito. And Tito, very slowly, greeted... a seashell!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¡Fiuuu! El saludo dio la vuelta: —¡Buenos días, Nubi! —dijeron todos.",
+      "narration_en": "Wheee! The hello came all the way around: \"Good morning, Nubi!\" said everyone.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

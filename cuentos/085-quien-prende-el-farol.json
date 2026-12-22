@@ -1,0 +1,218 @@
+{
+  "slug": "quien-prende-el-farol",
+  "theme": "ayudar sin presumir",
+  "setting": "la colina de noche",
+  "moral_es": "ayudar en secreto también se siente bonito",
+  "title_es": "¿Quién prende el farol, Enty? 🏮",
+  "title_en": "Who Lights the Lantern, Enty? 🏮",
+  "description_es": "¿Se puede ayudar sin que nadie se entere? Enty investiga quién prende el farol del camino cada noche. Un cuento con misterio suave sobre la bondad.",
+  "description_en": "Can you help without anyone knowing? Enty investigates who lights the lantern every night. A cozy little mystery about kindness.",
+  "scenes": [
+    {
+      "narration_es": "¡Tin! Una luz aparece en el camino. ¿Quién la puso ahí?",
+      "narration_en": "Ding! A light appears on the path. Who put it there?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Cada noche hay un farol prendido, y nadie sabe quién lo prende.",
+      "narration_en": "Every night the lantern is glowing, and nobody knows who lights it.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¿Fuiste tú, Tito? —No. —¿Fuiste tú, Nubi? —¡Yo tampoco!",
+      "narration_en": "\"Was it you, Tito?\" \"No.\" \"Was it you, Nubi?\" \"Not me!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Entonces Enty se quedó junto a una piedra y esperó calladito.",
+      "narration_en": "So Enty sat beside a rock and waited without a sound.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Era Lumi! —Shhh —dijo ella—. Ayudar en secreto me da cosquillas.",
+      "narration_en": "It was Lumi! \"Shhh,\" she said. \"Helping in secret gives me tickles.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "A la otra noche, Lumi encontró una flor. ¿Quién la puso ahí?",
+      "narration_en": "The next night, Lumi found a flower. Who put it there?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.54,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

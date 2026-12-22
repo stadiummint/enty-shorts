@@ -1,0 +1,213 @@
+{
+  "slug": "las-manos-pegajosas-de-enty",
+  "theme": "lavarse las manos",
+  "setting": "el huerto",
+  "moral_es": "lavarse las manos deja todo listo para jugar",
+  "title_es": "¡A Enty se le pega todo! 🍓",
+  "title_en": "Everything Sticks to Enty! 🍓",
+  "description_es": "¿Cómo lograr que lavarse las manos sea divertido? Enty comió fresas y ahora todo se le pega. Un cuento con risas y burbujas sobre la higiene.",
+  "description_en": "How do you make hand washing fun? Enty ate strawberries and now everything sticks to him. A giggly, bubbly story about clean hands.",
+  "scenes": [
+    {
+      "narration_es": "¡Chuic! ¡Chuic! Enty comió fresas, ¡y ahora todo se le pega!",
+      "narration_en": "Squish! Squish! Enty ate strawberries, and now everything sticks to him!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Agarró una hoja: ¡chuic! Agarró una flor: ¡chuic! ¡No se sueltan!",
+      "narration_en": "He grabbed a leaf: squish! He grabbed a flower: squish! They won't let go!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¡Hola, Enty! —dijo Kiki, y chocaron las manos. ¡Chuic! ¡Pegados!",
+      "narration_en": "\"Hi, Enty!\" said Kiki, and they high-fived. Squish! Stuck together!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.62,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Eso se arregla con agüita y jabón —dijo Nubi, y llovió tantito.",
+      "narration_en": "\"Water and soap will fix that,\" said Nubi, and she rained a little.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Frota, frota, frota. ¡Cuántas burbujas! ¡Plop! ¡Manitas limpias!",
+      "narration_en": "Rub, rub, rub. So many bubbles! Pop! Clean little hands!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "burbujas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Ahora sí, más fresas! —dijo Enty. ¿Y después? ¡A lavarse otra vez!",
+      "narration_en": "\"Now, more strawberries!\" said Enty. And after that? Time to wash again!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.52,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    }
+  ]
+}

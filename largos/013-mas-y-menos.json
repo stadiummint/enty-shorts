@@ -1,0 +1,1670 @@
+{
+  "slug": "mas-y-menos",
+  "tema": "más y menos (sumas con dibujos)",
+  "title_es": "Aprende a sumar y restar con Enty 🍎 | Más y menos con dibujos | Video educativo para niños",
+  "miniatura": "¡Aprende a sumar!",
+  "description_es": "Aprende qué es más y qué es menos con Enty: primeras sumas y restas hasta el 5, con frutas, animales y los deditos de la mano. Incluye un cuento en el huerto, juego de movimiento, repaso y adivinanzas. Ideal para niños de 3 a 6 años.",
+  "tags": [
+    "sumas para niños",
+    "aprender a sumar",
+    "más y menos",
+    "restas para niños",
+    "matemáticas preescolar",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#SumasParaNiños",
+    "#AprendeConEnty",
+    "#VideosEducativos"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a jugar a poner más y a quitar. ¡Vamos a sumar con dibujos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Más y menos!",
+        "items": [
+          "manzana",
+          "manzana",
+          "manzana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Saca tus deditos, porque hoy son tus ayudantes. Muévelos: ¡hola, deditos! ¿Están listos?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Hola, deditos!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Primero, calentamos. Cuenta conmigo hasta cinco: uno, dos, tres, cuatro, ¡cinco! ¡Muy bien!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "La primera palabra de hoy es más. Más quiere decir que llegan otros. Dilo conmigo: ¡más!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Más",
+        "color": "verde",
+        "item": "globo:verde",
+        "sub": "¡Llegan otros!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Más",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Mira. Aquí hay una manzana. Una manzanita, solita.",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Pop! Llegó una manzana más. Ahora hay dos manzanas. Una más una, ¡son dos!",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "¡Pop! Llegó otra más. Cuenta: una, dos, tres. Dos más una, ¡son tres manzanas!",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "¿Te fijaste? Cada vez que llega una más, tenemos un número más grande. ¡Qué divertido!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Una más!",
+        "items": [
+          "manzana",
+          "manzana",
+          "manzana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Cuando empieza a llover, cae una gotita, y otra más, y otra más. ¡Plic, plic, plic! ¡Cuántas gotitas!",
+      "visual": {
+        "tipo": "contar",
+        "item": "gota",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 1
+    },
+    {
+      "texto": "Hazlo con tus deditos. Levanta un dedito. Ahora levanta uno más. ¿Cuántos hay? ¡Dos deditos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Con tus deditos",
+        "items": [
+          "corazon:rojo",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Levanta uno más. ¿Cuántos hay ahora? Uno, dos, tres. ¡Tres deditos! ¡Lo hiciste muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Uno más!",
+        "items": [
+          "corazon:rojo",
+          "corazon:rojo",
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Juntar cosas y contarlas todas se llama sumar. Dilo conmigo: ¡su-mar! ¡Ya estás sumando!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Sumar!",
+        "items": [
+          "estrella:amarillo",
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Sumamos juntos",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "En el estanque nadaban dos patitos. Cuéntalos: uno, dos. ¡Cuac, cuac!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pato",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Llegaron dos patitos más. Vamos a contarlos todos: uno, dos, tres, cuatro.",
+      "visual": {
+        "tipo": "contar",
+        "item": "pato",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "¡Cuatro patitos! Dos más dos son cuatro. Dilo conmigo: ¡dos más dos son cuatro!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "4",
+        "color": "azul",
+        "item": "pato",
+        "sub": "2 más 2"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "En la rama había tres mariposas. Una, dos, tres. ¡Qué bonitas alas!",
+      "visual": {
+        "tipo": "contar",
+        "item": "mariposa",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Y llegó una mariposa más. ¿Cuántas son ahora? Cuenta conmigo: una, dos, tres, cuatro.",
+      "visual": {
+        "tipo": "contar",
+        "item": "mariposa",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "¡Cuatro mariposas! Tres más una son cuatro. ¡Muy bien contado!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "4",
+        "color": "morado",
+        "item": "mariposa",
+        "sub": "3 más 1"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "En el cielo brillaba una estrella, solita. ¡Hola, estrellita!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Se prendieron cuatro más. Cuenta conmigo: una, dos, tres, cuatro, cinco. ¡Qué cielo tan brillante!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 1
+    },
+    {
+      "texto": "¡Cinco estrellas! Una más cuatro son cinco. ¡Muy bien sumado!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "5",
+        "color": "amarillo",
+        "item": "estrella:amarillo",
+        "sub": "1 más 4"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Tengo tres fresas en mi plato. Una, dos, tres. ¡Mmm, qué rico huelen!",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Kiki me regaló dos fresas más. ¡Gracias, Kiki! Contemos todas: una, dos, tres, cuatro, cinco.",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "¡Cinco fresas! Tres más dos son cinco. ¡Los mismos deditos que tiene tu mano!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "5",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "3 más 2"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Mira tu mano. Tiene cinco deditos. Salúdame con ella. ¡Hola, cinco!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Cinco deditos!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Un secreto: dos más tres son cinco, y tres más dos también son cinco. ¡El orden no importa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡También son 5!",
+        "items": [
+          "flor:rojo",
+          "flor:rojo",
+          "flor:amarillo",
+          "flor:amarillo",
+          "flor:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Un truco de Enty: para sumar, junta todo, señala cada cosa con tu dedito y cuenta sin prisa.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "El truco",
+        "items": [
+          "estrella:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "La segunda palabra es menos. Menos quiere decir que algunos se van. Dilo conmigo: ¡menos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Menos",
+        "color": "naranja",
+        "item": "hoja",
+        "sub": "¡Algunos se van!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Menos",
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Aquí hay tres globos. Cuéntalos: uno, dos, tres. ¡Míralos cómo flotan!",
+      "visual": {
+        "tipo": "contar",
+        "item": "globo:azul",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Fiuuu! Un globo se fue volando. ¿Cuántos quedan? Uno, dos. ¡Quedan dos globos!",
+      "visual": {
+        "tipo": "contar",
+        "item": "globo:azul",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Fiuuu! Se fue otro globo. ¿Cuántos quedan? ¡Queda uno, solito!",
+      "visual": {
+        "tipo": "contar",
+        "item": "globo:azul",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Adiós, globitos. Cada vez que se va uno, tenemos un número más chiquito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Uno menos!",
+        "items": [
+          "globo:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      }
+    },
+    {
+      "texto": "Con tus deditos. Levanta tres. Ahora esconde uno. ¿Cuántos se ven? ¡Dos deditos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Esconde uno",
+        "items": [
+          "corazon:azul",
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Esconde otro más. ¿Cuántos quedan? ¡Uno! Y si escondes ese también… ¡no queda ninguno!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cuántos quedan?",
+        "items": [
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Cuando no queda ninguno, decimos cero. Dilo conmigo: ¡ce-ro! Es redondito, como una dona.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "0",
+        "color": "gris",
+        "item": "ovalo:gris",
+        "sub": "¡Ninguno!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Quitar cosas y ver cuántas quedan se llama restar. Dilo conmigo: ¡res-tar! ¡Ya sabes restar!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Restar!",
+        "items": [
+          "estrella:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Restamos juntos",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Había cinco zanahorias en la canasta. Cuenta conmigo: una, dos, tres, cuatro, cinco.",
+      "visual": {
+        "tipo": "contar",
+        "item": "zanahoria",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "El conejito se comió dos. ¡Crunch, crunch! ¿Cuántas quedaron? Una, dos, tres.",
+      "visual": {
+        "tipo": "contar",
+        "item": "zanahoria",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Quedaron tres! Cinco menos dos son tres. ¡Buen provecho, conejito!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "3",
+        "color": "naranja",
+        "item": "conejo",
+        "sub": "5 menos 2"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "En la hoja había cuatro caracoles tomando el sol. Uno, dos, tres, cuatro.",
+      "visual": {
+        "tipo": "contar",
+        "item": "caracol",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Uno se fue a dormir a su casita. ¿Cuántos quedan? Uno, dos, tres.",
+      "visual": {
+        "tipo": "contar",
+        "item": "caracol",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Quedan tres caracoles! Cuatro menos uno son tres. ¡Shhh, uno está dormido!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "3",
+        "color": "verde",
+        "item": "caracol",
+        "sub": "4 menos 1"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Había cinco pececitos jugando en el agua. Cuéntalos: uno, dos, tres, cuatro, cinco.",
+      "visual": {
+        "tipo": "contar",
+        "item": "pez:naranja",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Uno se escondió detrás de una piedra. ¿Cuántos ves? Uno, dos, tres, cuatro.",
+      "visual": {
+        "tipo": "contar",
+        "item": "pez:naranja",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Cuatro peces! Cinco menos uno son cuatro. ¡Te encontré, pececito!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "4",
+        "color": "naranja",
+        "item": "pez:naranja",
+        "sub": "5 menos 1"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Otro truco: para restar, tapa con tu mano los que se van y cuenta los que quedan.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Tapa y cuenta",
+        "items": [
+          "estrella:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Y en la mesa había dos plátanos. Uno, dos. Los compartí con Tito y nos comimos los dos.",
+      "visual": {
+        "tipo": "contar",
+        "item": "platano",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Cuántos quedaron? ¡Cero plátanos! Dos menos dos es cero. ¡Pero qué pancita tan feliz!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "0",
+        "color": "amarillo",
+        "item": "corazon:amarillo",
+        "sub": "2 menos 2"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "También podemos mirar dos montoncitos y decir dónde hay más y dónde hay menos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Dónde hay más?",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "¿Dónde hay más?"
+    },
+    {
+      "texto": "Mira bien. Cuatro uvas y un pastel. ¿De qué hay más? ¡De uvas! ¿De qué hay menos? ¡De pastel!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "uva",
+          "uva",
+          "uva",
+          "uva",
+          "pastel"
+        ],
+        "texto": "Uvas y pastel"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora, dos gatos y tres perros. Cuenta despacito. ¿De cuáles hay más?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gato",
+          "gato",
+          "perro",
+          "perro",
+          "perro"
+        ],
+        "texto": "Gatos y perros"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Hay más perros! Tres es más que dos. ¡Guau, guau, guau! ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "3",
+        "color": "cafe",
+        "item": "perro",
+        "sub": "¡Hay más perros!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Una más. Tres peces azules y tres peces rojos. ¿De cuáles hay más?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pez:azul",
+          "pez:azul",
+          "pez:azul",
+          "pez:rojo",
+          "pez:rojo",
+          "pez:rojo"
+        ],
+        "texto": "¿Azules o rojos?"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡De ninguno! Hay tres y tres. Cuando hay la misma cantidad, decimos que hay igual. ¡I-gual!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Igual!",
+        "items": [
+          "pez:azul",
+          "pez:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Y cuando compartes y a todos les toca igual, ¡todos sonríen! Dos fresas para ti, dos fresas para mí.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "fresa",
+          "fresa",
+          "fresa",
+          "fresa"
+        ],
+        "texto": "Dos y dos"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: El pan de manzana. Enty quería hacer un pan para sus amigos.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.3,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "manzana",
+            "x": 0.6
+          }
+        ],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: el pan de manzana",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—Necesito cinco manzanas —dijo Enty—, y solo tengo dos. ¡Me faltan algunas!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "triste",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "manzana",
+            "x": 0.55
+          },
+          {
+            "item": "manzana",
+            "x": 0.7
+          }
+        ],
+        "habla": "enty"
+      },
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Llegó Kiki, ¡zum! —¡Yo te doy dos más! Enty contó: una, dos, tres, cuatro.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.85,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "manzana",
+            "x": 0.35
+          },
+          {
+            "item": "manzana",
+            "x": 0.47
+          },
+          {
+            "item": "manzana",
+            "x": 0.59
+          },
+          {
+            "item": "manzana",
+            "x": 0.71
+          }
+        ],
+        "habla": "kiki"
+      },
+      "sonido": "zum",
+      "pausa": 1,
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Llegó Tito, despacito. —Y yo te doy una más. ¡Cuatro más una, cinco! ¡Ya estaban completas!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "manzana",
+            "x": 0.3
+          },
+          {
+            "item": "manzana",
+            "x": 0.4
+          },
+          {
+            "item": "manzana",
+            "x": 0.5
+          },
+          {
+            "item": "manzana",
+            "x": 0.6
+          },
+          {
+            "item": "manzana",
+            "x": 0.7
+          }
+        ],
+        "habla": "tito"
+      },
+      "sonido": "pop",
+      "pausa": 1,
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Pero Nubi tenía hambre, y su pancita hizo: ¡grrr! Entonces Enty le regaló una manzana.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "manzana",
+            "x": 0.5
+          }
+        ],
+        "habla": "enty"
+      },
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Cinco menos una… —¡Me quedan cuatro! —contó Enty—. ¿Y si hago un pan un poquito más chico?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.85,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "manzana",
+            "x": 0.35
+          },
+          {
+            "item": "manzana",
+            "x": 0.47
+          },
+          {
+            "item": "manzana",
+            "x": 0.59
+          },
+          {
+            "item": "manzana",
+            "x": 0.71
+          }
+        ],
+        "habla": "enty"
+      },
+      "pausa": 1,
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Hicieron un pan chiquito, calientito y delicioso. ¡Alcanzó un pedacito para cada uno! Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "brillo",
+      "pausa": 1,
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¿Viste? En el cuento pusimos más manzanas, y luego quitamos una. ¡Sumamos y restamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Sumar y restar!",
+        "items": [
+          "manzana",
+          "pastel"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Hora de moverse! Ponte de pie. Vamos a sumar y a restar con todo el cuerpo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 1
+    },
+    {
+      "texto": "Da dos saltos: uno, dos. Ahora da uno más: ¡tres! ¡Diste tres saltos en total!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "2 más 1",
+        "items": [
+          "rana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Aplaude tres veces: clap, clap, clap. Ahora dos más: clap, clap. ¡Cinco aplausos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "3 más 2",
+        "items": [
+          "estrella:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Levanta tus dos manos. Ahora baja una. ¿Cuántas quedan arriba? ¡Una! Dos menos una es una.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "2 menos 1",
+        "items": [
+          "corazon:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Si digo más, te estiras muy alto. Si digo menos, te haces chiquito. ¡Más! ¡Menos! ¡Más! ¡Menos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Más! ¡Menos!",
+        "items": [
+          "globo:verde",
+          "hoja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Ahora respira. Una respiración… y una más. Son dos respiraciones, bien tranquilas. Muy bien.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira",
+        "items": [
+          "hoja",
+          "flor"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Vamos a repasar. Más es cuando llegan otros. Menos es cuando algunos se van.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Más y menos",
+        "items": [
+          "globo:verde",
+          "globo:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso"
+    },
+    {
+      "texto": "Uno más uno… ¿cuántos son? ¡Dos! Una abeja más otra abeja. ¡Bzzz!",
+      "visual": {
+        "tipo": "contar",
+        "item": "abeja",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Dos más uno… ¿cuántos son? ¡Tres! Tres flores para regalarle a quien tú más quieras.",
+      "visual": {
+        "tipo": "contar",
+        "item": "flor",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Dos más dos… ¿cuántos son? ¡Cuatro! Uno, dos, tres, cuatro libros para leer.",
+      "visual": {
+        "tipo": "contar",
+        "item": "libro",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Tres menos uno… ¿cuántos quedan? ¡Dos! ¡Qué rápido piensas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "2",
+        "color": "verde",
+        "item": "globo:verde",
+        "sub": "3 menos 1"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Y cuando no queda ninguno, ¿cómo se llama? ¡Cero! Redondito, redondito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Cero!",
+        "items": [
+          "ovalo:gris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Hora de las adivinanzas! Escucha, usa tus deditos y piensa antes de contestar.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivinanzas!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Un osito tiene dos pelotas. Su mamá le da una más. ¿Cuántas pelotas tiene?",
+      "visual": {
+        "tipo": "contar",
+        "item": "pelota",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Tres pelotas! Dos más una son tres. ¡Muy bien, a jugar!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pelota",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop"
+    },
+    {
+      "texto": "Hay cuatro pollitos en el patio. Uno se va con su mamá. ¿Cuántos quedan?",
+      "visual": {
+        "tipo": "contar",
+        "item": "pollito",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Quedan tres pollitos! Cuatro menos uno son tres. ¡Pío, pío, pío!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pollito",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Hay tres ranas en el charco. Una da un salto, ¡boing!, y se va. ¿Cuántas quedan?",
+      "visual": {
+        "tipo": "contar",
+        "item": "rana",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Quedan dos ranas! Tres menos una son dos. ¡Croac, croac!",
+      "visual": {
+        "tipo": "contar",
+        "item": "rana",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Tengo dos lápices y Lumi me presta tres más. ¿Cuántos lápices tengo?",
+      "visual": {
+        "tipo": "contar",
+        "item": "lapiz",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Cinco lápices! Cuéntalos: uno, dos, tres, cuatro, cinco. ¡Gracias, Lumi!",
+      "visual": {
+        "tipo": "contar",
+        "item": "lapiz",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Última. Había un pastel, un regalo y un globo. El globo se fue volando. ¿Quién ya no está?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "pastel",
+          "regalo",
+          "globo:rojo"
+        ],
+        "respuesta": "globo:rojo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡El globo! Tres menos uno: quedan dos cosas. ¡Ganaste todas las adivinanzas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "2",
+        "color": "rosa",
+        "item": "regalo",
+        "sub": "¡Quedan dos!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Un juego para tu casa: pon tres cucharas en la mesa. Pon una más. ¿Cuántas hay? ¡Cuéntalas con tu familia!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Juega en casa",
+        "items": [
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Qué bien jugaste con los números! Hoy aprendimos más, menos, igual y cero.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Hoy, cuando comas, cuenta tus bocaditos. ¡Uno más, uno más, y uno más! ¿Cuántos fueron?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "¡Adiós, amiguitos! Les mando un abrazo, más otro abrazo. ¡Son dos abrazos! ¡Nos vemos pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "corazon:rojo",
+            "x": 0.42,
+            "lugar": "aire"
+          },
+          {
+            "item": "corazon:rosa",
+            "x": 0.6,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "sonido": "campanita"
+    }
+  ]
+}

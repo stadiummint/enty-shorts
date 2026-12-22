@@ -1,0 +1,235 @@
+{
+  "slug": "la-piedra-que-parecia-tortuga",
+  "theme": "cada quien ve distinto",
+  "setting": "la colina",
+  "moral_es": "dos amigos pueden ver lo mismo de forma distinta",
+  "title_es": "¿Tortuga o sombrero, Tito? 🐢",
+  "title_en": "Turtle or Hat, Tito? 🐢",
+  "description_es": "¿Y si los dos tienen razón? Los amigos encuentran una piedra y cada uno ve algo diferente. Un cuento sobre respetar otros puntos de vista.",
+  "description_en": "What if both of them are right? The friends find a rock and each one sees something different. A story about respecting other points of view.",
+  "scenes": [
+    {
+      "narration_es": "¡Miren, miren! ¡Enty encontró una tortuga dormida en la colina!",
+      "narration_en": "Look, look! Enty found a turtle sleeping on the hill!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Esa no es una tortuga! ¡Es un sombrero! —dijo Kiki.",
+      "narration_en": "\"That's not a turtle! That's a hat!\" said Kiki.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.52,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Es un pan! —dijo Nubi. —¡Sombrero! —¡Tortuga! ¡Qué lío!",
+      "narration_en": "\"It's a loaf of bread!\" said Nubi. \"Hat!\" \"Turtle!\" What a mess!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.6,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Tito la miró despacito: por un lado, por el otro y por arriba.",
+      "narration_en": "Tito looked at it slowly: from one side, from the other, and from above.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.72,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Desde aquí es tortuga, desde allá es sombrero. ¡Todos tienen razón!",
+      "narration_en": "\"From here it's a turtle, from there it's a hat. You're all right!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Oigan —susurró Nubi—, ¡creo que la piedra me guiñó un ojo!",
+      "narration_en": "\"Um, friends,\" whispered Nubi, \"I think the rock just winked at me!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "nubi"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "slug": "que-quieres-sonar-hoy",
+  "theme": "escoger un sueño bonito",
+  "setting": "el jardín de noche",
+  "moral_es": "pensar en algo bonito ayuda a dormir tranquilo",
+  "title_es": "¿Qué quieres soñar hoy, Kiki? 🌙",
+  "title_en": "What Will You Dream Tonight, Kiki? 🌙",
+  "description_es": "¿Buscas un cuento cortito para antes de dormir? Los amigos escogen un sueño bonito y se van quedando calladitos. Ideal para relajarse en la cama.",
+  "description_en": "Looking for a short bedtime story? The friends each pick a lovely dream and slowly grow quiet. Perfect for winding down in bed.",
+  "scenes": [
+    {
+      "narration_es": "—¿Qué quieres soñar hoy? —preguntó Nubi, flotando bajito, bajito.",
+      "narration_en": "\"What do you want to dream tonight?\" asked Nubi, floating low and slow.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.65,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—No sé —dijo Kiki—. ¿Y si me toca un sueño aburrido?",
+      "narration_en": "\"I don't know,\" said Kiki. \"What if I get a boring dream?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Escoge uno bonito —dijo Tito—. Respira hondo y piénsalo despacito.",
+      "narration_en": "\"Pick a lovely one,\" said Tito. \"Breathe deep and think of it slowly.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki pensó en una fresa enorme, suavecita como una almohada.",
+      "narration_en": "Kiki thought of an enormous strawberry, as soft as a pillow.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.32,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Enty pensó en pasear sobre una hoja, despacito, entre las estrellas.",
+      "narration_en": "Enty thought of riding on a leaf, nice and slow, among the stars.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.65,
+          "tamano": "grande",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "estrella",
+          "x": 0.4,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "Shhh… ya casi duermen todos. ¿Y tú? ¿Qué quieres soñar hoy?",
+      "narration_en": "Shhh... everyone is almost asleep. And you? What do you want to dream tonight?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "slug": "lumi-se-perdio-en-la-nieve",
+  "theme": "qué hacer si te pierdes",
+  "setting": "la nieve al atardecer",
+  "moral_es": "si te pierdes, quédate en un lugar y pide ayuda",
+  "title_es": "¡Lumi se perdió en la nieve! ❄️",
+  "title_en": "Lumi Got Lost in the Snow! ❄️",
+  "description_es": "¿Ya le enseñaste a tu peque qué hacer si se pierde? Lumi recuerda quedarse en un solo lugar y llamar. Un cuento tierno sobre la seguridad.",
+  "description_en": "Does your child know what to do if they get lost? Lumi remembers to stay in one spot and call out. A gentle story about staying safe.",
+  "scenes": [
+    {
+      "narration_es": "¿Enty? ¿Tito? ¡Todo está blanco y Lumi no ve a nadie!",
+      "narration_en": "Enty? Tito? Everything is white, and Lumi can't see anyone!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Quería volar a buscarlos, pero se acordó de algo muy importante.",
+      "narration_en": "She wanted to fly off and look, but she remembered something very important.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Si me pierdo, me quedo en un solo lugar —dijo bajito.",
+      "narration_en": "\"If I get lost, I stay in one place,\" she said softly.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Prendió su pancita y llamó muy fuerte: —¡Aquí estoy! ¡Aquí estoy!",
+      "narration_en": "She lit up her tummy and called out loud: \"I'm here! I'm here!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¡Veo una lucecita! —gritó Enty, y llegó con los brazos abiertos.",
+      "narration_en": "\"I see a little light!\" shouted Enty, and he came with open arms.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Te quedaste quietecita y te encontramos. ¿Enty? ¿Tito? ¡Aquí están!",
+      "narration_en": "\"You stayed put, and we found you.\" Enty? Tito? Here they are!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "slug": "el-recado-que-cambio",
+  "theme": "escuchar bien un recado",
+  "setting": "los girasoles",
+  "moral_es": "para dar bien un recado, primero hay que escucharlo completo",
+  "title_es": "¡Kiki cambió el recado de Tito! 🌻",
+  "title_en": "Kiki Mixed Up Tito's Message! 🌻",
+  "description_es": "¿Tu peque escucha solo la mitad? El recado de Tito cambia cada vez que alguien lo repite. Un cuento muy gracioso sobre escuchar hasta el final.",
+  "description_en": "Does your little one hear only half of it? Tito's message changes every time someone repeats it. A silly story about listening to the end.",
+  "scenes": [
+    {
+      "narration_es": "¡Psst! Tito manda un recado: —Traigan una flor para la fiesta.",
+      "narration_en": "Psst! Tito sends a message: \"Bring a rose to the party.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki salió volando, ¡zum!, sin escuchar bien hasta el final.",
+      "narration_en": "Kiki zoomed away, zip, without listening all the way to the end.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—¡Nubi, dice Tito que traigan un farol! —gritó Kiki, muy segura.",
+      "narration_en": "\"Nubi, Tito says to bring a light that glows!\" shouted Kiki, very sure of herself.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Nubi le avisó a Enty desde arriba: —¡Que traigan un caracol!",
+      "narration_en": "Nubi called down to Enty: \"Bring a friend who goes slow!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—¿Un caracol? ¡Pero si el caracol eres tú, Tito! —rió Enty.",
+      "narration_en": "\"A friend who goes slow? But Tito, that's you!\" laughed Enty.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Ahora Kiki escucha y repite: flor, flor, flor. ¿O era farol?",
+      "narration_en": "Now Kiki listens and repeats: rose, rose, rose. Or was it glows?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

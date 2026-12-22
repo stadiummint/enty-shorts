@@ -1,0 +1,1769 @@
+{
+  "slug": "colores-del-arcoiris",
+  "tema": "colores del arcoíris",
+  "title_es": "Aprende los colores del arcoíris con Enty 🌈 | Rojo, naranja, amarillo y más | Video para niños",
+  "miniatura": "¡Los colores del arcoíris!",
+  "description_es": "Aprende los colores del arcoíris en orden con Enty y sus amigos: rojo, naranja, amarillo, verde, azul y morado, y por qué sale cuando hay lluvia y sol. Incluye un cuento de Nubi, un baile de colores, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+  "tags": [
+    "colores del arcoíris",
+    "los colores para niños",
+    "aprender los colores",
+    "arcoíris para niños",
+    "video educativo preescolar",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#ColoresDelArcoíris",
+    "#AprendeConEnty",
+    "#VideosEducativos"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a aprender los colores del arcoíris. ¡Son mis favoritos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡El arcoíris!",
+        "items": [
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Has visto un arcoíris en el cielo? Es como un puente enorme, pintado con muchos colores.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Lo has visto?",
+        "items": [
+          "arcoiris",
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Prepara tus ojitos y tu dedito. Vamos a pintar el arcoíris juntos, un color a la vez.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Listo?",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Primero, un secreto. ¿Sabes cuándo sale el arcoíris? Yo se lo pregunté a mi amiga Nubi.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "capitulo": "¿Cómo sale el arcoíris?"
+    },
+    {
+      "texto": "—Yo pongo las gotitas de lluvia —dijo Nubi—. ¡Plic, plic! Pero me falta un ayudante muy brillante.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "gota",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "nubi"
+      },
+      "sonido": "gota"
+    },
+    {
+      "texto": "El ayudante es el sol. El sol manda su luz, la luz pasa por las gotitas… ¡y salen los colores!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "gota",
+          "arcoiris"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Gotitas",
+          "Arcoíris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Entonces, para tener un arcoíris necesitamos dos cosas: lluvia y sol. Dilo conmigo: ¡lluvia y sol!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Lluvia y sol",
+        "items": [
+          "nube",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Haz la lluvia con tus deditos: plic, plic, plic. Ahora haz el sol: abre los brazos muy redondos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Tú puedes!",
+        "items": [
+          "gota",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Por eso, cuando llueve y sale el sol, corremos a la ventana a buscarlo. ¡Haz unos binoculares con tus manitas!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A buscarlo!",
+        "items": [
+          "casa",
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "El primer color está hasta arriba del arcoíris. ¡Es el rojo! Dilo conmigo: ¡ro-jo! ¡Rojo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Rojo",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "¡Hasta arriba!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Rojo",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Rojo como la fresa. Rojo como la manzana. Rojo como la mariquita que camina por la hoja.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "fresa",
+          "manzana:rojo",
+          "mariquita"
+        ],
+        "etiquetas": [
+          "Fresa",
+          "Manzana",
+          "Mariquita"
+        ],
+        "texto": "Rojo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Hay algo rojo cerca de ti? Busca, busca… Puede ser un juguete o tu ropa. ¡Señálalo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Dónde hay rojo?",
+        "items": [
+          "circulo:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Soplemos un globo rojo muy grande. Toma aire… y sopla: ¡fuuuu! ¡Mira cuánto creció!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A soplar!",
+        "items": [
+          "globo:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Pintemos juntos. Levanta tu dedito y dibuja en el aire un puente rojo, muy grande. ¡Fiuuu!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A pintar!",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "Abajo del rojo viene el naranja. Dilo conmigo: ¡na-ran-ja! ¡Naranja!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Naranja",
+        "color": "naranja",
+        "item": "zanahoria",
+        "sub": "¡El segundo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Naranja",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Naranja como la zanahoria que come el conejo. Y naranja como… ¡la naranja! ¡Se llaman igual!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "zanahoria",
+          "naranja"
+        ],
+        "etiquetas": [
+          "Zanahoria",
+          "Naranja"
+        ],
+        "texto": "Naranja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "El naranja es amigo del rojo y del amarillo. Si juntas rojo con amarillo, ¡aparece el naranja!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Rojo y amarillo",
+        "items": [
+          "circulo:rojo",
+          "circulo:amarillo",
+          "circulo:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Y en la tarde, cuando el sol se va a dormir, el cielo también se pinta de naranja. ¡Qué bonito!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.3,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Pinta otra vez con tu dedito. Ahora un puente naranja, abajito del rojo. ¡Fiuuu! ¡Muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Puente naranja!",
+        "items": [
+          "corazon:naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "El tercer color brilla mucho. ¡Es el amarillo! Dilo conmigo: ¡a-ma-ri-llo! ¡Amarillo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Amarillo",
+        "color": "amarillo",
+        "item": "sol",
+        "sub": "¡Como el sol!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Amarillo",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Amarillo como el sol. Amarillo como el plátano. Amarillo como el pollito que dice pío, pío.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "platano",
+          "pollito"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Plátano",
+          "Pollito"
+        ],
+        "texto": "Amarillo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Cómo hace el pollito amarillo? ¡Pío, pío, pío! Mueve tus alitas como un pollito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Pío, pío!",
+        "items": [
+          "pollito"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Pinta un puente amarillo, brillante, brillante. ¡Fiuuu! Ya llevamos tres colores.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Puente amarillo!",
+        "items": [
+          "corazon:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "Vamos a recordarlos en orden, de arriba para abajo: rojo, naranja, amarillo. ¡Otra vez tú solito!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:naranja",
+          "circulo:amarillo"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Naranja",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "El cuarto color es como las hojitas. ¡Es el verde! Dilo conmigo: ¡ver-de! ¡Verde!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Verde",
+        "color": "verde",
+        "item": "hoja:verde",
+        "sub": "¡Como las hojas!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Verde",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Verde como la rana. Verde como el árbol. Verde como la sandía por afuera. ¡Croac, croac!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "rana",
+          "arbol",
+          "sandia"
+        ],
+        "etiquetas": [
+          "Rana",
+          "Árbol",
+          "Sandía"
+        ],
+        "texto": "Verde"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¿Saltamos como la rana verde? Agáchate… y ¡salta! Otra vez: agáchate… ¡y salta!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Croac!",
+        "items": [
+          "rana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Si juntas amarillo con azul, ¡aparece el verde! Los colores también saben hacer equipo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Amarillo y azul",
+        "items": [
+          "circulo:amarillo",
+          "circulo:azul",
+          "circulo:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Pinta con tu dedito un puente verde, justo a la mitad del arcoíris. ¡Fiuuu! ¡Qué bonito!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Puente verde!",
+        "items": [
+          "corazon:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "El quinto color es como el mar. ¡Es el azul! Dilo conmigo: ¡a-zul! ¡Azul!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Azul",
+        "color": "azul",
+        "item": "pez:azul",
+        "sub": "¡Como el mar!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Azul",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Azul como la gotita de agua. Azul como este pez. Azul como un globo que sube al cielo.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota",
+          "pez:azul",
+          "globo:azul"
+        ],
+        "etiquetas": [
+          "Gota",
+          "Pez",
+          "Globo"
+        ],
+        "texto": "Azul"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Nademos como el pez azul. Junta tus manitas y muévelas de un lado al otro. ¡Glu, glu, glu!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Glu, glu!",
+        "items": [
+          "pez:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Pinta un puente azul, abajito del verde. ¡Fiuuu! ¡Ya casi terminamos nuestro arcoíris!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Puente azul!",
+        "items": [
+          "corazon:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "Y el último color, el de hasta abajo, es el morado. Dilo conmigo: ¡mo-ra-do! ¡Morado!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Morado",
+        "color": "morado",
+        "item": "uva",
+        "sub": "¡Hasta abajo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Morado",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Morado como las uvas. Morado como esta mariposa. Hay quien lo llama violeta, igual que la flor.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "uva",
+          "mariposa:morado",
+          "flor:morado"
+        ],
+        "etiquetas": [
+          "Uvas",
+          "Mariposa",
+          "Violeta"
+        ],
+        "texto": "Morado"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Vuela como la mariposa morada. Mueve tus alitas despacito, despacito. ¡Qué suave vuelas!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A volar!",
+        "items": [
+          "mariposa:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Y si juntas rojo con azul, ¡aparece el morado! Es como un truco de magia.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Rojo y azul",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Pinta el último puente, un puente morado, chiquito y redondo. ¡Fiuuu! ¡Lo logramos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Puente morado!",
+        "items": [
+          "corazon:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Tarán! ¡Mira nuestro arcoíris completo! Dale un aplauso muy, muy fuerte. ¡Clap, clap, clap!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Tarán!",
+        "items": [
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "El arcoíris completo",
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "¿Cuántos colores pintamos? Cuenta con tu dedito: uno, dos, tres, cuatro, cinco, ¡seis! ¡Seis colores!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 6
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Hay personas que cuentan siete. Entre el azul y el morado ven un azul muy oscuro, que se llama añil.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Seis o siete?",
+        "items": [
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Ahora, todos en orden. Despacito: rojo, naranja, amarillo, verde, azul y morado.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:naranja",
+          "circulo:amarillo",
+          "circulo:verde",
+          "circulo:azul",
+          "circulo:morado"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Naranja",
+          "Amarillo",
+          "Verde",
+          "Azul",
+          "Morado"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Dilo conmigo, como una rima: rojo, naranja, amarillo, ¡qué brillo! Verde, azul y morado, ¡qué bien pintado!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Qué bien pintado!",
+        "items": [
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Otra vez, más fuerte: rojo, naranja, amarillo, ¡qué brillo! Verde, azul y morado, ¡qué bien pintado!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Más fuerte!",
+        "items": [
+          "estrella:rojo",
+          "estrella:amarillo",
+          "estrella:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora al revés, de abajo para arriba: morado, azul, verde, amarillo, naranja y rojo. ¡Uf, qué difícil! ¡Bravo!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:morado",
+          "circulo:azul",
+          "circulo:verde",
+          "circulo:amarillo",
+          "circulo:naranja",
+          "circulo:rojo"
+        ],
+        "etiquetas": [
+          "Morado",
+          "Azul",
+          "Verde",
+          "Amarillo",
+          "Naranja",
+          "Rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Cuál es tu color favorito? Dilo muy fuerte. ¡A mí me gustan todos, y también el turquesa, como yo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Tu favorito?",
+        "items": [
+          "corazon:rojo",
+          "corazon:amarillo",
+          "corazon:turquesa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: El arcoíris incompleto. Una tarde, Nubi miró el cielo. ¡El sol brillaba muy fuerte!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.68,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: el arcoíris incompleto",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Ay, no! —dijo Nubi—. Hay un sol enorme, pero no sale ningún arcoíris. ¿Qué nos falta?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.25,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.68,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "nubi"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Kiki buscó cosas de colores. ¡Zum! Trajo una fresa roja. ¡Zum! Trajo una naranja. ¡Zum! ¡Un plátano!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.3,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.75,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "fresa",
+            "x": 0.42
+          },
+          {
+            "item": "naranja",
+            "x": 0.55
+          },
+          {
+            "item": "platano",
+            "x": 0.68
+          }
+        ]
+      },
+      "sonido": "zum",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Enty trajo una hojita verde, un globo azul y unas uvas moradas. Los pusieron en fila, muy ordenados.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.82,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja:verde",
+            "x": 0.4
+          },
+          {
+            "item": "globo:azul",
+            "x": 0.55,
+            "lugar": "aire"
+          },
+          {
+            "item": "uva",
+            "x": 0.68
+          }
+        ],
+        "habla": "enty"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—Se ve bonito —dijo Nubi—, pero no brilla. Entonces Tito miró hacia arriba y sonrió.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.28,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "nubi"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—El sol ya está aquí —dijo Tito—. ¡Nos faltan las gotitas de lluvia! ¿Quién las puede traer?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.28,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "tito"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Yo! —dijo Nubi. Y llovió suavecito. Plic, plic, plic… Todos esperaron con mucha paciencia.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.47,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.82,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "gota",
+            "x": 0.56,
+            "lugar": "aire"
+          },
+          {
+            "item": "gota",
+            "x": 0.66,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "nubi"
+      },
+      "sonido": "gota",
+      "pausa": 1,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡Y apareció el arcoíris! Rojo, naranja, amarillo, verde, azul y morado. —¡Lo hicimos juntos! —cantó Nubi. Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.15,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.8,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "arcoiris",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "nubi"
+      },
+      "sonido": "brillo",
+      "pausa": 1,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡Qué lindo cuento! Nubi puso la lluvia, el sol puso la luz, y los amigos tuvieron paciencia.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡En equipo!",
+        "items": [
+          "nube",
+          "sol",
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "¡Hora de moverse! Ponte de pie. Cada color del arcoíris tiene su propio baile. ¿Listo?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A bailar!",
+        "items": [
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "El baile de los colores",
+      "sonido": "tambor",
+      "pausa": 1
+    },
+    {
+      "texto": "¡Rojo! Pon tus manos en el corazón y siente cómo late: pum, pum, pum.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Rojo!",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Naranja! Salta como un conejo que encontró su zanahoria. ¡Boing, boing, boing!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Naranja!",
+        "items": [
+          "conejo",
+          "zanahoria"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Amarillo! Estira los brazos como los rayitos del sol. ¡Más grandes! ¡Más brillantes!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Amarillo!",
+        "items": [
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Verde! Quédate quietecito, como un árbol. Ahora sopla el viento y mueve tus ramas.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Verde!",
+        "items": [
+          "arbol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Azul! Haz olas con tus brazos, como el mar. Sube la ola… baja la ola.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Azul!",
+        "items": [
+          "pez:azul",
+          "gota"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Morado! Da una vuelta despacito, como una mariposa. Y ahora descansa y respira hondo. Muy bien.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Morado!",
+        "items": [
+          "mariposa:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Vamos a repasar. ¿Qué dos cosas necesita el arcoíris para salir? ¡Lluvia y sol!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Lluvia y sol",
+        "items": [
+          "nube",
+          "sol"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso",
+      "pausa": 1
+    },
+    {
+      "texto": "¿Y cuál color está hasta arriba? ¡El rojo! ¿Y cuál está hasta abajo? ¡El morado!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:morado"
+        ],
+        "etiquetas": [
+          "Arriba",
+          "Abajo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Ahora yo digo los primeros y tú dices el que sigue. Rojo, naranja, amarillo y…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:naranja",
+          "circulo:amarillo"
+        ],
+        "texto": "¿Cuál sigue?"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Verde! Muy bien. Ahora: verde, azul y…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:verde",
+          "circulo:azul"
+        ],
+        "texto": "¿Cuál sigue?"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Morado! ¡Te lo aprendiste completo! Date un abrazo bien apretado.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Morado",
+        "color": "morado",
+        "item": "uva",
+        "sub": "¡Muy bien!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Y ahora, adivinanzas de colores. Mira los dibujos, piensa y señala con tu dedito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivinanzas!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Soy roja, dulce y tengo semillitas por afuera. ¿Quién soy?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "platano",
+          "fresa",
+          "uva"
+        ],
+        "respuesta": "fresa"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La fresa! Es roja, como el color de hasta arriba del arcoíris. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Fresa",
+        "color": "rojo",
+        "item": "fresa",
+        "sub": "¡Roja!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Soy naranja, crezco bajo la tierra y le encanto al conejo. ¿Quién soy?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "zanahoria",
+          "manzana",
+          "pera"
+        ],
+        "respuesta": "zanahoria"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La zanahoria! Naranja, como el segundo color del arcoíris. ¡Crunch, crunch!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Zanahoria",
+        "color": "naranja",
+        "item": "zanahoria",
+        "sub": "¡Naranja!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Soy amarillo, vivo en el cielo y te doy calorcito. ¿Quién soy?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "luna",
+          "nube",
+          "sol"
+        ],
+        "respuesta": "sol"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡El sol! Sin su luz no hay arcoíris. ¡Qué listo eres!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Sol",
+        "color": "amarillo",
+        "item": "sol",
+        "sub": "¡Amarillo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Soy verde, salto mucho y digo croac, croac. ¿Quién soy?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "rana",
+          "gato",
+          "pato"
+        ],
+        "respuesta": "rana"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La rana! Verde, verde, como las hojitas. ¡Croac, croac! ¡Excelente!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Rana",
+        "color": "verde",
+        "item": "rana",
+        "sub": "¡Croac!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Mira estos globos. ¿Cuál es del color que va hasta abajo en el arcoíris?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "globo:rojo",
+          "globo:verde",
+          "globo:morado"
+        ],
+        "respuesta": "globo:morado"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡El globo morado! El morado va hasta abajo. ¡Qué buena memoria!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Morado",
+        "color": "morado",
+        "item": "globo:morado",
+        "sub": "¡Hasta abajo!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "Última. Llovió y luego salió el sol. ¿Qué podemos ver en el cielo?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "carro",
+          "arcoiris",
+          "pastel"
+        ],
+        "respuesta": "arcoiris"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Un arcoíris! ¡Ganaste todas las adivinanzas! ¡Eres un experto en colores!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "¡Arcoíris!",
+        "color": "azul",
+        "item": "arcoiris",
+        "sub": "¡Lluvia y sol!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo"
+    },
+    {
+      "texto": "Un juego para tu casa: busca una cosa roja, una naranja, una amarilla, una verde, una azul y una morada.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A buscar colores!",
+        "items": [
+          "casa",
+          "arcoiris"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      }
+    },
+    {
+      "texto": "Ponlas en fila, igual que Enty y Kiki. ¡Vas a tener tu propio arcoíris en la sala!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Tu arcoíris",
+        "items": [
+          "pelota:rojo",
+          "globo:naranja",
+          "estrella:amarillo",
+          "carro:verde",
+          "pez:azul",
+          "flor:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      }
+    },
+    {
+      "texto": "¡Qué bonito pintamos hoy! Aprendimos rojo, naranja, amarillo, verde, azul y morado.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "brillo"
+    },
+    {
+      "texto": "La próxima vez que llueva, asómate con tu familia a la ventana. Si sale el sol, ¡busquen el arcoíris!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": []
+      }
+    },
+    {
+      "texto": "¡Adiós, amiguitos! Les mando un abrazo de todos los colores. ¡Nos vemos pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "arcoiris",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ]
+      },
+      "sonido": "campanita"
+    }
+  ]
+}

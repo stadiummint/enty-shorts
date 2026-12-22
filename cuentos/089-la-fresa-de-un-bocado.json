@@ -1,0 +1,204 @@
+{
+  "slug": "la-fresa-de-un-bocado",
+  "theme": "comer despacio",
+  "setting": "el estanque al atardecer",
+  "moral_es": "comer despacito deja disfrutar cada sabor",
+  "title_es": "¡Kiki se la comió de un bocado! 🍓",
+  "title_en": "Kiki Ate It in One Bite! 🍓",
+  "description_es": "¿Tu peque come a toda prisa? Tito le enseña a Kiki a oler, morder y saborear. Un cuento tranquilo sobre comer despacio y disfrutar.",
+  "description_en": "Does your child rush through meals? Tito shows Kiki how to smell, nibble and taste. A calm story about eating slowly and enjoying it.",
+  "scenes": [
+    {
+      "narration_es": "¡Ñam! ¡Kiki se comió una fresa entera de un solo bocado!",
+      "narration_en": "Chomp! Kiki ate a whole strawberry in just one bite!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¿A qué sabía? —preguntó Tito. —Mmm… ¡ni me di cuenta!",
+      "narration_en": "\"What did it taste like?\" asked Tito. \"Hmm... I didn't even notice!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Prueba así: primero la hueles. Luego, una mordidita chiquitita.",
+      "narration_en": "\"Try it like this: first you smell it. Then, one tiny little nibble.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki olió. Kiki mordió. ¡Era dulce, fresquita y muy jugosa!",
+      "narration_en": "Kiki sniffed. Kiki nibbled. It was sweet and fresh and so juicy!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Sabe a sol! ¡Sabe a mañanita! —cantó Kiki, dando vueltas.",
+      "narration_en": "\"It tastes like sunshine! It tastes like morning!\" sang Kiki, twirling around.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Se hizo tarde y Kiki seguía con su fresa. ¿Ya? ¡Todavía no!",
+      "narration_en": "It got late, and Kiki was still on her strawberry. Done? Not yet!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}
