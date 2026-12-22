@@ -6,7 +6,9 @@ todavía no sabe hacer: entonces la escena sale con la jugada de siempre.
 """
 from __future__ import annotations
 
+import json
 import math
+import random
 from pathlib import Path
 
 import bpy
@@ -136,24 +138,101 @@ def silbato(pos, r: float):
     return o
 
 
-def medalla_suelta(pos, r: float):
-    """Medalla de oro de frente, con su listón rojo."""
+def _estrella(x: float, y: float, z: float, r: float, grueso: float):
+    """Estrella de cinco puntas en relieve, de frente a la cámara."""
+    pts = [((r if k % 2 == 0 else r * 0.45) * math.sin(math.pi * k / 5), (r if k % 2 == 0 else r * 0.45) * math.cos(math.pi * k / 5))
+           for k in range(10)]
+    n = len(pts)
+    verts = [(a, -grueso, b) for a, b in pts] + [(a, grueso, b) for a, b in pts] + [(0, -grueso * 1.9, 0)]
+    caras = [(k, (k + 1) % n, 2 * n) for k in range(n)] + [(k, k + n, (k + 1) % n + n, (k + 1) % n) for k in range(n)]
+    m = bpy.data.meshes.new("estrella")
+    m.from_pydata(verts, [], caras)
+    o = bpy.data.objects.new("estrella", m)
+    bpy.context.collection.objects.link(o)
+    o.location = (x, y, z)
+    return o
+
+
+def _liston(x: float, y: float, z: float, r: float):
+    """Listón cerrado que sale de la argolla, se abre como si colgara de un cuello y se une arriba: una cinta plana,
+    de frente, con la franja blanca del centro."""
+    ancho, n = r * 0.17, 72
+    centro = []
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        abre = 0.5 - 0.5 * math.cos(a)                      # 0 en la argolla, 1 arriba
+        centro.append(Vector((0.74 * r * math.sin(a) * (0.35 + 0.65 * abre ** 0.6), 0, r * (1.2 + 1.85 * abre))))
+    m = bpy.data.meshes.new("liston")
+    verts, caras = [], []
+    for k, c in enumerate(centro):
+        t = (centro[(k + 1) % n] - centro[k - 1]).normalized()
+        lado = Vector((t.z, 0, -t.x))
+        verts += [tuple(c + lado * ancho * q) for q in (-1, -0.3, 0.3, 1)]
+    for k in range(n):
+        a, b = 4 * k, 4 * ((k + 1) % n)
+        caras += [(a + q, b + q, b + q + 1, a + q + 1) for q in range(3)]
+    m.from_pydata(verts, [], caras)
+    m.materials.append(E.material("lab_liston", (0.55, 0.008, 0.012), 0.6))
+    m.materials.append(E.material("lab_liston_b", (0.85, 0.85, 0.85), 0.6))
+    for q, pol in enumerate(m.polygons):
+        pol.material_index = 1 if q % 3 == 1 else 0
+    o = bpy.data.objects.new("liston", m)
+    bpy.context.collection.objects.link(o)
+    o.location = (x, y, z)
+    g = o.modifiers.new("grueso", "SOLIDIFY")
+    g.thickness, g.offset = r * 0.05, 0
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    o.select_set(False)
+    return o
+
+
+def medalla_suelta(pos, r: float, liston: bool = True):
+    """Medalla de oro de frente: canto con borde, estrella en relieve, argolla y su listón rojo completo (antes eran
+    dos tiras cortadas en el aire). Sin `liston` cuando va entre las manos: le taparía la cara a quien la enseña."""
     x, y, z = pos
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=r * 0.16, location=(x, y, z), rotation=(math.radians(90), 0, 0),
-                                        vertices=64)
-    m = _con_mat(bpy.context.object, E.material("lab_medalla", (1.0, 0.62, 0.1), 0.22, 1.0))
-    bpy.ops.mesh.primitive_cylinder_add(radius=r * 0.7, depth=r * 0.2, location=(x, y - r * 0.02, z),
-                                        rotation=(math.radians(90), 0, 0), vertices=64)
-    m2 = _con_mat(bpy.context.object, E.material("lab_medalla_c", (1.0, 0.7, 0.2), 0.35, 1.0))
-    partes = [m, m2]
-    liston = E.material("lab_liston", (0.75, 0.04, 0.04), 0.6)
-    for sx in (1, -1):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(x + sx * r * 0.45, y, z + r * 1.6))
-        c = bpy.context.object
-        c.scale = (r * 0.38, r * 0.06, r * 1.6)
-        c.rotation_euler = (0, sx * math.radians(14), 0)
-        partes.append(_con_mat(c, liston))
+    de_frente = (math.radians(90), 0, 0)
+    oro = E.material("lab_medalla", (1.0, 0.62, 0.1), 0.22, 1.0)
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=r * 0.14, location=(x, y, z), rotation=de_frente, vertices=64)
+    partes = [_con_mat(bpy.context.object, oro)]
+    bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.93, minor_radius=r * 0.09, location=(x, y - r * 0.05, z),
+                                     rotation=de_frente, major_segments=64)
+    partes.append(_con_mat(bpy.context.object, oro))
+    partes.append(_con_mat(_estrella(x, y - r * 0.08, z, r * 0.62, r * 0.05),
+                           E.material("lab_medalla_c", (1.0, 0.72, 0.22), 0.3, 1.0)))
+    if liston:
+        bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.15, minor_radius=r * 0.045, location=(x, y, z + r * 1.1))
+        partes.append(_con_mat(bpy.context.object, oro))
+        partes.append(_liston(x, y, z, r))
     return _unir(partes, "medalla")
+
+
+def _agujetas(balon, r: float) -> None:
+    """Las dos cintas blancas y las agujetas del balón de americano (un ovoide de semiejes r, 0.62r, 0.62r)."""
+    blanco = E.material("lab_agujeta", (0.92, 0.92, 0.9), 0.6)
+    corto = 0.62 * r
+    partes = []
+    for sx in (1, -1):
+        x = sx * 0.66 * r
+        bpy.ops.mesh.primitive_torus_add(major_radius=corto * math.sqrt(1 - 0.66 ** 2), minor_radius=0.035 * r,
+                                         location=balon.location + Vector((x, 0, 0)), rotation=(0, math.radians(90), 0),
+                                         major_segments=48)
+        partes.append(_con_mat(bpy.context.object, blanco))
+    a = math.radians(38)                                    # en la cara que ve la cámara, arriba del centro
+    dir_ = Vector((0, -math.cos(a), math.sin(a)))
+    piezas = [(0.0, (0.52, 0.03, 0.03))] + [(k * 0.095, (0.03, 0.03, 0.2)) for k in range(-2, 3)]
+    for x, esc in piezas:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=balon.location + Vector((x * r, 0, 0))
+                                        + dir_ * corto * math.sqrt(1 - x * x) * 1.01, rotation=(-a, 0, 0))
+        c = bpy.context.object
+        c.scale = tuple(e * r for e in esc)
+        partes.append(_con_mat(c, blanco))
+    bpy.context.view_layer.update()
+    for q in partes:
+        q["sin_choque"] = 1
+        q.parent = balon
+        q.matrix_parent_inverse = balon.matrix_world.inverted()
 
 
 def objeto3d(nombre: str, pos, alto: float):
@@ -169,13 +248,18 @@ def objeto3d(nombre: str, pos, alto: float):
         if nombre == "balon_cafe":
             o.data.materials.clear()
             o.data.materials.append(E.material(nombre, (0.32, 0.16, 0.06), 0.55))
+        if dep == "americano":                 # de lado y con sus cintas y agujetas: liso y parado parecía un huevo
+            o.rotation_euler = (0, 0, 0)
+            _agujetas(o, r)
+            o.rotation_euler = (math.radians(-20), math.radians(-18), 0)
         if dep == "hockey":
             o.rotation_euler = (math.radians(70), 0, 0)    # de canto hacia la cámara: se ve que es un disco
         return o
     if nombre == "trofeo":
         return E.trofeo((pos[0], pos[1], pos[2] - alto / 2), alto / 3.2)
     if nombre == "medalla":
-        return medalla_suelta(pos, alto * 0.32)
+        r = alto / 4.25                     # la medalla abajo y el listón arriba: juntos miden `alto`
+        return medalla_suelta((pos[0], pos[1], pos[2] - alto / 2 + r), r)
     if nombre == "cronometro":
         return cronometro(pos, alto * 0.42)
     if nombre == "antorcha":
@@ -281,6 +365,8 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
     if lado is None:
         lado = "l" if objetivo.x > base.x else "r"     # de frente a la cámara, su izquierda está a la derecha del cuadro
     sx = 1 if lado == "l" else -1
+    p.dedos_actor = {lado: "senala", "r" if lado == "l" else "l": "relajada"}
+    p.cara_actor = "amable"
     hombro = Vector((sx * 0.22 * s, 0, 0.47 * s))
     reposo = Vector((sx * 0.27 * s, -0.02 * s, 0.03 * s))
     prev = None
@@ -306,12 +392,321 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
                rodilla_l=4, rodilla_r=4, **kw)
 
 
+# ---------------------------------------------------------------- estadio, playera y superficie (antes de armar la escena)
+
+PISO = 1734                                  # fila del telón donde está el piso (z = 0)
+AL_AIRE = {"golf", "ciclismo"}               # sin gradas: el fondo son lomas y árboles
+
+
+def preparar(plan: dict, deporte: str, campo_png, modulo):
+    """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
+    cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
+    global E
+    E = modulo
+    color = lab3d.PLAYERAS.get(plan.get("camiseta"))
+    if color:
+        P.EQUIPOS[:] = [tuple(e) for e in P.EQUIPOS]
+        mio = P.PROTA.get(deporte, P.PROTA["general"])[0]
+        antes = P.EQUIPOS[mio]
+        for k, (playera, short) in enumerate(P.EQUIPOS):     # nadie más lleva la playera del protagonista
+            if k != mio and sum(abs(a - b) for a, b in zip(playera, color)) < 0.35:
+                P.EQUIPOS[k] = antes
+        blanco = plan["camiseta"] == "blanco"         # en tenis, de blanco es de pies a cabeza (Wimbledon)
+        P.EQUIPOS[mio] = (color, antes[1] if not blanco else (0.9, 0.9, 0.9) if deporte == "tenis" else (0.02, 0.05, 0.15))
+    fondo = fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE))
+    fondo.save(E.TEX / f"tribuna_{deporte}.png")
+    # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
+    from PIL import Image, ImageOps
+    w = int(E.MOSAICO_GRADAS * 50)
+    pedazo = fondo.crop((1000, PISO - int(E.ALTO_GRADAS * 100), 1000 + w, PISO))
+    tira = Image.new("RGB", (2 * w, pedazo.height))
+    tira.paste(pedazo, (0, 0))
+    tira.paste(ImageOps.mirror(pedazo), (w, 0))
+    for k in range(3):
+        tira.save(E.TEX / f"gradas_{deporte}_{k}.png")
+    if campo_png and deporte == "tenis" and plan.get("superficie") in lab3d.SUPERFICIES:
+        return _repintar(campo_png, *lab3d.SUPERFICIES[plan["superficie"]])
+    return campo_png
+
+
+def _repintar(campo_png, cancha: tuple, alrededor: tuple) -> Path:
+    """La cancha azul de tenis en pasto (Wimbledon) o arcilla; las líneas blancas se quedan."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(campo_png).convert("RGB")).astype("int16")
+    blanco = np.array((235, 240, 245))
+    out = a.copy()
+    azul = a[..., 2] > a[..., 1]
+    for zona, viejo, nuevo in ((azul, (40, 90, 170), cancha), (~azul, (40, 120, 90), alrededor)):
+        # cuánto de línea blanca tiene cada pixel (el rojo sube de 40 a 235): así las orillas siguen suaves
+        k = ((a[..., :1] - viejo[0]) / (235 - viejo[0])).clip(0, 1)
+        out[zona] = ((1 - k) * np.array(nuevo) + k * blanco)[zona]
+    destino = E.TEX / "cancha_superficie.png"
+    Image.fromarray(out.astype("uint8")).save(destino)
+    return destino
+
+
+def fondo_lab(deporte: str, noche: bool = True):
+    """Telón del laboratorio. Las gradas de siempre eran filas de puntos de colores (la crítica del 21 dic: «parece papel
+    tapiz»); aquí hay público con cabeza, hombros y brazos, barandal, techo y reflectores. 100 px = 1 unidad del
+    mundo y el piso queda en la fila `PISO` (escena3d.escenario cuelga la imagen de z = -5 a z = 17)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = 4400, 2244
+    rnd = random.Random(7)                          # el mismo público en todas las escenas del video
+    arriba, abajo = ((7, 12, 34), (30, 44, 92)) if noche else ((70, 140, 215), (190, 222, 240))
+    im = Image.new("RGB", (1, H))
+    for y in range(H):
+        k = min(1.0, y / PISO)
+        im.putpixel((0, y), tuple(int(a + (b - a) * k) for a, b in zip(arriba, abajo)))
+    im = im.resize((W, H))
+    d = ImageDraw.Draw(im)
+    if deporte in AL_AIRE:
+        lomas = (((24, 50, 66), (20, 58, 52), (18, 66, 44)) if noche else ((120, 170, 160), (86, 150, 104), (62, 128, 74)))
+        for n, col in enumerate(lomas):
+            base, amp = PISO - 520 + n * 170, 110 - 25 * n
+            d.polygon([(0, H)] + [(x, base + amp * math.sin(x / (430 + 90 * n) + n * 2) + 30 * math.sin(x / 170 + n))
+                                  for x in range(0, W + 40, 40)] + [(W, H)], fill=col)
+            for _ in range(46):                     # árboles redondos, más grandes los de adelante
+                x, r = rnd.randint(0, W), rnd.randint(28, 46) + 16 * n
+                y = base + amp * math.sin(x / (430 + 90 * n) + n * 2) + 30 * math.sin(x / 170 + n)
+                d.rectangle((x - r * 0.12, y - r * 0.4, x + r * 0.12, y + r * 0.6), fill=(52, 36, 30))
+                hoja = tuple(int(c * (0.72 + 0.3 * rnd.random())) for c in col)
+                for dx, dy, e in ((-0.5, -0.8, 0.8), (0.5, -0.8, 0.8), (0, -1.3, 0.95)):
+                    d.ellipse((x + dx * r - r * e, y + dy * r - r * e, x + dx * r + r * e, y + dy * r + r * e), fill=hoja)
+        return im
+    ropa = [(214, 76, 66), (236, 178, 60), (52, 150, 128), (70, 112, 200), (225, 225, 228), (130, 88, 170), (232, 128, 58),
+            (60, 66, 92)]
+    piel = [(238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 210, 176)]
+    pelo = [(30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20)]
+    filas, alto_fila, primera = 13, 58, PISO - 135
+    for n in reversed(range(filas)):                # de atrás hacia adelante: cada fila tapa las piernas de la otra
+        y = primera - n * alto_fila
+        luz = (0.62 if noche else 0.92) - 0.03 * n
+        d.rectangle((0, y - 6, W, y + alto_fila + 20), fill=tuple(int(c * luz) for c in (44, 50, 84)))
+        x = -30 + (n % 2) * 27
+        while x < W + 30:
+            if rnd.random() < 0.93:
+                cx, r = x + rnd.uniform(-5, 5), 14.5
+                cy = y - 44 + rnd.uniform(-5, 4)
+                gris = lambda c: sum(c) / 3                         # noqa: E731
+                # apagados y hacia el azul de la noche: el público acompaña, no compite con el protagonista
+                tono = lambda c: tuple(int((v * 0.55 + gris(c) * 0.3 + az * 0.15) * luz) for v, az in zip(c, (60, 80, 150)))  # noqa: E731
+                r_, p_ = tono(rnd.choice(ropa)), tono(rnd.choice(piel))
+                if rnd.random() < 0.16:              # unos cuantos con los brazos arriba
+                    for sx in (-1, 1):
+                        d.line((cx + sx * 17, cy + 28, cx + sx * 25, cy - 24), fill=r_, width=9)
+                        d.ellipse((cx + sx * 25 - 6, cy - 34, cx + sx * 25 + 6, cy - 22), fill=p_)
+                d.rounded_rectangle((cx - 22, cy + 15, cx + 22, cy + 80), radius=14, fill=r_)
+                d.ellipse((cx - r, cy - r * 1.15, cx + r, cy + r * 1.15), fill=tono(rnd.choice(pelo)))
+                d.ellipse((cx - r * 0.82, cy - r * 0.6, cx + r * 0.82, cy + r * 1.12), fill=p_)
+            x += 54
+    d.rectangle((0, PISO - 128, W, PISO + 40), fill=(20, 28, 62) if noche else (34, 52, 104))      # barda de la cancha
+    d.rectangle((0, PISO - 128, W, PISO - 114), fill=(30, 178, 150))
+    for x in range(0, W, 400):
+        d.rectangle((x, PISO - 114, x + 5, PISO + 40), fill=(12, 18, 44))
+    techo = primera - filas * alto_fila - 40
+    d.rectangle((0, techo - 34, W, techo + 10), fill=(16, 20, 44) if noche else (92, 104, 132))    # visera del techo
+    im = im.filter(ImageFilter.GaussianBlur(5))
+    if noche:
+        brillo = Image.new("RGB", (W // 8, H // 8))                                                # halo de los reflectores
+        b = ImageDraw.Draw(brillo)
+        torres = [W * k for k in (0.08, 0.29, 0.5, 0.71, 0.92)]
+        for x in torres:
+            b.ellipse((x / 8 - 42, (techo - 290) / 8 - 18, x / 8 + 42, (techo - 290) / 8 + 18), fill=(120, 140, 190))
+        from PIL import ImageChops
+        im = ImageChops.screen(im, brillo.filter(ImageFilter.GaussianBlur(14)).resize((W, H), Image.BICUBIC))
+        d = ImageDraw.Draw(im)
+        for x in torres:
+            d.rectangle((x - 9, techo - 250, x + 9, techo - 30), fill=(24, 30, 58))
+            d.rounded_rectangle((x - 150, techo - 350, x + 150, techo - 230), radius=12, fill=(24, 30, 58))
+            for i in range(6):
+                for j in range(2):
+                    d.ellipse((x - 140 + i * 48, techo - 340 + j * 52, x - 100 + i * 48, techo - 296 + j * 52), fill=(255, 250, 232))
+    return im
+
+
+def vestir_actores(plan: dict, deporte: str) -> None:
+    """Lo que se viste cuando los personajes ya están armados: el número y el traje de los nadadores."""
+    if deporte == "natacion":
+        for p in P.PERSONAJES:
+            if getattr(p, "actor", None):
+                p.actor.de_nadador()
+    poner_numero(plan)
+
+
+def poner_numero(plan: dict) -> None:
+    """El número de la playera (campo `numero`) en el pecho y la espalda del protagonista, pegado a la tela del actor
+    (o del muñeco) para que siga su forma."""
+    txt = str(plan.get("numero") or "")
+    if not txt or not P.PERSONAJES:
+        return
+    import bmesh
+    p = P.PERSONAJES[0]
+    s = p.s
+    actor = getattr(p, "actor", None)
+    tela = next((o for o in actor.mallas if o.name.startswith("GEO-rain-top")), None) if actor else None
+    tela = tela or bpy.data.objects[f"{p.raiz.name.removesuffix('_raiz')}_tronco"]
+    claro = sum(P.EQUIPOS[p.equipo % len(P.EQUIPOS)][0]) > 1.6
+    mat = E.material("lab_dorsal", (0.02, 0.04, 0.12) if claro else (0.95, 0.95, 0.95), 0.6)
+    for lado, atras in (("pecho", 0), ("espalda", 1)):
+        c = bpy.data.curves.new(f"dorsal_{lado}", "FONT")
+        c.body, c.font, c.size = txt, bpy.data.fonts.load(str(E.FONT)), (0.2 if atras else 0.15) * s
+        c.align_x = c.align_y = "CENTER"
+        o = bpy.data.objects.new(f"dorsal_{lado}", c)
+        bpy.context.collection.objects.link(o)
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.convert(target="MESH")
+        o.select_set(False)
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        for _ in range(3):                                      # más vértices: se acomoda a la curva del pecho
+            bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > 0.02 * s], cuts=1)
+            bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.materials.append(mat)
+        o["sin_choque"] = 1
+        o.parent = p.torso
+        o.location = (0, (0.32 if atras else -0.32) * s, (0.3 if atras else 0.29) * s)
+        o.rotation_euler = (math.radians(90), 0, math.pi * atras)
+        w = o.modifiers.new("tela", "SHRINKWRAP")
+        w.target, w.wrap_method = tela, "PROJECT"
+        w.use_project_z, w.use_negative_direction, w.use_positive_direction = True, True, False
+        w.offset, w.project_limit = 0.006 * s, 0.6 * s
+
+
+# ---------------------------------------------------------------- la palabra de la cifra
+
+ALTO_PALABRA, AIRE = 0.62, 0.2        # alto del renglón y su separación del número, en unidades del mundo
+ETIQUETA: dict = {}                   # dónde quedó el renglón: {"pos": Vector, "abajo": z}
+
+
+def _numero_abajo() -> tuple | None:
+    """(objetos, x del centro, y, z de abajo, z de arriba) del número grande ya colocado, con su unidad si trae."""
+    objs = [o for o in bpy.data.objects if o.get("texto") and o.name.split(".")[0] in ("numero", "unidad")]
+    if not objs:
+        return None
+    cajas = [E._caja(o) for o in objs]
+    return (objs, (min(c[0] for c in cajas) + max(c[1] for c in cajas)) / 2, objs[0].location.y,
+            min(c[2] for c in cajas), max(c[3] for c in cajas))
+
+
+def _dorar(o) -> None:
+    """Dorado de verdad: el amarillo de siempre salía beige con las luces del estadio."""
+    b = o.data.materials[0].node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (1.0, 0.4, 0.0, 1)
+    b.inputs["Metallic"].default_value = 0.35
+
+
+def reservar_etiqueta(plan: dict, r: dict) -> None:
+    """Deja el hueco de la palabra debajo del número y le pide a la cámara que lo vea. En la jugada de siempre el número
+    está pegado a los atletas: ahí sube lo que ocupa el renglón. La palabra se escribe en el montaje (ES y EN)."""
+    ETIQUETA.clear()
+    for p in P.PERSONAJES:                     # en la alberca el actor nadaba con pantalón y tenis
+        p.traje_entero = P.ROPA == "natacion"
+    n = _numero_abajo()
+    if not n:
+        return
+    objs, x, y, abajo, arriba = n
+    for o in objs:
+        if o.name.startswith("numero"):
+            _dorar(o)
+    if plan.get("palabra"):
+        if not r.get("cifra_lista"):
+            for o in objs:
+                o.location.z += ALTO_PALABRA + AIRE
+            abajo, arriba = abajo + ALTO_PALABRA + AIRE, arriba + ALTO_PALABRA + AIRE
+        ETIQUETA["pos"] = Vector((x, y, abajo - AIRE - ALTO_PALABRA / 2))
+    # aire arriba del número: que no quede pegado a la orilla ni debajo de la marca de agua
+    r["puntos"] = list(r.get("puntos") or []) + [(x, y, arriba + 0.45)]
+
+
+def _ver(punto):
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
+    v = world_to_camera_view(sc, sc.camera, Vector(punto))
+    return v.x, 1 - v.y
+
+
+def _renglon() -> tuple:
+    """(x, y, alto) del renglón en el cuadro actual, de 0 a 1 desde arriba a la izquierda."""
+    p = ETIQUETA["pos"]
+    x, y = _ver(p)
+    return x, y, abs(_ver(p + Vector((0, 0, ALTO_PALABRA / 2)))[1] - _ver(p - Vector((0, 0, ALTO_PALABRA / 2)))[1])
+
+
+def guardar_etiqueta(plan: dict, frames: int, fps: int, destino: Path) -> None:
+    """Dónde va la palabra en cada cuadro (la cámara se mueve): lo lee lab3d.poner_etiqueta al montar el video."""
+    destino.unlink(missing_ok=True)
+    if not ETIQUETA:
+        return
+    sc = bpy.context.scene
+    cuadros = []
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+        cuadros.append([round(v, 5) for v in _renglon()])
+    sc.frame_set(1)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps({"palabra": plan["palabra"], "fps": fps, "entra": 0.4, "cuadros": cuadros}), encoding="utf-8")
+
+
+def revisar_textos(frames: int) -> list[dict]:
+    """Control del laboratorio: ni el número ni su palabra tapan una cara, y los dos quedan dentro del cuadro y arriba de
+    la zona donde YouTube pone sus botones (80% de la altura)."""
+    out = []
+    n = _numero_abajo()
+    if not n:
+        return out
+    objs, sc = n[0], bpy.context.scene
+    for f in range(max(1, int(frames * 0.2)), frames + 1, 6):
+        sc.frame_set(f)
+        cajas = {}
+        x0, x1, z0, z1 = (g(E._caja(o)[k] for o in objs) for k, g in ((0, min), (1, max), (2, min), (3, max)))
+        esq = [_ver((x, n[2], z)) for x in (x0, x1) for z in (z0, z1)]
+        cajas["NUMERO"] = (min(e[0] for e in esq), min(e[1] for e in esq), max(e[0] for e in esq), max(e[1] for e in esq))
+        if ETIQUETA:
+            x, y, alto = _renglon()
+            medio = min(0.47, 0.5 * max(cajas["NUMERO"][2] - cajas["NUMERO"][0], 6 * alto * 0.5 * 16 / 9))
+            cajas["PALABRA"] = (x - medio, y - alto / 2, x + medio, y + alto / 2)
+        for nombre, (a, b, c, d) in cajas.items():
+            fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))
+            if fuera > 0.005:
+                out.append({"regla": f"{nombre}_FUERA", "cuadro": f, "a": nombre.lower(), "b": "", "hondura": round(fuera, 3)})
+            for p in P.PERSONAJES:
+                centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s))
+                cx, cy = _ver(centro)
+                rad = abs(_ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
+                ancho = min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8)      # la cabeza es más angosta que alta
+                alto_ = min(d, cy + rad) - max(b, cy - rad)
+                if ancho > 0 and alto_ > 0.1 * rad:
+                    out.append({"regla": f"{nombre}_TAPA_CARA", "cuadro": f, "a": nombre.lower(), "b": p.raiz.name,
+                                "hondura": round(alto_ / (2 * rad), 3)})
+    sc.frame_set(1)
+    return out
+
+
 # ---------------------------------------------------------------- la escena
 
-def _cifra(plan: dict, x: float, z: float, fps: int, maximo: float | None = None) -> None:
+PLANO_MEDIO = {"mira_fija": True, "cerca": 4.5, "cifra_lista": True}      # la cámara tan cerca como quepan los puntos
+
+
+def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = None) -> float:
+    """El número grande con su palabra debajo; todo queda arriba de `piso`. Regresa la altura de arriba (o `piso`)."""
     c = plan.get("cifra") or {}
-    if c.get("valor"):
-        E._numero_con_unidad(str(c["valor"]), "", (x, 0.6, E._z(z)), 3.0, fps, maximo)
+    if not c.get("valor"):
+        return piso
+    E._numero_con_unidad(str(c["valor"]), "", (x, 0.6, E._z(piso + 2)), 3.0, fps, maximo)
+    objs, _, _, abajo, arriba = _numero_abajo()
+    sube = piso + (ALTO_PALABRA + AIRE if plan.get("palabra") else 0.0) - abajo
+    for o in objs:
+        o.location.z += sube
+    return arriba + sube
+
+
+def _marco(x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> list:
+    return [(x, y, z) for x in (x0, x1) for z in (z0, z1)]
 
 
 def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
@@ -339,72 +734,84 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
 
 
 def _bandera(plan, frames, fps):
-    t = bandera_tela(plan.get("pais", ""), plan.get("tela"), -1.55, 1.2, 6.6, 3.4)
-    p = P.Personaje("prota", (-2.4, -0.6, 0), 2.1, **P.prota())
-    senalar(p, 1, frames, fps, Vector((0.2, 1.2, 4.6)))
-    _cifra(plan, 0.0, 8.0, fps)
-    puntos = E._orillas(p) + [(-1.6, 1.2, 0.0), (-1.6, 1.2, 6.8), (2.0, 1.2, 6.8), (2.0, 1.2, 3.8)]
-    return {"ancho": 2.8, "puntos": puntos, "mira_z": 3.4}
+    bandera_tela(plan.get("pais", ""), plan.get("tela"), -1.0, 1.2, 6.5, 3.1)
+    p = P.Personaje("prota", (-1.55, -0.9, 0), 2.1, **P.prota())
+    senalar(p, 1, frames, fps, Vector((0.4, -0.5, 5.0)))
+    arriba = _cifra(plan, 0.0, 7.0, fps)
+    return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "mira_z": (0.8 + max(6.9, arriba)) / 2,
+            "puntos": _marco(-2.2, -0.9, 0.8, 4.0, -0.9) + _marco(-1.1, 2.15, 4.2, 6.9, 1.2)}
 
 
 def _pregunta(plan, deporte, frames, fps):
-    p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, **P.prota())
+    p = P.Personaje("piensa", (-0.95, 0, 0), 2.4, **P.prota())
+    p.dedos_actor = {"r": "relajada", "l": "relajada"}
     P.pensar(p, 1, frames, fps)
-    E._texto_pop("?", (1.5, 1.0, 5.6), 4.2, E.YELLOW, int(0.3 * fps), fps, "pregunta")
+    _dorar(E._texto_pop("?", (1.25, 0.8, 5.2), 4.2, E.YELLOW, int(0.3 * fps), fps, "pregunta"))
     nombre = plan.get("objeto")
     if nombre:
-        alto = 0.9 if nombre in lab3d.BALONES else 1.3
-        pedestal(1.25, -1.2, 0.9, 0.62)
-        o = objeto3d(nombre, (1.25, -1.2, 0.9 + alto / 2 + 0.02), alto)
+        alto = 1.0 if nombre in lab3d.BALONES else 1.4
+        pedestal(1.2, -1.0, 0.9, 0.62)
+        o = objeto3d(nombre, (1.2, -1.0, 0.9 + alto / 2 + 0.02), alto)
         if o:
             E.aparecer(o, int(0.2 * fps), fps)
             girar(o, frames, plano=nombre in PLANOS)
-    return {"ancho": 2.6, "puntos": E._orillas(p) + [(1.25, -1.2, 0.0), (1.25, -1.2, 2.4)]}
+    return {**PLANO_MEDIO, "ancho": 2.2, "toma": 4, "mira_z": 2.9, "puntos": _marco(-1.8, 1.9, 0.3, 4.7) + _marco(0.55, 1.85, 0.3, 2.4, -1.0)}
 
 
 def _objeto(plan, deporte, frames, fps):
     nombre = plan.get("objeto") or lab3d.BALONES.get(deporte) and next(
         k for k, v in lab3d.BALONES.items() if v == E.BALON.get(deporte))
-    alto = 1.9 if nombre in lab3d.BALONES else 1.8 if nombre in PLANOS else 2.8
-    pedestal(0.0, 0.0, 1.2, 1.1)
-    centro = 1.2 + (alto * 0.3 - 0.03 if nombre == "silbato" else alto / 2) + 0.05   # el silbato es más bajo que ancho
+    alto = 1.9 if nombre in lab3d.BALONES else 1.8 if nombre in PLANOS and nombre != "medalla" else 2.8
+    base = 0.8
+    pedestal(0.0, 0.0, base, 1.05)
+    centro = base + (alto * 0.3 - 0.03 if nombre == "silbato" else alto / 2) + 0.05   # el silbato es más bajo que ancho
     o = objeto3d(nombre or "medalla", (0.0, 0.0, centro), alto)
     if o is None:
         return None
     E.aparecer(o, int(0.15 * fps), fps)
     girar(o, frames, 0.5, plano=nombre in PLANOS)
     enfocar((0.0, 0.0, centro))
-    _cifra(plan, 0.0, 6.4, fps)
-    return {"ancho": 1.9, "puntos": [(-1.3, 0.0, 0.0), (1.3, 0.0, 0.0), (0.0, 0.0, 1.2 + alto + 0.2)], "mira_z": 2.6}
+    tope = base + alto + 0.35
+    arriba = _cifra(plan, 0.0, tope, fps, maximo=3.4)
+    return {**PLANO_MEDIO, "ancho": 1.9, "toma": 4, "puntos": _marco(-1.35, 1.35, 0.1, tope), "mira_z": (0.1 + arriba) / 2}
 
 
 def _festejo(plan, frames, fps):
+    """Uno, dos o tres festejando. En grupo, el protagonista va adelante y los demás un paso atrás: así caben juntos y
+    grandes en el cuadro vertical (en fila la cámara tenía que irse hasta que se veían del tamaño de un dedo)."""
     n = max(1, min(3, int(plan.get("grupo") or 1)))
-    xs = {1: (0.0,), 2: (-1.3, 1.3), 3: (-2.5, 0.0, 2.5)}[n]
-    centro = len(xs) // 2
+    sitios = {1: ((0.0, 0.0),), 2: ((-0.95, -0.4), (1.0, 0.9)), 3: ((0.0, -0.7), (-1.3, 0.9), (1.3, 0.9))}[n]
     puntos = []
     nombre = plan.get("objeto")
-    for i, x in enumerate(xs):
-        prota = i == centro
-        p = P.Personaje(f"fest{i}", (x, 0.5 if not prota else 0.0, 0), 2.1, **(P.prota() if prota else P.otro(i + 1)))
+    piso = 5.0
+    for i, (x, y) in enumerate(sitios):
+        prota = i == 0
+        p = P.Personaje(f"fest{i}", (x, y, 0), 2.1, **(P.prota() if prota else P.otro(i)))
+        p.cara_actor = "risa"
         if prota and nombre in ("trofeo", "antorcha"):
             P.festejar(p, 1, frames, fps, 0.0, 0.8, estilo="trofeo")
-            o = objeto3d(nombre, (x, 0, 0), 1.8)
+            p.dedos_actor = {"r": "puno", "l": "puno"}
+            o = objeto3d(nombre, (x, y, 0), 1.8)
             o["en_mano"] = p.raiz.name.removesuffix("_raiz")
             E._pegar_a_mano(o, p, 1, frames, "r", (0.0, 0, -0.5 if nombre == "trofeo" else 0.2))
-            puntos.append((x + 0.3, 0.0, 5.6))
+            puntos.append((x + 0.3, y, 5.6))
+            piso = 5.9
         else:
+            p.dedos_actor = {"r": "puno", "l": "puno"} if i % 2 == 0 else {"r": "relajada", "l": "relajada"}
             P.parado(p, 1 + i * 4, frames, fps, mira=0.0, animo=1.0)
-        puntos += E._orillas(p, 1.0)
-    _cifra(plan, 0.0, 7.8, fps)
-    return {"ancho": 1.6 + 1.3 * (n - 1), "puntos": puntos}
+        puntos += [(x + (a - x) * 0.7, b, max(c, 0.25)) for a, b, c in E._orillas(p, 1.0)]
+    arriba = _cifra(plan, 0.0, piso, fps, maximo=3.8)
+    return {**PLANO_MEDIO, "ancho": 1.6 + 0.6 * (n - 1), "puntos": puntos, "toma": 4,
+            "mira_z": (0.25 + max(arriba, 4.9)) / 2}
 
 
 def _senala(plan, deporte, frames, fps):
-    """Señala lo que dice la voz: el objeto en su columna, la cifra, o los dos (la cifra arriba del objeto)."""
-    p = P.Personaje("senala", (-1.4, 0.0, 0), 2.3, **P.prota())
+    """Señala lo que dice la voz: el objeto en su columna, la cifra, o los dos (la cifra arriba de todo). La cifra va
+    arriba y la persona debajo, de la rodilla para arriba: al lado, cada uno ocupaba la mitad del ancho y salía chico."""
     nombre = plan.get("objeto")
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
+    p = P.Personaje("senala", (-1.3 if nombre else -0.7, 0.0, 0), 2.3, **P.prota())
+    arriba = 4.4
     if nombre:
         pedestal(1.4, -0.4, 1.0, 0.7)
         alto = 1.0 if nombre in lab3d.BALONES else 1.5
@@ -413,14 +820,17 @@ def _senala(plan, deporte, frames, fps):
         girar(o, frames, plano=nombre in PLANOS)
         objetivo = Vector((1.4, -0.4, 1.4 + alto / 2))
         if con_cifra:
-            _cifra(plan, 0.9, 6.3, fps, maximo=3.6)
+            arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.8)
+        marco = _marco(-2.0, 2.05, 0.5, 4.4)
     elif con_cifra:
-        _cifra(plan, 1.35, 5.0, fps, maximo=3.4)
-        objetivo = Vector((1.3, 0.6, 4.6))
+        arriba = _cifra(plan, 0.15, 5.0, fps, maximo=3.8)
+        objetivo = Vector((0.95, 0.2, 5.0))
+        marco = _marco(-1.6, 1.3, 1.0, 4.4)
     else:                       # «mira, ahí»: señala la cancha, a lo lejos, y la cámara la deja ver detrás
         objetivo = Vector((3.0, 6.0, 3.2))
+        marco = _marco(-1.6, 1.3, 0.6, 4.6)
     senalar(p, 1, frames, fps, objetivo)
-    return {"ancho": 2.6, "puntos": E._orillas(p) + [(2.4, 0.0, 0.0), (2.4, 0.0, 3.0)], "mira_z": 3.0}
+    return {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": marco, "mira_z": (marco[0][2] + arriba) / 2}
 
 
 def _presenta(plan, deporte, frames, fps):
@@ -429,23 +839,27 @@ def _presenta(plan, deporte, frames, fps):
         return None
     if nombre in ("trofeo", "antorcha"):
         return _festejo({**plan, "grupo": 1, "objeto": nombre}, frames, fps)
-    radio = 0.42 if nombre in lab3d.BALONES and nombre not in ("pelota_tenis", "pelota_tenis_blanca",
-                                                                 "pelota_tenis_negra", "pelota_golf",
-                                                                 "pelota_beisbol", "disco") else 0.22
+    chicos = ("pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra", "pelota_golf", "pelota_beisbol", "disco")
+    radio = 0.42 if nombre in lab3d.BALONES and nombre not in chicos else 0.3 if nombre == "medalla" else 0.22
     sitio = (0.0, -0.2)
     p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
+    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "amable"
     ruta = P.presentar(p, 1, frames, fps, sitio, radio, mira=0.0)
-    o = objeto3d(nombre, tuple(ruta[1][0]), radio * 2)
+    o = medalla_suelta(tuple(ruta[1][0]), radio, liston=False) if nombre == "medalla" \
+        else objeto3d(nombre, tuple(ruta[1][0]), radio * 2)
     o["en_mano"] = "presenta"
     o.rotation_mode = "XYZ"
     gira = nombre in lab3d.BALONES and nombre != "disco"
     for f in range(1, frames + 1):
         o.location = ruta[f][0]
         if gira:
-            o.rotation_euler = ruta[f][1]
+            t = (f - 1) / fps          # el ovoide se mece acostado, con las agujetas hacia la cámara
+            o.rotation_euler = (0.2 * math.sin(t * 1.3), 0.16 * math.sin(t * 0.9), 0.25 * math.sin(t * 0.7)) \
+                if nombre == "balon_americano" else ruta[f][1]
         o.keyframe_insert("location", frame=f)
         if gira:
             o.keyframe_insert("rotation_euler", frame=f)
-    _cifra(plan, 0.0, 7.4, fps)
-    return {"ancho": 1.3, "mira_z": 3.4, "mira_fija": True, "toma": 4, "cerca": 4.5,
-            "puntos": [(-1.1, -0.2, 2.0), (1.1, -0.2, 2.0), (0.0, -0.2, 4.9)]}
+    con_cifra = bool((plan.get("cifra") or {}).get("valor"))
+    arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.4)
+    return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4,
+            "puntos": _marco(-1.1, 1.1, 1.9 if con_cifra else 2.0, 4.9, -0.2)}

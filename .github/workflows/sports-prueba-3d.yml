@@ -101,6 +101,7 @@ jobs:
           path: |
             out-sports/prep/*/3d/*/trozos/*.mp4
             out-sports/prep/*/3d/*/trozos/*.png
+            out-sports/prep/*/3d/*/trozos/*.json
           if-no-files-found: ignore
           retention-days: 2
 

@@ -1876,17 +1876,23 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     ESCALA_Z = 0.62
     global VERTICAL
     VERTICAL = vertical
+    lab = None
+    if v.get("dibujo") and os.getenv("ENTY_3D_LAB") == "1":    # laboratorio: tribuna, playera y superficie del dibujo
+        from sports import escena_lab3d as lab
+        campo_png = lab.preparar(v["dibujo"], deporte, campo_png, sys.modules[__name__])
     viaje = T.es_travelling(v, deporte)
     dep_viaje = deporte if deporte in T.TRAVELLING else "atletismo"
     avance = T.VEL_REAL[dep_viaje] * ESCALA_ATLETA[dep_viaje] * segundos if viaje else None
     cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance,
-                    noche=v.get("tipo") == "cierre" or bool((v.get("dibujo") or {}).get("noche")))
+                    noche=bool(lab) or v.get("tipo") == "cierre" or bool((v.get("dibujo") or {}).get("noche")))
     import sports.personaje3d as P
     P.vestir(dep_viaje if viaje else deporte)    # calzado, medias y traje del deporte; y quién es el protagonista
     pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")
     P.CON_ACTOR = bool(pedidos and (pedidos == "todos" or deporte in pedidos.split(","))
                        and bpy.app.version >= (5, 2, 0))
     r = accion(v, deporte, frames, fps)
+    if lab:
+        lab.reservar_etiqueta(v["dibujo"], r)       # el hueco de la palabra de la cifra (se escribe en el montaje)
     if deporte == "golf" and not any(o.name.startswith("asta_hoyo") for o in bpy.data.objects):
         bandera_hoyo((3.3, 4.6, 0))   # en las escenas sin jugada también hay una bandera de verdad, al fondo
     if deporte == "tenis" and v.get("tipo") in ("pregunta", "cierre"):
@@ -1904,9 +1910,13 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
         doblar_con_actores(deporte, [f for f in (cuadros or range(1, frames + 1)) if 1 <= f <= frames])
     if revisar:   # control de calidad: no renderiza, mide cuadro por cuadro (ver sports/calidad3d.py)
         from sports import calidad3d
-        r = calidad3d.guardar(calidad3d.revisar(frames), salida / "calidad.json")
+        hallazgos = calidad3d.revisar(frames) + (lab.revisar_textos(frames) if lab else [])
+        r = calidad3d.guardar(hallazgos, salida / "calidad.json")
         print(json.dumps(r, ensure_ascii=False))
         return
+    if lab:
+        lab.vestir_actores(v["dibujo"], deporte)
+        lab.guardar_etiqueta(v["dibujo"], frames, fps, salida / "etiqueta.json")
     quiero = set(cuadros) if cuadros else None
     ultimo = max(quiero) if quiero else frames
     for f in range(1, min(frames, ultimo) + 1):
@@ -1932,12 +1942,15 @@ def doblar_con_actores(deporte: str, frames: list) -> None:
     for i, p in enumerate(P.PERSONAJES):
         act = actor3d.Actor(nombre, (0, 0, 0), 1.65)
         playera, short = P.EQUIPOS[p.equipo % len(P.EQUIPOS)]
-        act.ropa(playera, short)
+        act.ropa(playera, playera if getattr(p, "traje_entero", False) else short)
         act.quitar_bufanda()
         if p.equipo != mio or i > 0:     # el protagonista es siempre el mismo; los demás, otras personas
             otros += 1
             act.variar(otros)
-        act.doblar(p, frames, "sonrisa")
+        p.actor = act
+        act.doblar(p, frames, getattr(p, "cara_actor", "sonrisa"))
+        for lado, gesto in getattr(p, "dedos_actor", {}).items():    # solo el laboratorio pide manos (escena_lab3d)
+            act.dedos(lado, gesto)
         print(f"   actor {nombre} dobla a {p.raiz.name}", flush=True)
 
 

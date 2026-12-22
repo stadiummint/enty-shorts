@@ -14,7 +14,7 @@ from datetime import datetime
 from enty.render import _mix_music, _narration_track, _run
 from enty.voice import duration
 
-from . import config, graficos, guion as guion_mod, musica, publicar, voz
+from . import config, graficos, guion as guion_mod, lab3d, musica, publicar, voz
 
 
 def durations(g: dict, voices: dict) -> list[float]:
@@ -78,6 +78,13 @@ def produce(g: dict, work, final) -> dict:
         from . import ilustrado
         silent_en = work / "video_mudo_en.mp4"
         ilustrado.render_video(g, durs, silent_en, idioma="en")
+        _run(["-i", str(silent_en), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["en"]), "-filter_complex", fc,
+              "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+              "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
+              str(video_en)])
+    elif lab3d.ACTIVO:    # laboratorio 3D (nunca en producción): la palabra de la cifra también va en inglés
+        silent_en = work / "video_mudo_en.mp4"
+        graficos.render_video(g, durs, silent_en, idioma="en")
         _run(["-i", str(silent_en), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["en"]), "-filter_complex", fc,
               "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
               "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
