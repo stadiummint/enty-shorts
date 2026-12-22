@@ -457,7 +457,8 @@
     "youtube_id": "m6zhjmDrkDo",
     "description_es": "¿Tu peque pregunta a dónde se va el sol? Nubi lo extraña y no quiere dormir, hasta que sus amigos le cuentan que el sol también descansa y mañana vuelve. Un cuento tranquilo para dormir.",
     "publicar_en": "2026-12-22T13:00:00Z",
-    "segundos": 36.0
+    "segundos": 36.0,
+    "en_lista": true
   },
   {
     "date": "2026-12-22",
