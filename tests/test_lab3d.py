@@ -41,9 +41,37 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.faltantes({"lugar": "bandera", "pais": "MEX"}, "futbol"), [])
         self.assertIn("lugar sala_tv", lab3d.faltantes({"lugar": "sala_tv"}, "futbol"))
         self.assertIn("objeto pulpo", lab3d.faltantes({"lugar": "objeto", "objeto": "pulpo"}, "hockey"))
-        self.assertIn("etiqueta de la cifra",
-                      lab3d.faltantes({"lugar": "pista", "accion": "senalar", "cifra": {"valor": "15", "etiqueta": "KM"}},
-                                      "atletismo"))
+        self.assertEqual(lab3d.faltantes({"lugar": "pista", "accion": "senalar", "camiseta": "azul", "numero": "42",
+                                          "cifra": {"valor": "15", "etiqueta": "KM"}}, "atletismo"), [])
+        self.assertIn("camiseta rosa", lab3d.faltantes({"lugar": "pista", "camiseta": "rosa"}, "atletismo"))
+        self.assertIn("superficie hule", lab3d.faltantes({"lugar": "tenis", "superficie": "hule"}, "tenis"))
+
+    def test_playeras_y_superficies_son_las_del_2d(self):
+        """Los colores que acepta el `dibujo` son los del 2D: si allá se agrega uno, el laboratorio también lo necesita."""
+        from sports import ilustrado
+        self.assertEqual(set(lab3d.PLAYERAS), set(ilustrado.CAMISETAS))
+        self.assertEqual({"dura", *lab3d.SUPERFICIES}, set(ilustrado.SUPERFICIES_TENIS))
+
+    def test_palabra_de_la_cifra_en_los_dos_idiomas(self):
+        p = lab3d.plan_3d({"dibujo": {"lugar": "tenis", "accion": "senalar",
+                                      "cifra": {"valor": "643", "etiqueta": "GOLPES", "etiqueta_en": "SHOTS"}}}, 0, "tenis")
+        self.assertEqual(p["palabra"], {"es": "GOLPES", "en": "SHOTS"})
+
+    def test_la_palabra_se_escribe_en_su_lugar_y_solo_cuando_entra(self):
+        from PIL import Image
+        datos = {"palabra": {"es": "AÑO", "en": "YEAR"}, "fps": 30, "entra": 0.4, "cuadros": [[0.5, 0.3, 0.05]] * 60}
+        negro = Image.new("RGBA", (1080, 1920), (0, 0, 0, 255))
+        self.assertIsNone(lab3d.poner_etiqueta(negro, datos, 0.2).convert("RGB").getbbox())
+        caja = {k: lab3d.poner_etiqueta(negro, datos, 1.5, k).convert("RGB").getbbox() for k in ("es", "en")}
+        for x0, y0, x1, y1 in caja.values():
+            self.assertLess(abs((x0 + x1) / 2 - 540), 12)
+            self.assertLess(abs((y0 + y1) / 2 - 576), 40)
+        self.assertGreater(caja["en"][2] - caja["en"][0], caja["es"][2] - caja["es"][0])
+
+    def test_la_jugada_lleva_la_cifra_sin_repetir_la_unidad(self):
+        v = {"tipo": "numero", "valor": "2", "unidad": "m",
+             "dibujo": {"lugar": "alberca", "cifra": {"valor": "2", "etiqueta": "METROS"}}}
+        self.assertNotIn("unidad", lab3d.visual_de_jugada(v))
 
     def test_el_lugar_manda_sobre_el_deporte_del_guion(self):
         self.assertEqual(lab3d.deporte_de({"lugar": "alberca"}, "general"), "natacion")

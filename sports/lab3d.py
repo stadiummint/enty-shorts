@@ -53,8 +53,12 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet"
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato"}
+# playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
+PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
+            "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
+SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 # campos del dibujo que el laboratorio ya respeta
-CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche"}
+CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero"}
 
 
 def visual_de_jugada(v: dict) -> dict:
@@ -63,7 +67,7 @@ def visual_de_jugada(v: dict) -> dict:
     equipos de hockey: CUERPOS_SE_ATRAVIESAN en el control del laboratorio, 21 dic)."""
     d = v.get("dibujo") or {}
     cifra = (d.get("cifra") or {}).get("valor")
-    if d.get("lugar") in CANCHAS and d.get("accion") in JUGADA and cifra and v.get("tipo") != "numero":
+    if d.get("lugar") in CANCHAS and d.get("accion") in JUGADA and cifra:    # la unidad («min») sobra: va la palabra
         return {"tipo": "numero", "valor": str(cifra), "dibujo": d}
     return v
 
@@ -78,8 +82,10 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"acción {accion}")
     if obj and obj not in OBJETOS:
         out.append(f"objeto {obj}")
-    if (plan.get("cifra") or {}).get("etiqueta"):
-        out.append("etiqueta de la cifra")
+    if plan.get("camiseta") and plan["camiseta"] not in PLAYERAS:
+        out.append(f"camiseta {plan['camiseta']}")
+    if plan.get("superficie", "dura") not in {"dura", *SUPERFICIES}:
+        out.append(f"superficie {plan['superficie']}")
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
         out.append(f"campo {k}")
     return out
@@ -92,6 +98,10 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
     plan = ilustrado._plan(sc, idx, deporte)
     if plan.get("lugar") == "bandera" and plan.get("pais"):
         plan["tela"] = str(tela_bandera(plan["pais"]))
+    c = plan.get("cifra") or {}
+    if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
+        plan["palabra"] = {"es": c["etiqueta"].upper(),
+                           "en": ilustrado._etq(c["etiqueta"], "en", c.get("etiqueta_en")).upper()}
     plan["slug"] = slug
     return plan
 
@@ -116,6 +126,33 @@ def tela_bandera(pais: str) -> Path:
     x0, y0 = 100 + 4, 100 + 14
     img.convert("RGB").crop((x0, y0, x0 + w - 8, y0 + h - 28)).resize((1024, 680)).save(destino)
     return destino
+
+
+# ---------------------------------------------------------------- la palabra de la cifra (AÑO / YEAR)
+
+def leer_etiqueta(carpeta: Path) -> dict | None:
+    """Lo que dejó Blender (escena_lab3d.guardar_etiqueta) junto a los cuadros o a los pedazos de una escena."""
+    for p in (carpeta / "etiqueta.json", carpeta / "cuadros" / "etiqueta.json", carpeta / "trozos" / "etiqueta.json"):
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8"))
+    return None
+
+
+def poner_etiqueta(img, datos: dict, t: float, idioma: str = "es"):
+    """Escribe la palabra debajo del número 3D, siguiéndolo cuadro por cuadro. Va en el montaje y no en la escena
+    para que el español y el inglés salgan del mismo render."""
+    from . import ilustrado
+    from PIL import Image
+    x, y, alto = datos["cuadros"][min(len(datos["cuadros"]) - 1, max(0, int(t * datos["fps"])))]
+    k = ilustrado.pop(t, datos["entra"], 0.35)
+    if k <= 0.01:
+        return img
+    capa = Image.new("RGBA", (config.WIDTH, config.HEIGHT), (0, 0, 0, 0))
+    ilustrado.texto_con_borde(capa, datos["palabra"][idioma], x * config.WIDTH, y * config.HEIGHT,
+                              int(max(64, min(118, alto * config.HEIGHT))), (255, 255, 255), grosor=9, escala=k,
+                              tipo="etiqueta")
+    base = img.convert("RGBA")
+    return Image.alpha_composite(base, capa if capa.size == base.size else capa.resize(base.size, Image.LANCZOS))
 
 
 # ---------------------------------------------------------------- medidor: qué tan listo está el 3D
@@ -174,17 +211,24 @@ def _blender(t: dict, extra: list[str]) -> subprocess.CompletedProcess:
 def muestra(rutas: list[Path], escala: int, muestras: int, momento: float) -> Path:
     """Un cuadro de cada escena (al `momento` de su duración, 0 a 1) en una hoja de contactos."""
     from PIL import Image, ImageDraw
+
+    from .graficos import _campo_png
     base = config.OUT / "lab3d" / "muestra"
     cuadros = []
     for t in _trabajos(rutas, base):
         f = max(1, int(t["segundos"] * 30 * momento))
-        r = _blender(t, ["--escala", str(escala), "--muestras", str(muestras), "--cuadros", str(f)])
+        Path(t["salida"]).mkdir(parents=True, exist_ok=True)
+        campo = _campo_png(t["deporte"], False, Path(t["salida"]) / "campo.png")     # la cancha, como en el video
+        r = _blender(t, ["--campo", str(campo), "--escala", str(escala), "--muestras", str(muestras), "--cuadros", str(f)])
         png = Path(t["salida"]) / f"{f:05d}.png"
         if r.returncode or not png.exists():
             print(f"✗ {t['nombre']}: {(r.stderr or r.stdout)[-300:]}")
             continue
         print(f"✓ {t['nombre']}  {t['visual']['dibujo'].get('lugar')} / {t['visual']['dibujo'].get('accion')}")
-        cuadros.append((t["nombre"], Image.open(png).convert("RGB")))
+        im, etq = Image.open(png).convert("RGB"), leer_etiqueta(Path(t["salida"]))
+        if etq:
+            im = poner_etiqueta(im, etq, (f - 1) / 30).convert("RGB")
+        cuadros.append((t["nombre"], im))
     if not cuadros:
         raise SystemExit("No salió ningún cuadro")
     w, h = cuadros[0][1].size

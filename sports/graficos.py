@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from . import config as C
+from . import config as C, lab3d
 
 W, H = C.WIDTH, C.HEIGHT
 DRIFT = 140                     # px de paneo lateral del fondo por escena
@@ -816,6 +816,8 @@ def render_unidad(u: dict) -> bool:
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", str(FPS_3D), "-start_number",
                     str(u["desde"]), "-i", str(tmp / "%05d.png"), "-c:v", "libx264", "-preset", "medium", "-crf", "12",
                     "-pix_fmt", "yuv420p", str(trozo)], check=True)
+    if (tmp / "etiqueta.json").exists():     # laboratorio 3D: dónde va la palabra de la cifra (la escribe el montaje)
+        (tmp / "etiqueta.json").replace(trozo.parent / "etiqueta.json")
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()
@@ -857,7 +859,7 @@ def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, s
     return e if e.files else None
 
 
-def render_video(guion: dict, durs: list[float], out: Path) -> list[bool]:
+def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es") -> list[bool]:
     """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido)."""
     deporte = guion.get("deporte", "general")
     en_3d = []
@@ -878,11 +880,16 @@ def render_video(guion: dict, durs: list[float], out: Path) -> list[bool]:
         e3d = escena_3d(sc.get("visual", {}), dep, dur, idx, carpeta_3d(guion["slug"], idx), (W, H),
                         solo_existente=os.getenv("SPORTS_3D_LOCAL", "0") != "1") if USAR_3D else None
         en_3d.append(e3d is not None)
+        etiqueta = None
+        if e3d is not None and lab3d.ACTIVO:       # laboratorio: la palabra de la cifra, en el idioma del video
+            etiqueta = lab3d.leer_etiqueta(carpeta_3d(guion["slug"], idx))
         last = None
         for f in range(frames):
             t = f / C.FPS
             if e3d is not None:
                 canvas = e3d.frame(t)  # la cámara ya se mueve dentro de la escena 3D
+                if etiqueta:
+                    canvas = lab3d.poner_etiqueta(canvas, etiqueta, t, idioma)
             else:
                 off = int(DRIFT * (f / max(frames - 1, 1)))
                 if idx % 2:

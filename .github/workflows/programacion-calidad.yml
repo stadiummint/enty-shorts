@@ -36,7 +36,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow numpy requests   # lo justo: las pruebas no tocan la red ni renderizan
+      # Lo justo: las pruebas no tocan la red ni renderizan. Cairo, porque las del laboratorio 3D comparan con el 2D.
+      - run: |
+          sudo apt-get update && sudo apt-get install -y libcairo2
+          pip install cairocffi pillow numpy requests
       - name: Reglas de la programación
         run: python -m salud.programa --comprobar
       - name: Pruebas del Reloj, del límite de YouTube y de la copia a redes

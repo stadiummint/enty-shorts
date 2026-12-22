@@ -129,14 +129,33 @@ class Actor:
         b.rotation_euler = Euler((math.radians(x), math.radians(y), math.radians(z)))
         self._upd()
 
+    # cuánto se cierra cada falange (grados): los dedos del actor venían siempre abiertos, como de maniquí
+    MANOS = {"senala": {"Index": 2, "Middle": 78, "Ring": 82, "Pinky": 84, "Thumb": 38},
+             "puno": {"Index": 80, "Middle": 82, "Ring": 84, "Pinky": 84, "Thumb": 40},
+             "relajada": {"Index": 14, "Middle": 20, "Ring": 25, "Pinky": 28, "Thumb": 10},
+             "agarra": {"Index": 24, "Middle": 24, "Ring": 26, "Pinky": 28, "Thumb": 12}}
+
+    def dedos(self, lado: str, gesto: str) -> None:
+        """Forma de la mano (`MANOS`): señalar con el índice, puño, relajada o agarrando algo redondo."""
+        for dedo, grados in self.MANOS[gesto].items():
+            for k in (1, 2, 3):
+                b = self.pb.get(f"FK-{dedo}{k}.{lado.upper()}")
+                if b is not None:
+                    b.rotation_mode = "XYZ"
+                    b.rotation_euler = Euler((math.radians(grados), 0, 0))
+        self._upd()
+
     def cara(self, gesto: str) -> None:
         r = math.radians
         jaw, comisura, ceja = {"sonrisa": (3, 0.009, 0.003), "feliz": (10, 0.010, 0.006),
+                               "risa": (9, 0.016, 0.007), "amable": (4, 0.012, 0.005),
                                "asombro": (14, 0.002, 0.009)}.get(gesto, (0, 0, 0))
         self.pb["MSTR-Jaw"].rotation_mode = "XYZ"
         self.pb["MSTR-Jaw"].rotation_euler = Euler((r(jaw), 0, 0))
         for s in ("L", "R"):
-            self.pb[f"ACT-Lips_Corner.{s}"].location = (0, comisura, 0)
+            # las sonrisas del laboratorio también ensanchan la boca; solo subir la comisura la fruncía
+            ancho = {"risa": 0.013, "amable": 0.012}.get(gesto, 0.0) * (1 if s == "L" else -1)
+            self.pb[f"ACT-Lips_Corner.{s}"].location = (ancho, comisura, 0)
             self.pb[f"MSTR-Eyebrow.{s}"].location = (0, 0, ceja)
         self._upd()
 
@@ -327,6 +346,16 @@ class Actor:
                         o.animation_data.drivers.remove(d)
             if "scarf" in o.name:
                 o.hide_render = True
+
+    def de_nadador(self) -> None:
+        """Descalzo, sin cola de caballo y con los pies de verdad (los tapaban los tenis): para la alberca."""
+        for o in self.mallas:
+            if o.name.startswith(("GEO-rain-shoes", "GEO-rain-hair_ponytail", "GEO-rain-hairband", "GEO-rain-hair_strand")):
+                o.hide_render = True
+            if o.name.startswith("GEO-rain-body") and "nomask" not in o.name:
+                for m in o.modifiers:
+                    if m.type == "MASK":
+                        m.show_render = m.show_viewport = False
 
     def ropa(self, playera, pantalon) -> None:
         """Tiñe la playera y el pantalón con los colores del equipo sin perder la tela: el color original pasa a

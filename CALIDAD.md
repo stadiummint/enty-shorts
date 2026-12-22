@@ -75,6 +75,9 @@ python -m sports.lab3d --revisar --cola        # el control 3D (las reglas de ar
 python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # hoja con un cuadro de cada escena
 ```
 
+`--revisar` agrega reglas propias del laboratorio (`escena_lab3d.revisar_textos`): `NUMERO_TAPA_CARA` y `PALABRA_TAPA_CARA`
+(el número o su palabra encima de una cara) y `NUMERO_FUERA` y `PALABRA_FUERA` (se sale del cuadro o baja del 80% de la altura).
+
 El 3D está listo para el salto cuando el medidor da 100% y `--revisar` da 0. La tarea diaria «Laboratorio 3D de Enty Sports»
 (5:43 PM) hace la hoja de muestra con el actor Rain, la critica con la skill `design-critique` (pedido de SM del 21 dic:
 «hasta llegar a un nivel profesional»), corrige lo que salga y suma lo siguiente del medidor. Lo que falta sale ordenado de lo que más
@@ -85,6 +88,14 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Objetos planos (cronómetro, medalla, silbato) de canto: no se reconocían al girar | hoja del laboratorio, 21 dic | `PLANOS`: se mecen ±20° de frente en vez de dar la vuelta |
 | Al unir piezas, el giro de la primera se perdía (el silbato salía acostado y flotando) | hoja del laboratorio, 21 dic | `_unir` aplica rotación y escala antes de girar el objeto |
 | Balones blancos sin textura en el laboratorio | hoja del laboratorio, 21 dic | escena3d corre como `__main__`: el laboratorio recibe ese módulo y usa sus texturas y medidas |
+| La cifra salía sola («29», «6») y no se sabía de qué | hoja del 21 dic (tarde), guion 059 | la palabra (MINUTOS / MINUTES) va debajo del número y lo sigue cuadro por cuadro: Blender guarda dónde va (`etiqueta.json`) y el montaje la escribe en cada idioma (`lab3d.poner_etiqueta`) |
+| Personajes chicos: ocupaban un tercio del cuadro y los grupos se veían del tamaño de un dedo | misma hoja, 056 escenas 2 y 5, 059 escenas 1 a 3 | `PLANO_MEDIO`: la cámara se acerca hasta donde quepan los puntos de la escena; la cifra va arriba de la persona y no a un lado; en grupo el protagonista va adelante y los demás un paso atrás |
+| La playera no era la del dibujo (el guion pide azul y salía verde) | 056 | `lab3d.PLAYERAS`; nadie más lleva el color del protagonista; también `numero` (pecho y espalda) y `superficie` de tenis |
+| Tribuna de puntos de colores, como papel tapiz, y cielo rosa que cambiaba de una escena a otra | 056 y 059 | `fondo_lab`: público con cabeza y brazos, apagado y desenfocado, reflectores y barda; lomas con árboles en golf y ciclismo; el mismo fondo en todo el video, también en las carreras |
+| La hoja de muestra salía sin las líneas de la cancha | 056 y 059 | `--muestra` pasa la misma imagen de cancha que usa el video |
+| Mano abierta de maniquí al señalar y boca sin sonrisa | 056 y 059 | `Actor.dedos` (señala con el índice, puño, relajada, agarra) y las caras `amable` y `risa` |
+| Medalla con dos tiras cortadas en el aire; balón de americano liso, parecía un huevo | 056 escena 4, 040 | listón completo y estrella en relieve; cintas y agujetas, acostado |
+| Nadadores con pantalón, tenis y cola de caballo parada | 028 | `Actor.de_nadador`: descalzos y traje de un solo color |
 | Una escena «en la alberca» de un Short de deporte general salía en el estadio de fútbol | `021` escena 4 | `lab3d.deporte_de`: el lugar del dibujo decide la cancha |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
@@ -162,12 +173,15 @@ python -m salud.programa --tabla         # la programación del día
   mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
 
 - La escena tiene que mostrar lo que dice la voz: en el laboratorio 3D (21 dic) ya se actúa el `dibujo` en la mitad
-  de la cola. Falta, en orden: la palabra de la cifra (MUNDIAL, KILOS; va encima en el montaje para tener español e
-  inglés), lodo, fábrica, taller, sala con tele, imprenta, parque y los objetos draisiana, saco verde, perro, pulpo,
-  tabla de surf, camiseta de lunares y cinturón (`python -m sports.lab3d --cola` da la lista al día).
+  de la cola; desde la tarde del 21 dic, en 86% (la palabra de la cifra, la playera, el número y la superficie ya
+  salen). Falta, en orden: lodo, taller, perro, marcador, comparación, imprenta, fábrica, parque, sala con tele y los
+  objetos pulpo, tabla de surf, camiseta de lunares y cinturón (`python -m sports.lab3d --cola` da la lista al día).
+- Laboratorio 3D, lo que la crítica del 21 dic dejó pendiente: la jugada genérica de béisbol con cifra (029) deja al
+  personaje chico; el pantalón largo del actor en fútbol, tenis y básquet (falta short); los nadadores sin gorra ni
+  goggles; y revisar los movimientos en un video de prueba (hasta hoy solo se han visto cuadros fijos).
 - Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
   niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
-- Expresiones de cara: hay sonrisa, alegría y asombro fijos por escena y la mirada sigue la cabeza. Falta parpadeo y
+- Expresiones de cara: hay sonrisa, alegría y asombro (y en el laboratorio `amable` y `risa`) fijos por escena y la mirada sigue la cabeza. Falta parpadeo y
   que la mirada siga al balón.
 - Texto grande que no se entiende: en la prueba de béisbol (guion 007) la escena de Costa Rica muestra «CRI». Un niño no
   lee siglas; el número grande debe ser una cifra o una palabra completa corta (o una bandera). Falta la regla que lo
