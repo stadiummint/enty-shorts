@@ -82,7 +82,9 @@
     "publicar_en": "2026-12-22T19:00:00Z",
     "segundos": 523.1,
     "description_es": "¿Por qué tres goles son un hat-trick, por qué en golf se dice birdie y de dónde salió la palabra frisbee? Diez palabras del deporte con su historia real: bádminton, hat-trick, birdie, trampolín, soccer, snooker, derby, ping-pong, frisbee y rugby.",
-    "largo": true
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-22T18:25:28Z"
   },
   {
     "date": "2026-12-22",
