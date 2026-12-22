@@ -446,5 +446,89 @@
     "publicar_en": "2026-12-22T03:00:00Z",
     "segundos": 35.2,
     "en_lista": true
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "donde-se-va-el-sol",
+    "title_es": "¿A dónde se fue el sol, Nubi? 🌙",
+    "theme": "el sol siempre vuelve",
+    "setting": "la colina de noche",
+    "moral_es": "lo que se va de noche regresa en la mañana",
+    "youtube_id": "m6zhjmDrkDo",
+    "description_es": "¿Tu peque pregunta a dónde se va el sol? Nubi lo extraña y no quiere dormir, hasta que sus amigos le cuentan que el sol también descansa y mañana vuelve. Un cuento tranquilo para dormir.",
+    "publicar_en": "2026-12-22T13:00:00Z",
+    "segundos": 36.0
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "la-palabra-magica-de-kiki",
+    "title_es": "¡Kiki descubre una palabra mágica! ✨",
+    "theme": "pedir por favor",
+    "setting": "el huerto",
+    "moral_es": "pedir por favor abre muchas puertas",
+    "youtube_id": "n2E9lzNBQ7k",
+    "description_es": "¿Tu peque pide las cosas sin «por favor»? Kiki quiere una manzana ya, ya, ya, y Tito le enseña la palabra mágica que lo cambia todo.",
+    "publicar_en": "2026-12-22T15:00:00Z",
+    "segundos": 38.1
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "lumi-y-los-celos",
+    "title_es": "Lumi se siente celosa 💛",
+    "theme": "celos",
+    "setting": "la playa",
+    "moral_es": "hay amistad de sobra para todos",
+    "youtube_id": "RfPjXGw1_5s",
+    "description_es": "¿Tu peque se pone celoso cuando su amigo juega con otro? Lumi ve a Enty jugar con Kiki y se siente apartada, hasta que descubre que la amistad alcanza para todos.",
+    "publicar_en": "2026-12-22T17:00:00Z",
+    "segundos": 35.5
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "la-hoja-que-era-todo",
+    "title_es": "¡Una hoja que es barco, sombrero y cobija! 🍁",
+    "theme": "imaginación",
+    "setting": "el bosque en otoño",
+    "moral_es": "con imaginación, una hoja puede ser cualquier cosa",
+    "youtube_id": "XH6lIQ_ntTs",
+    "description_es": "¿Tu peque sabe jugar con poquito? Enty y Tito encuentran una sola hoja, y con imaginación la convierten en mil cosas.",
+    "publicar_en": "2026-12-22T21:00:00Z",
+    "segundos": 39.2
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "nubi-riega-de-mas",
+    "title_es": "¡Nubi regó demasiado! 💦",
+    "theme": "hacer las cosas con cuidado",
+    "setting": "los girasoles",
+    "moral_es": "ayudar también es saber cuánto",
+    "youtube_id": "DB2ZHYplZFw",
+    "description_es": "¿Tu peque a veces ayuda con demasiada energía? Nubi quiere regar los girasoles y termina empapando a todos, hasta que aprende a ayudar con cuidado.",
+    "publicar_en": "2026-12-22T23:00:00Z",
+    "segundos": 39.4
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "las-semillas-regadas",
+    "title_es": "¡Se regaron todas las semillas! 🌱",
+    "theme": "ordenar juntos",
+    "setting": "el huerto al atardecer",
+    "moral_es": "ordenar juntos es más rápido y divertido",
+    "youtube_id": "J8Un14DEH9I",
+    "description_es": "¿Ordenar es aburrido en tu casa? Kiki tira un montón de semillas y Enty le propone un juego para recogerlas juntos. Un cuento para hacer del orden algo divertido.",
+    "publicar_en": "2026-12-23T01:00:00Z",
+    "segundos": 37.9
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "el-regalo-de-nubi",
+    "title_es": "¡Nubi no tiene regalo para Tito! 🎂",
+    "theme": "un regalo hecho con cariño",
+    "setting": "la colina",
+    "moral_es": "el mejor regalo se hace con el corazón",
+    "youtube_id": "BOVIsZqZQw4",
+    "description_es": "¿Tu peque cree que un regalo tiene que ser comprado? Es el cumpleaños de Tito y Nubi no tiene nada que darle, hasta que descubre que puede regalar algo que solo ella sabe hacer.",
+    "publicar_en": "2026-12-23T03:00:00Z",
+    "segundos": 39.7
   }
 ]
