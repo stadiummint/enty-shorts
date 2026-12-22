@@ -712,6 +712,8 @@ def _marco(x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> list:
 def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E
     E = modulo
+    if plan.get("objeto") in lab3d.PARECIDOS:
+        plan = {**plan, "objeto": lab3d.PARECIDOS[plan["objeto"]]}
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
     E.SUBE_TEXTO, E.FONDO_TEXTO = 0.0, 0.6
     if obj and obj not in lab3d.OBJETOS:

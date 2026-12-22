@@ -186,6 +186,8 @@ python -m salud.programa --tabla         # la programación del día
   `lugar: agua` para objetos y personajes.
 - Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha,
   garrocha, guante de béisbol y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
+- Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con
+  el más parecido, `lab3d.PARECIDOS`), la vista de la T (`vista`) y el arco de París (`arco`).
 - Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol, y en
   algunos cuadros se ve la orilla oscura del fondo.
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
