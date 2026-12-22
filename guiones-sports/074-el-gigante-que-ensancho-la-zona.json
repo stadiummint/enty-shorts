@@ -1,0 +1,117 @@
+{
+  "slug": "el-gigante-que-ensancho-la-zona",
+  "deporte": "basquet",
+  "tema": "reglas",
+  "title_es": "¿Por qué la zona del básquet es tan ancha? 🏀",
+  "title_en": "Why is the basketball lane so wide? 🏀",
+  "miniatura": "La Regla Mikan",
+  "description_es": "En 1951, la NBA duplicó el ancho de la zona, de 6 a 12 pies, para alejar del aro a George Mikan. Le dicen la Regla Mikan. Aun así, volvió a ser campeón.",
+  "description_en": "In 1951, the NBA doubled the width of the lane, from 6 to 12 feet, to push George Mikan away from the basket. It's called the Mikan Rule. He still won more titles.",
+  "hashtags": [
+    "Basquet",
+    "NBA",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nba.com/history/legends/profiles/george-mikan",
+    "https://en.wikipedia.org/wiki/George_Mikan"
+  ],
+  "verificado": "2026-12-22: zona de 6 a 12 pies en 1951, «The Mikan Rule» (NBA.com, Wikipedia); 6 pies 10 pulgadas (2.08 m), lentes, regla de tres segundos y títulos de 1952, 1953 y 1954 después del cambio (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué la zona del básquet es tan ancha? Por un gigante con lentes: George Mikan.",
+      "narration_en": "Why is the basketball lane so wide? Because of a giant with glasses: George Mikan.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Medía dos metros con ocho y anotaba casi pegado al aro.",
+      "narration_en": "He was six foot ten and scored right next to the rim.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2.08",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "presentar",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "2.08",
+          "etiqueta": "METROS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La zona medía seis pies. En mil novecientos cincuenta y uno, la NBA la hizo de doce.",
+      "narration_en": "The lane was six feet wide. In nineteen fifty-one, the NBA made it twelve.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1950",
+            "valor": "6"
+          },
+          {
+            "etiqueta": "1951",
+            "valor": "12"
+          }
+        ],
+        "unidad": "ft"
+      },
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1950",
+            "valor": "6"
+          },
+          {
+            "etiqueta": "1951",
+            "valor": "12"
+          }
+        ],
+        "unidad": "PIES"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Nadie puede quedarse ahí más de tres segundos, así que tuvo que alejarse. Y siguió ganando títulos.",
+      "narration_en": "Nobody can stay there over three seconds, so he had to move away. And he kept winning titles.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "SEGUNDOS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Qué jugador de hoy merece su propia regla? Comenta.",
+      "narration_en": "Which player today deserves his own rule? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "el-portero-que-se-quedo-solo-en-la-niebla",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "El portero que se quedó solo en la niebla ⚽",
+  "title_en": "The goalkeeper left alone in the fog ⚽",
+  "miniatura": "Solo en la niebla",
+  "description_es": "El 25 de diciembre de 1937, el Chelsea contra Charlton se suspendió por niebla. El portero Sam Bartram no se enteró y siguió cuidando su portería unos 15 minutos, según contó en su autobiografía, hasta que un policía le avisó.",
+  "description_en": "On December 25, 1937, Chelsea v Charlton was abandoned because of fog. Goalkeeper Sam Bartram didn't notice and kept guarding his goal for about 15 minutes, as he told in his autobiography, until a policeman let him know.",
+  "hashtags": [
+    "Futbol",
+    "HistoriaDelFutbol",
+    "Porteros"
+  ],
+  "fuentes": [
+    "https://www.snopes.com/fact-check/goalkeeper-lost-in-fog/",
+    "https://en.wikipedia.org/wiki/Sam_Bartram",
+    "https://www.cafc.co.uk/news/view/5e01ce42c5b77/history-a-look-at-charltons-christmas-day-clashes"
+  ],
+  "verificado": "2026-12-22: Chelsea-Charlton, Stamford Bridge, 25 dic 1937, suspendido 1-1 por niebla; Bartram solo unos 15 minutos y un policía le avisó (Snopes, con nota de AP del 27 dic 1937; Wikipedia; Charlton Athletic). El tiempo sale de su autobiografía, por eso se dice «unos». La foto que circula es de otro portero (Jack Kelsey, 1954): no usarla.",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas seguir solo en la niebla porque nadie te avisó que el partido terminó?",
+      "narration_en": "Can you imagine playing on alone in the fog because nobody told you the match was over?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "niebla": true
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Le pasó al portero Sam Bartram, del Charlton, en la Navidad de mil novecientos treinta y siete.",
+      "narration_en": "It happened to Charlton goalkeeper Sam Bartram on Christmas Day, nineteen thirty-seven.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1937"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "noche": false,
+        "cifra": {
+          "valor": "1937",
+          "etiqueta": "NAVIDAD",
+          "etiqueta_en": "CHRISTMAS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La niebla tapó la cancha del Chelsea y el árbitro suspendió el partido.",
+      "narration_en": "Fog covered Chelsea's ground and the referee stopped the match.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "silbato"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Todos se fueron. Él siguió cuidando su portería unos quince minutos, hasta que llegó un policía.",
+      "narration_en": "Everyone left. He kept guarding his goal for about fifteen minutes, until a policeman came.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "15",
+        "unidad": "min"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "niebla": true,
+        "cifra": {
+          "valor": "15",
+          "etiqueta": "MINUTOS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Cuánto habrías esperado tú, solo en la niebla? Comenta.",
+      "narration_en": "How long would you have waited, alone in the fog? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "niebla": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}

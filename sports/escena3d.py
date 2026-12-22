@@ -1622,7 +1622,8 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         its += [{}] * (2 - len(its))
         nums = [_num(it.get("valor", d)) for it, d in zip(its, (5, 3, 1))]
         tres = len(its) == 3
-        personas = not tres and all(n == int(n) and 0 < n <= 12 for n in nums)
+        # una medida (6 y 12 pies) no son 6 y 12 personas: con unidad van columnas
+        personas = not tres and not v.get("unidad") and all(n == int(n) and 0 < n <= 12 for n in nums)
         mx = max(*nums, 1)
         # Quién festeja lo dice el guion ("gana": "mayor" o "menor"): no siempre gana el número más grande
         # (en un récord de tiempo gana el menor, y a veces solo se comparan dos cantidades). Sin eso, nadie.
@@ -1665,7 +1666,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                     orden = fila * 3 + ((2 - colu) if k == 0 else colu)   # primero los que van más al centro
                     fi = 1 + orden * max(1, int(0.09 * fps))
                     ff = fi + int(1.1 * fps)
-                    salida = (sg * 11.0, destino[1], destino[2])
+                    salida = (sg * (11.0 + 1.2 * (orden % 3)), destino[1], destino[2])   # formados, no encimados
                     p = P.Personaje(f"eq{k}_{i}", salida, 1.6, equipo=tono[k], seed=i + 10 * k, mira=-sg * math.pi / 2)
                     for f in range(1, fi):
                         p.pose(f, pos=Vector((salida[0], salida[1], salida[2] + p.alto_cadera)), mira=-sg * math.pi / 2)

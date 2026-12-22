@@ -1,0 +1,91 @@
+{
+  "slug": "para-que-sirve-la-red-del-basquet",
+  "deporte": "basquet",
+  "tema": "orígenes",
+  "title_es": "¿Para qué sirve la red del básquet? 🏀",
+  "title_en": "What is the net on a basketball hoop for? 🏀",
+  "miniatura": "¿Para qué sirve la red?",
+  "description_es": "La red deja ver y oír si el tiro entró, y frena el balón. Al principio la canasta tenía fondo y había que sacar el balón cada vez; en 1912 la red abierta por abajo ya era lo normal.",
+  "description_en": "The net lets you see and hear whether the shot went in, and it slows the ball down. At first the basket had a bottom and someone had to get the ball out every time; by 1912 the open net was the norm.",
+  "hashtags": [
+    "Basquet",
+    "Basketball",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Net_(basketball)",
+    "https://hoopsaddict.com/why-is-there-a-net-on-a-basketball-hoop/",
+    "https://core77.com/posts/21821/the-design-of-basketball-part-1-the-role-of-new-england-snow-and-poor-equipment-design-21821"
+  ],
+  "verificado": "2026-12-22: la red ayuda a confirmar que el tiro entró (Wikipedia, Hoops Addict, Core77) y frena el balón (Hoops Addict); canasta de duraznos con fondo y escalera para sacar el balón (Core77); red abierta desde 1912 (Wikipedia; Hoops Addict: pruebas en 1906 y norma en 1912).",
+  "scenes": [
+    {
+      "narration_es": "¿Para qué sirve la red del básquet? Para saber si el tiro de verdad entró.",
+      "narration_en": "What is a basketball net for? To know if the shot really went in.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "canasta"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Sin red, un balón que cruza rápido el aro puede confundir a cualquiera.",
+      "narration_en": "Without a net, a ball flying through the rim can fool anyone.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Al principio la canasta tenía fondo: el balón se quedaba adentro y alguien subía por él.",
+      "narration_en": "At first the basket had a bottom: the ball stayed inside and someone climbed up to get it.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "presentar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil novecientos doce, la red abierta por abajo ya era lo normal.",
+      "narration_en": "By nineteen twelve, a net open at the bottom was the norm.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1912"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "canasta",
+        "cifra": {
+          "valor": "1912",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y además frena el balón. ¿La canasta de tu barrio tiene red? Comenta.",
+      "narration_en": "And it slows the ball down too. Does your local hoop have a net? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

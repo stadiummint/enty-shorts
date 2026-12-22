@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-limpian-el-piso-en-el-voleibol",
+  "deporte": "voleibol",
+  "tema": "curiosidades",
+  "title_es": "¿Por qué limpian el piso en pleno partido de voleibol? 🏐",
+  "title_en": "Why do they wipe the floor during a volleyball match? 🏐",
+  "miniatura": "7 segundos para secar",
+  "description_es": "Los jugadores de voleibol se lanzan al piso y dejan sudor. En torneos internacionales hay personas con toallas que entran al terminar el punto y tienen hasta 7 segundos para secar, para que nadie se resbale.",
+  "description_en": "Volleyball players dive and leave sweat on the floor. At international events, people with towels run in when the rally ends and have up to 7 seconds to wipe it dry, so nobody slips.",
+  "hashtags": [
+    "Voleibol",
+    "Volleyball",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://inside.cev.eu/media/bm4jik3r/new-guidelines-instructions-2025.pdf",
+    "https://tvf.org.tr/_dosyalar/MHGK_Belgeler/fivb-guidelines-and-instructions-2022.pdf",
+    "https://dailyjag.com/breaking-news/london-olympics-the-high-profile-sweaty-job-being-a-mopper/",
+    "https://www.caymancompass.com/1988/09/20/wipe-it-up-volleyballers-told"
+  ],
+  "verificado": "2026-12-22: cuatro «quick moppers» (dos por cancha), sentados junto a la mesa, entran al terminar el punto y tienen máximo 7 segundos, por seguridad (guías de arbitraje CEV 2025 y FIVB 2022; otra guía de la CEV dice 8); secan sudor (DailyJag, Cayman Compass).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué limpian el piso en pleno partido de voleibol? Por el sudor.",
+      "narration_en": "Why do they wipe the floor in the middle of a volleyball match? Because of sweat.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "trapear"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Los jugadores se lanzan por el balón y dejan el piso mojado.",
+      "narration_en": "Players dive for the ball and leave the floor wet.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En torneos internacionales hay cuatro personas con toallas, sentadas junto a la cancha.",
+      "narration_en": "At international events, four people with towels sit beside the court.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "4",
+          "etiqueta": "PERSONAS"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Cuando termina el punto, corren a secar. Tienen siete segundos como máximo.",
+      "narration_en": "When the rally ends, they rush in to dry it. They get seven seconds at most.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro",
+        "cifra": {
+          "valor": "7",
+          "etiqueta": "SEGUNDOS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Así nadie se resbala. ¿Tú lo harías en siete segundos? Comenta.",
+      "narration_en": "That way nobody slips. Could you do it in seven seconds? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "trapear"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

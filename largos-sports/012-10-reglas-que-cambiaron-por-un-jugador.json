@@ -1,0 +1,917 @@
+{
+  "slug": "10-reglas-que-cambiaron-por-un-jugador",
+  "title_es": "10 reglas del deporte que cambiaron por un solo jugador 🏆",
+  "title_en": "10 sports rules that changed because of one player 🏆",
+  "miniatura": "Cambiaron la regla por él",
+  "description_es": "Un gigante que obligó a mover las líneas de la cancha, un pitcher de dos brazos, una bici con piezas de lavadora y un nadador que casi no salía del agua. Diez reglas del deporte que cambiaron por culpa de un jugador, cada una verificada con dos fuentes o más.",
+  "description_en": "A giant who forced the league to move the lines, a two-armed pitcher, a bike with washing machine parts and a swimmer who barely came up for air. Ten sports rules that changed because of one player, each checked against two or more sources.",
+  "tags": [
+    "reglas del deporte",
+    "datos curiosos del deporte",
+    "historia del deporte",
+    "reglas que cambiaron",
+    "sports rules",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Deportes",
+    "ReglasDelDeporte",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-22: cada dato con 2 fuentes abiertas o más. Mikan, zona de 6 a 12 pies en 1951 (NBA.com, Wikipedia). McCracken y el cambio de 1925, 4,700 a 6,373 goles (Newcastle United, Wikipedia, Sports Journalists); lo hacía con sus compañeros, por eso se dice «parte de la culpa». Venditte, 19 jun y 2 jul 2008 (MiLB, Wikipedia). Snead, prohibido desde el 1 ene 1968 (Golf.com, Golf Digest). Furukawa, 75 % bajo el agua, cambio en 1957 (ISHOF, SwimSwam, Olympedia, Wikipedia). Benedict, 9 ene 1918, tres minutos (NHL.com, Pink Puck, Wikipedia). Stabler, 10 sep 1978, 21-20 (Salón de la Fama, Wikipedia); la regla también aplica en cuarta oportunidad (Wikipedia). Obree, 51.596 km el 17 jul 1993, postura prohibida en 1994 (Wikipedia, Cycling Weekly, National Museums Scotland). Delamere, 7.70 m en 1974 (The Spinoff, SportBible, revista de WSU). Eddie Edwards, regla de los 50 o el 30 % (Olympics.com, Wikipedia). DESCARTADOS: Uwe Hohn y la jabalina (World Athletics dice que su récord no fue la causa) y Leigh Roose y las manos del portero (no hay causa oficial documentada).",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que una liga cambió el tamaño de su cancha para frenar a un solo jugador?",
+      "narration_en": "Did you know a league changed the size of its court markings to stop one single player?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy van diez reglas del deporte que cambiaron por culpa de una persona, y todas están verificadas.",
+      "narration_en": "Here are ten sports rules that changed because of one person, and all of them are verified.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Hay un pitcher de dos brazos, una bici con piezas de lavadora y un portero que se caía a propósito.",
+      "narration_en": "There is a two-armed pitcher, a bike with washing machine parts and a goalie who fell on purpose.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "rueda"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Quédate hasta la última: es la historia de alguien que quedó en último lugar y aun así cambió los Juegos Olímpicos.",
+      "narration_en": "Stay until the last one: it is the story of someone who finished last and still changed the Olympic Games.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "golpe"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El gigante que ensanchó la zona",
+      "capitulo_en": "The giant who widened the lane",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.nba.com/history/legends/profiles/george-mikan",
+        "https://en.wikipedia.org/wiki/George_Mikan"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué haces con un jugador que nadie puede parar? La NBA movió las líneas de la cancha.",
+          "narration_en": "What do you do with a player nobody can stop? The NBA moved the lines on the court.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba George Mikan. Medía dos metros con ocho y jugaba con unos lentes gruesos.",
+          "narration_en": "His name was George Mikan. He was six foot ten and played in thick glasses.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2.08",
+            "unidad": "m"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se paraba junto al aro, recibía el balón y anotaba casi sin que lo estorbaran.",
+          "narration_en": "He stood by the rim, got the ball and scored almost untouched.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La zona pintada medía apenas seis pies de ancho, así que siempre estaba cerca.",
+          "narration_en": "The painted lane was only six feet wide, so he was always close.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6",
+            "unidad": "ft"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y uno, la liga la duplicó: de seis a doce pies.",
+          "narration_en": "In nineteen fifty-one, the league doubled it: from six to twelve feet.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1950",
+                "valor": "6"
+              },
+              {
+                "etiqueta": "1951",
+                "valor": "12"
+              }
+            ],
+            "unidad": "ft"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagina el mensaje: no pudimos frenarte, así que vamos a repintar todas las canchas.",
+          "narration_en": "Imagine the message: we couldn't stop you, so we are going to repaint every court.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Como nadie puede quedarse ahí más de tres segundos, Mikan tuvo que alejarse del aro.",
+          "narration_en": "Since nobody can stay in there longer than three seconds, Mikan had to move away from the rim.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "unidad": "s"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Todavía le dicen la Regla Mikan. ¿Y funcionó? Más o menos: él siguió ganando campeonatos.",
+          "narration_en": "It is still called the Mikan Rule. Did it work? Sort of: he kept on winning championships.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El defensa del fuera de lugar",
+      "capitulo_en": "The offside defender",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.newcastleunited.com/en/hall-of-fame/bill-mccracken",
+        "https://en.wikipedia.org/wiki/Bill_McCracken",
+        "https://en.wikipedia.org/wiki/Offside_(association_football)",
+        "https://www.sportsjournalists.co.uk/sports-digest/the-season-that-it-rained-goals/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Si hoy discutes por un fuera de lugar, échale parte de la culpa a Bill McCracken.",
+          "narration_en": "If you argue about offside today, put some of the blame on Bill McCracken.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Era defensa del Newcastle a principios del siglo veinte, y jugó ahí diecinueve años.",
+          "narration_en": "He was a Newcastle defender in the early twentieth century, and he played there for nineteen years.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "19"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En esa época, el atacante necesitaba tener tres rivales entre él y la portería.",
+          "narration_en": "Back then, an attacker needed three opponents between him and the goal.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "McCracken lo aprovechó: daba un paso adelante en el momento justo y lo dejaba adelantado.",
+          "narration_en": "McCracken used it: he took one step forward at the right moment and left him offside.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Con sus compañeros lo hizo tan bien que los partidos se llenaron de silbatazos.",
+          "narration_en": "He and his teammates did it so well that matches filled up with whistles.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos veinticinco la regla cambió: en lugar de tres rivales, bastaban dos.",
+          "narration_en": "In nineteen twenty-five the rule changed: instead of three opponents, two were enough.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1924",
+                "valor": "3"
+              },
+              {
+                "etiqueta": "1925",
+                "valor": "2"
+              }
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El resultado fue una lluvia de goles. La liga inglesa pasó de cuatro mil setecientos a seis mil trescientos setenta y tres.",
+          "narration_en": "The result was a rain of goals. The English league went from four thousand seven hundred to six thousand three hundred seventy-three.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1925",
+                "valor": "4700"
+              },
+              {
+                "etiqueta": "1926",
+                "valor": "6373"
+              }
+            ]
+          },
+          "sonido": "whoosh"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El pitcher de los dos brazos",
+      "capitulo_en": "The two-armed pitcher",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.milb.com/milb/news/vendittes-versatility-prompts-new-rule/c-426813",
+        "https://en.wikipedia.org/wiki/Pat_Venditte"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué pasa cuando un pitcher que lanza con los dos brazos enfrenta a un bateador que batea de los dos lados?",
+          "narration_en": "What happens when a pitcher who throws with both arms faces a batter who hits from both sides?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pasó en junio de dos mil ocho, en las ligas menores. El pitcher era Pat Venditte.",
+          "narration_en": "It happened in June two thousand eight, in the minor leagues. The pitcher was Pat Venditte.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2008",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El bateador, Ralph Henriquez, se puso de un lado. Venditte cambió el guante de mano.",
+          "narration_en": "The batter, Ralph Henriquez, took one side. Venditte switched his glove to the other hand.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Entonces Henriquez cruzó al otro lado del plato, y Venditte volvió a cambiar. Y otra vez. Y otra.",
+          "narration_en": "So Henriquez crossed to the other side of the plate, and Venditte switched again. And again. And again.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Los umpires tuvieron que parar aquello y decidir quién escogía primero.",
+          "narration_en": "The umpires had to stop it and decide who had to choose first.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Dos semanas después salió la regla: el pitcher muestra con qué mano va a lanzar, y luego el bateador elige su lado.",
+          "narration_en": "Two weeks later came the rule: the pitcher shows which hand he will use, and then the batter picks his side.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Venditte usaba un guante especial de seis dedos, y en dos mil quince llegó a las Grandes Ligas.",
+          "narration_en": "Venditte used a special six-finger glove, and in two thousand fifteen he reached the major leagues.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El golpe prohibido del golf",
+      "capitulo_en": "Golf's banned stroke",
+      "deporte": "golf",
+      "fuentes": [
+        "https://golf.com/lifestyle/putting-croquet-sam-snead-rule-golf",
+        "https://www.golfdigest.com/story/sam-snead-used-to-putt-croquet-style-until-usga-banned-it-video"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Sam Snead fue uno de los mejores golfistas de la historia, pero un día la pelota dejó de entrar.",
+          "narration_en": "Sam Snead was one of the best golfers in history, but one day the ball stopped going in.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En el campeonato PGA de mil novecientos sesenta y seis le temblaban las manos hasta en los tiros más cortos.",
+          "narration_en": "At the nineteen sixty-six PGA Championship his hands were shaking even on the shortest putts.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que probó algo raro: se paró con un pie a cada lado de la línea, como en el croquet.",
+          "narration_en": "So he tried something odd: he stood with one foot on each side of the line, like in croquet.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Desde ahí veía el hoyo de frente y empujaba la pelota entre sus pies.",
+          "narration_en": "From there he saw the hole straight ahead and pushed the ball between his feet.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Le sirvió: terminó entre los diez primeros de ese torneo y también del Masters siguiente.",
+          "narration_en": "It helped: he finished in the top ten there and at the next Masters too.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero no a todos les gustó cómo se veía. Desde mil novecientos sesenta y ocho está prohibido.",
+          "narration_en": "But not everyone liked how it looked. Since nineteen sixty-eight it has been banned.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Snead no se rindió: puso los dos pies del mismo lado, siguió mirando al hoyo y así jugó el resto de su carrera.",
+          "narration_en": "Snead did not give up: he put both feet on the same side, kept facing the hole and played that way for the rest of his career.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "golpe"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El nadador submarino",
+      "capitulo_en": "The human submarine",
+      "deporte": "natacion",
+      "fuentes": [
+        "https://www.ishof.org/honoree/honoree-masaru-furukawa/",
+        "https://swimswam.com/how-breaststroke-became-two-strokes-and-how-one-swimmer-took-full-advantage/",
+        "https://en.wikipedia.org/wiki/Swimming_at_the_1956_Summer_Olympics_%E2%80%93_Men%27s_200_metre_breaststroke",
+        "https://www.olympedia.org/athletes/48739"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede ganar una carrera de natación casi sin que el público te vea?",
+          "narration_en": "Can you win a swimming race with the crowd barely seeing you?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Masaru Furukawa, de Japón, descubrió que en el estilo de pecho avanzaba más rápido por debajo del agua.",
+          "narration_en": "Masaru Furukawa, from Japan, found that in breaststroke he moved faster below the surface.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Y ninguna regla lo obligaba a salir, así que se quedaba abajo todo lo que aguantaba.",
+          "narration_en": "And no rule forced him to come up, so he stayed down as long as he could.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En los Juegos de Melbourne, en mil novecientos cincuenta y seis, nadó sumergido cerca de tres cuartas partes de la final.",
+          "narration_en": "At the Melbourne Games, in nineteen fifty-six, he swam about three quarters of the final underwater.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "75",
+            "unidad": "%"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Imagina verlo desde la tribuna: una alberca casi quieta y, de vez en cuando, una cabeza que sale por aire.",
+          "narration_en": "Imagine watching from the stands: an almost still pool and, now and then, a head coming up for air.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ganó el oro en los doscientos metros, con un compatriota en segundo lugar.",
+          "narration_en": "He won gold in the two hundred meters, with a fellow countryman in second place.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero era difícil de vigilar para los jueces y aburrido para el público, que solo veía agua.",
+          "narration_en": "But it was hard for judges to watch and dull for the crowd, who only saw water.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y siete la regla cambió, y desde entonces hay que sacar la cabeza en cada vuelta.",
+          "narration_en": "In nineteen fifty-seven the rule changed, and since then your head has to break the surface on every lap.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1956",
+              "1957"
+            ]
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El portero que se caía a propósito",
+      "capitulo_en": "The goalie who fell on purpose",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Clint_Benedict",
+        "https://www.nhl.com/news/clint-benedict-was-one-of-nhl-s-first-great-goalies-286889904",
+        "https://thepinkpuck.com/2019/01/09/this-day-in-hockey-history-january-9-1918-goalies-all-fall-down"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Hoy un portero de hockey se tira al hielo en cada jugada. Hace un siglo lo castigaban por eso.",
+          "narration_en": "Today a hockey goalie drops to the ice on every play. A century ago he was penalized for it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Tenía que quedarse de pie, y si se dejaba caer, podía pasar tres minutos fuera.",
+          "narration_en": "He had to stay on his feet, and if he went down, he could spend three minutes off the ice.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "unidad": "min"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Clint Benedict, portero de Ottawa, encontró el truco: hacía como que se resbalaba.",
+          "narration_en": "Clint Benedict, Ottawa's goalie, found the trick: he pretended to slip.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Él mismo contó que, si parecía un accidente, no lo castigaban. Y que se volvió muy bueno para eso.",
+          "narration_en": "He said himself that if it looked like an accident, there was no penalty. And that he got pretty good at it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Caía tanto de rodillas que los aficionados de Toronto le pusieron un apodo: Benny el que reza.",
+          "narration_en": "He dropped to his knees so often that Toronto fans gave him a nickname: Praying Benny.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El nueve de enero de mil novecientos dieciocho, la liga se cansó de discutir y lo permitió para todos.",
+          "narration_en": "On January ninth, nineteen eighteen, the league got tired of arguing and allowed it for everyone.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1918",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Benedict ganó cuatro veces la Copa Stanley, y los porteros de hoy siguen cayendo como él.",
+          "narration_en": "Benedict won the Stanley Cup four times, and goalies today still drop the way he did.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4",
+            "unidad": "x"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón que rodó hasta ganar",
+      "capitulo_en": "The ball that rolled to a win",
+      "deporte": "americano",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Holy_Roller_(American_football)",
+        "https://profootballhof.com/news/the-holy-roller"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Diez segundos, seis puntos abajo y un rival encima. Así nació una de las jugadas más raras de la NFL.",
+          "narration_en": "Ten seconds, six points down and a defender on top of him. That is how one of the NFL's strangest plays was born.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10",
+            "unidad": "s"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Fue el diez de septiembre de mil novecientos setenta y ocho, en San Diego. Los Raiders perdían veinte a catorce.",
+          "narration_en": "It was September tenth, nineteen seventy-eight, in San Diego. The Raiders were losing twenty to fourteen.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "SD",
+            "visitante": "OAK",
+            "goles_local": 20,
+            "goles_visitante": 14,
+            "extra": "1978"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ken Stabler, el mariscal de campo, vio que lo iban a derribar y soltó el balón hacia adelante.",
+          "narration_en": "Quarterback Ken Stabler saw he was about to be tackled and let the ball go forward.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Un compañero lo empujó con las manos, otro lo pateó, y Dave Casper cayó encima en la zona de anotación.",
+          "narration_en": "One teammate batted it with his hands, another kicked it, and Dave Casper fell on it in the end zone.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Los Raiders ganaron veintiuno a veinte. Años después, Stabler admitió que lo había soltado a propósito.",
+          "narration_en": "The Raiders won twenty-one to twenty. Years later, Stabler admitted he had let it go on purpose.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "SD",
+            "visitante": "OAK",
+            "goles_local": 20,
+            "goles_visitante": 21,
+            "extra": "1978"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La liga no quiso otra igual. Al año siguiente cambió la regla para los últimos dos minutos.",
+          "narration_en": "The league did not want another one. The next year it changed the rule for the final two minutes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2",
+            "unidad": "min"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Desde entonces, si alguien pierde el balón al final, de su equipo solo él puede recogerlo y avanzar.",
+          "narration_en": "Since then, if someone fumbles late in the game, he is the only one on his team who can pick it up and advance.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La bicicleta con piezas de lavadora",
+      "capitulo_en": "The bike with washing machine parts",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Graeme_Obree",
+        "https://www.cyclingweekly.com/news/latest-news/icons-of-cycling-graeme-obrees-old-faithful-174013",
+        "https://www.nms.ac.uk/discover-catalogue/graeme-obree-breaking-records-on-a-homemade-bicycle"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede romper un récord mundial con piezas de una lavadora?",
+          "narration_en": "Can you break a world record with parts from a washing machine?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El escocés Graeme Obree construyó su propia bici. En el eje de los pedales puso los rodamientos de una lavadora.",
+          "narration_en": "Scotland's Graeme Obree built his own bike. For the pedal axle he used bearings from a washing machine.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "También inventó una postura rara: los brazos doblados bajo el pecho, casi escondidos.",
+          "narration_en": "He also invented a strange position: arms folded under his chest, almost hidden.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En julio de mil novecientos noventa y tres fue por el récord de la hora. Falló y lo intentó otra vez al día siguiente.",
+          "narration_en": "In July nineteen ninety-three he went for the hour record. He failed, and tried again the very next day.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1993",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Y lo logró: más de cincuenta y un kilómetros en una hora, él solo contra el reloj.",
+          "narration_en": "And he did it: more than fifty-one kilometers in one hour, alone against the clock.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "51.596",
+            "unidad": "km"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Al año siguiente prohibieron su postura. Se enteró una hora antes de competir en el Mundial.",
+          "narration_en": "The next year his position was banned. He found out one hour before racing at the World Championships.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1",
+            "unidad": "h"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "¿Qué hizo? Inventó otra, con los brazos estirados como Superman, y fue campeón del mundo. También se la prohibieron.",
+          "narration_en": "What did he do? He invented another one, arms stretched out like Superman, and became world champion. They banned that too.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El salto con maromas",
+      "capitulo_en": "The somersault jump",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://thespinoff.co.nz/sport/18-02-2021/how-tuariki-delameres-flip-turned-the-sport-of-long-jump-on-its-head",
+        "https://magazine.wsu.edu/2016/08/04/staying-a-jump-ahead/",
+        "https://www.sportbible.com/athletics/athletics-long-jump-tuariki-delamere-somersault-745703-20251113"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Imagina un salto de longitud en el que el atleta da una vuelta completa en el aire.",
+          "narration_en": "Imagine a long jump in which the athlete does a full somersault in the air.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "No es un truco de circo. Lo hizo Tuariki Delamere, un estudiante de Nueva Zelanda, en mil novecientos setenta y cuatro.",
+          "narration_en": "It is no circus trick. Tuariki Delamere, a student from New Zealand, did it in nineteen seventy-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1974",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "La idea venía de la ciencia: al despegar, el cuerpo quiere irse hacia adelante, así que mejor usar ese giro.",
+          "narration_en": "The idea came from science: at takeoff, the body wants to tip forward, so why not use that spin.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En una competencia en Los Ángeles corrió, despegó, dio la maroma y cayó en la arena.",
+          "narration_en": "At a meet in Los Angeles he ran, took off, flipped and landed in the sand.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Midió siete metros con setenta, y él decía que apenas estaba aprendiendo a hacerlo.",
+          "narration_en": "It measured seven point seven meters, and he said he was still figuring out how to do it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7.70",
+            "unidad": "m"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Antes de la siguiente temporada, la federación internacional lo prohibió. Dijo que era demasiado peligroso.",
+          "narration_en": "Before the next season, the international federation banned it. They said it was too dangerous.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Delamere respondió que entonces habría que prohibir la gimnasia. Nunca sabremos hasta dónde se podía llegar con maromas.",
+          "narration_en": "Delamere answered that they should ban gymnastics, then. We will never know how far somersaults could go.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El águila que cambió los Olímpicos",
+      "capitulo_en": "The eagle who changed the Olympics",
+      "deporte": "general",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Eddie_the_Eagle",
+        "https://olympics.com/en/news/olympic-cinderellas-how-a-british-plasterer-became-ski-jumping-legend-eddie-the-"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede quedar en último lugar y volverse el más querido de los Juegos Olímpicos?",
+          "narration_en": "Can you finish last and become the most loved athlete at the Olympic Games?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Eddie Edwards trabajaba poniendo yeso en las paredes, y soñaba con competir por Gran Bretaña.",
+          "narration_en": "Eddie Edwards worked as a plasterer, and he dreamed of competing for Great Britain.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Eligió el salto de esquí. Usaba lentes tan gruesos que se le empañaban debajo de los goggles.",
+          "narration_en": "He chose ski jumping. His glasses were so thick that they fogged up under his goggles.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En Calgary, en mil novecientos ochenta y ocho, quedó último en sus dos pruebas.",
+          "narration_en": "In Calgary, in nineteen eighty-eight, he finished last in both of his events.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1988",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Él mismo se pagaba el deporte. Había llegado hasta ahí con muchas ganas y poco dinero.",
+          "narration_en": "He paid for the sport himself. He had made it there with a lot of heart and little money.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero saltó setenta y un metros, y el público lo adoró. En la clausura hablaron de los que volaron como un águila.",
+          "narration_en": "But he jumped seventy-one meters, and the crowd adored him. At the closing ceremony they spoke of those who soared like an eagle.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "71",
+            "unidad": "m"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Después pusieron un requisito: estar entre los cincuenta mejores o en el treinta por ciento más alto de las pruebas internacionales.",
+          "narration_en": "Afterward they set a requirement: be in the top fifty or the top thirty percent at international events.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "30",
+            "unidad": "%"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Le dicen la Regla de Eddie el Águila. Él intentó volver tres veces y ya no calificó, pero nadie lo ha olvidado.",
+          "narration_en": "It is known as the Eddie the Eagle Rule. He tried to return three times and never qualified, but nobody has forgotten him.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "unidad": "x"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: a veces una regla no nace en una oficina, sino de alguien que hizo algo que nadie esperaba.",
+      "narration_en": "There you have it: sometimes a rule is not born in an office, but from someone who did what nobody expected.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Unos lo hicieron por ingenio, otros por necesidad, y uno solo porque quería volar.",
+      "narration_en": "Some did it out of cleverness, others out of need, and one just because he wanted to fly.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Qué regla quitarías tú? Escríbela en los comentarios y suscríbete a Enty Sports. ¡Nos vemos!",
+      "narration_en": "Which rule would you get rid of? Write it in the comments and subscribe to Enty Sports. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "publico"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "el-golpe-prohibido-del-golf",
+  "deporte": "golf",
+  "tema": "reglas",
+  "title_es": "¿Por qué este golpe de golf está prohibido? ⛳",
+  "title_en": "Why is this golf stroke banned? ⛳",
+  "miniatura": "El golpe prohibido",
+  "description_es": "En 1966, Sam Snead empezó a tirar al hoyo como en el croquet, con un pie a cada lado de la línea. Desde el 1 de enero de 1968 las reglas del golf lo prohíben.",
+  "description_en": "In 1966, Sam Snead began putting croquet-style, with one foot on each side of the line. Since January 1, 1968, the rules of golf have banned it.",
+  "hashtags": [
+    "Golf",
+    "ReglasDelGolf",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://golf.com/lifestyle/putting-croquet-sam-snead-rule-golf",
+    "https://www.golfdigest.com/story/sam-snead-used-to-putt-croquet-style-until-usga-banned-it-video"
+  ],
+  "verificado": "2026-12-22: Snead cambió al estilo croquet en el PGA de 1966, donde quedó empatado en sexto; prohibido desde el 1 ene 1968 (Golf.com, Golf Digest). La queja de Bobby Jones es una versión que se cuenta, no va en el Short.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué este golpe de golf está prohibido? Lo hizo famoso el campeón Sam Snead.",
+      "narration_en": "Why is this golf stroke banned? Champion Sam Snead made it famous.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "croquet"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil novecientos sesenta y seis fallaba los tiros cortos y probó otro estilo: el del croquet.",
+      "narration_en": "In nineteen sixty-six he was missing short putts and tried another style: croquet.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1966"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1966",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Ponía un pie a cada lado de la línea y empujaba la pelota de frente.",
+      "narration_en": "He put one foot on each side of the line and pushed the ball straight ahead.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "croquet"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Le funcionó, pero las reglas lo prohibieron desde mil novecientos sesenta y ocho.",
+      "narration_en": "It worked, but the rules banned it from nineteen sixty-eight.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1968"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_golf",
+        "cifra": {
+          "valor": "1968",
+          "etiqueta": "PROHIBIDO",
+          "etiqueta_en": "BANNED"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Tú lo permitirías? Comenta. Este golpe sigue prohibido.",
+      "narration_en": "Would you allow it? Comment below. This stroke is still banned.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "croquet"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
