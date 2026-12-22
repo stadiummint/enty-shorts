@@ -1,0 +1,102 @@
+{
+  "slug": "por-que-los-porteros-de-hockey-usan-mascara",
+  "deporte": "hockey",
+  "tema": "historia",
+  "title_es": "¿Por qué los porteros de hockey usan máscara? 🏒",
+  "title_en": "Why do hockey goalies wear a mask? 🏒",
+  "miniatura": "Se negó a jugar sin ella",
+  "description_es": "El 1 de noviembre de 1959, Jacques Plante, portero de Montreal, se negó a volver al hielo sin su máscara casera. Ganaron 3 a 1 y la siguió usando.",
+  "description_en": "On November 1, 1959, Montreal goalie Jacques Plante refused to return to the ice without his homemade mask. They won 3-1 and he kept wearing it.",
+  "hashtags": [
+    "Hockey",
+    "NHL",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nhl.com/news/jacques-plante-100-greatest-nhl-hockey-players-284177320",
+    "https://artsandculture.google.com/story/how-jacques-plante-revolutionized-the-future-of-ice-hockey/lwUhLVSanBc4Lw?hl=en",
+    "https://thehockeywriters.com/jacques-plante-the-man-in-the-fiberglass-mask/"
+  ],
+  "verificado": "2026-12-22: 1 nov 1959 contra Nueva York, golpe en la cara, máscara casera, oposición del entrenador Toe Blake, triunfo 3-1 sin otro portero disponible (NHL.com, Google Arts & Culture, The Hockey Writers).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los porteros de hockey usan máscara? Porque uno se negó a jugar sin ella.",
+      "narration_en": "Why do hockey goalies wear a mask? Because one of them refused to play without it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "disco"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos cincuenta y nueve, un disco le pegó en la cara a Jacques Plante, de Montreal.",
+      "narration_en": "In nineteen fifty-nine, a puck hit Montreal's Jacques Plante in the face.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1959",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1959",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Volvió con una máscara hecha en casa. A su entrenador no le gustó nada.",
+      "narration_en": "He came back in a homemade mask. His coach did not like it at all.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "silbato"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "trabajar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Pero no había otro portero. Montreal ganó tres a uno.",
+      "narration_en": "But there was no other goalie. Montreal won three to one.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "MTL",
+        "visitante": "NYR",
+        "goles_local": 3,
+        "goles_visitante": 1,
+        "extra": "1959"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "marcador": [
+          "MONTREAL",
+          "NUEVA YORK",
+          3,
+          1
+        ]
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y ya no se la quitó. ¿Tú jugarías sin máscara? Comenta.",
+      "narration_en": "And he kept it on. Would you play without a mask? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

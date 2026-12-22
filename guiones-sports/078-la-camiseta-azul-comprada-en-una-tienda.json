@@ -1,0 +1,104 @@
+{
+  "slug": "la-camiseta-azul-comprada-en-una-tienda",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "La camiseta del Mundial que se compró en una tienda ⚽",
+  "title_en": "The World Cup shirt that was bought in a store ⚽",
+  "miniatura": "Comprada en una tienda",
+  "description_es": "En el Mundial de 1986, Argentina jugó contra Inglaterra con camisetas azules compradas en una tienda de la Ciudad de México. Les cosieron el escudo y les plancharon números de fútbol americano.",
+  "description_en": "At the 1986 World Cup, Argentina faced England in blue shirts bought in a Mexico City store. The crest was sewn on and American football numbers were ironed on.",
+  "hashtags": [
+    "Futbol",
+    "Argentina",
+    "Mexico86",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.elgrafico.com.ar/articulo/1088/4944/1986-la-historia-de-la-camiseta-azul-contra-los-ingleses",
+    "https://www.elfinanciero.com.mx/deportes/mundial-2026/2026/07/11/la-vez-que-la-seleccion-argentina-compro-playeras-para-el-mundial-del-86-en-tepito/"
+  ],
+  "verificado": "2026-12-22: compra en tiendas de la Ciudad de México, 38 camisetas, escudo cosido y números de fútbol americano planchados (El Gráfico, El Financiero). No se dice Tepito: El Financiero aclara que no está confirmado.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que Argentina venció a Inglaterra en un Mundial con camisetas compradas en una tienda?",
+      "narration_en": "Did you know Argentina beat England at a World Cup in shirts bought in a store?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en México, en mil novecientos ochenta y seis. Su camiseta azul era muy pesada.",
+      "narration_en": "It was Mexico, nineteen eighty-six. Their blue shirt was too heavy.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1986",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "azul",
+        "cifra": {
+          "valor": "1986",
+          "etiqueta": "MUNDIAL"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Recorrieron tiendas de la capital hasta encontrar treinta y ocho más ligeras.",
+      "narration_en": "They searched stores across the capital until they found thirty-eight lighter ones.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "38"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "azul",
+        "cifra": {
+          "valor": "38",
+          "etiqueta": "CAMISETAS",
+          "etiqueta_en": "SHIRTS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Les cosieron el escudo y les plancharon números de fútbol americano.",
+      "narration_en": "They sewed on the crest and ironed on American football numbers.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10"
+      },
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "balon"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Con esa camiseta, Maradona metió sus dos goles más famosos. ¿Cuánto pagarías por ella? Comenta.",
+      "narration_en": "In that shirt, Maradona scored his two most famous goals. How much would you pay for it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "camiseta": "azul",
+        "numero": 10
+      },
+      "sonido": "campana"
+    }
+  ]
+}

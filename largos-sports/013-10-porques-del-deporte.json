@@ -1,0 +1,787 @@
+{
+  "slug": "10-porques-del-deporte",
+  "title_es": "10 cosas que ves en el deporte y nadie te explica por qué 🤔",
+  "title_en": "10 things you see in sports and nobody explains why 🤔",
+  "miniatura": "¿Por qué hacen eso?",
+  "description_es": "¿Por qué el balón de rugby es ovalado? ¿Por qué las raquetas de ping-pong tienen dos colores? ¿Por qué barren el hielo en el curling? Diez porqués del deporte, cada uno verificado con dos fuentes o más.",
+  "description_en": "Why is a rugby ball oval? Why do ping-pong rackets have two colors? Why do curlers sweep the ice? Ten sports whys, each checked against two or more sources.",
+  "tags": [
+    "porqués del deporte",
+    "datos curiosos del deporte",
+    "reglas del deporte",
+    "historia del deporte",
+    "sports facts",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Deportes",
+    "DatosCuriosos",
+    "PorQue"
+  ],
+  "verificado": "2026-12-22: cada dato con 2 fuentes abiertas o más. Números: Cleveland 16 abr 1929 y Yankees al día siguiente, orden al bate (MLB, History). Champaña: Gurney y Foyt, 1967; antecedente de 1966 (24h-lemans, Top Gear). Raquetas: dos colores desde 1983, rojo y negro desde 1985, colores nuevos en 2021 (ITTF, Table Tennis England; Wikipedia dice 1986, se usó la ITTF). Boklöv: FIS y Smithsonian. Curling: McGill y Axios. Rugby: World Rugby Museum y Wikipedia. Gallito: Now I Know, Wikipedia y Badminton Bites. Voleibol: las fuentes dan 1998 (Geopop) y 1999 (De Gruyter), por eso se dice «a finales de los noventa». Gorros de waterpolo: Wikipedia y Mental Floss. Radio de la NFL: NFL Operations (1956, 1994, 2008) y Pro Football Network (punto verde, 15 segundos).",
+  "intro": [
+    {
+      "narration_es": "¿Por qué el balón de rugby es ovalado? ¿Y por qué una raqueta de ping-pong tiene un lado rojo y otro negro?",
+      "narration_en": "Why is a rugby ball oval? And why does a ping-pong racket have one red side and one black side?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Son cosas que ves cada vez que prendes la tele, y casi nadie te cuenta de dónde salieron.",
+      "narration_en": "You see these things every time you turn on the TV, and almost nobody tells you where they came from.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Aquí van diez porqués del deporte, todos verificados. Hay un esquiador castigado por volar feo y un casco que escucha voces.",
+      "narration_en": "Here are ten sports whys, all verified. There is a skier punished for flying ugly and a helmet that hears voices.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y quédate hasta el final, porque el último explica qué hace ese puntito verde en los cascos de la NFL.",
+      "narration_en": "And stay until the end, because the last one explains that little green dot on NFL helmets.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "sonido": "golpe"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Los números del béisbol",
+      "capitulo_en": "Baseball's numbers",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/on-this-day-in-1929-the-yankees-announced-they-would-be-the-first-team-to-add-numbers-on-the-backs-of-their-uniforms/c-41089590",
+        "https://www.history.com/this-day-in-history/April-16/mlb-milestone-jersey-numbers-1929-cleveland-indians"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Babe Ruth usaba el tres y Lou Gehrig el cuatro? No fue por suerte ni porque les gustaran.",
+          "narration_en": "Why did Babe Ruth wear three and Lou Gehrig four? It was not luck, and it was not their favorite number.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En enero de mil novecientos veintinueve, los Yankees anunciaron que pondrían números en la espalda de sus uniformes.",
+          "narration_en": "In January nineteen twenty-nine, the Yankees announced they would put numbers on the backs of their uniforms.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1929",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El número era tu lugar en el orden al bate. Ruth bateaba tercero y Gehrig, cuarto. Así de simple.",
+          "narration_en": "The number was your spot in the batting order. Ruth hit third and Gehrig hit fourth. That simple.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pero el día del estreno llovió en Nueva York, se suspendió el juego y otro equipo se les adelantó.",
+          "narration_en": "But on opening day it rained in New York, the game was called off, and another team beat them to it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Fue Cleveland, que salió numerado ese mismo dieciséis de abril y ganó cinco a cuatro en once entradas.",
+          "narration_en": "It was Cleveland, who took the field with numbers that same April sixteenth and won five to four in eleven innings.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "CLE",
+            "visitante": "DET",
+            "goles_local": 5,
+            "goles_visitante": 4,
+            "extra": "1929"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Cleveland ya lo había intentado en mil novecientos dieciséis, con números en la manga, pero la idea duró apenas unas semanas.",
+          "narration_en": "Cleveland had already tried in nineteen sixteen, with numbers on the sleeve, but the idea lasted only a few weeks.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1916",
+              "1929"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Para mil novecientos treinta y siete, todos los equipos de Grandes Ligas ya llevaban número en la espalda.",
+          "narration_en": "By nineteen thirty-seven, every Major League team had numbers on their backs.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1929",
+              "1937"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La champaña del podio",
+      "capitulo_en": "Podium champagne",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.24h-lemans.com/en/news/24-hours-stories-dan-gurney-starts-podium-champagne-spray-tradition-55835",
+        "https://www.topgear.com/car-news/motorsport/story-motorsports-first-ever-champagne-spray"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los pilotos no se toman la champaña, sino que se la echan encima a todo el mundo?",
+          "narration_en": "Why don't race drivers drink the champagne, but spray it all over everyone instead?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La costumbre viene de las Veinticuatro Horas de Le Mans, en Francia, en mil novecientos sesenta y siete.",
+          "narration_en": "The custom comes from the Twenty-Four Hours of Le Mans, in France, in nineteen sixty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "24",
+            "unidad": "h"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ganaron dos estadounidenses, Dan Gurney y A. J. Foyt, en un Ford, después de un día entero de carrera.",
+          "narration_en": "Two Americans won, Dan Gurney and A. J. Foyt, in a Ford, after a full day of racing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En el podio, Gurney agitó la botella y bañó a su compañero, a los fotógrafos y hasta a Henry Ford Segundo.",
+          "narration_en": "On the podium, Gurney shook the bottle and soaked his teammate, the photographers and even Henry Ford the Second.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Un año antes, a otro ganador se le había botado el corcho por accidente. Gurney lo hizo a propósito.",
+          "narration_en": "A year earlier, another winner's cork had popped by accident. Gurney did it on purpose.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1966",
+              "1967"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Luego firmó la botella y se la regaló a un fotógrafo, que la usó por años como base de una lámpara.",
+          "narration_en": "Then he signed the bottle and gave it to a photographer, who used it for years as a lamp base.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las raquetas de dos colores",
+      "capitulo_en": "Two-color rackets",
+      "deporte": "general",
+      "fuentes": [
+        "https://www.ittf.com/2021/09/30/distinct-difference-new-colours-effect-friday-1st-october-2021",
+        "https://www.tabletennisengland.co.uk/news/2026/from-1926-to-2026-the-evolution-of-table-tennis/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Mira una raqueta de ping-pong: un lado negro y el otro de color. No es decoración, es para evitar trampas.",
+          "narration_en": "Look at a ping-pong racket: one black side and one colored side. It is not decoration, it is there to stop tricks.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Cada lado puede tener un hule distinto. Uno le da mucho efecto a la pelota y el otro casi nada.",
+          "narration_en": "Each side can have a different rubber. One gives the ball a lot of spin and the other almost none.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Antes, los dos lados debían ser del mismo color. Algunos jugadores giraban la raqueta y el rival no sabía qué venía.",
+          "narration_en": "Before, both sides had to be the same color. Some players flipped the racket and their rival had no idea what was coming.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos ochenta y tres, la federación internacional pidió que los dos lados se distinguieran.",
+          "narration_en": "In nineteen eighty-three, the international federation required two sides you could tell apart.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1983",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Dos años después quedó escrito: uno negro y otro rojo. Así tu rival puede ver con qué lado le pegaste.",
+          "narration_en": "Two years later it was set in writing: one black, one red. That way your rival can see which side you used.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1983",
+              "1985"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Desde dos mil veintiuno el rojo puede cambiarse por rosa, morado, verde o azul. El negro se queda.",
+          "narration_en": "Since two thousand twenty-one the red can be swapped for pink, purple, green or blue. The black stays.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2021",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los esquís en forma de V",
+      "capitulo_en": "Skis in a V shape",
+      "deporte": "general",
+      "fuentes": [
+        "https://100.fis-ski.com/moments/v-for-victory",
+        "https://www.smithsonianmag.com/innovation/five-winter-olympians-who-forever-changed-their-sports-180949589/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en el salto de esquí abren los esquís en forma de V? Porque a un sueco le salió mal un salto.",
+          "narration_en": "Why do ski jumpers open their skis in a V? Because a Swede once messed up a jump.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "A mediados de los ochenta, todos volaban con los esquís paralelos. Eso era lo elegante y lo que daba puntos.",
+          "narration_en": "In the mid eighties, everyone flew with parallel skis. That was the elegant way, and it scored points.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1985",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En un entrenamiento, Jan Boklöv perdió el control y se le abrieron los esquís. Y en vez de caer, voló más lejos.",
+          "narration_en": "In practice, Jan Boklöv lost control and his skis spread apart. And instead of falling, he flew farther.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La razón está en el aire: con los esquís abiertos empujas más aire hacia abajo y te sostiene más tiempo.",
+          "narration_en": "The reason is in the air: with open skis you push more air, and it holds you up longer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los jueces le quitaban puntos por feo. Aun así, en diciembre de mil novecientos ochenta y ocho ganó en Lake Placid.",
+          "narration_en": "The judges took points off for looking ugly. Even so, in December nineteen eighty-eight he won at Lake Placid.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1988",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ese mismo año, en los Juegos Olímpicos, había quedado séptimo con el mismo estilo que hoy usan todos.",
+          "narration_en": "That same year, at the Olympic Games, he had finished seventh with the same style everyone uses today.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "A principios de los noventa ya casi todos lo copiaban, y los jueces cambiaron su forma de calificar.",
+          "narration_en": "By the early nineties almost everyone was copying him, and the judges changed the way they scored.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las escobas del curling",
+      "capitulo_en": "The curling brooms",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://www.mcgill.ca/oss/article/technology-you-asked/why-do-curlers-sweep",
+        "https://axios.com/2026/02/04/what-is-curling-sweeping-rules"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en el curling barren el hielo como si estuviera sucio? No están limpiando: están manejando la piedra.",
+          "narration_en": "Why do curlers sweep the ice as if it were dirty? They are not cleaning: they are steering the stone.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El hielo no es liso. Antes del partido lo rocían con gotitas de agua que se congelan y dejan granitos.",
+          "narration_en": "The ice is not smooth. Before the match it is sprayed with tiny drops of water that freeze into little bumps.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La piedra solo toca la punta de esos granitos. Por eso resbala tan lejos con un empujón suave.",
+          "narration_en": "The stone only touches the tops of those bumps. That is why it slides so far with a gentle push.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Al tallar rápido con la escoba, el hielo se calienta y se derrite apenas un poquito, justo adelante de la piedra.",
+          "narration_en": "When they rub fast with the broom, the ice warms up and melts just a tiny bit, right in front of the stone.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con esa capa de agua hay menos fricción: la piedra llega más lejos y se desvía menos.",
+          "narration_en": "With that thin film of water there is less friction: the stone goes farther and bends less.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que el tiro no termina cuando sueltas la piedra. Dos personas con escobas todavía pueden salvarlo, o echarlo a perder.",
+          "narration_en": "So the shot is not over when you let go of the stone. Two people with brooms can still save it, or ruin it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón ovalado del rugby",
+      "capitulo_en": "The oval rugby ball",
+      "deporte": "general",
+      "fuentes": [
+        "https://worldrugbymuseum.com/from-the-vaults/evolution-of-rugby/the-evolution-of-the-rugby-ball",
+        "https://en.wikipedia.org/wiki/Richard_Lindon"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el balón de rugby es ovalado? La culpa la tiene un cerdo. Bueno, muchos cerdos.",
+          "narration_en": "Why is a rugby ball oval? Blame a pig. Well, a lot of pigs.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hace doscientos años, en el pueblo inglés de Rugby, los zapateros hacían balones para los alumnos de la escuela.",
+          "narration_en": "Two hundred years ago, in the English town of Rugby, shoemakers made balls for the boys at the school.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "200"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Adentro llevaban una vejiga de cerdo inflada a pulmón y afuera, cuero cosido a mano. La vejiga daba la forma.",
+          "narration_en": "Inside was a pig's bladder blown up by mouth, and outside, hand-stitched leather. The bladder set the shape.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Aquellos balones salían como ciruelas: ni redondos ni ovalados, y no había dos iguales.",
+          "narration_en": "Those balls came out like plums: not round, not oval, and no two were alike.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hacia mil ochocientos sesenta y dos, Richard Lindon cambió la vejiga por una de hule, que se inflaba con bomba.",
+          "narration_en": "Around eighteen sixty-two, Richard Lindon replaced the bladder with a rubber one, inflated with a pump.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1862",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Con el hule ya podían elegir la forma, y quedó como huevo, más fácil de cargar. En mil ochocientos noventa y dos se volvió regla.",
+          "narration_en": "With rubber they could choose the shape, and it became an egg, easier to carry. In eighteen ninety-two it became a rule.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1862",
+              "1892"
+            ]
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las plumas del bádminton",
+      "capitulo_en": "Badminton feathers",
+      "deporte": "general",
+      "fuentes": [
+        "https://nowiknow.com/badmintons-sinister-secret/",
+        "https://en.wikipedia.org/wiki/Shuttlecock",
+        "https://badmintonbites.com/fascinating-facts/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que las plumas de un gallito de bádminton tienen que venir de la misma ala? Izquierda o derecha, pero no mezcladas.",
+          "narration_en": "Did you know the feathers in a badminton birdie must come from the same wing? Left or right, but never mixed.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un gallito profesional lleva dieciséis plumas de ganso o de pato, clavadas en una base de corcho.",
+          "narration_en": "A professional birdie has sixteen goose or duck feathers, set into a cork base.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "16"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pesa unos cinco gramos y aun así aguanta raquetazos tremendos.",
+          "narration_en": "It weighs about five grams and still it takes tremendous hits.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5",
+            "unidad": "g"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las plumas de cada ala se curvan hacia un lado distinto. Si las mezclas, el gallito se tambalea en el aire.",
+          "narration_en": "Feathers from each wing curve a different way. If you mix them, the birdie wobbles in the air.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En los torneos se usan casi siempre las del ala izquierda, y por eso el gallito gira como las manecillas del reloj.",
+          "narration_en": "Tournaments almost always use the left wing, and that is why the birdie spins clockwise.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "¿Y por qué la izquierda? Los que lo han investigado no hallaron una buena razón. Así empezó y así se quedó.",
+          "narration_en": "And why the left? Those who looked into it found no good reason. That is how it started, and that is how it stayed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los puntos del voleibol",
+      "capitulo_en": "Volleyball's points",
+      "deporte": "voleibol",
+      "fuentes": [
+        "https://www.geopop.it/quando-i-set-duravano-allinfinito-come-il-rally-point-system-ha-cambiato-le-regole-della-pallavolo/",
+        "https://www.degruyterbrill.com/document/doi/10.2202/1559-0410.1182/html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Hoy, en el voleibol, cada jugada vale un punto. Pero antes podías ganar la jugada y no sumar nada.",
+          "narration_en": "Today, in volleyball, every rally is worth a point. But you used to be able to win the rally and get nothing.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Solo anotaba el equipo que sacaba. Si ganabas cuando sacaba el otro, tu premio era el saque, no el punto.",
+          "narration_en": "Only the serving team could score. If you won on the other team's serve, your prize was the serve, not the point.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los sets eran a quince, pero el saque podía ir y venir muchas veces con el marcador congelado.",
+          "narration_en": "Sets went to fifteen, but the serve could go back and forth many times with the score frozen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "15"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Un partido parejo podía acercarse a las tres horas, y nadie sabía a qué hora iba a terminar.",
+          "narration_en": "A close match could last nearly three hours, and nobody knew when it would end.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3",
+            "unidad": "h"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Para la televisión era un problema. A finales de los noventa cambiaron la regla: toda jugada da punto.",
+          "narration_en": "For television it was a problem. In the late nineties they changed the rule: every rally gives a point.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Los sets subieron a veinticinco y los partidos se volvieron más fáciles de programar. Hoy casi todos duran menos de dos horas.",
+          "narration_en": "Sets went up to twenty-five and matches became easier to schedule. Most of them last under two hours.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "25"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los gorros del waterpolo",
+      "capitulo_en": "Water polo caps",
+      "deporte": "natacion",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Water_polo_cap",
+        "https://www.mentalfloss.com/sports/olympics/why-do-water-polo-players-wear-caps"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en el waterpolo usan esos gorros con orejeras de plástico? No es para que no se mojen el pelo.",
+          "narration_en": "Why do water polo players wear those caps with plastic ear guards? It is not to keep their hair dry.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El balón llega con mucha fuerza y a veces pega en la cabeza. Un golpe en la oreja puede lastimar el tímpano.",
+          "narration_en": "The ball comes in hard and sometimes hits the head. A blow to the ear can hurt the eardrum.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las orejeras duras reciben el golpe del balón o de otro jugador, y así el oído queda protegido.",
+          "narration_en": "The hard guards take the hit from the ball or another player, and that keeps the ear protected.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El gorro también es el uniforme. En el agua no se ve la camiseta, así que el número va en la cabeza.",
+          "narration_en": "The cap is also the uniform. In the water you cannot see a shirt, so the number goes on the head.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Un equipo va de claro y el otro de oscuro, para que sepas de un vistazo quién es quién.",
+          "narration_en": "One team wears light caps and the other dark, so you can tell at a glance who is who.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "¿Y el gorro rojo? Ese es el del portero. Búscalo en los próximos Juegos: siempre está cerca de la portería.",
+          "narration_en": "And the red cap? That one is the goalkeeper. Look for it at the next Games: it is always near the goal.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El punto verde de la NFL",
+      "capitulo_en": "The NFL's green dot",
+      "deporte": "americano",
+      "fuentes": [
+        "https://operations.nfl.com/gameday/technology/technology-and-the-game/",
+        "https://profootballnetwork.com/what-is-the-green-dot-on-nfl-helmets"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Fíjate en los cascos de la NFL: algunos llevan un puntito verde atrás. Ese jugador está oyendo una voz.",
+          "narration_en": "Look closely at NFL helmets: some have a little green dot on the back. That player is hearing a voice.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El punto avisa que ese casco trae radio. El entrenador le habla y le dice qué jugada sigue.",
+          "narration_en": "The dot means that helmet has a radio. The coach talks to him and tells him the next play.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La idea es vieja. En mil novecientos cincuenta y seis, Cleveland escondió un radio en el casco de su mariscal de campo.",
+          "narration_en": "The idea is old. In nineteen fifty-six, Cleveland hid a radio in its quarterback's helmet.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1956",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los rivales descubrieron el transmisor detrás de un poste de luz, y la liga lo prohibió poco después.",
+          "narration_en": "The rivals found the transmitter behind a light post, and the league banned it soon after.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Además, aquellos primeros radios fallaban mucho: hubo cascos que captaban las llamadas de una central de taxis.",
+          "narration_en": "Besides, those first radios failed a lot: they could pick up the calls of a taxi dispatcher.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil novecientos noventa y cuatro lo aprobaron para todos. Desde dos mil ocho también lo usa un defensivo.",
+          "narration_en": "In nineteen ninety-four it was approved for everyone. Since two thousand eight a defender can use it too.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1956",
+              "1994",
+              "2008"
+            ]
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pero hay un límite: cuando faltan quince segundos para sacar la jugada, el radio se corta. De ahí en adelante, está solo.",
+          "narration_en": "But there is a limit: with fifteen seconds left to run the play, the radio cuts off. From there, he is on his own.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "15",
+            "unidad": "s"
+          },
+          "sonido": "publico"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Ya lo viste: casi todo lo que parece raro en el deporte tiene una buena razón. Y a veces, una razón muy chistosa.",
+      "narration_en": "There you have it: almost everything that looks odd in sports has a good reason. And sometimes, a very funny one.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¿Qué otra cosa del deporte siempre te has preguntado? Escríbela en los comentarios y la investigamos.",
+      "narration_en": "What else in sports have you always wondered about? Write it in the comments and we will look into it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Suscríbete a Enty Sports para más porqués. ¡Nos vemos en el próximo!",
+      "narration_en": "Subscribe to Enty Sports for more whys. See you in the next one!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "golpe"
+    }
+  ]
+}

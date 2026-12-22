@@ -1,0 +1,100 @@
+{
+  "slug": "por-que-cambian-las-pelotas-de-tenis",
+  "deporte": "tenis",
+  "tema": "reglas",
+  "title_es": "¿Por qué cambian tanto las pelotas en el tenis? 🎾",
+  "title_en": "Why do they change tennis balls so often? 🎾",
+  "miniatura": "Pelotas nuevas cada 9 juegos",
+  "description_es": "En los torneos profesionales se usan pelotas nuevas a los siete juegos y luego cada nueve. El primer cambio llega antes porque el calentamiento también las gasta.",
+  "description_en": "Pro tournaments bring in new balls after seven games and then every nine. The first change comes earlier because the warm-up wears them out too.",
+  "hashtags": [
+    "Tenis",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf",
+    "https://bolavip.com/en/tennis/why-do-tennis-players-change-balls-so-often"
+  ],
+  "verificado": "2026-12-22: primer cambio dos juegos antes por el calentamiento (Reglas del Tenis 2026, regla 3); siete y luego nueve juegos, desgaste del fieltro (Bolavip).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué en el tenis cambian las pelotas a cada rato? Porque se gastan en pocos juegos.",
+      "narration_en": "Why do they change the balls so often in tennis? Because they wear out in just a few games.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Cada raquetazo gasta el fieltro, y eso cambia la velocidad y el bote.",
+      "narration_en": "Every hit wears down the felt, and that changes the speed and the bounce.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Por eso, en los torneos profesionales sacan nuevas cada nueve juegos.",
+      "narration_en": "So at pro tournaments they bring out new ones every nine games.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis",
+        "cifra": {
+          "valor": "9",
+          "etiqueta": "JUEGOS",
+          "etiqueta_en": "GAMES"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Pero el primer cambio llega a los siete, porque el calentamiento también las gasta.",
+      "narration_en": "But the first change comes after seven, because the warm-up wears them out too.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "7",
+          "etiqueta": "JUEGOS",
+          "etiqueta_en": "GAMES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso siempre ves pelotas nuevas. ¿Qué harías con las usadas? Comenta.",
+      "narration_en": "That's why you always see new balls. What would you do with the used ones? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

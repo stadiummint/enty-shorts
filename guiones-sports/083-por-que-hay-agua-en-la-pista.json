@@ -1,0 +1,92 @@
+{
+  "slug": "por-que-hay-agua-en-la-pista",
+  "deporte": "atletismo",
+  "tema": "orígenes",
+  "title_es": "¿Por qué hay un charco en la pista de atletismo? 🏃",
+  "title_en": "Why is there a water pit on the running track? 🏃",
+  "miniatura": "Un charco en la pista",
+  "description_es": "Los 3,000 metros con obstáculos nacieron de carreras entre pueblos, con el campanario como guía. Las vallas recuerdan los muros y el foso de agua, los arroyos.",
+  "description_en": "The 3,000-meter steeplechase grew out of races between towns, with the church steeple as a guide. The barriers recall the walls, and the water pit, the streams.",
+  "hashtags": [
+    "Atletismo",
+    "Obstaculos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://ca.sports.yahoo.com/news/steeplechase-why-water-pit-middle-120000047.html",
+    "https://businessinsider.in/heres-how-steeplechase-the-wackiest-event-in-track-and-field-came-to-get-its-name-and-water-jumps/articleshow/53712571.cms",
+    "https://en.wikipedia.org/wiki/3000_metres_steeplechase"
+  ],
+  "verificado": "2026-12-22: carreras entre campanarios, muros y arroyos convertidos en vallas y foso (Yahoo Sports, Business Insider); 28 vallas y 7 saltos de agua (Yahoo Sports, Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué hay un charco en plena pista de atletismo? Porque esta carrera imita el campo.",
+      "narration_en": "Why is there a water pit right on the running track? Because this race copies the countryside.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Las primeras iban de pueblo en pueblo, con el campanario de la iglesia como guía.",
+      "narration_en": "The first ones went from town to town, with the church steeple as a guide.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "bandera_meta"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En el camino había muros y arroyos. Hoy son vallas y un foso con agua.",
+      "narration_en": "Along the way there were walls and streams. Today they are barriers and a water pit.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En tres mil metros, cada corredor salta el agua siete veces.",
+      "narration_en": "Over three thousand meters, each runner jumps the water seven times.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7",
+        "unidad": "x"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "cifra": {
+          "valor": "7",
+          "etiqueta": "VECES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso todos terminan con los tenis mojados. ¿Tú saltarías el charco? Comenta.",
+      "narration_en": "That's why everyone finishes with wet shoes. Would you jump the water? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

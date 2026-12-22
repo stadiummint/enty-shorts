@@ -1,0 +1,102 @@
+{
+  "slug": "por-que-solo-catorce-palos-de-golf",
+  "deporte": "golf",
+  "tema": "reglas",
+  "title_es": "¿Por qué un golfista solo puede llevar 14 palos? ⛳",
+  "title_en": "Why can a golfer carry only 14 clubs? ⛳",
+  "miniatura": "Llevaba 31 palos",
+  "description_es": "Antes no había límite: Lawson Little cargaba 31 palos cuando ganó el British Amateur de 1934. Desde 1938 el máximo es de 14, y nadie sabe con certeza por qué ese número.",
+  "description_en": "There used to be no limit: Lawson Little carried 31 clubs when he won the 1934 British Amateur. Since 1938 the maximum is 14, and nobody knows for sure why that number.",
+  "hashtags": [
+    "Golf",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.golfdigest.com/story/did-you-know-the-origins-of-the-14-club-limit",
+    "https://golfmonthly.com/features/why-are-golfers-only-allowed-to-carry-14-clubs-its-not-always-been-this-way"
+  ],
+  "verificado": "2026-12-22: Lawson Little con 31 palos en 1934 (Golf Monthly; Golf Digest dice que solía llevar 30), promedio de 18 en el US Open de 1935, límite desde el 1 ene 1938, nadie sabe por qué 14 (las dos).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué un golfista solo puede llevar catorce palos? Porque hubo uno que cargaba treinta y uno.",
+      "narration_en": "Why can a golfer carry only fourteen clubs? Because one man used to carry thirty-one.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Lawson Little ganó así un torneo en mil novecientos treinta y cuatro.",
+      "narration_en": "That's how Lawson Little won a tournament in nineteen thirty-four.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "31"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "31",
+          "etiqueta": "PALOS",
+          "etiqueta_en": "CLUBS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Un año después, el promedio ya era de dieciocho.",
+      "narration_en": "A year later, the average was already eighteen.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "18"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "18",
+          "etiqueta": "PALOS",
+          "etiqueta_en": "CLUBS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Temían que contara más el equipo que el talento. En mil novecientos treinta y ocho pusieron el límite.",
+      "narration_en": "They feared gear would matter more than talent. In nineteen thirty-eight they set the limit.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "14"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "croquet",
+        "cifra": {
+          "valor": "14",
+          "etiqueta": "PALOS",
+          "etiqueta_en": "CLUBS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Y por qué catorce? Nadie lo sabe con certeza. ¿Cuántos usarías? Comenta.",
+      "narration_en": "And why fourteen? Nobody knows for sure. How many would you use? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "sostiene",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

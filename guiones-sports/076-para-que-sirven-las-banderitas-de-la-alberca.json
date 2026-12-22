@@ -1,0 +1,89 @@
+{
+  "slug": "para-que-sirven-las-banderitas-de-la-alberca",
+  "deporte": "natacion",
+  "tema": "ciencia",
+  "title_es": "¿Para qué sirven las banderitas sobre la alberca? 🏊",
+  "title_en": "What are the little flags over the pool for? 🏊",
+  "miniatura": "Las banderas de la alberca",
+  "description_es": "Las banderitas que cruzan la alberca cuelgan a 5 metros de cada pared. Le avisan a quien nada de espalda que la pared está cerca, para que cuente sus brazadas.",
+  "description_en": "The little flags across the pool hang 5 meters from each wall. They warn backstroke swimmers that the wall is close, so they can count their strokes.",
+  "hashtags": [
+    "Natacion",
+    "Espalda",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://media.specialolympics.org/resources/sports-essentials/swimming/m-e-r-c/World-Aquatics-Swimming-Rules-EN.pdf",
+    "https://www.usms.org/fitness-and-training/articles-and-videos/articles/how-to-use-backstroke-flags-in-swimming"
+  ],
+  "verificado": "2026-12-22: banderas a 5.0 m de cada pared y 1.8 m sobre el agua (reglas de World Aquatics, 15.9.1); avisan que la pared está cerca y se cuentan brazadas (U.S. Masters Swimming).",
+  "scenes": [
+    {
+      "narration_es": "¿Para qué sirven las banderitas que cruzan la alberca? Para no chocar de cabeza con la pared.",
+      "narration_en": "What are the little flags across the pool for? To keep you from hitting the wall headfirst.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Quien nada de espalda mira al techo y no ve dónde termina el carril.",
+      "narration_en": "A backstroke swimmer looks at the ceiling and can't see where the lane ends.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Por eso cuelgan siempre a cinco metros de cada pared.",
+      "narration_en": "So they always hang five meters from each wall.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "5",
+          "etiqueta": "METROS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Al pasar por debajo, el nadador cuenta sus brazadas y sabe justo cuándo girar.",
+      "narration_en": "Passing under them, the swimmer counts strokes and knows exactly when to turn.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así llega a la pared sin verla. ¿Tú nadas de espalda? Comenta.",
+      "narration_en": "That's how they reach a wall they can't see. Do you swim backstroke? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

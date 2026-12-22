@@ -1,0 +1,866 @@
+{
+  "slug": "10-historias-del-futbol-de-mexico-y-argentina",
+  "title_es": "10 historias del fútbol de México y Argentina que hay que conocer ⚽",
+  "title_en": "10 soccer stories from Mexico and Argentina you should know ⚽",
+  "miniatura": "México y Argentina",
+  "description_es": "Unos mineros que llevaron el fútbol a Hidalgo, un barco que le dio sus colores a Boca, un capitán que dejó el Mundial por un examen y un Azteca lleno para ver a mujeres en 1971. Diez historias verificadas con dos fuentes o más.",
+  "description_en": "Miners who brought soccer to Hidalgo, a ship that gave Boca its colors, a captain who left the World Cup for an exam and a packed Azteca watching women in 1971. Ten stories, each checked against two or more sources.",
+  "tags": [
+    "historia del fútbol",
+    "fútbol mexicano",
+    "fútbol argentino",
+    "Mundial 1986",
+    "Boca Juniors",
+    "Estadio Azteca",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Mexico",
+    "Argentina"
+  ],
+  "verificado": "2026-12-22: cada historia con 2 fuentes abiertas o más. Pachuca: BBC Mundo (vía Acento) y Criterio Hidalgo; las fuentes dan 1892 o 1895 para el club, por eso se dice «en 1892 un periódico ya hablaba». Boca: Goal, beIN y Wikipedia; hay dudas sobre qué barco fue, se dice «la versión más aceptada». Stábile: FIFA y Canal 26 (examen de Ferreira); Wikipedia en inglés cita a Cherro, se usó FIFA. Avellaneda: Perfil 442 y Wikipedia. México 71: Guinness y México Desconocido. Gol del Siglo: FIFA y Goal (11 segundos). La ola: BBC Mundo (vía Acento) y Nature. Campos: ESPN, Mexico News Daily y Wikipedia. Peralta: Olympics.com dice 28 s y NPR 29 s, se dice «menos de treinta segundos». Bombonera: Turismo de Buenos Aires, Wikipedia y Goal.",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que un capitán se fue a media Copa del Mundo porque tenía que presentar un examen?",
+      "narration_en": "Did you know a captain left in the middle of a World Cup because he had to take an exam?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Era argentino, y lo que pasó en su ausencia cambió la historia. Esa es solo una de las diez de hoy.",
+      "narration_en": "He was Argentine, and what happened while he was gone made history. That is only one of today's ten.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Vamos de Pachuca a Buenos Aires: mineros, barcos, un portero que metía goles y un estadio con nombre de dulce.",
+      "narration_en": "We go from Pachuca to Buenos Aires: miners, ships, a goalkeeper who scored goals and a stadium named after candy.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Todas están verificadas. Y la última, la del oro, empezó con un gol en menos de treinta segundos.",
+      "narration_en": "All of them are verified. And the last one, the one about gold, began with a goal in under thirty seconds.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "30",
+        "unidad": "s"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Los mineros que trajeron el fútbol",
+      "capitulo_en": "The miners who brought soccer",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://acento.com.do/bbc-news-mundo/la-poco-conocida-historia-de-como-unos-mineros-de-cornualles-llevaron-el-futbol-a-mexico-hace-mas-de-130-anos-9702778.html",
+        "https://www.criteriohidalgo.com/la-copa/tuzos/el-origen-ingles-que-convirtio-a-pachuca-en-la-cuna-del-futbol-mexicano"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién llevó el fútbol a México? No fue un club ni una escuela: fueron mineros que buscaban plata.",
+          "narration_en": "Who brought soccer to Mexico? It was not a club or a school: it was miners looking for silver.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Venían de Cornualles, en el sur de Inglaterra, a trabajar en las minas de Pachuca y Real del Monte, en Hidalgo.",
+          "narration_en": "They came from Cornwall, in the south of England, to work in the mines of Pachuca and Real del Monte, in Hidalgo.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Primero jugaban críquet. De esos equipos salieron los de fútbol, para los ratos libres después de la mina.",
+          "narration_en": "First they played cricket. Out of those teams came the soccer teams, for the free time after the mine.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa y dos, un periódico local ya hablaba de un equipo de fútbol en Pachuca.",
+          "narration_en": "In eighteen ninety-two, a local newspaper was already writing about a soccer team in Pachuca.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1892",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El equipo ganó la liga en la temporada que terminó en mil novecientos cinco, cuando el torneo apenas empezaba a existir.",
+          "narration_en": "The team won the league in the season that ended in nineteen oh five, when the tournament was barely getting started.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1905",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Al principio casi todos los jugadores eran ingleses. El primer mexicano del equipo, David Islas, llegó en mil novecientos ocho.",
+          "narration_en": "At first almost all the players were English. The team's first Mexican, David Islas, joined in nineteen oh eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "También dejaron los pastes, la empanada que comían en la mina. En Hidalgo se siguen comiendo hoy.",
+          "narration_en": "They also left the pastes, the pie they ate in the mine. In Hidalgo people still eat them today.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El barco que pintó a Boca",
+      "capitulo_en": "The ship that painted Boca",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/es/noticias/el-origen-sueco-de-la-camiseta-de-boca/ieocf40mhge31rxqksqmy1ufp",
+        "https://beinsports.com/en-us/soccer/liga-profesional-argentina/articles-video/boca-juniors-founding-story-as-club-marks-120-years-2025-04-03",
+        "https://en.wikipedia.org/wiki/History_of_Boca_Juniors"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Boca Juniors juega de azul y amarillo? La respuesta llegó por el agua, en un barco.",
+          "narration_en": "Why does Boca Juniors play in blue and yellow? The answer came by water, on a ship.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Boca nació en mil novecientos cinco, en un barrio de puerto. Su primera camiseta era blanca con rayas negras.",
+          "narration_en": "Boca was born in nineteen oh five, in a port neighborhood. Its first shirt was white with black stripes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1905",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Después probaron otros colores y nadie se ponía de acuerdo. Hasta que un directivo que trabajaba en el puerto dio una idea.",
+          "narration_en": "Then they tried other colors and nobody could agree. Until a club official who worked at the port had an idea.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Juan Brichetto, y propuso usar los colores de la bandera del primer barco que llegara.",
+          "narration_en": "His name was Juan Brichetto, and he proposed using the colors on the flag of the first ship to arrive.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Según la versión más aceptada, fue un barco sueco, el Drottning Sophia, en mil novecientos siete.",
+          "narration_en": "According to the most accepted version, it was a Swedish ship, the Drottning Sophia, in nineteen oh seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1907",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La primera camiseta con esos colores llevaba la franja amarilla en diagonal. La horizontal llegó en mil novecientos trece.",
+          "narration_en": "The first shirt with those colors had a diagonal yellow stripe. The horizontal one arrived in nineteen thirteen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1913",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por eso uno de los equipos más argentinos lleva los colores de Suecia. Si llega otro barco, hoy Boca sería distinto.",
+          "narration_en": "That is why one of the most Argentine teams wears the colors of Sweden. With another ship, Boca would look different today.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1905",
+              "1907"
+            ]
+          },
+          "sonido": "golpe"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El capitán que se fue a un examen",
+      "capitulo_en": "The captain who left for an exam",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://inside.fifa.com/es/news/el-argentino-stabile-hace-historia-2904524",
+        "https://www.canal26.com/historia/2026/06/11/el-capitan-de-argentina-que-dejo-un-mundial-por-rendir-un-examen-la-increible-historia-de-manuel-nolo-ferreira/",
+        "https://en.wikipedia.org/wiki/Guillermo_St%C3%A1bile"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Imagina que eres capitán de tu selección en el primer Mundial de la historia, y que ese día tienes examen.",
+          "narration_en": "Imagine you are your country's captain at the first World Cup ever, and that same day you have an exam.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Le pasó a Manuel Ferreira, de Argentina, en Uruguay, en mil novecientos treinta. Estudiaba para ser escribano.",
+          "narration_en": "It happened to Argentina's Manuel Ferreira, in Uruguay, in nineteen thirty. He was studying to be a notary.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se fue a presentarlo y se perdió el segundo partido, contra México. En su lugar entró un debutante: Guillermo Stábile.",
+          "narration_en": "He went to take it and missed the second match, against Mexico. In his place came a debutant: Guillermo Stábile.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Stábile metió tres goles ese día. Argentina ganó seis a tres y ya nadie se atrevió a sacarlo.",
+          "narration_en": "Stábile scored three goals that day. Argentina won six to three, and nobody dared to drop him.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "MEX",
+            "goles_local": 6,
+            "goles_visitante": 3,
+            "extra": "1930"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Terminó con ocho goles en cuatro partidos: el primer goleador de un Mundial, y gracias a un examen.",
+          "narration_en": "He finished with eight goals in four matches: the first top scorer of a World Cup, all thanks to an exam.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Años después volvió como entrenador, y con él Argentina ganó seis veces la Copa América.",
+          "narration_en": "Years later he came back as a coach, and with him Argentina won the Copa América six times.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Y el capitán? Regresó a tiempo para jugar la final, que Argentina perdió cuatro a dos contra Uruguay.",
+          "narration_en": "And the captain? He came back in time for the final, which Argentina lost four to two against Uruguay.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "URU",
+            "visitante": "ARG",
+            "goles_local": 4,
+            "goles_visitante": 2,
+            "extra": "1930"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los vecinos de Avellaneda",
+      "capitulo_en": "The neighbors of Avellaneda",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://442.perfil.com/noticias/futbol/a-seis-cuadras-y-separados-por-una-rivalidad-centenaria-la-historia-detras-de-los-estadios-de-racing-e-independiente.phtml",
+        "https://en.wikipedia.org/wiki/Avellaneda_derby"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas que el estadio de tu peor rival esté a cinco minutos caminando del tuyo?",
+          "narration_en": "Can you imagine your biggest rival's stadium being a five-minute walk from yours?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pasa en Avellaneda, junto a Buenos Aires. Ahí viven Racing e Independiente, dos de los grandes de Argentina.",
+          "narration_en": "It happens in Avellaneda, next to Buenos Aires. That is home to Racing and Independiente, two of Argentina's giants.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Entre un estadio y otro hay menos de trescientos metros. Es menos que tres canchas de fútbol, una detrás de otra.",
+          "narration_en": "Between one stadium and the other there are fewer than three hundred meters. That is under three soccer fields in a row.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "300",
+            "unidad": "m"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Se enfrentan desde mil novecientos siete. El primer cruce fue entre sus segundos equipos, y lo ganó Independiente, tres a dos.",
+          "narration_en": "They have faced each other since nineteen oh seven. The first meeting was between their reserve teams, and Independiente won it three to two.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "RAC",
+            "visitante": "IND",
+            "goles_local": 2,
+            "goles_visitante": 3,
+            "extra": "1907"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Independiente ganó siete Copas Libertadores. Racing fue el primer club argentino en ganar la Copa Intercontinental, en mil novecientos sesenta y siete.",
+          "narration_en": "Independiente won seven Copa Libertadores titles. Racing was the first Argentine club to win the Intercontinental Cup, in nineteen sixty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con tanta historia en tan pocas cuadras, una ley de dos mil veinte la nombró Capital Nacional del Fútbol.",
+          "narration_en": "With so much history in so few blocks, a two thousand twenty law named the city the National Capital of Football.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2020",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El Azteca lleno en 1971",
+      "capitulo_en": "A packed Azteca in 1971",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.guinnessworldrecords.com/world-records/603333-largest-attendance-at-a-womens-sporting-event",
+        "https://www.mexicodesconocido.com.mx/mundial-femenil-1971.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuál es el partido de mujeres con más gente en la tribuna? No fue hace poco: fue en mil novecientos setenta y uno.",
+          "narration_en": "Which women's match had the most people in the stands? It was not recent: it was in nineteen seventy-one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1971",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "México organizó un Mundial femenil con seis equipos, veinte años antes del primero que reconoció la FIFA.",
+          "narration_en": "Mexico hosted a women's World Cup with six teams, twenty years before the first one recognized by FIFA.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1971",
+              "1991"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un año antes, en Italia, se había jugado uno parecido, y México quedó en tercer lugar.",
+          "narration_en": "A year earlier, a similar one had been played in Italy, and Mexico finished third.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Las mexicanas tenían entre quince y veintidós años y no cobraban. Eran aficionadas de verdad.",
+          "narration_en": "The Mexican players were between fifteen and twenty-two years old and were not paid. They were amateurs.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El cinco de septiembre, México llegó a la final contra Dinamarca en el Estadio Azteca.",
+          "narration_en": "On September fifth, Mexico reached the final against Denmark at the Azteca Stadium.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Había unas ciento diez mil personas. Guinness lo tiene como el récord de asistencia a un evento deportivo femenil.",
+          "narration_en": "There were about one hundred ten thousand people. Guinness lists it as the attendance record for a women's sporting event.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "110,000"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Dinamarca ganó tres a cero, con tres goles de Susanne Augustesen, que tenía quince años.",
+          "narration_en": "Denmark won three to nothing, with three goals by Susanne Augustesen, who was fifteen years old.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "MEX",
+            "visitante": "DEN",
+            "goles_local": 0,
+            "goles_visitante": 3,
+            "extra": "1971"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Once segundos de Maradona",
+      "capitulo_en": "Maradona's eleven seconds",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://inside.fifa.com/es/tournaments/mens/worldcup/1986mexico/news/11-segundos-para-un-gol-inmortal",
+        "https://www.goal.com/en/news/revisiting-diego-maradona-s-goal-of-the-century-on-its-36th/blt29715b88c60e1fb3"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuánto tarda el gol más famoso de los Mundiales? Menos que amarrarte los zapatos: once segundos.",
+          "narration_en": "How long does the most famous World Cup goal take? Less than tying your shoes: eleven seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11",
+            "unidad": "s"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Estadio Azteca, junio de mil novecientos ochenta y seis, cuartos de final: Argentina contra Inglaterra.",
+          "narration_en": "Azteca Stadium, June nineteen eighty-six, quarterfinals: Argentina against England.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1986",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al minuto cincuenta y cinco, Héctor Enrique le da un pase corto a Maradona, todavía en su propia mitad.",
+          "narration_en": "In minute fifty-five, Héctor Enrique gives Maradona a short pass, still in his own half.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "55",
+            "unidad": "min"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Gira entre dos rivales, arranca por la derecha y va dejando ingleses atrás, uno tras otro, hasta el portero.",
+          "narration_en": "He turns between two opponents, takes off down the right and leaves the English behind, one after another, up to the goalkeeper.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En la transmisión, Víctor Hugo Morales gritó la frase que todos repiten: barrilete cósmico, ¿de qué planeta viniste?",
+          "narration_en": "On the air, Víctor Hugo Morales shouted the line everyone repeats: cosmic kite, what planet did you come from?",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En dos mil dos, lo votaron como el Gol del Siglo. Todo cabe en once segundos.",
+          "narration_en": "In two thousand two, it was voted the Goal of the Century. It all fits in eleven seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2002",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La ola que se hizo mexicana",
+      "capitulo_en": "The wave that became Mexican",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://acento.com.do/bbc-news-mundo/la-ciencia-y-psicologia-detras-de-la-ola-el-fenomeno-que-el-publico-mexicano-universalizo-hace-40-anos-9693081.html",
+        "https://www.nature.com/articles/419131a"
+      ],
+      "scenes": [
+        {
+          "narration_es": "En inglés, a la ola de los estadios le dicen la ola mexicana. ¿La inventaron en México? No exactamente.",
+          "narration_en": "In English, the stadium wave is often called the Mexican wave. Was it invented in Mexico? Not exactly.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La primera ola reconocida fue en California, en mil novecientos ochenta y uno, en un partido de béisbol.",
+          "narration_en": "The first recognized wave was in California, in nineteen eighty-one, at a baseball game.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1981",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Se le atribuye a un animador estadounidense, George Henderson, al que todos conocían como el loco George.",
+          "narration_en": "It is credited to an American cheerleader, George Henderson, known to everyone as Krazy George.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero en el Mundial de México, en mil novecientos ochenta y seis, la vio por televisión el planeta entero.",
+          "narration_en": "But at the World Cup in Mexico, in nineteen eighty-six, the whole planet saw it on television.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1986",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Se volvió tan famosa que unos científicos la estudiaron y publicaron sus resultados en la revista Nature.",
+          "narration_en": "It became so famous that scientists studied it and published their results in the journal Nature.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Descubrieron que avanza unos veinte asientos por segundo, o sea, unos doce metros cada segundo.",
+          "narration_en": "They found that it moves about twenty seats per second, or some twelve meters every second.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Y para empezarla no hace falta el estadio entero: bastan unas treinta personas que se paren al mismo tiempo.",
+          "narration_en": "And you do not need the whole stadium to start it: about thirty people standing up at once is enough.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "30"
+          },
+          "sonido": "publico"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El portero que metía goles",
+      "capitulo_en": "The goalkeeper who scored goals",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://global.espn.com/football/story/_/id/44510563/how-mexico-goalkeeper-jorge-campos-iconic-kits-were-made",
+        "https://mexiconewsdaily.com/lifestyle/jorge-campos-an-icon-in-the-goal",
+        "https://en.wikipedia.org/wiki/Jorge_Campos"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Un portero que además jugaba de delantero y se vestía de rosa? México lo tuvo: Jorge Campos.",
+          "narration_en": "A goalkeeper who also played striker and dressed in pink? Mexico had one: Jorge Campos.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Medía un metro sesenta y ocho, muy poco para un portero. En el puesto lo normal es pasar del metro noventa.",
+          "narration_en": "He stood one meter sixty-eight, very short for a goalkeeper. In that job, most are well over six feet.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1.68",
+            "unidad": "m"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En Pumas ya había portero titular. Para no quedarse en la banca, pidió que lo dejaran jugar adelante.",
+          "narration_en": "Pumas already had a starting goalkeeper. So he asked them to let him play up front.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y funcionó: en su primera temporada metió catorce goles, aunque estaba registrado como portero.",
+          "narration_en": "And it worked: in his first season he scored fourteen goals, even though he was registered as a goalkeeper.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "14"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Con la selección mexicana jugó más de cien partidos, aunque muchos lo recuerdan primero por los colores.",
+          "narration_en": "He played more than one hundred matches for Mexico, though many remember him first for the colors.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Sus uniformes rosas, amarillos y naranjas nacieron en Acapulco. Quería ropa que le recordara el surf.",
+          "narration_en": "His pink, yellow and orange uniforms were born in Acapulco. He wanted clothes that reminded him of surfing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Así jugó de titular en dos Mundiales, el de mil novecientos noventa y cuatro y el de mil novecientos noventa y ocho.",
+          "narration_en": "That is how he started in two World Cups, nineteen ninety-four and nineteen ninety-eight.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1994",
+              "1998"
+            ]
+          },
+          "sonido": "whoosh"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El estadio con nombre de dulce",
+      "capitulo_en": "The stadium named after candy",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/atractivo/estadio-de-boca-juniors-la-bombonera",
+        "https://en.wikipedia.org/wiki/La_Bombonera",
+        "https://www.goal.com/es-cl/noticias/la-bombonera-historia-y-mitos-de-un-estadio-que-late/o46g8othqm0b1pjgaorixemi9"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a uno de los estadios más ruidosos del mundo le dicen como a una caja de chocolates?",
+          "narration_en": "Why is one of the loudest stadiums in the world named after a box of chocolates?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Una bombonera es una caja de bombones, y el estadio de Boca Juniors se parece: chico, alto y apretado.",
+          "narration_en": "A bombonera is a box of chocolates, and Boca Juniors' stadium looks like one: small, tall and tight.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Se cuenta que uno de sus arquitectos, Viktor Sulčič, llevaba una caja de bombones a las juntas del proyecto.",
+          "narration_en": "The story goes that one of its architects, Viktor Sulčič, took a box of chocolates to the project meetings.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El terreno era tan pequeño que no cabían cuatro tribunas iguales. Por eso el estadio tiene forma de letra D.",
+          "narration_en": "The lot was so small that four equal stands would not fit. That is why the stadium is shaped like the letter D.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Para meter más gente la hicieron hacia arriba: tres pisos muy inclinados, casi encima de la cancha.",
+          "narration_en": "To fit more people they built upward: three very steep tiers, almost on top of the field.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primer partido fue contra San Lorenzo, y Boca estrenó su casa con un triunfo de dos a cero.",
+          "narration_en": "The first match was against San Lorenzo, and Boca opened its home with a two to nothing win.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BOC",
+            "visitante": "SLO",
+            "goles_local": 2,
+            "goles_visitante": 0,
+            "extra": "1940"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El estadio se inauguró el veinticinco de mayo de mil novecientos cuarenta. Y sus aficionados dicen que no tiembla: late.",
+          "narration_en": "It opened on May twenty-fifth, nineteen forty. And its fans say it does not shake: it beats.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1940",
+            "contar": false
+          },
+          "sonido": "redoble"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El oro que empezó en segundos",
+      "capitulo_en": "The gold that began in seconds",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://olympics.com/en/news/peralta-nets-match-winning-brace-for-mexico-london-2012-football",
+        "https://www.npr.org/sections/thetorch/2012/08/11/158625633/mexico-devastates-brazil-in-historic-2-1-olympic-final"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué haces en los primeros treinta segundos de un partido? Oribe Peralta metió gol en una final olímpica.",
+          "narration_en": "What do you do in the first thirty seconds of a match? Oribe Peralta scored in an Olympic final.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "30",
+            "unidad": "s"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Fue el once de agosto de dos mil doce, en Wembley, en Londres. México contra Brasil, por el oro.",
+          "narration_en": "It was August eleventh, two thousand twelve, at Wembley, in London. Mexico against Brazil, for the gold.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2012",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Brasil todavía se estaba acomodando cuando Peralta recibió el balón, tiró y puso el uno a cero.",
+          "narration_en": "Brazil was still settling in when Peralta got the ball, took the shot and made it one to nothing.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "MEX",
+            "visitante": "BRA",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "2012"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En la segunda mitad, a los setenta y cinco minutos, metió otro, de cabeza, después de un tiro libre.",
+          "narration_en": "In the second half, in minute seventy-five, he scored another, a header from a free kick.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "75",
+            "unidad": "min"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hulk descontó en el tiempo agregado, y Óscar tuvo el empate en la cabeza, pero la mandó fuera.",
+          "narration_en": "Hulk pulled one back in stoppage time, and Oscar had the equalizer on his head, but he sent it wide.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "MEX",
+            "visitante": "BRA",
+            "goles_local": 2,
+            "goles_visitante": 1,
+            "extra": "2012"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al final México ganó dos a uno: fue su primer oro olímpico en el fútbol, y uno que empezó casi antes de sentarse.",
+          "narration_en": "Mexico won two to one: its first Olympic gold in soccer, and one that began almost before people sat down.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "De una mina en Hidalgo a un oro en Londres, y de un barco en el puerto a un gol de once segundos.",
+      "narration_en": "From a mine in Hidalgo to a gold in London, and from a ship in the port to an eleven-second goal.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "¿Cuál no conocías? Dinos en los comentarios si eres de México, de Argentina o de otro país.",
+      "narration_en": "Which one was new to you? Tell us in the comments if you are from Mexico, Argentina or somewhere else.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "punto"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que todavía faltan muchas historias por contar. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are many more stories to tell. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "silbato"
+    }
+  ]
+}

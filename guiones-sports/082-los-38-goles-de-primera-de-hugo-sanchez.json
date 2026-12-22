@@ -1,0 +1,105 @@
+{
+  "slug": "los-38-goles-de-primera-de-hugo-sanchez",
+  "deporte": "futbol",
+  "tema": "récords",
+  "title_es": "¿Quién metió 38 goles en una liga, todos de primera? ⚽",
+  "title_en": "Who scored 38 league goals, all first-touch? ⚽",
+  "miniatura": "38 goles, 38 toques",
+  "description_es": "En la temporada 1989-90, el mexicano Hugo Sánchez metió 38 goles en la liga española con el Real Madrid, todos al primer toque. Igualó el récord de 1951 y ganó la Bota de Oro.",
+  "description_en": "In the 1989-90 season, Mexico's Hugo Sánchez scored 38 goals in the Spanish league for Real Madrid, all first-touch. He tied the 1951 record and won the Golden Shoe.",
+  "hashtags": [
+    "Futbol",
+    "HugoSanchez",
+    "Mexico",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Hugo_S%C3%A1nchez",
+    "https://www.goal.com/it/notizie/hugo-sanchez-il-pentapichichi-acrobata-del-goal-e-il-record-di-38-reti-al-primo-tocco/blt623df65c0299fadf"
+  ],
+  "verificado": "2026-12-22: 38 goles de liga en 1989-90 con 38 toques, Bota de Oro (compartida con Stoichkov) y maroma por su hermana gimnasta (Goal, Wikipedia); igualó el récord de Zarra de 1951 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas meter treinta y ocho goles en una liga, todos de primera? Lo hizo un mexicano.",
+      "narration_en": "Can you imagine scoring thirty-eight league goals, all first-touch? A Mexican did it.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "38"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hugo Sánchez, con el Real Madrid, en mil novecientos noventa.",
+      "narration_en": "Hugo Sánchez, with Real Madrid, in nineteen ninety.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1990",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "blanco",
+        "cifra": {
+          "valor": "1990",
+          "etiqueta": "AÑO"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Sin controlar ni acomodarse: treinta y ocho goles, treinta y ocho toques.",
+      "narration_en": "No control, no setup: thirty-eight goals, thirty-eight touches.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "38"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "camiseta": "blanco"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Igualó un récord de mil novecientos cincuenta y uno y ganó la Bota de Oro.",
+      "narration_en": "He tied a record from nineteen fifty-one and won the Golden Shoe.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1951",
+          "1990"
+        ]
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "blanco",
+        "cifra": {
+          "valor": "1951",
+          "etiqueta": "RÉCORD"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y los festejaba con una maroma. ¿Quién remata así de primera hoy? Comenta.",
+      "narration_en": "And he celebrated with a somersault. Who finishes first-touch like that today? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2,
+        "camiseta": "blanco"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

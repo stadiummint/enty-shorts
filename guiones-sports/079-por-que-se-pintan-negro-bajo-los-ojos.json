@@ -1,0 +1,88 @@
+{
+  "slug": "por-que-se-pintan-negro-bajo-los-ojos",
+  "deporte": "americano",
+  "tema": "ciencia",
+  "title_es": "¿Por qué se pintan de negro debajo de los ojos? 🏈",
+  "title_en": "Why do players paint black under their eyes? 🏈",
+  "miniatura": "Negro bajo los ojos",
+  "description_es": "La pintura negra bajo los ojos busca reducir el reflejo del sol y de los reflectores. Un estudio de 2003 con 46 estudiantes encontró una mejora pequeña; las calcomanías no ayudaron.",
+  "description_en": "The black paint under the eyes is meant to cut glare from the sun and stadium lights. A 2003 study with 46 students found a small improvement; the stickers did not help.",
+  "hashtags": [
+    "FutbolAmericano",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://medicine.yale.edu/news-article/3205",
+    "https://en.wikipedia.org/wiki/Eye_black"
+  ],
+  "verificado": "2026-12-22: estudio de 2003 con 46 estudiantes, la grasa negra mejoró el contraste y las calcomanías no (Yale, Wikipedia). Wikipedia aclara que no es prueba definitiva: por eso se dice «un poco».",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los jugadores de americano se pintan de negro bajo los ojos? No es solo para verse rudos.",
+      "narration_en": "Why do football players paint black under their eyes? It's not just to look tough.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Es para que el sol no los deslumbre.",
+      "narration_en": "It's to keep the sun from dazzling them.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En dos mil tres, un estudio lo probó con cuarenta y seis estudiantes.",
+      "narration_en": "In two thousand three, a study tested it on forty-six students.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "46"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "balon_americano"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con la pintura distinguían un poco mejor los contrastes. Con las calcomanías negras, nada.",
+      "narration_en": "With the paint they saw contrast a little better. With the black stickers, nothing.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon_americano"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así que lo negro bajo los ojos algo ayuda. ¿Tú lo usarías? Comenta.",
+      "narration_en": "So the black under the eyes helps a little. Would you wear it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

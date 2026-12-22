@@ -1,0 +1,95 @@
+{
+  "slug": "por-que-brasil-juega-de-amarillo",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué Brasil juega de amarillo? ⚽",
+  "title_en": "Why does Brazil play in yellow? ⚽",
+  "miniatura": "Brasil jugaba de blanco",
+  "description_es": "Brasil jugaba de blanco hasta que perdió el Mundial de 1950 en casa. En 1953 un periódico hizo un concurso con los colores de la bandera y lo ganó un dibujante de 19 años.",
+  "description_en": "Brazil played in white until it lost the 1950 World Cup at home. In 1953 a newspaper ran a contest using the colors of the flag, and a 19-year-old illustrator won it.",
+  "hashtags": [
+    "Futbol",
+    "Brasil",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://globalvoices.org/2023/06/13/the-origins-of-brazils-national-jersey-and-its-changing-symbolism-70-years-later/",
+    "https://the42.ie/1476253"
+  ],
+  "verificado": "2026-12-22: concurso de Correio da Manhã en 1953 con los cuatro colores de la bandera, Aldyr Garcia Schlee, 19 años (Global Voices, The42); unas 300 propuestas, estreno en marzo de 1954 contra Chile (The42).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Brasil juega de amarillo? Porque perdió un Mundial en su casa vestido de blanco.",
+      "narration_en": "Why does Brazil play in yellow? Because it lost a World Cup at home dressed in white.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en mil novecientos cincuenta.",
+      "narration_en": "It was nineteen fifty.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1950",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "blanco",
+        "cifra": {
+          "valor": "1950",
+          "etiqueta": "MUNDIAL"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Tres años después, un periódico pidió un diseño nuevo, con los cuatro colores de la bandera.",
+      "narration_en": "Three years later, a newspaper asked for a new design, using the four colors of the flag.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "BRA"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Entre unos trescientos diseños ganó el de Aldyr Schlee, un dibujante de diecinueve años.",
+      "narration_en": "Out of about three hundred designs, the winner was Aldyr Schlee, a nineteen-year-old illustrator.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "19"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "camiseta_amarilla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso Brasil juega de amarillo. ¿Qué selección tiene la camiseta más bonita? Comenta.",
+      "narration_en": "That's why Brazil plays in yellow. Which national team has the best shirt? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "camiseta": "amarillo"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

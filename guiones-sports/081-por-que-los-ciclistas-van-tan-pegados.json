@@ -1,0 +1,106 @@
+{
+  "slug": "por-que-los-ciclistas-van-tan-pegados",
+  "deporte": "ciclismo",
+  "tema": "ciencia",
+  "title_es": "¿Por qué los ciclistas van tan pegados? 🚴",
+  "title_en": "Why do cyclists ride so close together? 🚴",
+  "miniatura": "El secreto del pelotón",
+  "description_es": "En medio de un pelotón de 121 ciclistas, la resistencia del aire baja a entre 5 y 7 % de la que siente uno solo, según un estudio dirigido desde Eindhoven en 2018.",
+  "description_en": "In the middle of a 121-rider peloton, air resistance drops to 5 to 7% of what a lone rider feels, according to a 2018 study led from Eindhoven.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrancia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.sciencedaily.com/releases/2018/07/180711105539.htm",
+    "https://cursor.tue.nl/en/news/2018/juni/week-4/a-cyclist-in-a-peloton-experiences-considerably-less-air-resistance-than-assumed"
+  ],
+  "verificado": "2026-12-22: 121 modelos en túnel de viento, 5 a 7 % de resistencia en medio y atrás, 54 km/h equivalen a 12 a 15 km/h (ScienceDaily, Universidad de Eindhoven).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los ciclistas van tan pegados? Porque en medio del pelotón casi no sienten el aire.",
+      "narration_en": "Why do cyclists ride so close together? Because in the middle of the pack they barely feel the air.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En dos mil dieciocho, unos científicos probaron ciento veintiún modelos en un túnel de viento.",
+      "narration_en": "In two thousand eighteen, scientists tested one hundred twenty-one model riders in a wind tunnel.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "121"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "121",
+          "etiqueta": "CICLISTAS",
+          "etiqueta_en": "CYCLISTS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En medio, el aire frenaba un siete por ciento de lo normal.",
+      "narration_en": "In the middle, the air held them back seven percent as much as usual.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7",
+        "unidad": "%"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "7%",
+          "etiqueta": "DEL AIRE",
+          "etiqueta_en": "OF THE AIR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ir ahí a cincuenta y cuatro por hora cuesta como ir solo a quince.",
+      "narration_en": "Riding there at fifty-four an hour feels like riding alone at fifteen.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1",
+            "valor": "54"
+          },
+          {
+            "etiqueta": "2",
+            "valor": "15"
+          }
+        ],
+        "unidad": "km/h"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "54",
+          "etiqueta": "KM/H"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso van tan pegados. ¿Tú irías adelante o en medio? Comenta.",
+      "narration_en": "That's why they ride so close. Would you go in front or in the middle? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "arco": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}
