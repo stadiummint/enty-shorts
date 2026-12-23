@@ -84,6 +84,9 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     for eq in (plan.get("marcador") or [])[:2]:
         if re.fullmatch(r"[A-Z]{2,4}", str(eq)) and eq not in ilustrado.FRANJAS:
             err("SIGLA_SUELTA", f"«{eq}» en el marcador: sin bandera dibujada va el nombre completo", 0)
+    # lo que la voz dice que se ve y el dibujo contradice (revisión del 22 dic)
+    if re.search(r"descalz|sin zapatos|barefoot|without shoes", frase, re.I) and not plan.get("descalzo"):
+        err("VOZ_SIN_DIBUJO", "la voz dice descalzo y el corredor sale con tenis: pon `descalzo: true`", 0)
     dep = plan.get("_deporte", "")
     obj = str(plan.get("objeto", ""))
     if obj and not obj.startswith(("bandera_", "pelota_tenis")) and obj not in OBJETOS:
@@ -145,14 +148,13 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
 
 def _escenas_guion(ruta: Path) -> list[tuple]:
     g = json.loads(ruta.read_text(encoding="utf-8"))
-    out = []
+    out, todos = [], ilustrado.planes(g)
     for i, sc in enumerate(g["scenes"]):
-        dep = sc.get("deporte", g.get("deporte", "futbol"))
         sem, prota = ilustrado.semillas(g.get("slug", "x"), i)     # las mismas que usa render_video
         for idioma in ("es", "en"):
             frase = sc.get(f"narration_{idioma}", "")
             dur = max(2.5, len(frase.split()) * 0.36 + config.SCENE_PAD_S)
-            out.append((f"{g['slug']}#{i}", {**ilustrado._plan(sc, i, dep), "_deporte": dep}, frase, dur, i, idioma,
+            out.append((f"{g['slug']}#{i}", todos[i], frase, dur, i, idioma,
                         sem, prota))
     return out
 

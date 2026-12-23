@@ -174,15 +174,24 @@
       "objetos": [
         {
           "nombre": "hoja",
-          "x": 0.35,
+          "x": 0.3,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "suelo",
+          "color": "rojo"
         },
         {
           "nombre": "hoja",
-          "x": 0.65,
+          "x": 0.5,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "suelo",
+          "color": "amarillo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "cafe"
         }
       ],
       "sonido": "whoosh"

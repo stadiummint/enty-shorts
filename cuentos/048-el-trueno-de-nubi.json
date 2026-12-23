@@ -51,9 +51,9 @@
       "objetos": [
         {
           "nombre": "hoja",
-          "x": 0.55,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "cabeza"
         }
       ],
       "habla": "kiki"
@@ -109,9 +109,9 @@
       "objetos": [
         {
           "nombre": "hoja",
-          "x": 0.6,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "x": 0.4,
+          "tamano": "grande",
+          "lugar": "cabeza"
         }
       ],
       "habla": "kiki"

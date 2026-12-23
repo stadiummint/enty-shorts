@@ -16,7 +16,10 @@ PLACES = ("jardin", "bosque", "estanque", "playa", "nieve", "girasoles", "cueva"
 TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
-         "fresa", "concha", "libro", "farol", "corazon")
+         "fresa", "concha", "libro", "farol", "corazon", "castillo", "catarina", "rana")
+# Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
+DE_DIBUJOS = {"castillo": ("castillo", 300), "catarina": ("mariquita", 105), "rana": ("rana", 165)}
+CIELOS = ("", "arcoiris", "sin_luna")   # `escenario.cielo`: lo que la voz dice que hay (o que falta) en el cielo
 
 SKIES = {
     "dia": ("#9FDCFF", "#E8F7FF"),
@@ -112,11 +115,22 @@ def sol(time: str, w: int = BG_W) -> tuple[float, float]:
     return w - 308, 300
 
 
+def _arcoiris(w: int) -> str:
+    """Arcoíris grande que sale de detrás de las colinas y pasa por encima de los personajes."""
+    cx, cy, r = w / 2, GROUND_Y - 330, 520
+    franjas = ("#FF5A5F", "#FF9F43", "#FFD23F", "#5CC93C", "#4C8DF6", "#A66CFF")
+    arco = lambda radio: f'M{cx - radio} {cy + 200} L{cx - radio} {cy} A{radio} {radio} 0 0 1 {cx + radio} {cy} L{cx + radio} {cy + 200}'  # noqa: E731
+    return ('<g opacity=".92">' + "".join(f'<path d="{arco(r - i * 30)}" stroke="{c}" stroke-width="31" fill="none"/>'
+                                          for i, c in enumerate(franjas))
+            + "".join(f'<path d="{arco(k)}" stroke="{INK}" stroke-width="7" fill="none"/>' for k in (r + 17, r - 167)) + '</g>')
+
+
 def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: bool = False,
-                   ocupado: tuple[tuple[int, int, int, int], ...] = ()) -> str:
+                   ocupado: tuple[tuple[int, int, int, int], ...] = (), cielo: str = "") -> str:
     """Fondo de BG_H de alto y `w` de ancho (BG_W para Shorts verticales, más ancho para videos largos).
     `nublado`: cielo gris y sin sol ni luna. `ocupado`: cajas (x0, y0, x1, y1) de los personajes y objetos del
-    cuento; el adorno del suelo (flores, hongos, calabazas) no se pone ahí ni encima de otro adorno."""
+    cuento; el adorno del suelo (flores, hongos, calabazas) no se pone ahí ni encima de otro adorno.
+    `cielo`: "arcoiris" lo dibuja detrás de las colinas; "sin_luna" tapa la luna con una nube."""
     rnd = random.Random(seed)
     place = place if place in PLACES else "jardin"
     time = time if time in TIMES else "dia"
@@ -152,7 +166,9 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
             for _ in range(n(60)):
                 sx, sy, r = rnd.uniform(0, w), rnd.uniform(0, GROUND_Y - 500), rnd.uniform(2, 6)
                 parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{r:.1f}" fill="#FFF7D6" opacity="{rnd.uniform(.5, 1):.2f}"/>')
-            if not nublado:
+            if cielo == "sin_luna":
+                parts.append(_cloud(sun_x - 10, sun_y + 90, 2.1, "#6B73AE"))
+            elif not nublado:
                 parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
                              f'<circle cx="{sun_x + 50:.0f}" cy="{sun_y - 30}" r="100" fill="{top}"/>')
         else:
@@ -162,6 +178,9 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
             for _ in range(n(3)):
                 parts.append(_cloud(rnd.uniform(100, w - 88), rnd.uniform(220, 800), rnd.uniform(.9, 1.5),
                                     "#B9C7D3" if nublado else "#FFFFFF"))
+
+        if cielo == "arcoiris":
+            parts.append(_arcoiris(w))
 
     g1, g2 = (_night_tint(c, time) for c in GROUNDS[place])
     # colinas del fondo
@@ -179,7 +198,10 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
                          f'<path d="M{cx:.0f} {cy - h:.0f} L{cx + h * .3:.0f} {cy:.0f} L{cx + h * .08:.0f} {cy:.0f}Z" fill="#fff" opacity=".35"/>')
     else:
         far = _night_tint(g2, "dia") if time != "noche" else _night_tint(g2, time)
-        parts.append(f'<path d="M0 {GROUND_Y - 260} Q{300 * f:.0f} {GROUND_Y - 460} {620 * f:.0f} {GROUND_Y - 280} T{w} {GROUND_Y - 300} L{w} {GROUND_Y} L0 {GROUND_Y}Z" fill="{far}" opacity=".75"/>')
+        colina = f'M0 {GROUND_Y - 260} Q{300 * f:.0f} {GROUND_Y - 460} {620 * f:.0f} {GROUND_Y - 280} T{w} {GROUND_Y - 300} L{w} {GROUND_Y} L0 {GROUND_Y}Z'
+        if cielo == "arcoiris":   # la colina es translúcida: sin esto se verían los pies del arcoíris a través de ella
+            parts.append(f'<path d="{colina}" fill="{bottom}"/>')
+        parts.append(f'<path d="{colina}" fill="{far}" opacity=".75"/>')
 
     if place in ("bosque", "jardin", "huerto", "colina"):
         for i in range(n(2 if place != "bosque" else 4)):
@@ -244,20 +266,25 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
 
 @lru_cache(maxsize=32)
 def background(place: str, time: str, seed: int, nublado: bool = False,
-               ocupado: tuple[tuple[int, int, int, int], ...] = ()) -> Image.Image:
+               ocupado: tuple[tuple[int, int, int, int], ...] = (), cielo: str = "") -> Image.Image:
     import cairosvg
 
-    png = cairosvg.svg2png(bytestring=background_svg(place, time, seed, BG_W, nublado, ocupado).encode())
+    png = cairosvg.svg2png(bytestring=background_svg(place, time, seed, BG_W, nublado, ocupado, cielo).encode())
     return Image.open(BytesIO(png)).convert("RGB")
 
 
 # ---------- objetos que pueden aparecer en la historia ----------
 
-CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa")   # objetos que aceptan color («manzana:verde»)
+CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa", "pelota")   # objetos que aceptan color («manzana:verde»)
 
 
 def prop_svg_inline(name, x, y, s, time="dia", color=None):
     t = lambda c: _night_tint(c, time)  # noqa: E731
+    if name in DE_DIBUJOS:
+        from .dibujos import _thing
+        dibujo, lado = DE_DIBUJOS[name]
+        k = lado * s / 300
+        return f'<g transform="translate({x - 150 * k:.1f} {y - 275 * k:.1f}) scale({k:.3f})">{_thing(dibujo, None)}</g>'
     if name == "semilla":
         return f'<ellipse cx="{x}" cy="{y - 30 * s}" rx="{24 * s}" ry="{32 * s}" fill="{t("#C68B59")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 6 * s} {y - 48 * s} q6 -8 12 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'
     if name == "manzana":
@@ -266,7 +293,7 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                 f'<path d="M{x + 6 * s} {y - 118 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="#7ED957" stroke="{INK}" stroke-width="6"/>'
                 f'<circle cx="{x - 22 * s}" cy="{y - 74 * s}" r="{12 * s}" fill="#fff" opacity=".5"/>')
     if name == "pelota":
-        return (f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="{t("#4CC9F0")}" stroke="{INK}" stroke-width="8"/>'
+        return (f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="{t(color or "#4CC9F0")}" stroke="{INK}" stroke-width="8"/>'
                 f'<path d="M{x - 60 * s} {y - 60 * s} Q{x} {y - 10 * s} {x + 60 * s} {y - 60 * s}" stroke="{t("#FFD166")}" stroke-width="{18 * s}" fill="none"/>'
                 f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="none" stroke="{INK}" stroke-width="8"/>')
     if name == "regalo":
@@ -310,10 +337,10 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
 
 
 @lru_cache(maxsize=64)
-def prop(name: str, scale: float = 1.0, time: str = "dia") -> Image.Image:
+def prop(name: str, scale: float = 1.0, time: str = "dia", color: str | None = None) -> Image.Image:
     import cairosvg
 
     size = int(320 * scale) + 40
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
-           f'{prop_svg_inline(name, size / 2, size - 20, scale, time)}</svg>')
+           f'{prop_svg_inline(name, size / 2, size - 20, scale, time, color)}</svg>')
     return Image.open(BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert("RGBA")

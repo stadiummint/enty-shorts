@@ -49,6 +49,37 @@ class Composicion(unittest.TestCase):
         from enty.scene import prop_svg_inline
         self.assertNotEqual(prop_svg_inline("manzana", 0, 0, 1, color="verde"), prop_svg_inline("manzana", 0, 0, 1))
 
+    def test_todo_dibujo_que_acepta_color_cambia_de_color(self):
+        """22 dic: «la roja es la grande» y las dos pelotas salían azules."""
+        for n in dibujos.TODOS:
+            if dibujos.valido(f"{n}:morado"):
+                self.assertNotEqual(dibujos.svg(f"{n}:morado"), dibujos.svg(f"{n}:verde"), n)
+
+
+class VozYDibujo(unittest.TestCase):
+    def test_la_voz_y_el_dibujo_dicen_lo_mismo(self):
+        sc = {"narration_es": "¡Y aparece un arcoíris enorme sobre Tito!", "escenario": {"hora": "dia"},
+              "personajes": [{"nombre": "tito"}]}
+        self.assertTrue(calidad.revisar_voz(sc))
+        sc["escenario"]["cielo"] = "arcoiris"
+        self.assertEqual(calidad.revisar_voz(sc), [])
+
+    def test_quien_duerme_cierra_los_ojos(self):
+        sc = {"narration_es": "Todos se quedan dormiditos.", "personajes": [{"nombre": "enty", "expresion": "feliz"}]}
+        self.assertTrue(calidad.revisar_voz(sc))
+        sc["personajes"][0]["expresion"] = "dormido"
+        self.assertEqual(calidad.revisar_voz(sc), [])
+
+    def test_no_marca_lo_que_no_se_ve(self):
+        self.assertEqual(calidad.revisar_voz({"narration_es": "¿Ya tienes sueño? Enty encontró una tortuga dormida.",
+                                              "personajes": [{"nombre": "enty"}]}), [])
+
+    def test_lo_que_va_en_la_cabeza_no_ocupa_suelo(self):
+        o = [{"nombre": "catarina", "x": 0.5, "lugar": "cabeza"}]
+        chars = [{"nombre": "enty", "x": 0.5}]
+        self.assertEqual(animate.colocar_objetos(o, chars), o)
+        self.assertEqual(len(animate.ocupado_suelo(o, chars)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

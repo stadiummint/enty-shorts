@@ -82,12 +82,14 @@ Valores permitidos:
 - `lugar`: jardin, bosque, estanque, playa, nieve, girasoles, cueva, huerto, colina
 - `hora`: dia, atardecer, noche
 - `clima`: despejado, lluvia, nieve, hojas, luciernagas, burbujas. Con `lluvia` el cielo sale gris y sin sol; si la voz dice que llueve con sol o hay arcoíris, agrega `"sol": true` al `escenario`.
-- `expresion`: feliz, triste, sorpresa, risa
+- `cielo` (opcional, dentro de `escenario`): `arcoiris` dibuja el arcoíris grande; `sin_luna` tapa la luna con una nube. Si la voz enseña un arcoíris o dice que la luna no está, va siempre: el control marca `VOZ_SIN_DIBUJO` o `LUNA_VISIBLE`.
+- `expresion`: feliz, triste, sorpresa, risa, dormido (ojos cerrados toda la escena) y bostezo (ojos cerrados y boca abierta). Si la voz dice que alguien duerme, cierra los ojos o bosteza, úsalas: el control marca `OJOS_ABIERTOS`.
 - `accion`: quieto, saltar, caminar, volar, temblar, bailar, saludar
 - `mirar`: derecha, izquierda
 - `tamano`: pequeno, normal, grande
-- `objetos.lugar`: `suelo` (en el piso) o `aire` (flota arriba: lo que está en un árbol, en el cielo o volando; `cielo` es lo mismo que `aire`). Si el cuento dice que algo está arriba, va `aire`. Los del suelo se dibujan delante de los personajes y se corren solos al hueco libre; si uno esconde a otro, el control marca `OBJETO_TAPADO`.
-- `objetos.nombre`: semilla, manzana, pelota, regalo, estrella, flor, hongo, hoja, cometa, piedra, fresa, concha, libro, farol, corazon
+- `objetos.lugar`: `cabeza` (sobre la cabeza del personaje más cercano, y se mueve con él: un sombrero, una catarina, una hoja de paraguas), `agua` (flota en el estanque), `suelo` (en el piso) o `aire` (flota arriba: lo que está en un árbol, en el cielo o volando; `cielo` es lo mismo que `aire`). Si el cuento dice que algo está arriba, va `aire`. Los del suelo se dibujan delante de los personajes y se corren solos al hueco libre; si uno esconde a otro, el control marca `OBJETO_TAPADO`.
+- `objetos.nombre`: semilla, manzana, pelota, regalo, estrella, flor, hongo, hoja, cometa, piedra, fresa, concha, libro, farol, corazon, castillo (de arena), catarina, rana. Lo que la voz nombra como parte de la escena se dibuja.
+- `objetos.color` (opcional): rojo, azul, amarillo, verde, naranja, morado, rosa, cafe, blanco, negro, gris, turquesa o celeste. Solo para manzana, hoja, flor, regalo, cometa y pelota.
 - `x` va de 0.15 (izquierda) a 0.85 (derecha). Separa a los personajes al menos 0.25 entre sí; Enty y Tito, que van en el suelo, al menos 0.44 (si quedan más cerca el video los reparte solo a 0.28 y 0.72). Revisa con `python -m enty.calidad cuentos/NNN-*.json`: debe salir en 0.
 - Máximo 3 personajes por escena, salvo en la escena final, que puede tener hasta 5.
 - `protagonista` es quien está actuando en esa escena: se mueve un poco más.

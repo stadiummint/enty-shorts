@@ -98,8 +98,9 @@ def _mix_music(narration: Path, total: float, out: Path, music: Path | None, sfx
         inputs += ["-i", str(sfx)]
         chains.append(f"[{2 if music is not None else 1}:a]aresample=44100,aformat=channel_layouts=stereo[s]")
         labels.append("[s]")
+    # TP -2.5: al comprimir a AAC el pico sube hasta 1.6 dB (el 22 dic un Short salió en +0.1 dBTP y podía tronar)
     chains.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:normalize=0,"
-                  f"loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+                  f"loudnorm=I=-14:TP=-2.5:LRA=11[out]")
     _run([*inputs, "-filter_complex", ";".join(chains), "-map", "[out]", "-ar", "44100", str(out)])
 
 

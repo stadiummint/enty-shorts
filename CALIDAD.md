@@ -61,6 +61,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
 | `TROFEO_CONTRADICE` | la voz habla de la Copa Stanley o del trofeo del Super Bowl y se dibuja la copa dorada genérica | revisión del 21 dic: «el trofeo de plata con un balón arriba» y la Copa Stanley salían como la misma copa dorada | objetos `trofeo_americano` y `copa_hockey`; `trofeo` ahora tiene asas |
 | `OBJETO_SIN_DIBUJO` | un `objeto` que `ilustrado.objeto()` no conoce (no se dibujaría nada) | revisión del 21 dic, al agregar objetos | la guía de Sports trae la lista al día |
+| `VOZ_SIN_DIBUJO` | la voz dice «descalzo» o «sin zapatos» y el corredor lleva tenis | revisión del 22 dic, en la cola: «Ganó el maratón olímpico ¡corriendo descalzo!» | `descalzo: true` en el `dibujo`; vale para todo el Short |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -128,7 +129,10 @@ python -m enty.calidad --cola
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 50 px de la orilla | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al cuadro según su ancho |
 | `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
-| `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás |
+| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina o ranas y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
+| `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
+| `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
+| `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
 ## Programación (qué corre y a qué hora)
 
@@ -191,11 +195,31 @@ python -m salud.programa --tabla         # la programación del día
 | Una medida salía como gente (6 y 12 pies eran 6 y 12 personas, encimadas al llegar) | cola, Short 074 y largo 012 (22 dic, antes de producirse) | en 3D, una `comparacion` con `unidad` siempre lleva columnas; lo detectó `CUERPOS_SE_ATRAVIESAN` |
 | Los equipos de una `comparacion` esperaban encimados fuera de cuadro antes de entrar | largo 012 (22 dic, antes de producirse) | cada fila sale formada, a 1.2 de distancia; `CUERPOS_SE_ATRAVIESAN` |
 
+## Corregidos el 22 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Semillas casi invisibles | «Las semillas regadas de Kiki» | `ESCALA_SEMILLA`: 1.6 veces más grandes |
+| El bate cruzaba el pecho y tapaba el 42; dos pelotas encimadas | «El día que todos usan el 42» | el bate va al hombro, el número sube sobre las manos y con `objeto` no vuela otra pelota |
+| Protagonista de verde y compañera de naranja mientras la voz decía «todo es blanco» | «¿Por qué en Wimbledon…?» | `ilustrado.planes()`: la misma ropa en todo el Short; en tenis de blanco, todos con zapatos blancos |
+| Corredores con los brazos colgando | «El maratón más antiguo» | brazos `corre`, con los codos doblados |
+| Lluvia casi invisible con cielo azul; la cinta de la medalla tapaba la boca | «La final de básquet en el lodo» | cielo gris, gotas más gruesas y cinta corta cuando la medalla va en las manos |
+| Las barras no decían qué era cada una; brazos cortados en grupos de 3 | «El primer partido de americano» | se dibuja la `etiqueta` de cada barra; el grupo de 3 va más junto |
+| El palo de la bandera atravesaba el tee | «El dentista que inventó el tee» | sin hoyo cuando se señala un objeto |
+| Tres escenas del largo salieron en 2D plano | «9 datos de los Juegos Olímpicos» (datos 6, 7 y 8) | Blender se cayó sin mensaje en 3 de 390 pedazos: `render_unidad` lo intenta dos veces y escribe el código de salida |
+| Pico de audio en +0.1 dBTP (Wimbledon) y −0.4 (largo) | los dos canales | `loudnorm` con `TP=-2.5`: medido al volver a comprimir, queda en −2.0 y −1.8 |
+
 ## Lo que sigue (para llegar a calidad de película)
 
 - Stories (revisión del 20 dic): en el estanque, los objetos que la voz pone «sobre el agua» salen en el pasto («El barquito
-  de Tito»: la hoja y Tito nunca flotan; «La piedrita que saltó más lejos»: las piedras no saltan en el agua). Falta un
-  `lugar: agua` para objetos y personajes.
+  de Tito»: la hoja y Tito nunca flotan; «La piedrita que saltó más lejos»: las piedras no saltan en el agua). Los objetos ya
+  flotan con `lugar: agua` (22 dic); falta que un personaje pueda ir encima.
+- Stories (revisión del 22 dic): los girasoles no se agachan ni se levantan («Nubi riega de más»), la lluvia no sale de Nubi y
+  una fruta no se puede partir en pedazos («La palabra mágica», «¡Solo queda una fresa!»).
+- Sports 2D (revisión del 22 dic): el maratón corre en pista de estadio, no en la calle; en `alberca` casi todas las escenas
+  tienen el mismo encuadre.
+- Largos de Sports (revisión del 22 dic, «9 datos de los Juegos Olímpicos»): los datos con `deporte: general` salen con balón y
+  portería de fútbol, y algunos números salen sin la palabra que dice qué son.
 - Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha,
   garrocha y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
 - Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con

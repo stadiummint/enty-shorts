@@ -27,7 +27,9 @@
       },
       "dibujo": {
         "lugar": "pista",
-        "accion": "correr"
+        "accion": "correr",
+        "descalzo": true,
+        "pelo": "corto"
       },
       "sonido": "silbato"
     },
@@ -44,7 +46,9 @@
         "cifra": {
           "valor": "1960",
           "etiqueta": "AÑO"
-        }
+        },
+        "descalzo": true,
+        "pelo": "corto"
       },
       "sonido": "publico"
     },
@@ -57,7 +61,9 @@
       },
       "dibujo": {
         "lugar": "pista",
-        "accion": "correr"
+        "accion": "correr",
+        "descalzo": true,
+        "pelo": "corto"
       },
       "sonido": "whoosh"
     },
@@ -75,7 +81,9 @@
         "cifra": {
           "valor": "42",
           "etiqueta": "KILÓMETROS"
-        }
+        },
+        "descalzo": true,
+        "pelo": "corto"
       },
       "sonido": "redoble"
     },
@@ -95,7 +103,9 @@
         "cifra": {
           "valor": "2",
           "etiqueta": "VECES"
-        }
+        },
+        "descalzo": true,
+        "pelo": "corto"
       },
       "sonido": "punto"
     }

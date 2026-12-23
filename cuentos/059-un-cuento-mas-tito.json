@@ -170,7 +170,7 @@
         {
           "nombre": "enty",
           "x": 0.35,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -207,7 +207,7 @@
         {
           "nombre": "enty",
           "x": 0.15,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -223,7 +223,7 @@
         {
           "nombre": "nubi",
           "x": 0.6,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "volar",
           "mirar": "derecha",
           "tamano": "normal"
@@ -231,7 +231,7 @@
         {
           "nombre": "tito",
           "x": 0.85,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"

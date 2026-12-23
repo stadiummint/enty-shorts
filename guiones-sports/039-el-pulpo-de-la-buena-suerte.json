@@ -95,8 +95,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "hielo",
-        "accion": "maquina"
+        "lugar": "objeto",
+        "objeto": "pulpo"
       },
       "sonido": "campana"
     }
