@@ -1,0 +1,109 @@
+{
+  "slug": "por-que-se-llama-rabona",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué se llama rabona esa patada? ⚽",
+  "title_en": "Why is that crossed-leg kick called a rabona? ⚽",
+  "miniatura": "El origen de la rabona",
+  "description_es": "En 1948, el argentino Ricardo Infante metió un gol cruzando la pierna por detrás. La revista El Gráfico lo retrató con guardapolvo de escuela: «hacerse la rabona» es faltar a clases.",
+  "description_en": "In 1948, Argentina's Ricardo Infante scored by wrapping one leg behind the other. El Gráfico magazine pictured him in a school smock: in Argentina, 'rabona' means skipping school.",
+  "hashtags": [
+    "Futbol",
+    "Argentina",
+    "Rabona",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.elgrafico.com.ar/articulo/1088/5876/ricardo-infante-el-rey-sin-corona",
+    "https://en.wikipedia.org/wiki/Rabona"
+  ],
+  "verificado": "2026-12-23: gol de Infante con Estudiantes a Rosario Central el 19 de septiembre de 1948, unos 35 metros, foto con guardapolvo y juego de palabras (El Gráfico); mismo origen del nombre (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué se llama rabona patear con la pierna cruzada por detrás? Por faltar a la escuela.",
+      "narration_en": "Why is kicking with your leg wrapped behind the other called a rabona? Because of skipping school.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Argentina, mil novecientos cuarenta y ocho: Ricardo Infante cruzó la pierna y metió gol.",
+      "narration_en": "Argentina, nineteen forty-eight: Ricardo Infante crossed his leg and scored.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1948",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "camiseta": "rojo",
+        "cifra": {
+          "valor": "1948",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        },
+        "pelo": "corto"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Le pegó a unos treinta y cinco metros del arco.",
+      "narration_en": "He hit it from about thirty-five meters out.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "35",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "camiseta": "rojo",
+        "cifra": {
+          "valor": "35",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        },
+        "pelo": "corto"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Una revista lo retrató vestido de escolar: allá, «hacerse la rabona» es no ir a clases.",
+      "narration_en": "A magazine pictured him dressed as a schoolboy: over there, rabona means skipping class.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "titulo_periodico": "RABONA",
+        "pelo": "corto"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y así se quedó el nombre. ¿A ti te sale? Comenta.",
+      "narration_en": "And the name stuck. Can you do one? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "rojo",
+        "pelo": "corto"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

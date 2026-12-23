@@ -1,0 +1,104 @@
+{
+  "slug": "por-que-las-pelotas-de-tenis-tienen-pelusa",
+  "deporte": "tenis",
+  "tema": "ciencia",
+  "title_es": "¿Por qué las pelotas de tenis tienen pelusa? 🎾",
+  "title_en": "Why are tennis balls fuzzy? 🎾",
+  "miniatura": "La pelusa del tenis",
+  "description_es": "La pelusa de la pelota de tenis roza con el aire y la frena: un saque de 240 km/h puede llegar a 80. También ayuda a darle efecto. Antes la cubrían con franela; hoy, con fieltro.",
+  "description_en": "The fuzz on a tennis ball drags on the air and slows it: a 150 mph serve can arrive at 50. It also helps create spin. Balls used to be covered in flannel; today it's felt.",
+  "hashtags": [
+    "Tenis",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.mentalfloss.com/sports/why-tennis-balls-are-fuzzy",
+    "https://www.iflscience.com/why-are-tennis-balls-fuzzy-72303"
+  ],
+  "verificado": "2026-12-23: la pelusa frena y da efecto, y antes era franela (Mental Floss, IFLScience); saque de 150 a 50 millas por hora (Mental Floss).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las pelotas de tenis tienen pelusa? Porque sin ella irían demasiado rápido.",
+      "narration_en": "Why are tennis balls fuzzy? Because without the fuzz they would fly too fast.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Esos pelitos rozan con el aire y la van frenando.",
+      "narration_en": "Those tiny hairs drag on the air and slow the ball down.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Un saque puede salir a doscientos cuarenta kilómetros por hora y llegar a ochenta.",
+      "narration_en": "A serve can leave at two hundred forty kilometers an hour and arrive at eighty.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1",
+            "valor": "240"
+          },
+          {
+            "etiqueta": "2",
+            "valor": "80"
+          }
+        ],
+        "unidad": "km/h"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "240",
+          "etiqueta": "KM/H",
+          "etiqueta_en": "KM/H"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "La pelusa también ayuda a darle efecto. Antes era de franela; hoy es de fieltro.",
+      "narration_en": "The fuzz also helps add spin. It used to be flannel; today it's felt.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Sin esa pelusa, nadie alcanzaría la pelota. ¿Lo sabías? Comenta.",
+      "narration_en": "Without that fuzz, nobody could reach the ball. Did you know? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

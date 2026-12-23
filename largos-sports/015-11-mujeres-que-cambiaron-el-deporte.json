@@ -1,0 +1,863 @@
+{
+  "slug": "11-mujeres-que-cambiaron-el-deporte",
+  "title_es": "11 mujeres que cambiaron el deporte para siempre 🏆",
+  "title_en": "11 women who changed sports forever 🏆",
+  "miniatura": "Ellas cambiaron el deporte",
+  "description_es": "La que corrió Boston con sus iniciales, la que terminó una etapa del Giro con un palo de escoba, la mexicana que encendió el fuego olímpico y la que llegó a la cima del Everest doce días después de una avalancha. Once historias verificadas con dos fuentes o más.",
+  "description_en": "The runner who entered Boston with her initials, the cyclist who fixed her handlebar with a broomstick, the Mexican who lit the Olympic flame and the climber who reached the top of Everest twelve days after an avalanche. Eleven stories, each checked against two or more sources.",
+  "tags": [
+    "mujeres en el deporte",
+    "historia del deporte",
+    "Enriqueta Basilio",
+    "Marta",
+    "Kathrine Switzer",
+    "Wilma Rudolph",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Deportes",
+    "MujeresEnElDeporte",
+    "Historia"
+  ],
+  "verificado": "2026-12-23: cada historia con 2 fuentes abiertas o más. Basilio: la UNAM dice 90 escalones y TUDN 93, se dice «más o menos noventa». Strada: Wikipedia y Giro de Italia no coinciden en la etapa ni en cuántos terminaron (38 o 30); se dice «de unos trescientos kilómetros» y «menos de la mitad». Rhéaume: partido de pretemporada. Marta: el récord se cuenta como lo que pasó aquel día de 2019. Stone: el hit a Satchel Paige se dice como «cuentan», así lo da MLB.",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que una mujer terminó una etapa del Giro de Italia con un palo de escoba en el manubrio?",
+      "narration_en": "Did you know a woman finished a stage of the Giro d'Italia with a broomstick for a handlebar?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy van once mujeres que cambiaron el deporte. Algunas ganaron todo; otras solo querían que las dejaran jugar.",
+      "narration_en": "Today, eleven women who changed sports. Some won everything; others just wanted to be allowed to play.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay una mexicana que encendió un fuego, una brasileña que rompió un récord y una japonesa que subió a lo más alto del mundo.",
+      "narration_en": "There is a Mexican who lit a flame, a Brazilian who broke a record and a Japanese climber who reached the top of the world.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "La corredora de las iniciales",
+      "capitulo_en": "The runner with the initials",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://www.npr.org/sections/thetwo-way/2017/04/17/524381271/first-woman-to-wear-a-boston-bib-races-again-50-years-later",
+        "https://www.boston.com/sports/boston-marathon/2017/04/18/boston-marathon-retires-bib-no-261-for-kathrine-switzer/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cómo se inscribe una mujer en un maratón solo para hombres? En mil novecientos sesenta y siete, con sus iniciales.",
+          "narration_en": "How does a woman enter a men-only marathon? In nineteen sixty-seven, with her initials.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1967",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Kathrine Switzer tenía veinte años y firmó como K. V. Switzer. Los organizadores de Boston le dieron el número doscientos sesenta y uno.",
+          "narration_en": "Kathrine Switzer was twenty and signed as K. V. Switzer. The Boston organizers gave her number two hundred sixty-one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "261"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Llevaba unos dos kilómetros y medio cuando un directivo de la carrera corrió hacia ella para arrancarle el número.",
+          "narration_en": "She was about a mile and a half in when a race official ran at her to tear off her number.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su novio lo apartó y ella siguió corriendo, con el número todavía puesto. Terminó el maratón en cuatro horas con veinte minutos.",
+          "narration_en": "Her boyfriend blocked him and she kept running, number still on. She finished the marathon in four hours and twenty minutes.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Cincuenta años después volvió a correrlo, a los setenta, y tardó apenas unos veinticinco minutos más que la primera vez.",
+          "narration_en": "Fifty years later she ran it again, at seventy, only about twenty-five minutes slower than the first time.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1967",
+              "2017"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Boston retiró entonces el doscientos sesenta y uno. Fue el primer número que el maratón retiró en su historia.",
+          "narration_en": "Boston then retired number two sixty-one. It was the first number the marathon had ever retired.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La jugadora que firmó con la NBA",
+      "capitulo_en": "The player who signed with the NBA",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Ann_Meyers",
+        "https://www.nba.com/suns/features/historic-journey-hall-famer-ann-meyers-drysdale"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que un equipo de la NBA firmó a una mujer? Fue en mil novecientos setenta y nueve, con los Pacers de Indiana.",
+          "narration_en": "Did you know an NBA team signed a woman? It was nineteen seventy-nine, with the Indiana Pacers.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Ann Meyers y era una de once hermanos. Uno de ellos, Dave, también llegó a jugar en la NBA.",
+          "narration_en": "Her name was Ann Meyers, one of eleven siblings. One of them, Dave, also made it to the NBA.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Antes ya había sido la primera mujer con una beca deportiva universitaria de cuatro años, y ganó plata olímpica en Montreal.",
+          "narration_en": "She had already been the first woman with a four-year college athletic scholarship, and she won Olympic silver in Montreal.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los Pacers le dieron un contrato y tres días de prueba, contra hombres que buscaban el mismo lugar.",
+          "narration_en": "The Pacers gave her a contract and a three-day tryout, against men fighting for the same spot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "No entró al equipo final, pero el entrenador dijo que era mejor que muchos de los hombres que se presentaron.",
+          "narration_en": "She didn't make the final team, but the coach said she was better than many of the men who tried out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Después jugó en una liga profesional femenina en Estados Unidos y compartió el premio a la mejor jugadora.",
+          "narration_en": "She then played in a women's professional league in the United States and shared its top player award.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La ciclista del palo de escoba",
+      "capitulo_en": "The cyclist with the broomstick",
+      "deporte": "ciclismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Alfonsina_Strada",
+        "https://giroditalia.it/en/news/memories-from-perugia-1924-the-resilience-of-alfonsina-morini-strada"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Una mujer en el Giro de Italia de los hombres? Pasó una vez, en mil novecientos veinticuatro.",
+          "narration_en": "A woman in the men's Giro d'Italia? It happened once, in nineteen twenty-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1924",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se inscribió como «Strada, Alfonsin», sin la última letra, y le dieron el número setenta y dos.",
+          "narration_en": "She entered as Strada, Alfonsin, without the last letter, and got number seventy-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "72"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los grandes equipos no fueron ese año, y a los organizadores les convenía tener a alguien que llamara la atención.",
+          "narration_en": "The big teams stayed away that year, and the organizers needed someone who would draw attention.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En una etapa de unos trescientos kilómetros, con lluvia y lodo, se cayó y se le rompió el manubrio.",
+          "narration_en": "On a stage of about three hundred kilometers, in rain and mud, she fell and broke her handlebar.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "300",
+            "unidad": "km"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Lo arregló con un palo de escoba y siguió. Llegó de noche, fuera del tiempo límite.",
+          "narration_en": "She fixed it with a broomstick and went on. She arrived at night, outside the time limit.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "rueda"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ya no contaba en la clasificación, pero la dejaron seguir. Arrancaron unos noventa, llegó menos de la mitad, y ella estaba ahí.",
+          "narration_en": "She no longer counted in the standings, but they let her go on. About ninety started, fewer than half finished, and she was there.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "90"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La mexicana que encendió el fuego",
+      "capitulo_en": "The Mexican who lit the flame",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://www.gaceta.unam.mx/jo-enriqueta-basilio/",
+        "https://www.tudn.com/juegos-olimpicos/memoria-mexico-1968-los-93-escalones-de-enriqueta-basilio"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién fue la primera mujer en encender el pebetero olímpico? Una mexicana, en mil novecientos sesenta y ocho.",
+          "narration_en": "Who was the first woman to light the Olympic cauldron? A Mexican, in nineteen sixty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Enriqueta Basilio, de Mexicali, corría los ochenta metros con vallas y el relevo. No era favorita para ganar medalla.",
+          "narration_en": "Enriqueta Basilio, from Mexicali, ran the eighty-meter hurdles and the relay. She was not a favorite to win a medal.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El doce de octubre entró al estadio de Ciudad Universitaria con la antorcha en la mano y dio la vuelta a la pista.",
+          "narration_en": "On October twelfth she ran into the university stadium in Mexico City with the torch in her hand and circled the track.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Había tanta gente que unos deportistas con cámaras le taparon el paso, y unos niños scouts le abrieron camino.",
+          "narration_en": "It was so crowded that athletes with cameras blocked her way, and a group of boy scouts cleared a path.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Luego subió corriendo más o menos noventa escalones. Contó que iba tan concentrada que no oyó el ruido del estadio.",
+          "narration_en": "Then she ran up around ninety steps. She said she was so focused that she didn't hear the noise of the stadium.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "90"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Años después lo resumió así: «No solo prendí el fuego olímpico, encendí el corazón de las mujeres».",
+          "narration_en": "Years later she summed it up: I didn't just light the Olympic flame, I lit the hearts of women.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El premio que se volvió igual",
+      "capitulo_en": "The prize that became equal",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.history.com/news/billie-jean-king-equal-pay-for-play",
+        "https://www.ksat.com/sports/2023/08/24/billie-jean-kings-push-for-equal-prize-money-in-1973-is-being-celebrated-at-this-us-open/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Mismo torneo, mismo título y quince mil dólares de diferencia? Así fue el Abierto de Estados Unidos de mil novecientos setenta y dos.",
+          "narration_en": "Same tournament, same title and a fifteen-thousand-dollar gap? That was the nineteen seventy-two US Open.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1",
+                "valor": "25000"
+              },
+              {
+                "etiqueta": "2",
+                "valor": "10000"
+              }
+            ]
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El campeón ganó veinticinco mil. La campeona, Billie Jean King, se llevó diez mil.",
+          "narration_en": "The men's champion won twenty-five thousand. The women's champion, Billie Jean King, took ten thousand.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10000"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ella avisó que no volvería al año siguiente si los premios no eran iguales. Y no se quedó en la queja.",
+          "narration_en": "She said she wouldn't return the next year unless the prizes were equal. And she didn't stop at complaining.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos setenta y tres, una marca de desodorante puso el dinero que faltaba.",
+          "narration_en": "In nineteen seventy-three, a deodorant brand put up the missing money.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1973",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ese año, los dos campeones cobraron lo mismo: veinticinco mil dólares cada uno.",
+          "narration_en": "That year, both champions earned the same: twenty-five thousand dollars each.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "25000"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los otros grandes torneos tardaron mucho más. Wimbledon fue el último en igualar los premios, en dos mil siete.",
+          "narration_en": "The other major tournaments took much longer. Wimbledon was the last to match prizes, in two thousand seven.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1973",
+              "2007"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La segunda base que reemplazó a Aaron",
+      "capitulo_en": "The second base who replaced Aaron",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/history/negro-leagues/players/toni-stone",
+        "https://sabr.org/bioproj/person/toni-stone/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién tomó el lugar de Hank Aaron cuando se fue con los Bravos? Una mujer.",
+          "narration_en": "Who took Hank Aaron's place when he left for the Braves? A woman.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1953",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Marcenia Lyle Stone, pero todos la conocían como Toni, y jugaba segunda base.",
+          "narration_en": "Her name was Marcenia Lyle Stone, but everyone knew her as Toni, and she played second base.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y tres firmó con los Clowns de Indianápolis, un equipo de la Liga Negra Americana, donde Aaron había empezado.",
+          "narration_en": "In nineteen fifty-three she signed with the Indianapolis Clowns of the Negro American League, where Aaron had started out.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1953",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Fue la primera mujer en esa liga. En su primera temporada jugó unos cincuenta partidos.",
+          "narration_en": "She was the first woman in that league. In her first season she played about fifty games.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "50"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Cuentan que ese año le conectó un hit a Satchel Paige, uno de los mejores lanzadores de la historia.",
+          "narration_en": "The story goes that she got a hit that year off Satchel Paige, one of the greatest pitchers in history.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Al año siguiente su contrato pasó a los Monarchs de Kansas City, y ahí terminó su carrera.",
+          "narration_en": "The next year her contract went to the Kansas City Monarchs, and there her career ended.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1953",
+              "1954"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Doce días después de la avalancha",
+      "capitulo_en": "Twelve days after the avalanche",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Junko_Tabei",
+        "https://www.guinnessworldrecords.com/world-records/first-everest-ascent-female",
+        "https://www.nationalgeographic.com/adventure/article/first-woman-to-climb-everest-junko-tabei-dies"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas que una avalancha te sepulte y, doce días después, llegar a la cima del Everest?",
+          "narration_en": "Can you imagine being buried by an avalanche and, twelve days later, reaching the top of Everest?",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8848",
+            "unidad": "m"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo hizo la japonesa Junko Tabei, que en mil novecientos sesenta y nueve había fundado un club de montaña solo para mujeres.",
+          "narration_en": "Japan's Junko Tabei did it. In nineteen sixty-nine she had founded a mountain club just for women.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1969",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos setenta y cinco viajaron quince. El dinero no alcanzaba, y ella hizo sus guantes con la funda de su coche.",
+          "narration_en": "In nineteen seventy-five fifteen of them traveled. Money was short, and she made her gloves from her car's cover.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "15"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El cuatro de mayo, a seis mil trescientos metros, la avalancha cayó sobre el campamento donde dormían.",
+          "narration_en": "On May fourth, at six thousand three hundred meters, the avalanche hit the camp where they slept.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6300",
+            "unidad": "m"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El dieciséis de mayo llegó a la cumbre. Era la primera vez que una mujer pisaba la cima más alta del mundo.",
+          "narration_en": "On May sixteenth she reached the summit. She was the first woman on top of the world's highest peak.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1975",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y no paró ahí: también fue la primera en subir la montaña más alta de cada continente.",
+          "narration_en": "And she didn't stop there: she was also the first woman to climb the highest mountain on every continent.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La portera que jugó con los hombres",
+      "capitulo_en": "The goalie who played with the men",
+      "deporte": "hockey",
+      "fuentes": [
+        "https://iihf.com/en/news/39276/manon_s_nhl_breakthrough",
+        "https://www.nhl.com/news/this-date-in-nhl-history-september-23-282004426"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Una mujer en un partido de la NHL? El veintitrés de septiembre de mil novecientos noventa y dos, en la portería de Tampa Bay.",
+          "narration_en": "A woman in an NHL game? September twenty-third, nineteen ninety-two, in goal for Tampa Bay.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1992",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Manon Rhéaume, canadiense, tenía veinte años. Era un partido de pretemporada contra los Blues de San Luis.",
+          "narration_en": "Manon Rhéaume, from Canada, was twenty years old. It was a preseason game against the St. Louis Blues.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "No era una desconocida: esa primavera había ganado el campeonato mundial femenino con Canadá.",
+          "narration_en": "She was no unknown: that spring she had won the women's world championship with Canada.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Jugó el primer periodo. Le tiraron nueve veces y detuvo siete.",
+          "narration_en": "She played the first period. She faced nine shots and stopped seven.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1",
+                "valor": "9"
+              },
+              {
+                "etiqueta": "2",
+                "valor": "7"
+              }
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Cuando salió, el marcador iba empatado a dos. Tampa Bay era un equipo recién nacido en su primera temporada.",
+          "narration_en": "When she came off, the score was tied at two. Tampa Bay was a brand-new team in its first season.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "TB",
+            "visitante": "STL",
+            "goles_local": 2,
+            "goles_visitante": 2,
+            "extra": "1992"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Seis años después jugó con Canadá en los Olímpicos de invierno de mil novecientos noventa y ocho.",
+          "narration_en": "Six years later she played for Canada at the nineteen ninety-eight Winter Olympics.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1992",
+              "1998"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La campeona que dio nombre a unas niñas",
+      "capitulo_en": "The champion who gave girls her name",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/heritage/news/nawal-el-moutawakel-olympic-champion-comic-feature",
+        "https://en.wikipedia.org/wiki/Nawal_El_Moutawakel"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas que el rey de tu país diga que las niñas nacidas hoy llevarán tu nombre? Le pasó a una corredora.",
+          "narration_en": "Can you imagine the king of your country saying that girls born today will carry your name? It happened to a runner.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1984",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nawal El Moutawakel, de Marruecos, llegó a Los Ángeles para correr los cuatrocientos metros con vallas.",
+          "narration_en": "Nawal El Moutawakel, from Morocco, came to Los Angeles to run the four hundred meters hurdles.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Era la primera vez que las mujeres corrían esa prueba en unos Olímpicos. La final fue el ocho de agosto.",
+          "narration_en": "It was the first time women ran that event at the Olympics. The final was on August eighth.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "400",
+            "unidad": "m"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ganó por más de medio segundo, con cincuenta y cuatro segundos y sesenta y un centésimas.",
+          "narration_en": "She won by more than half a second, in fifty-four point six one seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "54.61",
+            "unidad": "s"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Fue el primer oro olímpico de Marruecos, y el primero de una mujer africana y musulmana.",
+          "narration_en": "It was Morocco's first Olympic gold, and the first by an African and Muslim woman.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El rey Hasán Segundo la felicitó por teléfono. Años después impulsó una carrera de mujeres en Casablanca que ha juntado a treinta mil.",
+          "narration_en": "King Hassan the Second called to congratulate her. Years later she inspired a women's race in Casablanca that has drawn thirty thousand.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "30000"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El gol diecisiete de Marta",
+      "capitulo_en": "Marta's seventeenth goal",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/en/news/marta-surpasses-klose-for-all-time-world-cup-scoring-record/1c1cgysxvt9ds1piouo4uz9v3h",
+        "https://www.axios.com/2019/06/19/2019-womens-world-cup-brazil-italy-marta-record"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién pasó a Miroslav Klose como máximo goleador de los Mundiales? Una brasileña de treinta y tres años.",
+          "narration_en": "Who passed Miroslav Klose as the top scorer in World Cup history? A thirty-three-year-old Brazilian.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "17"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era el dieciocho de junio de dos mil diecinueve. Brasil jugaba contra Italia y el marcador seguía en cero.",
+          "narration_en": "It was June eighteenth, two thousand nineteen. Brazil was playing Italy and it was still nil-nil.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2019",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En el minuto setenta y cuatro hubo un penal para Brasil. Marta puso el balón en el punto.",
+          "narration_en": "In the seventy-fourth minute Brazil got a penalty. Marta placed the ball on the spot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "74",
+            "unidad": "min"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Lo metió, Brasil ganó uno a cero y ella llegó a diecisiete goles en Copas del Mundo.",
+          "narration_en": "She scored, Brazil won one-nil and she reached seventeen World Cup goals.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "ITA",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "2019"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Klose, el alemán que tenía la marca, sumaba dieciséis. Ese día la contaban igual para hombres y mujeres.",
+          "narration_en": "Klose, the German who held the mark, had sixteen. That day it counted for men and women alike.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1",
+                "valor": "17"
+              },
+              {
+                "etiqueta": "2",
+                "valor": "16"
+              }
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Además, ya era la primera persona en anotar en cinco Mundiales distintos. Nadie, hombre o mujer, lo había hecho antes.",
+          "narration_en": "She was also already the first person to score at five different World Cups. Nobody, man or woman, had done it before.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La niña que aprendió a caminar dos veces",
+      "capitulo_en": "The girl who had to learn to walk again",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://worldathletics.org/heritage/news/wilma-rudolph-1960-olympics-100m-usa",
+        "https://www.womenshistory.org/education-resources/biographies/wilma-rudolph"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Puede ser la mujer más rápida de unos Olímpicos alguien que de niña no podía caminar sin un aparato?",
+          "narration_en": "Can someone who couldn't walk without a leg brace as a child become the fastest woman at the Olympics?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Wilma Rudolph fue la número veinte de veintidós hermanos. De niña, la polio le afectó una pierna.",
+          "narration_en": "Wilma Rudolph was the twentieth of twenty-two children. As a child, polio affected one of her legs.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cada semana viajaba en autobús unos ciento sesenta kilómetros, ida y vuelta, para su tratamiento. En casa, su familia le daba masajes.",
+          "narration_en": "Every week she traveled about a hundred miles by bus, round trip, for treatment. At home, her family gave her massages.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "160",
+            "unidad": "km"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "A los nueve años dejó el aparato y caminó sola. A los dieciséis ya tenía un bronce olímpico.",
+          "narration_en": "At nine she left the brace and walked on her own. At sixteen she already had an Olympic bronze.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En Roma, en mil novecientos sesenta, ganó tres oros: cien metros, doscientos y el relevo.",
+          "narration_en": "In Rome, in nineteen sixty, she won three golds: the hundred meters, the two hundred and the relay.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y cuando su pueblo quiso recibirla con un desfile separado por color de piel, dijo que no iría. El desfile fue para todos.",
+          "narration_en": "And when her town planned a parade divided by skin color, she said she wouldn't go. The parade was for everyone.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Unas iniciales, un palo de escoba, unos guantes hechos con la funda de un coche. Ninguna esperó a que todo estuviera listo.",
+      "narration_en": "A set of initials, a broomstick, gloves made from a car cover. None of them waited until everything was ready.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál de las once historias te gustó más? ¿A quién agregarías? Dinos en los comentarios.",
+      "narration_en": "Which of the eleven stories was your favorite? Who would you add? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports para más historias del deporte que casi nadie cuenta. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports for more sports stories almost nobody tells. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

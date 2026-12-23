@@ -1,0 +1,107 @@
+{
+  "slug": "la-salida-en-falso-despues-del-disparo",
+  "deporte": "atletismo",
+  "tema": "reglas",
+  "title_es": "¿Por qué te descalifican por arrancar muy rápido? 🏃",
+  "title_en": "Why can you be disqualified for starting too fast? 🏃",
+  "miniatura": "Descalificado por rápido",
+  "description_es": "En atletismo, moverse antes de una décima de segundo después del disparo cuenta como salida en falso. En el Mundial de 2022, Devon Allen reaccionó en 0.099 segundos y quedó fuera de la final.",
+  "description_en": "In track, moving within a tenth of a second after the gun counts as a false start. At the 2022 World Championships, Devon Allen reacted in 0.099 seconds and was out of the final.",
+  "hashtags": [
+    "Atletismo",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/False_start",
+    "https://cbsnews.com/philadelphia/news/explainer-eagles-devon-allen-disqualified-hurles-world-championships",
+    "https://au.sports.yahoo.com/world-athletics-championships-2022-devon-allen-false-start-disqualification-050513031.html"
+  ],
+  "verificado": "2026-12-23: límite de 0.1 segundos, su razón y sensores en los bloques (Wikipedia, CBS); 0.099 segundos de Devon Allen en la final de 110 metros con vallas (CBS, Yahoo Sports); Mundial de 2022 y una milésima de margen (Yahoo Sports).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que puedes arrancar después del disparo y aun así hacer salida en falso?",
+      "narration_en": "Did you know you can start after the gun and still get a false start?",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La regla supone que nadie reacciona en menos de una décima de segundo.",
+      "narration_en": "The rule assumes nobody can react in under a tenth of a second.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "0.1",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "0.1",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        },
+        "pelo": "corto"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Si te mueves antes, es que adivinaste. Lo miden sensores en los bloques.",
+      "narration_en": "If you move sooner, you guessed. Sensors in the blocks measure it.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "pelo": "corto"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En el Mundial de dos mil veintidós, Devon Allen quedó fuera por una milésima.",
+      "narration_en": "At the two thousand twenty-two World Championships, Devon Allen was out by one thousandth.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "0.099",
+        "unidad": "s",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "cifra": {
+          "valor": "0.099",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        },
+        "pelo": "corto"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Lo descalificaron por ser demasiado rápido. ¿Te parece justo? Comenta.",
+      "narration_en": "He was disqualified for being too fast. Is that fair? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "sostiene",
+        "objeto": "cronometro",
+        "pelo": "corto"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

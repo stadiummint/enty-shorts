@@ -1,0 +1,106 @@
+{
+  "slug": "para-que-sirve-la-media-luna-del-area",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Para qué sirve la media luna del área? ⚽",
+  "title_en": "What is the D outside the penalty box for? ⚽",
+  "miniatura": "La media luna del área",
+  "description_es": "La media luna marca los 9.15 metros que deben respetar los jugadores en un penal. Se agregó a la cancha en 1937 y solo cuenta en esa jugada.",
+  "description_en": "The arc marks the 10 yards players must keep during a penalty kick. It was added to the pitch in 1937 and only matters for that play.",
+  "hashtags": [
+    "Futbol",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.football-stadiums.co.uk/?p=615",
+    "https://www.sportbible.com/football/football-news/football-penalty-area-d-real-name-822741-20250107",
+    "https://en.wikipedia.org/wiki/Penalty_area"
+  ],
+  "verificado": "2026-12-23: arco de 10 yardas (9.15 m) desde el punto penal, agregado en 1937 (Football Stadiums, SportBible); solo cuenta en el penal (Wikipedia). Los 5.5 m salen de restar 12 yardas a las 18 del área.",
+  "scenes": [
+    {
+      "narration_es": "¿Para qué sirve la media luna del área? Para una sola jugada: el penal.",
+      "narration_en": "What is the arc outside the penalty box for? For just one play: the penalty kick.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En un penal, todos deben estar a nueve metros con quince del balón.",
+      "narration_en": "On a penalty, everyone must be nine point one five meters from the ball, or ten yards.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9.15",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "9.15",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Pero la orilla del área queda más cerca: a cinco metros y medio.",
+      "narration_en": "But the edge of the box is closer than that: just five and a half meters away.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5.5",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "5.5",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Por eso, en mil novecientos treinta y siete pintaron ese arco: marca lo que falta.",
+      "narration_en": "So in nineteen thirty-seven they painted that arc: it marks the missing part.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1937",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1937",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Sin penal, la media luna no cuenta. ¿Tú lo sabías? Comenta.",
+      "narration_en": "Without a penalty, the arc doesn't count. Did you know? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

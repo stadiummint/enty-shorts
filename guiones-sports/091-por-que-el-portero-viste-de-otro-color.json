@@ -1,0 +1,101 @@
+{
+  "slug": "por-que-el-portero-viste-de-otro-color",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el portero viste de otro color? ⚽",
+  "title_en": "Why does the goalkeeper wear a different color? ⚽",
+  "miniatura": "El portero, de otro color",
+  "description_es": "Hasta 1909 el portero vestía como sus compañeros. La liga inglesa le pidió otro color para que el árbitro lo distinguiera entre el montón: primero azul o rojo, y pronto el verde.",
+  "description_en": "Until 1909 the goalkeeper dressed like his teammates. The English league required another color so referees could spot him in a crowd: first blue or red, and soon green.",
+  "hashtags": [
+    "Futbol",
+    "Porteros",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.historicalkits.co.uk/Articles/History/part-3.html",
+    "https://www.footballshirtculture.com/history/getting-shirty-goalkeeper-shirt-history.html",
+    "https://en.wikipedia.org/wiki/1909_in_association_football"
+  ],
+  "verificado": "2026-12-23: cambio de 1909 para que el árbitro lo distinguiera, azul o rojo y luego verde (Historical Football Kits); mismo año (Football Shirt Culture, que habla de Escocia, y Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el portero viste de otro color? Para que el árbitro lo encuentre.",
+      "narration_en": "Why does the goalkeeper wear a different color? So the referee can find him.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antes vestía igual que su equipo, y entre tantos jugadores no se distinguía.",
+      "narration_en": "He used to dress like his team, and in a crowd of players you couldn't tell.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "camiseta": "verde"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil novecientos nueve, la liga inglesa le exigió una camiseta distinta.",
+      "narration_en": "In nineteen oh nine, the English league required him to wear a different shirt.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1909",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "verde",
+        "cifra": {
+          "valor": "1909",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Primero fue azul o roja. Muy pronto, la verde se volvió la normal.",
+      "narration_en": "First it was blue or red. Very soon, green became the standard.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "verde"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso siempre resalta. ¿Cuál es la mejor camiseta de portero? Comenta.",
+      "narration_en": "That's why he always stands out. What's the best goalkeeper shirt ever? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "camiseta": "verde",
+        "numero": 1
+      },
+      "sonido": "campana"
+    }
+  ]
+}

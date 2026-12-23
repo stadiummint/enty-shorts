@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-se-llama-ring-si-es-cuadrado",
+  "deporte": "general",
+  "tema": "orígenes",
+  "title_es": "¿Por qué se llama ring si es cuadrado? 🥊",
+  "title_en": "Why is it called a ring if it's square? 🥊",
+  "miniatura": "Un ring cuadrado",
+  "description_es": "«Ring» quiere decir anillo: al principio se boxeaba dentro de un círculo trazado en el suelo. El primer ring cuadrado llegó en 1838, en Londres, con 7.3 metros por lado y dos cuerdas.",
+  "description_en": "Early fights took place inside a circle drawn on the ground. The first square ring came in 1838 in London, 24 feet per side with two ropes.",
+  "hashtags": [
+    "Boxeo",
+    "Origenes",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Boxing_ring",
+    "https://www.wbaboxing.com/boxing-news/why-the-ring-is-called-a-ring"
+  ],
+  "verificado": "2026-12-23: círculo trazado en el suelo y primer ring cuadrado de la Pugilistic Society de Londres en 1838 (Asociación Mundial de Boxeo, Wikipedia); 24 pies por lado y dos cuerdas (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué se llama ring si es un cuadrado? Porque al principio era un círculo.",
+      "narration_en": "Why is it called a ring if it's a square? Because at first it was a circle.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "«Ring» es «anillo» en inglés. Se peleaba dentro de un círculo trazado en el suelo.",
+      "narration_en": "Fighters faced each other inside a circle drawn on the ground.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil ochocientos treinta y ocho, en Londres, llegó el primero cuadrado.",
+      "narration_en": "In eighteen thirty-eight, in London, the first square one arrived.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1838",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ENG",
+        "cifra": {
+          "valor": "1838",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Medía más de siete metros por lado y tenía dos cuerdas.",
+      "narration_en": "It was over seven meters on each side and had two ropes.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7.3",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guantes_boxeo",
+        "cifra": {
+          "valor": "7.3",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Cambió la forma, pero se quedó el nombre. ¿Tú cómo le dirías? Comenta.",
+      "narration_en": "The shape changed, but the name stayed. What would you call it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guantes_boxeo"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

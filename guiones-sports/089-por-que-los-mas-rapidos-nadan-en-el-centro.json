@@ -1,0 +1,93 @@
+{
+  "slug": "por-que-los-mas-rapidos-nadan-en-el-centro",
+  "deporte": "natacion",
+  "tema": "reglas",
+  "title_es": "¿Por qué los nadadores más rápidos van en el centro? 🏊",
+  "title_en": "Why do the fastest swimmers race in the middle? 🏊",
+  "miniatura": "El carril del más rápido",
+  "description_es": "Los carriles se reparten por tiempo: el mejor va al cuatro y el segundo al cinco. En medio llegan menos las olas que rebotan en las paredes, y por eso las orillas suelen quedar vacías.",
+  "description_en": "Lanes are assigned by time: the best goes to lane four and the second to lane five. The middle gets fewer waves bouncing off the walls, which is why the edges are usually left empty.",
+  "hashtags": [
+    "Natacion",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.kshb.com/news/swimming-101-competition-format",
+    "https://sportskeeda.com/swimming/tokyo-olympics-is-disadvantage-swim-outer-lanes",
+    "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+    "https://time.com/4447060/rio-2016-olympics-swimming-pool-fast"
+  ],
+  "verificado": "2026-12-23: reparto por tiempos, 4 y 5 para los mejores (KSHB); agua más tranquila en el centro y olas que rebotan (Sportskeeda); diez carriles con los de la orilla como amortiguador (Wikipedia, Time).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los nadadores más rápidos van en el centro? Porque se lo ganaron.",
+      "narration_en": "Why do the fastest swimmers race in the middle? Because they earned it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El mejor tiempo de la ronda anterior va al carril cuatro; el segundo, al cinco.",
+      "narration_en": "The best time from the previous round gets lane four; the second best, lane five.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "4",
+          "etiqueta": "CARRIL",
+          "etiqueta_en": "LANE"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En medio el agua es más tranquila, porque las olas rebotan en las paredes.",
+      "narration_en": "The water is calmer in the middle, because waves bounce off the walls.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Por eso muchas albercas tienen diez carriles y dejan vacíos los de la orilla.",
+      "narration_en": "That's why many pools have ten lanes and leave the outside ones empty.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "10",
+          "etiqueta": "CARRILES",
+          "etiqueta_en": "LANES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "El centro es un premio. ¿Tú qué carril elegirías? Comenta.",
+      "narration_en": "The middle is a reward. Which lane would you pick? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

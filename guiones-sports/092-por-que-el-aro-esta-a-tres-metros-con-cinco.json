@@ -1,0 +1,100 @@
+{
+  "slug": "por-que-el-aro-esta-a-tres-metros-con-cinco",
+  "deporte": "basquet",
+  "tema": "orígenes",
+  "title_es": "¿Por qué el aro de básquet está a 3.05 metros? 🏀",
+  "title_en": "Why is a basketball hoop 10 feet high? 🏀",
+  "miniatura": "¿Por qué a 3.05 metros?",
+  "description_es": "James Naismith clavó las primeras canastas en el barandal del balcón de un gimnasio en Springfield. El barandal estaba a diez pies, 3.05 metros, y esa altura se quedó como regla.",
+  "description_en": "James Naismith nailed the first baskets to a gym's balcony rail in Springfield. The rail happened to be ten feet high, and that height became the rule.",
+  "hashtags": [
+    "Basquetbol",
+    "Origenes",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nationalgeographic.com/history/article/basketball-only-major-sport-invented-united-states-how-it-was-created",
+    "https://brobible.com/sports/article/why-are-basketball-hoops-10-feet"
+  ],
+  "verificado": "2026-12-23: canastas clavadas en el barandal del balcón, que medía 10 pies, y altura que se volvió regla (National Geographic, BroBible).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el aro de básquet está a tres metros con cinco? Por un barandal.",
+      "narration_en": "Why is a basketball hoop ten feet high? Because of a railing.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "canasta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil ochocientos noventa y uno, James Naismith buscaba dónde colgar dos canastas de duraznos.",
+      "narration_en": "In eighteen ninety-one, James Naismith needed a place to hang two peach baskets.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1891",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1891",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Las clavó en el barandal del balcón del gimnasio.",
+      "narration_en": "He nailed them to the rail of the gym balcony.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ese barandal estaba justo a diez pies del piso: tres metros con cinco.",
+      "narration_en": "That rail happened to be exactly ten feet off the floor: three point oh five meters.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3.05",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "3.05",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Fue casualidad, y así se quedó. ¿Tú subirías el aro? Comenta.",
+      "narration_en": "It was a coincidence, and it stayed. Would you raise the hoop? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

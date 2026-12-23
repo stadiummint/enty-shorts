@@ -1,0 +1,906 @@
+{
+  "slug": "12-porques-del-futbol",
+  "title_es": "12 porqués del fútbol que casi nadie sabe responder ⚽",
+  "title_en": "12 soccer questions almost nobody can answer ⚽",
+  "miniatura": "Los porqués del fútbol",
+  "description_es": "Por qué el pasto tiene rayas, por qué al aficionado le dicen hincha, por qué el portero no puede tomar un pase con las manos y qué tiene el espray del árbitro. Doce respuestas verificadas con dos fuentes o más.",
+  "description_en": "Why the grass has stripes, why fans are called hinchas in Spanish, why goalkeepers can't pick up a back pass and what is in the referee's spray. Twelve answers, each checked against two or more sources.",
+  "tags": [
+    "curiosidades del fútbol",
+    "reglas del fútbol",
+    "historia del fútbol",
+    "por qué",
+    "hincha",
+    "penales",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-23: cada respuesta con 2 fuentes abiertas o más. Luz de 1878: las fuentes no coinciden en el resultado (0-0 o 2-0), no se dice. Tanda de 1970: la primera en un torneo oficial entre clubes profesionales ingleses es la de la Copa Watney; Flashscore cita la de Honvéd y Aberdeen como la primera de alto nivel, por eso se dice «una de las primeras». Espray: Allemagne (Brasil) y Silva (Argentina), se nombra a los dos. Saque de banda: Escocia lo cambió en 1882 y la FA en 1883.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué el pasto de un estadio tiene rayas claras y oscuras, si es el mismo pasto?",
+      "narration_en": "Why does the grass in a stadium have light and dark stripes, if it's all the same grass?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy van doce preguntas del fútbol que has visto mil veces y que casi nadie sabe responder.",
+      "narration_en": "Today, twelve soccer questions you've seen a thousand times and almost nobody can answer.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un talabartero de Uruguay, unas almohadillas de críquet, un portero que hizo tiempo y un espray que desaparece.",
+      "narration_en": "There's a leather worker from Uruguay, some cricket pads, a goalkeeper killing time and a spray that disappears.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Las rayas del pasto",
+      "capitulo_en": "The stripes on the grass",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://turf.umn.edu/light-reflection-and-mowing-patterns",
+        "https://entertainment.howstuffworks.com/question612.htm"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el pasto tiene rayas de dos verdes? No está pintado ni son dos tipos de pasto.",
+          "narration_en": "Why does the grass have stripes in two greens? It isn't painted and it isn't two kinds of grass.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es un juego de luz. Al cortar, un rodillo detrás de la máquina va acostando las hojas hacia un lado.",
+          "narration_en": "It's a trick of light. During mowing, a roller behind the blades bends the grass to one side.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Si la hoja se inclina alejándose de ti, refleja la luz con todo su largo y la ves clara.",
+          "narration_en": "If the blade leans away from you, it reflects light along its whole length and looks light.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Si se inclina hacia ti, solo brilla la punta y la ves oscura.",
+          "narration_en": "If it leans toward you, only the tip shines and it looks dark.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por eso el jardinero va y viene en dos direcciones: una franja para allá y la otra para acá.",
+          "narration_en": "That's why the groundskeeper goes back and forth in two directions: one strip that way, the next this way.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y si te sentaras en la tribuna de enfrente, las rayas claras serían las oscuras.",
+          "narration_en": "And if you sat in the stand across the field, the light stripes would be the dark ones.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los números en la espalda",
+      "capitulo_en": "The numbers on the back",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://arsenal.com/node/23854",
+        "https://en.wikipedia.org/wiki/Squad_number_(association_football)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los futbolistas llevan número? Durante décadas jugaron sin él.",
+          "narration_en": "Why do soccer players wear numbers? For decades they played without them.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El veinticinco de agosto de mil novecientos veintiocho, el Arsenal los usó en su visita a Sheffield. Perdió tres a dos.",
+          "narration_en": "On August twenty-fifth, nineteen twenty-eight, Arsenal wore them on a visit to Sheffield. They lost three to two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1928",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un equipo llevaba del uno al once, y el otro del doce al veintidós.",
+          "narration_en": "One team wore one to eleven, and the other wore twelve to twenty-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La idea era de su entrenador, Herbert Chapman: que cada jugador ubicara rápido a sus compañeros.",
+          "narration_en": "The idea came from their manager, Herbert Chapman: so each player could quickly place his teammates.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "A los directivos de la liga no les gustó. Dijeron que no durante años y apenas la aceptaron en mil novecientos treinta y nueve.",
+          "narration_en": "The league's officials didn't like it. They said no for years and only accepted it in nineteen thirty-nine.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1928",
+              "1939"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "A los Mundiales llegaron en mil novecientos cincuenta. Desde el siguiente, cada jugador conserva el mismo todo el torneo.",
+          "narration_en": "They reached the World Cup in nineteen fifty. Since the next one, each player keeps the same number all tournament.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1950",
+              "1954"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las espinilleras de críquet",
+      "capitulo_en": "The cricket shin pads",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://trentbridge.co.uk/news/2017/november/the-notts-cricketer-who-invented-football-shin-pads.html",
+        "https://en.wikipedia.org/wiki/Sam_Weller_Widdowson"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde salieron las espinilleras? De otro deporte y de unas tijeras.",
+          "narration_en": "Where did shin pads come from? From another sport and a pair of scissors.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil ochocientos setenta y cuatro, el inglés Sam Widdowson jugaba fútbol y también críquet.",
+          "narration_en": "In eighteen seventy-four, England's Sam Widdowson played soccer and also cricket.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1874",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En el críquet se usan protecciones largas en las piernas. Él recortó un par y se las amarró para jugar fútbol.",
+          "narration_en": "Cricket players wear long pads on their legs. He cut down a pair and strapped them on to play soccer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Se las puso por fuera de las medias, a la vista de todos. Al principio se burlaron de él.",
+          "narration_en": "He wore them outside his socks, in plain sight. At first, people laughed at him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero los golpes dolían, y pronto otros jugadores lo copiaron. Hoy son obligatorias en el reglamento.",
+          "narration_en": "But the kicks hurt, and soon other players copied him. Today they are required by the rules.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Widdowson después fue árbitro, y le tocó dirigir el primer partido con redes en las porterías.",
+          "narration_en": "Widdowson later became a referee, and he was in charge of the first match with nets on the goals.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El árbitro vestido de negro",
+      "capitulo_en": "The referee in black",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.footyheadlines.com/2020/01/black-kits-were-forbidden-in-english.html",
+        "https://www.sportskeeda.com/football/why-football-referees-wear-black-yellow"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los árbitros vestían siempre de negro? Para que nadie los confundiera con un jugador.",
+          "narration_en": "Why did referees always dress in black? So nobody would mistake them for a player.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Al principio ni siquiera usaban camiseta deportiva: lo común era dirigir con saco.",
+          "narration_en": "At first they didn't even wear a sports shirt: it was common to referee in a blazer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El negro se volvió tan suyo que en Inglaterra los equipos lo tenían prohibido en sus camisetas.",
+          "narration_en": "Black became so much theirs that in England teams were forbidden to wear it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Eso cambió en mil novecientos noventa y dos, cuando nació la Premier League y se levantó la prohibición.",
+          "narration_en": "That changed in nineteen ninety-two, when the Premier League was born and the ban was lifted.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1992",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los clubes aprovecharon enseguida: el Manchester United sacó un uniforme todo negro al año siguiente.",
+          "narration_en": "Clubs jumped at the chance: Manchester United released an all-black kit the following year.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y los árbitros hicieron lo contrario: en esos años se pasaron al amarillo y al verde, sobre todo por la televisión.",
+          "narration_en": "And referees did the opposite: in those years they switched to yellow and green, mostly for television.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Por qué se dice hincha",
+      "capitulo_en": "Why fans are called hinchas",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.laliga.com/noticias/origen-de-la-palabra-hincha",
+        "https://www.montevideo.com.uy/Deportes/Nacional-recordo-a-Miguel-Prudencio-Reyes-en-el-Dia-Internacional-del-Hincha-uc820094"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué al aficionado le dicen hincha? Por un señor que inflaba balones en Uruguay.",
+          "narration_en": "Why are fans called hinchas in Spanish? Because of a man who inflated balls in Uruguay.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Prudencio Miguel Reyes y trabajaba con el cuero. El Nacional de Montevideo lo contrató como utilero.",
+          "narration_en": "His name was Prudencio Miguel Reyes and he worked with leather. The club Nacional of Montevideo hired him as kit man.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Entre sus tareas estaba inflar los balones, a principios del siglo veinte. Inflar, allá, es hinchar.",
+          "narration_en": "One of his jobs was inflating the balls, in the early twentieth century. Over there, to inflate is hinchar.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En los partidos no se quedaba callado. Recorría la orilla gritando: «¡Arriba, Nacional!».",
+          "narration_en": "He didn't stay quiet at matches. He would shout from the sideline: Come on, Nacional!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La gente preguntaba quién era ese señor tan ruidoso. «Es Prudencio, el que hincha las pelotas», respondían.",
+          "narration_en": "People asked who that loud man was. It's Prudencio, the one who inflates the balls, came the answer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El apodo pasó a todos los que gritaban como él, cruzó a Argentina y al resto de América, y llegó hasta España.",
+          "narration_en": "The nickname spread to everyone who cheered like him, crossed to Argentina and the rest of the Americas, and reached Spain.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El pase que el portero no puede tomar",
+      "capitulo_en": "The pass a goalkeeper can't pick up",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Back-pass_rule",
+        "https://www.irishtimes.com/sport/soccer/packie-bonner-still-keeping-abreast-of-the-game-s-changes-1.3500391"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el portero no puede agarrar con las manos el pase de un compañero? Porque algunos abusaron.",
+          "narration_en": "Why can't a goalkeeper pick up a pass from a teammate? Because some took advantage.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes sí se podía. El que iba ganando le pasaba el balón al portero, él lo tomaba, y otra vez a empezar.",
+          "narration_en": "It used to be allowed. The team ahead would pass it back, the keeper would pick it up, and start all over.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1990",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En el Mundial de Italia, el portero de Irlanda, Packie Bonner, tuvo el balón hasta seis minutos contra Egipto.",
+          "narration_en": "At the World Cup in Italy, Ireland's goalkeeper, Packie Bonner, held the ball for up to six minutes against Egypt.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6",
+            "unidad": "min"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ese partido quedó cero a cero, y muchos lo ponen como ejemplo de por qué cambió la regla.",
+          "narration_en": "That match ended nil-nil, and many point to it as the reason the rule changed.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "IRL",
+            "visitante": "EGY",
+            "goles_local": 0,
+            "goles_visitante": 0,
+            "extra": "1990"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos noventa y dos se prohibió. La regla se estrenó en los Olímpicos de Barcelona.",
+          "narration_en": "In nineteen ninety-two it was banned. The rule debuted at the Barcelona Olympics.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1992",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con la cabeza o el pecho sí se vale. Pero si el pase es con el pie, el portero también tiene que usar los pies.",
+          "narration_en": "A header or a chest pass is fine. But if the pass comes from the foot, the keeper has to use his feet too.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los penales en lugar de la moneda",
+      "capitulo_en": "Penalties instead of a coin",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.flashscore.com/news/soccer-world-championship-flashback-the-evolution-of-football-s-tiebreakers-from-coin-tosses-to-penalties/hC82oqyi",
+        "https://en.wikipedia.org/wiki/Hull_City_A.F.C._1%E2%80%931_Manchester_United_F.C._(1970)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué hay tandas de penales? Porque antes un finalista podía salir de un volado.",
+          "narration_en": "Why do we have penalty shootouts? Because a finalist used to be decided by a coin toss.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pasó en la Eurocopa de mil novecientos sesenta y ocho. Italia y la Unión Soviética empataron a cero la semifinal.",
+          "narration_en": "It happened at the nineteen sixty-eight European Championship. Italy and the Soviet Union drew nil-nil in the semifinal.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ITA",
+            "visitante": "URS",
+            "goles_local": 0,
+            "goles_visitante": 0,
+            "extra": "1968"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Después de ciento veinte minutos se lanzó una moneda. Italia le atinó y pasó a la final.",
+          "narration_en": "After a hundred and twenty minutes a coin was tossed. Italy won it and went to the final.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "120",
+            "unidad": "min"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En agosto de mil novecientos setenta se probó otra cosa en Inglaterra: Hull contra Manchester United, a penales.",
+          "narration_en": "In August nineteen seventy something else was tried in England: Hull against Manchester United, on penalties.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1970",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Fue una de las primeras tandas oficiales. George Best metió el primero y el United ganó cuatro a tres.",
+          "narration_en": "It was one of the first official shootouts. George Best scored the first and United won four to three.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "HUL",
+            "visitante": "MUN",
+            "goles_local": 3,
+            "goles_visitante": 4,
+            "extra": "1970"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y hubo valientes: el portero del Hull también pateó uno, y lo falló.",
+          "narration_en": "And there was some courage: Hull's goalkeeper took one too, and missed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El travesaño que antes era una cinta",
+      "capitulo_en": "The crossbar that used to be tape",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.fourfourtwo.com/features/weird-and-wonderful-history-goal-posts",
+        "https://harrodsport.com/advice-and-guides/a-history-of-the-football-goalpost"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué la portería tiene travesaño? Porque al principio solo eran dos postes, sin nada arriba.",
+          "narration_en": "Why does a goal have a crossbar? Because at first it was just two posts, with nothing on top.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Sin un límite, hubo clubes que daban por buenos goles que pasaban a nueve metros de altura.",
+          "narration_en": "With no limit, some clubs allowed goals that went over thirty feet high.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9",
+            "unidad": "m"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Luego amarraron una cinta entre los postes. Así se jugó la primera final de la Copa inglesa, en mil ochocientos setenta y dos.",
+          "narration_en": "Then they tied a tape between the posts. That's how the first English cup final was played, in eighteen seventy-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1872",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El travesaño firme se volvió obligatorio diez años más tarde, a unos dos metros y medio del suelo.",
+          "narration_en": "The solid crossbar became mandatory ten years later, about two and a half meters off the ground.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1882",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "También hubo postes cuadrados. En la final europea de mil novecientos setenta y seis, el Saint-Étienne pegó ahí dos veces y perdió uno a cero.",
+          "narration_en": "There were square posts too. In the nineteen seventy-six European final, Saint-Étienne hit them twice and lost one-nil.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1976",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Once años después se prohibieron los postes cuadrados.",
+          "narration_en": "Eleven years later, square posts were banned.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1987",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El espray que desaparece",
+      "capitulo_en": "The spray that disappears",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Vanishing_spray",
+        "https://www.cbsnews.com/news/world-cup-2014-what-is-that-foaming-spray-used-by-referees"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué desaparece la raya que pinta el árbitro en un tiro libre? Porque casi todo es agua.",
+          "narration_en": "Why does the line the referee sprays at a free kick disappear? Because it's almost all water.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Alrededor del ochenta por ciento es agua. El resto es gas butano, un poco de espumante y aceite.",
+          "narration_en": "About eighty percent is water. The rest is butane gas, a bit of foaming agent and oil.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "80",
+            "unidad": "%"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Al salir de la lata, el gas se expande y forma una espuma llena de burbujas.",
+          "narration_en": "When it leaves the can, the gas expands and makes a foam full of bubbles.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Luego el gas se evapora, las burbujas se rompen y en cosa de un minuto no queda nada.",
+          "narration_en": "Then the gas evaporates, the bubbles pop and in about a minute nothing is left.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "60",
+            "unidad": "s"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Sirve para que la barrera respete los nueve metros con quince. Antes, los jugadores se iban acercando de a poco.",
+          "narration_en": "It keeps the wall nine point one five meters away. Before, players would creep forward little by little.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9.15",
+            "unidad": "m"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La crearon en Brasil, un argentino hizo otra versión, y al Mundial llegó en dos mil catorce.",
+          "narration_en": "It was created in Brazil, an Argentine made another version, and it reached the World Cup in two thousand fourteen.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "2000",
+              "2008",
+              "2014"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El cambio de lado en el medio tiempo",
+      "capitulo_en": "Changing ends at half-time",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Half-time",
+        "https://www.football-stadiums.co.uk/?p=616"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué hay medio tiempo y se cambia de lado? Una razón es que no todos jugaban con las mismas reglas.",
+          "narration_en": "Why is there a half-time and why do teams switch ends? One reason is that not everyone played by the same rules.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En la Inglaterra del siglo diecinueve, cada escuela tenía su reglamento. La de Eton jugaba de una forma y la de Rugby, de otra muy distinta.",
+          "narration_en": "In nineteenth-century England, every school had its own rules. Eton played one way and Rugby played a very different one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuando se enfrentaban dos escuelas, a veces lo arreglaban así: una mitad con tus reglas y la otra con las mías.",
+          "narration_en": "When two schools met, they sometimes settled it like this: one half with your rules and the other with mine.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El cambio de lado también tenía su truco. En Sheffield, en mil ochocientos sesenta y dos, solo se cambiaba si nadie había metido gol.",
+          "narration_en": "Switching ends had a twist too. In Sheffield, in eighteen sixty-two, teams only switched if nobody had scored.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1862",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En otros lugares cambiaban después de cada gol. Imagina hacer eso en un partido de siete goles.",
+          "narration_en": "In other places they switched after every goal. Imagine doing that in a seven-goal match.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy es más sencillo: un cambio de lado y un descanso de quince minutos como máximo.",
+          "narration_en": "Today it's simpler: one switch and a break of fifteen minutes at most.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "15",
+            "unidad": "min"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El primer partido con luz eléctrica",
+      "capitulo_en": "The first match under electric light",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://sheffieldhomeoffootball.org/plaques/7-john-tasker-the-very-first-football-match-played-under-floodlights",
+        "https://chrishobbs.com/firstfloodlitfootball1878.htm"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Desde cuándo se juega de noche? Desde el catorce de octubre de mil ochocientos setenta y ocho, en Sheffield.",
+          "narration_en": "Since when do we play at night? Since October fourteenth, eighteen seventy-eight, in Sheffield.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1878",
+            "contar": false
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pusieron cuatro lámparas, una en cada esquina, sobre torres de madera de nueve metros.",
+          "narration_en": "They set up four lamps, one in each corner, on wooden towers nine meters high.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Brillaban como ocho mil velas, y la electricidad salía de máquinas portátiles.",
+          "narration_en": "They shone like eight thousand candles, and the electricity came from portable engines.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8000"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Llegaron casi veinte mil personas. Muchas no pagaron: se treparon por las bardas.",
+          "narration_en": "Nearly twenty thousand people came. Many didn't pay: they climbed over the walls.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20000"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Un periódico escribió que a muchos les interesaban más las luces que el juego.",
+          "narration_en": "One newspaper wrote that many cared more about the lights than about the game.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y varias señoras abrieron sus paraguas, como si las lámparas fueran el sol del mediodía.",
+          "narration_en": "And several ladies opened their umbrellas, as if the lamps were the midday sun.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El saque de banda con las dos manos",
+      "capitulo_en": "The two-handed throw-in",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Throw-in",
+        "https://gottfriedfuchs.blogspot.com/2013/02/throws-in.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el saque de banda se hace con las dos manos y por encima de la cabeza?",
+          "narration_en": "Why is a throw-in taken with both hands and over the head?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En las primeras reglas, de mil ochocientos sesenta y tres, nadie decía cómo lanzarlo.",
+          "narration_en": "The first rules, from eighteen sixty-three, didn't say how to throw it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1863",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y el saque no era del rival: era del primero que alcanzara el balón. Había que correr por él.",
+          "narration_en": "And the throw didn't go to the other team: it went to whoever reached the ball first. You had to run for it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Con los años, muchos lo lanzaban con un solo brazo, y cada país tenía su versión.",
+          "narration_en": "Over the years, many threw it with one arm, and each country had its own version.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil ochocientos ochenta y dos, Escocia pidió las dos manos sobre la cabeza. Inglaterra lo adoptó un año después.",
+          "narration_en": "In eighteen eighty-two, Scotland asked for two hands over the head. England adopted it a year later.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1882",
+              "1883"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La idea era que todos jugaran con el mismo reglamento. Y así se saca hasta hoy.",
+          "narration_en": "The point was for everyone to play by the same rules. And that's how it's done to this day.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "El pasto que cambia con la luz, el hombre que inflaba balones, los paraguas contra las lámparas. Nada estaba ahí porque sí.",
+      "narration_en": "The grass that changes with the light, the man who inflated balls, the umbrellas against the lamps. Nothing was there by chance.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuántas de las doce sabías? ¿Qué otra cosa del fútbol quieres que te expliquemos? Dinos en los comentarios.",
+      "narration_en": "How many of the twelve did you know? What else about soccer should we explain? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

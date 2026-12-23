@@ -1,0 +1,91 @@
+{
+  "slug": "por-que-los-ciclistas-se-rasuran-las-piernas",
+  "deporte": "ciclismo",
+  "tema": "ciencia",
+  "title_es": "¿Por qué los ciclistas se rasuran las piernas? 🚴",
+  "title_en": "Why do cyclists shave their legs? 🚴",
+  "miniatura": "Piernas sin vello",
+  "description_es": "Sin vello, las heridas se limpian mejor y el masaje es más cómodo. En 2014, una marca de bicicletas midió a seis ciclistas en su túnel de viento: ahorraron en promedio 70 segundos en 40 kilómetros.",
+  "description_en": "Without hair, wounds are easier to clean and massages are more comfortable. In 2014, a bike brand tested six riders in its wind tunnel: they saved 70 seconds on average over 40 kilometers.",
+  "hashtags": [
+    "Ciclismo",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.cyclingnews.com/cycling-culture/why-do-cyclists-shave-their-legs/",
+    "https://www.sciencefriday.com/articles/why-do-cyclists-shave-their-legs/"
+  ],
+  "verificado": "2026-12-23: heridas y masaje (Cyclingnews, Science Friday); prueba de Specialized en 2014 con seis ciclistas y 70 segundos en 40 km de promedio (Cyclingnews), que la propia nota dice que se puso en duda: Science Friday calcula de 30 a 60 segundos. En el guion se dice que lo midió una marca.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los ciclistas se rasuran las piernas? No es solo por velocidad.",
+      "narration_en": "Why do cyclists shave their legs? It's not just about speed.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Si se caen, las heridas se limpian mejor sin vello.",
+      "narration_en": "If they fall, wounds are easier to clean without hair.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "rueda"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y el masaje después de la carrera es más cómodo.",
+      "narration_en": "And the massage after the race is more comfortable.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "camiseta_amarilla"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Pero también ayuda: en dos mil catorce, una marca midió a seis ciclistas en un túnel de viento.",
+      "narration_en": "But it helps too: in two thousand fourteen, a brand tested six cyclists in a wind tunnel.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "6"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "6",
+          "etiqueta": "CICLISTAS",
+          "etiqueta_en": "CYCLISTS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Según ella, ahorraron setenta segundos en cuarenta kilómetros. ¿Tú te las rasurarías? Comenta.",
+      "narration_en": "It says they saved seventy seconds over forty kilometers. Would you shave yours? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "70",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

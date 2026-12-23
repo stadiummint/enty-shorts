@@ -1,0 +1,107 @@
+{
+  "slug": "por-que-el-beisbol-tiene-nueve-entradas",
+  "deporte": "beisbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el béisbol tiene nueve entradas? ⚾",
+  "title_en": "Why does baseball have nine innings? ⚾",
+  "miniatura": "¿Por qué 9 entradas?",
+  "description_es": "Antes de 1857 ganaba el primero en llegar a 21 carreras y muchos juegos quedaban empatados al caer la noche. Una convención de clubes eligió nueve entradas en lugar de siete.",
+  "description_en": "Before 1857, the first team to 21 runs won, and many games ended tied at nightfall. A convention of clubs chose nine innings over seven.",
+  "hashtags": [
+    "Beisbol",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.mentalfloss.com/article/62877/why-are-baseball-games-nine-innings-long",
+    "https://en.wikipedia.org/wiki/1857_baseball_convention"
+  ],
+  "verificado": "2026-12-23: 21 carreras para ganar, siete contra nueve entradas y convención de 1857 (Mental Floss, Wikipedia); empate 12-12 por oscuridad en 1856 (Mental Floss).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el béisbol tiene nueve entradas? Porque antes nadie sabía cuándo iba a acabar.",
+      "narration_en": "Why does baseball have nine innings? Because before, nobody knew when a game would end.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Al principio ganaba el primero que llegaba a veintiuna carreras.",
+      "narration_en": "At first, the winner was whoever reached twenty-one runs.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "21"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "21",
+          "etiqueta": "CARRERAS",
+          "etiqueta_en": "RUNS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil ochocientos cincuenta y seis, un juego quedó doce a doce por la oscuridad.",
+      "narration_en": "In eighteen fifty-six, one game was stopped at twelve to twelve because of darkness.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "12-12",
+          "etiqueta": "EMPATE",
+          "etiqueta_en": "TIE"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Un año después, los clubes discutieron entre siete y nueve entradas. Ganó el nueve.",
+      "narration_en": "A year later, the clubs argued between seven and nine innings. Nine won.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1",
+            "valor": "7"
+          },
+          {
+            "etiqueta": "2",
+            "valor": "9"
+          }
+        ],
+        "gana": "mayor"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "9",
+          "etiqueta": "ENTRADAS",
+          "etiqueta_en": "INNINGS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso son nueve. ¿Tú harías el juego más corto? Comenta.",
+      "narration_en": "That's why there are nine. Would you make the game shorter? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
