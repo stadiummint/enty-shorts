@@ -561,7 +561,8 @@
     "youtube_id": "Bj57QtTakhs",
     "description_es": "¿Tu peque sabe escuchar un «no» de un amigo? Kiki quiere jugar carreras con Tito, pero Tito quiere descansar. Kiki aprende a respetarlo, y juntos encuentran otro juego.",
     "publicar_en": "2026-12-23T15:00:00Z",
-    "segundos": 42.6
+    "segundos": 42.6,
+    "en_lista": true
   },
   {
     "date": "2026-12-23",
