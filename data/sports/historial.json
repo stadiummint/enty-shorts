@@ -440,5 +440,35 @@
     "youtube_id": "APEVYImAn4g",
     "publicar_en": "2026-12-23T21:00:00Z",
     "segundos": 33.9
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "el-pulpo-de-la-buena-suerte",
+    "title_es": "¿Por qué en Detroit lanzan un pulpo al hielo? 🏒",
+    "deporte": "hockey",
+    "tema": "tradiciones",
+    "youtube_id": "QZG6X_nQg7w",
+    "publicar_en": "2026-12-23T23:00:00Z",
+    "segundos": 27.8
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "el-super-bowl-se-llama-asi-por-un-juguete",
+    "title_es": "¿Por qué el Super Bowl se llama como un juguete? 🏈",
+    "deporte": "americano",
+    "tema": "orígenes",
+    "youtube_id": "WRZGa6hPmbI",
+    "publicar_en": "2026-12-24T01:00:00Z",
+    "segundos": 29.7
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "el-nadador-que-llevo-el-surf-al-mundo",
+    "title_es": "¿Quién llevó el surf al mundo? Un campeón de natación 🏊",
+    "deporte": "natacion",
+    "tema": "historia",
+    "youtube_id": "cRCReCHZBWc",
+    "publicar_en": "2026-12-24T03:00:00Z",
+    "segundos": 26.8
   }
 ]
