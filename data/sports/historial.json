@@ -400,5 +400,45 @@
     "segundos": 28.2,
     "miniatura_en": "2026-12-23T02:25:28Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "la-meta-del-tour-en-paris",
+    "title_es": "¿Por qué el Tour de Francia termina en París? 🚴",
+    "deporte": "ciclismo",
+    "tema": "tradiciones",
+    "youtube_id": "t9wqT3RE4Q4",
+    "publicar_en": "2026-12-23T13:00:00Z",
+    "segundos": 27.7
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "el-portero-que-invento-el-penal",
+    "title_es": "¿Por qué un portero inventó el penal? ⚽",
+    "deporte": "futbol",
+    "tema": "orígenes",
+    "youtube_id": "JSF7GuFe6O8",
+    "publicar_en": "2026-12-23T15:00:00Z",
+    "segundos": 30.1
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "por-que-hay-tablero-en-el-basquet",
+    "title_es": "¿Por qué hay un tablero detrás del aro de básquet? 🏀",
+    "deporte": "basquet",
+    "tema": "orígenes",
+    "youtube_id": "oDtDtR5PWRU",
+    "publicar_en": "2026-12-23T17:00:00Z",
+    "segundos": 24.6
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "el-maraton-que-se-gano-descalzo",
+    "title_es": "Ganó el maratón olímpico ¡corriendo descalzo! 🏃",
+    "deporte": "atletismo",
+    "tema": "superación",
+    "youtube_id": "APEVYImAn4g",
+    "publicar_en": "2026-12-23T21:00:00Z",
+    "segundos": 33.9
   }
 ]
