@@ -1,0 +1,158 @@
+{
+  "slug": "el-tambor-de-lumi",
+  "theme": "escuchar tu corazón",
+  "setting": "los girasoles de noche",
+  "moral_es": "tu corazón te acompaña y te ayuda a calmarte",
+  "title_es": "¿Quién toca el tambor de Lumi? 💛",
+  "title_en": "Who Is Playing Lumi's Drum? 💛",
+  "description_es": "¿Buscas un cuento tranquilo para antes de dormir? Lumi escucha un tamborcito en la noche y descubre que es su corazón. Ideal para relajarse juntos.",
+  "description_en": "Looking for a calm bedtime story? Lumi hears a tiny drum in the night and finds out it is her own heart. Perfect for winding down together.",
+  "scenes": [
+    {
+      "narration_es": "Tum, tum. Tum, tum. ¿Quién toca un tambor en la noche?",
+      "narration_en": "Thump, thump. Thump, thump. Who is playing a drum at night?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Lumi buscó entre los girasoles. Ahí no había ningún tambor.",
+      "narration_en": "Lumi searched among the sunflowers. There was no drum there.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Enty, ¿tú lo oyes? —Mmm, no. ¡Debe estar muy cerca de ti!",
+      "narration_en": "\"Enty, can you hear it?\" \"Hmm, no. It must be very close to you!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Lumi se quedó quietecita y puso su manita en el pecho.",
+      "narration_en": "Lumi stayed very still and placed her little hand on her chest.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Tum, tum. ¡Era su corazón! —Hola, corazón —dijo bajito.",
+      "narration_en": "Thump, thump. It was her heart! \"Hello, heart,\" she whispered.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Y con su tamborcito, Lumi se quedó dormida. Tum, tum. ¿Oyes el tuyo?",
+      "narration_en": "And with her little drum, Lumi fell asleep. Thump, thump. Can you hear yours?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    }
+  ]
+}

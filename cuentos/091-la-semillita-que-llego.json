@@ -1,0 +1,214 @@
+{
+  "slug": "la-semillita-que-llego",
+  "theme": "llega un hermanito",
+  "setting": "el jardín",
+  "moral_es": "cuando llega alguien nuevo, el cariño crece",
+  "title_es": "¡Enty tiene una hermanita semilla! 🌱",
+  "title_en": "Enty Has a Baby Seed Sister! 🌱",
+  "description_es": "¿Llega un bebé a la familia? Enty cuida a una semillita recién llegada y descubre que en su corazón caben todos. Un cuento para hermanos mayores.",
+  "description_en": "Is a new baby joining your family? Enty looks after a brand-new little seed and finds there is room in his heart for everyone. A story for big siblings.",
+  "scenes": [
+    {
+      "narration_es": "¡Shhh! Llegó alguien muy chiquito al jardín. ¡Es una semillita!",
+      "narration_en": "Shhh! Someone very tiny has come to the garden. It's a little seed!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Todos corrieron a verla. —¿Y a mí quién me mira? —preguntó Enty.",
+      "narration_en": "Everyone hurried over to see her. \"And who's looking at me?\" asked Enty.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Tú también fuiste semillita —dijo Tito—. ¡Y yo te canté cada noche!",
+      "narration_en": "\"You were a little seed once too,\" said Tito. \"I sang to you every night!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.73,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty se acercó y le cantó bajito: —La, la, la, chiquitita.",
+      "narration_en": "Enty came closer and sang to her softly: \"La, la, la, little one.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "¡Pop! La semillita sacó una hojita. ¡Y saludó primero a Enty!",
+      "narration_en": "Pop! The little seed grew a tiny leaf. And she waved to Enty first!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Soy hermano mayor! —cantó Enty—. ¡Shhh! Que ya se durmió otra vez.",
+      "narration_en": "\"I'm a big brother!\" sang Enty. \"Shhh! She fell asleep again.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.73,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    }
+  ]
+}

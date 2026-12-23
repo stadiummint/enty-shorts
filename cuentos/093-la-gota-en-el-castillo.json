@@ -1,0 +1,212 @@
+{
+  "slug": "la-gota-en-el-castillo",
+  "theme": "un error puede volverse algo bonito",
+  "setting": "la playa al atardecer",
+  "moral_es": "de un error puede salir una idea bonita",
+  "title_es": "¡Nubi mojó el castillo de Enty! 🏰",
+  "title_en": "Nubi Splashed Enty's Castle! 🏰",
+  "description_es": "¿Tu peque se frustra cuando algo se arruina? Una gota de Nubi hace un hoyo en el castillo, y de ahí nace una gran idea. Un cuento sobre los errores.",
+  "description_en": "Does your child get upset when something goes wrong? One drop from Nubi makes a hole in the castle, and a great idea comes out of it. A story about mistakes.",
+  "scenes": [
+    {
+      "narration_es": "¡Plop! Una gota de Nubi cayó justo en el castillo de Enty.",
+      "narration_en": "Plop! A drop from Nubi landed right on Enty's sandcastle.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Ay, no! ¡Le hice un hoyo a tu castillo! —lloró Nubi.",
+      "narration_en": "\"Oh, no! I made a hole in your castle!\" cried Nubi.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Enty se asomó por el hoyo. Miró de un lado y del otro.",
+      "narration_en": "Enty peeked through the hole. He looked from one side, then the other.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¡Nubi, no es un hoyo! ¡Es una puerta! ¡Le faltaba una puerta!",
+      "narration_en": "\"Nubi, it's not a hole! It's a door! The castle needed a door!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Toc, toc. Era Lumi: —¿Puedo pasar? Y el castillo brilló por dentro.",
+      "narration_en": "Knock, knock. It was Lumi. \"May I come in?\" And the castle glowed inside.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Nubi —dijo Enty—, ¿y si ahora le haces una ventanita? ¡Plop!",
+      "narration_en": "\"Nubi,\" said Enty, \"how about making a little window now?\" Plop!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.27,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "enty"
+    }
+  ]
+}

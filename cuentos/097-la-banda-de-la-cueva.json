@@ -1,0 +1,228 @@
+{
+  "slug": "la-banda-de-la-cueva",
+  "theme": "cada quien a su ritmo",
+  "setting": "la cueva al atardecer",
+  "moral_es": "cada quien tiene su ritmo y juntos suenan bonito",
+  "title_es": "¡Tito toca muy lento en la banda! 🥁",
+  "title_en": "Tito Plays Too Slow in the Band! 🥁",
+  "description_es": "¿Tu peque se compara con otros niños? En la banda de la cueva, el ritmo lento de Tito es justo lo que faltaba. Un cuento musical sobre ser uno mismo.",
+  "description_en": "Does your child compare themselves to others? In the cave band, Tito's slow beat is just what was missing. A musical story about being yourself.",
+  "scenes": [
+    {
+      "narration_es": "¡Tiqui, tiqui, tiqui, tiqui! ¡La banda de la cueva ya empezó!",
+      "narration_en": "Ticky, ticky, ticky, ticky! The cave band has started!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Tito tocó su piedra: pom… pom… —¡Más rápido, Tito! —dijo Kiki.",
+      "narration_en": "Tito tapped his rock: pom... pom... \"Faster, Tito!\" said Kiki.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito se apuró. ¡Pom, plaf, cataplún! ¡Sonó como una olla rodando!",
+      "narration_en": "Tito hurried. Pom, splat, crash! It sounded like a rolling pot!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—Mi ritmo es despacito —dijo Tito—. Tú toca el tuyo, Kiki.",
+      "narration_en": "\"My beat is a slow one,\" said Tito. \"You play yours, Kiki.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Tiqui, tiqui, pom. Tiqui, tiqui, pom. ¡Oigan! ¡Así suena mejor!",
+      "narration_en": "Ticky, ticky, pom. Ticky, ticky, pom. Hey! That sounds better!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Y hasta la cueva cantó: pom… pom… ¡La cueva también es lentita!",
+      "narration_en": "Even the cave sang along: pom... pom... The cave likes it slow too!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    }
+  ]
+}

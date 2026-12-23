@@ -1,0 +1,177 @@
+{
+  "slug": "la-hojita-caida-de-enty",
+  "theme": "tomar agua",
+  "setting": "el huerto",
+  "moral_es": "tomar agua nos da fuerza para jugar",
+  "title_es": "¿Por qué Enty ya no puede saltar? 💧",
+  "title_en": "Why Can't Enty Jump Anymore? 💧",
+  "description_es": "¿Tu peque olvida tomar agua cuando juega? A Enty se le cae la hojita y sus amigos descubren por qué. Un cuento divertido para crear un buen hábito.",
+  "description_en": "Does your child forget to drink water while playing? Enty's leaf droops and his friends figure out why. A fun story for building a healthy habit.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing, boing, boing! Enty saltó toda la mañana sin parar.",
+      "narration_en": "Boing, boing, boing! Enty jumped all morning without stopping.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "De pronto… fiuuu. Su hojita se cayó y ya no pudo saltar.",
+      "narration_en": "Suddenly... fweee. His little leaf drooped and he couldn't jump anymore.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¿Tienes sueño? —preguntó Kiki. —No. —¿Tienes hambre? —¡Tampoco!",
+      "narration_en": "\"Are you sleepy?\" asked Kiki. \"No.\" \"Are you hungry?\" \"Not that either!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Nubi lo miró de cerquita: —Enty, ¿hoy ya tomaste agua? —¡Ups!",
+      "narration_en": "Nubi looked at him closely. \"Enty, did you drink any water today?\" \"Oops!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Glu, glu, glu. Enty tomó agüita fresca y… ¡pop! ¡Arriba la hojita!",
+      "narration_en": "Glug, glug, glug. Enty drank cool water and... pop! Up went his leaf!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¡Boing, boing! —Una pausa —dijo Enty—. ¡Hora de mi agüita! Glu, glu.",
+      "narration_en": "Boing, boing! \"Quick break,\" said Enty. \"It's water time!\" Glug, glug.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    }
+  ]
+}

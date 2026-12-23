@@ -1,0 +1,192 @@
+{
+  "slug": "el-gorrito-de-kiki",
+  "theme": "abrigarse",
+  "setting": "la nieve",
+  "moral_es": "abrigarse a tiempo deja jugar más rato",
+  "title_es": "¡Kiki no quiere ponerse gorrito! ❄️",
+  "title_en": "Kiki Won't Wear a Hat! ❄️",
+  "description_es": "¿Es una batalla ponerle el suéter a tu peque? Kiki sale a la nieve sin gorrito y descubre para qué sirve. Un cuento con humor sobre abrigarse.",
+  "description_en": "Is getting your child into a sweater a battle? Kiki goes out in the snow without a hat and finds out what it's for. A funny story about bundling up.",
+  "scenes": [
+    {
+      "narration_es": "—¡Yo no necesito gorrito! —gritó Kiki, y ¡zum!, salió a la nieve.",
+      "narration_en": "\"I don't need a hat!\" yelled Kiki, and zoom! Off she went into the snow.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Pero la nieve estaba fría. ¡Brrr! Kiki temblaba del pico a la cola.",
+      "narration_en": "But the snow was cold. Brrr! Kiki shivered from beak to tail.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¿Tienes frío? —preguntó Enty. —¡N-n-no! ¡Estoy b-b-bailando!",
+      "narration_en": "\"Are you cold?\" asked Enty. \"N-n-no! I'm d-d-dancing!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Enty le puso una hojita roja en la cabeza. ¡Plop! ¡Qué calientito!",
+      "narration_en": "Enty put a little red leaf on her head. Plop! So nice and warm!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Ahora sí: ¡bolitas de nieve, vueltas y saltos toda la tarde!",
+      "narration_en": "Now they were ready: snowballs, spins and jumps all afternoon!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Y a la hora de dormir… —¡Yo no me quito mi gorrito! —dijo Kiki.",
+      "narration_en": "And at bedtime... \"I'm not taking off my hat!\" said Kiki.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        }
+      ],
+      "habla": "kiki"
+    }
+  ]
+}

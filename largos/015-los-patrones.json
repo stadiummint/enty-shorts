@@ -1,0 +1,2016 @@
+{
+ "slug": "los-patrones",
+ "tema": "patrones (qué sigue)",
+ "title_es": "Aprende los patrones con Enty 🔴🔵 | ¿Qué sigue? Colores, formas y animales | Video para niños",
+ "miniatura": "¿Qué sigue?",
+ "description_es": "Aprende qué es un patrón con Enty: rojo, azul, rojo, azul… ¿qué sigue? Con colores, formas, animales y frutas, un cuento en la playa, juego de movimiento, repaso y adivinanzas. Ideal para niños de 3 a 6 años.",
+ "tags": [
+  "patrones para niños",
+  "secuencias para preescolar",
+  "qué sigue",
+  "matemáticas preescolar",
+  "colores y formas para niños",
+  "aprender con Enty"
+ ],
+ "hashtags": [
+  "#PatronesParaNiños",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a jugar a descubrir qué sigue. ¡Vamos a aprender los patrones!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Los patrones!",
+    "items": [
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Para este juego necesitas dos ojitos muy abiertos y un dedito para señalar. ¿Los tienes?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Listos?",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¿Qué es un patrón? Es algo que se repite, y se repite, y se repite, siempre en el mismo orden.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Patrón",
+    "color": "morado",
+    "item": "estrella:morado",
+    "sub": "¡Se repite!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "¿Qué es un patrón?",
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Dilo conmigo: ¡pa-trón! Otra vez, más fuerte: ¡pa-trón! ¡Muy bien!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Pa-trón!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Mira este. Rojo, azul. Rojo, azul. Rojo, azul. ¿Ves cómo se repite?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul"
+    ],
+    "texto": "Rojo, azul…"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Dilo conmigo y señala con tu dedito: rojo, azul, rojo, azul, rojo, azul.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul"
+    ],
+    "texto": "¡Dilo conmigo!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Ahora viene la pregunta mágica de hoy: ¿qué sigue? Dilo conmigo: ¿qué si-gue?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué sigue?",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Rojo, azul, rojo, azul, rojo… ¿qué sigue? Piensa, piensa.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo"
+    ],
+    "texto": "¿Qué sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Patrones de colores",
+   "pausa": 3
+  },
+  {
+   "texto": "¡Azul! Después del rojo siempre viene el azul. ¡Lo descubriste!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul"
+    ],
+    "texto": "¡Azul!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Vamos con otros colores. Amarillo, verde. Amarillo, verde. Parecen plátanos y hojitas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:amarillo",
+     "circulo:verde",
+     "circulo:amarillo",
+     "circulo:verde"
+    ],
+    "texto": "Amarillo, verde"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Amarillo, verde, amarillo, verde, amarillo… ¿qué sigue?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:amarillo",
+     "circulo:verde",
+     "circulo:amarillo",
+     "circulo:verde",
+     "circulo:amarillo"
+    ],
+    "texto": "¿Qué sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Verde! ¡Muy bien! Tus ojitos ya encuentran patrones.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:amarillo",
+     "circulo:verde",
+     "circulo:amarillo",
+     "circulo:verde",
+     "circulo:amarillo",
+     "circulo:verde"
+    ],
+    "texto": "¡Verde!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Ahora con globos. Rosa, morado, rosa, morado, rosa… ¿de qué color es el globo que sigue?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rosa",
+     "globo:morado",
+     "globo:rosa",
+     "globo:morado",
+     "globo:rosa"
+    ],
+    "texto": "¿Qué globo sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Morado! ¡Qué fiesta tan bonita y tan ordenada!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rosa",
+     "globo:morado",
+     "globo:rosa",
+     "globo:morado",
+     "globo:rosa",
+     "globo:morado"
+    ],
+    "texto": "¡Morado!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Un truco de Enty: di los colores en voz alta, como una canción. Tu boca te dirá qué sigue.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "El truco",
+    "items": [
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Probemos el truco con las flores. Roja, blanca, roja, blanca, roja…",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor:rojo",
+     "flor:blanco",
+     "flor:rojo",
+     "flor:blanco",
+     "flor:rojo"
+    ],
+    "texto": "¡Cántalo!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Blanca! ¿Viste? ¡La canción te ayudó! Bravo, bravo, bravo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor:rojo",
+     "flor:blanco",
+     "flor:rojo",
+     "flor:blanco",
+     "flor:rojo",
+     "flor:blanco"
+    ],
+    "texto": "¡Blanca!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Los patrones no solo son de colores. ¡También se hacen con formas! Mira: círculo, cuadrado.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:naranja",
+     "cuadrado:naranja"
+    ],
+    "texto": "Con formas",
+    "etiquetas": [
+     "Círculo",
+     "Cuadrado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Patrones de formas",
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Círculo, cuadrado, círculo, cuadrado, círculo… ¿qué forma sigue?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:naranja",
+     "cuadrado:naranja",
+     "circulo:naranja",
+     "cuadrado:naranja",
+     "circulo:naranja"
+    ],
+    "texto": "¿Qué forma sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El cuadrado! Con sus cuatro lados iguales. ¡Muy bien pensado!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:naranja",
+     "cuadrado:naranja",
+     "circulo:naranja",
+     "cuadrado:naranja",
+     "circulo:naranja",
+     "cuadrado:naranja"
+    ],
+    "texto": "¡Cuadrado!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Ahora vamos a hacer un collar con una estrella y un corazón. Estrella, corazón, estrella, corazón. ¡Qué bonito collar!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rojo",
+     "estrella:amarillo",
+     "corazon:rojo"
+    ],
+    "texto": "Un collar"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Estrella, corazón, estrella, corazón, estrella… ¿qué sigue en el collar?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rojo",
+     "estrella:amarillo",
+     "corazon:rojo",
+     "estrella:amarillo"
+    ],
+    "texto": "¿Qué sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Un corazón! Un corazón rojo, muy grandote, para ti.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rojo",
+     "estrella:amarillo",
+     "corazon:rojo",
+     "estrella:amarillo",
+     "corazon:rojo"
+    ],
+    "texto": "¡Corazón!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Mira los triángulos: uno amarillo y uno azul, uno amarillo y uno azul. ¡Parecen montañas con sol y con agua!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "triangulo:amarillo",
+     "triangulo:azul",
+     "triangulo:amarillo",
+     "triangulo:azul"
+    ],
+    "texto": "Montañitas"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Dibuja en el aire con tu dedito: un círculo… y un triángulo. Un círculo… y un triángulo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:azul",
+     "triangulo:verde",
+     "circulo:azul",
+     "triangulo:verde"
+    ],
+    "texto": "Dibuja en el aire"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Los animales también quieren jugar! Se formaron en una fila. ¡Hola, animalitos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Hola, animalitos!",
+    "items": [
+     "perro",
+     "gato",
+     "pato"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "Patrones de animales",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Perro, gato, perro, gato. Suena así: ¡guau, miau, guau, miau! Hazlo conmigo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato",
+     "perro",
+     "gato"
+    ],
+    "texto": "Guau, miau"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Guau, miau, guau, miau, guau… ¿quién sigue en la fila?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato",
+     "perro",
+     "gato",
+     "perro"
+    ],
+    "texto": "¿Quién sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El gato! ¡Miau! Se estaba escondiendo, pero lo encontraste.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "perro",
+     "gato",
+     "perro",
+     "gato",
+     "perro",
+     "gato"
+    ],
+    "texto": "¡El gato!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Ahora, pato y rana. Cuac, croac, cuac, croac, cuac… ¿quién sigue?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pato",
+     "rana",
+     "pato",
+     "rana",
+     "pato"
+    ],
+    "texto": "¿Quién sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La rana! ¡Croac, croac! ¡Qué coro tan divertido!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pato",
+     "rana",
+     "pato",
+     "rana",
+     "pato",
+     "rana"
+    ],
+    "texto": "¡La rana!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "También hay patrones ricos. Fresa, plátano, fresa, plátano. ¡Mmm, una brocheta de frutas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "platano",
+     "fresa",
+     "platano"
+    ],
+    "texto": "Una brocheta"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Patrones más largos"
+  },
+  {
+   "texto": "Fresa, plátano, fresa, plátano, fresa… ¿qué fruta pongo ahora?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "platano",
+     "fresa",
+     "platano",
+     "fresa"
+    ],
+    "texto": "¿Qué fruta sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Un plátano! Listo, ya quedó la brocheta. ¡A compartir!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "platano",
+     "fresa",
+     "platano",
+     "fresa",
+     "platano"
+    ],
+    "texto": "¡Plátano!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "¿Listo para uno más difícil? Este patrón tiene tres cosas: rojo, amarillo y azul.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:amarillo",
+     "circulo:azul"
+    ],
+    "texto": "¡Ahora son tres!",
+    "etiquetas": [
+     "Rojo",
+     "Amarillo",
+     "Azul"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Rojo, amarillo, azul. Rojo, amarillo, azul. Dilo conmigo, sin prisa.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:amarillo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:amarillo",
+     "circulo:azul"
+    ],
+    "texto": "Rojo, amarillo, azul"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Rojo, amarillo, azul, rojo, amarillo… ¿qué color falta?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:amarillo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:amarillo"
+    ],
+    "texto": "¿Qué falta?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡Azul! ¡Increíble! Ese estaba difícil y lo lograste.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:amarillo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:amarillo",
+     "circulo:azul"
+    ],
+    "texto": "¡Azul!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Otro de tres. Manzana, pera, uva. Manzana, pera… ¿qué fruta sigue?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "pera",
+     "uva",
+     "manzana",
+     "pera"
+    ],
+    "texto": "¿Qué fruta sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡Uva! Manzana, pera, uva. ¡Qué rica canasta!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "pera",
+     "uva",
+     "manzana",
+     "pera",
+     "uva"
+    ],
+    "texto": "¡Uva!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Y mira este, que es muy travieso. Sol, sol, luna. Sol, sol, luna. ¡El sol sale dos veces!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "sol",
+     "luna",
+     "sol",
+     "sol",
+     "luna"
+    ],
+    "texto": "¡Dos soles!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Sol, sol, luna, sol, sol… ¿qué sigue? Cuenta los soles: uno, dos.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "sol",
+     "luna",
+     "sol",
+     "sol"
+    ],
+    "texto": "¿Qué sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡La luna! Después de dos soles, siempre viene la luna. ¡Qué bien cuentas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "sol",
+     "luna",
+     "sol",
+     "sol",
+     "luna"
+    ],
+    "texto": "¡La luna!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Oh, oh! Aquí pasó algo raro. Esta fila tiene un error. ¿Me ayudas a encontrarlo?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Oh, oh!",
+    "items": [
+     "estrella:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Encuentra el error",
+   "sonido": "boing",
+   "pausa": 1
+  },
+  {
+   "texto": "Mira despacito: verde, morado, verde, morado, verde, verde. ¿Qué círculo está en el lugar equivocado?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:verde",
+     "circulo:morado",
+     "circulo:verde",
+     "circulo:morado",
+     "circulo:verde",
+     "circulo:verde"
+    ],
+    "texto": "¿Dónde está el error?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El último! Después del verde iba el morado. Vamos a arreglarlo. ¡Listo! Verde, morado, verde, morado, verde, morado.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:verde",
+     "circulo:morado",
+     "circulo:verde",
+     "circulo:morado",
+     "circulo:verde",
+     "circulo:morado"
+    ],
+    "texto": "¡Arreglado!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1
+  },
+  {
+   "texto": "Otra fila traviesa. Oso, conejo, oso, conejo, pato, conejo. Mmm… ¿quién se metió en la fila?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "conejo",
+     "oso",
+     "conejo",
+     "pato",
+     "conejo"
+    ],
+    "texto": "¿Quién se metió?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El pato! ¡Cuac! Ahí iba un oso. El patito solo quería saludar. ¡Hola, patito!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "conejo",
+     "oso",
+     "conejo",
+     "oso",
+     "conejo"
+    ],
+    "texto": "¡Ahí va el oso!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "sonido": "pop",
+   "pausa": 1
+  },
+  {
+   "texto": "Ahora te toca a ti inventar uno. Yo empiezo con un regalo azul. ¿Qué ponemos después?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "regalo:azul"
+    ],
+    "texto": "Tu patrón"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Inventa tu patrón",
+   "pausa": 3
+  },
+  {
+   "texto": "¡Buena idea! Vamos a poner un pastel. Regalo, pastel, regalo, pastel. ¡Es un patrón de cumpleaños!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "regalo:azul",
+     "pastel",
+     "regalo:azul",
+     "pastel"
+    ],
+    "texto": "¡De cumpleaños!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 1
+  },
+  {
+   "texto": "Tú puedes hacer patrones con lo que quieras: con tus calcetines, con hojitas del parque o con tus juguetes.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hoja",
+     "pelota:rojo",
+     "hoja",
+     "pelota:rojo"
+    ],
+    "texto": "Con lo que quieras"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "También puedes hacer un patrón con sonidos. Escucha: la, la, ¡pum! La, la, ¡pum! La, la… ¿qué sigue?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "La, la, ¿qué sigue?",
+    "items": [
+     "estrella:rosa",
+     "estrella:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 3
+  },
+  {
+   "texto": "¡Pum! ¡Muy bien! Tus oídos también saben encontrar patrones. ¡Qué orejitas tan atentas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Pum!",
+    "items": [
+     "estrella:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "tambor",
+   "pausa": 1
+  },
+  {
+   "texto": "Solo recuerda: escoge dos cosas, ponlas en orden y repítelas. Una, otra, una, otra. ¡Así de fácil!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Así de fácil!",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rojo",
+     "estrella:amarillo",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Si te equivocas, no pasa nada. Vuelve al principio, dilo despacito y prueba otra vez.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Otra vez, con calma",
+    "items": [
+     "corazon:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¿Sabías que hay patrones en tu día? Sale el sol, sale la luna. Día, noche, día, noche.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "luna",
+     "sol",
+     "luna"
+    ],
+    "texto": "Día, noche"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Patrones en tu casa"
+  },
+  {
+   "texto": "Cuando caminas, también. Un pie, el otro pie. Un pie, el otro pie. ¡Tus pies hacen un patrón!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Un pie, otro pie",
+    "items": [
+     "corazon:azul",
+     "corazon:rojo",
+     "corazon:azul",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Busca uno en tu ropa. ¿Tienes rayas? Una raya, otra raya, una raya, otra raya.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "rectangulo:azul",
+     "rectangulo:blanco",
+     "rectangulo:azul",
+     "rectangulo:blanco"
+    ],
+    "texto": "¿Tienes rayas?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Y en la mesa: vaso, plato, vaso, plato. ¡Ayuda a poner la mesa haciendo un patrón!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "En la mesa",
+    "items": [
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y ahora, un cuento. Se llama: El camino de conchas. Enty quería hacer un camino en la playa.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.5
+     },
+     {
+      "item": "piedra",
+      "x": 0.65
+     }
+    ],
+    "habla": "enty"
+   },
+   "capitulo": "Cuento: el camino de conchas",
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—Pongo una concha y una piedra —dijo Enty—. Concha, piedra, concha, piedra. ¡Qué bonito!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.38
+     },
+     {
+      "item": "piedra",
+      "x": 0.52
+     },
+     {
+      "item": "concha",
+      "x": 0.66
+     },
+     {
+      "item": "piedra",
+      "x": 0.8
+     }
+    ],
+    "habla": "enty"
+   },
+   "pausa": 1,
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Zum! Kiki llegó muy rápido y puso muchas conchas juntas. —¡Ya te ayudé! ¡Terminé primero!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.36
+     },
+     {
+      "item": "concha",
+      "x": 0.48
+     },
+     {
+      "item": "concha",
+      "x": 0.6
+     }
+    ],
+    "habla": "kiki"
+   },
+   "sonido": "zum",
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—Kiki, el camino ya no canta —dijo Enty—. Antes decía: concha, piedra, concha, piedra.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.75,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.42
+     },
+     {
+      "item": "concha",
+      "x": 0.55
+     }
+    ],
+    "habla": "enty"
+   },
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Kiki miró bien. —¡Ah! ¡Después de cada concha va una piedra! Y buscó piedritas, una por una.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.18,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.8,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.4
+     },
+     {
+      "item": "piedra",
+      "x": 0.56
+     }
+    ],
+    "habla": "kiki"
+   },
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Llegó Tito, despacito, y siguió el camino: concha, piedra, concha, piedra. —¡Así nunca me pierdo!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.85,
+      "expresion": "risa",
+      "accion": "caminar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.3
+     },
+     {
+      "item": "piedra",
+      "x": 0.4
+     },
+     {
+      "item": "concha",
+      "x": 0.5
+     },
+     {
+      "item": "piedra",
+      "x": 0.6
+     }
+    ],
+    "habla": "tito"
+   },
+   "pausa": 1,
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Lumi alumbró el final. —¿Qué sigue? —preguntó bajito. Y todos gritaron: —¡Una concha! Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.13,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.38,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.68,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "concha",
+      "x": 0.58
+     }
+    ],
+    "habla": "lumi"
+   },
+   "sonido": "brillo",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "playa",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Viste? El camino de Enty era un patrón: concha, piedra, concha, piedra. ¡Hasta Tito lo siguió!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "concha",
+     "piedra",
+     "concha",
+     "piedra"
+    ],
+    "texto": "Concha, piedra"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Hora de moverse! Ponte de pie. Vamos a hacer patrones con todo el cuerpo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "estrella:amarillo",
+     "estrella:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos!",
+   "sonido": "tambor",
+   "pausa": 1
+  },
+  {
+   "texto": "Aplaude y salta. Aplaude y salta. ¡Clap, boing! ¡Clap, boing! ¡Otra vez!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Clap, boing",
+    "items": [
+     "estrella:amarillo",
+     "rana"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 3
+  },
+  {
+   "texto": "Ahora, arriba y abajo. Brazos arriba, brazos abajo. Arriba, abajo, arriba… ¿qué sigue? ¡Abajo!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Arriba, abajo",
+    "items": [
+     "globo:rojo",
+     "piedra"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Uno de tres: cabeza, panza, pies. Tócalos conmigo: cabeza, panza, pies. Cabeza, panza… ¡pies!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Cabeza, panza, pies",
+    "items": [
+     "circulo:rosa",
+     "corazon:rojo",
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Y uno de sonido: un aplauso fuerte y uno bajito. ¡CLAP!, clap. ¡CLAP!, clap. ¡Qué buen ritmo!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Fuerte, bajito",
+    "items": [
+     "estrella:naranja",
+     "estrella:celeste"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 3
+  },
+  {
+   "texto": "El último: un paso a un lado, un paso al otro lado, y una vuelta. Lado, lado, ¡vuelta! ¡Qué baile tan bonito!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Lado, lado, ¡vuelta!",
+    "items": [
+     "mariposa",
+     "mariposa",
+     "flor:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "whoosh",
+   "pausa": 3
+  },
+  {
+   "texto": "Ahora respira: aire adentro, aire afuera. Adentro… afuera. ¡Respirar también es un patrón!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Adentro, afuera",
+    "items": [
+     "flor:rosa",
+     "hoja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Vamos a repasar. ¿Qué hace un patrón? ¡Se repite! Siempre en el mismo orden.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Se repite!",
+    "color": "morado",
+    "item": "estrella:morado",
+    "sub": "Patrón"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Repaso",
+   "pausa": 1
+  },
+  {
+   "texto": "Hay patrones de colores, como este: rojo, azul, rojo, azul.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:rojo",
+     "circulo:azul",
+     "circulo:rojo",
+     "circulo:azul"
+    ],
+    "texto": "De colores"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Hay patrones de formas: círculo, triángulo, círculo, triángulo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:verde",
+     "triangulo:verde",
+     "circulo:verde",
+     "triangulo:verde"
+    ],
+    "texto": "De formas"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Y hay patrones de animales: conejo, oso, conejo, oso. ¡Todos en su fila!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "conejo",
+     "oso",
+     "conejo",
+     "oso"
+    ],
+    "texto": "De animales"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Y cuál es la pregunta mágica? ¡Qué sigue! Muy bien, ya eres detective de patrones.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué sigue?",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡Pues a trabajar, detective! Vienen las adivinanzas. Mira la fila y piensa qué sigue.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas!",
+    "items": [
+     "estrella:amarillo",
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Primera fila. Pez naranja, pez azul, pez naranja, pez azul, pez naranja…",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "pez:azul",
+     "pez:naranja",
+     "pez:azul",
+     "pez:naranja"
+    ],
+    "texto": "¿Qué pez sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Cuál pez sigue: el verde, el azul o el naranja? Señálalo.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pez:verde",
+     "pez:azul",
+     "pez:naranja"
+    ],
+    "respuesta": "pez:azul"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pez azul! Nada, nada, pececito, que ya encontraste tu lugar.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "pez:azul",
+     "pez:naranja",
+     "pez:azul",
+     "pez:naranja",
+     "pez:azul"
+    ],
+    "texto": "¡Pez azul!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Segunda fila. Abeja, flor, abeja, flor, abeja… ¡Bzzz!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "flor:rosa",
+     "abeja",
+     "flor:rosa",
+     "abeja"
+    ],
+    "texto": "¿Qué sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Qué sigue: el carro, la flor o el pastel?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "carro",
+     "flor:rosa",
+     "pastel"
+    ],
+    "respuesta": "flor:rosa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La flor! Así la abejita siempre tiene dónde descansar.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "flor:rosa",
+     "abeja",
+     "flor:rosa",
+     "abeja",
+     "flor:rosa"
+    ],
+    "texto": "¡La flor!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Tercera fila, la más difícil. Casa, casa, árbol. Casa, casa…",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "casa",
+     "arbol",
+     "casa",
+     "casa"
+    ],
+    "texto": "¿Qué sigue?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Qué sigue: otra casa, un árbol o un libro? Cuenta las casas.",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "casa",
+     "arbol",
+     "libro"
+    ],
+    "respuesta": "arbol"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El árbol! Casa, casa, árbol. ¡Qué bonita calle! ¡Ganaste todas, detective!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "casa",
+     "arbol",
+     "casa",
+     "casa",
+     "arbol"
+    ],
+    "texto": "¡El árbol!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Un juego para tu casa: haz una fila con cuchara, vaso, cuchara, vaso. ¡Y pregúntale a tu familia qué sigue!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Juega en casa",
+    "items": [
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Qué bien jugaste! Hoy aprendimos que un patrón se repite y que siempre podemos descubrir qué sigue.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "capitulo": "¡Adiós!"
+  },
+  {
+   "texto": "Hoy busca un patrón en tu casa. Puede estar en tu ropa, en el piso o en tu cobija. ¿Cuántos encuentras?",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   }
+  },
+  {
+   "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   }
+  },
+  {
+   "texto": "¡Adiós, amiguitos! Abrazo, beso, abrazo, beso, abrazo… ¿qué sigue? ¡Un beso! ¡Nos vemos pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "corazon:rojo",
+      "x": 0.42,
+      "lugar": "aire"
+     },
+     {
+      "item": "corazon:rosa",
+      "x": 0.6,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "campanita"
+  }
+ ]
+}

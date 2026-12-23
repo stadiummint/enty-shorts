@@ -1,0 +1,188 @@
+{
+  "slug": "buenas-noches-estanque",
+  "theme": "rutina para dormir",
+  "setting": "el estanque de noche",
+  "moral_es": "decir buenas noches cada día nos prepara para dormir",
+  "title_es": "Nubi le da las buenas noches a todos 🌙",
+  "title_en": "Nubi Says Good Night to Everyone 🌙",
+  "description_es": "¿Cuál es la rutina de tu peque antes de dormir? Nubi se despide de cada cosa del estanque, una por una. Un cuento muy tranquilo para cerrar el día.",
+  "description_en": "What is your child's bedtime routine? Nubi says good night to everything at the pond, one by one. A very calm story to end the day.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… ¿Tú a quién le dices buenas noches? Nubi, ¡a todos!",
+      "narration_en": "Shhh... Who do you say good night to? Nubi says it to everyone!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—Buenas noches, ranita. Buenas noches, flor. Buenas noches, piedrita dormilona.",
+      "narration_en": "\"Good night, little frog. Good night, flower. Good night, sleepy little rock.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Buenas noches, Tito. Tito ya no contestó. ¡Se quedó dormido!",
+      "narration_en": "\"Good night, Tito.\" Tito didn't answer. He had fallen asleep!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Todo quedó calladito. —¿Y a mí? —pensó Nubi—. ¿Quién me dice?",
+      "narration_en": "Everything went quiet. \"What about me?\" thought Nubi. \"Who tells me?\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Una lucecita se prendió muy cerca: —Buenas noches, Nubi —dijo Lumi.",
+      "narration_en": "A tiny light glowed very close by. \"Good night, Nubi,\" said Lumi.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi bostezó, suavecita como almohada. Y a ti también… buenas noches.",
+      "narration_en": "Nubi yawned, soft as a pillow. And to you, too... good night.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    }
+  ]
+}

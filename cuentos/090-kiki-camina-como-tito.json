@@ -1,0 +1,193 @@
+{
+  "slug": "kiki-camina-como-tito",
+  "theme": "bromas que hacen reír a todos",
+  "setting": "la colina",
+  "moral_es": "una broma es buena cuando todos se ríen",
+  "title_es": "¡Kiki camina como Tito! 🐌",
+  "title_en": "Kiki Walks Like Tito! 🐌",
+  "description_es": "¿Tu peque ya sabe cuándo una broma deja de ser divertida? Kiki imita a Tito y descubre que las mejores bromas hacen reír a todos. Un cuento sobre el respeto.",
+  "description_en": "Does your child know when a joke stops being funny? Kiki copies Tito and learns that the best jokes make everyone laugh. A story about respect.",
+  "scenes": [
+    {
+      "narration_es": "—¡Miren! ¡Soy Tito! —dijo Kiki, caminando leeento, muy leeento.",
+      "narration_en": "\"Look! I'm Tito!\" said Kiki, walking slooow, very slooow.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty se rió. Pero Tito escondió la cabecita y no se rió.",
+      "narration_en": "Enty laughed. But Tito tucked in his little head and did not laugh.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Kiki lo vio y dejó de jugar. —¿No te gustó mi broma, Tito?",
+      "narration_en": "Kiki saw him and stopped playing. \"You didn't like my joke, Tito?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Me dio un poquito de pena —dijo Tito. —Perdón. ¡Ya no lo hago!",
+      "narration_en": "\"It made me feel a little sad,\" said Tito. \"I'm sorry. I'll stop!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Entonces Tito sonrió: —Ahora me toca a mí. ¡Zum, zum! ¡Soy Kiki!",
+      "narration_en": "Then Tito smiled. \"Now it's my turn. Zoom, zoom! I'm Kiki!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Era el colibrí más lento del mundo! Y esta vez se rieron todos.",
+      "narration_en": "He was the slowest hummingbird in the world! And this time, everybody laughed.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    }
+  ]
+}

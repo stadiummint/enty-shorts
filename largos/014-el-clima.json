@@ -1,0 +1,1752 @@
+{
+ "slug": "el-clima",
+ "tema": "el clima (sol, nubes, lluvia, viento y nieve)",
+ "title_es": "Aprende el clima con Enty 🌦️ | Sol, lluvia, nubes, viento y nieve | Video educativo para niños",
+ "miniatura": "¡Aprende el clima!",
+ "description_es": "Aprende el clima con Enty: el sol, las nubes, la lluvia, el viento y la nieve, y qué hacemos en cada uno. Incluye un cuento en la colina, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "el clima para niños",
+  "clima para preescolar",
+  "sol lluvia nieve viento",
+  "videos educativos para niños",
+  "aprender el clima",
+  "aprender con Enty"
+ ],
+ "hashtags": [
+  "#ElClimaParaNiños",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a mirar por la ventana para aprender el clima.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡El clima!",
+    "items": [
+     "sol",
+     "nube",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "El clima es cómo está el cielo hoy. A veces hay sol, a veces nubes, a veces lluvia.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "nube",
+     "gota"
+    ],
+    "texto": "¿Cómo está el cielo?",
+    "etiquetas": [
+     "Sol",
+     "Nubes",
+     "Lluvia"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Mira por tu ventana. ¿Qué ves en el cielo? ¡Cuéntamelo!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué ves tú?",
+    "items": [
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Qué bien miras! Hoy vamos a conocer cinco climas. Saca tu manita y cuenta conmigo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Cinco climas!",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Uno, dos, tres, cuatro, cinco. ¡Un dedito para cada clima! ¿Empezamos?",
+   "visual": {
+    "tipo": "contar",
+    "item": "estrella:amarillo",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "El primero brilla mucho y nos calienta la cara. ¡Es el sol! Dilo conmigo: ¡sol!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Sol",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "¡Qué calorcito!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "El sol",
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando brilla el sol, decimos: ¡hoy está soleado! Dilo conmigo: ¡so-le-a-do!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Soleado!",
+    "items": [
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "El sol es redondo y amarillo. Haz un círculo grande con tus brazos. ¡Eres un sol!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "circulo:amarillo"
+    ],
+    "texto": "Redondo como el sol"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "A las flores les encanta el sol. Se estiran, se estiran, y se ponen muy contentas.",
+   "visual": {
+    "tipo": "contar",
+    "item": "flor:amarillo",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "También a las mariposas. Con el solecito, abren sus alas y salen a volar.",
+   "visual": {
+    "tipo": "contar",
+    "item": "mariposa",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Los días de sol podemos jugar afuera con la pelota. ¡Boing, boing, boing!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡A jugar!",
+    "color": "rojo",
+    "item": "pelota",
+    "sub": "Un día de sol"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "Si hace mucho calor, tomamos agua y buscamos la sombra de un árbol. ¡Ah, qué fresquito!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "arbol"
+    ],
+    "texto": "Para el calor",
+    "etiquetas": [
+     "Agua",
+     "Sombra"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¿Tomamos agua juntos? Glu, glu, glu. ¡Muy bien! Tu cuerpo te da las gracias.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Glu, glu, glu",
+    "items": [
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Y un secreto importante: al sol no lo miramos de frente, porque brilla demasiado para nuestros ojitos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Cuida tus ojitos",
+    "items": [
+     "sol",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Ahora mira. Algo blanco y esponjoso pasa por el cielo. ¡Es una nube! Dilo conmigo: ¡nu-be!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Nube",
+    "color": "azul",
+    "item": "nube",
+    "sub": "¡Qué esponjosa!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Las nubes",
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando hay muchas nubes, decimos: ¡hoy está nublado! Dilo conmigo: ¡nu-bla-do!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Nublado!",
+    "items": [
+     "nube",
+     "nube",
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Vamos a contar nubes. Una, dos, tres, cuatro. ¡Cuatro nubes gorditas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "nube",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿De qué está hecha una nube? ¿De algodón? ¡No! Está hecha de gotitas de agua, muy, muy chiquitas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "gota",
+     "gota",
+     "gota",
+     "gota",
+     "gota"
+    ],
+    "texto": "Una nube por dentro"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Son tan chiquitas que flotan juntas, como si se dieran la mano allá arriba.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "gota",
+     "gota",
+     "gota"
+    ],
+    "texto": "¡Flotan juntas!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "A veces las nubes tapan al sol. ¿Se fue? ¡No! Está ahí, detrás, jugando a las escondidas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "sol",
+     "nube"
+    ],
+    "texto": "¿Dónde está el sol?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Las nubes también juegan a tener forma. ¿Has visto una que parezca un conejo?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "conejo"
+    ],
+    "texto": "¿Qué parece?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¿Y una que parezca un pez? ¿O un corazón? Cuando veas una nube, imagina qué puede ser.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "pez:azul",
+     "corazon:rosa"
+    ],
+    "texto": "¡Imagina!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Y cuando la nube se llena de gotitas, pesa mucho, mucho, mucho. ¿Sabes qué pasa? ¡Plic!",
+   "visual": {
+    "tipo": "contar",
+    "item": "gota",
+    "n": 1
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 1
+  },
+  {
+   "texto": "¡Empieza a llover! Este es el tercer clima: la lluvia. Dilo conmigo: ¡llu-via!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Lluvia",
+    "color": "celeste",
+    "item": "gota",
+    "sub": "¡Plic, plic!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La lluvia",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La lluvia canta. Primero cae una gotita: plic. Luego otra: plic. Y luego muchas: ¡plic, plic, plic!",
+   "visual": {
+    "tipo": "contar",
+    "item": "gota",
+    "n": 8
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "gota"
+  },
+  {
+   "texto": "Haz la lluvia con tus deditos. Toca suavecito tus piernas. Plic, plic, plic, plic.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Lluvia de deditos",
+    "items": [
+     "gota",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Ahora llueve más fuerte. ¡Más rápido, más rápido! Y ahora… despacito… y ya paró.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Más rápido!",
+    "items": [
+     "gota",
+     "gota",
+     "gota",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¿Quién necesita la lluvia? Los árboles, las flores y las zanahorias. ¡Todos tienen sed!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "arbol",
+     "flor",
+     "zanahoria"
+    ],
+    "texto": "¿Quién tiene sed?",
+    "etiquetas": [
+     "Árbol",
+     "Flor",
+     "Zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "A la rana le encanta la lluvia. Salta en los charcos y canta: ¡croac, croac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Croac!",
+    "color": "verde",
+    "item": "rana",
+    "sub": "¡Qué rico charco!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "Y el caracol sale a pasear, porque le gusta el piso mojadito. ¡Hola, caracol!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Hola!",
+    "color": "cafe",
+    "item": "caracol",
+    "sub": "Despacito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Si llueve, nos ponemos botas y llevamos paraguas. ¿Y si no llevamos? ¡Nos mojamos la nariz! Los caracolitos usan un hongo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hongo",
+     "caracol",
+     "gota",
+     "gota"
+    ],
+    "texto": "¡A taparse!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "A veces se oye un trueno: ¡bruuum! Suena fuerte, pero es solo el ruido del cielo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Bruuum!",
+    "items": [
+     "nube",
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 1
+  },
+  {
+   "texto": "Si oyes un trueno, entra a casa y pide un abrazo. Adentro estamos calientitos y seguros.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "En casa",
+    "color": "naranja",
+    "item": "casa",
+    "sub": "Un abrazo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y a veces, cuando llueve y sale el sol al mismo tiempo, ¡aparece una sorpresa de colores!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "sol",
+     "arcoiris"
+    ],
+    "texto": "Lluvia y sol"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "¡El arcoíris! Es el regalo del cielo cuando el sol y la lluvia juegan juntos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Arcoíris!",
+    "color": "morado",
+    "item": "arcoiris",
+    "sub": "¡Qué bonito!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "El cuarto clima no se puede ver, pero sí se puede sentir. ¡Fiuuu! ¿Qué será?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué será?",
+    "items": [
+     "hoja",
+     "hoja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "El viento",
+   "sonido": "whoosh",
+   "pausa": 2
+  },
+  {
+   "texto": "¡Es el viento! El viento es aire que se mueve. Dilo conmigo: ¡vien-to!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Viento",
+    "color": "turquesa",
+    "item": "hoja",
+    "sub": "¡Fiuuu!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Haz viento con tu boca. Toma aire y sopla tu manita: fiuuu. ¿Lo sientes? ¡Es tu viento!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Sopla suavecito",
+    "items": [
+     "hoja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "El viento mueve las hojas del árbol. Vuelan, dan vueltas y bajan bailando.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "arbol",
+     "hoja",
+     "hoja:amarillo",
+     "hoja:naranja"
+    ],
+    "texto": "¡A volar, hojas!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "El viento también sube las cometas. ¡Mira esa! ¡Arriba, arriba, muy arriba!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Arriba!",
+    "color": "rosa",
+    "item": "cometa",
+    "sub": "Vuela, cometa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Cuando hay viento decimos: ¡hoy hace viento! Agarra bien tu globo, porque se quiere escapar.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:rojo",
+     "globo:azul"
+    ],
+    "texto": "¡Agárralo bien!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "Y el quinto clima es frío, blanco y muy calladito. ¡Es la nieve! Dilo conmigo: ¡nie-ve!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Nieve",
+    "color": "celeste",
+    "item": "estrella:blanco",
+    "sub": "¡Brrr!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "La nieve",
+   "sonido": "campanita",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Cuando hace muchísimo frío, las gotitas de la nube se congelan y bajan como copitos blancos.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "nube",
+     "gota",
+     "estrella:blanco"
+    ],
+    "texto": "De gota a copito",
+    "etiquetas": [
+     "Nube",
+     "Gotita",
+     "Copito"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Los copitos no hacen ruido. Caen así: shhh… shhh… Baja tus manos despacito, como un copito.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Shhh…",
+    "items": [
+     "estrella:blanco",
+     "estrella:blanco",
+     "estrella:blanco"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3,
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Con la nieve podemos hacer bolitas. Cuéntalas conmigo: una, dos, tres. ¡Tres bolas de nieve!",
+   "visual": {
+    "tipo": "contar",
+    "item": "circulo:blanco",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Si hace frío, nos abrigamos: gorrito en la cabeza, guantes en las manos y suéter calientito.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A abrigarse!",
+    "items": [
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Frota tus manitas. Frota, frota, frota. Ahora ponlas en tus cachetes. ¡Qué calientitas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Frota, frota",
+    "items": [
+     "corazon:naranja",
+     "corazon:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 3,
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "No en todos los lugares cae nieve. ¿Donde tú vives cae? Pregúntale a tu familia.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Cae nieve aquí?",
+    "items": [
+     "casa",
+     "estrella:blanco"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2,
+   "escenario": {
+    "lugar": "nieve",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Muy bien! Ya conocemos los cinco: sol, nubes, lluvia, viento y nieve. ¡Aplauso!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "nube",
+     "gota",
+     "hoja",
+     "estrella:blanco"
+    ],
+    "texto": "Los cinco climas",
+    "etiquetas": [
+     "Sol",
+     "Nubes",
+     "Lluvia",
+     "Viento",
+     "Nieve"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y ahora, un cuento. Se llama: El picnic que no se decidía. Enty llegó a la colina con una fresa.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "fresa",
+      "x": 0.55
+     }
+    ],
+    "habla": "enty"
+   },
+   "capitulo": "Cuento: el picnic en la colina",
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Hoy hay sol! —cantó Kiki—. ¡Es el día perfecto para un picnic! ¡Zum, zum!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "fresa",
+      "x": 0.48
+     }
+    ],
+    "habla": "kiki"
+   },
+   "sonido": "zum",
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Pero llegó el viento: ¡fiuuu! Y las hojas volaron por todas partes. —¡Mi mantel de hojas! —gritó Enty.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "temblar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.75,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "hoja",
+      "x": 0.45,
+      "lugar": "aire"
+     },
+     {
+      "item": "hoja:amarillo",
+      "x": 0.6,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "whoosh",
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Tito puso una piedra encima de las hojas. —Listo —dijo—. Con viento, las cosas se detienen así.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.8,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "hoja",
+      "x": 0.4
+     },
+     {
+      "item": "piedra",
+      "x": 0.52
+     }
+    ],
+    "habla": "tito"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Entonces Nubi se acercó, un poquito apenada. —Amigos… creo que voy a llover. ¿Se arruinó el picnic?",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "triste",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "nubi"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Claro que no! —dijo Enty—. Primero comemos con sol, ¡y luego brincamos en los charcos contigo!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "fresa",
+      "x": 0.48
+     }
+    ],
+    "habla": "enty"
+   },
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Plic, plic, plic. Todos saltaron: ¡splash, splash! Y Nubi se rió tanto que le salieron más gotitas.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.4,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.84,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "gota",
+      "x": 0.3,
+      "lugar": "aire"
+     },
+     {
+      "item": "gota",
+      "x": 0.5,
+      "lugar": "aire"
+     },
+     {
+      "item": "gota",
+      "x": 0.64,
+      "lugar": "aire"
+     }
+    ]
+   },
+   "sonido": "gota",
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Y al final, el cielo les pintó un arcoíris. Con sol, con viento o con lluvia, ¡qué buen picnic! Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "arcoiris",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "brillo",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Te fijaste? En el cuento hubo tres climas: sol, viento y lluvia. ¡Y con todos se divirtieron!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "hoja",
+     "gota"
+    ],
+    "texto": "En el cuento",
+    "etiquetas": [
+     "Sol",
+     "Viento",
+     "Lluvia"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Hora de moverse! Ponte de pie. Vamos a hacer el clima con todo el cuerpo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "sol",
+     "nube",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos!",
+   "sonido": "tambor",
+   "pausa": 1
+  },
+  {
+   "texto": "¡Sale el sol! Levanta los brazos, ábrelos grandes y brilla, brilla, brilla.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Sol!",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "Brazos arriba"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Llega la nube! Camina despacito, suave y esponjoso, como si flotaras.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Nube!",
+    "color": "azul",
+    "item": "nube",
+    "sub": "Flota, flota"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Empieza la lluvia! Mueve tus deditos de arriba hasta el piso. Plic, plic, plic.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Lluvia!",
+    "color": "celeste",
+    "item": "gota",
+    "sub": "Deditos"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Sopla el viento! Da una vuelta despacito, como una hoja. ¡Fiuuu!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Viento!",
+    "color": "turquesa",
+    "item": "hoja",
+    "sub": "Una vuelta"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "whoosh",
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Cae la nieve! Baja calladito, calladito, y siéntate en el piso como un copito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Nieve!",
+    "color": "celeste",
+    "item": "estrella:blanco",
+    "sub": "Calladito"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Respira hondo… y suelta el aire. ¡Lo hiciste increíble!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Respira",
+    "items": [
+     "flor",
+     "hoja"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Vamos a repasar. Si el sol brilla, ¿cómo está el día? ¡Soleado! Muy bien.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Soleado",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "¡Hay sol!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Repaso",
+   "pausa": 1
+  },
+  {
+   "texto": "Si el cielo está lleno de nubes, ¿cómo está el día? ¡Nublado! ¡Qué bien te acuerdas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Nublado",
+    "color": "azul",
+    "item": "nube",
+    "sub": "¡Hay nubes!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Qué cae de la nube cuando ya pesa mucho? ¡La lluvia! Plic, plic, plic.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Lluvia",
+    "color": "celeste",
+    "item": "gota",
+    "sub": "¡Plic, plic!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Quién mueve las hojas y sube las cometas? ¡El viento! Fiuuu.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hoja",
+     "cometa"
+    ],
+    "texto": "¡El viento!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¿Y qué cae calladita cuando hace muchísimo frío? ¡La nieve! Shhh.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Nieve",
+    "color": "celeste",
+    "item": "estrella:blanco",
+    "sub": "¡Shhh!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "¡Ahora, adivinanzas! Escucha bien, mira los dibujos y señala con tu dedito.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivinanzas!",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Soy redondo y amarillo. Si salgo, te doy calorcito. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "nube",
+     "sol",
+     "gota"
+    ],
+    "respuesta": "sol"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El sol! ¡Muy bien! Brilla, brilla, solecito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡El sol!",
+    "color": "amarillo",
+    "item": "sol",
+    "sub": "¡Muy bien!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Soy blanca y esponjosa. Floto en el cielo y a veces me parezco a un conejo. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "nube",
+     "flor",
+     "cometa"
+    ],
+    "respuesta": "nube"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La nube! ¡Adivinaste! Adiós, nubecita, buen viaje.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡La nube!",
+    "color": "azul",
+    "item": "nube",
+    "sub": "¡Adivinaste!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   }
+  },
+  {
+   "texto": "Quiero volar mi cometa muy alto. ¿Qué clima necesito? ¿El sol, la lluvia o el viento?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué necesito?",
+    "items": [
+     "cometa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El viento! Fiuuu, sopla y la lleva hasta arriba. ¡Qué bien conoces el clima!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡El viento!",
+    "color": "turquesa",
+    "item": "cometa",
+    "sub": "¡Arriba!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "texto": "Si está lloviendo, ¿quién se pone más feliz? ¿El gato, la rana o el libro?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "gato",
+     "rana",
+     "libro"
+    ],
+    "respuesta": "rana"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La rana! ¡Croac, croac! Al gato no le gusta mojarse, ¡y al libro menos!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡La rana!",
+    "color": "verde",
+    "item": "rana",
+    "sub": "¡Croac!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "La última. Llovió, salió el sol, ¿y qué apareció en el cielo?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "luna",
+     "arcoiris",
+     "globo:rojo"
+    ],
+    "respuesta": "arcoiris"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El arcoíris! ¡Ganaste todas las adivinanzas del clima!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Arcoíris!",
+    "color": "morado",
+    "item": "arcoiris",
+    "sub": "¡Ganaste!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Un juego para tu casa: cada mañana, asómate a la ventana y dibuja el clima de ese día.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "lapiz",
+     "sol"
+    ],
+    "texto": "Juega en casa"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   }
+  },
+  {
+   "texto": "¡Qué bonito aprendimos hoy! Sol, nubes, lluvia, viento y nieve. ¡Cada uno trae algo divertido!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "capitulo": "¡Adiós!"
+  },
+  {
+   "texto": "Mañana, al despertar, cuéntale a tu familia: ¡hoy está soleado! ¿O estará nublado? ¡Tú lo vas a descubrir!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   }
+  },
+  {
+   "texto": "Mamá, papá: si les gustó aprender con Enty, suscríbanse al canal para más videos que enseñan jugando.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   }
+  },
+  {
+   "texto": "¡Adiós, amiguitos! Les mando un abrazo calientito, como un rayito de sol. ¡Nos vemos pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.32,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.52,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "corazon:amarillo",
+      "x": 0.42,
+      "lugar": "aire"
+     },
+     {
+      "item": "corazon:naranja",
+      "x": 0.6,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "campanita"
+  }
+ ]
+}

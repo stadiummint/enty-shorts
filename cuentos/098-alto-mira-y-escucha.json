@@ -1,0 +1,217 @@
+{
+  "slug": "alto-mira-y-escucha",
+  "theme": "cruzar con cuidado",
+  "setting": "el bosque al atardecer",
+  "moral_es": "antes de cruzar: alto, mira y escucha",
+  "title_es": "¡Alto, Enty! ¡Se fue la pelota! 🔴",
+  "title_en": "Stop, Enty! There Goes the Ball! 🔴",
+  "description_es": "¿Cómo enseñarle a tu peque a cruzar con cuidado? La pelota de Enty rueda al camino y Tito le enseña tres pasos: alto, mira y escucha.",
+  "description_en": "How do you teach your child to cross safely? Enty's ball rolls onto the path and Tito teaches him three steps: stop, look and listen.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing, boing! La pelota roja de Enty rodó hasta el camino.",
+      "narration_en": "Boing, boing! Enty's red ball rolled all the way to the path.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Enty iba a correr tras ella. —¡Alto, Enty! —dijo Tito.",
+      "narration_en": "Enty was about to run after it. \"Stop, Enty!\" said Tito.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡ZUUUM! Kiki pasó volando tan rápido que le despeinó la hojita.",
+      "narration_en": "ZOOOM! Kiki flew by so fast that she ruffled his little leaf.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—Antes de cruzar: alto, mira y escucha —dijo Tito, despacito.",
+      "narration_en": "\"Before you cross: stop, look and listen,\" said Tito, nice and slow.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Alto. Mira a un lado. Mira al otro. Escucha… ¡Ahora sí!",
+      "narration_en": "Stop. Look one way. Look the other way. Listen... Now we can go!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "¡Zum! Volvió Kiki: —¿Alto, mira y qué? —¡Escucha! —dijeron todos.",
+      "narration_en": "Zoom! Kiki came back. \"Stop, look and what?\" \"Listen!\" everyone said.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    }
+  ]
+}

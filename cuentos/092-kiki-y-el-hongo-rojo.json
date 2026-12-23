@@ -1,0 +1,214 @@
+{
+  "slug": "kiki-y-el-hongo-rojo",
+  "theme": "no comer lo que no conoces",
+  "setting": "el bosque",
+  "moral_es": "antes de probar algo del bosque, se le pregunta a un grande",
+  "title_es": "¿Kiki se va a comer ese hongo? 🍄",
+  "title_en": "Will Kiki Eat That Mushroom? 🍄",
+  "description_es": "¿Tu peque se lleva todo a la boca? Kiki aprende a preguntar antes de probar algo que no conoce. Un cuento corto sobre cuidarse y pedir ayuda a un adulto.",
+  "description_en": "Does your little one put everything in their mouth? Kiki learns to ask before tasting something unknown. A short story about staying safe and asking a grown-up.",
+  "scenes": [
+    {
+      "narration_es": "—¡Mmm, qué hongo tan bonito! ¡Me lo voy a comer! —dijo Kiki.",
+      "narration_en": "\"Mmm, what a pretty mushroom! I'm going to eat it!\" said Kiki.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.32,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Alto ahí! —dijo Tito—. ¿Tú sabes si ese hongo se come?",
+      "narration_en": "\"Stop right there!\" said Tito. \"Do you know if that mushroom is food?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.27,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.73,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki pensó, pensó y pensó. —Mmm… no. ¡Solo sé que es bonito!",
+      "narration_en": "Kiki thought and thought and thought. \"Hmm... no. I only know it's pretty!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hongo",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Bonito no es lo mismo que rico. Si no lo conozco, ¡pregunto!",
+      "narration_en": "\"Pretty isn't the same as tasty. If I don't know it, I ask!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.27,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.73,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki sacó una fresa. —¿Y esta, Tito? —¡Esa sí! ¡Ñam, ñam!",
+      "narration_en": "Kiki took out a strawberry. \"What about this one, Tito?\" \"That one, yes! Yum, yum!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.27,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.73,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Luego Kiki vio una piedra: —Tito, ¿esta se come? —¡Ay, Kiki!",
+      "narration_en": "Then Kiki saw a rock. \"Tito, can I eat this one?\" \"Oh, Kiki!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.27,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.73,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}
