@@ -65,7 +65,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 ## Laboratorio 3D (sin entrar a los videos)
 
 Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo.
-`sports/lab3d.py` y `sports/escena_lab3d.py` hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
+`sports/lab3d.py`, `sports/escena_lab3d.py` y `sports/sets_lab3d.py` (cuartos y modelos) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
 protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
 con la copa o la antorcha en alto. Solo se enciende con `ENTY_3D_LAB=1`, que pone únicamente la prueba manual
@@ -99,6 +99,16 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Medalla con dos tiras cortadas en el aire; balón de americano liso, parecía un huevo | 056 escena 4, 040 | listón completo y estrella en relieve; cintas y agujetas, acostado |
 | Nadadores con pantalón, tenis y cola de caballo parada | 028 | `Actor.de_nadador`: descalzos y traje de un solo color |
 | Una escena «en la alberca» de un Short de deporte general salía en el estadio de fútbol | `021` escena 4 | `lab3d.deporte_de`: el lugar del dibujo decide la cancha |
+| Taller, fábrica y golpe de croquet salían como jugada genérica: alguien con un balón liso en la cancha, un festejo, «ENTY SPORTS» | hoja del 22 dic, 073 y 069 | `sports/sets_lab3d.py`: cuartos con pared, piso y luz propia; `_fabrica` (dos personas cosiendo en su mesa), `_croquet` (putter entre las piernas, la pelota cae en el hoyo) |
+| Dientes por fuera de los labios al sonreír | 073 escena 3, de cerca | la comisura se metía en la cara: `Actor.cara` la saca al ensancharla; `amable` va con la boca cerrada |
+| Un pie torcido, con la suela a la vista, en todas las escenas de pie | 073 y 069 | el archivo del actor trae el pie izquierdo a medio paso: `_reposo_muneco` lo endereza |
+| Al pensar, la mano tapaba la boca y el otro brazo quedaba en el aire | 073 escena 0, 069 escena 0 | `escena_lab3d.pensar`, medida en el actor: puño bajo la barbilla y mano bajo el codo |
+| Cuña de luz con orilla dura sobre el fondo, y caras y ropa planas | todas | `iluminar()`: ninguna luz toca el telón, que solo brilla por sí mismo, y la luz de frente baja un tercio |
+| Caras verdosas en el golf: el pasto les rebotaba su color | 069, segunda vuelta | `iluminar()`: el piso se ve igual, pero su rebote es casi gris |
+| El cierre en carretera o en el diamante salía con el festejo viejo y «ENTY SPORTS», y el medidor lo contaba como listo | 081 escena 4 | `lab3d.visual_de_jugada`: sin acción, la escena es la jugada del lugar, también en cierres y preguntas |
+| Balón de americano de punta (parecía un barril) y pelota de golf lisa (parecía un huevo) | 073 escenas 0 y 4, 069 escena 3 | se mece acostado y apoyado (`PLANOS`, `sobre`); `hoyuelos` hunde la malla de la pelota |
+| Cola de caballo parada como antena al agachar la cabeza | 069 y 073 en la segunda vuelta | `Actor.colgar_cola`: cae con su peso; en las carreras sigue estirada |
+| El control marcaba `BRAZO_ATRAVIESA_CUERPO` en un solo cuadro sin que nada se tocara | 069 escenas 0 y 2 | el rayo rozaba una arista (1 de 133 puntos, a 0.2 del cuerpo): `calidad3d._Malla.dentro` confirma con otro rayo |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
@@ -189,7 +199,7 @@ python -m salud.programa --tabla         # la programación del día
 - Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha,
   garrocha y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
 - Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con
-  el más parecido, `lab3d.PARECIDOS`), la vista de la T (`vista`) y el arco de París (`arco`).
+  el más parecido, `lab3d.PARECIDOS`) y la vista de la T (`vista`).
 - Sports 3D (22 dic): en una `comparacion` de equipos con `gana`, los brazos del equipo que festeja todavía se rozan
   (medido con 9 contra 9 y 5 contra 3; ningún guion en cola se revisó con ese caso en los largos).
 - Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol, y en
@@ -200,13 +210,13 @@ python -m salud.programa --tabla         # la programación del día
 - Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo
   mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
 
-- La escena tiene que mostrar lo que dice la voz: en el laboratorio 3D (21 dic) ya se actúa el `dibujo` en la mitad
-  de la cola; desde la tarde del 21 dic, en 86% (la palabra de la cifra, la playera, el número y la superficie ya
-  salen). Falta, en orden: lodo, taller, perro, marcador, comparación, imprenta, fábrica, parque, sala con tele y los
-  objetos pulpo, tabla de surf, camiseta de lunares y cinturón (`python -m sports.lab3d --cola` da la lista al día).
-- Laboratorio 3D, lo que la crítica del 21 dic dejó pendiente: la jugada genérica de béisbol con cifra (029) deja al
-  personaje chico; el pantalón largo del actor en fútbol, tenis y básquet (falta short); los nadadores sin gorra ni
-  goggles; y revisar los movimientos en un video de prueba (hasta hoy solo se han visto cuadros fijos).
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 87.6% de la cola (22 dic). Falta, en
+  orden: perro, comparación, niebla, guante de dos pulgares, imprenta, pulpo, tabla de surf, camiseta de lunares, parque,
+  canasta y trapear (`python -m sports.lab3d --cola` da la lista al día).
+- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 y 22 dic: la jugada genérica de béisbol con cifra (029) deja
+  al personaje chico; el pantalón largo del actor en fútbol, tenis y básquet (falta short); los nadadores sin gorra ni
+  goggles; los compañeros tienen la misma cara que el protagonista (solo cambian piel y pelo); y revisar los movimientos en
+  un video de prueba (hasta hoy solo se han visto cuadros fijos).
 - Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
   niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
 - Expresiones de cara: hay sonrisa, alegría y asombro (y en el laboratorio `amable` y `risa`) fijos por escena y la mirada sigue la cabeza. Falta parpadeo y

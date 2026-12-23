@@ -148,14 +148,15 @@ class Actor:
     def cara(self, gesto: str) -> None:
         r = math.radians
         jaw, comisura, ceja = {"sonrisa": (3, 0.009, 0.003), "feliz": (10, 0.010, 0.006),
-                               "risa": (9, 0.016, 0.007), "amable": (4, 0.012, 0.005),
+                               "risa": (9, 0.014, 0.007), "amable": (0, 0.016, 0.004),
                                "asombro": (14, 0.002, 0.009)}.get(gesto, (0, 0, 0))
         self.pb["MSTR-Jaw"].rotation_mode = "XYZ"
         self.pb["MSTR-Jaw"].rotation_euler = Euler((r(jaw), 0, 0))
         for s in ("L", "R"):
-            # las sonrisas del laboratorio también ensanchan la boca; solo subir la comisura la fruncía
-            ancho = {"risa": 0.013, "amable": 0.012}.get(gesto, 0.0) * (1 if s == "L" else -1)
-            self.pb[f"ACT-Lips_Corner.{s}"].location = (ancho, comisura, 0)
+            # las sonrisas del laboratorio también ensanchan la boca (solo subir la comisura la fruncía) y la sacan un
+            # poco: sin eso las comisuras se metían en la cara y los dientes salían por fuera de los labios
+            ancho, fuera = {"risa": (0.008, 0.007), "amable": (0.012, 0.014)}.get(gesto, (0.0, 0.0))
+            self.pb[f"ACT-Lips_Corner.{s}"].location = (ancho * (1 if s == "L" else -1), comisura, fuera)
             self.pb[f"MSTR-Eyebrow.{s}"].location = (0, 0, ceja)
         self._upd()
 
@@ -220,6 +221,9 @@ class Actor:
         derechas, pies al frente). Regresa el giro de cada hueso en el mundo, con el rig sin girar."""
         self.rig.rotation_euler = (0, 0, 0)
         self._upd()
+        for h in ("FK-Foot.L", "FK-Foot.R", "FK-Toe.L", "FK-Toe.R"):    # el archivo trae el pie izquierdo a medio paso:
+            if h in self.pb:                                            # se veía la suela en todas las escenas
+                self.girar(h)
         abajo, arriba = Vector((0, 0, -10)), Vector((0, 0, 10))
         for h in ("FK-Spine", "FK-RibCage", "FK-Chest", "FK-Neck", "FK-Head"):
             if h in self.pb:
@@ -333,6 +337,20 @@ class Actor:
                     nodo.inputs["Value"].default_value = hsv
                 nt.links.new(origen, nodo.inputs["Color"])
                 nt.links.new(nodo.outputs["Color"], entra)
+
+    def colgar_cola(self, frames) -> None:
+        """La cola de caballo cae con su peso: rígida, al agachar la cabeza se paraba como una antena."""
+        sc = bpy.context.scene
+        cola = [b for b in (f"FK-Hair_Ponytail{k}" for k in (2, 3, 4)) if b in self.pb]
+        for b in cola:
+            self.pb[b].rotation_mode = "QUATERNION"
+        for f in frames:
+            sc.frame_set(f)
+            atras = self.rig.matrix_world.to_3x3() @ Vector((0, 1, 0))
+            atras = Vector((atras.x, atras.y, 0)).normalized()
+            for b, (lejos, cae) in zip(cola, ((1.0, 0.55), (0.55, 1.0), (0.2, 1.0))):
+                self.apuntar(b, self.mundo(b) + (atras * lejos - Vector((0, 0, cae))) * 5)
+                self.pb[b].keyframe_insert("rotation_quaternion", frame=f)
 
     def quitar_bufanda(self) -> None:
         # La bufanda la esconde un driver del rig: hay que apagar la propiedad, no solo el objeto.
