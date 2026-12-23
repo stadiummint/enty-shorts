@@ -27,7 +27,15 @@
           "tamano": "normal"
         }
       ],
-      "sonido": "pop"
+      "sonido": "pop",
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ]
     },
     {
       "narration_es": "—¡Quiero atraparla! —grita Kiki, volando rapidísimo hacia ella.",
@@ -57,7 +65,15 @@
         }
       ],
       "sonido": "zum",
-      "habla": "kiki"
+      "habla": "kiki",
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ]
     },
     {
       "narration_es": "—Despacito, Kiki —dice Enty—. Es chiquita y se puede asustar.",
@@ -86,7 +102,15 @@
           "tamano": "normal"
         }
       ],
-      "habla": "enty"
+      "habla": "enty",
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ]
     },
     {
       "narration_es": "Enty camina sin hacer ruido. Pasito, pasito, hasta la flor más roja.",
@@ -112,7 +136,14 @@
           "nombre": "flor",
           "x": 0.7,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "suelo",
+          "color": "rojo"
+        },
+        {
+          "nombre": "catarina",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "cabeza"
         }
       ]
     },
@@ -148,7 +179,14 @@
           "nombre": "flor",
           "x": 0.5,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "suelo",
+          "color": "rojo"
+        },
+        {
+          "nombre": "catarina",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
         }
       ],
       "sonido": "brillo"
@@ -185,7 +223,14 @@
           "nombre": "flor",
           "x": 0.5,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "suelo",
+          "color": "rojo"
+        },
+        {
+          "nombre": "catarina",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
         }
       ],
       "sonido": "campanita"

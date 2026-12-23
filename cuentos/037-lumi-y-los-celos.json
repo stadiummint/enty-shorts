@@ -37,9 +37,9 @@
       ],
       "objetos": [
         {
-          "nombre": "concha",
+          "nombre": "castillo",
           "x": 0.5,
-          "tamano": "pequeno",
+          "tamano": "normal",
           "lugar": "suelo"
         }
       ],
@@ -183,9 +183,9 @@
       ],
       "objetos": [
         {
-          "nombre": "concha",
+          "nombre": "castillo",
           "x": 0.5,
-          "tamano": "pequeno",
+          "tamano": "normal",
           "lugar": "suelo"
         }
       ],

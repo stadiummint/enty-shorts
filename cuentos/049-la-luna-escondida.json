@@ -14,7 +14,8 @@
       "escenario": {
         "lugar": "jardin",
         "hora": "noche",
-        "clima": "despejado"
+        "clima": "despejado",
+        "cielo": "sin_luna"
       },
       "protagonista": "enty",
       "personajes": [
@@ -36,7 +37,8 @@
       "escenario": {
         "lugar": "jardin",
         "hora": "noche",
-        "clima": "despejado"
+        "clima": "despejado",
+        "cielo": "sin_luna"
       },
       "protagonista": "enty",
       "personajes": [
@@ -56,7 +58,8 @@
       "escenario": {
         "lugar": "jardin",
         "hora": "noche",
-        "clima": "despejado"
+        "clima": "despejado",
+        "cielo": "sin_luna"
       },
       "protagonista": "lumi",
       "personajes": [
@@ -86,7 +89,8 @@
       "escenario": {
         "lugar": "jardin",
         "hora": "noche",
-        "clima": "despejado"
+        "clima": "despejado",
+        "cielo": "sin_luna"
       },
       "protagonista": "enty",
       "personajes": [
@@ -158,7 +162,7 @@
         {
           "nombre": "enty",
           "x": 0.35,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"

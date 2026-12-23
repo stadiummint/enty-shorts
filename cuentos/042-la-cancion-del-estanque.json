@@ -51,10 +51,16 @@
       ],
       "objetos": [
         {
-          "nombre": "hoja",
-          "x": 0.7,
-          "tamano": "pequeno",
-          "lugar": "suelo"
+          "nombre": "rana",
+          "x": 0.36,
+          "tamano": "normal",
+          "lugar": "agua"
+        },
+        {
+          "nombre": "rana",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "agua"
         }
       ]
     },
@@ -100,7 +106,7 @@
         {
           "nombre": "enty",
           "x": 0.2,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -108,7 +114,7 @@
         {
           "nombre": "nubi",
           "x": 0.5,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -116,7 +122,7 @@
         {
           "nombre": "tito",
           "x": 0.8,
-          "expresion": "feliz",
+          "expresion": "bostezo",
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"
@@ -157,7 +163,7 @@
         {
           "nombre": "enty",
           "x": 0.2,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -165,7 +171,7 @@
         {
           "nombre": "lumi",
           "x": 0.5,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -173,7 +179,7 @@
         {
           "nombre": "tito",
           "x": 0.8,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"

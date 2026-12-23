@@ -149,19 +149,19 @@
           "nombre": "hoja",
           "x": 0.38,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "agua"
         },
         {
           "nombre": "concha",
-          "x": 0.5,
+          "x": 0.62,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "agua"
         },
         {
           "nombre": "manzana",
-          "x": 0.62,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "x": 0.2,
+          "tamano": "pequeno",
+          "lugar": "cabeza"
         }
       ],
       "sonido": "gota"
@@ -197,8 +197,8 @@
         {
           "nombre": "manzana",
           "x": 0.5,
-          "tamano": "grande",
-          "lugar": "suelo"
+          "tamano": "normal",
+          "lugar": "agua"
         }
       ],
       "sonido": "brillo",
@@ -236,7 +236,7 @@
           "nombre": "manzana",
           "x": 0.5,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "agua"
         }
       ],
       "habla": "tito"

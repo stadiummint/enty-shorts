@@ -140,7 +140,7 @@
         {
           "nombre": "nubi",
           "x": 0.35,
-          "expresion": "feliz",
+          "expresion": "bostezo",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"
@@ -177,7 +177,7 @@
         {
           "nombre": "nubi",
           "x": 0.5,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
           "tamano": "normal"

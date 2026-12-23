@@ -169,7 +169,7 @@
         {
           "nombre": "kiki",
           "x": 0.2,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "volar",
           "mirar": "derecha",
           "tamano": "normal"
@@ -177,7 +177,7 @@
         {
           "nombre": "lumi",
           "x": 0.5,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "volar",
           "mirar": "izquierda",
           "tamano": "normal"
@@ -185,7 +185,7 @@
         {
           "nombre": "tito",
           "x": 0.8,
-          "expresion": "feliz",
+          "expresion": "dormido",
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"

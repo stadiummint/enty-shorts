@@ -8,7 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 from . import config
-from .cast import DRAW, TALK, sprite
+from .cast import DRAW, OJOS_CERRADOS, TALK, sprite
+from .dibujos import COLORES
 from .scene import BG_H, BG_W, GROUND_Y, background, prop
 
 FLYERS = {"lumi", "kiki", "nubi"}
@@ -34,7 +35,7 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
 
     # Parpadeo con desfase por personaje
     period = 3.1 + idx * 0.7
-    closed = ((t + idx * 1.3) % period) < 0.13
+    closed = ch.get("expresion") in OJOS_CERRADOS or ((t + idx * 1.3) % period) < 0.13
 
     x = float(ch.get("x", 0.5)) * BG_W
     if name in FLYERS:
@@ -95,22 +96,38 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
         ImageDraw.Draw(canvas, "RGBA").ellipse(
             (x + dx - sw / 2, shadow_y - 16, x + dx + sw / 2, shadow_y + 16), fill=(31, 42, 68, int(60 * (1 - lift))))
     canvas.paste(img, (int(x + dx - img.width / 2), int(base_y + dy - img.height)), img)
+    return x + dx, base_y + dy - h2 * (1 - CORONILLA[name])   # punto donde se apoya algo que lleva en la cabeza
 
 
 # dónde puede ir un objeto del cuento; «cielo» lo usan los guiones para lo que está arriba (antes caía al suelo)
-LUGARES_OBJETO = {"suelo": "suelo", "aire": "aire", "cielo": "aire", "arriba": "aire", "arbol": "aire"}
+LUGARES_OBJETO = {"suelo": "suelo", "aire": "aire", "cielo": "aire", "arriba": "aire", "arbol": "aire",
+                  "cabeza": "cabeza",   # sobre la cabeza del personaje más cercano, y se mueve con él
+                  "agua": "agua"}       # flota en el estanque
+AGUA_Y, AGUA_MEDIO = GROUND_Y + 372, 300   # línea de flotación y medio ancho útil del estanque
+CORONILLA = {"enty": 0.075, "tito": 0.30, "lumi": 0.20, "kiki": 0.27, "nubi": 0.31}   # fracción del alto del dibujo
 
 
+ESCALA_SEMILLA = 1.6
 ESCALA_OBJETO = {"pequeno": 0.9, "normal": 1.15, "grande": 1.6}
 PISO_OBJETO = GROUND_Y + 210   # donde se apoya un objeto: un poco más cerca que los pies de los personajes
 # (medio ancho, alto) de cada objeto a escala 1, en px del fondo
-CAJA_OBJETO = {"semilla": (28, 66), "manzana": (60, 142), "pelota": (64, 124), "regalo": (64, 165), "estrella": (62, 134),
+CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), "regalo": (64, 165), "estrella": (62, 134),
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
-               "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "farol": (60, 185), "corazon": (76, 142)}
+               "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "farol": (60, 185), "corazon": (76, 142),
+               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125)}
 
 
 def en_aire(o: dict) -> bool:
     return LUGARES_OBJETO.get(o.get("lugar", "suelo")) == "aire"
+
+
+def en_suelo(o: dict) -> bool:
+    return LUGARES_OBJETO.get(o.get("lugar", "suelo"), "suelo") == "suelo"
+
+
+def escala_objeto(o: dict) -> float:
+    """Una semilla a su tamaño real casi no se veía en el teléfono (revisión del 22 dic): va más grande."""
+    return ESCALA_OBJETO.get(o.get("tamano", "normal"), 1.0) * (ESCALA_SEMILLA if o.get("nombre") == "semilla" else 1.0)
 
 
 def _medio_objeto(o: dict) -> float:
@@ -141,7 +158,7 @@ def colocar_objetos(props: list[dict], chars: list[dict]) -> list[dict]:
     out = [dict(p) for p in props or []]
     franjas = [(*franja_suelo(c), 1) for c in chars if c.get("nombre") in BASE_HEIGHT and c["nombre"] not in FLYERS]
     for p in out:
-        if en_aire(p):
+        if not en_suelo(p):
             continue
         medio, x0 = _medio_objeto(p), float(p.get("x", 0.5)) * BG_W
         orilla = medio + BORDE
@@ -162,23 +179,30 @@ def ocupado_suelo(props: list[dict], chars: list[dict]) -> tuple[tuple[int, int,
              if c.get("nombre") in BASE_HEIGHT and c["nombre"] not in FLYERS]
     cajas = [(a, y0, b, y1) for a, b, y0, y1 in cajas]
     for o in props:
-        if not en_aire(o):
+        if en_suelo(o):
             x0, y0, x1, y1 = caja_objeto(o)
             cajas.append((x0 - 20, y0 - 20, x1 + 20, y1 + 150))   # +150: que nada crezca delante del objeto
     return tuple(tuple(int(v) for v in k) for k in cajas)
 
 
-def _props(canvas: Image.Image, props: list[dict], t: float, time: str, aire: bool):
-    """Dibuja los objetos que flotan (`aire`), que van detrás de los personajes, o los del suelo, que van delante."""
+def _props(canvas: Image.Image, props: list[dict], t: float, time: str, aire: bool,
+           cabezas: list[tuple[float, float]] = ()):
+    """Dibuja los objetos que flotan (`aire`), que van detrás de los personajes, o los demás, que van delante.
+    `cabezas`: puntos (x, y) donde cada personaje de la escena lleva algo en la cabeza."""
     for i, p in enumerate(props or []):
         if en_aire(p) != aire:
             continue
         name = p.get("nombre", "")
-        scale = ESCALA_OBJETO.get(p.get("tamano", "normal"), 1.0)
-        img = prop(name, scale, time)
+        img = prop(name, escala_objeto(p), time, COLORES.get(p.get("color")))
+        lugar = LUGARES_OBJETO.get(p.get("lugar", "suelo"), "suelo")
         x = float(p.get("x", 0.5)) * BG_W
         if aire:
             y = GROUND_Y - 500 + 20 * math.sin(2 * math.pi * t / 2 + i)
+        elif lugar == "cabeza" and cabezas:
+            x, y = min(cabezas, key=lambda k: abs(k[0] - x))
+        elif lugar == "agua":
+            x = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO)
+            y = AGUA_Y + 7 * math.sin(2 * math.pi * t / 1.8 + i)
         else:
             y = PISO_OBJETO
         canvas.paste(img, (int(x - img.width / 2), int(y - img.height + 20)), img)
@@ -315,15 +339,15 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     seed = 1000 + scene_idx * 17 + len(place)
     chars = sorted(colocar(spec.get("personajes", [])), key=lambda c: c.get("nombre") in FLYERS)
     props = colocar_objetos(spec.get("objetos", []), chars)
-    nublado, ocupado = sin_sol(esc), ocupado_suelo(props, chars)
+    nublado, ocupado, cielo = sin_sol(esc), ocupado_suelo(props, chars), esc.get("cielo", "")
     if config.CINE:   # fondo con profundidad: lo lejano más suave y moviéndose menos que lo cercano
-        canvas = _paralaje(_fondo_cine(place, time, seed, nublado, ocupado), *_camara_cine(spec, t, dur, scene_idx)[:3])
+        canvas = _paralaje(_fondo_cine(place, time, seed, nublado, ocupado, cielo), *_camara_cine(spec, t, dur, scene_idx)[:3])
     else:
-        canvas = background(place, time, seed, nublado, ocupado).copy().convert("RGBA")
+        canvas = background(place, time, seed, nublado, ocupado, cielo).copy().convert("RGBA")
     _props(canvas, props, t, time, aire=True)
     if weather in AMBIENT:
         _weather(canvas, weather, t, seed)
-    ground_tops = []
+    ground_tops, cabezas = [], []
     for c in chars:
         n = c.get("nombre")
         if n in DRAW and n not in FLYERS:
@@ -331,8 +355,9 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
             ground_tops.append((float(c.get("x", 0.5)) * BG_W, GROUND_Y + 170 - hh, hh))
     for i, ch in enumerate(chars):
         speaker = talking and ch.get("nombre") == spec.get("habla")
-        _char_layer(canvas, ch, t, dur, i, focus is not None and ch.get("nombre") == focus, ground_tops, speaker)
-    _props(canvas, props, t, time, aire=False)
+        cabezas.append(_char_layer(canvas, ch, t, dur, i, focus is not None and ch.get("nombre") == focus,
+                                   ground_tops, speaker))
+    _props(canvas, props, t, time, aire=False, cabezas=[k for k in cabezas if k])
     if weather not in AMBIENT:
         _weather(canvas, weather, t, seed)
 
@@ -368,9 +393,9 @@ def _lejania(y: float) -> float:
 
 @lru_cache(maxsize=16)
 def _fondo_cine(place: str, time: str, seed: int, nublado: bool = False,
-                ocupado: tuple[tuple[int, int, int, int], ...] = ()) -> Image.Image:
+                ocupado: tuple[tuple[int, int, int, int], ...] = (), cielo: str = "") -> Image.Image:
     """Perspectiva aérea: lo lejano se ve un poco más claro y suave, y los personajes resaltan."""
-    bg = background(place, time, seed, nublado, ocupado).convert("RGB")
+    bg = background(place, time, seed, nublado, ocupado, cielo).convert("RGB")
     lejos = Image.blend(bg.filter(ImageFilter.GaussianBlur(DESENFOQUE_LEJOS)), Image.new("RGB", bg.size, BRUMA.get(time, BRUMA["dia"])), BRUMA_LEJOS)
     col = Image.new("L", (1, BG_H))
     col.putdata([int(255 * _lejania(y)) for y in range(BG_H)])

@@ -10,12 +10,14 @@ revisión diaria para corregir el código de los siguientes videos.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 from . import config
 from .animate import (BASE_HEIGHT, BORDE, FLYERS, LUGARES_OBJETO, PASO, SIZE, ancho, caja_objeto, colocar, colocar_objetos,
-                      en_aire, sin_sol)
+                      en_suelo, sin_sol)
+from .cast import OJOS_CERRADOS
 from .render import MARCA_ANCHO, MARCA_X, MARCA_Y
 from .scene import BG_W, GROUND_Y, sol
 
@@ -25,6 +27,30 @@ OBJETO_ENCIMADO = 0.35              # parte del ancho de un objeto del suelo que
 # Parte del dibujo (de arriba abajo, en fracción del alto) que de verdad tiene trazo: el resto es transparente.
 ALTO_VISIBLE = {"enty": (0.02, 0.98), "tito": (0.19, 0.94), "lumi": (0.03, 1.0), "kiki": (0.17, 0.97),
                 "nubi": (0.24, 0.73)}
+
+# Lo que la voz dice que se ve y el dibujo tiene que mostrar (revisión del 22 dic: el arcoíris de «El regalo de Nubi»,
+# el castillo de «Lumi y los celos» y la catarina de «El bichito de la hoja» no aparecían).
+VOZ_OBJETO = {r"\bcatarina": "catarina", r"\bcastillo": "castillo", r"\b(rana|ranita)s?\b": "rana"}
+VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
+VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
+# Alguien duerme, bosteza o cierra los ojos en esta escena (no «dormido» como adjetivo de otra cosa).
+VOZ_OJOS = (r"cierra los oj|cerró los oj|ojitos cerrados|ojos cerrados|se cierran los ojitos|\bbostez(a|ó|ando)\b"
+            r"|quedan? dormid|quedarse dormid|quedó dormid|\bse dur(mió|mieron|men|erme)\b|\bzzz")
+
+
+def revisar_voz(sc: dict) -> list[str]:
+    """Compara lo que dice la voz con lo que pide el dibujo de la escena."""
+    voz, esc = sc.get("narration_es", "").lower(), sc.get("escenario", {})
+    objetos = {o.get("nombre") for o in sc.get("objetos", [])}
+    errores = [f"VOZ_SIN_DIBUJO la voz nombra «{o}» y no está en `objetos`"
+               for patron, o in VOZ_OBJETO.items() if re.search(patron, voz) and o not in objetos]
+    if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":
+        errores.append("VOZ_SIN_DIBUJO la voz enseña un arcoíris: pon `\"cielo\": \"arcoiris\"` en el escenario")
+    if re.search(VOZ_SIN_LUNA, voz) and esc.get("hora") == "noche" and esc.get("cielo") != "sin_luna":
+        errores.append("LUNA_VISIBLE la voz dice que la luna no está: pon `\"cielo\": \"sin_luna\"` en el escenario")
+    if re.search(VOZ_OJOS, voz) and not re.search(r"(girasol|flor|estrella)\w* (ya )?bostez", voz) and not any(c.get("expresion") in OJOS_CERRADOS for c in sc.get("personajes", [])):
+        errores.append("OJOS_ABIERTOS la voz dice que alguien duerme, bosteza o cierra los ojos: usa «dormido» o «bostezo»")
+    return errores
 
 
 def _caja_personaje(c: dict, tops: list[tuple[float, float, float]]) -> tuple[float, float, float, float]:
@@ -88,7 +114,7 @@ def revisar_escena(sc: dict) -> list[str]:
             errores.append(f"OBJETO_SIN_LUGAR {o.get('nombre')} en «{o.get('lugar')}» (se dibujaría en el suelo)")
 
     # Los objetos del suelo van delante de los personajes; lo que no puede pasar es que uno esconda a otro.
-    puestos = [(o.get("nombre"), caja_objeto(o)) for o in colocar_objetos(sc.get("objetos", []), chars) if not en_aire(o)]
+    puestos = [(o.get("nombre"), caja_objeto(o)) for o in colocar_objetos(sc.get("objetos", []), chars) if en_suelo(o)]
     for i, (n1, a) in enumerate(puestos):
         for n2, b in puestos[i + 1:]:
             if min(a[2], b[2]) - max(a[0], b[0]) > OBJETO_ENCIMADO * min(a[2] - a[0], b[2] - b[0]):
@@ -99,7 +125,7 @@ def revisar_escena(sc: dict) -> list[str]:
     for n, k in cajas:
         if _cruza(marca, k):
             errores.append(f"MARCA_TAPA_PERSONAJE {n}")
-    return errores
+    return errores + revisar_voz(sc)
 
 
 def revisar(path: Path) -> list[str]:

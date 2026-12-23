@@ -31,8 +31,8 @@
         {
           "nombre": "hoja",
           "x": 0.65,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "tamano": "grande",
+          "lugar": "agua"
         }
       ],
       "sonido": "gota"
@@ -68,8 +68,8 @@
         {
           "nombre": "hoja",
           "x": 0.4,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "tamano": "grande",
+          "lugar": "agua"
         }
       ]
     },
@@ -104,8 +104,8 @@
         {
           "nombre": "hoja",
           "x": 0.3,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "tamano": "grande",
+          "lugar": "agua"
         }
       ],
       "habla": "tito"
@@ -141,8 +141,8 @@
         {
           "nombre": "hoja",
           "x": 0.35,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "tamano": "grande",
+          "lugar": "agua"
         }
       ],
       "habla": "nubi"
@@ -178,8 +178,8 @@
         {
           "nombre": "hoja",
           "x": 0.5,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "tamano": "grande",
+          "lugar": "agua"
         }
       ],
       "sonido": "campanita",
@@ -216,8 +216,8 @@
         {
           "nombre": "hoja",
           "x": 0.5,
-          "tamano": "normal",
-          "lugar": "suelo"
+          "tamano": "grande",
+          "lugar": "agua"
         }
       ],
       "sonido": "gota"

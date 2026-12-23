@@ -166,6 +166,14 @@ def _thing(name, c):
         return (ears + f'<circle cx="150" cy="160" r="110" fill="{c}" {S}/>' + snout + whisk
                 + _eyes(110, 190, 145, 14) + f'<ellipse cx="150" cy="185" rx="14" ry="10" fill="{INK}"/>'
                 + _smile(150, 205, 30) + _cheeks(85, 215, 190, 11))
+    if name == "castillo":   # castillo de arena
+        a, sombra = c or "#F2C572", "#D9A650"
+        torre = lambda x, y, an: (f'<path d="M{x} 275 L{x} {y} h{an / 5} v16 h{an / 5} v-16 h{an / 5} v16 h{an / 5} v-16 h{an / 5} L{x + an} 275Z" fill="{a}" {S}/>')  # noqa: E731
+        return (torre(105, 95, 90) + torre(20, 150, 80) + torre(200, 150, 80)
+                + f'<path d="M125 275 V225 a25 25 0 0 1 50 0 V275Z" fill="{sombra}" {S}/>'
+                f'<path d="M150 95 V25" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>'
+                f'<path d="M150 25 L205 45 L150 65Z" fill="#FF5A5F" {S}/>'
+                + "".join(f'<rect x="{x}" y="{y}" width="16" height="26" rx="8" fill="{INK}"/>' for x, y in ((52, 195), (232, 195), (142, 140))))
     if name == "pato":
         return (f'<ellipse cx="160" cy="200" rx="120" ry="70" fill="{c or "#FFE14D"}" {S}/>'
                 f'<circle cx="100" cy="105" r="60" fill="{c or "#FFE14D"}" {S}/>'
@@ -222,13 +230,14 @@ def _thing(name, c):
                 f'<rect x="140" y="80" width="20" height="60" rx="5" fill="#8FD8FF" {S}/>'
                 f'<path d="M150 40 Q165 60 150 78 Q135 60 150 40Z" fill="#FFB627" {S}/>')
     if name == "pelota":
-        return prop_svg_inline("pelota", 150, 265, 2.0)
+        return prop_svg_inline("pelota", 150, 265, 2.0, color=c)
     return None
 
 
 THINGS = ("pelota", "globo", "sol", "luna", "nube", "gota", "arcoiris", "pez", "mariposa", "abeja", "mariquita", "caracol",
           "pollito", "rana", "gato", "perro", "conejo", "oso", "pato", "platano", "uva", "naranja", "pera", "sandia",
-          "zanahoria", "casa", "carro", "arbol", "lapiz", "pastel")
+          "zanahoria", "casa", "carro", "arbol", "lapiz", "pastel", "castillo")
+SIN_COLOR = ("arcoiris",)   # piden color y no lo toman
 # Los objetos de los Shorts también sirven (manzana, fresa, estrella, flor, hongo, hoja, regalo, libro…).
 PROPS_OK = ("semilla", "manzana", "regalo", "flor", "hongo", "hoja", "cometa", "piedra", "fresa", "concha", "libro", "farol")
 PROP_SCALE = {"semilla": 3.5, "flor": 0.95, "hongo": 1.15, "concha": 2.6, "cometa": 1.0, "farol": 1.3, "libro": 1.7}
@@ -255,7 +264,7 @@ def valido(spec: str) -> bool:
     name, _, col = spec.partition(":")
     if name not in TODOS or (col and col not in COLORES):
         return False
-    return not col or name not in PROPS_OK or name in CON_COLOR
+    return not col or (name not in SIN_COLOR and (name not in PROPS_OK or name in CON_COLOR))
 
 
 @lru_cache(maxsize=256)

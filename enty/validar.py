@@ -4,7 +4,9 @@ import sys
 
 from .audio_gen import SFX
 from .cast import DRAW, EXPRESSIONS
-from .scene import PLACES, PROPS, TIMES, WEATHER
+from .animate import LUGARES_OBJETO
+from .dibujos import COLORES
+from .scene import CIELOS, CON_COLOR, PLACES, PROPS, TIMES, WEATHER
 from .story import load_history
 
 ACTIONS = {"quieto", "saltar", "caminar", "volar", "temblar", "bailar", "saludar"}
@@ -44,6 +46,8 @@ def check(path: str, seen: set[str]) -> list[str]:
             errs.append(f"escena {i}: hora «{esc.get('hora')}» no existe")
         if esc.get("clima", "despejado") not in WEATHER:
             errs.append(f"escena {i}: clima «{esc.get('clima')}» no existe")
+        if esc.get("cielo", "") not in CIELOS:
+            errs.append(f"escena {i}: cielo «{esc.get('cielo')}» no existe")
         chars = sc.get("personajes", [])
         if not chars:
             errs.append(f"escena {i}: no hay personajes")
@@ -61,6 +65,12 @@ def check(path: str, seen: set[str]) -> list[str]:
         for o in sc.get("objetos", []):
             if o.get("nombre") not in PROPS:
                 errs.append(f"escena {i}: objeto «{o.get('nombre')}» no existe")
+            if o.get("lugar", "suelo") not in LUGARES_OBJETO:
+                errs.append(f"escena {i}: lugar de objeto «{o.get('lugar')}» no existe")
+            if o.get("lugar") == "agua" and esc.get("lugar") != "estanque":
+                errs.append(f"escena {i}: «agua» solo sirve en el estanque")
+            if o.get("color") and (o["color"] not in COLORES or o.get("nombre") not in CON_COLOR):
+                errs.append(f"escena {i}: {o.get('nombre')} no se puede pintar de «{o['color']}»")
     if not 45 <= words <= 90:
         errs.append(f"el cuento tiene {words} palabras en español; apunta a 55-80 (30-38 s)")
     return errs

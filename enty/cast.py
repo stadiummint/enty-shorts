@@ -1,6 +1,6 @@
 """Elenco fijo de Enty y sus amigos, dibujado en SVG con el mismo estilo de la marca.
 
-Cada personaje se dibuja con una expresión (feliz, triste, sorpresa, risa) y con ojos
+Cada personaje se dibuja con una expresión (feliz, triste, sorpresa, risa, dormido, bostezo) y con ojos
 abiertos o cerrados (para parpadear). Los sprites se renderizan a PNG y se animan en render.
 """
 from functools import lru_cache
@@ -11,7 +11,8 @@ from PIL import Image
 INK = "#1F2A44"
 CHEEK = "#FF8FA3"
 MOUTH = "#FF6B6B"
-EXPRESSIONS = ("feliz", "triste", "sorpresa", "risa")
+EXPRESSIONS = ("feliz", "triste", "sorpresa", "risa", "dormido", "bostezo")
+OJOS_CERRADOS = ("dormido", "bostezo")   # estas dos expresiones no abren los ojos en toda la escena
 TALK = "hablar"  # boca abierta para el lip sync (uso interno)
 
 CAST = {
@@ -51,6 +52,12 @@ def _mouth(cx, cy, w, expr, sw=8):
         return (f'<path d="M{cx - h * 0.75} {cy} Q{cx} {cy - 6} {cx + h * 0.75} {cy} Q{cx + h * 0.6} {cy + w * 0.55} {cx} {cy + w * 0.55} '
                 f'Q{cx - h * 0.6} {cy + w * 0.55} {cx - h * 0.75} {cy}Z" fill="{MOUTH}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"/>'
                 f'<ellipse cx="{cx}" cy="{cy + w * 0.38}" rx="{w * 0.18}" ry="{w * 0.1}" fill="#FF9AA8"/>')
+    if expr == "dormido":
+        return (f'<path d="M{cx - h * 0.5} {cy + 6} Q{cx} {cy + w * 0.32} {cx + h * 0.5} {cy + 6}" '
+                f'stroke="{INK}" stroke-width="{sw}" fill="none" stroke-linecap="round"/>')
+    if expr == "bostezo":
+        return (f'<ellipse cx="{cx}" cy="{cy + w * 0.2}" rx="{w * 0.3}" ry="{w * 0.38}" fill="{MOUTH}" stroke="{INK}" stroke-width="{sw}"/>'
+                f'<ellipse cx="{cx}" cy="{cy + w * 0.42}" rx="{w * 0.17}" ry="{w * 0.1}" fill="#FF9AA8"/>')
     if expr == "sorpresa":
         return f'<ellipse cx="{cx}" cy="{cy + 6}" rx="{w * 0.16}" ry="{w * 0.22}" fill="{MOUTH}" stroke="{INK}" stroke-width="{sw}"/>'
     if expr == "risa":
@@ -192,7 +199,7 @@ def sprite(name: str, expr: str = "feliz", closed: bool = False, height: int = 4
 
     if expr not in EXPRESSIONS and expr != TALK:
         expr = "feliz"
-    svg = DRAW[name](expr, closed)
+    svg = DRAW[name](expr, closed or expr in OJOS_CERRADOS)
     png = cairosvg.svg2png(bytestring=svg.encode(), output_height=height)
     img = Image.open(BytesIO(png)).convert("RGBA")
     # Todos miran a la derecha si no se voltean. Tito está dibujado hacia la izquierda: sin esto caminaba de

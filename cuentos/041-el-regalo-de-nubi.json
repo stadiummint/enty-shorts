@@ -151,7 +151,8 @@
       "escenario": {
         "lugar": "colina",
         "hora": "dia",
-        "clima": "despejado"
+        "clima": "despejado",
+        "cielo": "arcoiris"
       },
       "protagonista": "nubi",
       "personajes": [
