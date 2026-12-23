@@ -94,7 +94,9 @@
     "publicar_en": "2026-12-23T19:00:00Z",
     "segundos": 537.3,
     "description_es": "¿Sabías que en los primeros Juegos el campeón recibía una medalla de plata, que hubo medallas por pintar y escribir, y que jalar la cuerda fue deporte olímpico? Nueve datos verificados de la historia de los Juegos Olímpicos y Paralímpicos.",
-    "largo": true
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-23T18:25:33Z"
   },
   {
     "date": "2026-12-23",
