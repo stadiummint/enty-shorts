@@ -101,13 +101,13 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 ### Dibujos disponibles (`item` / `items`)
 
 Se pueden pedir con color: `"globo:azul"`, `"triangulo:verde"`, `"pez:morado"`. De los objetos de los cuentos solo aceptan color
-manzana, hoja, flor, regalo y cometa; con los demás el guion no pasa la validación.
+manzana, hoja, flor, regalo, cometa y pelota (el arcoíris no); con los demás el guion no pasa la validación.
 
 - **Formas:** circulo, cuadrado, rectangulo, triangulo, ovalo, rombo, estrella, corazon, hexagono
 - **Naturaleza y cielo:** sol, luna, nube, gota, arcoiris, arbol, flor, hoja, hongo, piedra, concha, semilla
 - **Animales:** pez, mariposa, abeja, mariquita, caracol, pollito, rana, gato, perro, conejo, oso, pato
 - **Comida:** manzana, fresa, platano, uva, naranja, pera, sandia, zanahoria, pastel
-- **Cosas:** globo, pelota, casa, carro, lapiz, libro, regalo, cometa, farol
+- **Cosas:** globo, pelota, casa, carro, lapiz, castillo, libro, regalo, cometa, farol
 
 **Colores:** rojo, azul, amarillo, verde, naranja, morado, rosa, cafe, blanco, negro, gris, turquesa, celeste
 

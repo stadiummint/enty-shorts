@@ -27,7 +27,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "pelota_beisbol"
+        "objeto": "home"
       },
       "sonido": "silbato"
     },
@@ -51,7 +51,8 @@
         "valor": "1900"
       },
       "dibujo": {
-        "lugar": "diamante",
+        "lugar": "objeto",
+        "objeto": "home",
         "cifra": {
           "valor": "1900",
           "etiqueta": "AÑO"
@@ -84,7 +85,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "diamante"
+        "lugar": "objeto",
+        "objeto": "home"
       },
       "sonido": "campana"
     }

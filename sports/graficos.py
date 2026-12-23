@@ -697,6 +697,7 @@ BLENDER_PY = os.getenv("ENTY_BLENDER_PYTHON", "python3.11")
 # La miniatura usa el actor profesional (sports/actor3d.py), que pide Blender 5.2; si no hay, sale con el muñeco.
 BLENDER_PY_PORTADA = os.getenv("ENTY_BLENDER_PYTHON_PORTADA") or BLENDER_PY
 FPS_3D = 30
+INTENTOS_3D = 2         # veces que se intenta un pedazo antes de que la escena caiga a 2D
 TROZO_3D = 45            # cuadros por pedazo de trabajo (se reparten entre muchas máquinas)
 
 
@@ -806,11 +807,19 @@ def render_unidad(u: dict) -> bool:
     carpeta.mkdir(parents=True, exist_ok=True)
     campo = _campo_png(u["deporte"], u["horizontal"], carpeta / "campo.png") if not (carpeta / "campo.png").exists() \
         else carpeta / "campo.png"
-    r = subprocess.run(blender_cmd(u["visual"], u["deporte"], u["dur"], u["idx"], campo, tmp, u["horizontal"],
-                                   f"{u['desde']}-{u['hasta']}"), cwd=str(C.ROOT), capture_output=True, text=True)
-    pngs = sorted(tmp.glob("*.png"))
-    if r.returncode != 0 or len(pngs) != u["hasta"] - u["desde"] + 1:
-        print(f"   (falló el pedazo {u['desde']}-{u['hasta']} de {carpeta.name}) {r.stderr[-300:]}", flush=True)
+    # Blender a veces se cae solo, sin mensaje (3 de 390 pedazos el 22 dic), y con un pedazo perdido la escena entera
+    # salía en 2D plano: se intenta otra vez antes de darlo por perdido.
+    for intento in range(1, INTENTOS_3D + 1):
+        r = subprocess.run(blender_cmd(u["visual"], u["deporte"], u["dur"], u["idx"], campo, tmp, u["horizontal"],
+                                       f"{u['desde']}-{u['hasta']}"), cwd=str(C.ROOT), capture_output=True, text=True)
+        pngs = sorted(tmp.glob("*.png"))
+        if r.returncode == 0 and len(pngs) == u["hasta"] - u["desde"] + 1:
+            break
+        print(f"   (falló el pedazo {u['desde']}-{u['hasta']} de {carpeta.name}, intento {intento} de {INTENTOS_3D}: "
+              f"código {r.returncode}, {len(pngs)} cuadros) {r.stderr[-300:]}", flush=True)
+        for p in pngs:
+            p.unlink()
+    else:
         return False
     trozo.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", str(FPS_3D), "-start_number",
