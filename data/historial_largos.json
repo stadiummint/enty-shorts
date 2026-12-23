@@ -105,6 +105,7 @@
     "publicar_en": "2026-12-23T19:00:00Z",
     "segundos": 666.9,
     "description_es": "Aprende a contar del 10 al 20 con Enty y sus amigos: el once, el doce, el secreto del diez escondido en el trece, catorce y quince, y los «dieci» hasta el veinte. Tus hijos cuentan con los dedos, saltan, aplauden, escuchan un cuento sobre contar estrellas y resuelven adivinanzas. Ideal para niños de 3 a 6 años.",
-    "largo": true
+    "largo": true,
+    "en_lista": true
   }
 ]
