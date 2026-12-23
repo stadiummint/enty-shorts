@@ -83,6 +83,11 @@ class Laboratorio(unittest.TestCase):
              "dibujo": {"lugar": "alberca", "cifra": {"valor": "2", "etiqueta": "METROS"}}}
         self.assertNotIn("unidad", lab3d.visual_de_jugada(v))
 
+    def test_el_cierre_en_la_cancha_es_su_jugada_y_no_el_festejo_viejo(self):
+        self.assertEqual(lab3d.visual_de_jugada({"tipo": "cierre", "dibujo": {"lugar": "carretera", "arco": True}})["tipo"], "icono")
+        festejo = {"tipo": "cierre", "dibujo": {"lugar": "estadio", "accion": "festejar"}}
+        self.assertIs(lab3d.visual_de_jugada(festejo), festejo)
+
     def test_el_lugar_manda_sobre_el_deporte_del_guion(self):
         self.assertEqual(lab3d.deporte_de({"lugar": "alberca"}, "general"), "natacion")
         self.assertEqual(lab3d.deporte_de({"lugar": "estadio"}, "americano"), "americano")

@@ -103,7 +103,9 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Dientes por fuera de los labios al sonreír | 073 escena 3, de cerca | la comisura se metía en la cara: `Actor.cara` la saca al ensancharla; `amable` va con la boca cerrada |
 | Un pie torcido, con la suela a la vista, en todas las escenas de pie | 073 y 069 | el archivo del actor trae el pie izquierdo a medio paso: `_reposo_muneco` lo endereza |
 | Al pensar, la mano tapaba la boca y el otro brazo quedaba en el aire | 073 escena 0, 069 escena 0 | `escena_lab3d.pensar`, medida en el actor: puño bajo la barbilla y mano bajo el codo |
-| Cuña de luz con orilla dura sobre el fondo, y caras y ropa planas | todas | `iluminar()`: el telón solo brilla por sí mismo y la luz de frente baja un tercio |
+| Cuña de luz con orilla dura sobre el fondo, y caras y ropa planas | todas | `iluminar()`: ninguna luz toca el telón, que solo brilla por sí mismo, y la luz de frente baja un tercio |
+| Caras verdosas en el golf: el pasto les rebotaba su color | 069, segunda vuelta | `iluminar()`: el piso se ve igual, pero su rebote es casi gris |
+| El cierre en carretera o en el diamante salía con el festejo viejo y «ENTY SPORTS», y el medidor lo contaba como listo | 081 escena 4 | `lab3d.visual_de_jugada`: sin acción, la escena es la jugada del lugar, también en cierres y preguntas |
 | Balón de americano de punta (parecía un barril) y pelota de golf lisa (parecía un huevo) | 073 escenas 0 y 4, 069 escena 3 | se mece acostado y apoyado (`PLANOS`, `sobre`); `hoyuelos` hunde la malla de la pelota |
 | Cola de caballo parada como antena al agachar la cabeza | 069 y 073 en la segunda vuelta | `Actor.colgar_cola`: cae con su peso; en las carreras sigue estirada |
 | El control marcaba `BRAZO_ATRAVIESA_CUERPO` en un solo cuadro sin que nada se tocara | 069 escenas 0 y 2 | el rayo rozaba una arista (1 de 133 puntos, a 0.2 del cuerpo): `calidad3d._Malla.dentro` confirma con otro rayo |

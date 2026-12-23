@@ -73,6 +73,8 @@ def visual_de_jugada(v: dict) -> dict:
     cifra = (d.get("cifra") or {}).get("valor")
     if d.get("lugar") in CANCHAS and d.get("accion") in JUGADA and cifra:    # la unidad («min») sobra: va la palabra
         return {"tipo": "numero", "valor": str(cifra), "dibujo": d}
+    if d.get("lugar") in CANCHAS and d.get("accion") in JUGADA and v.get("tipo") in ("cierre", "pregunta", "linea_tiempo", "comparacion"):
+        return {"tipo": "icono", "dibujo": d}    # los ciclistas del cierre, no tres personas festejando en la carretera
     return v
 
 

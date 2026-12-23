@@ -684,20 +684,39 @@ def _dorar(o) -> None:
 
 
 def iluminar() -> None:
-    """Luz de estudio del laboratorio. El telón ya solo brilla por sí mismo (el contraluz, que cuelga pegado a él, le
-    pintaba una cuña de luz con orilla dura en todas las escenas) y la luz de frente baja un tercio: con las tres casi
-    iguales, caras y ropa salían planas y lavadas."""
-    for m in bpy.data.materials:
-        if m.name.startswith(("tribuna", "gradas")) and m.node_tree:
-            b = m.node_tree.nodes["Principled BSDF"]
-            for enlace in list(b.inputs["Base Color"].links):
-                m.node_tree.links.remove(enlace)
-            b.inputs["Base Color"].default_value = (0, 0, 0, 1)
-            b.inputs["Specular IOR Level"].default_value = 0.0
-            b.inputs["Emission Strength"].default_value = 1.25
+    """Luz de estudio del laboratorio. El telón solo brilla por sí mismo: ninguna luz lo toca (el contraluz, que cuelga
+    pegado a él, le pintaba una cuña de luz con orilla dura en todas las escenas). La luz de frente baja un tercio: con las
+    tres casi iguales, caras y ropa salían planas y lavadas."""
+    fondo = bpy.data.collections.new("sin_luces")
     for o in bpy.data.objects:
-        if o.type == "LIGHT" and abs(o.location.x) < 0.01 and abs(o.location.y + 8) < 0.01:
-            o.data.energy *= 0.7
+        for m in (o.data.materials if o.type == "MESH" else ()):
+            if not m or not m.node_tree:
+                continue
+            if m.name.startswith(("tribuna", "gradas")):
+                fondo.objects.link(o)         # con el color de base en negro el denoiser dejaba grano en lo desenfocado
+                m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.25
+            elif m.name.startswith(("cancha", "pista")) and m.node_tree.nodes.get("Image Texture"):
+                _rebote_gris(m.node_tree)
+    for enlace in fondo.collection_objects:
+        enlace.light_linking.link_state = "EXCLUDE"
+    for o in bpy.data.objects:
+        if o.type == "LIGHT":
+            o.light_linking.receiver_collection = fondo
+            if abs(o.location.x) < 0.01 and abs(o.location.y + 8) < 0.01:
+                o.data.energy *= 0.7
+
+
+def _rebote_gris(nt) -> None:
+    """El pasto se ve verde, pero la luz que le rebota a la gente es casi gris: pintaba de verde las caras."""
+    rayo, gris, mezcla = (nt.nodes.new(f"ShaderNode{n}") for n in ("LightPath", "HueSaturation", "Mix"))
+    color = nt.nodes["Image Texture"].outputs["Color"]
+    gris.inputs["Saturation"].default_value, gris.inputs["Value"].default_value = 0.15, 0.8
+    mezcla.data_type = "RGBA"
+    nt.links.new(color, gris.inputs["Color"])
+    nt.links.new(rayo.outputs["Is Diffuse Ray"], mezcla.inputs["Factor"])
+    nt.links.new(color, mezcla.inputs[6])
+    nt.links.new(gris.outputs["Color"], mezcla.inputs[7])
+    nt.links.new(mezcla.outputs[2], nt.nodes["Principled BSDF"].inputs["Base Color"])
 
 
 def reservar_etiqueta(plan: dict, r: dict) -> None:
