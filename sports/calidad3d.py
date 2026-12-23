@@ -78,8 +78,11 @@ class _Malla:
         return peor
 
     def dentro(self, v: Vector) -> bool:
-        """Paridad de cruces de un rayo: no depende de hacia dónde apunten las normales."""
-        d = Vector((0.5773, 0.5774, 0.5775))
+        """Paridad de cruces de un rayo: no depende de hacia dónde apunten las normales. Un rayo que roza una arista puede
+        contar un cruce de menos, así que «dentro» se confirma con otro en otra dirección."""
+        return self._impar(v, Vector((0.5773, 0.5774, 0.5775))) and self._impar(v, Vector((0.31, -0.79, 0.53)))
+
+    def _impar(self, v: Vector, d: Vector) -> bool:
         o, n = v.copy(), 0
         for _ in range(12):
             loc, _, _, dist = self.bvh.ray_cast(o, d)

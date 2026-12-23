@@ -46,6 +46,16 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("camiseta rosa", lab3d.faltantes({"lugar": "pista", "camiseta": "rosa"}, "atletismo"))
         self.assertIn("superficie hule", lab3d.faltantes({"lugar": "tenis", "superficie": "hule"}, "tenis"))
 
+    def test_sets_y_acciones_del_22_de_diciembre(self):
+        """Taller, fábrica, croquet, guantes y arco ya tienen 3D; el croquet solo existe en la cancha de golf."""
+        for plan, dep in (({"lugar": "taller", "objeto": "balon_americano"}, "americano"),
+                          ({"lugar": "fabrica", "objeto": "balon_voleibol", "grupo": 2}, "voleibol"),
+                          ({"lugar": "golf", "accion": "croquet", "cifra": {"valor": "14", "etiqueta": "PALOS"}}, "golf"),
+                          ({"lugar": "pregunta", "accion": "pensar", "objeto": "guantes_boxeo"}, "general"),
+                          ({"lugar": "carretera", "arco": True}, "ciclismo")):
+            self.assertEqual(lab3d.faltantes(plan, dep), [])
+        self.assertIn("acción croquet", lab3d.faltantes({"lugar": "estadio", "accion": "croquet"}, "futbol"))
+
     def test_playeras_y_superficies_son_las_del_2d(self):
         """Los colores que acepta el `dibujo` son los del 2D: si allá se agrega uno, el laboratorio también lo necesita."""
         from sports import ilustrado

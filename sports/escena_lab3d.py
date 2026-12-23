@@ -16,6 +16,7 @@ from mathutils import Vector
 
 import sports.personaje3d as P
 from sports import lab3d
+from sports import sets_lab3d as S
 
 PLATA = (0.75, 0.76, 0.78)
 # escena3d corre como `python -m sports.escena3d` (módulo __main__): sus globales (texturas de balones, VERTICAL,
@@ -248,10 +249,12 @@ def objeto3d(nombre: str, pos, alto: float):
         if nombre == "balon_cafe":
             o.data.materials.clear()
             o.data.materials.append(E.material(nombre, (0.32, 0.16, 0.06), 0.55))
+        if dep == "golf" and r > 0.15:
+            S.hoyuelos(o, r)
         if dep == "americano":                 # de lado y con sus cintas y agujetas: liso y parado parecía un huevo
             o.rotation_euler = (0, 0, 0)
             _agujetas(o, r)
-            o.rotation_euler = (math.radians(-20), math.radians(-18), 0)
+            o.rotation_euler = (math.radians(-6), math.radians(-9), math.radians(-12))
         if dep == "hockey":
             o.rotation_euler = (math.radians(70), 0, 0)    # de canto hacia la cámara: se ve que es un disco
         return o
@@ -266,10 +269,21 @@ def objeto3d(nombre: str, pos, alto: float):
         return antorcha(pos, alto * 0.38)
     if nombre == "silbato":
         return silbato(pos, alto * 0.6)
+    if nombre == "guantes_boxeo":
+        return S.guantes_boxeo(pos, alto)
     return None
 
 
-PLANOS = {"cronometro", "medalla", "silbato"}   # de canto no se reconocen: se mecen de frente en vez de girar
+# de canto no se reconocen (el balón de americano, de punta, parecía un barril): se mecen de frente en vez de girar
+PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo"}
+# cuánto hay del centro a la base, en partes de `alto` (lo demás mide `alto` de arriba a abajo)
+MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48}
+
+
+def sobre(nombre: str, x: float, y: float, base: float, alto: float):
+    """El objeto apoyado en `base` (una columna, una mesa): ni flota ni se hunde. Regresa (objeto, altura de su centro)."""
+    z = base + alto * MEDIO.get(nombre, 0.5) + 0.01
+    return objeto3d(nombre, (x, y, z), alto), z
 
 
 def girar(o, frames: int, vueltas: float = 0.35, plano: bool = False) -> None:
@@ -392,6 +406,71 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
                rodilla_l=4, rodilla_r=4, **kw)
 
 
+def _suave(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def pensar(p, f0: int, f1: int, fps: int) -> None:
+    """La pose de pensar con las medidas del actor: el puño debajo de la barbilla y la otra mano bajo el codo. La de
+    personaje3d está medida en el muñeco, que tiene el cuello más alto: al actor la mano le tapaba la boca."""
+    s, pos0 = p.s, p.raiz.location.copy()
+    bajo = 0.055 * s if P.CON_ACTOR else 0.0
+    pr = pl = None
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / fps
+        e = _suave(t / 0.45)
+        golpe = 0.008 * s * max(0.0, math.sin(2 * math.pi * 2.6 * t)) if 0.9 < t < 1.9 else 0.0
+        puno = Vector((-0.035 * s, -0.235 * s, 0.47 * s - bajo + golpe))
+        codo = Vector((-0.07 * s, -0.215 * s, 0.17 * s))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector((-0.27 * s, -0.02 * s, 0.03 * s)).lerp(puno, e), pr, polo=(-0.35, -0.35, -0.9))
+        pl, (hl, cl) = P._brazo_hacia(s, 1, Vector((0.27 * s, -0.02 * s, 0.03 * s)).lerp(codo, e), pl, polo=(0.8, 0.1, -0.6))
+        busca, peso = math.sin(2 * math.pi * 0.35 * t), math.sin(2 * math.pi * 0.25 * t)
+        p.pose(f, pos=Vector((pos0.x + 0.012 * s * peso, pos0.y, p.base.z + p.alto_cadera - 0.006 * s)),
+               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
+               cabeza=(-7 - 4 * busca) * e, cabeza_gira=(12 + 10 * busca) * e, ladea=(3 + 2 * peso) * e, inclina=3 * e,
+               pierna_l=2, pierna_r=-2, abrep_l=-4, abrep_r=-4, rodilla_l=4 + 4 * max(0, peso), rodilla_r=4 + 4 * max(0, -peso))
+
+
+def coser(p, f0: int, f1: int, fps: int, centro: Vector, radio: float, fase: float, aguja: bool) -> None:
+    """Trabaja una pieza que está en la mesa (`centro`, en el mundo): la izquierda la detiene y la derecha cose (jala el
+    hilo hacia arriba y regresa) o, sin `aguja`, la pule en círculos. Mira la pieza y de vez en cuando a la cámara."""
+    s, base = p.s, p.raiz.location.copy()
+    pr = pl = None
+    hilo = None
+    if aguja:
+        hilo = S.tubo("hilo", (0, 0, 0), (0, 0, 1), 0.012, E.material("lab_hilo", (0.75, 0.02, 0.02), 0.6))
+        punta = S.tubo("aguja", (0, 0, -0.14), (0, 0, 0.14), 0.016, E.material("lab_aguja_c", PLATA, 0.2, 1.0))
+    p.dedos_actor, p.cara_actor = {"l": "agarra", "r": "agarra"}, "amable"
+    inc = 9.0
+    from mathutils import Matrix
+    al_torso = Matrix.Rotation(math.radians(-inc), 3, "X")
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / fps + fase
+        ciclo = (t % 1.5) / 1.5
+        jala = _suave(ciclo / 0.4) * (1 - _suave((ciclo - 0.55) / 0.4))
+        if aguja:
+            mano = centro + Vector((-radio * 0.55 - 0.16 * s * jala, -0.02 * s, radio * 0.55 + (0.05 + 0.17 * jala) * s))
+        else:
+            mano = centro + Vector((-radio * 0.75 + 0.03 * s * math.cos(5 * t), -0.05 * s, 0.06 * s + 0.035 * s * math.sin(5 * t)))
+        detiene = centro + Vector((radio * 0.98 + 0.035 * s, -0.01 * s, 0.03 * s))
+        raiz = Vector((base.x, base.y, p.base.z + p.alto_cadera))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, al_torso @ (mano - raiz), pr, polo=(-0.8, 0.3, -0.5))
+        pl, (hl, cl) = P._brazo_hacia(s, 1, al_torso @ (detiene - raiz), pl, polo=(0.8, 0.3, -0.5))
+        alza = _suave((math.sin(2 * math.pi * 0.22 * t + 2.2) - 0.35) / 0.4)          # levanta la vista
+        p.pose(f, pos=raiz, mira=p.mira0, inclina=inc, cabeza=18 - 20 * alza, cabeza_gira=-5 + 4 * math.sin(t),
+               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, pierna_l=2, pierna_r=2, abrep_l=-4, abrep_r=-4,
+               rodilla_l=4, rodilla_r=4)
+        if aguja:
+            a, b = centro + Vector((-radio * 0.3, -radio * 0.35, radio * 0.45)), mano + Vector((0.0, -0.1 * s, -0.02 * s))
+            punta.location = b
+            punta.rotation_quaternion = hilo.rotation_quaternion = (b - a).to_track_quat("Z", "Y")
+            hilo.location, hilo.scale = (a + b) / 2, (1, 1, max(0.05, (b - a).length))
+            for o, que in ((punta, "location"), (punta, "rotation_quaternion"), (hilo, "location"), (hilo, "scale"),
+                           (hilo, "rotation_quaternion")):
+                o.keyframe_insert(que, frame=f)
+
+
 # ---------------------------------------------------------------- estadio, playera y superficie (antes de armar la escena)
 
 PISO = 1734                                  # fila del telón donde está el piso (z = 0)
@@ -402,7 +481,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
-    E = modulo
+    E = S.E = modulo
     color = lab3d.PLAYERAS.get(plan.get("camiseta"))
     if color:
         P.EQUIPOS[:] = [tuple(e) for e in P.EQUIPOS]
@@ -531,6 +610,10 @@ def vestir_actores(plan: dict, deporte: str) -> None:
         for p in P.PERSONAJES:
             if getattr(p, "actor", None):
                 p.actor.de_nadador()
+    elif not bpy.data.objects.get("mundo"):               # en las carreras el viento la lleva estirada hacia atrás
+        for p in P.PERSONAJES:
+            if getattr(p, "actor", None):
+                p.actor.colgar_cola(sorted({int(k.co.x) for c in E.curvas(p.actor.rig) for k in c.keyframe_points}))
     poner_numero(plan)
 
 
@@ -600,12 +683,33 @@ def _dorar(o) -> None:
     b.inputs["Metallic"].default_value = 0.35
 
 
+def iluminar() -> None:
+    """Luz de estudio del laboratorio. El telón ya solo brilla por sí mismo (el contraluz, que cuelga pegado a él, le
+    pintaba una cuña de luz con orilla dura en todas las escenas) y la luz de frente baja un tercio: con las tres casi
+    iguales, caras y ropa salían planas y lavadas."""
+    for m in bpy.data.materials:
+        if m.name.startswith(("tribuna", "gradas")) and m.node_tree:
+            b = m.node_tree.nodes["Principled BSDF"]
+            for enlace in list(b.inputs["Base Color"].links):
+                m.node_tree.links.remove(enlace)
+            b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+            b.inputs["Specular IOR Level"].default_value = 0.0
+            b.inputs["Emission Strength"].default_value = 1.25
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and abs(o.location.x) < 0.01 and abs(o.location.y + 8) < 0.01:
+            o.data.energy *= 0.7
+
+
 def reservar_etiqueta(plan: dict, r: dict) -> None:
     """Deja el hueco de la palabra debajo del número y le pide a la cámara que lo vea. En la jugada de siempre el número
     está pegado a los atletas: ahí sube lo que ocupa el renglón. La palabra se escribe en el montaje (ES y EN)."""
     ETIQUETA.clear()
+    iluminar()
+    if plan.get("arco") and plan.get("lugar") == "carretera":
+        S.arco_triunfo(-2.6, 8.4, 6.6, bpy.context.scene.frame_end)
     for p in P.PERSONAJES:                     # en la alberca el actor nadaba con pantalón y tenis
         p.traje_entero = P.ROPA == "natacion"
+        p.cara_actor = getattr(p, "cara_actor", "amable")
     n = _numero_abajo()
     if not n:
         return
@@ -711,7 +815,7 @@ def _marco(x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> list:
 
 def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E
-    E = modulo
+    E = S.E = modulo
     if plan.get("objeto") in lab3d.PARECIDOS:
         plan = {**plan, "objeto": lab3d.PARECIDOS[plan["objeto"]]}
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
@@ -724,8 +828,15 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         return _pregunta(plan, deporte, frames, fps)
     if lugar == "objeto":
         return _objeto(plan, deporte, frames, fps)
+    if lugar == "taller":
+        S.taller(obj)
+        return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
+    if lugar == "fabrica":
+        return _fabrica(plan, deporte, frames, fps)
     if lugar not in lab3d.CANCHAS:
         return None
+    if accion == "croquet" and lugar == "golf":
+        return _croquet(plan, frames, fps)
     if accion == "festejar":
         return _festejo(plan, frames, fps)
     if accion == "senalar":
@@ -744,16 +855,19 @@ def _bandera(plan, frames, fps):
             "puntos": _marco(-2.2, -0.9, 0.8, 4.0, -0.9) + _marco(-1.1, 2.15, 4.2, 6.9, 1.2)}
 
 
+ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15}      # en la columna que comparte cuadro con una persona
+
+
 def _pregunta(plan, deporte, frames, fps):
     p = P.Personaje("piensa", (-0.95, 0, 0), 2.4, **P.prota())
-    p.dedos_actor = {"r": "relajada", "l": "relajada"}
-    P.pensar(p, 1, frames, fps)
+    p.dedos_actor = {"r": "puno", "l": "relajada"}
+    pensar(p, 1, frames, fps)
     _dorar(E._texto_pop("?", (1.25, 0.8, 5.2), 4.2, E.YELLOW, int(0.3 * fps), fps, "pregunta"))
     nombre = plan.get("objeto")
     if nombre:
-        alto = 1.0 if nombre in lab3d.BALONES else 1.4
+        alto = ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.4)
         pedestal(1.2, -1.0, 0.9, 0.62)
-        o = objeto3d(nombre, (1.2, -1.0, 0.9 + alto / 2 + 0.02), alto)
+        o, _ = sobre(nombre, 1.2, -1.0, 0.9, alto)
         if o:
             E.aparecer(o, int(0.2 * fps), fps)
             girar(o, frames, plano=nombre in PLANOS)
@@ -766,14 +880,15 @@ def _objeto(plan, deporte, frames, fps):
     alto = 1.9 if nombre in lab3d.BALONES else 1.8 if nombre in PLANOS and nombre != "medalla" else 2.8
     base = 0.8
     pedestal(0.0, 0.0, base, 1.05)
-    centro = base + (alto * 0.3 - 0.03 if nombre == "silbato" else alto / 2) + 0.05   # el silbato es más bajo que ancho
-    o = objeto3d(nombre or "medalla", (0.0, 0.0, centro), alto)
+    if nombre in ("balon_americano", "guantes_boxeo"):
+        alto = 2.3 if nombre == "guantes_boxeo" else 2.4
+    o, centro = sobre(nombre or "medalla", 0.0, 0.0, base, alto)
     if o is None:
         return None
     E.aparecer(o, int(0.15 * fps), fps)
     girar(o, frames, 0.5, plano=nombre in PLANOS)
     enfocar((0.0, 0.0, centro))
-    tope = base + alto + 0.35
+    tope = base + alto * 2 * MEDIO.get(nombre, 0.5) + 0.35
     arriba = _cifra(plan, 0.0, tope, fps, maximo=3.4)
     return {**PLANO_MEDIO, "ancho": 1.9, "toma": 4, "puntos": _marco(-1.35, 1.35, 0.1, tope), "mira_z": (0.1 + arriba) / 2}
 
@@ -807,7 +922,7 @@ def _festejo(plan, frames, fps):
             "mira_z": (0.25 + max(arriba, 4.9)) / 2}
 
 
-def _senala(plan, deporte, frames, fps):
+def _senala(plan, deporte, frames, fps, en_mesa=False):
     """Señala lo que dice la voz: el objeto en su columna, la cifra, o los dos (la cifra arriba de todo). La cifra va
     arriba y la persona debajo, de la rodilla para arriba: al lado, cada uno ocupaba la mitad del ancho y salía chico."""
     nombre = plan.get("objeto")
@@ -815,9 +930,12 @@ def _senala(plan, deporte, frames, fps):
     p = P.Personaje("senala", (-1.3 if nombre else -0.7, 0.0, 0), 2.3, **P.prota())
     arriba = 4.4
     if nombre:
-        pedestal(1.4, -0.4, 1.0, 0.7)
-        alto = 1.0 if nombre in lab3d.BALONES else 1.5
-        o = objeto3d(nombre, (1.4, -0.4, 1.0 + alto / 2 + 0.02), alto)
+        if en_mesa:
+            S.mesa(1.5, -0.35, 1.0, 2.5, 1.3)
+        else:
+            pedestal(1.4, -0.4, 1.0, 0.7)
+        alto = ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.5)
+        o, _ = sobre(nombre, 1.4, -0.4, 1.0, alto)
         E.aparecer(o, int(0.2 * fps), fps)
         girar(o, frames, plano=nombre in PLANOS)
         objetivo = Vector((1.4, -0.4, 1.4 + alto / 2))
@@ -865,3 +983,102 @@ def _presenta(plan, deporte, frames, fps):
     arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.4)
     return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4,
             "puntos": _marco(-1.1, 1.1, 1.9 if con_cifra else 2.0, 4.9, -0.2)}
+
+
+def _fabrica(plan, deporte, frames, fps):
+    """La gente de la fábrica cosiendo (o puliendo) el producto en su mesa, y repisas llenas de piezas iguales. Dos
+    personas de cerca: con las tres del 2D cada una salía del tamaño de un dedo."""
+    nombre = plan.get("objeto") or "pelota_beisbol"
+    S.fabrica(lambda k, q, tam: _marcar_libre(sobre(nombre, q[0], q[1], q[2], tam)[0]))
+    n = max(1, min(2, int(plan.get("grupo") or 2)))
+    alto_mesa, y_mesa = 1.95, -0.95
+    S.mesa(0.0, y_mesa, alto_mesa, 4.4, 1.15)
+    alto = 0.86 if nombre == "balon_americano" else 0.7 if nombre in lab3d.BALONES else 0.8
+    for i in range(n):
+        x = 0.0 if n == 1 else (-0.98, 0.98)[i]
+        p = P.Personaje(f"obrero{i}", (x, 0.12, 0), 2.1, **(P.prota() if i == 0 else P.otro(1)))
+        o, z = sobre(nombre, x, y_mesa + 0.12, alto_mesa, alto)
+        o["en_mano"] = p.raiz.name.removesuffix("_raiz")
+        coser(p, 1, frames, fps, Vector((x, y_mesa + 0.12, z)), alto / 2, 0.62 * i, aguja=nombre in lab3d.BALONES and nombre != "disco")
+    enfocar((0.0, -0.4, 2.6))
+    arriba = _cifra(plan, 0.0, 4.4, fps, maximo=3.6)
+    return {**PLANO_MEDIO, "ancho": 1.8, "toma": 4, "puntos": _marco(-1.95, 1.95, 1.2, 4.1), "mira_z": (1.9 + max(arriba, 4.9)) / 2}
+
+
+def _marcar_libre(o):
+    for q in [o, *o.children_recursive]:           # adorno del fondo: nadie lo toca
+        q["sin_choque"] = 1
+    return o
+
+
+def _croquet(plan, frames, fps):
+    """El golpe prohibido: de frente al hoyo, un pie a cada lado de la línea y el putter como péndulo entre las piernas.
+    La pelota rueda hacia la cámara y cae en el hoyo; entonces levanta la cara."""
+    from mathutils import Matrix, Quaternion
+    p = P.Personaje("croquet", (0.0, 0.0, 0), 2.3, **P.prota())
+    p.dedos_actor, p.cara_actor = {"r": "puno", "l": "puno"}, "amable"
+    s, inc, abre = p.s, 27.0, 13.0
+    r_bola, y0, y_hoyo = 0.13, -0.5 * s, -2.75
+    blanco = E.material("lab_linea", (0.9, 0.9, 0.9), 0.8)
+    for k in range(9):                              # la línea del tiro, a rayas, entre los dos pies
+        y = 0.35 - k * 0.36
+        if y - 0.1 > y_hoyo + 0.25:
+            S.caja("linea_tiro", (0, y, 0.006), (0.05, 0.2, 0.008), blanco, 0)
+    for radio, alto, col in ((0.27, 0.004, (0.85, 0.85, 0.85)), (0.235, 0.008, (0.004, 0.006, 0.005))):
+        bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=0.004, location=(0, y_hoyo, alto), vertices=48)
+        S._pon(bpy.context.object, "hoyo", E.material("lab_hoyo", col, 0.9))
+    bola, _ = E.balon("golf", (0, y0, r_bola), r_bola, nombre="pelota_golf")
+    S.hoyuelos(bola, r_bola)
+    bola.rotation_mode = "XYZ"
+    raiz_z = (p.muslo_l + p.pierna_l) * math.cos(math.radians(abre)) * 0.985 + 0.07 * s
+    agarre = Vector((0.0, -0.3 * s, 0.02 * s))                       # el mango, en el torso
+    giro = Matrix.Rotation(math.radians(inc), 3, "X")
+    raiz = Vector((0, 0, raiz_z))
+    G = raiz + giro @ agarre
+    cabeza0 = Vector((0, y0 + r_bola + 0.05 * s, 0.045 * s))
+    largo = (G - cabeza0).length
+    palo = S.putter(largo, s)
+    golpe = max(int(1.1 * fps), int(frames * 0.42))
+    rueda = min(int(1.35 * fps), max(8, frames - golpe - 6))
+    ang0 = math.atan2(G.y - cabeza0.y, G.z - cabeza0.z)               # el putter en reposo, un poco inclinado
+    pr = pl = None
+    for f in range(1, frames + 1):
+        t = (f - golpe) / fps
+        if t < -0.95:
+            a = 3.0 * math.sin(2 * math.pi * 0.8 * (t + 0.95))          # mide el tiro
+        elif t < 0:                                                  # atrás despacio y adelante acelerando
+            a = 17 * _suave((t + 0.95) / 0.55) if t < -0.4 else 17 * math.cos(math.pi / 2 * (t + 0.4) / 0.4)
+        else:
+            a = -13 * math.sin(min(1.0, t / 0.3) * math.pi / 2) * (1 - 0.75 * _suave((t - 0.7) / 0.6))
+        # a > 0 echa la cabeza del palo hacia atrás (+y)
+        ang = ang0 - math.radians(a)
+        d = Vector((0, -math.sin(ang), -math.cos(ang)))
+        palo.location = G
+        palo.rotation_quaternion = Quaternion((1, 0, 0), -ang)
+        palo.keyframe_insert("location", frame=f)
+        palo.keyframe_insert("rotation_quaternion", frame=f)
+        manos = {}
+        for lado, sx, baja in (("l", 1, -0.03), ("r", -1, 0.09)):     # la izquierda arriba y la derecha abajo
+            punto = giro.transposed() @ (G + d * baja * s - raiz) + Vector((sx * 0.032 * s, 0.03 * s, 0.05 * s))
+            previo = pl if lado == "l" else pr
+            q, manos[lado] = P._brazo_hacia(s, sx, punto, previo, polo=(sx * 0.9, 0.15, -0.35))
+            if lado == "l":
+                pl = q
+            else:
+                pr = q
+        sigue = _suave(t / 0.8)                                      # la mirada va con la pelota y luego a la cámara
+        fin = _suave((t - rueda / fps - 0.1) / 0.4)
+        p.pose(f, pos=raiz, mira=0.0, inclina=inc, cabeza=8 * (1 - sigue) - 6 * sigue - 16 * fin,
+               eul_hombro_l=manos["l"][0], eul_codo_l=manos["l"][1], eul_hombro_r=manos["r"][0], eul_codo_r=manos["r"][1],
+               pierna_l=6, pierna_r=6, rodilla_l=12, rodilla_r=12, tobillo_l=6, tobillo_r=6, abrep_l=-abre, abrep_r=-abre)
+        k = max(0.0, min(1.0, (f - golpe) / rueda))
+        y = y0 + (y_hoyo - y0) * (1 - (1 - k) ** 1.7)                 # rueda frenándose y cae al llegar
+        cae = max(0.0, (f - golpe - rueda) / 4)
+        bola.location = (0, y, r_bola - min(1.0, cae) * 3 * r_bola)
+        bola.rotation_euler = ((y0 - y) / r_bola, 0, 0)
+        bola.keyframe_insert("location", frame=f)
+        bola.keyframe_insert("rotation_euler", frame=f)
+    enfocar((0, -0.8, 1.6))
+    arriba = _cifra(plan, 0.0, 4.6, fps, maximo=3.6)
+    return {**PLANO_MEDIO, "ancho": 1.6, "toma": 4, "puntos": _marco(-0.95, 0.95, 0.05, 4.1) + [(-0.4, y_hoyo - 0.3, 0), (0.4, y_hoyo - 0.3, 0)],
+            "mira_z": max(arriba, 4.2) / 2}
