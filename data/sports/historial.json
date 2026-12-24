@@ -484,5 +484,45 @@
     "segundos": 26.8,
     "miniatura_en": "2026-12-24T02:25:26Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "por-que-el-home-tiene-cinco-lados",
+    "title_es": "¿Por qué el home del béisbol tiene cinco lados? ⚾",
+    "deporte": "beisbol",
+    "tema": "orígenes",
+    "youtube_id": "ZCL7CwkJkYA",
+    "publicar_en": "2026-12-24T13:00:00Z",
+    "segundos": 26.9
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "como-nacio-el-balon-de-voleibol",
+    "title_es": "¿Con qué jugaban voleibol antes de que existiera su balón? 🏐",
+    "deporte": "voleibol",
+    "tema": "inventos",
+    "youtube_id": "M879dD4jX_s",
+    "publicar_en": "2026-12-24T15:00:00Z",
+    "segundos": 27.3
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "la-camiseta-de-lunares-del-tour",
+    "title_es": "¿Por qué el mejor escalador del Tour viste de lunares? 🚴",
+    "deporte": "ciclismo",
+    "tema": "tradiciones",
+    "youtube_id": "buxw9Emg9K0",
+    "publicar_en": "2026-12-24T17:00:00Z",
+    "segundos": 28.5
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "el-tenis-se-jugaba-con-la-mano",
+    "title_es": "¿Cómo se jugaba al tenis sin raqueta? 🎾",
+    "deporte": "tenis",
+    "tema": "orígenes",
+    "youtube_id": "nzFgopjZIXc",
+    "publicar_en": "2026-12-24T21:00:00Z",
+    "segundos": 22.8
   }
 ]
