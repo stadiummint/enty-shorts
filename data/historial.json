@@ -639,7 +639,8 @@
     "youtube_id": "cKtJRHUvidw",
     "description_es": "¿Tu peque se preocupa cuando algo desaparece de su vista? Enty cree que la luna se perdió, pero solo está escondida detrás de una nube. Un cuento tranquilo para dormir.",
     "publicar_en": "2026-12-24T13:00:00Z",
-    "segundos": 32.0
+    "segundos": 32.0,
+    "en_lista": true
   },
   {
     "date": "2026-12-24",
