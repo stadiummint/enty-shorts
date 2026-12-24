@@ -59,6 +59,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 17          # deja tres máquinas libres para el reloj y las copias a Facebook e Instagram
       matrix:
         parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
@@ -89,7 +90,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/enty-actores
-          key: enty-actores-rain-v1
+          key: enty-actores-rain-snow-v2
       - env:
           ENTY_BLENDER_PYTHON: ${{ inputs.actor != '' && steps.py313.outputs.python-path || steps.py311.outputs.python-path }}
           ENTY_BLENDER_PYTHON_PORTADA: ${{ steps.py313.outputs.python-path }}

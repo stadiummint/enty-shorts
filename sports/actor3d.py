@@ -15,28 +15,45 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 
 CREDITO = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"  # igual que config.CREDITO_3D
+# «playera», «pantalon»… son las terminaciones de los materiales que se tiñen; «malla» y «partes», cómo se llaman sus
+# mallas (`Actor.malla`).
 ACTORES = {
     "rain": {"url": "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend",
-             "coleccion": "CH-rain", "rig": "RIG-rain", "alto": 1.65},
+             "coleccion": "CH-rain", "rig": "RIG-rain", "alto": 1.65, "malla": "GEO-rain-",
+             "playera": ".top", "pantalon": ".jeans", "pelo": (".hair", ".eyebrows"), "piel": (".body", ".hands"),
+             "partes": {"pantalon": "jeans", "playera": "top", "tenis": "shoes"}},
+    # Snow solo actúa en el laboratorio 3D (sports/escena_lab3d.py): es el compañero o el rival
+    "snow": {"url": "https://studio.blender.org/download-source/files/ba/0f/ba0fe6d810333b1d73c1c359e4dc03cb-6.zip",
+             "zip": "Snow/snow_v4.2.blend", "coleccion": "CH-snow", "rig": "RIG-Snow", "alto": 1.86, "malla": "GEO-snow-",
+             "realce": 7.0, "playera": ".shirt", "pantalon": ".pants", "pelo": (".hair",), "piel": (".skin", ".skin_darker"),
+             "partes": {"pantalon": "pants", "playera": "shirt", "tenis": "shoes_base"}},
 }
+# nombre del hueso en el rig de Rain → cómo lo llaman los demás
+ALIAS = {"Upperarm": "UpperArm", "Hand": "Wrist", "Shin": "Knee", "Toe": "Toes", "Index": "Finger_Index", "Middle": "Finger_Middle",
+         "Ring": "Finger_Ring", "Pinky": "Finger_Pinky", "Thumb": "Finger_Thumb"}
 CACHE = Path(os.getenv("ENTY_ACTORES", str(Path.home() / ".cache" / "enty-actores")))
 
 
 def descargar(nombre: str = "rain") -> Path | None:
     """Ruta local del .blend del actor; lo baja si no está. None si no se puede (la escena usa el muñeco de siempre)."""
     a = ACTORES[nombre]
-    destino = CACHE / f"{nombre}.blend"
+    destino = CACHE / nombre / a["zip"] if a.get("zip") else CACHE / f"{nombre}.blend"
     if destino.exists() and destino.stat().st_size > 1_000_000:
         return destino
     try:
         CACHE.mkdir(parents=True, exist_ok=True)
-        tmp = destino.with_suffix(".tmp")
+        tmp = CACHE / f"{nombre}.tmp"
         # con curl: el servidor de Blender Studio rechaza al cliente de Python (403)
         import subprocess
         subprocess.run(["curl", "-sSfL", "--retry", "3", "--max-time", "600", "-o", str(tmp), a["url"]], check=True)
         if tmp.stat().st_size < 1_000_000:
             raise RuntimeError("archivo incompleto")
-        tmp.rename(destino)
+        if a.get("zip"):                 # el personaje viene con sus texturas
+            import zipfile
+            zipfile.ZipFile(tmp).extractall(CACHE / nombre)
+            tmp.unlink()
+        else:
+            tmp.rename(destino)
         return destino
     except Exception as exc:  # noqa: BLE001
         print(f"   (no se pudo bajar el actor {nombre}: {str(exc)[:120]})", flush=True)
@@ -52,6 +69,29 @@ def _base(nombre: str) -> str:
     return re.sub(r"(\.\d{3})+$", "", nombre.lower())
 
 
+class _Huesos:
+    """Los huesos del rig con los nombres de Rain, aunque el rig los llame distinto (FK-Wrist es FK-Hand)."""
+
+    def __init__(self, huesos):
+        self.h = huesos
+
+    def _n(self, nombre: str) -> str:
+        if nombre not in self.h:
+            for k, otro in ALIAS.items():
+                if k in nombre and nombre.replace(k, otro) in self.h:
+                    return nombre.replace(k, otro)
+        return nombre
+
+    def __getitem__(self, nombre):
+        return self.h[self._n(nombre)]
+
+    def get(self, nombre, defecto=None):
+        return self.h.get(self._n(nombre), defecto)
+
+    def __contains__(self, nombre):
+        return self._n(nombre) in self.h
+
+
 class Actor:
     def __init__(self, nombre: str = "rain", pos=(0, 0, 0), alto: float = 2.3, mira: float = 0.0):
         a = ACTORES[nombre]
@@ -60,23 +100,34 @@ class Actor:
             dst.collections = [a["coleccion"]]
         col = dst.collections[0]
         bpy.context.scene.collection.children.link(col)
-        self.realce = 1.3
+        self.nombre, self.datos = nombre, a
+        self.realce = a.get("realce", 1.3)       # la tela original es oscura: cuánto se aclara antes de teñirla
         self.rig = next(o for o in col.all_objects if o.name.startswith(a["rig"]))
         self.s = alto / a["alto"]
         self.rig.scale = (self.s,) * 3
         self.rig.location = pos
         self.rig.rotation_euler = (0, 0, mira)
-        self.pb = self.rig.pose.bones
+        self.pb = _Huesos(self.rig.pose.bones)
         self.mallas = [o for o in col.all_objects if o.type == "MESH"]
-        props = self.pb["Properties_IKFK"]
+        if nombre == "snow":                     # las piernas de la piel buscan los huesos por su nombre viejo: con pantalón no
+            for o in self.mallas:                 # se notaba, pero de short se quedaban tiesas mientras el short sí corría
+                for g in o.vertex_groups:
+                    g.name = re.sub(r"^DEF-(Knee|Thigh)([12])\.", r"DEF-\1_\2.", g.name)
+        props = self.pb.get("Properties_IKFK") or self.pb["Properties"]
         for k in list(props.keys()):
             if k.startswith("ik_") and isinstance(props[k], (int, float)):
-                props[k] = 0.0      # brazos, piernas y espalda en FK: se apuntan hueso por hueso
+                # brazos, piernas y espalda en FK: se apuntan hueso por hueso
+                props[k] = 0 if "parents" in k and nombre != "rain" else 0.0
         self._upd()
 
     def _upd(self):
         self.rig.update_tag()
         bpy.context.view_layer.update()
+
+    def malla(self, parte: str):
+        """La malla de esa parte del cuerpo o de la ropa ("body", "head", "pantalon", "playera", "tenis"…)."""
+        n = self.datos["malla"] + self.datos["partes"].get(parte, parte)
+        return next((o for o in self.mallas if o.name.startswith(n) and "nomask" not in o.name), None)
 
     def mundo(self, hueso: str, cola: bool = False) -> Vector:
         b = self.pb[hueso]
@@ -145,13 +196,37 @@ class Actor:
                     b.rotation_euler = Euler((math.radians(grados), 0, 0))
         self._upd()
 
+    # Snow no tiene hueso de mandíbula: su boca se abre con los labios. Metros (afuera, atrás, arriba) de cada comisura,
+    # cuánto baja el labio de abajo, cuánto sube el de arriba y la ceja.
+    BOCA_SNOW = {"sonrisa": ((0.024, 0.013, 0.015), 0.0, 0.0, 0.003), "feliz": ((0.024, 0.012, 0.016), 0.016, 0.0, 0.006),
+                 "risa": ((0.036, 0.022, 0.034), 0.020, -0.002, 0.010), "amable": ((0.030, 0.020, 0.020), 0.0, 0.0, 0.004),
+                 "asombro": ((-0.004, 0.0, 0.0), 0.024, 0.006, 0.010)}
+
+    def mover(self, hueso: str, x=0.0, y=0.0, z=0.0) -> None:
+        """Corre un control de la cara esos metros del actor en reposo (x a su izquierda, y hacia atrás, z arriba)."""
+        b = self.pb[hueso]
+        b.location = b.bone.matrix_local.to_3x3().inverted() @ Vector((x, y, z))
+
     def cara(self, gesto: str) -> None:
+        if self.nombre == "snow":
+            (x, y, z), abre, sube, ceja = self.BOCA_SNOW.get(gesto, ((0, 0, 0), 0, 0, 0))
+            for s, k in (("L", 1), ("R", -1)):
+                self.mover(f"ACT-Lips_Corner.{s}", k * x, y, z)
+                self.mover(f"MSTR-Eyebrow.{s}", 0, 0, ceja)
+            self.mover("MSTR-Lip_Bottom", 0, 0, -abre)
+            self.mover("MSTR-Lip_Top", 0, 0, sube)
+            self.entrecierra = 0.008 if gesto == "risa" else 0.0       # al reír sube el párpado de abajo: si no, parece susto
+            for s in ("L", "R"):
+                self.mover(f"MSTR-Eyelid_Lower.{s}", 0, 0, self.entrecierra)
+            self._upd()
+            return
         r = math.radians
         jaw, comisura, ceja = {"sonrisa": (3, 0.009, 0.003), "feliz": (10, 0.010, 0.006),
                                "risa": (9, 0.014, 0.007), "amable": (0, 0.016, 0.004),
                                "asombro": (14, 0.002, 0.009)}.get(gesto, (0, 0, 0))
-        self.pb["MSTR-Jaw"].rotation_mode = "XYZ"
-        self.pb["MSTR-Jaw"].rotation_euler = Euler((r(jaw), 0, 0))
+        if "MSTR-Jaw" in self.pb:
+            self.pb["MSTR-Jaw"].rotation_mode = "XYZ"
+            self.pb["MSTR-Jaw"].rotation_euler = Euler((r(jaw), 0, 0))
         for s in ("L", "R"):
             # las sonrisas del laboratorio también ensanchan la boca (solo subir la comisura la fruncía) y la sacan un
             # poco: sin eso las comisuras se metían en la cara y los dientes salían por fuera de los labios
@@ -224,6 +299,17 @@ class Actor:
         for h in ("FK-Foot.L", "FK-Foot.R", "FK-Toe.L", "FK-Toe.R"):    # el archivo trae el pie izquierdo a medio paso:
             if h in self.pb:                                            # se veía la suela en todas las escenas
                 self.girar(h)
+        for L in ("L", "R"):                                            # y la punta del pie de lado: los dos ven al frente
+            punta = self.pb[f"FK-Toe.{L}"]
+            d = punta.tail - punta.head
+            if math.hypot(d.x, d.y) > 1e-4:
+                pie = self.pb[f"FK-Foot.{L}"]
+                giro = math.atan2(d.x, -d.y) - math.radians(6 if L == "L" else -6)
+                m = pie.matrix.copy()
+                nueva = Matrix.Rotation(-giro, 4, "Z") @ m
+                nueva.translation = m.translation
+                pie.matrix = nueva
+                self._upd()
         abajo, arriba = Vector((0, 0, -10)), Vector((0, 0, 10))
         for h in ("FK-Spine", "FK-RibCage", "FK-Chest", "FK-Neck", "FK-Head"):
             if h in self.pb:
@@ -240,6 +326,10 @@ class Actor:
         El muñeco sigue en la escena (las físicas y el control de calidad lo usan) pero ya no se ve."""
         sc = bpy.context.scene
         sc.frame_set(1)
+        # el rig de Rain trae controladores que regresan sus huesos a ángulos de Euler cuando se vuelven a evaluar: el brazo
+        # dejaba de leer las claves (en cuaterniones) y se quedaba en la pose de otro cuadro
+        for d in [d for d in self.rig.animation_data.drivers if d.data_path.endswith("rotation_mode")] if self.rig.animation_data else []:
+            self.rig.animation_data.drivers.remove(d)
         reposo = self._reposo_muneco()
         # hacia dónde mira la cara, en las coordenadas del hueso de la cabeza (en reposo ve hacia -y)
         reposo_frente = (self.pb["FK-Head"].matrix.to_3x3().normalized().inverted() @ Vector((0, -1, 0))).normalized()
@@ -294,7 +384,8 @@ class Actor:
             if mira is not None:
                 cab = self.pb["FK-Head"]
                 frente = cab.matrix.to_3x3().normalized() @ reposo_frente
-                mira.matrix = Matrix.Translation(cab.head + frente * 1.2)
+                # a la altura de los ojos: a la del cuello veían hacia abajo y al reír solo se les veía lo blanco
+                mira.matrix = Matrix.Translation(cab.head + (cab.tail - cab.head).normalized() * 0.075 + frente * 1.2)
                 mira.keyframe_insert("location", frame=f)
         # las mallas se quedan fuera de la vista (no del render): avanzar cuadros no las evalúa de balde
         print(f"   doblaje de {len(lista)} cuadros: {time.time() - t0:.0f} s", flush=True)
@@ -306,18 +397,21 @@ class Actor:
     def variar(self, n: int) -> None:
         """Otra persona con el mismo actor: cambia color de pelo y tono de piel (así el rival no es un clon)."""
         pelo, piel = self.VARIANTES[n % len(self.VARIANTES)]
-        if n % len(self.VARIANTES) == 0:
-            return
+        if n % len(self.VARIANTES):
+            self.tenir(pelo, (0.5, 1.0, piel))
+
+    def tenir(self, pelo, piel) -> None:
+        """Pelo y piel de otro color: (matiz, saturación, brillo) sobre el color del actor."""
         for o in self.mallas:
             for slot in o.material_slots:
                 m = slot.material
                 if not m or not m.node_tree:
                     continue
                 n_ = _base(m.name)
-                if n_.endswith((".hair", ".eyebrows")):
+                if n_.endswith(self.datos["pelo"]):
                     hsv = pelo
-                elif n_.endswith((".body", ".hands")):
-                    hsv = (0.5, 1.0, piel)
+                elif n_.endswith(self.datos["piel"]):
+                    hsv = piel
                 else:
                     continue
                 if m.users > 1 or not m.get("enty_copia"):
@@ -384,7 +478,7 @@ class Actor:
                 if not m or not m.node_tree:
                     continue
                 n = _base(m.name)
-                color = playera if n.endswith(".top") else pantalon if n.endswith(".jeans") else None
+                color = playera if n.endswith(self.datos["playera"]) else pantalon if n.endswith(self.datos["pantalon"]) else None
                 if color is None:
                     continue
                 if m.users > 1:

@@ -65,7 +65,47 @@ PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05
 SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
-CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad"}
+CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria"}
+
+
+# ---------------------------------------------------------------- el tiro de fútbol, en segundos
+
+def momentos(plan: dict, dur: float) -> dict:
+    """Cuándo empieza cada toma del tiro (sports/futbol_lab3d.py) y cuándo pega el balón: lo leen Blender y los efectos de
+    sonido, así la patada y la red suenan en su cuadro. La primera escena del video abre con el balón en las manos."""
+    gol = bool(plan.get("porteria") or plan.get("desde") == "esquina") and not (plan.get("cifra") or {}).get("valor")
+    m, antes = {}, 0.0
+    if gol and plan.get("idx", 0) == 0 and dur >= 4.9:
+        antes = m["saque"] = 1.3
+    elif gol and dur >= 3.2:
+        antes = max(0.0, min(1.6, 0.6 * dur - 2.45))       # el gol cae cuando la voz va contándolo
+        antes = antes if antes >= 0.5 else 0.0
+    m["contacto"] = antes + 1.0
+    if gol and dur >= m["contacto"] + 0.45 + 1.0 + 0.6:
+        m["gol"] = m["contacto"] + 0.45
+        m["linea"] = m["gol"] + 1.0
+        m["red"] = m["linea"] + 0.23
+        if dur >= m["red"] + 0.85 + 1.0:
+            m["festejo"] = m["red"] + 0.85
+    return {k: round(v, 3) for k, v in m.items()}
+
+
+def es_tiro(plan: dict, deporte: str) -> bool:
+    return deporte == "futbol" and plan.get("lugar") == "estadio" and plan.get("accion") == "patear"
+
+
+def eventos(plan: dict, deporte: str, dur: float) -> list | None:
+    """Los efectos de sonido de las escenas que el laboratorio cuenta a su manera (None = los de siempre)."""
+    if es_tiro(plan, deporte):
+        m = momentos(plan, dur)
+        ev = [("patada", m["contacto"], 0.3)]
+        if "red" in m:
+            ev += [("red", m["red"], 0.3)] if plan.get("porteria") != "sin_red" else []
+            ev += [("publico", m["red"] + 0.05, 0.25)]
+        return ev
+    if plan.get("lugar") in CANCHAS and plan.get("accion") in ACCIONES:
+        return [("pop", 0.48, 0.3)] if (plan.get("cifra") or {}).get("valor") else [("publico", 0.25, 0.22)] if plan["accion"] == "festejar" else []
+    return None
 
 
 def visual_de_jugada(v: dict) -> dict:
@@ -122,7 +162,9 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
                            "en": ilustrado._etq(c["etiqueta"], "en", c.get("etiqueta_en")).upper()}
     elif plan.get("lugar") == "comparacion" and plan.get("unidad"):
         plan["palabra"] = {i: ilustrado._etq(plan["unidad"], i, plan.get("unidad_en")).upper() for i in ("es", "en")}
-    plan["slug"] = slug
+    plan["slug"], plan["idx"] = slug, idx
+    if re.search(r"\besquina\b|c[óo]rner", sc.get("narration_es", "").lower()) and plan.get("accion") == "patear":
+        plan["desde"] = "esquina"          # la voz dice de dónde se cobra: la escena lo muestra
     return plan
 
 
@@ -244,6 +286,9 @@ def muestra(rutas: list[Path], escala: int, muestras: int, momento: float) -> Pa
         if r.returncode or not png.exists():
             print(f"✗ {t['nombre']}: {(r.stderr or r.stdout)[-300:]}")
             continue
+        for linea in r.stdout.splitlines():                    # lo que se mide con la malla del actor (MANO_TRASPASA)
+            if "✗" in linea:
+                print(f"✗ {t['nombre']}: {linea.strip()}")
         print(f"✓ {t['nombre']}  {t['visual']['dibujo'].get('lugar')} / {t['visual']['dibujo'].get('accion')}")
         im, etq = Image.open(png).convert("RGB"), leer_etiqueta(Path(t["salida"]))
         if etq:

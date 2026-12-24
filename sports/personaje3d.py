@@ -459,7 +459,7 @@ def festejar(p: Personaje, f0: int, f1: int, fps: int, mira: float, animo: float
         if animo >= 0.9 and rnd.random() < 0.6:
             t += 0.12 + 0.2 * rnd.random()
             brinco(alt * 0.7)
-    elif estilo == "puno":
+    elif estilo in ("puno", "punos"):
         brinco(alt * 0.6)
     elif estilo == "trofeo":                       # levanta la copa con el brazo estirado al lado de la cabeza
         claves.extend([(0.0, dict(brazo_r=150, abre_r=24, codo_r=30, brazo_l=30, abre_l=-6, codo_l=90, cabeza=-8)),
@@ -483,6 +483,10 @@ def festejar(p: Personaje, f0: int, f1: int, fps: int, mira: float, animo: float
             arriba_ = k % 2 == 0
             a = dict(brazo_r=165 if arriba_ else 110, abre_r=18, codo_r=10 if arriba_ else 95, brazo_l=35, abre_l=-12,
                      codo_l=110, inclina=-4 if arriba_ else 6, cabeza=-12 if arriba_ else 0, ladea=-5)
+        elif estilo == "punos":                    # los dos puños a los lados del pecho: no tapa ninguna cara (laboratorio)
+            arriba_ = k % 2 == 0
+            a = dict(brazo_l=52 if arriba_ else 24, brazo_r=52 if arriba_ else 24, abre_l=-24, abre_r=-24, codo_l=104 if arriba_ else 112,
+                     codo_r=104 if arriba_ else 112, inclina=-3 if arriba_ else 7, cabeza=-8 if arriba_ else 2, ladea=3 * (1 if k % 4 < 2 else -1))
         else:                                      # aplauso a la altura del pecho
             junta = k % 2 == 0
             a = dict(brazo_l=75, brazo_r=75, abre_l=-28 if junta else -8, abre_r=-28 if junta else -8,

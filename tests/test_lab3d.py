@@ -2,6 +2,7 @@
 
   python -m unittest tests.test_lab3d -v
 """
+import ast
 import os
 import re
 import unittest
@@ -107,6 +108,57 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.deporte_de({"lugar": "estadio"}, "americano"), "americano")
         self.assertEqual(lab3d.deporte_de({"lugar": "gimnasio"}, "voleibol"), "voleibol")
         self.assertEqual(lab3d.deporte_de({"lugar": "pregunta"}, "tenis"), "tenis")
+
+    def test_personajes_distintos_en_la_misma_escena(self):
+        """SM (24 dic): «tres personajes iguales en la misma escena, eso no es coherente»."""
+        reparto, orden = _constantes("reparto_lab3d.py", "REPARTO", "ORDEN")
+        self.assertEqual(len(set(orden)), len(orden))
+        self.assertGreaterEqual(len(orden), 4)
+        self.assertEqual(set(orden), set(reparto))
+        aspectos = [repr(reparto[q]) for q in orden]
+        self.assertEqual(len(set(aspectos)), len(aspectos))
+
+    def test_porteria_y_balon_de_tamano_real(self):
+        """SM (24 dic): «la portería es más chica que el personaje». Una persona de 1.75 m mide 4.2 unidades."""
+        metro, r = _constantes("futbol_lab3d.py", "METRO", "R_BALON")
+        self.assertGreater(2.44 * metro, 1.3 * 4.2)
+        self.assertRegex((ROOT / "sports" / "futbol_lab3d.py").read_text(encoding="utf-8"), r"7\.32 \* METRO, 2\.44 \* METRO")
+        self.assertLess(r, 0.085 * 4.2)
+
+    def test_el_tiro_cuenta_lo_que_dice_la_voz(self):
+        plan = {"lugar": "estadio", "accion": "patear", "porteria": True, "idx": 0}
+        m = lab3d.momentos(plan, 6.0)
+        self.assertEqual(sorted(m, key=m.get), ["saque", "contacto", "gol", "linea", "red", "festejo"])
+        ev = lab3d.eventos(plan, "futbol", 6.0)
+        self.assertEqual([e[0] for e in ev], ["patada", "red", "publico"])
+        self.assertEqual((ev[0][1], ev[1][1]), (m["contacto"], m["red"]))        # el sonido cae en su cuadro
+        for dur in (1.5, 2.5, 3.2, 4.0, 5.0, 8.0):
+            for idx in (0, 2):
+                self.assertTrue(all(t <= dur for t in lab3d.momentos({**plan, "idx": idx}, dur).values()), dur)
+        self.assertNotIn("gol", lab3d.momentos({**plan, "cifra": {"valor": "3"}}, 6.0))      # con cifra manda el número
+        self.assertEqual([e[0] for e in lab3d.eventos({**plan, "porteria": "sin_red"}, "futbol", 6.0)], ["patada", "publico"])
+        self.assertIsNone(lab3d.eventos({"lugar": "hielo", "accion": "patinar"}, "hockey", 5.0))
+
+    def test_si_la_voz_dice_esquina_se_cobra_de_esquina(self):
+        d = {"lugar": "estadio", "accion": "patear", "porteria": True}
+        self.assertEqual(lab3d.plan_3d({"dibujo": d, "narration_es": "Pateó un tiro de esquina."}, 0, "futbol")["desde"], "esquina")
+        self.assertNotEqual(lab3d.plan_3d({"dibujo": d, "narration_es": "Pateó un penal."}, 0, "futbol").get("desde"), "esquina")
+        self.assertEqual(lab3d.faltantes(d, "futbol"), [])
+
+    def test_el_credito_nombra_a_todos_los_actores(self):
+        """CC-BY 4.0: cada actor que sale en un video va en el crédito de la descripción."""
+        src = (ROOT / "sports" / "config.py").read_text(encoding="utf-8")
+        siempre, lab = src.split('CREDITO_3D = "')[1:]
+        self.assertIn("Rain", siempre.split('"')[0])
+        for actor in {d["actor"] for d in _constantes("reparto_lab3d.py", "REPARTO")[0].values()}:
+            self.assertIn(actor.capitalize(), lab.split('"')[0])
+
+
+def _constantes(archivo: str, *nombres: str) -> list:
+    """Constantes de un módulo que importa Blender, sin importarlo (las pruebas corren sin bpy)."""
+    arbol = ast.parse((ROOT / "sports" / archivo).read_text(encoding="utf-8"))
+    d = {n.targets[0].id: n.value for n in arbol.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
+    return [ast.literal_eval(d[n]) for n in nombres]
 
 
 if __name__ == "__main__":
