@@ -3,7 +3,7 @@
   "canal_youtube": {
     "subscriberCount": "35",
     "viewCount": "36816",
-    "videoCount": "47"
+    "videoCount": "48"
   },
   "cuentas": {
     "facebook_error": "[] Meta respondió 400: {\"message\": \"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission("
@@ -4417,7 +4417,7 @@
       "publicar_en": "2026-12-18T21:00:00Z",
       "segundos": 34.8,
       "youtube": {
-        "vistas": 1256,
+        "vistas": 1258,
         "likes": 13,
         "comentarios": 0,
         "estado": "public",
@@ -4797,7 +4797,7 @@
       "publicar_en": "2026-12-21T21:00:00Z",
       "segundos": 34.8,
       "youtube": {
-        "vistas": 1041,
+        "vistas": 1042,
         "likes": 8,
         "comentarios": 0,
         "estado": "public",
@@ -4877,8 +4877,8 @@
       "publicar_en": "2026-12-22T13:00:00Z",
       "segundos": 25.4,
       "youtube": {
-        "vistas": 885,
-        "likes": 7,
+        "vistas": 1084,
+        "likes": 8,
         "comentarios": 0,
         "estado": "public",
         "programado": null
@@ -4907,7 +4907,7 @@
       "publicar_en": "2026-12-22T17:00:00Z",
       "segundos": 28.8,
       "youtube": {
-        "vistas": 751,
+        "vistas": 753,
         "likes": 5,
         "comentarios": 0,
         "estado": "public",
@@ -4937,7 +4937,7 @@
       "publicar_en": "2026-12-22T23:00:00Z",
       "segundos": 28.4,
       "youtube": {
-        "vistas": 787,
+        "vistas": 789,
         "likes": 12,
         "comentarios": 0,
         "estado": "public",
@@ -4952,7 +4952,7 @@
       "publicar_en": "2026-12-23T01:00:00Z",
       "segundos": 26.4,
       "youtube": {
-        "vistas": 987,
+        "vistas": 988,
         "likes": 6,
         "comentarios": 0,
         "estado": "public",
@@ -4982,7 +4982,7 @@
       "publicar_en": "2026-12-23T13:00:00Z",
       "segundos": 27.7,
       "youtube": {
-        "vistas": 838,
+        "vistas": 843,
         "likes": 8,
         "comentarios": 0,
         "estado": "public",
@@ -5027,8 +5027,8 @@
       "publicar_en": "2026-12-23T21:00:00Z",
       "segundos": 33.9,
       "youtube": {
-        "vistas": 45,
-        "likes": 2,
+        "vistas": 95,
+        "likes": 3,
         "comentarios": 0,
         "estado": "public",
         "programado": null
@@ -5042,8 +5042,8 @@
       "publicar_en": "2026-12-23T23:00:00Z",
       "segundos": 27.8,
       "youtube": {
-        "vistas": 251,
-        "likes": 2,
+        "vistas": 282,
+        "likes": 1,
         "comentarios": 0,
         "estado": "public",
         "programado": null
@@ -5057,8 +5057,8 @@
       "publicar_en": "2026-12-24T01:00:00Z",
       "segundos": 29.7,
       "youtube": {
-        "vistas": 0,
-        "likes": 0,
+        "vistas": 101,
+        "likes": 1,
         "comentarios": 0,
         "estado": "public",
         "programado": null
@@ -5075,8 +5075,8 @@
         "vistas": 0,
         "likes": 0,
         "comentarios": 0,
-        "estado": "private",
-        "programado": "2026-12-24T03:00:00Z"
+        "estado": "public",
+        "programado": null
       }
     },
     {
