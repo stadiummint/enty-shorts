@@ -217,6 +217,21 @@ def revisar_permisos(yt, nombre: str, rep: Reporte) -> None:
         rep.ok.append(f"La llave de {nombre} tiene los permisos para subir, programar y leer Analytics.")
 
 
+def forma_cliente(cid: str, sec: str) -> str:
+    """Cómo se ve lo guardado, sin mostrar ningún valor: largo, espacios y si tiene la forma de un id de cliente."""
+    partes = [f"Lo guardado como id tiene {len(cid)} caracteres"]
+    if cid != cid.strip() or any(c.isspace() for c in cid):
+        partes.append("y tiene espacios o saltos de línea")
+    partes.append("y sí termina en .apps.googleusercontent.com" if cid.strip().endswith(".apps.googleusercontent.com")
+                  else "y NO termina en .apps.googleusercontent.com (no es un id de cliente)")
+    if cid.strip().startswith("GOCSPX-"):
+        partes.append("; parece el secreto, no el id")
+    partes.append(f"; el secreto tiene {len(sec)} caracteres"
+                  + (" y empieza como un secreto de Google." if sec.strip().startswith("GOCSPX-") else
+                     " y NO empieza con GOCSPX-."))
+    return " ".join(partes)
+
+
 def revisar_google(canal: str, rep: Reporte) -> object | None:
     nombre = "Enty Sports" if canal == "sports" else "Enty Stories"
     secreto = "SPORTS_GOOGLE_REFRESH_TOKEN" if canal == "sports" else "GOOGLE_REFRESH_TOKEN"
@@ -247,7 +262,8 @@ def revisar_google(canal: str, rep: Reporte) -> object | None:
             rep.alertas.append(
                 f"Google no reconoce el cliente de {nombre} (`invalid_client`): el secreto `{pref}GOOGLE_CLIENT_ID` "
                 f"no es el id de un cliente que exista (o `{pref}GOOGLE_CLIENT_SECRET` no es el suyo). Hay que "
-                "copiar de nuevo los dos valores del cliente con el que se sacó el token, sin espacios ni comillas.")
+                "copiar de nuevo los dos valores del cliente con el que se sacó el token, sin espacios ni comillas. "
+                + forma_cliente(os.getenv(f"{pref}GOOGLE_CLIENT_ID") or "", os.getenv(f"{pref}GOOGLE_CLIENT_SECRET") or ""))
         elif "invalid_grant" in txt or "RefreshError" in type(exc).__name__:
             rep.alertas.append(
                 f"La conexión de {nombre} con YouTube caducó o fue revocada (`invalid_grant`). Hay que volver a "
