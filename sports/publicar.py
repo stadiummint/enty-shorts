@@ -8,13 +8,13 @@ from . import config
 
 
 def _env(name: str) -> str:
-    return os.getenv(f"SPORTS_{name}") or os.environ[name]
+    return (os.getenv(f"SPORTS_{name}") or os.environ[name]).strip()  # sin espacios ni saltos pegados
 
 
 def _creds():
     from google.oauth2.credentials import Credentials
 
-    return Credentials(token=None, refresh_token=os.environ["SPORTS_GOOGLE_REFRESH_TOKEN"],
+    return Credentials(token=None, refresh_token=os.environ["SPORTS_GOOGLE_REFRESH_TOKEN"].strip(),
                        client_id=_env("GOOGLE_CLIENT_ID"), client_secret=_env("GOOGLE_CLIENT_SECRET"),
                        token_uri="https://oauth2.googleapis.com/token")
 
