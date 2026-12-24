@@ -300,6 +300,7 @@ def diagnostico() -> None:
 # lo de las últimas 36 h sale normal y lo atrasado sale de uno en uno, cada 4 h, el más viejo primero.
 AL_DIA_HORAS = 36
 ATRASADO_CADA_HORAS = 4
+LIMITE_MIN = 20  # GitHub corta la corrida a los 30 min: pasado esto no se empieza otra subida y sigue en la próxima
 ATRASADOS_DESDE = os.getenv("ENTY_ATRASADOS_DESDE") or "2026-12-17T00:00:00Z"  # lo anterior a esto ya no se sube
 
 
@@ -364,6 +365,10 @@ def largos(slug: str | None = None) -> None:
         path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _sin_tiempo(inicio: float) -> bool:
+    return time.monotonic() - inicio > LIMITE_MIN * 60
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.redes")
     ap.add_argument("--slug", help="publicar este video aunque no esté público en YouTube")
@@ -377,6 +382,7 @@ def main() -> None:
     if args.diagnostico:
         return diagnostico()
 
+    inicio = time.monotonic()
     if not args.slug:
         motivo = bloqueo()
         if motivo:  # una línea y fuera: sin esto cada corrida fallaba video por video (64 corridas rojas al día)
@@ -406,7 +412,10 @@ def main() -> None:
         token_report()
 
     failed = 0
-    for e in todo:
+    for i, e in enumerate(todo):
+        if _sin_tiempo(inicio):
+            print(f"Ya pasaron {LIMITE_MIN} min: {len(todo) - i} video(s) quedan para la siguiente corrida.")
+            break
         try:
             video = download_video(e["slug"], config.OUT / "redes")
         except (FileNotFoundError, subprocess.CalledProcessError):
@@ -415,7 +424,7 @@ def main() -> None:
             continue
         text = caption(e)
         for net, key in (("Facebook", "facebook_id"), ("Instagram", "instagram_id")):
-            if e.get(key):
+            if e.get(key) or _sin_tiempo(inicio):
                 continue
             try:
                 if key == "facebook_id":
@@ -428,7 +437,8 @@ def main() -> None:
             except Exception as exc:  # seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
                 failed += 1
-        config.HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+            # tras cada red, no al final del video: si la corrida se corta en Instagram, lo de Facebook ya quedó anotado
+            config.HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     if failed:
         sys.exit(1)
 
