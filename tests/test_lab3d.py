@@ -56,6 +56,20 @@ class Laboratorio(unittest.TestCase):
             self.assertEqual(lab3d.faltantes(plan, dep), [])
         self.assertIn("acción croquet", lab3d.faltantes({"lugar": "estadio", "accion": "croquet"}, "futbol"))
 
+    def test_ropa_pelo_y_objetos_del_23_de_diciembre(self):
+        """Goggles, home, canasta, camisetas, niebla, pelo corto y la comparación de dos números ya tienen 3D."""
+        barras = {"lugar": "comparacion", "unidad": "PIES", "items": [{"etiqueta": "1950", "valor": "6"}, {"etiqueta": "1951", "valor": "12"}]}
+        for plan, dep in (({"lugar": "alberca", "accion": "senalar", "objeto": "goggles"}, "natacion"),
+                          ({"lugar": "objeto", "objeto": "home"}, "beisbol"), ({"lugar": "objeto", "objeto": "canasta"}, "basquet"),
+                          ({"lugar": "objeto", "objeto": "camiseta_lunares"}, "ciclismo"),
+                          ({"lugar": "estadio", "accion": "senalar", "niebla": True}, "futbol"),
+                          ({"lugar": "pista", "accion": "correr", "pelo": "corto"}, "atletismo"), (barras, "basquet")):
+            self.assertEqual(lab3d.faltantes(plan, dep), [])
+        self.assertIn("pelo chongo", lab3d.faltantes({"lugar": "pista", "pelo": "chongo"}, "atletismo"))
+        hoy = {**barras, "items": [{"etiqueta": "1950", "valor": "6"}, {"etiqueta": "HOY", "valor": "12"}]}
+        self.assertIn("palabra en la barra (HOY)", lab3d.faltantes(hoy, "basquet"))      # saldría en español en el video en inglés
+        self.assertEqual(lab3d.plan_3d({"dibujo": barras}, 0, "basquet")["palabra"], {"es": "PIES", "en": "FEET"})
+
     def test_playeras_y_superficies_son_las_del_2d(self):
         """Los colores que acepta el `dibujo` son los del 2D: si allá se agrega uno, el laboratorio también lo necesita."""
         from sports import ilustrado

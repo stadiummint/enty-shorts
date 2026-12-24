@@ -318,6 +318,208 @@ def guantes_boxeo(pos, alto: float):
     return o
 
 
+def _placa(nombre: str, contorno: list, grueso: float, mat, bisel: float, y: float = 0.0):
+    """Una placa con la forma de `contorno` (puntos x, z), de frente a la cámara y con las orillas redondeadas."""
+    c = bpy.data.curves.new(nombre, "CURVE")
+    c.dimensions, c.fill_mode, c.extrude, c.bevel_depth, c.bevel_resolution = "2D", "BOTH", grueso / 2 - bisel, bisel, 4
+    sp = c.splines.new("POLY")
+    sp.points.add(len(contorno) - 1)
+    for q, (a, b) in zip(sp.points, contorno):
+        q.co = (a, b, 0, 1)
+    sp.use_cyclic_u = True
+    o = bpy.data.objects.new(nombre, c)
+    bpy.context.collection.objects.link(o)
+    o.rotation_euler, o.location = (math.radians(90), 0, 0), (0, y, 0)
+    c.materials.append(mat)
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.select_set(False)
+    return o
+
+
+def _juntar(partes: list, nombre: str, pos, suave: bool = True):
+    bpy.ops.object.select_all(action="DESELECT")
+    for q in partes:
+        q.select_set(True)
+        bpy.context.view_layer.objects.active = q
+        bpy.ops.object.convert(target="MESH")            # aplica biseles y demás antes de unir
+    bpy.context.view_layer.objects.active = partes[0]
+    bpy.ops.object.join()
+    o = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.select_set(False)
+    o.name, o.location = nombre, pos
+    if suave:
+        for p in o.data.polygons:
+            p.use_smooth = True
+    return o
+
+
+def home(pos, alto: float):
+    """El home del béisbol parado de frente: goma blanca de cinco lados, con la punta abajo y su orilla negra."""
+    h = alto / 2
+    forma = [(-0.92, 1.0), (0.92, 1.0), (0.92, 0.0), (0.0, -1.0), (-0.92, 0.0)]
+    negro = _placa("home_n", [(x * h, z * h) for x, z in forma], 0.26 * h, E.material("lab_home_n", (0.012, 0.012, 0.015), 0.6), 0.05 * h)
+    blanco = _placa("home_b", [(x * h * 0.86, z * h * 0.86 + 0.012 * h) for x, z in forma], 0.12 * h,
+                    E.material("lab_home_b", (0.86, 0.86, 0.83), 0.5), 0.035 * h, y=-0.13 * h)
+    return _juntar([negro, blanco], "home", pos, suave=False)
+
+
+def canasta_chica(pos, alto: float):
+    """Una canasta completa en chico: poste, tablero con su cuadro, aro naranja y la red tejida, abierta por abajo."""
+    h = alto
+    blanco, naranja = E.material("lab_tablero_b", (0.88, 0.9, 0.93), 0.25), E.material("lab_aro", (0.9, 0.16, 0.01), 0.35)
+    oscuro, hilo = E.material("lab_poste", (0.02, 0.05, 0.12), 0.4), E.material("lab_red", (0.92, 0.92, 0.9), 0.8)
+    z_t, z_aro, r = 0.2 * h, 0.06 * h, 0.2 * h
+    y_t = 0.2 * h
+    partes = [caja("tab", (0, y_t, z_t), (0.86 * h, 0.05 * h, 0.58 * h), blanco, 0.015 * h)]
+    for x, z, a, b in ((0, 0.47, 0.88, 0.03), (0, -0.09, 0.88, 0.03), (0.43, 0.19, 0.03, 0.58), (-0.43, 0.19, 0.03, 0.58),
+                       (0, 0.31, 0.32, 0.025), (0, 0.1, 0.32, 0.025), (0.15, 0.205, 0.025, 0.22), (-0.15, 0.205, 0.025, 0.22)):
+        partes.append(caja("tab_l", (x * h, y_t - 0.027 * h, z * h), (a * h, 0.02 * h, b * h), naranja, 0.004 * h))
+    y_aro = y_t - 0.06 * h - r
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.016 * h, location=(0, y_aro, z_aro), major_segments=64)
+    partes.append(_pon(bpy.context.object, "aro", naranja))
+    partes.append(caja("aro_b", (0, y_t - 0.045 * h, z_aro), (0.14 * h, 0.07 * h, 0.05 * h), naranja, 0.008 * h))
+    partes.append(tubo("poste", (0, y_t + 0.06 * h, -0.47 * h), (0, y_t + 0.06 * h, 0.2 * h), 0.032 * h, oscuro))
+    partes.append(caja("base", (0, 0.08 * h, -0.475 * h), (0.5 * h, 0.46 * h, 0.05 * h), oscuro, 0.02 * h))
+    n, filas, largo = 12, 5, 0.34 * h                     # la red: rombos que se angostan y no se cierran abajo
+
+    def nudo(k, j):
+        q = j / filas
+        a = 2 * math.pi * (k + 0.5 * (j % 2)) / n
+        rr = r * (1 - 0.42 * math.sin(q * math.pi * 0.5) + 0.05 * q * q)
+        return Vector((rr * math.cos(a), y_aro + rr * math.sin(a), z_aro - largo * q))
+    for j in range(filas):
+        for k in range(n):
+            for d in ((0, 1) if j % 2 else (-1, 0)):
+                partes.append(tubo("hilo_red", nudo(k, j), nudo(k + d, j + 1), 0.0062 * h, hilo))
+    return _juntar(partes, "canasta", pos)
+
+
+def _tela_camiseta(lunares: bool, cierre: bool) -> Path:
+    """La tela vista de frente: amarilla (la del líder) o blanca con lunares rojos (la del mejor escalador), con cuello,
+    puños y cierre. El dibujo se proyecta sobre el modelo."""
+    from PIL import Image, ImageDraw
+    n = 1024
+    im = Image.new("RGB", (n, n), (246, 246, 243) if lunares else (255, 192, 0))
+    d = ImageDraw.Draw(im)
+    if lunares:
+        paso = n / 8.5
+        for j in range(-1, 12):
+            for i in range(-1, 11):
+                x, y, r = (i + 0.5 * (j % 2)) * paso, j * paso * 0.86, paso * 0.3
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(206, 16, 26))
+    raya = (150, 150, 152) if lunares else (178, 112, 0)
+    if cierre:                                     # el de las camisetas de ciclista; la de fútbol va lisa
+        d.rectangle((n / 2 - 5, 0, n / 2 + 5, n * 0.52), fill=raya)
+        d.rounded_rectangle((n / 2 - 11, n * 0.2, n / 2 + 11, n * 0.245), radius=8, fill=(90, 90, 94))
+    destino = E.TEX / f"camiseta_{'lunares' if lunares else 'amarilla'}.png"
+    im.save(destino)
+    return destino
+
+
+def camiseta(pos, alto: float, lunares: bool, cierre: bool = True):
+    """Camiseta con cuerpo, como puesta en un maniquí invisible: hombros, mangas, cuello y pliegues."""
+    h = alto
+    piezas = []
+    for (x, y, z), (a, b, c), giro in (((0, 0, 0.17), (0.27, 0.135, 0.27), 0), ((0, 0, -0.06), (0.245, 0.125, 0.33), 0),
+                                       ((0, 0.01, -0.2), (0.25, 0.13, 0.27), 0),
+                                       ((0.25, 0.01, 0.27), (0.13, 0.105, 0.14), 0), ((-0.25, 0.01, 0.27), (0.13, 0.105, 0.14), 0),
+                                       ((0.355, 0.0, 0.16), (0.105, 0.1, 0.19), -28), ((-0.355, 0.0, 0.16), (0.105, 0.1, 0.19), 28)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=40, ring_count=24, location=(x * h, y * h, z * h),
+                                             rotation=(0, math.radians(giro), 0))
+        o = bpy.context.object
+        o.scale = (a * h, b * h, c * h)
+        piezas.append(o)
+    cuerpo = _juntar(piezas, "cam", (0, 0, 0))
+    m = cuerpo.modifiers.new("piel", "REMESH")
+    m.mode, m.voxel_size, m.use_smooth_shade = "VOXEL", 0.014 * h, True
+    s = cuerpo.modifiers.new("suave", "SMOOTH")
+    s.factor, s.iterations = 0.6, 10
+    bpy.context.view_layer.objects.active = cuerpo
+    cuerpo.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(cuerpo.data)
+
+    def corta(co, no, lado=0):                                # aquí termina la tela: queda abierta
+        caras = [f for f in bm.faces if not lado or all(v.co.x * lado > 0.285 * h for v in f.verts)]     # la manga, sin el tronco
+        geom = {g for f in caras for g in (*f.verts, *f.edges, f)}
+        bmesh.ops.bisect_plane(bm, geom=list(geom), plane_co=co, plane_no=no, clear_outer=True)
+    corta((0, 0, -0.4 * h), (0, 0, -1))
+    for sx in (-1, 1):
+        a = math.radians(28)
+        corta((sx * 0.42 * h, 0, 0.055 * h), (sx * math.sin(a), 0, -math.cos(a)), sx)
+    fuera = [v for v in bm.verts if (v.co.x / (0.105 * h)) ** 2 + ((v.co.z - 0.46 * h) / (0.1 * h)) ** 2 < 1 and v.co.z > 0.3 * h]
+    bmesh.ops.delete(bm, geom=fuera, context="VERTS")
+    for v in bm.verts:                                        # pliegues suaves que bajan de las axilas a la cintura
+        q = max(0.0, min(1.0, (0.2 * h - v.co.z) / (0.5 * h)))
+        v.co.y += 0.007 * h * q * math.sin(v.co.x / h * 34 + v.co.z / h * 9) * (1 if v.co.y < 0 else -1)
+    uv = bm.loops.layers.uv.new("frente")
+    for f in bm.faces:
+        for lo in f.loops:
+            lo[uv].uv = (lo.vert.co.x / h + 0.5, lo.vert.co.z / h + 0.5)
+        f.smooth = True
+    bm.to_mesh(cuerpo.data)
+    bm.free()
+    cuerpo.data.materials.clear()
+    mat = E.material(f"lab_camiseta_{int(lunares)}", rough=0.7, imagen=_tela_camiseta(lunares, cierre))
+    nt = mat.node_tree
+    mapa = nt.nodes.new("ShaderNodeUVMap")
+    mapa.uv_map = "frente"
+    nt.links.new(mapa.outputs["UV"], next(q for q in nt.nodes if q.type == "TEX_IMAGE").inputs["Vector"])
+    cuerpo.data.materials.append(mat)
+    borde = cuerpo.modifiers.new("grueso", "SOLIDIFY")
+    borde.thickness, borde.offset = 0.012 * h, -1.0
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.102 * h, minor_radius=0.017 * h, location=(0, 0.0, 0.372 * h),
+                                     rotation=(math.radians(14), 0, 0), major_segments=48)
+    cuello = _pon(bpy.context.object, "cuello", E.material(f"lab_cuello_{int(lunares)}", (0.6, 0.012, 0.02) if lunares else (0.72, 0.36, 0.0), 0.7))
+    cuello.scale = (1.0, 0.8, 1.6)
+    return _juntar([cuerpo, cuello], "camiseta", pos)
+
+
+def niebla(frames: int) -> None:
+    """Niebla cerrada: velos blancos entre la persona y la tribuna (casi no se ven la cancha ni la gente) y uno bajo, a la
+    altura de los pies, que pasa por delante. Se mueven despacio, cada uno a su paso."""
+    for k, (y, tapa, alto) in enumerate(((5.0, 0.8, 30.0), (3.4, 0.5, 14.0), (1.7, 0.42, 7.0), (-1.3, 0.5, 1.5))):
+        m = bpy.data.materials.new(f"lab_niebla{k}")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        n = {q: nt.nodes.new(f"ShaderNode{q}") for q in ("OutputMaterial", "MixShader", "BsdfTransparent", "Emission", "TexCoord",
+                                                         "Mapping", "TexNoise", "MapRange", "SeparateXYZ", "Math")}
+        n["Emission"].inputs["Color"].default_value, n["Emission"].inputs["Strength"].default_value = (0.5, 0.58, 0.68, 1), 0.62
+        n["TexNoise"].inputs["Scale"].default_value, n["TexNoise"].inputs["Detail"].default_value = 0.32, 3.0
+        n["MapRange"].inputs["From Min"].default_value, n["MapRange"].inputs["From Max"].default_value = 0.3, 0.7
+        n["MapRange"].inputs["To Min"].default_value, n["MapRange"].inputs["To Max"].default_value = tapa * 0.55, min(1.0, tapa * 1.2)
+        subida = nt.nodes.new("ShaderNodeMapRange")                  # se deshace hacia arriba
+        subida.interpolation_type = "SMOOTHSTEP"
+        subida.inputs["From Min"].default_value, subida.inputs["From Max"].default_value = alto * 0.25, alto
+        subida.inputs["To Min"].default_value, subida.inputs["To Max"].default_value = 1.0, 0.0
+        n["Math"].operation = "MULTIPLY"
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        for a, b in ((geo.outputs["Position"], n["Mapping"].inputs["Vector"]), (n["Mapping"].outputs["Vector"], n["TexNoise"].inputs["Vector"]),
+                     (n["TexNoise"].outputs[0], n["MapRange"].inputs["Value"]), (geo.outputs["Position"], n["SeparateXYZ"].inputs["Vector"]),
+                     (n["SeparateXYZ"].outputs["Z"], subida.inputs["Value"]), (n["MapRange"].outputs["Result"], n["Math"].inputs[0]),
+                     (subida.outputs["Result"], n["Math"].inputs[1]), (n["Math"].outputs["Value"], n["MixShader"].inputs["Fac"]),
+                     (n["BsdfTransparent"].outputs[0], n["MixShader"].inputs[1]), (n["Emission"].outputs[0], n["MixShader"].inputs[2]),
+                     (n["MixShader"].outputs[0], n["OutputMaterial"].inputs["Surface"])):
+            nt.links.new(a, b)
+        nt.nodes.remove(n["TexCoord"])
+        lugar = n["Mapping"].inputs["Location"]
+        for f in (1, frames):
+            lugar.default_value = (3.7 * k + (0.012 + 0.006 * k) * f * (1 if k % 2 else -1), 0, 1.3 * k)
+            lugar.keyframe_insert("default_value", frame=f)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, y, alto / 2 - 0.02), rotation=(math.radians(90), 0, 0))
+        o = _pon(bpy.context.object, f"niebla{k}", m)
+        o.scale = (40, alto, 1)
+        o.visible_diffuse = o.visible_glossy = o.visible_shadow = False
+
+
 def hoyuelos(o, r: float, cuantos: int = 330) -> None:
     """La pelota de golf con sus hoyuelos de verdad (lisa parecía un huevo): se hunde la malla alrededor de `cuantos`
     puntos repartidos parejo en la esfera."""

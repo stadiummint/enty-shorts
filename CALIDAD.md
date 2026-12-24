@@ -66,7 +66,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 ## Laboratorio 3D (sin entrar a los videos)
 
 Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo.
-`sports/lab3d.py`, `sports/escena_lab3d.py` y `sports/sets_lab3d.py` (cuartos y modelos) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
+`sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` (cuartos y modelos) y `sports/ropa_lab3d.py` (short, gorra, goggles y pelo) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
 protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
 con la copa o la antorcha en alto. Solo se enciende con `ENTY_3D_LAB=1`, que pone únicamente la prueba manual
@@ -110,6 +110,13 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Balón de americano de punta (parecía un barril) y pelota de golf lisa (parecía un huevo) | 073 escenas 0 y 4, 069 escena 3 | se mece acostado y apoyado (`PLANOS`, `sobre`); `hoyuelos` hunde la malla de la pelota |
 | Cola de caballo parada como antena al agachar la cabeza | 069 y 073 en la segunda vuelta | `Actor.colgar_cola`: cae con su peso; en las carreras sigue estirada |
 | El control marcaba `BRAZO_ATRAVIESA_CUERPO` en un solo cuadro sin que nada se tocara | 069 escenas 0 y 2 | el rayo rozaba una arista (1 de 133 puntos, a 0.2 del cuerpo): `calidad3d._Malla.dentro` confirma con otro rayo |
+| Un Short de goggles sin goggles: podio, festejo y «ENTY SPORTS» mientras la voz decía que un nadador los usó | hoja del 23 dic, 047 escenas 1, 3 y 4 | `ropa_lab3d.goggles` (sueltos) y `ponerse_goggles` (puestos, con la correa por encima de la gorra) |
+| Todos de pantalón largo: nadaban, corrían y jugaban fútbol en leggings | 047 y 093 | `ropa_lab3d.de_corto`: el pantalón se corta y se ve la pierna; `SHORTS` dice el largo por deporte. Golf, béisbol, hockey, americano, taller y fábrica siguen de pantalón |
+| Nadadores sin gorra | 047 | `ropa_lab3d.gorra`: roja la protagonista, blanca los demás |
+| El guion pide pelo corto y salía cola de caballo | 093 | `pelo: corto` (`ropa_lab3d.pelo_corto`) |
+| Corredores chicos y pegados a la orilla, con medio cuadro de tribuna, y la cifra chueca | 093 escenas 2 y 3 | `_seguir_carrera`: toma cerrada que sigue a la protagonista; el número voltea hacia la cámara (`GIRO_CARRERA`) |
+| Las manos tapaban el cronómetro que se estaba enseñando | 093 escena 4 | `ANCHO`: las manos van en las orillas del objeto, que ahora es más grande |
+| El año de una barra no se leía: el bisel cerraba los huecos de los números | primera vuelta de la comparación, 070 y 074 | `_letrero`: texto plano para lo chico |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
@@ -234,12 +241,12 @@ python -m salud.programa --tabla         # la programación del día
 - Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo
   mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
 
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 87.6% de la cola (22 dic). Falta, en
-  orden: perro, comparación, niebla, guante de dos pulgares, imprenta, pulpo, tabla de surf, camiseta de lunares, parque,
-  canasta y trapear (`python -m sports.lab3d --cola` da la lista al día).
-- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 y 22 dic: la jugada genérica de béisbol con cifra (029) deja
-  al personaje chico; el pantalón largo del actor en fútbol, tenis y básquet (falta short); los nadadores sin gorra ni
-  goggles; los compañeros tienen la misma cara que el protagonista (solo cambian piel y pelo); y revisar los movimientos en
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 94.7% de la cola (23 dic). Falta, en
+  orden: perro, guante de dos pulgares, parque, trapear, la vista de la T, cinturón, `trabajar`, marcador e imprenta (`python -m sports.lab3d --cola` da la lista al día).
+- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 23 dic: la jugada genérica de béisbol con cifra (029) deja
+  al personaje chico; en la carrera los corredores llevan las manos abiertas y no salen de los bloques
+  cuando la voz habla de la salida; el mismo calzado en todos los deportes; faltan los peinados `rizado`, `pico`, `largo` y
+  `chongo`; los compañeros tienen la misma cara que el protagonista (solo cambian piel y pelo); y revisar los movimientos en
   un video de prueba (hasta hoy solo se han visto cuadros fijos).
 - Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
   niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
