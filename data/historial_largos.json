@@ -117,6 +117,7 @@
     "publicar_en": "2026-12-24T19:00:00Z",
     "segundos": 600.1,
     "description_es": "Aprende el día y la noche con Enty y sus amigos: el sol, el atardecer, la luna y las estrellas, qué hacemos de día y qué hacemos antes de dormir, y los animales de día y de noche. Incluye un cuento tranquilo, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
-    "largo": true
+    "largo": true,
+    "en_lista": true
   }
 ]
