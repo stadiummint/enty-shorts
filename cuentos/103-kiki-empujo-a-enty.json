@@ -1,0 +1,224 @@
+{
+  "slug": "kiki-empujo-a-enty",
+  "theme": "usar palabras en vez de empujar",
+  "setting": "el huerto",
+  "moral_es": "las palabras consiguen más que los empujones",
+  "title_es": "¡Kiki empujó a Enty! 🍎",
+  "title_en": "Kiki Pushed Enty! 🍎",
+  "description_es": "¿Qué hacemos cuando un niño empuja para conseguir algo? Kiki quería una manzana y se le fueron las manitas. Un cuento sobre usar las palabras y arreglar las cosas con un amigo.",
+  "description_en": "What do we do when a child pushes to get something? Kiki wanted an apple and forgot to use words. A story about asking kindly and making things right with a friend.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum! Kiki quería la manzana y empujó a Enty.",
+      "narration_en": "Bump! Kiki wanted the apple and pushed Enty.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "A Enty no le dolió, pero se puso muy triste.",
+      "narration_en": "It didn't hurt, but Enty felt very sad.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Kiki sintió algo feo en la pancita. —Perdón. Yo solo quería la manzana.",
+      "narration_en": "Kiki got a yucky feeling in her tummy. \"I'm sorry. I just wanted the apple.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Si me lo dices con palabras, te entiendo —dijo Enty—. ¿Probamos?",
+      "narration_en": "\"If you tell me with words, I'll understand,\" said Enty. \"Shall we try?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¿Me das un pedacito de tu manzana? —¡Claro que sí! ¡Crunch, crunch!",
+      "narration_en": "\"May I have a bite of your apple?\" \"Of course!\" Crunch, crunch!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Ahora Kiki solo empuja una cosa: ¡la pelota! ¡Boing, boing, boing!",
+      "narration_en": "Now Kiki only pushes one thing: the ball! Boing, boing, boing!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

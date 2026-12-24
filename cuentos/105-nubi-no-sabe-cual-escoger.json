@@ -1,0 +1,229 @@
+{
+  "slug": "nubi-no-sabe-cual-escoger",
+  "theme": "escoger con calma",
+  "setting": "la playa",
+  "moral_es": "escoger es más fácil cuando escuchas lo que te hace sonreír",
+  "title_es": "¿La concha rosa o la azul, Nubi? 🐚",
+  "title_en": "The Pink Shell or the Blue One, Nubi? 🐚",
+  "description_es": "¿A tu peque le cuesta decidirse? Nubi encontró dos conchas preciosas y solo se lleva una. Un cuento para aprender a escoger con calma y quedarse contento.",
+  "description_en": "Does your little one have a hard time choosing? Nubi found two beautiful shells but is taking only one. A story about deciding calmly and feeling happy with your choice.",
+  "scenes": [
+    {
+      "narration_es": "¿La rosa o la azul? ¡Nubi lleva toda la mañana pensando!",
+      "narration_en": "The pink one or the blue one? Nubi has been thinking all morning!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.3,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "rosa"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—Si escojo la rosa, extraño la azul. ¡Ay, qué difícil!",
+      "narration_en": "\"If I pick the pink one, I'll miss the blue one. Oh, this is hard!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.3,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "rosa"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "¡Zum! —¡Yo escojo rapidísimo! —dijo Kiki—. ¡Esta! ¡No, esta! ¡No, aquella!",
+      "narration_en": "Zoom! \"I choose super fast!\" said Kiki. \"This one! No, this one! No, that one!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.3,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Cierra los ojitos —dijo Enty—. ¿Con cuál sonríes cuando la imaginas?",
+      "narration_en": "\"Close your eyes,\" said Enty. \"Which one makes you smile when you picture it?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Nubi sonrió grandote. —¡La azul! ¡Es del color de la lluvia!",
+      "narration_en": "Nubi smiled a great big smile. \"The blue one! It's the color of rain!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "La rosa se quedó esperando a otro amigo. ¿Y tú cuál escoges?",
+      "narration_en": "The pink one stayed behind, waiting for another friend. Which one would you choose?",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.3,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "rosa"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "slug": "tito-esconde-una-manzana",
+  "theme": "guardar para después",
+  "setting": "la nieve",
+  "moral_es": "guardar un poquito hoy ayuda más tarde",
+  "title_es": "¿Por qué Tito esconde una manzana? 🍎",
+  "title_en": "Why Is Tito Hiding an Apple? 🍎",
+  "description_es": "¿Tu peque quiere todo ahorita? Tito guarda su manzana para después y Kiki no entiende por qué. Un cuento gracioso sobre guardar un poquito y compartirlo en el momento justo.",
+  "description_en": "Does your little one want everything right now? Tito saves an apple for later, and Kiki can't figure out why. A funny story about saving a little and sharing it at the right time.",
+  "scenes": [
+    {
+      "narration_es": "¿Qué cuida Tito en la nieve? ¡Una manzana! Shhh… es secreto.",
+      "narration_en": "What is Tito guarding in the snow? An apple! Shhh... it's a secret.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¿No te la comes? —preguntó Kiki—. ¡Yo ya me comí todas las mías!",
+      "narration_en": "\"Aren't you going to eat it?\" asked Kiki. \"I already ate all of mine!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Es para después —dijo Tito—. El después siempre llega.",
+      "narration_en": "\"It's for later,\" said Tito. \"Later always comes.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Jugaron toda la tarde. De pronto, a Kiki le sonó la pancita: ¡pruuum!",
+      "narration_en": "They played all afternoon. Suddenly, Kiki's tummy went rumble, rumble!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¿Oíste, Kiki? ¡Ya llegó el después! Mitad para ti, mitad para mí.",
+      "narration_en": "\"Hear that, Kiki? Later is here! Half for you, half for me.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Al otro día, Kiki guardó una fresa para después. ¡Aguantó cinco minutos enteritos!",
+      "narration_en": "The next day, Kiki saved a strawberry for later. She lasted five whole minutes!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    }
+  ]
+}
