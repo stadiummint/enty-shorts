@@ -169,13 +169,35 @@ def facebook_reel(video: Path, text: str) -> str:
 
 
 def facebook_video(video: Path, title: str, text: str) -> str:
-    """Video normal (horizontal, largo) en la página de Facebook."""
+    """Video normal (horizontal, largo) en la página de Facebook. Se sube por partes (subida reanudable):
+    de un solo golpe Meta rechaza los largos de más de 8 min con 413 (archivo demasiado grande)."""
     tok = _token()
+    url = f"https://graph-video.facebook.com/v27.0/{PAGE_ID}/videos"
+    size = video.stat().st_size
+    start = _check(requests.post(url, data={"upload_phase": "start", "file_size": str(size), "access_token": tok},
+                                 timeout=60), "fb video inicio")
+    sesion, ini, fin = start["upload_session_id"], int(start["start_offset"]), int(start["end_offset"])
     with video.open("rb") as fh:
-        r = requests.post(f"https://graph-video.facebook.com/v27.0/{PAGE_ID}/videos",
-                          data={"title": title[:250], "description": text, "published": "true", "access_token": tok},
-                          files={"source": (video.name, fh, "video/mp4")}, timeout=1800)
-    return _check(r, "fb video largo")["id"]
+        while ini < fin:
+            fh.seek(ini)
+            parte = fh.read(fin - ini)
+            for intento in range(3):
+                r = requests.post(url, data={"upload_phase": "transfer", "upload_session_id": sesion,
+                                             "start_offset": str(ini), "access_token": tok},
+                                  files={"video_file_chunk": (video.name, parte, "application/octet-stream")},
+                                  timeout=600)
+                if r.ok or intento == 2:
+                    break
+                print(f"   parte en {ini} falló ({r.status_code}); reintento", flush=True)
+                time.sleep(10 * (intento + 1))
+            sig = _check(r, "fb video parte")
+            ini, fin = int(sig["start_offset"]), int(sig["end_offset"])
+    fin_r = _check(requests.post(url, data={"upload_phase": "finish", "upload_session_id": sesion, "title": title[:250],
+                                            "description": text, "published": "true", "access_token": tok},
+                                 timeout=120), "fb video publicar")
+    if not fin_r.get("success", True):
+        raise RuntimeError(f"[fb video publicar] Meta no confirmó: {fin_r}")
+    return start.get("video_id") or fin_r.get("video_id") or fin_r["id"]
 
 
 def instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
