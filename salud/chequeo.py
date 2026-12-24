@@ -184,7 +184,7 @@ def youtube(canal: str):
         tok, cid, sec = (os.getenv(k) for k in ("GOOGLE_REFRESH_TOKEN", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"))
     if not (tok and cid and sec):
         return None
-    cred = Credentials(token=None, refresh_token=tok, client_id=cid, client_secret=sec,
+    cred = Credentials(token=None, refresh_token=tok.strip(), client_id=cid.strip(), client_secret=sec.strip(),
                        token_uri="https://oauth2.googleapis.com/token")
     return build("youtube", "v3", credentials=cred, cache_discovery=False)
 
