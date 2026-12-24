@@ -524,5 +524,35 @@
     "youtube_id": "nzFgopjZIXc",
     "publicar_en": "2026-12-24T21:00:00Z",
     "segundos": 22.8
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "los-goggles-llegaron-en-1976",
+    "title_es": "¿Desde cuándo usan goggles los nadadores olímpicos? 🏊",
+    "deporte": "natacion",
+    "tema": "historia",
+    "youtube_id": "EuLDUIuYEEw",
+    "publicar_en": "2026-12-24T23:00:00Z",
+    "segundos": 25.9
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "al-principio-no-se-podia-botar",
+    "title_es": "La regla olvidada del básquet: no se podía botar el balón 🏀",
+    "deporte": "basquet",
+    "tema": "orígenes",
+    "youtube_id": "nKA1L1tJocw",
+    "publicar_en": "2026-12-25T01:00:00Z",
+    "segundos": 23.3
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "el-primer-partido-de-hockey-bajo-techo",
+    "title_es": "¿Por qué el primer hockey bajo techo usó un disco de madera? 🏒",
+    "deporte": "hockey",
+    "tema": "historia",
+    "youtube_id": "l7MoRwKEB9g",
+    "publicar_en": "2026-12-25T03:00:00Z",
+    "segundos": 26.6
   }
 ]
