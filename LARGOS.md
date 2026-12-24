@@ -60,7 +60,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 }
 ```
 
-- `title_es`: máximo 100 caracteres. Empieza con lo que buscan los papás («Aprende los colores…», «Las vocales…»).
+- `title_es`: máximo 100 caracteres. Empieza con lo que buscan los papás («Aprende los colores…», «Las vocales…») y, si caben, nombra lo que se aprende, como «Las vocales A E I O U con Enty», el título del largo más visto.
 - `miniatura`: 2 a 5 palabras que salen grandes en la portada.
 - `escenario`: fondo de todo el video. Una parte puede cambiarlo con su propio `"escenario"`.
   - `lugar`: jardin, bosque, estanque, playa, nieve, girasoles, cueva, huerto, colina
@@ -115,12 +115,16 @@ Si un tema necesita un dibujo que no está, elige otro tema; no inventes nombres
 
 ## Ideas de temas (en este orden, saltando los ya hechos)
 
+Lo que más se ve son las letras y los conceptos que los papás buscan por su nombre (semana del 17 al 23 dic, vistas de YouTube): «Las vocales A E I O U» 864, «Las formas» 435 y «Los números del 1 al 10» 128, contra 24 a 56 de animales, colores, frutas y opuestos. Por eso las letras van primero en lo que falta.
+
 1. Números del 1 al 10 · 2. Los colores · 3. Las formas · 4. Las vocales A E I O U · 5. Animales y sus sonidos ·
 6. Frutas y verduras · 7. Grande y pequeño (opuestos) · 8. Contar del 10 al 20 · 9. El día y la noche ·
 10. Las emociones (feliz, triste, sorpresa) con los amigos · 11. Arriba y abajo, adentro y afuera ·
 12. Colores del arcoíris · 13. Más y menos (sumas con dibujos) · 14. El clima (sol, lluvia, nubes, nieve) ·
-15. Patrones (rojo, azul, rojo, azul…) · 16. Letras M, P, S y L con palabras · 17. Animales del agua y del cielo ·
-18. Hábitos saludables (comer frutas, dormir, compartir) · 19. Contar de 2 en 2 · 20. Repaso de formas y colores.
+15. Patrones (rojo, azul, rojo, azul…) · 16. El abecedario de la A a la Z · 17. Las letras M, P, S y L con palabras ·
+18. Palabras con las vocales (A de abeja, E de estrella…) · 19. Las letras B, C, D y F con palabras ·
+20. Repaso de formas y colores · 21. Contar de 2 en 2 · 22. Animales del agua y del cielo ·
+23. Hábitos saludables (comer frutas, dormir, compartir).
 Después, se repite el ciclo con otros ejemplos y otra historia.
 
 ## Revisar antes de subir

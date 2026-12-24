@@ -30,6 +30,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 - No: apuestas, polémicas, peleas, lesiones graves, política, chismes de la vida privada, burlas a atletas o países.
 - Varía el deporte: no repitas el mismo deporte dos guiones seguidos.
 - **Más fútbol**: es lo que más retiene y más suscriptores trae. Al menos 1 de cada 4 Shorts es de fútbol, de preferencia con historias de México y Argentina (de ahí viene la mitad del público), sin repetir deporte seguido.
+- **Poco fútbol americano**: es el deporte que menos vistas junta (768 de promedio en sus 2 primeros Shorts, contra 1,033 a 1,206 de los demás; lectura del 23 dic). Máximo 1 de cada 14 Shorts hasta que uno de americano pase de 1,000 vistas.
 
 ## Formato del Short (20 a 30 segundos)
 
@@ -117,7 +118,7 @@ La escena 1 debe ser `pregunta`, `numero`, `marcador` o `icono`, y su narración
 
 Tres formas, en este orden de preferencia (SM las pidió para todos los guiones; salen del análisis de YouTube de 82 Shorts de deportes):
 
-1. **Pregunta directa** sobre un objeto o una regla que todos han visto: "¿Por qué los boxeadores usan guantes? 🥊", "¿Para qué sirve la red del básquet? 🏀". Es la forma normal de un Short: úsala siempre que el guion responda un «por qué», «para qué», «cómo», «quién» o «dónde». La respuesta no va en el título.
+1. **Pregunta directa** sobre un objeto o una regla que todos han visto: "¿Por qué los boxeadores usan guantes? 🥊", "¿Para qué sirve la red del básquet? 🏀". Es la forma normal de un Short: úsala siempre que el guion responda un «por qué», «para qué», «cómo», «quién» o «dónde». La respuesta no va en el título. En la primera semana los Shorts con título de pregunta promediaron 1,215 vistas y los demás 1,041 (34 Shorts, lectura del 23 dic).
 2. **Lo inesperado en las primeras palabras**, cuando la historia no cabe en una pregunta: "El portero que se quedó solo en la niebla ⚽", "La regla que nació por un pitcher de dos brazos ⚾".
 3. **Recorrido, récord o comparación** con el rango bien definido (cuántos, qué años o qué países): "10 reglas del deporte que cambiaron por un solo jugador". Va mejor en los largos; en Shorts, solo si el dato cabe entero en 30 segundos.
 
