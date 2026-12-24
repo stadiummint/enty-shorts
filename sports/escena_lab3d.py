@@ -757,16 +757,20 @@ def despejar_marca(frames: int, tomas: list) -> None:
             sc.frame_set(f)
             libre[f] = {k for k in range(-lejos, lejos + 1) if not _tapa_marca_en(k * paso)}
 
-        def sirve(a, b):
-            for f in cuadros:
-                x = a + (b - a) * (f - f0) / max(1, f1 - f0)
-                if not {math.floor(x), math.ceil(x)} <= libre[f]:
-                    return False
-            return True
-        pares = sorted(((a, b) for a in range(-lejos, lejos + 1) for b in range(-lejos, lejos + 1)),
-                       key=lambda ab: (abs(ab[1] - ab[0]), abs(ab[0])))
-        a, b = next((ab for ab in pares if sirve(*ab)), (0, 0))
-        for f, k in ((f0, a), (f1, b)):
+        costo, viene = {k: 0.05 * abs(k) for k in libre[cuadros[0]]}, []      # el camino que menos mueve el telón
+        for f in cuadros[1:]:
+            sig = {k: min(((c + abs(k - j), j) for j, c in costo.items() if abs(k - j) <= 3), default=None) for k in libre[f]}
+            sig = {k: v for k, v in sig.items() if v}
+            viene.append({k: j for k, (_, j) in sig.items()})
+            costo = {k: c for k, (c, _) in sig.items()}
+        if not costo:                                               # no hay por dónde: donde menos tiempo la tape
+            quieto = max(range(-lejos, lejos + 1), key=lambda k: (sum(k in v for v in libre.values()), -abs(k)))
+            camino = [quieto] * len(cuadros)
+        else:
+            camino = [min(costo, key=costo.get)]
+            for v in reversed(viene):
+                camino.insert(0, v[camino[0]])
+        for f, k in zip(cuadros, camino):
             telon.location.x = k * paso
             telon.keyframe_insert("location", frame=f)
     if telon.animation_data:
@@ -1000,6 +1004,9 @@ def revisar_textos(frames: int) -> list[dict]:
     return out
 
 
+DEPORTE = ""
+
+
 def revisar_escena(frames: int) -> list[dict]:
     """Lo que SM vio el 24 dic, medido: PORTERIA_CHICA (la real mide 1.36 veces a una persona), BALON_GRANDE, PERSONAJES_IGUALES,
     MARCA_ENCIMADA (una lámpara detrás de la marca), BRAZO_TAPA_CARA (de un compañero) y ESCENA_QUIETA (dos segundos sin que
@@ -1012,7 +1019,7 @@ def revisar_escena(frames: int) -> list[dict]:
         out.append({"regla": regla, "cuadro": f, "a": a, "b": b, "hondura": round(hondo, 3)})
     alto = max((1.8 * p.s for p in P.PERSONAJES), default=4.0)
     for o in bpy.data.objects:
-        if o.name.startswith("red_fondo"):
+        if o.name.startswith("red_fondo") and DEPORTE in ("futbol", "general"):          # la de hockey sí mide menos que una persona
             zs = [(o.matrix_world @ Vector(c)).z for c in o.bound_box]
             if max(zs) - min(zs) < 1.25 * alto:
                 anota("PORTERIA_CHICA", o.name, hondo=(max(zs) - min(zs)) / alto)
@@ -1023,7 +1030,7 @@ def revisar_escena(frames: int) -> list[dict]:
     for p, q in zip(P.PERSONAJES, quienes):
         if q and quienes.count(q) > 1:
             anota("PERSONAJES_IGUALES", p.raiz.name, q)
-    if _telon() is not None and E.VERTICAL and _tapa_marca(None, _muestras(1, frames)):
+    if _telon() is not None and E.VERTICAL and sum(_tapa_marca(None, [f]) for f in _muestras(1, frames)) >= 3:    # de paso no cuenta
         anota("MARCA_ENCIMADA", "lampara", "marca")
     paso, rastro, tapa = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}
     for f in range(1, frames + 1, paso):
@@ -1087,15 +1094,16 @@ def _marco(x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> list:
 
 
 def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
-    global E
+    global E, DEPORTE
     E = S.E = F.E = modulo
+    DEPORTE = deporte
     F.TOMAS.clear()
     if plan.get("objeto") in lab3d.PARECIDOS:
         plan = {**plan, "objeto": lab3d.PARECIDOS[plan["objeto"]]}
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
     E.SUBE_TEXTO, E.FONDO_TEXTO = 0.0, 0.6
     if obj and obj not in lab3d.OBJETOS:         # sin modelo todavía: se actúa lo demás; la jugada vieja no viene al caso
-        if lugar not in lab3d.CANCHAS and lugar != "pregunta":
+        if lugar == "objeto" or lugar != "pregunta" and not accion:
             return None
         plan, obj = {**plan, "objeto": None}, None
     if lugar == "bandera":
@@ -1111,7 +1119,7 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
     if lugar == "fabrica":
         return _fabrica(plan, deporte, frames, fps)
-    if lugar not in lab3d.CANCHAS:
+    if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
         return None
     if lab3d.es_tiro(plan, deporte):
         return _tiro(plan, frames, fps)
@@ -1301,7 +1309,7 @@ def _presenta(plan, deporte, frames, fps):
         A.llevar(o, ruta)
         return _marco_presenta(plan, fps)
     p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "amable"
-    ruta = P.presentar(p, 1, frames, fps, sitio, radio, mira=0.0)
+    ruta = mecer(p, P.presentar(p, 1, frames, fps, sitio, radio, mira=0.0), fps)
     o = medalla_suelta(tuple(ruta[1][0]), radio, liston=False) if nombre == "medalla" \
         else objeto3d(nombre, tuple(ruta[1][0]), radio * 2 / ANCHO.get(nombre, 1.0))
     o["en_mano"] = "presenta"
@@ -1317,6 +1325,22 @@ def _presenta(plan, deporte, frames, fps):
         if gira:
             o.keyframe_insert("rotation_euler", frame=f)
     return _marco_presenta(plan, fps)
+
+
+def mecer(p, ruta: dict, fps: int) -> dict:
+    """Se inclina un poco hacia la cámara y regresa mientras enseña algo chico: quieto parecía una foto. Lo que lleva en
+    las manos va con el torso. Regresa la `ruta` ya movida."""
+    sc, nueva = bpy.context.scene, {}
+    for f, (punto, giro) in ruta.items():
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        en_torso = p.torso.matrix_world.inverted() @ Vector(punto)
+        p.torso.rotation_euler.x += math.radians(3.5 * math.sin(2 * math.pi * 0.3 * (f - 1) / fps))
+        p.torso.keyframe_insert("rotation_euler", frame=f)
+        bpy.context.view_layer.update()
+        nueva[f] = (p.torso.matrix_world @ en_torso, giro)
+    sc.frame_set(1)
+    return nueva
 
 
 GRANDES = {"balon": 0.3, "balon_cafe": 0.3, "balon_voleibol": 0.29, "balon_basquet": 0.33}     # balones de dos manos, de su tamaño
@@ -1476,7 +1500,9 @@ def _croquet(plan, frames, fps):
                 pr = q
         sigue = _suave(t / 0.8)                                      # la mirada va con la pelota y luego a la cámara
         fin = _suave((t - rueda / fps - 0.1) / 0.4)
-        p.pose(f, pos=raiz, mira=0.0, inclina=inc, cabeza=8 * (1 - sigue) - 6 * sigue - 16 * fin,
+        ve = max(0.0, math.sin(2 * math.pi * 0.62 * (f - 1) / fps)) ** 0.7 * (1 - _suave((t + 1.0) / 0.3))     # mide: mira el hoyo y regresa
+        p.pose(f, pos=raiz, mira=0.0, inclina=inc, cabeza=8 * (1 - sigue) - 6 * sigue - (16 + 12 * math.sin(2 * math.pi * 0.7 * t)) * fin - 26 * ve,
+               cabeza_gira=14 * fin * math.sin(2 * math.pi * 0.35 * t),
                eul_hombro_l=manos["l"][0], eul_codo_l=manos["l"][1], eul_hombro_r=manos["r"][0], eul_codo_r=manos["r"][1],
                pierna_l=6, pierna_r=6, rodilla_l=12, rodilla_r=12, tobillo_l=6, tobillo_r=6, abrep_l=-abre, abrep_r=-abre)
         k = max(0.0, min(1.0, (f - golpe) / rueda))

@@ -135,8 +135,8 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | La estrella de la medalla se perdía, dorado sobre dorado | 056 escena 3 | centro de esmalte azul y estrella más grande |
 | Los puños de los de atrás tapaban la cara de adelante | 056 escena 4 | cada quien festeja distinto y con su espacio. Regla `BRAZO_TAPA_CARA` |
 | Manos abiertas de maniquí y ojos que nunca parpadean | todas | `gestos`, `caras` y `parpadear` |
-| Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja. Regla `ESCENA_QUIETA` |
-| Un objeto sin modelo sacaba la jugada vieja de fútbol en una historia de maratón | 055 escena 3 | se actúa el resto del dibujo sin el objeto; el medidor lo sigue contando como faltante |
+| Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja; igual en `_presenta` (`mecer`) y `_croquet`. Regla `ESCENA_QUIETA` |
+| Un objeto o un lugar sin modelo sacaba la jugada vieja de fútbol (una patada en una historia de maratón) | 055 escena 3, 101 escena 2, 052 escena 3 | se actúa el resto del dibujo en la cancha del deporte; el medidor lo sigue contando como faltante |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
