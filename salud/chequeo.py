@@ -189,6 +189,34 @@ def youtube(canal: str):
     return build("youtube", "v3", credentials=cred, cache_discovery=False)
 
 
+PERMISOS = {"https://www.googleapis.com/auth/youtube.upload": "subir videos",
+            "https://www.googleapis.com/auth/youtube": "programar, poner miniaturas y listas",
+            "https://www.googleapis.com/auth/yt-analytics.readonly": "leer retención y fuentes de tráfico"}
+
+
+def revisar_permisos(yt, nombre: str, rep: Reporte) -> None:
+    """Qué permisos tiene la llave (sin publicar nada): Google los dice para el token de acceso de la sesión."""
+    import requests
+
+    cred = yt._http.credentials
+    try:
+        if not cred.token:
+            from google.auth.transport.requests import Request
+            cred.refresh(Request())
+        info = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": cred.token},
+                            timeout=30).json()
+    except Exception as exc:  # noqa: BLE001
+        rep.info.append(f"No pude leer los permisos de la llave de {nombre}: {str(exc)[:150]}")
+        return
+    tiene = set(info.get("scope", "").split())
+    faltan = [f"{desc} (`{p.rsplit('/', 1)[1]}`)" for p, desc in PERMISOS.items() if p not in tiene]
+    if faltan:
+        rep.alertas.append(f"A la llave de {nombre} le faltan permisos: {', '.join(faltan)}. Hay que volver a "
+                           "autorizarla con los tres permisos del README.")
+    else:
+        rep.ok.append(f"La llave de {nombre} tiene los permisos para subir, programar y leer Analytics.")
+
+
 def revisar_google(canal: str, rep: Reporte) -> object | None:
     nombre = "Enty Sports" if canal == "sports" else "Enty Stories"
     secreto = "SPORTS_GOOGLE_REFRESH_TOKEN" if canal == "sports" else "GOOGLE_REFRESH_TOKEN"
@@ -197,9 +225,20 @@ def revisar_google(canal: str, rep: Reporte) -> object | None:
         rep.alertas.append(f"Falta la llave de YouTube de {nombre} (secreto `{secreto}`): no se puede subir nada.")
         return None
     try:
-        res = yt.channels().list(part="snippet", mine=True).execute(num_retries=3)
-        titulo = (res.get("items") or [{}])[0].get("snippet", {}).get("title", "?")
+        res = yt.channels().list(part="snippet,status", mine=True).execute(num_retries=3)
+        item = (res.get("items") or [{}])[0]
+        titulo = item.get("snippet", {}).get("title", "?")
         rep.ok.append(f"Llave de YouTube de {nombre} funciona (canal «{titulo}»).")
+        if "sports" in titulo.lower() and canal != "sports" or canal == "sports" and "sports" not in titulo.lower():
+            rep.alertas.append(f"La llave de {nombre} abre el canal «{titulo}», que no es el suyo: los videos se "
+                               f"subirían al canal equivocado. Hay que volver a autorizarla eligiendo {nombre}.")
+        revisar_permisos(yt, nombre, rep)
+        # Miniaturas propias: YouTube solo las deja poner en canales verificados por teléfono (el mismo
+        # requisito que los videos de más de 15 min, que es lo que dice longUploadsStatus).
+        if item.get("status", {}).get("longUploadsStatus") not in (None, "allowed"):
+            rep.info.append(f"{nombre} aún no está verificado por teléfono "
+                            f"(longUploadsStatus={item['status']['longUploadsStatus']}): YouTube no acepta miniaturas "
+                            "propias. Se verifica en youtube.com/verify con la cuenta del canal.")
         return yt
     except Exception as exc:  # noqa: BLE001
         txt = str(exc)
