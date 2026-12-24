@@ -1,0 +1,88 @@
+{
+  "slug": "por-que-el-ponche-se-anota-con-una-k",
+  "deporte": "beisbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué el ponche se anota con una K? ⚾",
+  "title_en": "Why is a strikeout written as a K? ⚾",
+  "miniatura": "El ponche es una K",
+  "description_es": "La K del ponche viene de la última letra de «struck». La escogió el periodista Henry Chadwick en el siglo XIX, porque la S ya se usaba para el sacrificio.",
+  "description_en": "The strikeout K comes from the last letter of 'struck'. Journalist Henry Chadwick chose it in the 19th century because S already stood for sacrifice.",
+  "hashtags": [
+    "Beisbol",
+    "Ponche",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://baseballhall.org/discover/short-stops/k-as-in-cain",
+    "https://www.mlb.com/glossary/idioms/k",
+    "https://en.wikipedia.org/wiki/Strikeout"
+  ],
+  "verificado": "2026-12-24: Henry Chadwick, última letra de «struck» y K al revés sin swing (Salón de la Fama, Wikipedia); la S ya era del sacrificio (MLB, Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el ponche se anota con una K, si ponche no lleva K?",
+      "narration_en": "Why is a strikeout written as a K, if the word starts with an S?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La escogió Henry Chadwick, un periodista del siglo diecinueve que anotaba los juegos.",
+      "narration_en": "Henry Chadwick chose it. He was a nineteenth-century journalist who invented a way to score games.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "objeto": "periodico",
+        "titulo_periodico": "BASEBALL"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En inglés, ponchar se decía «struck». Pero la S ya era del sacrificio.",
+      "narration_en": "The word was \"struck.\" But the letter S already belonged to the sacrifice.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "S"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "titulo": "STRUCK"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Tomó la última letra: la K. Y si no hay swing, va al revés.",
+      "narration_en": "So he took the last letter: K. And if the batter never swings, it goes backwards.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "K"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "titulo": "K"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso hay letras K en las tribunas. ¿Quién es tu ponchador favorito? Comenta.",
+      "narration_en": "That's why fans hang up Ks. Who's your favorite strikeout pitcher? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

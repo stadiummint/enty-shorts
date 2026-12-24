@@ -8,6 +8,7 @@ No tocan la red ni GitHub: todo lo de fuera se sustituye. Corren en cada pull re
 import io
 import json
 import os
+import re
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -228,6 +229,41 @@ class Redes(unittest.TestCase):
             redes.main()
         largos.assert_called_once()
         shorts.assert_called_once()
+
+    def _corrida(self, reel_ig, limite=20):
+        """Corre la copia de Stories con dos Shorts pendientes, sin tocar la red. Devuelve lo que quedó guardado."""
+        from enty import redes
+        t = (datetime.now(UTC) - timedelta(hours=2)).strftime(chequeo.ISO)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "historial.json"
+            f.write_text(json.dumps([{"slug": s, "title_es": s, "publicar_en": t} for s in ("a", "b")]), "utf-8")
+            with mock.patch.object(redes, "bloqueo", return_value=None), mock.patch.object(redes, "largos"), \
+                    mock.patch.object(redes, "_ultimo_atrasado_stories", return_value=""), \
+                    mock.patch.object(redes, "token_report"), mock.patch.object(redes, "caption", return_value=""), \
+                    mock.patch.object(redes, "download_video"), mock.patch.object(redes.config, "HISTORY_FILE", f), \
+                    mock.patch.object(redes, "facebook_reel", side_effect=lambda v, t: "fb"), \
+                    mock.patch.object(redes, "instagram_reel", side_effect=reel_ig), \
+                    mock.patch.object(redes, "LIMITE_MIN", limite, create=True), \
+                    mock.patch("sys.argv", ["enty.redes"]), redirect_stdout(io.StringIO()):
+                try:
+                    redes.main()
+                except KeyboardInterrupt:
+                    pass
+            return json.loads(f.read_text("utf-8"))
+
+    def test_si_se_corta_en_instagram_lo_de_facebook_queda_anotado(self):
+        a, b = self._corrida(KeyboardInterrupt)   # GitHub cancela la corrida a media subida a Instagram
+        self.assertEqual(a.get("facebook_id"), "fb")   # si no, la siguiente corrida lo sube otra vez
+        self.assertNotIn("facebook_id", b)
+
+    def test_se_detiene_antes_del_limite_de_github(self):
+        a, b = self._corrida(lambda *x: "ig", limite=-1)
+        self.assertNotIn("facebook_id", a)
+        a, b = self._corrida(lambda *x: "ig")
+        self.assertEqual((b.get("facebook_id"), b.get("instagram_id")), ("fb", "ig"))
+        yml = (Path(__file__).parent.parent / ".github/workflows/redes.yml").read_text("utf-8")
+        from enty import redes
+        self.assertGreaterEqual(int(re.search(r"timeout-minutes: (\d+)", yml)[1]) - redes.LIMITE_MIN, 10)
 
     def test_falta_la_llave(self):
         from enty import redes

@@ -1,0 +1,187 @@
+{
+  "slug": "tito-no-quiere-despertar",
+  "theme": "despertar con calma",
+  "setting": "los girasoles",
+  "moral_es": "despertar poquito a poquito empieza bien el día",
+  "title_es": "¡Tito no se quiere despertar! 🌻",
+  "title_en": "Tito Doesn't Want to Wake Up! 🌻",
+  "description_es": "¿En tu casa cuesta trabajo despertar por las mañanas? Kiki quiere que Tito se levante ya, y Enty conoce un truco más suavecito. Un cuento para empezar el día con una risa.",
+  "description_en": "Are mornings hard at your house? Kiki wants Tito up right now, but Enty knows a gentler trick. A story to start the day with a giggle.",
+  "scenes": [
+    {
+      "narration_es": "¡Quiquiriquí! ¡Arriba, Tito, que ya salió el sol!",
+      "narration_en": "Cock-a-doodle-doo! Up, Tito, the sun is out!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito ni se movió. —Cinco minutitos más —dijo desde su casita.",
+      "narration_en": "Tito didn't budge. \"Five more minutes,\" he said from inside his shell.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Zum, zum! —¡Vamos, vamos, vamos! —gritaba Kiki, dando vueltas y vueltas.",
+      "narration_en": "Zoom, zoom! \"Come on, come on, come on!\" shouted Kiki, flying round and round.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Despacito —dijo Enty—. Primero un ojito, luego el otro… ¡y un bostezo!",
+      "narration_en": "\"Slowly,\" said Enty. \"First one eye, then the other... and a yawn!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito se estiró largo, largo, larguísimo, como tallo de girasol.",
+      "narration_en": "Tito stretched out long, longer, longest, just like a sunflower stem.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Listo! ¿Jugamos, Kiki? Pero Kiki, de tanto volar… ¡se quedó dormida!",
+      "narration_en": "\"Ready! Shall we play, Kiki?\" But after all that flying, Kiki had fallen asleep!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "tito"
+    }
+  ]
+}

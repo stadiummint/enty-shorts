@@ -1,0 +1,195 @@
+{
+  "slug": "la-estrella-que-respira",
+  "theme": "respirar para dormir",
+  "setting": "el bosque de noche",
+  "moral_es": "respirar despacito llama al sueño",
+  "title_es": "La estrella que respira con Enty ⭐",
+  "title_en": "The Star That Breathes with Enty ⭐",
+  "description_es": "¿A tu peque le cuesta calmarse en la noche? Enty y Lumi respiran junto a una estrella, adentro y afuera, hasta que llega el sueño. Un cuento tranquilo para hacerlo juntos en la cama.",
+  "description_en": "Does your little one have trouble settling down at night? Enty and Lumi breathe along with a star, in and out, until sleep arrives. A calm story to do together in bed.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… ¿Ves esa estrella? Crece… y se achica. ¡Está respirando!",
+      "narration_en": "Shhh... See that star? It grows... and it shrinks. It's breathing!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Enty no tenía sueño. ¡Sus pies todavía querían saltar!",
+      "narration_en": "Enty wasn't sleepy. Those little feet still wanted to jump!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Respira con ella —susurró Lumi—. Aire adentro, como oliendo una flor.",
+      "narration_en": "\"Breathe with it,\" whispered Lumi. \"Breathe in, like you're smelling a flower.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Y aire afuera, como soplando una hojita. Fuuu… muy despacito.",
+      "narration_en": "\"And breathe out, like you're blowing on a leaf. Whoooo... nice and slow.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "verde"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "La estrella crece: adentro. La estrella descansa: afuera. Otra vez… fuuu.",
+      "narration_en": "The star grows: breathe in. The star rests: breathe out. Once more... whoooo.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "Enty se quedó dormido. La estrella sigue respirando… contigo. Adentro… afuera.",
+      "narration_en": "Enty fell asleep. The star keeps on breathing... with you. In... and out.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ]
+    }
+  ]
+}

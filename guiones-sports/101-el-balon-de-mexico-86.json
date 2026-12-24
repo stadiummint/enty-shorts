@@ -1,0 +1,97 @@
+{
+  "slug": "el-balon-de-mexico-86",
+  "deporte": "futbol",
+  "tema": "ciencia",
+  "title_es": "¿Qué tenía de especial el balón de México 86? ⚽",
+  "title_en": "What was so special about the 1986 World Cup ball? ⚽",
+  "miniatura": "El balón de México 86",
+  "description_es": "El Azteca, de México 1986, fue el primer balón sintético de un Mundial. El de España 1982 fue el último de cuero, y el nuevo absorbía mucha menos agua.",
+  "description_en": "The Azteca, from Mexico 1986, was the first synthetic World Cup ball. The 1982 ball was the last leather one, and the new one soaked up far less water.",
+  "hashtags": [
+    "Futbol",
+    "Mexico86",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls",
+    "https://en.wikipedia.org/wiki/Adidas_Azteca"
+  ],
+  "verificado": "2026-12-24: primer balón sintético de un Mundial y dibujos inspirados en la arquitectura azteca (adidas, Wikipedia); 1982, el último de cuero, y menos absorción de agua (adidas).",
+  "scenes": [
+    {
+      "narration_es": "¿Qué tenía de especial el balón de México ochenta y seis? No era de cuero.",
+      "narration_en": "What was so special about the ball of Mexico eighty-six? It wasn't leather.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hasta España, en mil novecientos ochenta y dos, los Mundiales se jugaron con cuero.",
+      "narration_en": "Up to Spain, in nineteen eighty-two, World Cups were played with leather.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1982",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "fabrica",
+        "objeto": "balon_cafe",
+        "cifra": {
+          "valor": "1982",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El problema era la lluvia: el cuero absorbía agua. El sintético, mucho menos.",
+      "narration_en": "The problem was rain: leather soaked up water. Synthetic took in far less.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "sostiene",
+        "objeto": "balon"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Se llamó Azteca, y sus dibujos venían de los templos y murales de México.",
+      "narration_en": "It was called Azteca, and its patterns came from Mexico's temples and murals.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1986",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon",
+        "titulo": "AZTECA"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "El cuero ya no volvió. ¿Cuál es tu balón favorito de un Mundial? Comenta.",
+      "narration_en": "Leather never came back. What is your favorite World Cup ball? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "verde"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

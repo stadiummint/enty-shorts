@@ -1,0 +1,184 @@
+{
+  "slug": "quien-ronca-en-el-jardin",
+  "theme": "averiguar qué es un ruido raro",
+  "setting": "el jardín de noche",
+  "moral_es": "mirar con calma y en compañía quita el susto",
+  "title_es": "¿Quién ronca en el jardín, Nubi? 😴",
+  "title_en": "Who's Snoring in the Garden, Nubi? 😴",
+  "description_es": "¿A tu peque le asustan los ruidos de la noche? Nubi y Lumi buscan de dónde viene un ruido muy raro y se llevan una sorpresa. Un cuento gracioso para ir a dormir sin miedo.",
+  "description_en": "Do nighttime noises scare your little one? Nubi and Lumi track down a very strange sound and get a surprise. A funny bedtime story to fall asleep without fear.",
+  "scenes": [
+    {
+      "narration_es": "¡Ron, ron, ron! ¿Qué suena tan fuerte en la oscuridad?",
+      "narration_en": "Snore, snore, snore! What's making that loud noise in the dark?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Nubi tembló. —¿Será un oso? ¿Será un tren? ¿Será mi pancita?",
+      "narration_en": "Nubi trembled. \"Is it a bear? Is it a train? Is it my tummy?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Vamos a ver, juntos y despacito —dijo Lumi, y prendió su luz.",
+      "narration_en": "\"Let's go see, together and slowly,\" said Lumi, and turned on her light.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "¡Ron, ron, ron! Algo respiraba muy cerquita, detrás de la flor.",
+      "narration_en": "Snore, snore, snore! Something was breathing close by, behind the flower.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.8,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "¡Era Tito! Se quedó dormido con todo y lentes.",
+      "narration_en": "It was Tito! He had fallen asleep with his glasses on.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Nubi bostezó y se acurrucó también. ¡Ron, ron! ¿Y ahora quién ronca?",
+      "narration_en": "Nubi yawned and snuggled up too. Snore, snore! Now who's snoring?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.25,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    }
+  ]
+}

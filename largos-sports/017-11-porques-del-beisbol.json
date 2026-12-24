@@ -1,0 +1,924 @@
+{
+  "slug": "11-porques-del-beisbol",
+  "title_es": "11 porqués del béisbol que casi nadie sabe responder ⚾",
+  "title_en": "11 baseball questions almost nobody can answer ⚾",
+  "miniatura": "Los porqués del béisbol",
+  "description_es": "Por qué bajaron el montículo, por qué Boston tiene un muro gigante, por qué el mánager va uniformado y por qué todos se estiran en la séptima. Once respuestas del béisbol, verificadas con dos fuentes o más.",
+  "description_en": "Why the mound was lowered, why Boston has a giant wall, why the manager wears a uniform and why everyone stretches in the seventh. Eleven baseball answers, each checked against two or more sources.",
+  "tags": [
+    "curiosidades del béisbol",
+    "reglas del béisbol",
+    "historia del béisbol",
+    "grandes ligas",
+    "serie del caribe",
+    "por qué",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Beisbol",
+    "GrandesLigas",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-24: cada respuesta con 2 fuentes abiertas o más. Hiedra de Wrigley: las fuentes no coinciden en quién la plantó (familia Clavey o jardineros del estadio), por eso no se nombra a nadie. Séptima entrada: origen sin confirmar, se dice así. Bases: 4.5 pulgadas menos entre primera y segunda son 11.4 cm.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué en el béisbol todos se paran a estirarse en la séptima entrada?",
+      "narration_en": "Why does everyone in baseball stand up to stretch in the seventh inning?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato",
+      "deporte": "beisbol"
+    },
+    {
+      "narration_es": "Hoy van once preguntas del béisbol que casi nadie sabe responder, aunque las vea en cada juego.",
+      "narration_en": "Today, eleven baseball questions almost nobody can answer, even if they see them every game.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico",
+      "deporte": "beisbol"
+    },
+    {
+      "narration_es": "Hay un pasto que se murió bajo techo, un muro contra los mirones y un bate famoso que nunca tocó la pelota.",
+      "narration_en": "There's grass that died indoors, a wall against freeloaders and a famous bat that never touched the ball.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh",
+      "deporte": "beisbol"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El montículo que tuvieron que bajar",
+      "capitulo_en": "The mound they had to lower",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/why-was-the-mound-lowered-in-1968/c-158689966",
+        "https://en.wikipedia.org/wiki/1968_in_baseball"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el pitcher lanza desde una lomita que hoy es más baja que antes? Porque los lanzadores dominaban demasiado.",
+          "narration_en": "Why does the pitcher throw from a hill that's lower than it used to be? Because pitchers were too dominant.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos sesenta y ocho casi nadie bateaba. Le dicen el año del pitcher.",
+          "narration_en": "In nineteen sixty-eight almost nobody could hit. It's known as the Year of the Pitcher.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Bob Gibson, de San Luis, terminó con una efectividad de uno punto doce: apenas una carrera limpia por juego.",
+          "narration_en": "Bob Gibson, of St. Louis, finished with a one point one two earned run average: about one run a game.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1.12"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y Carl Yastrzemski fue campeón de bateo con trescientos uno, el promedio más bajo de un campeón.",
+          "narration_en": "And Carl Yastrzemski won a batting title hitting three oh one, the lowest average ever for a champion.",
+          "visual": {
+            "tipo": "numero",
+            "valor": ".301"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Entonces bajaron el montículo de quince a diez pulgadas y también achicaron la zona de strike.",
+          "narration_en": "So they lowered the mound from fifteen inches to ten, and shrank the strike zone too.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1968",
+                "valor": "15"
+              },
+              {
+                "etiqueta": "1969",
+                "valor": "10"
+              }
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Funcionó. Al año siguiente, las carreras por juego subieron de casi siete a poco más de ocho.",
+          "narration_en": "It worked. The next year, runs per game went from almost seven to a bit over eight.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Desde entonces, el montículo mide lo mismo: diez pulgadas, unos veinticinco centímetros.",
+          "narration_en": "Since then, the mound has stayed the same: ten inches, about twenty-five centimeters.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El bateador que no juega a la defensa",
+      "capitulo_en": "The hitter who doesn't play defense",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/ron-blomberg-first-mlb-designated-hitter",
+        "https://en.wikipedia.org/wiki/Designated_hitter"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué hay un jugador que solo batea y nunca sale a defender? Porque los pitchers bateaban muy mal.",
+          "narration_en": "Why is there a player who only hits and never takes the field? Because pitchers were terrible hitters.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En enero de mil novecientos setenta y tres, los dueños de la Liga Americana votaron ocho a cuatro para probar la idea.",
+          "narration_en": "In January of nineteen seventy-three, American League owners voted eight to four to try the idea.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8-4"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primero fue Ron Blomberg, de los Yankees, el seis de abril. Estaba lastimado de la pierna y no podía correr tras la pelota.",
+          "narration_en": "The first was Ron Blomberg, of the Yankees, on April sixth. He had a leg injury and couldn't play the field.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1973",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Llegó a batear con las bases llenas… y recibió base por bolas. Hizo historia sin tocar la pelota.",
+          "narration_en": "He came up with the bases loaded… and walked. He made history without touching the ball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Aun así, su bate se fue directo al Salón de la Fama.",
+          "narration_en": "Even so, his bat went straight to the Hall of Fame.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La Liga Nacional se resistió casi medio siglo. Lo adoptó para siempre en dos mil veintidós.",
+          "narration_en": "The National League held out for almost half a century. It adopted the rule for good in twenty twenty-two.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1973",
+              "2022"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El muro verde de Boston",
+      "capitulo_en": "Boston's green wall",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/why-was-fenway-parks-green-monster-built/c-283927500",
+        "https://en.wikipedia.org/wiki/Green_Monster"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el estadio de Boston tiene un muro gigante en el jardín izquierdo? Para que nadie viera el juego gratis.",
+          "narration_en": "Why does Boston's ballpark have a giant wall in left field? So nobody could watch the game for free.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Detrás había edificios, y la gente se asomaba desde las ventanas y las azoteas. El dueño mandó poner una barda.",
+          "narration_en": "There were buildings behind it, and people watched from windows and rooftops. The owner put up a fence.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Primero fue de madera. Después de un incendio, en mil novecientos treinta y cuatro la rehicieron más fuerte.",
+          "narration_en": "First it was made of wood. After a fire, in nineteen thirty-four, they rebuilt it stronger.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1934",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy mide once metros de alto, más que un edificio de tres pisos.",
+          "narration_en": "Today it's eleven meters tall, higher than a three-story building.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11",
+            "unidad": "m"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Estaba tapizada de anuncios. En mil novecientos cuarenta y siete los quitaron, la pintaron de verde y nació el Monstruo Verde.",
+          "narration_en": "It was covered in ads. In nineteen forty-seven they removed them, painted it green, and the Green Monster was born.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1947",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Su marcador todavía se cambia a mano, con una persona metida detrás del muro.",
+          "narration_en": "Its scoreboard is still changed by hand, by someone standing behind the wall.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y desde dos mil tres hay asientos arriba del muro. El que antes tapaba la vista ahora tiene de las mejores.",
+          "narration_en": "And since two thousand three there have been seats on top of the wall. What once blocked the view now has one of the best.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2003",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La pared cubierta de plantas",
+      "capitulo_en": "The wall covered in plants",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/origin-of-wrigley-field-ivy",
+        "https://baseballhall.org/discover/wrigley-field-ivy",
+        "https://en.wikipedia.org/wiki/Cubs_Park"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el estadio de los Cachorros de Chicago tiene la barda llena de hiedra? Porque el dueño quería que pareciera un parque.",
+          "narration_en": "Why is the Chicago Cubs' outfield wall covered in ivy? Because the owner wanted it to feel like a park.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La plantaron en septiembre de mil novecientos treinta y siete, cuando arreglaron las gradas y pusieron marcador nuevo.",
+          "narration_en": "It was planted in September of nineteen thirty-seven, when they redid the bleachers and added a new scoreboard.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1937",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Mezclaron dos plantas: una hiedra que dura muchos años y una enredadera que crece más rápido.",
+          "narration_en": "They mixed two plants: an ivy that lasts for years and a vine that grows faster.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero la hiedra se come las pelotas. A veces una se mete entre las hojas y ya no sale.",
+          "narration_en": "But the ivy swallows baseballs. Sometimes one rolls into the leaves and never comes out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Entonces el jardinero levanta los brazos y el umpire marca doble.",
+          "narration_en": "Then the outfielder raises his arms and the umpire calls a double.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Eso sí: si mete la mano a buscarla, la jugada sigue viva y todos pueden correr.",
+          "narration_en": "But if he reaches in to look for it, the play is still alive and everyone can run.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Por eso el novato que no conoce la regla puede regalar una carrera por buscar entre las hojas.",
+          "narration_en": "So a rookie who does not know the rule can give away a run by digging through the leaves.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El pasto que se murió bajo techo",
+      "capitulo_en": "The grass that died indoors",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/remembering-the-astrodome-houston-astros",
+        "https://sabr.org/journal/article/the-rise-and-fall-of-artificial-turf/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué se inventó jugar en pasto artificial? Porque en Houston se les murió el de verdad.",
+          "narration_en": "Why did ballplayers start playing on fake grass? Because in Houston the real grass died.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos sesenta y cinco abrió el Astrodome, un estadio de béisbol con techo.",
+          "narration_en": "In nineteen sixty-five the Astrodome opened, a ballpark with a roof.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1965",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El techo tenía cuatro mil quinientas noventa y seis ventanas para que el pasto recibiera sol.",
+          "narration_en": "The roof had four thousand five hundred ninety-six windows so the grass could get sunlight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4596"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El problema: el reflejo era tan fuerte que los jugadores perdían de vista los elevados.",
+          "narration_en": "The problem: the glare was so strong that fielders lost sight of fly balls.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pintaron las ventanas. Los jugadores ya veían, pero el pasto se quedó sin luz y se secó.",
+          "narration_en": "They painted the windows. The players could see again, but the grass lost its light and dried up.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Terminaron el año sobre tierra pintada de verde. En mil novecientos sesenta y seis pusieron la alfombra que hoy conocemos como AstroTurf.",
+          "narration_en": "They finished the year on dirt painted green. In nineteen sixty-six they rolled out what we now call AstroTurf.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las bases que crecieron",
+      "capitulo_en": "The bases that grew",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/mlb-2023-rule-changes-pitch-timer-larger-bases-shifts",
+        "https://global.espn.com/mlb/story/_/id/35631564/2023-mlb-rule-changes-pitch-clock-end-shift-bigger-bases",
+        "https://www.news4jax.com/sports/2023/10/02/mlb-game-time-drops-24-minutes-to-240-with-pitch-clock-players-steal-most-bases-since-1987/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué las bases de Grandes Ligas son más grandes que hace unos años? Para que nadie choque.",
+          "narration_en": "Why are the bases in the majors bigger than they were a few years ago? So nobody collides.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En dos mil veintitrés pasaron de quince a dieciocho pulgadas por lado.",
+          "narration_en": "In twenty twenty-three they went from fifteen to eighteen inches per side.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "2022",
+                "valor": "15"
+              },
+              {
+                "etiqueta": "2023",
+                "valor": "18"
+              }
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La idea es que el corredor y el que cubre la base tengan cada quien su espacio, sobre todo en primera.",
+          "narration_en": "The idea is that the runner and the fielder each get their own space, especially at first.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero también acercó las bases. Entre primera y segunda hay unos once centímetros menos.",
+          "narration_en": "But it also brought the bases closer. There are about eleven fewer centimeters between first and second.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11",
+            "unidad": "cm"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Parece poco. Ese año los robos de base pasaron de dos mil cuatrocientos ochenta y seis a tres mil quinientos tres.",
+          "narration_en": "It sounds tiny. That year stolen bases jumped from two thousand four hundred eighty-six to three thousand five hundred three.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "2022",
+                "valor": "2486"
+              },
+              {
+                "etiqueta": "2023",
+                "valor": "3503"
+              }
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "No fue solo por las bases: también limitaron las veces que el pitcher puede intentar sorprender al corredor.",
+          "narration_en": "It wasn't only the bases: they also limited how often a pitcher can try to pick off a runner.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El reloj del pitcher",
+      "capitulo_en": "The pitcher's clock",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/mlb-2023-rule-changes-pitch-timer-larger-bases-shifts",
+        "https://www.mlb.com/news/mlb-attendance-mlb-tv-post-big-numbers-in-2023",
+        "https://www.news4jax.com/sports/2023/10/02/mlb-game-time-drops-24-minutes-to-240-with-pitch-clock-players-steal-most-bases-since-1987/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué ahora hay un reloj corriendo mientras el pitcher se prepara? Porque los juegos ya eran eternos.",
+          "narration_en": "Why is there now a clock running while the pitcher gets ready? Because games had become endless.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En dos mil veintiuno, el promedio llegó a tres horas con diez minutos, el más largo de la historia.",
+          "narration_en": "In twenty twenty-one, the average reached three hours and ten minutes, the longest ever.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3:10"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Desde dos mil veintitrés, el pitcher tiene quince segundos para lanzar si no hay nadie en base.",
+          "narration_en": "Since twenty twenty-three, the pitcher has had fifteen seconds to throw when nobody is on base.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "15",
+            "unidad": "s"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Con corredores son veinte. Si se tarda, le cantan una bola.",
+          "narration_en": "With runners on, it's twenty. If he takes too long, it's called a ball.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20",
+            "unidad": "s"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El bateador también tiene prisa: si no está listo cuando faltan ocho segundos, le cantan un strike.",
+          "narration_en": "The hitter is in a hurry too: if he isn't ready with eight seconds left, it's a strike.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "unidad": "s"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En su primer año, los juegos duraron veinticuatro minutos menos.",
+          "narration_en": "In its first year, games got twenty-four minutes shorter.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "24",
+            "unidad": "min"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El promedio bajó a dos horas con cuarenta minutos. No eran tan rápidos desde mil novecientos ochenta y cinco.",
+          "narration_en": "The average dropped to two hours and forty minutes. They had not been that quick since nineteen eighty-five.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La primera bola del presidente",
+      "capitulo_en": "The president's first pitch",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.history.com/this-day-in-history/april-14/historic-baseball-pitches-presidents",
+        "https://www.nationalgeographic.com/history/article/first-pitch-baseball-opening-day-tradition"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un invitado lanza la primera bola antes del juego? La costumbre se hizo famosa por un presidente.",
+          "narration_en": "Why does a guest throw a first pitch before the game? A president made the custom famous.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El catorce de abril de mil novecientos diez, William Taft fue al juego inaugural en Washington.",
+          "narration_en": "On April fourteenth, nineteen ten, William Taft went to the season opener in Washington.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1910",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Le dieron la pelota y la lanzó desde su asiento. La recibió Walter Johnson, el pitcher estrella del equipo.",
+          "narration_en": "He was handed the ball and threw it from his seat. Walter Johnson, the team's star pitcher, caught it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Johnson salió inspirado: ganó tres a cero y solo permitió un hit.",
+          "narration_en": "Johnson was inspired: he won three to nothing and gave up a single hit.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3-0"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y Taft no fue solo a la foto: se quedó hasta el final del juego.",
+          "narration_en": "And Taft was not there just for the picture: he stayed until the end of the game.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los presidentes siguieron lanzando desde la tribuna hasta mil novecientos ochenta y ocho, cuando Ronald Reagan lo hizo desde el montículo.",
+          "narration_en": "Presidents kept throwing from the stands until nineteen eighty-eight, when Ronald Reagan did it from the mound.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1988",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Taft volvió al año siguiente, y la costumbre se quedó.",
+          "narration_en": "Taft came back the next year, and the custom stuck.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El mánager vestido de pelotero",
+      "capitulo_en": "The manager dressed like a player",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/why-do-mlb-managers-wear-uniforms",
+        "https://www.mentalfloss.com/sports/baseball/why-do-baseball-managers-wear-uniforms"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el mánager de béisbol usa uniforme, si el entrenador de otros deportes va de traje?",
+          "narration_en": "Why does a baseball manager wear a uniform, when coaches in other sports wear a suit?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Porque al principio el que mandaba en el campo era un jugador: el capitán. Y claro, iba uniformado.",
+          "narration_en": "Because at first the person in charge on the field was a player: the captain. So of course he was in uniform.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El mánager era otra persona. Llevaba las cuentas y compraba los boletos del tren.",
+          "narration_en": "The manager was someone else. He handled the books and the travel.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hacia mil novecientos los papeles se separaron. El líder dejó de jugar, pero no se quitó el uniforme.",
+          "narration_en": "Around nineteen hundred the roles split. The leader stopped playing, but he never took off the uniform.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hubo un rebelde famoso: Connie Mack dirigió a los Atléticos de Filadelfia de traje y corbata.",
+          "narration_en": "There was a famous rebel: Connie Mack ran the Philadelphia Athletics in a suit and tie.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo curioso es que ninguna regla le ordena al mánager vestirse así. Es pura costumbre.",
+          "narration_en": "The funny thing is that no rule tells the manager to dress that way. It's pure habit.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "A los coaches sí se les exige. El reglamento no le pide lo mismo al mánager.",
+          "narration_en": "Coaches are required to wear it. The rulebook does not ask the same of the manager.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "México llega a la Serie del Caribe",
+      "capitulo_en": "Mexico joins the Caribbean Series",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1949_Caribbean_Series",
+        "https://sabr.org/journal/article/baseball-latin-style/",
+        "https://en.wikipedia.org/wiki/1976_Caribbean_Series",
+        "https://www.clarosports.com/beisbol/mexicano/naranjeros-de-hermosillo-en-la-serie-del-caribe/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué México no aparece entre los primeros campeones de la Serie del Caribe? Porque llegó veintidós años después.",
+          "narration_en": "Why isn't Mexico among the first champions of the Caribbean Series? Because it arrived twenty-two years later.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La primera se jugó en La Habana, en mil novecientos cuarenta y nueve, con Cuba, Venezuela, Panamá y Puerto Rico.",
+          "narration_en": "The first was played in Havana, in nineteen forty-nine, with Cuba, Venezuela, Panama and Puerto Rico.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1949",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ganó el Almendares, de Cuba, sin perder un solo juego: seis de seis.",
+          "narration_en": "Almendares, of Cuba, won it without losing a single game: six for six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6-0"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cuba salió después de mil novecientos sesenta. La serie se apagó unos años y volvió en mil novecientos setenta.",
+          "narration_en": "Cuba left after nineteen sixty. The series went dark for some years and returned in nineteen seventy.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1960",
+              "1970"
+            ]
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "México entró al año siguiente, con los Naranjeros de Hermosillo.",
+          "narration_en": "Mexico joined the following year, with the Naranjeros of Hermosillo.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1971",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y en mil novecientos setenta y seis, los mismos Naranjeros le dieron el primer título, con Héctor Espino como el jugador más valioso.",
+          "narration_en": "And in nineteen seventy-six, those same Naranjeros won its first title, with Héctor Espino as the most valuable player.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1976",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El descanso de la séptima",
+      "capitulo_en": "The seventh-inning stretch",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.history.com/articles/baseball-seventh-inning-stretch-origin",
+        "https://en.wikipedia.org/wiki/Seventh-inning_stretch"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué todos se paran a estirarse en la séptima entrada? La respuesta honesta: nadie lo sabe con certeza.",
+          "narration_en": "Why does everyone stand up to stretch in the seventh inning? The honest answer: nobody knows for sure.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La historia más famosa dice que el presidente Taft se levantó a estirar las piernas, y el público se paró por respeto.",
+          "narration_en": "The most famous story says President Taft got up to stretch his legs, and the crowd stood out of respect.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1910",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Otra dice que un maestro de Nueva York, el hermano Jasper, pidió una pausa porque sus alumnos ya no aguantaban sentados.",
+          "narration_en": "Another says a New York teacher, Brother Jasper, asked for a break because his students couldn't sit still.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1882",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero hay una carta más vieja que las dos. La escribió Harry Wright, mánager de Cincinnati, en mil ochocientos sesenta y nueve.",
+          "narration_en": "But there's a letter older than both. Harry Wright, the Cincinnati manager, wrote it in eighteen sixty-nine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1869",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ahí cuenta que en la séptima la gente se levanta, estira brazos y piernas, y a veces hasta camina.",
+          "narration_en": "In it he says that in the seventh people get up, stretch their arms and legs, and sometimes walk around.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que la costumbre tiene más de ciento cincuenta años, y su inventor sigue siendo un misterio.",
+          "narration_en": "So the custom is more than a hundred and fifty years old, and its inventor is still a mystery.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y tiene sentido: después de dos horas sentado, cualquiera necesita estirarse.",
+          "narration_en": "And it makes sense: after two hours in a seat, anyone needs a stretch.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un montículo más bajo, una barda con plantas, un mánager que no se quitó el uniforme. En el béisbol todo tiene su historia.",
+      "narration_en": "A lower mound, a wall full of plants, a manager who never took off his uniform. In baseball, everything has a story.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato",
+      "deporte": "beisbol"
+    },
+    {
+      "narration_es": "¿Cuántas de las once sabías? ¿Qué otra cosa del béisbol quieres que te expliquemos? Dinos en los comentarios.",
+      "narration_en": "How many of the eleven did you know? What else about baseball should we explain? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico",
+      "deporte": "beisbol"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh",
+      "deporte": "beisbol"
+    }
+  ]
+}

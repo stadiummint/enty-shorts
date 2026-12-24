@@ -1,0 +1,213 @@
+{
+  "slug": "un-abrazo-en-una-hoja",
+  "theme": "mandar cariño de lejos",
+  "setting": "la colina al atardecer",
+  "moral_es": "el cariño llega aunque estemos lejos",
+  "title_es": "¡Lumi manda un abrazo por el aire! 🍃",
+  "title_en": "Lumi Sends a Hug Through the Air! 🍃",
+  "description_es": "¿Tu peque extraña a los abuelitos que viven lejos? Lumi quiere mandarle un abrazo a su abuelita y sus amigos le ayudan. Un cuento lleno de cariño para verlo en familia.",
+  "description_en": "Does your little one miss grandparents who live far away? Lumi wants to send her grandma a hug, and her friends help. A story full of love to watch as a family.",
+  "scenes": [
+    {
+      "narration_es": "¡Fiuuu! Una hoja vuela por el cielo. ¿Qué lleva adentro?",
+      "narration_en": "Whoosh! A leaf is flying across the sky. What is it carrying?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "verde"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Es de Lumi. Extraña a su abuelita, que vive lejos, muy lejos.",
+      "narration_en": "It's from Lumi. She misses her grandma, who lives far, far away.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Quiero mandarle un abrazo. Pero… ¿cómo se envuelve un abrazo?",
+      "narration_en": "\"I want to send her a hug. But... how do you wrap a hug?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¡En una hoja! —dijo Enty—. Dale un beso y ponle tu corazón.",
+      "narration_en": "\"In a leaf!\" said Enty. \"Give it a kiss and add your heart.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        },
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Nubi sopló suavecito y la hoja subió, subió y subió. ¡Buen viaje!",
+      "narration_en": "Nubi blew softly, and the leaf went up, up and up. Have a good trip!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.6,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "verde"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Esa noche, muy lejos, una lucecita parpadeó: ¡un abrazo de regreso!",
+      "narration_en": "That night, far away, a tiny light blinked: a hug sent right back!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "slug": "12-apodos-del-futbol-de-mexico-y-argentina",
+  "title_es": "¿Por qué les dicen así? 12 apodos del fútbol de México y Argentina ⚽",
+  "title_en": "Why are they called that? 12 soccer nicknames from Mexico & Argentina ⚽",
+  "miniatura": "¿Por qué les dicen así?",
+  "description_es": "Chivas, Millonarios, Xeneizes, Águilas, La Academia, La Máquina, Pumas, Cuervos y más: de dónde salió el apodo de doce equipos de México y Argentina, con dos fuentes o más por cada uno.",
+  "description_en": "Chivas, Millonarios, Xeneizes, Águilas, La Academia, La Máquina, Pumas, Cuervos and more: where the nicknames of twelve clubs from Mexico and Argentina come from, each checked against two or more sources.",
+  "tags": [
+    "apodos del fútbol",
+    "por qué le dicen",
+    "chivas",
+    "river plate",
+    "boca juniors",
+    "club américa",
+    "liga mx",
+    "fútbol argentino",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "LigaMX",
+    "FutbolArgentino"
+  ],
+  "verificado": "2026-12-24: cada apodo con 2 fuentes abiertas o más. Rosario: sin pruebas firmes (La Capital), se cuenta como leyenda. Pincharratas y La Máquina: varias versiones, se dicen. Chivas: partido del 30 de septiembre de 1948 y titular del día siguiente (Goal da el 1 de octubre como fecha del partido). Rayados de Monterrey se descartó porque las fuentes no coinciden (1952 o 1965).",
+  "intro": [
+    {
+      "narration_es": "¿Por qué a un equipo de fútbol le dicen Chivas, a otro Cuervos y a otro Millonarios?",
+      "narration_en": "Why is one soccer team called the Goats, another the Ravens and another the Millionaires?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato",
+      "deporte": "futbol"
+    },
+    {
+      "narration_es": "Hoy van doce apodos del fútbol de México y Argentina, y la historia que hay detrás de cada uno.",
+      "narration_en": "Today, twelve nicknames from Mexican and Argentine soccer, and the story behind each one.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico",
+      "deporte": "futbol"
+    },
+    {
+      "narration_es": "Hay un globo que cruzó tres países, un sacerdote que prestó su patio y un partido que quizá nunca pasó.",
+      "narration_en": "There's a balloon that crossed three countries, a priest who lent his yard and a match that may never have happened.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh",
+      "deporte": "futbol"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Las Chivas del Guadalajara",
+      "capitulo_en": "The Goats of Guadalajara",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/es/noticias/por-que-le-dicen-chivas-al-guadalajara/6azrfu8b540q1rzjtiy0tbaev",
+        "https://grupoanimal.mx/deportes/liga-mx-chivas-atlas-clasico-tapatio-burla-leyenda"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué al Guadalajara le dicen Chivas? Por un partido tan malo que lo compararon con un rebaño.",
+          "narration_en": "Why is Guadalajara called Chivas, the goats? Because of a match so bad they were compared to a herd.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en mil novecientos cuarenta y ocho, contra el Tampico, en el Parque Oro.",
+          "narration_en": "It was in nineteen forty-eight, against Tampico, at Parque Oro.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1948",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ganaron uno a cero, pero corriendo sin orden. Desde la tribuna se oyó un grito: ¡parecen chivas!",
+          "narration_en": "They won one to nothing, but running around with no order. A shout came from the stands: they look like goats!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1-0"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al día siguiente, un periodista del diario El Informador puso la palabra en el titular.",
+          "narration_en": "The next day, a journalist from the newspaper El Informador put the word in the headline.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El titular decía que habían jugado a las carreras y que ganaron las chivas, uno a cero.",
+          "narration_en": "The headline said they had played a running race and that the goats had won, one to nothing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los del Atlas, su rival, la usaron para burlarse. Hoy es el orgullo del club.",
+          "narration_en": "Fans of Atlas, their rival, used it to make fun of them. Today it's the club's pride.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Lo que empezó como una crítica terminó siendo uno de los apodos más conocidos del país.",
+          "narration_en": "What began as criticism ended up as one of the best-known nicknames in the country.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Millonarios de River",
+      "capitulo_en": "River's Millionaires",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/es-ar/noticias/por-que-a-river-plate-le-dicen-millonarios/1dc525qhwdrh71ii1khx6rfpa7",
+        "https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a River le dicen Millonarios? Porque gastó una fortuna cuando nadie lo hacía.",
+          "narration_en": "Why is River called the Millionaires? Because it spent a fortune when nobody else did.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos treinta y uno, el fútbol argentino se hizo profesional y River salió de compras.",
+          "narration_en": "In nineteen thirty-one, Argentine soccer turned professional and River went shopping.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1931",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Primero pagó diez mil pesos por Carlos Peucelle, un delantero al que apodaban Barullo.",
+          "narration_en": "First it paid ten thousand pesos for Carlos Peucelle, a forward nicknamed Barullo.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10000"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al año siguiente puso treinta y cinco mil por Bernabé Ferreyra, del Tigre. Era un récord mundial.",
+          "narration_en": "The next year it paid thirty-five thousand for Bernabé Ferreyra, of Tigre. It was a world record.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "35000"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En total, esa campaña le costó ciento cinco mil pesos. Para la época, una locura.",
+          "narration_en": "In total, that campaign cost it one hundred five thousand pesos. For the time, it was madness.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "105000"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Valió la pena? Bernabé metió cuarenta y tres goles esa temporada y River fue campeón.",
+          "narration_en": "Was it worth it? Bernabé scored forty-three goals that season and River were champions.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "43"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El dinero se acabó de gastar hace mucho. El apodo se quedó gratis.",
+          "narration_en": "The money was spent long ago. The nickname stayed for free.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Boca y la palabra que vino en barco",
+      "capitulo_en": "Boca and the word that came by ship",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/es-ar/noticias/por-que-a-boca-le-dicen-xeneizes/tmhhriang7fb1cn9n63q50na7",
+        "https://www.canal26.com/deportes/2023/08/12/de-millonarios-a-xeneizes-las-historias-de-origen-de-los-apodos-de-los-clubes-argentinos/",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué quiere decir xeneize, el apodo de Boca? Quiere decir genovés, pero mal escrito.",
+          "narration_en": "What does xeneize, Boca's nickname, mean? It means Genoese, just misspelled.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El barrio de La Boca estaba lleno de familias italianas, y muchas venían del puerto de Génova.",
+          "narration_en": "The La Boca neighborhood was full of Italian families, and many came from the port of Genoa.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En su dialecto, la ciudad se llama Zena, y su gente, zenéixi.",
+          "narration_en": "In their dialect, the city is called Zena, and its people, zenéixi.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "De tanto repetirlo en Buenos Aires, la palabra se fue torciendo hasta quedar en xeneize.",
+          "narration_en": "Repeated over and over in Buenos Aires, the word slowly bent until it became xeneize.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El club lo fundaron en mil novecientos cinco unos muchachos del barrio, hijos de esos italianos.",
+          "narration_en": "The club was founded in nineteen oh five by some boys from the neighborhood, the sons of those Italians.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1905",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuando Boca cumplió cien años, eligió como símbolo una letra: la equis.",
+          "narration_en": "When Boca turned one hundred, it chose a single letter as its symbol: the X.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que cada vez que alguien grita xeneize, está nombrando un puerto de Italia.",
+          "narration_en": "So every time someone shouts xeneize, they are naming a port in Italy.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las Águilas del América",
+      "capitulo_en": "The Eagles of América",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.clarosports.com/futbol/liga-mx/por-que-al-club-america-le-dicen-las-aguilas/",
+        "https://www.record.com.mx/historia/por-que-al-america-le-dicen-las-aguilas-2026101003545154977"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué al América le dicen Águilas? Este apodo no nació en la tribuna, sino en una oficina.",
+          "narration_en": "Why is América called the Eagles? This nickname wasn't born in the stands, but in an office.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Durante décadas fueron los Cremas, los Azulcremas o los Canarios, por el color de la camiseta.",
+          "narration_en": "For decades they were the Creams, the Blue-creams or the Canaries, because of their shirt color.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos ochenta y uno llegó un presidente nuevo, Emilio Díez Barroso, y quiso cambiarle la cara al club.",
+          "narration_en": "In nineteen eighty-one a new president arrived, Emilio Díez Barroso, and he wanted to give the club a new face.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1981",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Buscaba un símbolo de fuerza y grandeza. Un canario no asustaba a nadie.",
+          "narration_en": "He was looking for a symbol of strength and greatness. A canary didn't scare anybody.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Junto con el nombre cambiaron los uniformes, los fichajes y hasta la forma de presentar al equipo.",
+          "narration_en": "Along with the name, they changed the uniforms, the signings and even how the team was presented.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Eligió el águila. Con los años, un ave de verdad empezó a volar sobre la cancha antes de los grandes partidos.",
+          "narration_en": "He picked the eagle. Over the years, a real bird began to fly over the field before big matches.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Casi todos los apodos los pone la gente. Este lo escogió la directiva, y la gente lo hizo suyo.",
+          "narration_en": "Fans come up with most nicknames. The front office chose this one, and the fans made it their own.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La Academia de Racing",
+      "capitulo_en": "Racing's Academy",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://billiken.lat/interesante/la-academia-cual-es-el-origen-del-apodo-de-racing-club/",
+        "https://en.wikipedia.org/wiki/Racing_Club_de_Avellaneda",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a Racing le dicen La Academia? Porque daba clases de fútbol, y sus rivales eran los alumnos.",
+          "narration_en": "Why is Racing called The Academy? Because it gave soccer lessons, and its rivals were the students.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Entre mil novecientos trece y mil novecientos diecinueve ganó siete ligas argentinas seguidas.",
+          "narration_en": "Between nineteen thirteen and nineteen nineteen it won seven Argentine leagues in a row.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1913",
+                "valor": "1"
+              },
+              {
+                "etiqueta": "1919",
+                "valor": "7"
+              }
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Nadie más ha logrado algo así en Argentina.",
+          "narration_en": "Nobody else has done anything like it in Argentina.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El apodo tiene hasta fecha: el primero de agosto de mil novecientos quince, cuando le ganó tres a cero a River.",
+          "narration_en": "The nickname even has a date: August first, nineteen fifteen, when it beat River three to nothing.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3-0"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Al salir, unas diez mil personas cantaban una sola palabra: academia.",
+          "narration_en": "On the way out, some ten thousand people were chanting a single word: academia.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10000"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Más de cien años después, la siguen cantando.",
+          "narration_en": "More than a hundred years later, they're still chanting it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Dicen que fue el primer club del mundo en ganar siete ligas al hilo.",
+          "narration_en": "It is said to have been the first club in the world to win seven leagues in a row.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La Máquina de Cruz Azul",
+      "capitulo_en": "Cruz Azul's Machine",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.record.com.mx/futbol/liga-mx/cruz-azul/la-historia-detras-del-apodo-la-maquina-celeste-y-el-cruz-azul-imparable",
+        "https://en.wikipedia.org/wiki/Cruz_Azul"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a Cruz Azul le dicen La Máquina? Unos dicen que por un tren, y otros, por cómo jugaba.",
+          "narration_en": "Why is Cruz Azul called The Machine? Some say it was a train, others say it was how they played.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El equipo lo formaron en mil novecientos veintisiete los trabajadores de una fábrica de cemento, en Hidalgo.",
+          "narration_en": "The team was formed in nineteen twenty-seven by workers at a cement factory, in Hidalgo.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1927",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Por eso también son los Cementeros. Y de esa planta salía un tren cargado hacia la Ciudad de México.",
+          "narration_en": "That's why they're also the Cement Makers. And a loaded train ran from that plant to Mexico City.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En los años setenta, el equipo aplastaba a todos: ganó seis ligas en esa década.",
+          "narration_en": "In the seventies, the team crushed everyone: it won six leagues that decade.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El cronista Ángel Fernández lo llamaba La Máquina en sus narraciones, y la gente lo repitió.",
+          "narration_en": "Broadcaster Ángel Fernández called it The Machine in his commentary, and people repeated it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que elige tu versión: el tren o el fútbol. Las dos avanzan sin frenar.",
+          "narration_en": "So pick your version: the train or the soccer. Neither one slows down.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Diablos Rojos de Avellaneda",
+      "capitulo_en": "The Red Devils of Avellaneda",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://billiken.lat/interesante/por-que-a-los-hinchas-de-independiente-se-los-llama-diablos-rojos/",
+        "https://www.canal26.com/deportes/2023/08/12/de-millonarios-a-xeneizes-las-historias-de-origen-de-los-apodos-de-los-clubes-argentinos/",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a Independiente le dicen los Diablos Rojos? Por cinco delanteros que nadie podía parar.",
+          "narration_en": "Why is Independiente called the Red Devils? Because of five forwards nobody could stop.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos veintiséis, el equipo de Avellaneda jugaba con una delantera de cinco.",
+          "narration_en": "In nineteen twenty-six, the team from Avellaneda played with a front line of five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1926",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Canaveri, Lalín, Ravaschino, Seoane y Orsi. Se movían tanto que volvían loca a la defensa.",
+          "narration_en": "Canaveri, Lalín, Ravaschino, Seoane and Orsi. They moved so much that they drove defenses crazy.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El periodista Hugo Marini escribió que esa delantera era endiablada.",
+          "narration_en": "Journalist Hugo Marini wrote that this front line was devilish.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La camiseta ya era roja. Lo demás se escribió solo: Diablos Rojos.",
+          "narration_en": "The shirt was already red. The rest wrote itself: Red Devils.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ese año fueron campeones sin perder un solo partido.",
+          "narration_en": "That year they were champions without losing a single match.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Marini tenía buen ojo: años después, también le puso el Ciclón a San Lorenzo.",
+          "narration_en": "Marini had a good eye: years later, he also named San Lorenzo the Cyclone.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Pumas que venían de otro deporte",
+      "capitulo_en": "The Pumas that came from another sport",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://unamglobal.unam.mx/global_revista/el-puma-emblema-de-la-universidad/",
+        "https://www.90min.com/es/posts/por-que-se-les-llama-los-pumas-a-los-de-la-unam"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué al equipo de la UNAM le dicen Pumas? El nombre no salió del fútbol, sino del fútbol americano.",
+          "narration_en": "Why is the UNAM team called the Pumas? The name didn't come from soccer, but from American football.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En los años cuarenta, la universidad tenía un entrenador de americano: Roberto Méndez, el Tapatío.",
+          "narration_en": "In the forties, the university had a football coach: Roberto Méndez, known as El Tapatío.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1942",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Para animar a sus jugadores, les decía que eran como pumas.",
+          "narration_en": "To fire up his players, he told them they were like pumas.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Les veía cinco cualidades del animal: fuerza, agresividad, valentía, rapidez e inteligencia.",
+          "narration_en": "He saw five of the animal's qualities in them: strength, aggression, courage, speed and intelligence.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Si lo piensas, es justo lo que le pedirías a cualquier delantero.",
+          "narration_en": "If you think about it, that is exactly what you would ask of any forward.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El nombre gustó tanto que pasó a los demás equipos de la universidad, y el de fútbol lo hizo famoso.",
+          "narration_en": "People liked it so much that it spread to the university's other teams, and the soccer team made it famous.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Cuervos y el sacerdote",
+      "capitulo_en": "The Ravens and the priest",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://442.perfil.com/noticias/futbol/lorenzo-massa-el-sacerdote-que-hizo-posible-la-fundacion-de-san-lorenzo.phtml",
+        "https://www.canal26.com/deportes/2023/08/12/de-millonarios-a-xeneizes-las-historias-de-origen-de-los-apodos-de-los-clubes-argentinos/",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a los de San Lorenzo les dicen Cuervos? Por la ropa negra de un sacerdote.",
+          "narration_en": "Why are San Lorenzo fans called the Ravens? Because of a priest's black clothes.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Unos chicos del barrio de Almagro jugaban a la pelota en la calle, donde pasaban los tranvías.",
+          "narration_en": "Some boys from the Almagro neighborhood played ball in the street, where the trams went by.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El padre Lorenzo Massa les abrió el patio de su iglesia para que jugaran sin peligro.",
+          "narration_en": "Father Lorenzo Massa opened his church yard to them so they could play safely.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos ocho, esos chicos fundaron el club y lo llamaron San Lorenzo.",
+          "narration_en": "In nineteen oh eight, those boys founded the club and named it San Lorenzo.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "A los sacerdotes, por la sotana negra, les decían cuervos. Y el apodo pasó del padre a toda la hinchada.",
+          "narration_en": "Priests were called ravens because of their black robes. And the nickname passed from the father to all the fans.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "También son el Ciclón, desde mil novecientos treinta y dos, por una delantera que arrasaba con todo.",
+          "narration_en": "They're also the Cyclone, since nineteen thirty-two, for a front line that swept everything away.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1932",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El Globo de Huracán",
+      "capitulo_en": "Huracán's Balloon",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.canal26.com/deportes/2023/08/12/de-millonarios-a-xeneizes-las-historias-de-origen-de-los-apodos-de-los-clubes-argentinos/",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs",
+        "https://diariodecuyo.com.ar/cartasdellector/A-112-anos-de-la-proeza-de-Jorge-Newbery-en-su-globo-Huracan-20211226-0084.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el escudo de Huracán es un globo? Porque el club se llama igual que uno que voló a tres países.",
+          "narration_en": "Why is Huracán's badge a balloon? Because the club shares its name with one that flew over three countries.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En diciembre de mil novecientos nueve, el aviador Jorge Newbery despegó de Buenos Aires en su globo, el Huracán.",
+          "narration_en": "In December of nineteen oh nine, aviator Jorge Newbery took off from Buenos Aires in his balloon, the Huracán.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1909",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cruzó Uruguay y bajó en Brasil. Fueron quinientos cincuenta kilómetros en el aire.",
+          "narration_en": "He crossed Uruguay and landed in Brazil. It was five hundred fifty kilometers in the air.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "550",
+            "unidad": "km"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Tardó trece horas, sin motor, empujado solo por el viento.",
+          "narration_en": "It took thirteen hours, with no engine, pushed only by the wind.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "13",
+            "unidad": "h"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Newbery se volvió un ídolo popular, y el globo, una celebridad.",
+          "narration_en": "Newbery became a popular idol, and the balloon, a celebrity.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Al club del barrio le encantó la hazaña y puso el globo en su escudo. Ahí sigue.",
+          "narration_en": "The neighborhood club loved the feat and put the balloon on its badge. It's still there.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Canallas y Leprosos",
+      "capitulo_en": "Scoundrels and Lepers",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://billiken.lat/historia/por-que-a-los-hinchas-de-rosario-central-se-los-llama-canallas/",
+        "https://www.lacapital.com.ar/edicion-impresa/por-que-les-dicen-n631026.html",
+        "https://www.canal26.com/deportes/2023/08/12/de-millonarios-a-xeneizes-las-historias-de-origen-de-los-apodos-de-los-clubes-argentinos/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en Rosario unos son Canallas y otros Leprosos? Según la leyenda, por un partido que no se jugó.",
+          "narration_en": "Why are some fans in Rosario Scoundrels and others Lepers? Legend says it was a match that was never played.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Aviso: no hay pruebas firmes, pero es la historia que toda la ciudad cuenta.",
+          "narration_en": "A warning: there's no solid proof, but it's the story the whole city tells.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hace unos cien años, el Hospital Carrasco invitó a los dos clubes a un partido para ayudar a enfermos de lepra.",
+          "narration_en": "About a hundred years ago, the Carrasco Hospital invited both clubs to a match to help patients with leprosy.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Newell's dijo que sí, y le quedó Leprosos. Rosario Central dijo que no, y le gritaron canallas.",
+          "narration_en": "Newell's said yes, and got stuck with Lepers. Rosario Central said no, and was called scoundrels.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hay otra versión: dos grupos de muchachos que se gritaban esas palabras cerca de la estación del tren.",
+          "narration_en": "There is another version: two groups of boys who shouted those words at each other near the train station.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los dos eran insultos. Hoy los dos se cantan con orgullo.",
+          "narration_en": "Both were insults. Today both are sung with pride.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así, el clásico de la ciudad se juega entre dos equipos que llevan con gusto un viejo insulto.",
+          "narration_en": "So the city derby is played between two teams that happily wear an old insult.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El Lobo y los Pincharratas",
+      "capitulo_en": "The Wolf and the Rat Stabbers",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://billiken.lat/saber-mas/por-que-a-estudiantes-de-la-plata-se-le-dice-pincharrata/",
+        "https://www.canal26.com/deportes/2023/08/12/de-millonarios-a-xeneizes-las-historias-de-origen-de-los-apodos-de-los-clubes-argentinos/",
+        "https://buenosairesherald.com/sports/football/argentina/your-guide-to-the-nicknames-of-argentinas-10-most-popular-football-clubs"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en La Plata un equipo es el Lobo y el otro, los Pincharratas? Uno vive en el bosque y el otro iba al mercado.",
+          "narration_en": "Why is one La Plata team the Wolf and the other the Rat Stabbers? One lives in the woods and the other went to the market.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El estadio de Gimnasia está dentro de un bosque. Un dibujante, Julio César Trouet, vio la broma y lo dibujó como el lobo feroz.",
+          "narration_en": "Gimnasia's stadium is inside a forest. A cartoonist, Julio César Trouet, saw the joke and drew the team as the big bad wolf.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo de Estudiantes tiene varias versiones. Una habla de alumnos de medicina que hacían experimentos con ratas.",
+          "narration_en": "The Estudiantes story has several versions. One is about medical students who ran experiments on rats.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La más repetida es la de Felipe Montedónica, un hincha que trabajaba en el mercado y espantaba ratas con un tenedor enorme.",
+          "narration_en": "The most repeated one is about Felipe Montedónica, a fan who worked at the market and chased rats with a giant fork.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Él mismo lo contó en una entrevista, en mil novecientos ochenta. Hoy tiene un mural en la ciudad.",
+          "narration_en": "He told the story himself in an interview, in nineteen eighty. Today he has a mural in the city.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1980",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo cierto es que en todas las versiones hay ratas y hay alguien con algo puntiagudo en la mano.",
+          "narration_en": "What is certain is that every version has rats and someone holding something pointy.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Muchos empezaron como burla o como un titular de periódico. Y hoy se cantan en la tribuna.",
+      "narration_en": "Many began as a joke or a newspaper headline. And today they're sung in the stands.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato",
+      "deporte": "futbol"
+    },
+    {
+      "narration_es": "¿Cuál te gustó más? ¿Y cómo le dicen a tu equipo? Cuéntanos de dónde salió su apodo en los comentarios.",
+      "narration_en": "Which one did you like best? And what do people call your team? Tell us where its nickname comes from in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico",
+      "deporte": "futbol"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh",
+      "deporte": "futbol"
+    }
+  ]
+}

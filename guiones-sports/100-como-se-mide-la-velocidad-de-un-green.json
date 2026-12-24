@@ -1,0 +1,93 @@
+{
+  "slug": "como-se-mide-la-velocidad-de-un-green",
+  "deporte": "golf",
+  "tema": "inventos",
+  "title_es": "¿Cómo miden qué tan rápido es un green de golf? ⛳",
+  "title_en": "How do they measure how fast a golf green is? ⛳",
+  "miniatura": "La regla que mide el green",
+  "description_es": "Se mide con una rampa de aluminio llamada stimpmeter: se suelta la pelota y se cuentan los pies que rueda. La ideó Edward Stimpson después de ver un putt en el US Open de 1935.",
+  "description_en": "It is measured with an aluminum ramp called a Stimpmeter: you release the ball and count how many feet it rolls. Edward Stimpson came up with it after watching a putt at the 1935 U.S. Open.",
+  "hashtags": [
+    "Golf",
+    "Inventos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://golf.com/news/us-open-2016-history-of-stimpmeter-starts-at-oakmont/",
+    "https://en.wikipedia.org/wiki/Stimpmeter"
+  ],
+  "verificado": "2026-12-24: putt de Gene Sarazen en Oakmont 1935, rampa de madera de Edward Stimpson, uso en el US Open de 1976 y distancia medida en pies (Golf.com, Wikipedia); que cayó en un búnker (Golf.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Cómo saben qué tan rápido es un green de golf? Con una rampa y una pelota.",
+      "narration_en": "How do they know how fast a golf green is? With a ramp and a ball.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos treinta y cinco, un putt de Gene Sarazen acabó en la arena.",
+      "narration_en": "In nineteen thirty-five, a Gene Sarazen putt ended up in the sand.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1935",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "croquet",
+        "cifra": {
+          "valor": "1935",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Edward Stimpson lo vio y quiso probar que el green era demasiado rápido.",
+      "narration_en": "Edward Stimpson saw it and wanted to prove that green was too fast.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Hizo una rampa: sueltas la pelota y cuentas los pies que rueda.",
+      "narration_en": "He built a wooden ramp: you release the ball and count the feet it rolls.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12",
+        "unidad": "ft"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "sostiene",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy se llama stimpmeter, por él. ¿Tú los prefieres rápidos o lentos? Comenta.",
+      "narration_en": "Today it's called the Stimpmeter, after him. Do you like greens fast or slow? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

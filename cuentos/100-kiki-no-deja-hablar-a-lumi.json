@@ -1,0 +1,237 @@
+{
+  "slug": "kiki-no-deja-hablar-a-lumi",
+  "theme": "dejar hablar a los demás",
+  "setting": "el bosque",
+  "moral_es": "cuando dejas hablar a los demás te enteras de cosas geniales",
+  "title_es": "¡Kiki no deja hablar a Lumi! 🐞",
+  "title_en": "Kiki Won't Let Lumi Talk! 🐞",
+  "description_es": "¿Tu peque interrumpe cuando otros hablan? Lumi tiene algo muy importante que decir y Kiki no para. Un cuento divertido para aprender a escuchar y esperar a que el otro termine.",
+  "description_en": "Does your little one interrupt when others are talking? Lumi has something very important to say, and Kiki just won't stop. A funny story about listening and letting others finish.",
+  "scenes": [
+    {
+      "narration_es": "¡Kiki, Kiki! Lumi tenía algo muy importante que decir.",
+      "narration_en": "\"Kiki, Kiki!\" Lumi had something very important to say.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Ahorita no, Lumi! ¡Mira qué rápido vuelo! ¡Zum, zum, zum!",
+      "narration_en": "\"Not now, Lumi! Look how fast I fly! Zoom, zoom, zoom!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Es que tienes… —¡Espera, Lumi, todavía no termino! —dijo Kiki otra vez.",
+      "narration_en": "\"But you have...\" \"Wait, Lumi, I'm not done yet!\" said Kiki again.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Kiki se quedó sin aire. ¡Uf! —Ya, Lumi. Ahora sí te escucho.",
+      "narration_en": "Kiki ran out of breath. Phew! \"Okay, Lumi. Now I'm listening.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Tienes una catarina en la cabeza —dijo Lumi bajito—. ¡Va de paseo!",
+      "narration_en": "\"There's a ladybug on your head,\" Lumi whispered. \"She's going for a ride!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Kiki se rió tanto que la catarina rebotó. —¿Y qué más me ibas a decir?",
+      "narration_en": "Kiki laughed so hard that the ladybug bounced. \"So, what else were you going to say?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

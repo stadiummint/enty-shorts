@@ -1,0 +1,224 @@
+{
+  "slug": "la-ranita-espera-a-su-mama",
+  "theme": "mamá siempre vuelve",
+  "setting": "el estanque",
+  "moral_es": "quien te quiere siempre vuelve por ti",
+  "title_es": "¿Dónde está la mamá de la ranita? 🐸",
+  "title_en": "Where Is Little Frog's Mommy? 🐸",
+  "description_es": "¿A tu peque le cuesta despedirse de mamá o papá? Una ranita espera junto al estanque y Tito la acompaña hasta que vuelve su mamá. Ideal para la guardería y el kínder.",
+  "description_en": "Is it hard for your little one to say goodbye to mom or dad? A little frog waits by the pond, and Tito keeps her company until Mommy returns. Perfect for daycare and preschool.",
+  "scenes": [
+    {
+      "narration_es": "¡Croac, croac! Una ranita mira el agua. ¿Dónde está su mamá?",
+      "narration_en": "Ribbit, ribbit! A little frog looks at the water. Where is her mommy?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—Dijo que vuelve cuando el cielo se ponga naranja —suspiró la ranita.",
+      "narration_en": "\"She said she'll be back when the sky turns orange,\" sighed the little frog.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Entonces esperamos juntos —dijo Tito—. ¿Contamos hojitas? Una, dos, ¡tres!",
+      "narration_en": "\"Then we'll wait together,\" said Tito. \"Shall we count leaves? One, two, three!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.2,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.25,
+          "tamano": "normal",
+          "lugar": "agua",
+          "color": "verde"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.45,
+          "tamano": "normal",
+          "lugar": "agua",
+          "color": "verde"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "agua",
+          "color": "verde"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Hojita a hojita, el cielo se puso naranja, naranja, naranja.",
+      "narration_en": "Leaf by leaf, the sky turned orange, orange, orange.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.3,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "¡Splash! ¡Croac! ¡Llegó mamá rana, justo como prometió!",
+      "narration_en": "Splash! Ribbit! Mommy frog was back, just as she promised!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.15,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "rana",
+          "x": 0.48,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "¿Y tú sabes qué hace mamá después de irse? ¡Siempre, siempre vuelve!",
+      "narration_en": "And do you know what Mommy does after she leaves? She always, always comes back!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.15,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "rana",
+          "x": 0.48,
+          "tamano": "grande",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "corazon",
+          "x": 0.32,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

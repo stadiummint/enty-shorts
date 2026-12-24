@@ -1,0 +1,184 @@
+{
+  "slug": "cuando-va-a-crecer-enty",
+  "theme": "crecer a tu tiempo",
+  "setting": "la colina",
+  "moral_es": "cada quien crece a su tiempo, un poquito cada día",
+  "title_es": "¿Cuándo va a crecer Enty? 🌼",
+  "title_en": "When Will Enty Grow Up? 🌼",
+  "description_es": "¿Tu peque ya quiere ser grande? Enty se mide todos los días junto a una flor y siente que no crece nada. Un cuento tierno sobre la paciencia y crecer cada quien a su tiempo.",
+  "description_en": "Does your little one want to be big already? Enty measures up against a flower every day and feels stuck. A sweet story about patience and growing at your own pace.",
+  "scenes": [
+    {
+      "narration_es": "¡Uf, uf! Enty se estira y se estira. ¡Quiere ser grandote!",
+      "narration_en": "Oof, oof! Enty stretches and stretches. Enty wants to be big!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Se midió junto a la flor. Ayer, chiquito. Hoy… ¡igual de chiquito!",
+      "narration_en": "Enty measured up against the flower. Yesterday, small. Today... just as small!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "amarillo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¿Y si me quedo así para siempre? —preguntó, casi sin voz.",
+      "narration_en": "\"What if I stay like this forever?\" Enty asked in a tiny voice.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito sonrió: —Yo crecí tan despacito que ni cuenta me di.",
+      "narration_en": "Tito smiled. \"I grew so slowly that I didn't even notice.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Cada noche, mientras sueñas, creces un poquito. ¡Es un secreto!",
+      "narration_en": "\"Every night, while you dream, you grow a little bit. It's a secret!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty se midió otra vez. ¡Un pelito más! ¿O estaba de puntitas?",
+      "narration_en": "Enty measured again. A tiny bit taller! Or was Enty standing on tiptoe?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "amarillo"
+        }
+      ],
+      "sonido": "pop"
+    }
+  ]
+}

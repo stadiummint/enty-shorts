@@ -1,0 +1,99 @@
+{
+  "slug": "por-que-una-moto-guia-a-los-ciclistas",
+  "deporte": "ciclismo",
+  "tema": "reglas",
+  "title_es": "¿Por qué una moto va delante de los ciclistas? 🚴",
+  "title_en": "Why does a motorbike ride in front of the cyclists? 🚴",
+  "miniatura": "La moto que va adelante",
+  "description_es": "En el keirin, una carrera de velódromo, una moto marca el paso y sube la velocidad poco a poco hasta 50 km/h. Cuando se aparta, faltan tres vueltas y empieza la carrera de verdad.",
+  "description_en": "In keirin, a velodrome race, a motorbike sets the pace and slowly builds up to 50 km/h. When it pulls off, three laps remain and the real race begins.",
+  "hashtags": [
+    "Ciclismo",
+    "Keirin",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Keirin",
+    "https://www.cyclingnews.com/features/tokyo-olympics-what-is-the-keirin"
+  ],
+  "verificado": "2026-12-24: moto que lleva al grupo hasta 50 km/h, sale a falta de 3 vueltas, nadie puede rebasarla y debut olímpico en Sídney 2000 (Wikipedia, Cyclingnews); arranque a 30 km/h (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué una moto va delante de los ciclistas? Porque nadie puede rebasarla todavía.",
+      "narration_en": "Why does a motorbike ride in front of the cyclists? Because nobody is allowed to pass it yet.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La carrera se llama keirin. La moto arranca a treinta kilómetros por hora.",
+      "narration_en": "The race is called keirin. The motorbike starts at thirty kilometers per hour.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "30",
+        "unidad": "km/h"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "30",
+          "etiqueta": "KM/H",
+          "etiqueta_en": "KM/H"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Va acelerando poco a poco, y todos la siguen hasta llegar a cincuenta.",
+      "narration_en": "It speeds up little by little, and everyone follows until they hit fifty.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "50",
+        "unidad": "km/h"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "50",
+          "etiqueta": "KM/H",
+          "etiqueta_en": "KM/H"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Entonces se aparta. Faltan tres vueltas, y ahora sí: gana el primero que cruce.",
+      "narration_en": "Then it pulls off. Three laps to go, and now it is on: first across the line wins.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "VUELTAS",
+          "etiqueta_en": "LAPS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Es olímpico desde Sídney dos mil. ¿Tú irías pegado a la moto? Comenta.",
+      "narration_en": "It's been Olympic since Sydney two thousand. Would you ride right behind the motorbike? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

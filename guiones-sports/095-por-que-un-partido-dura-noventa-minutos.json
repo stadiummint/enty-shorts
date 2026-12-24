@@ -1,0 +1,109 @@
+{
+  "slug": "por-que-un-partido-dura-noventa-minutos",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué un partido de fútbol dura 90 minutos? ⚽",
+  "title_en": "Why does a soccer match last 90 minutes? ⚽",
+  "miniatura": "¿Por qué 90 minutos?",
+  "description_es": "En 1866 las reglas no decían cuánto duraba un partido. Londres y Sheffield jugaron de 3:00 a 4:30 de la tarde, y décadas después esa duración quedó en el reglamento.",
+  "description_en": "In 1866 the laws didn't say how long a match lasted. London and Sheffield played from 3:00 to 4:30 in the afternoon, and decades later that length was written into the rules.",
+  "hashtags": [
+    "Futbol",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/London_v_Sheffield_(1866)",
+    "https://www.football-stadiums.co.uk/?p=616"
+  ],
+  "verificado": "2026-12-24: partido del 31 de marzo de 1866 en Battersea Park, de 3:00 a 4:30, ganó Londres, y el reglamento no fijaba duración (Wikipedia); acuerdo entre las dos ciudades y 90 minutos oficiales en 1897 (Football Stadiums). No hay prueba de por qué eligieron 90, por eso solo se dice que lo acordaron.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué un partido de fútbol dura noventa minutos? Por un acuerdo entre dos ciudades.",
+      "narration_en": "Why does a soccer match last ninety minutes? Because two cities made a deal.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil ochocientos sesenta y seis, el reglamento no decía cuánto duraba un partido.",
+      "narration_en": "In eighteen sixty-six, the rules didn't say how long a match lasted.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1866",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1866",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Londres y Sheffield iban a enfrentarse, y acordaron jugar de tres a cuatro y media.",
+      "narration_en": "London and Sheffield were about to meet, and agreed to play from three to four thirty.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "90",
+        "unidad": "min"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro",
+        "cifra": {
+          "valor": "90",
+          "etiqueta": "MINUTOS",
+          "etiqueta_en": "MINUTES"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ganó Londres. En mil ochocientos noventa y siete, los noventa minutos ya eran oficiales.",
+      "narration_en": "London won. By eighteen ninety-seven, ninety minutes was the official length.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1897",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "festejar",
+        "grupo": 3,
+        "cifra": {
+          "valor": "1897",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso son noventa. ¿Tú los dejarías así o los cambiarías? Comenta.",
+      "narration_en": "That's why it's ninety. Would you keep it or change it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
