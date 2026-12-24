@@ -107,5 +107,16 @@
     "description_es": "Aprende a contar del 10 al 20 con Enty y sus amigos: el once, el doce, el secreto del diez escondido en el trece, catorce y quince, y los «dieci» hasta el veinte. Tus hijos cuentan con los dedos, saltan, aplauden, escuchan un cuento sobre contar estrellas y resuelven adivinanzas. Ideal para niños de 3 a 6 años.",
     "largo": true,
     "en_lista": true
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "el-dia-y-la-noche",
+    "title_es": "El día y la noche con Enty 🌙 | El sol, la luna y las estrellas | Video educativo para niños",
+    "tema": "el día y la noche",
+    "youtube_id": "Z8fLx9ptqHQ",
+    "publicar_en": "2026-12-24T19:00:00Z",
+    "segundos": 600.1,
+    "description_es": "Aprende el día y la noche con Enty y sus amigos: el sol, el atardecer, la luna y las estrellas, qué hacemos de día y qué hacemos antes de dormir, y los animales de día y de noche. Incluye un cuento tranquilo, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+    "largo": true
   }
 ]
