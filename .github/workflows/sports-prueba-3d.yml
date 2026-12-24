@@ -84,7 +84,7 @@ jobs:
         with:
           python-version: "3.13"
       - if: inputs.actor != ''
-        run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy
+        run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy requests cairocffi
       - if: inputs.actor != ''
         uses: actions/cache@v4
         with:
