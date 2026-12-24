@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -30,7 +31,7 @@ ACTIVO = os.getenv("ENTY_3D_LAB") == "1"
 # lugares donde ya hay escenario 3D: la cancha de su deporte (escena3d.escenario) o un set propio del laboratorio
 CANCHAS = {"estadio": "futbol", "diamante": "beisbol", "hielo": "hockey", "carretera": "ciclismo", "pista": "atletismo",
            "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis"}
-SETS = {"pregunta", "objeto", "bandera", "taller", "fabrica"}
+SETS = {"pregunta", "objeto", "bandera", "taller", "fabrica", "comparacion"}
 # deportes que comparten lugar: en el resto, el lugar manda (natación «en el mar» de un Short de deporte general
 # sale en la alberca, no en el estadio de fútbol que tocaría al deporte general)
 COMPARTEN = {"estadio": {"futbol", "americano", "general"}, "gimnasio": {"basquet", "voleibol"},
@@ -53,7 +54,8 @@ JUGADA = {None, "patear", "correr", "patinar"}
 BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet", "balon_voleibol": "voleibol",
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
-OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo"}
+OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
+                          "camiseta_amarilla", "camiseta_lunares"}
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo"}
@@ -61,8 +63,9 @@ PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americ
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
 SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
+PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
-CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco"}
+CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad"}
 
 
 def visual_de_jugada(v: dict) -> dict:
@@ -90,6 +93,15 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"objeto {obj}")
     if plan.get("camiseta") and plan["camiseta"] not in PLAYERAS:
         out.append(f"camiseta {plan['camiseta']}")
+    if lugar == "comparacion":
+        its = plan.get("items") or []
+        if len(its) != 2 or not all(re.fullmatch(r"[\d.,]+", str(i.get("valor", ""))) for i in its):
+            out.append("comparación que no es de dos números")
+        for i in its:             # lo que dice la barra va dentro de la escena, que es la misma en español y en inglés
+            if re.search(r"[^\d.,\s-]", str(i.get("etiqueta") or "")):
+                out.append(f"palabra en la barra ({i['etiqueta']})")
+    if plan.get("pelo") and plan["pelo"] not in PELOS:
+        out.append(f"pelo {plan['pelo']}")
     if plan.get("superficie", "dura") not in {"dura", *SUPERFICIES}:
         out.append(f"superficie {plan['superficie']}")
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
@@ -108,6 +120,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),
                            "en": ilustrado._etq(c["etiqueta"], "en", c.get("etiqueta_en")).upper()}
+    elif plan.get("lugar") == "comparacion" and plan.get("unidad"):
+        plan["palabra"] = {i: ilustrado._etq(plan["unidad"], i, plan.get("unidad_en")).upper() for i in ("es", "en")}
     plan["slug"] = slug
     return plan
 
