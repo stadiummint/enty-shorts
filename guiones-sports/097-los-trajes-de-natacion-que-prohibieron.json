@@ -1,0 +1,92 @@
+{
+  "slug": "los-trajes-de-natacion-que-prohibieron",
+  "deporte": "natacion",
+  "tema": "reglas",
+  "title_es": "¿Por qué prohibieron estos trajes de natación? 🏊",
+  "title_en": "Why were these swimsuits banned? 🏊",
+  "miniatura": "43 récords y prohibidos",
+  "description_es": "En el Mundial de Roma 2009 cayeron 43 récords del mundo con trajes de poliuretano, que ayudaban a flotar. Desde el 1 de enero de 2010 solo se permiten trajes de tela y más cortos.",
+  "description_en": "At the 2009 World Championships in Rome, 43 world records fell with polyurethane suits that added buoyancy. Since January 1, 2010, only shorter textile suits are allowed.",
+  "hashtags": [
+    "Natacion",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://abcnews.com/Politics/full-body-swimsuit-now-banned-professional-swimmers/story?id=9437780",
+    "https://en.wikipedia.org/wiki/2009_World_Aquatics_Championships",
+    "https://en.wikipedia.org/wiki/High-technology_swimwear"
+  ],
+  "verificado": "2026-12-24: 43 récords en Roma 2009 y prohibición desde el 1 de enero de 2010 (ABC News, Wikipedia); más flotación y velocidad (ABC News); hombres de la cintura a la rodilla (ABC News, Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué prohibieron los trajes de natación más rápidos? Porque caían demasiados récords.",
+      "narration_en": "Why were the fastest swimsuits banned? Because too many records were falling.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En el Mundial de Roma, en dos mil nueve, cayeron cuarenta y tres récords del mundo.",
+      "narration_en": "At the two thousand nine World Championships in Rome, forty-three world records fell.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "43"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "43",
+          "etiqueta": "RÉCORDS",
+          "etiqueta_en": "RECORDS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Eran de poliuretano: cubrían casi todo el cuerpo y ayudaban a flotar.",
+      "narration_en": "They were made of polyurethane: they covered most of the body and helped swimmers float.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Desde dos mil diez solo se permite tela. En los hombres, de la cintura a la rodilla.",
+      "narration_en": "Since twenty ten, only textile is allowed. For men, from the waist to the knee.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2010",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "2010",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Contaba más el traje que el nadador. ¿Tú los habrías prohibido? Comenta.",
+      "narration_en": "The suit was starting to matter more than the swimmer. Would you have banned them? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

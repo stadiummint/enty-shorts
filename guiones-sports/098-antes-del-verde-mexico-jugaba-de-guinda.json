@@ -1,0 +1,110 @@
+{
+  "slug": "antes-del-verde-mexico-jugaba-de-guinda",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿De qué color jugaba México antes del verde? ⚽",
+  "title_en": "What color did Mexico wear before green? ⚽",
+  "miniatura": "México no era verde",
+  "description_es": "México jugó de guinda los Mundiales de 1930, 1950 y 1954. En Suecia 1958 estrenó el verde como color principal en un Mundial, y el guinda pasó a ser el segundo uniforme.",
+  "description_en": "Mexico wore maroon at the 1930, 1950 and 1954 World Cups. In Sweden 1958 green became its main World Cup color, and maroon became the second kit.",
+  "hashtags": [
+    "Futbol",
+    "Mexico",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.record.com.mx/historia/uniformes-de-la-seleccion-mexicana-en-los-mundiales-2025101514522364400",
+    "https://www.sopitas.com/mientras-tanto/curiosidades-del-mundial-presenta-breve-historia-de-la-verde/amp/"
+  ],
+  "verificado": "2026-12-24: guinda en 1930, 1950 y 1954, verde desde Suecia 1958 y guinda como segundo uniforme (Récord); guinda en los inicios y 1958 como primer Mundial de verde (Sopitas). Las fuentes no explican bien el motivo del cambio, por eso el título no pregunta por qué.",
+  "scenes": [
+    {
+      "narration_es": "¿De qué color jugaba México antes del verde? De guinda, y así fue a tres Mundiales.",
+      "narration_en": "What color did Mexico wear before green? Maroon, and they wore it at three World Cups.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Con camiseta guinda jugó el primero de todos, en mil novecientos treinta.",
+      "narration_en": "They wore a maroon shirt at the very first one, in nineteen thirty.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1930",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "MEX"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "También los de mil novecientos cincuenta y mil novecientos cincuenta y cuatro.",
+      "narration_en": "And again in nineteen fifty and nineteen fifty-four.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          "1930",
+          "1950",
+          "1954"
+        ]
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "camiseta": "rojo",
+        "cifra": {
+          "valor": "1954",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En mil novecientos cincuenta y ocho llegó de verde. El guinda quedó de segundo uniforme.",
+      "narration_en": "In nineteen fifty-eight they arrived in green. Maroon became the second kit.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1958",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "camiseta": "verde",
+        "cifra": {
+          "valor": "1958",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y del verde ya no se movió. ¿Cuál te gusta más, verde o guinda? Comenta.",
+      "narration_en": "And green stayed. Which do you like better, green or maroon? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "verde"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

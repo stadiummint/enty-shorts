@@ -1,0 +1,98 @@
+{
+  "slug": "cuando-estuvo-prohibido-clavar",
+  "deporte": "basquet",
+  "tema": "reglas",
+  "title_es": "¿Por qué estuvo prohibido clavar el balón? 🏀",
+  "title_en": "Why was dunking banned? 🏀",
+  "miniatura": "Prohibido clavar",
+  "description_es": "El básquet universitario de Estados Unidos prohibió las clavadas de 1967 a 1976. Decían que no era un tiro de habilidad y que causaba lesiones, pero muchos la llamaron «la regla Lew Alcindor».",
+  "description_en": "U.S. college basketball banned dunking from 1967 to 1976. Officials said it wasn't a skillful shot and caused injuries, but many called it the 'Lew Alcindor rule'.",
+  "hashtags": [
+    "Basquet",
+    "Clavadas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/brief-history-slam-dunk",
+    "https://www.nbcsports.com/college-basketball/news/video-why-did-the-ncaa-ban-dunking-in-1967",
+    "https://en.wikipedia.org/wiki/Slam_dunk"
+  ],
+  "verificado": "2026-12-24: prohibición de 1967 a 1976 y «regla Lew Alcindor» (las tres); razones oficiales: tiro sin habilidad y lesiones (Mental Floss); 30-0 y título de UCLA (NBC Sports). La NCAA nunca aceptó que fuera por él: se dice «muchos».",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué estuvo prohibido clavar el balón? Muchos dicen que por un solo jugador.",
+      "narration_en": "Why was dunking banned? Many say it was because of one player.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos sesenta y siete, el básquet universitario estadounidense quitó las clavadas.",
+      "narration_en": "In nineteen sixty-seven, college basketball in the United States outlawed the dunk.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1967",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1967",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Dijeron que no era un tiro de habilidad y que había lesiones.",
+      "narration_en": "They said it wasn't a skillful shot and that players got hurt.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "canasta"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Pero Lew Alcindor, el futuro Kareem Abdul-Jabbar, acababa de ganar treinta juegos sin perder.",
+      "narration_en": "But Lew Alcindor, the future Kareem Abdul-Jabbar, had just gone thirty and zero.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "30"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "30-0",
+          "etiqueta": "TEMPORADA",
+          "etiqueta_en": "SEASON"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La prohibición duró hasta mil novecientos setenta y seis. ¿Te imaginas el básquet sin clavadas? Comenta.",
+      "narration_en": "The ban lasted until nineteen seventy-six. Can you imagine basketball without dunks? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

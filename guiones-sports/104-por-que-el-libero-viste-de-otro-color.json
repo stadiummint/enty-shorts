@@ -1,0 +1,92 @@
+{
+  "slug": "por-que-el-libero-viste-de-otro-color",
+  "deporte": "voleibol",
+  "tema": "reglas",
+  "title_es": "¿Por qué una jugadora de voleibol viste de otro color? 🏐",
+  "title_en": "Why does one volleyball player wear a different color? 🏐",
+  "miniatura": "La de otro color",
+  "description_es": "Es la líbero, la especialista en defensa que existe desde 1998. Viste distinto para que los árbitros la distingan, porque entra y sale sin gastar los cambios del equipo.",
+  "description_en": "She is the libero, the defensive specialist introduced in 1998. She dresses differently so referees can spot her, because she goes in and out without using the team's substitutions.",
+  "hashtags": [
+    "Voleibol",
+    "Libero",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.mentalfloss.com/sports/olympics/why-does-one-volleyball-player-wear-different-color-team",
+    "https://nbcolympics.com/news/can-you-dig-it-role-volleyballs-libero"
+  ],
+  "verificado": "2026-12-24: puesto creado en 1998, color distinto para que el árbitro la ubique, cambios que no cuentan, no bloquea y juega atrás (Mental Floss, NBC Olympics); no saca en reglas internacionales (Mental Floss).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué una jugadora de voleibol viste de otro color? Para que el árbitro la distinga.",
+      "narration_en": "Why does one volleyball player wear a different color? So the referee never loses track of her.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Es la líbero. Entra y sale todo el partido sin gastar los cambios del equipo.",
+      "narration_en": "She's the libero. She goes in and out all match without using her team's substitutions.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "A cambio, tiene límites: solo juega atrás y no puede bloquear.",
+      "narration_en": "In exchange, she has limits: she only plays in the back and cannot block.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El puesto nació en mil novecientos noventa y ocho para alargar los puntos.",
+      "narration_en": "The position was created in nineteen ninety-eight to make rallies longer.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1998",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1998",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Su trabajo es que el balón no caiga. ¿Tú serías líbero o rematador? Comenta.",
+      "narration_en": "Her job is to keep the ball off the floor. Would you be a libero or a hitter? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "por-que-cambiaron-la-jabalina",
+  "deporte": "atletismo",
+  "tema": "reglas",
+  "title_es": "¿Por qué cambiaron la jabalina en 1986? 🏃",
+  "title_en": "Why was the javelin changed in 1986? 🏃",
+  "miniatura": "104.80 metros",
+  "description_es": "Uwe Hohn lanzó 104.80 metros en 1984. En 1986 se movió el centro de gravedad de la jabalina para que cayera de punta: antes muchas caían planas y nadie sabía si el tiro valía.",
+  "description_en": "Uwe Hohn threw 104.80 meters in 1984. In 1986 the javelin's center of gravity was moved so it would land tip first: many had been landing flat, and nobody could agree if the throw counted.",
+  "hashtags": [
+    "Atletismo",
+    "Jabalina",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://worldathletics.org/news/feature/history-javelin-implement-specifications",
+    "https://www.guinnessworldrecords.com/news/2024/8/why-jan-zeleznys-javelin-world-record-remains-unbroken-nearly-30-years-on"
+  ],
+  "verificado": "2026-12-24: tiro de 104.80 m en 1984, caídas planas, cambio de 1986 y récords desde cero (World Athletics, Guinness); 3 cm hacia adelante según World Athletics (otras fuentes dicen 4). Las protestas por caídas planas fueron la razón principal, no la distancia (World Athletics).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué cambiaron la jabalina? Porque ya nadie sabía si un tiro era bueno.",
+      "narration_en": "Why did they change the javelin? Because nobody could tell if a throw was good anymore.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "medalla",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos ochenta y cuatro, Uwe Hohn lanzó ciento cuatro metros con ochenta.",
+      "narration_en": "In nineteen eighty-four, Uwe Hohn threw it one hundred four point eight meters.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "104.80",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "104.80",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        },
+        "pelo": "corto"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Volaban tanto que muchas caían planas, no de punta, y había protestas.",
+      "narration_en": "They glided so well that many landed flat, not tip first, and there were protests.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "pelo": "corto"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En mil novecientos ochenta y seis movieron su peso tres centímetros hacia adelante. Así cae de punta.",
+      "narration_en": "In nineteen eighty-six they moved its balance three centimeters forward. Now it lands tip first.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3",
+        "unidad": "cm"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "CENTÍMETROS",
+          "etiqueta_en": "CENTIMETERS"
+        },
+        "pelo": "corto"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Los récords empezaron de cero. ¿Quién pasará otra vez de cien metros? Comenta.",
+      "narration_en": "The records started over. Who will throw past one hundred again? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "sostiene",
+        "objeto": "medalla",
+        "pelo": "corto"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
