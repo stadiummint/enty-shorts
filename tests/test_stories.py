@@ -80,6 +80,21 @@ class VozYDibujo(unittest.TestCase):
         self.assertEqual(animate.colocar_objetos(o, chars), o)
         self.assertEqual(len(animate.ocupado_suelo(o, chars)), 1)
 
+    def test_el_libro_que_la_voz_cierra_sale_cerrado(self):
+        """23 dic: «cierra el cuento» con el libro abierto."""
+        sc = {"narration_es": "Enty cerró el libro.", "personajes": [], "objetos": [{"nombre": "libro"}]}
+        self.assertTrue(any("LIBRO_ABIERTO" in e for e in calidad.revisar_voz(sc)))
+        sc["objetos"] = [{"nombre": "libro_cerrado"}]
+        self.assertFalse(any("LIBRO_ABIERTO" in e for e in calidad.revisar_voz(sc)))
+
+    def test_la_tarjeta_dibuja_tantos_como_dice_el_numero(self):
+        """23 dic: «doce» enseñaba un solo pez y «quince mariposas» una."""
+        from enty import largo
+        self.assertEqual(largo.cuantos({"texto": "A", "item": "abeja"}), 1)
+        for n in (1, 2, 12, 15, 20):
+            vis = {"tipo": "grande", "texto": str(n), "item": "pez:naranja", "sub": "Peces"}
+            self.assertEqual(sum("spec" in e for e in largo.plan(vis, None, 5.0, 4.0)), n)
+
 
 if __name__ == "__main__":
     unittest.main()

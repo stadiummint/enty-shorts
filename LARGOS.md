@@ -81,9 +81,9 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 ### Tipos de `visual`
 
 - **`titulo`**: letras grandes de colores. `{"tipo": "titulo", "texto": "¡Los colores!", "items": ["globo:rojo", "globo:azul"]}` (items opcional, máximo 6).
-- **`grande`**: un número, letra o palabra enorme, con un dibujo y una palabra abajo.
+- **`grande`**: un número, letra o palabra enorme, con un dibujo y una palabra abajo. Si el `texto` es un número del 1 al 20, salen tantos dibujos como dice el número.
   `{"tipo": "grande", "texto": "A", "color": "rojo", "item": "abeja", "sub": "Abeja"}`
-- **`contar`**: aparecen `n` dibujos (1 a 12), uno por uno, y un número grande va contando.
+- **`contar`**: aparecen `n` dibujos (1 a 20), uno por uno, y un número grande va contando.
   Si la parte anterior era `contar` con el mismo `item` y menos `n`, solo aparecen los nuevos (perfecto para contar de uno en uno).
   `{"tipo": "contar", "item": "manzana", "n": 3}`
 - **`items`**: varios dibujos que aparecen uno por uno, con `etiquetas` opcionales y un `texto` arriba opcional.

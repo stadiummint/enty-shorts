@@ -149,7 +149,7 @@
       ],
       "objetos": [
         {
-          "nombre": "libro",
+          "nombre": "libro_cerrado",
           "x": 0.5,
           "tamano": "normal",
           "lugar": "suelo"
@@ -186,7 +186,7 @@
       ],
       "objetos": [
         {
-          "nombre": "libro",
+          "nombre": "libro_cerrado",
           "x": 0.55,
           "tamano": "normal",
           "lugar": "suelo"
@@ -239,7 +239,7 @@
       ],
       "objetos": [
         {
-          "nombre": "libro",
+          "nombre": "libro_cerrado",
           "x": 0.3,
           "tamano": "normal",
           "lugar": "suelo"

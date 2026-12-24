@@ -28,7 +28,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "medalla"
+        "objeto": "perro_salchicha"
       },
       "sonido": "silbato"
     },
@@ -53,9 +53,8 @@
         "objeto": "medalla"
       },
       "dibujo": {
-        "lugar": "parque",
-        "accion": "festejar",
-        "objeto": "perro"
+        "lugar": "objeto",
+        "objeto": "perro_salchicha"
       },
       "sonido": "whoosh"
     },
@@ -69,7 +68,7 @@
       "dibujo": {
         "lugar": "pista",
         "accion": "senalar",
-        "objeto": "perro"
+        "objeto": "perro_salchicha"
       },
       "sonido": "redoble"
     },
@@ -80,10 +79,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "parque",
-        "accion": "festejar",
-        "objeto": "perro",
-        "persona": true
+        "lugar": "objeto",
+        "objeto": "perro_salchicha"
       },
       "sonido": "campana"
     }

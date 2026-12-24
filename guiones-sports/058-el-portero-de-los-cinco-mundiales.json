@@ -29,7 +29,8 @@
         "lugar": "estadio",
         "accion": "presentar",
         "objeto": "balon",
-        "camiseta": "verde"
+        "camiseta": "verde",
+        "porteria": true
       },
       "sonido": "silbato"
     },
@@ -47,7 +48,8 @@
         "cifra": {
           "valor": "1950",
           "etiqueta": "MUNDIAL"
-        }
+        },
+        "porteria": true
       },
       "sonido": "publico"
     },
@@ -66,7 +68,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "patear",
-        "camiseta": "verde"
+        "camiseta": "verde",
+        "porteria": true
       },
       "sonido": "whoosh"
     },

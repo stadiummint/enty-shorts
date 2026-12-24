@@ -43,6 +43,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "patear",
         "camiseta": "rojo",
         "cifra": {

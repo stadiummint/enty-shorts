@@ -40,7 +40,8 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "senalar"
+        "accion": "senalar",
+        "noche": false
       },
       "sonido": "golpe"
     },

@@ -7,7 +7,7 @@
 Dibuja cada escena en varios momentos, con sus subtítulos, y mide las reglas 2D de CALIDAD.md: textos cortados en
 la orilla, subtítulos encima de un número o título, números en la zona que tapa YouTube, siglas sueltas, escenas
 vacías, escenas que truenan, un protagonista que cambia de cara entre escenas, una pelota de
-otro color del que dice la voz, banderas que no se saben dibujar y escenas de un
+otro color del que dice la voz, un protagonista que se sale del cuadro, banderas que no se saben dibujar y escenas de un
 guion sin `dibujo`. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
 """
 from __future__ import annotations
@@ -62,6 +62,11 @@ COLOR_OBJETO = {"pelota_tenis": "amarill", "pelota_tenis_blanca": "blanc", "pelo
 
 # trofeos con forma propia: con la copa dorada la imagen contradice a la voz (revisión del 21 dic)
 TROFEO_DICHO = {r"Copa Stanley|Stanley Cup": "copa_hockey", r"Lombardi|Super Bowl": "trofeo_americano"}
+# lo que la voz nombra y tiene dibujo propio (revisión del 23 dic): patrón → (cómo se pide, si el plan ya lo trae)
+VOZ_PIDE = [
+    (r"garrocha", "atletismo", "`objeto: garrocha`", lambda p: p.get("objeto") == "garrocha"),
+    (r"en la arena|voleibol de playa", "voleibol", "`lugar: playa`", lambda p: p.get("lugar") == "playa"),
+]
 OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto)))   # los que `objeto` sabe dibujar
 
 
@@ -88,6 +93,10 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     if re.search(r"descalz|sin zapatos|barefoot|without shoes", frase, re.I) and not plan.get("descalzo"):
         err("VOZ_SIN_DIBUJO", "la voz dice descalzo y el corredor sale con tenis: pon `descalzo: true`", 0)
     dep = plan.get("_deporte", "")
+    if plan.get("lugar") in ("pista", "gimnasio", "objeto", "taller"):
+        for patron, deporte, pide, cumple in VOZ_PIDE:
+            if idioma == "es" and dep == deporte and re.search(patron, frase, re.I) and not cumple(plan):
+                err("VOZ_SIN_DIBUJO", f"la voz dice «{re.search(patron, frase, re.I).group(0)}» y no se dibuja: pon {pide}", 0)
     obj = str(plan.get("objeto", ""))
     if obj and not obj.startswith(("bandera_", "pelota_tenis")) and obj not in OBJETOS:
         err("OBJETO_SIN_DIBUJO", f"«{obj}» no está en la lista de objetos: no se dibujaría nada", 0)
@@ -121,6 +130,8 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         for c in cajas:
             if c[4] == "protagonista" and rostros is not None:
                 rostros.setdefault(c[5], set()).add(idx)
+            if c[4] == "protagonista" and (c[0] < 0 or c[2] > W):
+                err("PROTAGONISTA_FUERA", f"el protagonista se sale del cuadro ({c[0]:.0f}..{c[2]:.0f})", t)
             if c[4] == "objeto" and dichos and c[5] in COLOR_OBJETO and COLOR_OBJETO[c[5]] not in dichos:
                 err("COLOR_CONTRADICE", f"la voz dice pelota {'/'.join(sorted(dichos))}… y se dibuja {c[5]}", t)
         cajas = [c for c in cajas if c[4] not in ("cabeza", "protagonista", "objeto")]

@@ -41,7 +41,8 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "patear"
+        "accion": "patear",
+        "porteria": "sin_red"
       },
       "sonido": "publico"
     },
@@ -58,7 +59,8 @@
         "cifra": {
           "valor": "1889",
           "etiqueta": "AÑO"
-        }
+        },
+        "porteria": "sin_red"
       },
       "sonido": "silbato"
     },
@@ -86,7 +88,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "festejar",
-        "grupo": 3
+        "grupo": 3,
+        "porteria": true
       },
       "sonido": "punto"
     }

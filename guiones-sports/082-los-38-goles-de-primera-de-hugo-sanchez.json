@@ -61,6 +61,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "patear",
         "camiseta": "blanco"
       },

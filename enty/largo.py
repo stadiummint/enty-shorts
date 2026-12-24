@@ -148,10 +148,20 @@ def _base(lugar: str, hora: str, card: bool) -> Image.Image:
 
 # ---------- plan de cada parte: qué elementos aparecen y cuándo ----------
 
+CONTAR_MAX = 20
+
+
+def cuantos(vis: dict) -> int:
+    """Cuántos dibujos lleva una tarjeta `grande`: los que dice su número, de 1 a 20. Al enseñar «doce» se veía un solo
+    pez, y «quince mariposas» era una (revisión del 23 dic)."""
+    txt = str(vis.get("texto", "")).strip()
+    return int(txt) if vis.get("item") and txt.isdigit() and 1 <= int(txt) <= CONTAR_MAX else 1
+
+
 def _grid(n: int, box: tuple[int, int, int, int], max_cell: int = 300) -> tuple[list[tuple[float, float]], int]:
     x0, y0, x1, y1 = box
     best = None
-    for r in (1, 2, 3):  # el acomodo que deja los dibujos más grandes
+    for r in (1, 2, 3) if n <= 12 else (3, 4, 5):  # el acomodo que deja los dibujos más grandes
         c = math.ceil(n / r)
         size = min((x1 - x0) / c, (y1 - y0) / r, max_cell)
         if best is None or size > best[0] + 1:
@@ -216,14 +226,21 @@ def plan(vis: dict, prev: dict | None, dur: float, speech: float) -> list[dict]:
         big = _fit_text(vis.get("texto", ""), 560 if item else inner[2] - inner[0], 360, 12, col)
         els.append({"img": big, "x": cx, "y": (y0 + y1) / 2 - (40 if sub and not item else 0), "t0": 0.15, "sfx": "pop", "bob": 6})
         if item:
-            els.append({"spec": item, "size": 400, "x": x1 - 330, "y": (y0 + y1) / 2 - 40, "t0": 0.6, "sfx": "boing"})
+            n = cuantos(vis)
+            if n == 1:
+                els.append({"spec": item, "size": 400, "x": x1 - 330, "y": (y0 + y1) / 2 - 40, "t0": 0.6, "sfx": "boing"})
+            else:
+                pts, cell = _grid(n, (x1 - 640, inner[1] - 10, x1 - 30, y1 - (165 if sub else 50)), 300)
+                for i, (px, py) in enumerate(pts):
+                    els.append({"spec": item, "size": int(cell * 0.88), "x": px, "y": py, "t0": 0.5 + i * min(0.12, 1.2 / n),
+                                "bob": 3, "sfx": "boing" if i == 0 else None})
         if sub:
             im = _fit_text(sub, 520 if item else 900, 96, 0, INK)
             els.append({"img": im, "x": x1 - 330 if item else (x0 + x1) / 2, "y": y1 - 95, "t0": 0.95})
 
     elif tipo in ("contar", "items", "pregunta"):
         if tipo == "contar":
-            n = max(1, min(int(vis.get("n", 1)), 12))
+            n = max(1, min(int(vis.get("n", 1)), CONTAR_MAX))
             specs = [vis.get("item", "manzana")] * n
             before = int(prev.get("n", 0)) if _same_series(prev, vis, "item") and int(prev.get("n", 0)) < n else 0
             area = (x0 + 300, inner[1], inner[2], inner[3])
@@ -371,8 +388,8 @@ def errores(ep: dict) -> list[str]:
         specs = []
         if tipo == "contar":
             specs = [v.get("item", "")]
-            if not 1 <= int(v.get("n", 0)) <= 12:
-                errs.append(f"parte {i}: contar necesita n entre 1 y 12")
+            if not 1 <= int(v.get("n", 0)) <= CONTAR_MAX:
+                errs.append(f"parte {i}: contar necesita n entre 1 y {CONTAR_MAX}")
         elif tipo in ("items", "pregunta", "titulo"):
             specs = v.get("items", []) or []
             if tipo != "titulo" and not specs:

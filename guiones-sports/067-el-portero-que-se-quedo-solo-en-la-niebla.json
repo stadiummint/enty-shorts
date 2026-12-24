@@ -42,6 +42,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "senalar",
         "noche": false,
         "cifra": {

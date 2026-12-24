@@ -30,7 +30,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "patear",
-        "camiseta": "azul"
+        "camiseta": "azul",
+        "porteria": true
       },
       "sonido": "silbato"
     },
@@ -62,7 +63,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "patear",
-        "camiseta": "azul"
+        "camiseta": "azul",
+        "porteria": true
       },
       "sonido": "golpe"
     },

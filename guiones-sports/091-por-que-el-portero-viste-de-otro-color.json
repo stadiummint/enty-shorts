@@ -58,6 +58,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "senalar",
         "camiseta": "verde",
         "cifra": {
@@ -77,6 +78,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "presentar",
         "objeto": "balon",
         "camiseta": "verde"
@@ -91,6 +93,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "senalar",
         "camiseta": "verde",
         "numero": 1
