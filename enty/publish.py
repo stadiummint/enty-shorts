@@ -14,9 +14,9 @@ def _creds():
 
     return Credentials(
         token=None,
-        refresh_token=os.environ["GOOGLE_REFRESH_TOKEN"],
-        client_id=os.environ["GOOGLE_CLIENT_ID"],
-        client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
+        refresh_token=os.environ["GOOGLE_REFRESH_TOKEN"].strip(),
+        client_id=os.environ["GOOGLE_CLIENT_ID"].strip(),  # .strip(): un espacio o salto de línea pegado en el secreto rompe la llave
+        client_secret=os.environ["GOOGLE_CLIENT_SECRET"].strip(),
         token_uri="https://oauth2.googleapis.com/token",
     )  # sin scopes: se usan los que se autorizaron al crear el token
 
