@@ -242,7 +242,13 @@ def revisar_google(canal: str, rep: Reporte) -> object | None:
         return yt
     except Exception as exc:  # noqa: BLE001
         txt = str(exc)
-        if "invalid_grant" in txt or "RefreshError" in type(exc).__name__:
+        if "invalid_client" in txt:
+            pref = "SPORTS_" if canal == "sports" else ""
+            rep.alertas.append(
+                f"Google no reconoce el cliente de {nombre} (`invalid_client`): el secreto `{pref}GOOGLE_CLIENT_ID` "
+                f"no es el id de un cliente que exista (o `{pref}GOOGLE_CLIENT_SECRET` no es el suyo). Hay que "
+                "copiar de nuevo los dos valores del cliente con el que se sacó el token, sin espacios ni comillas.")
+        elif "invalid_grant" in txt or "RefreshError" in type(exc).__name__:
             rep.alertas.append(
                 f"La conexión de {nombre} con YouTube caducó o fue revocada (`invalid_grant`). Hay que volver a "
                 f"autorizarla: README → «Conexión con YouTube», paso 5, y guardar el token nuevo en el secreto "
