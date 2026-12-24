@@ -40,7 +40,8 @@
       },
       "dibujo": {
         "lugar": "diamante",
-        "accion": "senalar",
+        "accion": "presentar",
+        "objeto": "guante_beisbol",
         "cifra": {
           "valor": "1875",
           "etiqueta": "AÑO"
@@ -57,7 +58,7 @@
       },
       "dibujo": {
         "lugar": "objeto",
-        "objeto": "pelota_beisbol"
+        "objeto": "guante_beisbol"
       },
       "sonido": "golpe"
     },

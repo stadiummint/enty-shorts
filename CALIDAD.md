@@ -61,7 +61,8 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
 | `TROFEO_CONTRADICE` | la voz habla de la Copa Stanley o del trofeo del Super Bowl y se dibuja la copa dorada genérica | revisión del 21 dic: «el trofeo de plata con un balón arriba» y la Copa Stanley salían como la misma copa dorada | objetos `trofeo_americano` y `copa_hockey`; `trofeo` ahora tiene asas |
 | `OBJETO_SIN_DIBUJO` | un `objeto` que `ilustrado.objeto()` no conoce (no se dibujaría nada) | revisión del 21 dic, al agregar objetos | la guía de Sports trae la lista al día |
-| `VOZ_SIN_DIBUJO` | la voz dice «descalzo» o «sin zapatos» y el corredor lleva tenis | revisión del 22 dic, en la cola: «Ganó el maratón olímpico ¡corriendo descalzo!» | `descalzo: true` en el `dibujo`; vale para todo el Short |
+| `VOZ_SIN_DIBUJO` | la voz dice «descalzo» o «sin zapatos» y el corredor lleva tenis | revisión del 22 dic, en la cola: «Ganó el maratón olímpico ¡corriendo descalzo!» | `descalzo: true` en el `dibujo`; vale para todo el Short. 23 dic: también la garrocha (`objeto: garrocha`) y la arena del voleibol (`lugar: playa`) |
+| `PROTAGONISTA_FUERA` | la cabeza del protagonista se sale del cuadro | revisión del 23 dic: en «El maratón que se ganó descalzo» y «El nadador que llevó el surf al mundo» salía por la orilla y solo se veía a los demás (en el maratón, con tenis) | corredores y nadadores siempre en cuadro: se mueven las marcas del carril; nadie más lleva la playera del protagonista |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -139,6 +140,7 @@ python -m enty.calidad --cola
 | `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina o ranas y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
+| `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
 ## Programación (qué corre y a qué hora)
@@ -216,7 +218,27 @@ python -m salud.programa --tabla         # la programación del día
 | Tres escenas del largo salieron en 2D plano | «9 datos de los Juegos Olímpicos» (datos 6, 7 y 8) | Blender se cayó sin mensaje en 3 de 390 pedazos: `render_unidad` lo intenta dos veces y escribe el código de salida |
 | Pico de audio en +0.1 dBTP (Wimbledon) y −0.4 (largo) | los dos canales | `loudnorm` con `TP=-2.5`: medido al volver a comprimir, queda en −2.0 y −1.8 |
 
+## Corregidos el 23 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| El titular «SUPER BOWL» se salía del periódico | «El Super Bowl se llama así por un juguete» | `alto_titular()` lo achica hasta que cabe; prueba en `tests/test_ilustrado.py` |
+| La voz hablaba del portero y del penal sin portería | «El portero que inventó el penal» | `porteria: true` o `"sin_red"` en `estadio`; puesta en 9 guiones de la cola |
+| El pelo largo caía por delante y parecía capucha | «El pulpo de la buena suerte» | se dibuja detrás del cuerpo |
+| Las lámparas del estadio tocaban la marca de agua | todos los Shorts con estadio | van más arriba |
+| Voleibol de playa en gimnasio, garrocha y perro salchicha sin dibujo | cola: 050, 052 y 055 | `lugar: playa`, objetos `garrocha` y `perro_salchicha` |
+| Se veía el disco que tapa la luna | «La canción del estanque» | la media luna es una sola figura |
+| La concha «chiquita y gris» salía rosa y las conchas de adorno confundían la cuenta («dos conchas» parecían seis) | «La concha más bonita» | la concha acepta color y el adorno de la playa son estrellas de mar |
+| «Doce» enseñaba un pez y «quince mariposas» una | largo «Contamos del 10 al 20» | la tarjeta `grande` dibuja tantos como dice el número y `contar` llega a 20; prueba en `tests/test_stories.py` |
+| En los paneos laterales se veía la orilla del fondo y el vacío | largo «10 datos de los deportes de invierno» | `TELON_LADOS = 1.5`: el telón 3D llega a x = ±88 (hacen falta unos 80) |
+
 ## Lo que sigue (para llegar a calidad de película)
+
+- Stories (revisión del 23 dic): «detrás de la flor» y «bajo el hongo» salen al lado o encima («Lumi se anima a bailar», «¿Dónde
+  está el libro de Tito?»); Tito no se mete en su concha ni da vueltas («Tito dice que no») y el trueno no trae relámpago.
+- Sports 2D (revisión del 23 dic): el básquet de 1891 sale con tablero moderno y sin balcón («¿Por qué hay tablero en el básquet?»;
+  en la cola, 092); el maratón «de noche» sale de día; falta la pelota que rebota del Super Bowl; los ciclistas repiten encuadre.
+- Largos de Sports (revisión del 23 dic): curling, esquí y patinaje salen con jugadores de hockey («10 datos de los deportes de invierno»).
 
 - Stories (revisión del 20 dic): en el estanque, los objetos que la voz pone «sobre el agua» salen en el pasto («El barquito
   de Tito»: la hoja y Tito nunca flotan; «La piedrita que saltó más lejos»: las piedras no saltan en el agua). Los objetos ya
@@ -227,14 +249,13 @@ python -m salud.programa --tabla         # la programación del día
   tienen el mismo encuadre.
 - Largos de Sports (revisión del 22 dic, «9 datos de los Juegos Olímpicos»): los datos con `deporte: general` salen con balón y
   portería de fútbol, y algunos números salen sin la palabra que dice qué son.
-- Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha,
-  garrocha y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
+- Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha
+  y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
 - Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con
   el más parecido, `lab3d.PARECIDOS`) y la vista de la T (`vista`).
 - Sports 3D (22 dic): en una `comparacion` de equipos con `gana`, los brazos del equipo que festeja todavía se rozan
   (medido con 9 contra 9 y 5 contra 3; ningún guion en cola se revisó con ese caso en los largos).
-- Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol, y en
-  algunos cuadros se ve la orilla oscura del fondo.
+- Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol.
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.

@@ -193,6 +193,11 @@ def _tribuna(deporte: str) -> None:
         print("sin tribuna:", exc)
 
 
+# Cuánto se alarga el telón a cada lado, en anchos de 44. Con 0.5 llegaba a x = ±44 y en los largos (16:9) el paneo
+# lateral, de 43 grados, enseñaba la orilla y el vacío de atrás (revisión del 23 dic): hacen falta unos 80.
+TELON_LADOS = 1.5
+
+
 def _ampliar(img: Path, arriba: float = 0.6, lados: float = 0.0) -> Path:
     """Copia del fondo con más cielo arriba (continúa su última fila) y, si se pide, más ancho a los lados
     (reflejado), para que la cámara nunca vea el borde del telón ni el vacío de atrás."""
@@ -206,9 +211,9 @@ def _ampliar(img: Path, arriba: float = 0.6, lados: float = 0.0) -> Path:
         extra = int(w * lados)
         ancho = Image.new("RGB", (w + 2 * extra, h))
         espejo = ImageOps.mirror(im)
-        ancho.paste(espejo.crop((w - extra, 0, w, h)), (0, 0))
-        ancho.paste(im, (extra, 0))
-        ancho.paste(espejo.crop((0, 0, extra, h)), (extra + w, 0))
+        n = math.ceil(lados)
+        for k in range(-n, n + 1):       # original al centro y copias que alternan espejo y original a cada lado
+            ancho.paste(espejo if k % 2 else im, (extra + k * w, 0))
         im, w = ancho, w + 2 * extra
     alto = int(h * arriba)
     final = Image.new("RGB", (w, h + alto))
@@ -792,10 +797,10 @@ def escenario(deporte: str, campo_png: Path | None, vertical: bool, idx: int = 0
         if variante == 2:
             tribuna = _atardecer(deporte, idx)
         if tribuna.exists():
-            # telón ampliado: 60% más de cielo y 50% más a cada lado (la parte original queda donde estaba)
+            # telón ampliado: 60% más de cielo y TELON_LADOS más a cada lado (la parte original queda donde estaba)
             bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 8.6, -5 + 22 * 1.6 / 2), rotation=(math.radians(90), 0, 0))
-            b = bpy.context.object; b.scale = (44 * 2, 22 * 1.6, 1)
-            b.data.materials.append(material("tribuna", (1, 1, 1), 0.9, imagen=_ampliar(tribuna, 0.6, 0.5), emision=0.0))
+            b = bpy.context.object; b.scale = (44 * (1 + 2 * TELON_LADOS), 22 * 1.6, 1)
+            b.data.materials.append(material("tribuna", (1, 1, 1), 0.9, imagen=_ampliar(tribuna, 0.6, TELON_LADOS), emision=0.0))
             nt = b.data.materials[0].node_tree
             bsdf = nt.nodes["Principled BSDF"]
             nt.links.new(nt.nodes["Image Texture"].outputs["Color"], bsdf.inputs["Emission Color"])

@@ -16,7 +16,7 @@ PLACES = ("jardin", "bosque", "estanque", "playa", "nieve", "girasoles", "cueva"
 TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
-         "fresa", "concha", "libro", "farol", "corazon", "castillo", "catarina", "rana")
+         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana")
 # Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
 DE_DIBUJOS = {"castillo": ("castillo", 300), "catarina": ("mariquita", 105), "rana": ("rana", 165)}
 CIELOS = ("", "arcoiris", "sin_luna")   # `escenario.cielo`: lo que la voz dice que hay (o que falta) en el cielo
@@ -94,6 +94,26 @@ def _mushroom(x, y, s, time):
             f'<circle cx="{x - 30 * s}" cy="{y - 95 * s}" r="{11 * s}" fill="#fff"/><circle cx="{x + 22 * s}" cy="{y - 110 * s}" r="{9 * s}" fill="#fff"/>')
 
 
+def _estrella_mar(x, y, s, time):
+    pts = " ".join(f"{x + math.cos(math.pi / 2 + i * math.pi / 5) * (42 if i % 2 == 0 else 19) * s:.1f},"
+                   f"{y - 40 * s - math.sin(math.pi / 2 + i * math.pi / 5) * (42 if i % 2 == 0 else 19) * s:.1f}" for i in range(10))
+    return (f'<polygon points="{pts}" fill="{_night_tint("#FF9F6B", time)}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="{x}" cy="{y - 40 * s:.1f}" r="{5 * s:.1f}" fill="{INK}" opacity=".45"/>')
+
+
+def _luna(cx: float, cy: float) -> str:
+    """Luna menguante de una sola pieza. Antes era un disco tapado con otro del color de arriba del cielo, y como el
+    cielo es un degradado, el disco que tapaba se veía junto a la luna (revisión del 23 dic)."""
+    r1, r2, dx, dy = 110, 100, 50, -30
+    d = math.hypot(dx, dy)
+    a = (r1 ** 2 - r2 ** 2 + d ** 2) / (2 * d)
+    h = math.sqrt(r1 ** 2 - a ** 2)
+    mx, my = cx + a * dx / d, cy + a * dy / d
+    p, q = (mx - h * dy / d, my + h * dx / d), (mx + h * dy / d, my - h * dx / d)   # donde se cruzan los dos círculos
+    return (f'<path d="M{p[0]:.1f} {p[1]:.1f} A{r1} {r1} 0 1 1 {q[0]:.1f} {q[1]:.1f} A{r2} {r2} 0 0 0 {p[0]:.1f} {p[1]:.1f}Z" '
+            f'fill="#FFF3C4" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>')
+
+
 def _pumpkin(x, y, s, time):
     c = _night_tint("#FF9F43", time)
     return (f'<ellipse cx="{x - 30 * s}" cy="{y - 50 * s}" rx="{45 * s}" ry="{52 * s}" fill="{c}" stroke="{INK}" stroke-width="7"/>'
@@ -169,8 +189,7 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
             if cielo == "sin_luna":
                 parts.append(_cloud(sun_x - 10, sun_y + 90, 2.1, "#6B73AE"))
             elif not nublado:
-                parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="110" fill="#FFF3C4" stroke="{INK}" stroke-width="8"/>'
-                             f'<circle cx="{sun_x + 50:.0f}" cy="{sun_y - 30}" r="100" fill="{top}"/>')
+                parts.append(_luna(sun_x, sun_y))
         else:
             if not nublado:
                 parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="130" fill="#FFE07A" opacity=".45"/>'
@@ -225,8 +244,12 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
             parts.append(f'<path d="M{rx_} {GROUND_Y + 60} L{rx_} {GROUND_Y - 160}" stroke="{INK}" stroke-width="14"/>'
                          f'<rect x="{rx_ - 14}" y="{GROUND_Y - 220}" width="28" height="80" rx="14" fill="{_night_tint("#8B5A2B", time)}" stroke="{INK}" stroke-width="7"/>')
     if place == "playa":
+        # estrellas de mar, no conchas: la voz contaba «dos conchas» y se veían seis, y Lumi decía que no encontró
+        # ninguna con cuatro a sus pies (revisión del 23 dic)
         for _ in range(n(4)):
-            parts.append(prop_svg_inline("concha", rnd.uniform(80, w - 80), rnd.uniform(GROUND_Y + 120, BG_H - 200), .6, time))
+            lugar = adorno(90, 90, 80, w - 80, GROUND_Y + 120, BG_H - 200, .8, 1.1)
+            if lugar:
+                parts.append(_estrella_mar(*lugar, time))
 
     # detalles del suelo
     if place in ("jardin", "colina", "estanque"):
@@ -275,7 +298,7 @@ def background(place: str, time: str, seed: int, nublado: bool = False,
 
 # ---------- objetos que pueden aparecer en la historia ----------
 
-CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa", "pelota")   # objetos que aceptan color («manzana:verde»)
+CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
 
 
 def prop_svg_inline(name, x, y, s, time="dia", color=None):
@@ -321,11 +344,15 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                 f'<path d="M{x - 34 * s} {y - 108 * s} l17 -18 l17 14 l17 -14 l17 18Z" fill="#5CC93C" stroke="{INK}" stroke-width="5"/>'
                 + "".join(f'<ellipse cx="{x + dx * s}" cy="{y + dy * s}" rx="4" ry="6" fill="#FFE8A3"/>' for dx, dy in [(-20, -80), (10, -70), (-5, -45), (20, -40), (-25, -55)]))
     if name == "concha":
-        return (f'<path d="M{x - 50 * s} {y} Q{x} {y - 110 * s} {x + 50 * s} {y}Z" fill="{t("#FFB3C6")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+        return (f'<path d="M{x - 50 * s} {y} Q{x} {y - 110 * s} {x + 50 * s} {y}Z" fill="{t(color or "#FFB3C6")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
                 + "".join(f'<path d="M{x} {y} L{x + dx * s} {y - 60 * s}" stroke="{INK}" stroke-width="4"/>' for dx in (-30, -10, 10, 30)))
     if name == "libro":
         return (f'<path d="M{x - 80 * s} {y - 20 * s} L{x} {y} L{x + 80 * s} {y - 20 * s} L{x + 80 * s} {y - 110 * s} L{x} {y - 90 * s} L{x - 80 * s} {y - 110 * s}Z" fill="#fff" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
                 f'<path d="M{x} {y} L{x} {y - 90 * s}" stroke="{INK}" stroke-width="6"/>')
+    if name == "libro_cerrado":      # acostado, con su tapa y sus hojas
+        return (f'<rect x="{x - 84 * s}" y="{y - 58 * s}" width="{168 * s}" height="{58 * s}" rx="{12 * s}" fill="{t(color or "#4C8DF6")}" stroke="{INK}" stroke-width="7"/>'
+                f'<path d="M{x + 86 * s} {y - 44 * s} L{x - 62 * s} {y - 44 * s} Q{x - 76 * s} {y - 29 * s} {x - 62 * s} {y - 14 * s} L{x + 86 * s} {y - 14 * s}Z" fill="{t("#FFF9EC")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+                f'<path d="M{x - 50 * s} {y - 29 * s} L{x + 74 * s} {y - 29 * s}" stroke="{INK}" stroke-width="3" opacity=".45"/>')
     if name == "farol":
         return (f'<circle cx="{x}" cy="{y - 80 * s}" r="{90 * s}" fill="#FFE55C" opacity=".35"/>'
                 f'<rect x="{x - 35 * s}" y="{y - 130 * s}" width="{70 * s}" height="{100 * s}" rx="14" fill="#FFF3B0" stroke="{INK}" stroke-width="7"/>'

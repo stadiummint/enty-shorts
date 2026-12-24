@@ -31,6 +31,7 @@ ALTO_VISIBLE = {"enty": (0.02, 0.98), "tito": (0.19, 0.94), "lumi": (0.03, 1.0),
 # Lo que la voz dice que se ve y el dibujo tiene que mostrar (revisión del 22 dic: el arcoíris de «El regalo de Nubi»,
 # el castillo de «Lumi y los celos» y la catarina de «El bichito de la hoja» no aparecían).
 VOZ_OBJETO = {r"\bcatarina": "catarina", r"\bcastillo": "castillo", r"\b(rana|ranita)s?\b": "rana"}
+VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
 VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
 VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
 # Alguien duerme, bosteza o cierra los ojos en esta escena (no «dormido» como adjetivo de otra cosa).
@@ -44,6 +45,8 @@ def revisar_voz(sc: dict) -> list[str]:
     objetos = {o.get("nombre") for o in sc.get("objetos", [])}
     errores = [f"VOZ_SIN_DIBUJO la voz nombra «{o}» y no está en `objetos`"
                for patron, o in VOZ_OBJETO.items() if re.search(patron, voz) and o not in objetos]
+    if re.search(VOZ_LIBRO_CERRADO, voz) and "libro" in objetos:
+        errores.append("LIBRO_ABIERTO la voz dice que el libro está cerrado y se dibuja abierto: usa `libro_cerrado`")
     if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":
         errores.append("VOZ_SIN_DIBUJO la voz enseña un arcoíris: pon `\"cielo\": \"arcoiris\"` en el escenario")
     if re.search(VOZ_SIN_LUNA, voz) and esc.get("hora") == "noche" and esc.get("cielo") != "sin_luna":

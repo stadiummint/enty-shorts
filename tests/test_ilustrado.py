@@ -25,13 +25,41 @@ class Dibujo2D(unittest.TestCase):
         self.assertNotIn("TROFEO_CONTRADICE", reglas({**plan, "objeto": "copa_hockey"}, "Un día con la Copa Stanley."))
 
     def test_objeto_que_no_se_sabe_dibujar(self):
-        self.assertIn("OBJETO_SIN_DIBUJO", reglas({"lugar": "objeto", "objeto": "garrocha"}))
-        for o in ("tee", "monton_arena", "trofeo_americano", "copa_hockey", "saco_verde", "pelota_tenis_blanca"):
+        self.assertIn("OBJETO_SIN_DIBUJO", reglas({"lugar": "objeto", "objeto": "paracaidas"}))
+        for o in ("garrocha", "perro_salchicha", "tee", "monton_arena", "trofeo_americano", "copa_hockey", "saco_verde", "pelota_tenis_blanca"):
             self.assertNotIn("OBJETO_SIN_DIBUJO", reglas({"lugar": "objeto", "objeto": o}), o)
 
     def test_la_t_del_carril_se_ve(self):
         img = ilustrado.dibujar_escena({"lugar": "alberca", "vista": "fondo"}, 0.5, 4.0, 0, 11)
         self.assertLess(sum(img.getpixel((ilustrado.W // 2 + 120, int(ilustrado.H * 0.58)))), 150)
+
+    def test_el_titular_cabe_en_la_hoja(self):
+        import cairocffi
+        ctx = cairocffi.Context(cairocffi.ImageSurface(cairocffi.FORMAT_ARGB32, 10, 10))
+        for titulo in ("RABONA", "SUPER BOWL", "FUTBOLISTA DEL SIGLO"):
+            ctx.set_font_size(1)
+            alto = ilustrado.alto_titular(ctx, titulo, 600)
+            ctx.set_font_size(alto)
+            self.assertLessEqual(ctx.text_extents(titulo)[2], 600 * 0.88, titulo)
+
+    def test_el_protagonista_no_sale_del_cuadro(self):
+        """23 dic: al correr y al nadar el protagonista salía y se veían otros."""
+        for plan in ({"lugar": "pista", "accion": "correr"}, {"lugar": "alberca"}):
+            errores = calidad2d.revisar_escena("prueba", plan, "Ganó la carrera.", 9.0, 1, "es")
+            self.assertNotIn("PROTAGONISTA_FUERA", {e["regla"] for e in errores}, plan)
+
+    def test_garrocha_y_playa_si_la_voz_las_nombra(self):
+        salto = {"lugar": "pista", "accion": "senalar", "_deporte": "atletismo"}
+        self.assertIn("VOZ_SIN_DIBUJO", reglas(salto, "La garrocha era de bambú."))
+        self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**salto, "objeto": "garrocha"}, "La garrocha era de bambú."))
+        arena = {"lugar": "gimnasio", "accion": "festejar", "_deporte": "voleibol"}
+        self.assertIn("VOZ_SIN_DIBUJO", reglas(arena, "Se juega en la arena."))
+        self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**arena, "lugar": "playa"}, "Se juega en la arena."))
+
+    def test_la_porteria_se_dibuja(self):
+        base = {"lugar": "estadio", "accion": "senalar"}
+        a, b = (ilustrado.dibujar_escena(p, 1.0, 4.0, 0, 11) for p in (base, {**base, "porteria": True}))
+        self.assertNotEqual(a.tobytes(), b.tobytes())
 
     def test_descalzo_si_la_voz_lo_dice(self):
         plan = {"lugar": "pista", "accion": "correr"}

@@ -27,7 +27,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "cronometro"
+        "objeto": "garrocha"
       },
       "sonido": "silbato"
     },
@@ -40,7 +40,7 @@
       },
       "dibujo": {
         "lugar": "taller",
-        "objeto": "medalla"
+        "objeto": "garrocha"
       },
       "sonido": "publico"
     },
@@ -71,7 +71,7 @@
       "dibujo": {
         "lugar": "pista",
         "accion": "senalar",
-        "objeto": "medalla"
+        "objeto": "garrocha"
       },
       "sonido": "redoble"
     },

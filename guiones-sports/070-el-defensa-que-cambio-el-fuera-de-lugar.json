@@ -28,6 +28,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "senalar"
       },
       "sonido": "silbato"
@@ -97,6 +98,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
+        "porteria": true,
         "accion": "senalar"
       },
       "sonido": "campana"

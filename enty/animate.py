@@ -113,7 +113,7 @@ PISO_OBJETO = GROUND_Y + 210   # donde se apoya un objeto: un poco más cerca qu
 # (medio ancho, alto) de cada objeto a escala 1, en px del fondo
 CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), "regalo": (64, 165), "estrella": (62, 134),
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
-               "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "farol": (60, 185), "corazon": (76, 142),
+               "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "libro_cerrado": (88, 62), "farol": (60, 185), "corazon": (76, 142),
                "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125)}
 
 
