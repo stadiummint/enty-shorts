@@ -628,5 +628,89 @@
     "publicar_en": "2026-12-24T03:00:00Z",
     "segundos": 33.6,
     "en_lista": true
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "la-luna-escondida",
+    "title_es": "¡Se perdió la luna! 🌙",
+    "theme": "las cosas siguen ahí aunque no las veas",
+    "setting": "el jardín de noche",
+    "moral_es": "lo que no vemos sigue ahí, esperando",
+    "youtube_id": "cKtJRHUvidw",
+    "description_es": "¿Tu peque se preocupa cuando algo desaparece de su vista? Enty cree que la luna se perdió, pero solo está escondida detrás de una nube. Un cuento tranquilo para dormir.",
+    "publicar_en": "2026-12-24T13:00:00Z",
+    "segundos": 32.0
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "el-hipo-de-enty",
+    "title_es": "¡Enty no puede parar el hipo! 🫢",
+    "theme": "calma ante un problemita",
+    "setting": "la cueva",
+    "moral_es": "con calma y con amigos, los problemitas pasan",
+    "youtube_id": "yjx0Nmzsen0",
+    "description_es": "¿Qué hacen en casa cuando les da hipo? Enty prueba de todo hasta que Tito le enseña a respirar con calma. Un cuento divertido sobre tranquilizarse y dejarse ayudar.",
+    "publicar_en": "2026-12-24T15:00:00Z",
+    "segundos": 36.3
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "ningun-copo-es-igual",
+    "title_es": "¿Todos los copos son iguales, Nubi? ❄️",
+    "theme": "cada uno es único",
+    "setting": "la nieve de noche",
+    "moral_es": "cada uno es único y especial, como cada copito",
+    "youtube_id": "nTY0IR2iDuE",
+    "description_es": "¿Sabían que ningún copo de nieve es igual a otro? Nubi lo descubre con la luz de Lumi. Un cuento tranquilo para la noche sobre lo especial que es cada uno.",
+    "publicar_en": "2026-12-24T17:00:00Z",
+    "segundos": 36.7
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "kiki-vuela-hacia-atras",
+    "title_es": "¡Kiki quiere volar hacia atrás! 🌻",
+    "theme": "practicar",
+    "setting": "los girasoles",
+    "moral_es": "practicando poquito a poquito, se aprende",
+    "youtube_id": "5DWOxfFV5qM",
+    "description_es": "¿Sus hijos se desesperan cuando algo no les sale? Kiki quiere volar hacia atrás y Tito le enseña a practicar poquito a poquito. Un cuento sobre la constancia.",
+    "publicar_en": "2026-12-24T21:00:00Z",
+    "segundos": 42.3
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "nubi-se-va-con-el-viento",
+    "title_es": "¡El viento se lleva a Nubi! 🍃",
+    "theme": "extrañar a un amigo",
+    "setting": "el estanque al atardecer",
+    "moral_es": "extrañar a alguien es una forma de quererlo",
+    "youtube_id": "-zYfChBjb7Q",
+    "description_es": "¿Sus hijos extrañan a alguien que vive lejos? Nubi se va de viaje con el viento y sus amigos aprenden que extrañar también es querer. Un cuento tierno sobre las despedidas.",
+    "publicar_en": "2026-12-24T23:00:00Z",
+    "segundos": 35.8
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "la-casita-de-tito",
+    "title_es": "¡No cabemos en la casita de Tito! 🐌",
+    "theme": "invitar a los amigos",
+    "setting": "el jardín al atardecer",
+    "moral_es": "cuando algo no alcanza, juntos lo hacemos más grande",
+    "youtube_id": "2SBwvJ79_3w",
+    "description_es": "¿A sus hijos les gusta invitar amigos a casa? Tito quiere invitar a todos, pero su concha es chiquitita. Un cuento sobre la hospitalidad y las ideas en equipo.",
+    "publicar_en": "2026-12-25T01:00:00Z",
+    "segundos": 39.7
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "el-bostezo-viajero",
+    "title_es": "El bostezo viajero de Kiki 😴",
+    "theme": "hora de dormir",
+    "setting": "el huerto de noche",
+    "moral_es": "descansar juntos es la mejor manera de terminar el día",
+    "youtube_id": "RXThZYsO4YQ",
+    "description_es": "¿En su casa también se contagian los bostezos? Un bostezo de Kiki viaja de amigo en amigo hasta que todos se duermen. Un cuento tranquilo para la hora de dormir.",
+    "publicar_en": "2026-12-25T03:00:00Z",
+    "segundos": 35.9
   }
 ]
