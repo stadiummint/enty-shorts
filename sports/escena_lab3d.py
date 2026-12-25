@@ -1007,6 +1007,13 @@ def revisar_textos(frames: int) -> list[dict]:
 DEPORTE = ""
 
 
+def _guante(p, lado: str) -> list:
+    """Dónde se ve la mano en el cuadro, de la muñeca a la punta de los dedos."""
+    codo, mano = (p.j[f"{n}_{lado}"].matrix_world.translation for n in ("codo", "mano"))
+    punta = mano + (mano - codo).normalized() * 0.1 * p.s
+    return [_ver(mano.lerp(punta, k / 3)) for k in range(4)]
+
+
 def revisar_escena(frames: int) -> list[dict]:
     """Lo que SM vio el 24 dic, medido: PORTERIA_CHICA (la real mide 1.36 veces a una persona), BALON_GRANDE, PERSONAJES_IGUALES,
     MARCA_ENCIMADA (una lámpara detrás de la marca), BRAZO_TAPA_CARA (de un compañero) y ESCENA_QUIETA (dos segundos sin que
@@ -1053,6 +1060,21 @@ def revisar_escena(frames: int) -> list[dict]:
                     cerca = min(math.hypot((x - cx) * 9 / 16, y - cy) for x, y in (_ver(codo.lerp(mano, k / 4)) for k in range(5)))
                     if cerca < 0.7 * rad:
                         tapa.setdefault((q.raiz.name, p.raiz.name), []).append(f)
+    gol = bpy.data.objects.get("balon_gol")
+    for p in P.PERSONAJES if gol else []:
+        if not getattr(p, "guantes", False):
+            continue
+        for f in range(1, frames + 1):
+            sc.frame_set(f)
+            if gol.hide_render:
+                continue
+            der = sc.camera.matrix_world.to_3x3() @ Vector((1, 0, 0))
+            bx, by = _ver(gol.matrix_world.translation)
+            cerca = min(math.hypot((x - bx) * 9 / 16, y - by) for lado in "lr" for x, y in _guante(p, lado))
+            tope = abs(_ver(gol.matrix_world.translation + der * (max(gol.dimensions) / 2 + 0.045 * p.s))[0] - bx) * 9 / 16
+            if cerca < tope and gol.matrix_world.translation.z > 0.5 * p.s:       # ya en la red, abajo, no engaña a nadie
+                anota("BALON_CRUZA_MANO", p.raiz.name, "balon_gol", tope - cerca, f)
+                break
     for (q, p), fs in tapa.items():
         if len(fs) * paso > 0.3 * frames:
             anota("BRAZO_TAPA_CARA", q, p, len(fs) * paso / frames, fs[0])
