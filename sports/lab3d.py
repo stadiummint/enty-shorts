@@ -6,7 +6,7 @@ producción. Solo se activa con ENTY_3D_LAB=1, que ningún flujo diario pone (so
 `sports-prueba-3d.yml`, que no publica).
 
   python -m sports.lab3d --cola                    # qué tan listo está el 3D: escenas de la cola que ya muestra igual que el 2D
-  python -m sports.lab3d --muestra guiones-sports/040-*.json --escala 40     # un cuadro por escena en una hoja (JPEG)
+  python -m sports.lab3d --muestra guiones-sports/040-*.json --escala 40     # una hoja por guion, 4 cuadros por escena (JPEG)
   python -m sports.lab3d --revisar guiones-sports/040-*.json                 # el control 3D (calidad3d) sobre las escenas del laboratorio
 
 La regla del 2D es la misma aquí: cada escena muestra lo que dice la voz (lugar, acción, objeto, cifra, bandera).
@@ -273,44 +273,58 @@ def _blender(t: dict, extra: list[str]) -> subprocess.CompletedProcess:
                           env={**os.environ, "ENTY_3D_LAB": "1"})
 
 
-def muestra(rutas: list[Path], escala: int, muestras: int, momento: float) -> Path:
-    """Un cuadro de cada escena (al `momento` de su duración, 0 a 1) en una hoja de contactos."""
+def muestra(rutas: list[Path], escala: int, muestras: int, por_escena: int, hilos: int = 3) -> list[Path]:
+    """Una hoja por guion con `por_escena` cuadros de cada escena, repartidos de principio a fin: con uno solo no se ve cómo
+    se mueve la escena (los fallos que vio SM el 24 dic estaban en cuadros que la hoja no enseñaba)."""
+    from concurrent.futures import ThreadPoolExecutor
+
     from PIL import Image, ImageDraw
 
     from .graficos import _campo_png
     base = config.OUT / "lab3d" / "muestra"
-    cuadros = []
-    for t in _trabajos(rutas, base):
-        f = max(1, int(t["segundos"] * 30 * momento))
+
+    def una(t):
+        total = int(t["segundos"] * 30)
+        fs = sorted({max(1, round(total * (k + 0.5) / por_escena)) for k in range(por_escena)})
         Path(t["salida"]).mkdir(parents=True, exist_ok=True)
         campo = _campo_png(t["deporte"], False, Path(t["salida"]) / "campo.png")     # la cancha, como en el video
-        r = _blender(t, ["--campo", str(campo), "--escala", str(escala), "--muestras", str(muestras), "--cuadros", str(f)])
-        png = Path(t["salida"]) / f"{f:05d}.png"
-        if r.returncode or not png.exists():
+        r = _blender(t, ["--campo", str(campo), "--escala", str(escala), "--muestras", str(muestras),
+                         "--cuadros", ",".join(map(str, fs))])
+        return t, fs, [Path(t["salida"]) / f"{f:05d}.png" for f in fs], r
+
+    hojas = {}
+    with ThreadPoolExecutor(min(3, hilos)) as ex:              # tres Blender a la vez: lo lento es cargar y vestir al actor
+        res = list(ex.map(una, _trabajos(rutas, base)))
+    for t, fs, pngs, r in res:
+        if r.returncode or not all(p.exists() for p in pngs):
             print(f"✗ {t['nombre']}: {(r.stderr or r.stdout)[-300:]}")
             continue
         for linea in r.stdout.splitlines():                    # lo que se mide con la malla del actor (MANO_TRASPASA)
             if "✗" in linea:
                 print(f"✗ {t['nombre']}: {linea.strip()}")
         print(f"✓ {t['nombre']}  {t['visual']['dibujo'].get('lugar')} / {t['visual']['dibujo'].get('accion')}")
-        im, etq = Image.open(png).convert("RGB"), leer_etiqueta(Path(t["salida"]))
-        if etq:
-            im = poner_etiqueta(im, etq, (f - 1) / 30).convert("RGB")
-        cuadros.append((t["nombre"], im))
-    if not cuadros:
+        etq = leer_etiqueta(Path(t["salida"]))
+        for f, png in zip(fs, pngs):
+            im = Image.open(png).convert("RGB")
+            if etq:
+                im = poner_etiqueta(im, etq, (f - 1) / 30).convert("RGB")
+            hojas.setdefault(t["nombre"].split("#")[0], []).append((f"{t['nombre'][-30:]}  {f / 30:.1f} s", im))
+    if not hojas:
         raise SystemExit("No salió ningún cuadro")
-    w, h = cuadros[0][1].size
-    cols = min(5, len(cuadros))
-    filas = (len(cuadros) + cols - 1) // cols
-    hoja = Image.new("RGB", (cols * w, filas * (h + 28)), (20, 20, 24))
-    d = ImageDraw.Draw(hoja)
-    for k, (n, im) in enumerate(cuadros):
-        x, y = (k % cols) * w, (k // cols) * (h + 28)
-        hoja.paste(im.resize((w, h)), (x, y + 28))
-        d.text((x + 6, y + 8), n[-38:], fill=(240, 240, 240))
-    salida = base / "hoja.jpg"
-    hoja.save(salida, quality=88)
-    return salida
+    salidas = []
+    for slug, cuadros in hojas.items():
+        w, h = cuadros[0][1].size
+        cols = min(2 * por_escena if por_escena > 1 else 5, len(cuadros))        # dos escenas por renglón
+        filas = (len(cuadros) + cols - 1) // cols
+        hoja = Image.new("RGB", (cols * w, filas * (h + 28)), (20, 20, 24))
+        d = ImageDraw.Draw(hoja)
+        for k, (n, im) in enumerate(cuadros):
+            x, y = (k % cols) * w, (k // cols) * (h + 28)
+            hoja.paste(im.resize((w, h)), (x, y + 28))
+            d.text((x + 6, y + 8), n, fill=(240, 240, 240))
+        salidas.append(base / f"hoja-{slug}.jpg")
+        hoja.save(salidas[-1], quality=88)
+    return salidas
 
 
 def revisar(rutas: list[Path], hilos: int) -> int:
@@ -347,11 +361,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="sports.lab3d")
     ap.add_argument("guiones", nargs="*")
     ap.add_argument("--cola", action="store_true", help="los guiones que siguen en cola")
-    ap.add_argument("--muestra", action="store_true", help="hoja con un cuadro de cada escena (renderiza)")
+    ap.add_argument("--muestra", action="store_true", help="una hoja por guion con varios cuadros de cada escena (renderiza)")
     ap.add_argument("--revisar", action="store_true", help="control 3D de las escenas del laboratorio")
     ap.add_argument("--escala", type=int, default=40)
     ap.add_argument("--muestras", type=int, default=8)
-    ap.add_argument("--momento", type=float, default=0.6)
+    ap.add_argument("--por-escena", type=int, default=4, help="cuadros de cada escena en la hoja de muestra")
     ap.add_argument("--hilos", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--json", help="guarda el medidor completo aquí")
     a = ap.parse_args()
@@ -359,7 +373,8 @@ def main() -> None:
     if not rutas:
         ap.error("di qué guiones (o --cola)")
     if a.muestra:
-        print(f"Hoja: {muestra(rutas, a.escala, a.muestras, a.momento)}")
+        for h in muestra(rutas, a.escala, a.muestras, max(1, a.por_escena), a.hilos):
+            print(f"Hoja: {h}")
         return
     if a.revisar:
         sys.exit(1 if revisar(rutas, a.hilos) else 0)

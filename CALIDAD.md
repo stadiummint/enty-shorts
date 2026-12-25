@@ -67,7 +67,8 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 
 ## Laboratorio 3D (sin entrar a los videos)
 
-Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo.
+Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo. El salto es el
+17 de enero de 2027 (SM, 25 dic; calendario abajo).
 `sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` y `sports/modelos_lab3d.py` (cuartos, modelos y la playa), `sports/ropa_lab3d.py` (uniformes, gorra, goggles y pelo),
 `sports/futbol_lab3d.py` (portería, balón, tomas y el tiro), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
@@ -78,7 +79,7 @@ con la copa o la antorcha en alto. Solo se enciende con `ENTY_3D_LAB=1`, que pon
 ```bash
 python -m sports.lab3d --cola                  # medidor: % de escenas de la cola que el 3D ya muestra igual que el 2D
 python -m sports.lab3d --revisar --cola        # el control 3D (las reglas de arriba) sobre las escenas del laboratorio
-python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # hoja con un cuadro de cada escena
+python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # una hoja por guion con 4 cuadros de cada escena (--por-escena)
 ```
 
 `--revisar` agrega reglas propias del laboratorio (`escena_lab3d.revisar_textos`): `NUMERO_TAPA_CARA` y `PALABRA_TAPA_CARA`
@@ -89,10 +90,32 @@ marca), `BRAZO_TAPA_CARA` (el brazo de uno sobre la cara de otro), `BALON_CRUZA_
 cabeza). `MANO_TRASPASA` se mide al renderizar, con la malla del actor: cada mano tiene que tocar el balón y no hundirse más de 6% de su
 radio (hoy 2%); `--muestra` la imprime. `tests/test_lab3d.py` vigila el tamaño de la portería y del balón, el reparto y los sonidos del tiro.
 
-El 3D está listo para el salto cuando el medidor da 100% y `--revisar` da 0. La tarea diaria «Laboratorio 3D de Enty Sports»
-(5:43 PM) hace la hoja de muestra con el actor Rain, la critica con la skill `design-critique` (pedido de SM del 21 dic:
-«hasta llegar a un nivel profesional»), corrige lo que salga y suma lo siguiente del medidor. Lo que falta sale ordenado de lo que más
-escenas destraba a lo que menos; se ataca en ese orden.
+La tarea diaria «Laboratorio 3D de Enty Sports» (5:43 PM) hace la hoja de muestra con los actores (una por guion, 4 cuadros por
+escena para ver cómo se mueve), la critica con la skill `design-critique` (pedido de SM del 21 dic: «hasta llegar a un nivel
+profesional»), corrige lo que salga y avanza la etapa del calendario en la que esté.
+
+### Camino al 17 de enero: los Shorts de Sports pasan a 3D
+
+SM (25 dic): «vamos a dejar que corra un mes de los videos 2D desde que empezó el canal, por mientras sigue puliendo los detalles
+para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de diciembre de 2026: hasta el 16 de enero todos los Shorts salen en
+2D y ningún 3D del laboratorio entra a los videos.
+
+| Fechas | Qué se hace | Está listo cuando |
+|---|---|---|
+| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (el 25 dic, 92.5%: 273 de 295 escenas) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
+| 3 al 9 ene | Que cada deporte se juegue como ya se juega el fútbol: tomas con corte, manos y objeto que se tocan, uniforme completo. Orden: básquet, béisbol, tenis, atletismo, natación y los demás según cuántos guiones tengan en la cola | cada deporte de la cola tiene su jugada, y un video de prueba completo de tres deportes que no sean fútbol pasa la crítica |
+| 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
+| 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
+
+- **Tiempo de máquina:** el Short de prueba del 24 dic (27.8 s) usó 6.7 horas de máquina repartidas en 20. Siete Shorts son unas 47
+  horas: cerca de 2 horas y media con las 20 máquinas libres, y a las 3:30 AM empieza el largo. Si el ensayo no cabe, se baja el tiempo por pedazo
+  o se produce un día antes; no se quita calidad ni se atrasa un video.
+- **Lo que ya se ve en la hoja nueva (25 dic, 059, tenis):** un Short sobre el punto más largo del tenis donde nadie le pega a la pelota: en
+  cuatro de cinco escenas alguien está parado con la pelota, señalando o festejando; las manecillas del cronómetro no se mueven en 5 segundos; la
+  pelota de tenis es casi del tamaño de la cabeza. Lo mismo se busca en los demás deportes.
+- **Al encender el 3D** se cambian el mismo día la prueba que prohíbe el laboratorio en los flujos que publican (`tests/test_lab3d.py`), `SPORTS_ESTILO`
+  en `sports-diario.yml`, «Volumen y estilo actuales» de `CLAUDE.md`, `GUIONISTA-SPORTS.md`, la tarea diaria del laboratorio y los documentos.
+- **Los largos** siguen en su 3D de siempre; pasarles la portería y el balón nuevos espera la decisión de SM.
 
 | Error | Visto en | Corrección |
 |---|---|---|
@@ -312,8 +335,8 @@ python -m salud.programa --tabla         # la programación del día
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 95.7% de la cola (24 dic). Falta, en
-  orden: la vista de la T, `titulo`, trapear, imprenta con `titulo_periodico`, marcador, periódico y lodo (`python -m sports.lab3d --cola` da la lista al día).
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 92.5% de la cola (25 dic). Falta, en
+  orden: la moto, la vista de la T, marcador, `titulo`, raqueta, trapear e imprenta (`python -m sports.lab3d --cola` da la lista al día).
 - Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 24 dic: en la playa juegan con tenis (van descalzos); la jugada genérica de béisbol con cifra (029) deja
   al personaje chico; en la carrera los corredores llevan las manos abiertas y no salen de los bloques
   cuando la voz habla de la salida; el mismo calzado en todos los deportes menos fútbol; el uniforme completo solo existe en
