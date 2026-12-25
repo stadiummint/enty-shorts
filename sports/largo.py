@@ -56,14 +56,18 @@ def load(path: str | Path) -> dict:
 
 def escenas(ep: dict) -> list[dict]:
     """Lista plana de escenas: intro, datos y cierre. Cada una sabe a qué dato pertenece."""
+    # si todos los datos son del mismo deporte, la introducción y el cierre también: el largo de los Mundiales abría con
+    # corredores en una pista de atletismo (revisión del 24 dic)
+    todos = {d.get("deporte") for d in ep.get("datos", [])}
+    comun = todos.pop() if len(todos) == 1 else "general"
     out = []
     for sc in ep.get("intro", []):
-        out.append({**sc, "_dato": 0, "deporte": sc.get("deporte", "general")})
+        out.append({**sc, "_dato": 0, "deporte": sc.get("deporte", comun)})
     for k, d in enumerate(ep.get("datos", []), 1):
         for j, sc in enumerate(d.get("scenes", [])):
             out.append({**sc, "_dato": k, "_inicio": j == 0, "deporte": sc.get("deporte", d.get("deporte", "general"))})
     for sc in ep.get("cierre", []):
-        out.append({**sc, "_dato": 0, "deporte": sc.get("deporte", "general")})
+        out.append({**sc, "_dato": 0, "deporte": sc.get("deporte", comun)})
     return out
 
 

@@ -116,10 +116,12 @@ def _paste_center(canvas: Image.Image, img: Image.Image, cx: float, cy: float, k
 
 
 @lru_cache(maxsize=16)
-def _bg(lugar: str, hora: str) -> Image.Image:
+def _bg(lugar: str, hora: str, astro: bool = True) -> Image.Image:
+    """`astro=False`: el fondo sin su sol ni su luna, para cuando la escena trae los suyos."""
     import cairosvg
 
-    png = cairosvg.svg2png(bytestring=background_svg(lugar, hora, 7, w=BG_WIDE).encode(),
+    svg = background_svg(lugar, hora, 7, w=BG_WIDE, cielo="" if astro else "sin_astro")
+    png = cairosvg.svg2png(bytestring=svg.encode(),
                            output_width=W, output_height=H)
     return Image.open(BytesIO(png)).convert("RGB")
 
@@ -139,8 +141,8 @@ def _card() -> Image.Image:
 
 
 @lru_cache(maxsize=24)
-def _base(lugar: str, hora: str, card: bool) -> Image.Image:
-    im = _bg(lugar, hora).copy().convert("RGBA")
+def _base(lugar: str, hora: str, card: bool, astro: bool = True) -> Image.Image:
+    im = _bg(lugar, hora, astro).copy().convert("RGBA")
     if card:
         c = _card()
         im.paste(c, (CARD[0] - 12, CARD[1] - 12), c)
@@ -275,11 +277,18 @@ def plan(vis: dict, prev: dict | None, dur: float, speech: float) -> list[dict]:
             for k in range(before + 1, n + 1):
                 t_show = times[k - 1] if times[k - 1] >= 0 else -1.0
                 t_hide = times[k] if k < n else 1e9
-                els.append({"img": text_img(str(k), 300, "#FF9F43", 12), "x": x0 + 165, "y": (y0 + y1) / 2,
+                els.append({"img": _fit_text(str(k), 260, 300, 12, "#FF9F43"), "x": x0 + 165, "y": (y0 + y1) / 2,
                             "t0": t_show, "t1": t_hide, "bob": 0})
         if vis.get("texto"):
             im = _fit_text(vis["texto"], inner[2] - inner[0], 90, 6, "#4C8DF6")
             els.append({"img": im, "x": (x0 + x1) / 2, "y": y0 + 95, "t0": 0.1 if before == 0 else -1})
+    # la pizarra nunca se queda vacía: lo primero aparece en cuanto cambia la parte (24 dic)
+    adelanto = min((e["t0"] for e in els), default=0)
+    if adelanto > 0:
+        for e in els:
+            e["t0"] -= adelanto
+            if e.get("t1", 1e9) < 1e9:
+                e["t1"] -= adelanto
     return els
 
 
@@ -356,10 +365,85 @@ def _actor(canvas: Image.Image, name: str, x: float, t: float, i: int, expr: str
     canvas.paste(img, (int(x + dx - img.width / 2), int(base_y + dy - img.height)), img)
 
 
+# ---------- objetos de una escena ----------
+
+ASTROS = ("sol", "luna")
+AIRE_Y = 330                        # altura normal de lo que flota
+VISIBLE = {"enty": .80, "lumi": .80, "nubi": .92, "tito": .92, "kiki": .88}   # parte del ancho del dibujo que ocupa cada uno
+
+
+def trae_astro(vis: dict) -> bool:
+    return any(o.get("item", "").split(":")[0] in ASTROS for o in vis.get("objetos", []))
+
+
+def caja_personaje(c: dict) -> tuple[float, float, float, float]:
+    """Dónde queda el personaje, con lo que se mueve al volar o saltar."""
+    n = c.get("nombre", "enty")
+    h = BASE_HEIGHT.get(n, 400) * {"pequeno": .75, "grande": 1.25}.get(c.get("tamano"), 1.0)
+    base = FEET_Y - (0 if n not in FLYERS else 330 if n == "nubi" else 170)
+    m, x = h * VISIBLE.get(n, .9) / 2, float(c.get("x", 0.5)) * W
+    return (x - m, base - h - (110 if c.get("accion") == "saltar" else 20), x + m, base + 20)
+
+
+def _tapa(a, b) -> float:
+    return max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+
+
+def acomodar(vis: dict) -> list[tuple[dict, float, float, int]]:
+    """(objeto, x, y, lado) de cada dibujo de la escena. El guion dice por dónde va; si ahí taparía a un personaje, lo que
+    flota sube y se corre al hueco más cercano (el sol salía en la cabeza de Lumi y la estrella detrás de Nubi) y lo del
+    suelo se corre a un lado (revisión del 24 dic)."""
+    gente = [caja_personaje(c) for c in vis.get("personajes", [])]
+    puestos, out = [], []
+    for o in vis.get("objetos", []):
+        lado = int(220 * {"pequeno": .7, "grande": 1.4}.get(o.get("tamano"), 1.0))
+        x0, aire = float(o.get("x", 0.5)) * W, o.get("lugar") == "aire"
+        alturas = (AIRE_Y, lado / 2 + 90, lado / 2 + 20) if aire else (FEET_Y - lado / 2,)
+        mejor = None
+        for y in alturas:
+            for dx in range(0, W, 20):
+                for x in {x0 - dx, x0 + dx}:
+                    if not lado / 2 + 20 <= x <= W - lado / 2 - 20:
+                        continue
+                    r = lado * .42
+                    caja = (x - r, y - r, x + r, y + r)
+                    # el suelo admite que se rocen un poco; esconderse no
+                    costo = 3 * sum(_tapa(caja, g) for g in gente) + 3 * sum(_tapa(caja, p) for p in puestos)
+                    costo += dx * 14 + (AIRE_Y - y if aire else 0) * 3
+                    if mejor is None or costo < mejor[0]:
+                        mejor = (costo, x, y, caja)
+        puestos.append(mejor[3])
+        out.append((o, mejor[1], mejor[2], lado))
+    return out
+
+
+def encimados(vis: dict) -> list[str]:
+    """Dibujos que, ya acomodados, siguen tapando a un personaje o a otro dibujo."""
+    puestos = [(o["item"], (x - l * .42, y - l * .42, x + l * .42, y + l * .42)) for o, x, y, l in acomodar(vis)]
+    gente = [(c.get("nombre"), caja_personaje(c)) for c in vis.get("personajes", [])]
+    out = []
+    for i, (n, a) in enumerate(puestos):
+        area = (a[2] - a[0]) * (a[3] - a[1])
+        out += [f"{n} y {m}" for m, b in gente + puestos[i + 1:] if _tapa(a, b) > 0.35 * area]
+    return out
+
+
 # ---------- guion ----------
 
+def heredar_color(ep: dict) -> dict:
+    """Un dibujo sin color toma el que traía el mismo dibujo en la parte anterior: al enseñar la respuesta, la pelota
+    roja salía azul y las estrellas amarillas salían rojas (revisión del 24 dic)."""
+    antes: list[str] = []
+    for p in ep.get("partes", []):
+        v = p.get("visual", {})
+        if v.get("tipo") == "grande" and v.get("item") and ":" not in v["item"]:
+            v["item"] = next((s for s in antes if s.startswith(v["item"] + ":")), v["item"])
+        antes = ([v["item"]] if v.get("item") else []) + list(v.get("items") or [])
+    return ep
+
+
 def load(path: str | Path) -> dict:
-    ep = json.loads(Path(path).read_text(encoding="utf-8"))
+    ep = heredar_color(json.loads(Path(path).read_text(encoding="utf-8")))
     for key in ("slug", "title_es", "description_es", "partes"):
         if key not in ep:
             raise ValueError(f"Al guion le falta «{key}».")
@@ -483,11 +567,9 @@ def _frame(ep: dict, i: int, t: float, seg: dict, els: list[dict], talk: bool) -
     esc = {**ep.get("escenario", {}), **(p.get("escenario") or {})}
     lugar, hora = esc.get("lugar", "jardin"), esc.get("hora", "dia")
     if vis.get("tipo") == "escena":
-        canvas = _base(lugar, hora, False).copy()
-        for o in vis.get("objetos", []):
-            img = dibujos.imagen(o["item"], int(220 * {"pequeno": .7, "grande": 1.4}.get(o.get("tamano"), 1.0)))
-            oy = FEET_Y - img.height / 2 if o.get("lugar") != "aire" else 330 + 14 * math.sin(t * 2)
-            _paste_center(canvas, img, float(o.get("x", 0.5)) * W, oy)
+        canvas = _base(lugar, hora, False, not trae_astro(vis)).copy()
+        for o, ox, oy, lado in acomodar(vis):
+            _paste_center(canvas, dibujos.imagen(o["item"], lado), ox, oy + (14 * math.sin(t * 2) if o.get("lugar") == "aire" else 0))
         chars = sorted(vis.get("personajes", []), key=lambda c: c.get("nombre") in FLYERS)
         speaker = vis.get("habla") or ("enty" if any(c.get("nombre") == "enty" for c in chars) else None)
         for j, c in enumerate(chars):

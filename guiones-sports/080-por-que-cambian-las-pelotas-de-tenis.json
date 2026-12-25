@@ -40,7 +40,7 @@
       },
       "dibujo": {
         "lugar": "objeto",
-        "objeto": "pelota_tenis"
+        "objeto": "raqueta"
       },
       "sonido": "golpe"
     },

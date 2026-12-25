@@ -342,8 +342,8 @@
           "narration_en": "They have faced each other since nineteen oh seven. The first meeting was between their reserve teams, and Independiente won it three to two.",
           "visual": {
             "tipo": "marcador",
-            "local": "RAC",
-            "visitante": "IND",
+            "local": "Racing",
+            "visitante": "Independiente",
             "goles_local": 2,
             "goles_visitante": 3,
             "extra": "1907"
@@ -738,8 +738,8 @@
           "narration_en": "The first match was against San Lorenzo, and Boca opened its home with a two to nothing win.",
           "visual": {
             "tipo": "marcador",
-            "local": "BOC",
-            "visitante": "SLO",
+            "local": "Boca",
+            "visitante": "San Lorenzo",
             "goles_local": 2,
             "goles_visitante": 0,
             "extra": "1940"

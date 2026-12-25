@@ -13,11 +13,13 @@ on:
     paths:
       - "sports/**"
       - "guiones-sports/**"
+      - "largos-sports/**"
       - ".github/workflows/sports-calidad.yml"
   push:
     branches: [main]
     paths:
       - "guiones-sports/**"
+      - "largos-sports/**"
   workflow_dispatch:
 
 permissions:

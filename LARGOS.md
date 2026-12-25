@@ -96,7 +96,8 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
   - personajes: enty, lumi, nubi, tito, kiki (Lumi, Nubi y Kiki vuelan). `x` de 0.1 a 0.9; máximo 5.
   - `accion`: quieto, saltar, saludar, bailar, caminar, volar, temblar. `mirar`: derecha o izquierda. `tamano`: pequeno, normal, grande.
   - `habla`: quién mueve la boca (si no se pone y Enty está, habla Enty).
-  - `objetos`: dibujos en el suelo (`"lugar": "aire"` para que floten).
+  - `objetos`: dibujos en el suelo (`"lugar": "aire"` para que floten). Si uno taparía a un personaje, se corre solo al hueco más cercano. Con un `sol` o una `luna` entre los objetos, el fondo no dibuja el suyo.
+  - Si la voz dice que alguien duerme o cierra los ojos, su `expresion` es `dormido` o `bostezo` (el control marca `OJOS_ABIERTOS`).
 
 ### Dibujos disponibles (`item` / `items`)
 

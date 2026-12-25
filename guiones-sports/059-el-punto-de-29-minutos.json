@@ -68,7 +68,8 @@
           "valor": "643",
           "etiqueta": "GOLPES",
           "etiqueta_en": "SHOTS"
-        }
+        },
+        "objeto": "raqueta"
       },
       "sonido": "golpe"
     },

@@ -26,6 +26,13 @@ def durations(g: dict, voices: dict) -> list[float]:
     return durs
 
 
+def fin_marca(g: dict, durs: list[float]) -> float:
+    """Hasta qué segundo se ve la marca de agua: todo el video. Solo el cierre del 3D de siempre la quita, porque ahí
+    «ENTY SPORTS» sale en grande; en el 2D ilustrado no hay letrero y el cierre se quedaba sin marca (24 dic)."""
+    cierre_3d = (g["scenes"][-1].get("visual") or {}).get("tipo") == "cierre" and config.ESTILO != "ilustrado"
+    return sum(durs) - (durs[-1] if cierre_3d and not lab3d.ACTIVO else 0.0)
+
+
 def produce(g: dict, work, final) -> dict:
     prep = config.OUT / "prep" / g["slug"] / "plan.json"
     if prep.exists():  # las voces ya se grabaron en el paso de preparación (Shorts en 3D)
@@ -62,12 +69,9 @@ def produce(g: dict, work, final) -> dict:
     final.mkdir(parents=True, exist_ok=True)
     video = final / f"{g['slug']}.mp4"
     # La marca va arriba a la izquierda: abajo a la derecha quedaba debajo de los botones de Shorts (me gusta,
-    # comentar, compartir). En el cierre se quita, porque ahí la marca ya sale en grande dentro de la escena (en el
-    # laboratorio 3D el cierre es la gente festejando, sin letrero: la marca se queda).
-    wm_w = int(config.WIDTH * 0.18)
-    fin_marca = total - durs[-1] if (g["scenes"][-1].get("visual") or {}).get("tipo") == "cierre" and not lab3d.ACTIVO else total
-    fc = (f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.6[wm];"
-          f"[0:v][wm]overlay=48:150:enable='lt(t,{fin_marca:.3f})'[v]")
+    # comentar, compartir).
+    fc = (f"[1:v]scale={config.MARCA_ANCHO}:-1,format=rgba,colorchannelmixer=aa=0.6[wm];"
+          f"[0:v][wm]overlay={config.MARCA_X}:{config.MARCA_Y}:enable='lt(t,{fin_marca(g, durs):.3f})'[v]")
     _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]), "-filter_complex", fc,
           "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
           "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)])

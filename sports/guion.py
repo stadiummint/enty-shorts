@@ -100,10 +100,11 @@ def check_scenes(scenes: list[dict], prefix: str = "escena") -> list[str]:
         shown = [v.get(k) for k in ON_SCREEN if v.get(k) not in (None, "")]
         shown += [x for it in v.get("items", []) for x in (it.get("etiqueta"), it.get("valor"))]
         shown += v.get("anios", [])
+        equipos = [v.get("local"), v.get("visitante")] if v.get("tipo") == "marcador" else []   # el nombre de un club no se traduce
         for txt in shown:
-            if not _neutral(str(txt)):
+            if txt not in equipos and not _neutral(str(txt)):
                 errs.append(f"escena {i}: «{txt}» no es neutral al idioma (usa números, años, siglas de 3 letras o unidades)")
-            if len(str(txt)) > 12:
+            if len(str(txt)) > (14 if txt in equipos else 12):
                 errs.append(f"escena {i}: «{txt}» es muy largo para la pantalla (máx. 12 caracteres)")
         if v.get("tipo") == "marcador" and not all(v.get(k) not in (None, "") for k in ("local", "visitante", "goles_local", "goles_visitante")):
             errs.append(f"escena {i}: el marcador necesita local, visitante, goles_local y goles_visitante")

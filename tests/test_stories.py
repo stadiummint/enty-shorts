@@ -56,6 +56,39 @@ class Composicion(unittest.TestCase):
                 self.assertNotEqual(dibujos.svg(f"{n}:morado"), dibujos.svg(f"{n}:verde"), n)
 
 
+class Largos(unittest.TestCase):
+    """Errores vistos en «El día y la noche» (24 dic)."""
+
+    def test_lo_que_flota_no_tapa_a_nadie(self):
+        from enty import largo
+        vis = {"tipo": "escena", "personajes": [{"nombre": "lumi", "x": 0.5, "accion": "volar"}, {"nombre": "nubi", "x": 0.7}],
+               "objetos": [{"item": "sol", "x": 0.5, "lugar": "aire"}, {"item": "luna", "x": 0.7, "lugar": "aire"}]}
+        self.assertEqual(largo.encimados(vis), [])
+        self.assertTrue(largo.trae_astro(vis))
+
+    def test_sin_dos_soles(self):
+        from enty.scene import background_svg
+        for hora, astro in (("dia", '#FFD23F" stroke'), ("noche", '#FFF3C4" stroke')):
+            self.assertIn(astro, background_svg("jardin", hora, 7))
+            self.assertNotIn(astro, background_svg("jardin", hora, 7, cielo="sin_astro"))
+
+    def test_la_respuesta_conserva_el_color(self):
+        from enty import largo
+        ep = {"partes": [{"visual": {"tipo": "pregunta", "items": ["luna", "pelota:rojo"]}},
+                         {"visual": {"tipo": "grande", "texto": "Día", "item": "pelota"}}]}
+        self.assertEqual(largo.heredar_color(ep)["partes"][1]["visual"]["item"], "pelota:rojo")
+
+    @unittest.skipUnless(CAIRO, "sin cairosvg")
+    def test_la_pizarra_no_empieza_vacia_y_el_10_cabe(self):
+        from enty import largo
+        for vis in ({"tipo": "grande", "texto": "A", "item": "abeja", "sub": "Abeja"}, {"tipo": "contar", "item": "manzana", "n": 10}):
+            els = largo.plan(vis, None, 8, 6)
+            self.assertLessEqual(min(e["t0"] for e in els), 0)
+            for e in els:
+                if "img" in e:
+                    self.assertGreaterEqual(e["x"] - e["img"].width / 2, largo.CARD[0] + 20)
+
+
 class VozYDibujo(unittest.TestCase):
     def test_la_voz_y_el_dibujo_dicen_lo_mismo(self):
         sc = {"narration_es": "¡Y aparece un arcoíris enorme sobre Tito!", "escenario": {"hora": "dia"},

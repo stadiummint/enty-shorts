@@ -1,8 +1,8 @@
-"""Control de calidad de los Shorts de Enty Stories: mide en cada escena, sin renderizar, los errores de
-composición que ya se vieron en un video (catálogo en CALIDAD.md).
+"""Control de calidad de Enty Stories: mide en cada escena de los Shorts y de los cuentos de los largos, sin renderizar,
+los errores de composición que ya se vieron en un video (catálogo en CALIDAD.md).
 
-    python -m enty.calidad --cola        # cuentos que todavía no se publican
-    python -m enty.calidad --todos       # todos los cuentos de cuentos/
+    python -m enty.calidad --cola        # cuentos y largos que todavía no se publican
+    python -m enty.calidad --todos       # todos los cuentos de cuentos/ y los largos en cola
     python -m enty.calidad cuentos/015-*.json
 
 Sale con código 1 si encuentra algún error. Nunca detiene una publicación: se corre en los pull requests y en la
@@ -104,6 +104,27 @@ def _cola() -> list[Path]:
             if json.loads(p.read_text(encoding="utf-8")).get("slug") not in hechos]
 
 
+def revisar_largo(path: Path) -> list[str]:
+    """Las escenas de cuento de un video largo: dibujos encima de un personaje y ojos abiertos cuando la voz dice que
+    duermen (revisión del 24 dic, «El día y la noche»)."""
+    from . import largo
+    ep, errores = largo.load(path), []
+    for i, p in enumerate(ep["partes"], 1):
+        vis, voz = p.get("visual", {}), p.get("texto", "").lower()
+        if vis.get("tipo") != "escena":
+            continue
+        errores += [f"{ep['slug']} parte {i}: OBJETO_ENCIMADO {e}" for e in largo.encimados(vis)]
+        if re.search(VOZ_OJOS, voz) and not any(c.get("expresion") in OJOS_CERRADOS for c in vis.get("personajes", [])):
+            errores.append(f"{ep['slug']} parte {i}: OJOS_ABIERTOS la voz dice que alguien duerme o cierra los ojos: usa «dormido» o «bostezo»")
+    return errores
+
+
+def _cola_largos() -> list[Path]:
+    from . import largo
+    hechos = {h["slug"] for h in largo.load_history()}
+    return [p for p in sorted(largo.LARGOS.glob("*.json")) if largo.load(p)["slug"] not in hechos]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("guiones", nargs="*")
@@ -115,10 +136,12 @@ def main(argv=None) -> int:
         paths += sorted((config.ROOT / "cuentos").glob("*.json"))
     elif a.cola:
         paths += _cola()
-    errores = [e for p in paths for e in revisar(p)]
+    largos = [p for p in paths if p.resolve().parent.name == "largos"] + (_cola_largos() if a.todos or a.cola else [])
+    paths = [p for p in paths if p not in largos]
+    errores = [e for p in paths for e in revisar(p)] + [e for p in largos for e in revisar_largo(p)]
     for e in errores:
         print(e)
-    print(f"{len(paths)} cuentos revisados, {len(errores)} errores")
+    print(f"{len(paths)} cuentos y {len(largos)} largos revisados, {len(errores)} errores")
     return 1 if errores else 0
 
 

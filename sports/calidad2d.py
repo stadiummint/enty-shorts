@@ -27,6 +27,7 @@ from .calidad import DEPORTES
 
 W, H = ilustrado.W, ilustrado.H
 ORILLA = 24                 # px que deben quedar libres a cada lado
+MARCA = (config.MARCA_X, config.MARCA_Y, config.MARCA_X + config.MARCA_ANCHO, config.MARCA_Y + config.MARCA_ANCHO)
 ZONA_UI = H * 0.80          # abajo de aquí YouTube pone título, canal y botones
 PALABRAS = set(ilustrado.UNIDADES.values()) | set(ilustrado.EN) | set(ilustrado.EN.values()) | {
     "GOL", "MES", "VEZ", "DÍA", "OLÍMPICO", "TOP", "FIFA"}
@@ -66,7 +67,12 @@ TROFEO_DICHO = {r"Copa Stanley|Stanley Cup": "copa_hockey", r"Lombardi|Super Bow
 VOZ_PIDE = [
     (r"garrocha", "atletismo", "`objeto: garrocha`", lambda p: p.get("objeto") == "garrocha"),
     (r"en la arena|voleibol de playa", "voleibol", "`lugar: playa`", lambda p: p.get("lugar") == "playa"),
+    # revisión del 24 dic: «viste de lunares» con el líder de amarillo y «raquetas» sin ninguna raqueta
+    (r"raquet", "tenis", "`objeto: raqueta`", lambda p: p.get("objeto") == "raqueta"),
+    (r"\blunares", "ciclismo", "`camiseta: lunares`", lambda p: "lunares" in (p.get("camiseta"), str(p.get("objeto")).split("_")[-1])),
+    (r"\bmoto\b", "ciclismo", "`lugar: carretera` con `moto: true`", lambda p: bool(p.get("moto"))),
 ]
+LUGARES_VOZ = ("pista", "gimnasio", "objeto", "taller", "carretera", "tenis")
 OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto)))   # los que `objeto` sabe dibujar
 
 
@@ -93,7 +99,7 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     if re.search(r"descalz|sin zapatos|barefoot|without shoes", frase, re.I) and not plan.get("descalzo"):
         err("VOZ_SIN_DIBUJO", "la voz dice descalzo y el corredor sale con tenis: pon `descalzo: true`", 0)
     dep = plan.get("_deporte", "")
-    if plan.get("lugar") in ("pista", "gimnasio", "objeto", "taller"):
+    if plan.get("lugar") in LUGARES_VOZ:
         for patron, deporte, pide, cumple in VOZ_PIDE:
             if idioma == "es" and dep == deporte and re.search(patron, frase, re.I) and not cumple(plan):
                 err("VOZ_SIN_DIBUJO", f"la voz dice «{re.search(patron, frase, re.I).group(0)}» y no se dibuja: pon {pide}", 0)
@@ -128,13 +134,15 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
             err("ESCENA_VACIA", "el cuadro es casi de un solo color", t)
         caras = [c for c in cajas if c[4] == "cabeza"]
         for c in cajas:
+            if c[4] == "nube" and _choca(c, MARCA) > 0:
+                err("MARCA_SOBRE_NUBE", "una nube blanca pasa detrás de la marca de agua y no se lee", t)
             if c[4] == "protagonista" and rostros is not None:
                 rostros.setdefault(c[5], set()).add(idx)
             if c[4] == "protagonista" and (c[0] < 0 or c[2] > W):
                 err("PROTAGONISTA_FUERA", f"el protagonista se sale del cuadro ({c[0]:.0f}..{c[2]:.0f})", t)
             if c[4] == "objeto" and dichos and c[5] in COLOR_OBJETO and COLOR_OBJETO[c[5]] not in dichos:
                 err("COLOR_CONTRADICE", f"la voz dice pelota {'/'.join(sorted(dichos))}… y se dibuja {c[5]}", t)
-        cajas = [c for c in cajas if c[4] not in ("cabeza", "protagonista", "objeto")]
+        cajas = [c for c in cajas if c[4] not in ("cabeza", "protagonista", "objeto", "nube")]
         for c in cajas:
             if c[4] in ("cifra", "etiqueta", "titulo") and any(_choca(c, k) > 0.05 for k in caras):
                 err("TEXTO_TAPA_CARA", f"{c[4]} «{c[5]}» encima de la cara de un personaje", t)
@@ -190,6 +198,19 @@ def revisar_guion(ruta: Path) -> list[dict]:
     return errores
 
 
+def revisar_largo(ruta: Path) -> list[dict]:
+    """Marcadores de los largos (3D): un país va con su bandera y un club con su nombre completo, nunca una sigla."""
+    from . import largo
+    ep, out = largo.load(ruta), []
+    for i, sc in enumerate(largo.escenas(ep)):
+        v = sc.get("visual") or {}
+        for eq in (v.get("local"), v.get("visitante")) if v.get("tipo") == "marcador" else ():
+            if re.fullmatch(r"[A-Z]{2,4}", str(eq)) and not (config.ASSETS / "banderas" / f"{eq}.png").exists():
+                out.append({"escena": f"{ep['slug']}#{i}", "idioma": "es", "regla": "SIGLA_SUELTA", "segundo": 0,
+                            "detalle": f"«{eq}» en el marcador: usa el nombre completo del club o un país con bandera"})
+    return out
+
+
 def _matriz() -> list[tuple]:
     out = []
     for d in DEPORTES:
@@ -208,12 +229,17 @@ def main() -> None:
     a = ap.parse_args()
     escenas = _matriz() if a.matriz else []
     rutas = [Path(x) for x in a.guiones]
+    largos = [r for r in rutas if r.resolve().parent.name == "largos-sports"]
+    rutas = [r for r in rutas if r not in largos]
     if a.cola:
         from .guion import load_history
         hechos = {h["slug"] for h in load_history()}
         rutas += [p for p in sorted(config.GUIONES.glob("*.json"))
                   if json.loads(p.read_text(encoding="utf-8")).get("slug") not in hechos]
-    errores = []
+        from . import largo
+        hechos = {h["slug"] for h in largo.load_history()}
+        largos += [p for p in sorted(largo.LARGOS.glob("*.json")) if largo.load(p).get("slug") not in hechos]
+    errores = [e for r in largos for e in revisar_largo(r)]
     for e in escenas:
         errores += revisar_escena(*e)
     for r in rutas:

@@ -150,7 +150,8 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
     """Fondo de BG_H de alto y `w` de ancho (BG_W para Shorts verticales, más ancho para videos largos).
     `nublado`: cielo gris y sin sol ni luna. `ocupado`: cajas (x0, y0, x1, y1) de los personajes y objetos del
     cuento; el adorno del suelo (flores, hongos, calabazas) no se pone ahí ni encima de otro adorno.
-    `cielo`: "arcoiris" lo dibuja detrás de las colinas; "sin_luna" tapa la luna con una nube."""
+    `cielo`: "arcoiris" lo dibuja detrás de las colinas; "sin_luna" tapa la luna con una nube;
+    "sin_astro" no dibuja ni sol ni luna (largos: la escena trae los suyos y se veían dos; 24 dic)."""
     rnd = random.Random(seed)
     place = place if place in PLACES else "jardin"
     time = time if time in TIMES else "dia"
@@ -188,10 +189,10 @@ def background_svg(place: str, time: str, seed: int, w: int = BG_W, nublado: boo
                 parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{r:.1f}" fill="#FFF7D6" opacity="{rnd.uniform(.5, 1):.2f}"/>')
             if cielo == "sin_luna":
                 parts.append(_cloud(sun_x - 10, sun_y + 90, 2.1, "#6B73AE"))
-            elif not nublado:
+            elif not nublado and cielo != "sin_astro":
                 parts.append(_luna(sun_x, sun_y))
         else:
-            if not nublado:
+            if not nublado and cielo != "sin_astro":
                 parts.append(f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="130" fill="#FFE07A" opacity=".45"/>'
                              f'<circle cx="{sun_x:.0f}" cy="{sun_y}" r="95" fill="#FFD23F" stroke="{INK}" stroke-width="8"/>')
             for _ in range(n(3)):
@@ -358,8 +359,8 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                 f'<path d="M{x + 86 * s} {y - 44 * s} L{x - 62 * s} {y - 44 * s} Q{x - 76 * s} {y - 29 * s} {x - 62 * s} {y - 14 * s} L{x + 86 * s} {y - 14 * s}Z" fill="{t("#FFF9EC")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
                 f'<path d="M{x - 50 * s} {y - 29 * s} L{x + 74 * s} {y - 29 * s}" stroke="{INK}" stroke-width="3" opacity=".45"/>')
     if name == "farol":
-        return (f'<circle cx="{x}" cy="{y - 80 * s}" r="{90 * s}" fill="#FFE55C" opacity=".35"/>'
-                f'<rect x="{x - 35 * s}" y="{y - 130 * s}" width="{70 * s}" height="{100 * s}" rx="14" fill="#FFF3B0" stroke="{INK}" stroke-width="7"/>'
+        return (f'<circle cx="{x}" cy="{y - 80 * s}" r="{90 * s}" fill="#FFC93C" opacity=".45"/>'
+                f'<rect x="{x - 35 * s}" y="{y - 130 * s}" width="{70 * s}" height="{100 * s}" rx="14" fill="#FFD84D" stroke="{INK}" stroke-width="7"/>'
                 f'<path d="M{x - 25 * s} {y - 140 * s} Q{x} {y - 190 * s} {x + 25 * s} {y - 140 * s}" stroke="{INK}" stroke-width="7" fill="none"/>')
     if name == "corazon":
         return (f'<path d="M{x} {y - 20 * s} C{x - 90 * s} {y - 70 * s} {x - 60 * s} {y - 150 * s} {x} {y - 110 * s} '

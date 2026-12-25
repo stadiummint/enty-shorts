@@ -29,6 +29,7 @@ TIPOS = [
     {"tipo": "icono", "objeto": "trofeo"},
     {"tipo": "icono", "objeto": "medalla"},
     {"tipo": "comparacion", "items": [{"etiqueta": "12", "valor": "12"}, {"etiqueta": "20", "valor": "20"}]},
+    {"tipo": "marcador", "local": "URU", "visitante": "San Lorenzo", "goles_local": 4, "goles_visitante": 2, "extra": "1930"},
     {"tipo": "cierre"},
 ]
 SEGUNDOS = 5.0
