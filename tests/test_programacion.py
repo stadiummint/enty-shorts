@@ -119,6 +119,15 @@ class Programa(unittest.TestCase):
         self.assertIn("«sports-largo.yml» tiene horario propio", err)
         self.assertIn("«sports-largo.yml» arranca con un push", err)
 
+    def test_la_regla_detecta_un_flujo_que_github_no_puede_leer(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in programa.FLUJOS.glob("*.yml"):
+                (Path(d) / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+            malo = Path(d) / "salud.yml"
+            malo.write_text(malo.read_text(encoding="utf-8") + '\n        run: python x.py "Historial: algo"\n', encoding="utf-8")
+            with mock.patch.object(programa, "FLUJOS", Path(d)):
+                self.assertIn("GitHub no puede leer el flujo", "\n".join(programa.errores()))
+
     def test_la_tabla_trae_todos_los_flujos(self):
         t = programa.tabla()
         for nombre in ("Shorts de Stories", "Largo de Sports", "Chequeo de salud", "Miniatura de Sports", "Análisis de redes"):

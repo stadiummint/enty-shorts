@@ -42,7 +42,8 @@ jobs:
         run: python -m enty.portada ${{ inputs.atrasadas && '--atrasadas 300' || '' }}
       - name: Guardar historial
         if: ${{ always() && !inputs.atrasadas }}
-        run: python -m salud.guardar "Historial: miniatura de Stories" data/historial.json data/historial_largos.json
+        run: >-
+          python -m salud.guardar "Historial: miniatura de Stories" data/historial.json data/historial_largos.json
       - name: Seguir con las que faltan
         if: steps.poner.outputs.seguir == 'si'
         env:
