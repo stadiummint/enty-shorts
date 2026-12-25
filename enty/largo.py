@@ -18,6 +18,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 from datetime import date
 from functools import lru_cache
 from io import BytesIO
@@ -729,8 +730,9 @@ def upload(ep: dict, res: dict, when: str | None) -> str:
     vid = resp["id"]
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()
+        res["miniatura"] = {"miniatura_puesta": True, "miniatura_en": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         print("   Miniatura puesta.")
-    except Exception as exc:  # noqa: BLE001 — si el canal no tiene permiso de miniaturas, YouTube elige una
+    except Exception as exc:  # noqa: BLE001 — la reintenta enty/portada.py antes de que salga el video
         print(f"   (No se pudo poner la miniatura: {exc})")
     return vid
 
@@ -839,7 +841,8 @@ def main() -> None:
             print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when} UTC)")
             hist.append({"date": date.today().isoformat(), "slug": ep["slug"], "title_es": ep["title_es"],
                          "tema": ep.get("tema", ""), "youtube_id": vid, "publicar_en": when,
-                         "segundos": res["seconds"], "description_es": ep["description_es"], "largo": True})
+                         "segundos": res["seconds"], "description_es": ep["description_es"], "largo": True,
+                         **res.get("miniatura", {})})
             save_history(hist)
 
 
@@ -864,8 +867,9 @@ def reemplazar(ep: dict, res: dict, hist: list[dict], prev: dict) -> None:
         prev.setdefault("youtube_viejos", []).append(old)
     if prev.get("facebook_id"):
         prev.setdefault("facebook_viejos", []).append(prev.pop("facebook_id"))
-    prev.pop("en_lista", None)
-    prev.update({"youtube_id": vid, "publicar_en": when, "segundos": res["seconds"]})
+    for k in ("en_lista", "miniatura_puesta", "miniatura_fallos"):
+        prev.pop(k, None)
+    prev.update({"youtube_id": vid, "publicar_en": when, "segundos": res["seconds"], **res.get("miniatura", {})})
     save_history(hist)
     print(f"   Reemplazado: nuevo https://studio.youtube.com/video/{vid}/edit ({when} UTC); el anterior ({old}) quedó privado")
 
