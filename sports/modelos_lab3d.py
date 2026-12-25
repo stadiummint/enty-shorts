@@ -1,0 +1,416 @@
+"""Más modelos y lugares del laboratorio 3D (ver sports/lab3d.py): el perro salchicha, la garrocha de bambú y su foso, el
+cinturón de campeón, los guantes de béisbol y la playa. Los usa sports/escena_lab3d.py; la producción no lo carga.
+
+Cada modelo recibe `pos` (su centro) y `alto`, igual que los de sports/sets_lab3d.py.
+"""
+from __future__ import annotations
+
+import math
+import random
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+from sports import sets_lab3d as S
+
+OBJETOS = {"perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro"}
+MEDIO = {"cinturon": 0.27}                                       # del centro a la base, en partes de `alto`
+CHICO = {"perro_salchicha": 0.9, "garrocha": 1.95, "cinturon": 0.92, "guante_beisbol": 1.25, "guante_ambidiestro": 1.2}
+GRANDE = {"perro_salchicha": 1.35, "garrocha": 3.4, "cinturon": 1.42, "guante_beisbol": 2.3, "guante_ambidiestro": 2.3}
+
+
+# ---------------------------------------------------------------- piezas
+
+def _bola(centro, radios):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=20, location=centro)
+    o = bpy.context.object
+    o.scale = radios if hasattr(radios, "__len__") else (radios,) * 3
+    return o
+
+
+def _miembro(a, b, r0: float, r1: float) -> list:
+    """Cadena de bolas de `a` a `b` que adelgaza de r0 a r1: al fundirse queda una pata, un cuello o un dedo."""
+    a, b = Vector(a), Vector(b)
+    n = max(2, int((b - a).length / (0.35 * min(r0, r1))) + 1)
+    return [_bola(a.lerp(b, k / (n - 1)), r0 + (r1 - r0) * k / (n - 1)) for k in range(n)]
+
+
+def _piel(bolas: list, h: float, mat, vueltas: int = 8):
+    """Funde las bolas en una sola piel lisa, sin costuras."""
+    o = S._juntar(bolas, "piel", (0, 0, 0))
+    m = o.modifiers.new("piel", "REMESH")
+    m.mode, m.voxel_size, m.use_smooth_shade = "VOXEL", 0.012 * h, True
+    s = o.modifiers.new("suave", "SMOOTH")
+    s.factor, s.iterations = 0.6, vueltas
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    o.select_set(False)
+    o.data.materials.clear()
+    o.data.materials.append(mat)
+    return o
+
+
+def _cuerda(puntos: list, radio: float, mat, cerrada: bool = False):
+    """Cordón redondo que pasa por `puntos` (costuras, agujetas, la sonrisa)."""
+    c = bpy.data.curves.new("cuerda", "CURVE")
+    c.dimensions, c.bevel_depth, c.bevel_resolution = "3D", radio, 3
+    sp = c.splines.new("POLY")
+    sp.points.add(len(puntos) - 1)
+    for q, p in zip(sp.points, puntos):
+        q.co = (*p, 1)
+    sp.use_cyclic_u = cerrada
+    o = bpy.data.objects.new("cuerda", c)
+    bpy.context.collection.objects.link(o)
+    c.materials.append(mat)
+    return o
+
+
+# ---------------------------------------------------------------- el perro salchicha
+
+CELESTE = (118, 196, 232)
+RAYAS = ((250, 206, 60), (92, 184, 92), (244, 138, 46), (118, 196, 232))
+
+
+def _pelaje() -> Path:
+    """Vista de lado: cabeza, patas y cola azul claro y el cuerpo con rayas de colores, como lo cuenta la voz."""
+    from PIL import Image, ImageDraw, ImageFilter
+    w, h = 1200, 600                                             # x de -1.2 a 1.2, z de -0.6 a 0.6
+    im = Image.new("RGB", (w, h), CELESTE)
+    d = ImageDraw.Draw(im)
+    x0, paso, n = -0.56, 0.112, 9
+    for k in range(n):
+        a, b = ((x0 + paso * q + 1.2) * 500 for q in (k, k + 1))
+        d.polygon([(a - 14, 150), (b - 14, 150), (b + 14, 430), (a + 14, 430)], fill=RAYAS[k % 4])
+    destino = S.E.TEX / "perro_salchicha.png"
+    im.filter(ImageFilter.GaussianBlur(1.2)).save(destino)
+    return destino
+
+
+def perro_salchicha(pos, alto: float, frames: int):
+    """Perro salchicha de juguete: cuerpo largo, patas cortas, orejas caídas; mueve la cola. Mira a la izquierda del
+    cuadro (donde está quien habla) y un poco a la cámara."""
+    h = alto
+    E = S.E
+    q = lambda x, y, z: ((0.12 - x) * h, y * h, z * h)                   # noqa: E731  (se modela mirando a +x y se voltea)
+    bolas = _miembro(q(-0.52, 0, -0.1), q(0.42, 0, -0.07), 0.165 * h, 0.2 * h)
+    for x in (-0.5, 0.42):
+        for y in (-0.105, 0.105):
+            bolas += _miembro(q(x, y, -0.16), q(x, y, -0.42), 0.092 * h, 0.066 * h)
+            bolas.append(_bola(q(x + 0.045, y, -0.447), (0.1 * h, 0.074 * h, 0.055 * h)))
+    bolas += _miembro(q(0.48, 0, 0.0), q(0.68, 0, 0.26), 0.155 * h, 0.12 * h)
+    bolas.append(_bola(q(0.72, 0, 0.33), (0.175 * h, 0.16 * h, 0.16 * h)))
+    bolas += _miembro(q(0.8, 0, 0.29), q(1.05, 0, 0.245), 0.105 * h, 0.066 * h)
+    pelo = E.material("lab_perro", rough=0.55, imagen=_pelaje())
+    piel = _piel(bolas, h, pelo)
+    uv = piel.data.uv_layers.new(name="lado")
+    for lo in piel.data.loops:
+        v = piel.data.vertices[lo.vertex_index].co
+        uv.data[lo.index].uv = ((0.12 - v.x / h) / 2.4 + 0.5, v.z / h / 1.2 + 0.5)
+    nt = pelo.node_tree
+    mapa = nt.nodes.new("ShaderNodeUVMap")
+    mapa.uv_map = "lado"
+    nt.links.new(mapa.outputs["UV"], next(k for k in nt.nodes if k.type == "TEX_IMAGE").inputs["Vector"])
+    negro, blanco = E.material("lab_perro_n", (0.01, 0.01, 0.014), 0.18), E.material("lab_perro_b", (0.9, 0.9, 0.9), 0.25)
+    oreja, brillo = E.material("lab_perro_o", (0.035, 0.2, 0.42), 0.6), E.material("lab_perro_g", (1, 1, 1), 0.2, emision=3.0)
+    partes = [piel, S._pon(_bola(q(1.105, 0, 0.275), (0.045 * h, 0.05 * h, 0.038 * h)), "nariz", negro)]
+    for sy in (-1, 1):
+        partes.append(S._pon(_bola(q(0.815, sy * 0.105, 0.4), (0.05 * h, 0.05 * h, 0.06 * h)), "ojo", blanco))
+        partes.append(S._pon(_bola(q(0.842, sy * 0.123, 0.4), (0.032 * h, 0.036 * h, 0.042 * h)), "pupila", negro))
+        partes.append(S._pon(_bola(q(0.862, sy * 0.14, 0.418), 0.011 * h), "brillo", brillo))
+        e = _bola(q(0.64, sy * 0.168, 0.25), (0.095 * h, 0.034 * h, 0.19 * h))
+        e.rotation_euler = (math.radians(sy * 9), math.radians(-10), 0)
+        partes.append(S._pon(e, "oreja", oreja))
+        partes.append(_cuerda([q(1.075 - 0.2 * k / 8, sy * (0.052 + 0.048 * k / 8), 0.212 - 0.03 * math.sin(math.pi * k / 8 * 0.9) + 0.022 * k / 8)
+                               for k in range(9)], 0.0065 * h, negro))
+    o = S._juntar(partes, "perro_salchicha", pos)
+    cola = _piel(_miembro((0, 0, 0), (0.2 * h, 0, 0.3 * h), 0.052 * h, 0.022 * h), h,
+                 E.material("lab_perro_c", tuple((c / 255) ** 2.2 for c in CELESTE), 0.55), 4)
+    cola.name, cola["sin_choque"] = "cola_perro", 1
+    cola.parent = o
+    cola.location = (0.75 * h, 0, -0.03 * h)
+    for f in range(1, frames + 1, 3):
+        cola.rotation_euler = (math.radians(24) * math.sin(2 * math.pi * 2.1 * f / 30), 0, 0)
+        cola.keyframe_insert("rotation_euler", frame=f)
+    o.rotation_euler = (0, 0, math.radians(42))
+    return o
+
+
+# ---------------------------------------------------------------- la garrocha
+
+def garrocha(pos, alto: float):
+    """Garrocha de bambú parada en su base: los nudos, la cinta de donde se agarra y la caña un poco vencida."""
+    h = alto
+    E = S.E
+    cana, nudo = E.material("lab_bambu", (0.6, 0.36, 0.07), 0.42), E.material("lab_bambu_n", (0.2, 0.09, 0.015), 0.6)
+    cinta, base = E.material("lab_cinta", (0.02, 0.35, 0.32), 0.7), E.material("lab_base_g", (0.02, 0.035, 0.09), 0.35)
+    r = 0.024 * h
+
+    def eje(u):                                                  # u de 0 (abajo) a 1 (arriba)
+        return Vector(((0.04 * math.sin(math.pi * u) - 0.02) * h, 0, (u - 0.5) * h))
+    partes = [S.caja("base_g", (-0.02 * h, 0, -0.475 * h), (0.34 * h, 0.26 * h, 0.05 * h), base, 0.012 * h),
+              _cuerda([eje(k / 40) for k in range(41)], r, cana)]
+    for k in range(1, 9):
+        u = k / 9 + 0.02
+        d = (eje(u + 0.01) - eje(u - 0.01)).normalized()
+        partes.append(S.tubo("nudo", eje(u) - d * 0.007 * h, eje(u) + d * 0.007 * h, r * 1.2, nudo))
+    partes.append(_cuerda([eje(0.64 + 0.2 * k / 10) for k in range(11)], r * 1.1, cinta))
+    partes.append(S.tubo("punta", eje(0.985), eje(1.0), r * 1.05, base))
+    return S._juntar(partes, "garrocha", pos)
+
+
+def foso_garrocha() -> None:
+    """Al fondo, donde se salta: los dos postes, la varilla y el colchón. Dice «salto con garrocha» de un vistazo."""
+    E = S.E
+    y, z = 4.6, 5.0
+    lona, orilla = E.material("lab_colchon", (0.02, 0.12, 0.5), 0.6), E.material("lab_colchon_o", (0.9, 0.55, 0.03), 0.6)
+    acero, vara = E.material("lab_poste_g", (0.8, 0.82, 0.86), 0.35), E.material("lab_varilla", (0.95, 0.75, 0.03), 0.4)
+    S.caja("colchon", (0, y + 1.6, 0.55), (6.4, 2.6, 1.1), lona, 0.16)
+    S.caja("colchon_f", (0, y + 0.29, 0.95), (6.2, 0.05, 0.16), orilla, 0.02)
+    for sx in (-1, 1):
+        S.tubo("poste_g", (sx * 2.75, y, 0), (sx * 2.75, y, z + 0.9), 0.075, acero)
+        S.caja("pie_g", (sx * 2.75, y, 0.08), (0.8, 0.8, 0.16), acero, 0.04)
+        S.caja("soporte", (sx * 2.62, y - 0.08, z - 0.07), (0.3, 0.1, 0.07), acero, 0.01)
+    a, b = Vector((-2.7, y - 0.12, z)), Vector((2.7, y - 0.12, z))
+    for k in range(9):                                           # a rayas, para que se vea contra la tribuna
+        S.tubo("varilla", a.lerp(b, k / 9), a.lerp(b, (k + 1) / 9), 0.05, vara if k % 2 == 0 else acero)
+
+
+# ---------------------------------------------------------------- el cinturón
+
+def cinturon(pos, alto: float):
+    """Cinturón de campeón cerrado, parado de frente: piel roja con costuras y la hebilla de plata con su centro dorado."""
+    h = alto
+    E = S.E
+    piel, hilo = E.material("lab_cinto", (0.5, 0.01, 0.015), 0.42), E.material("lab_cinto_h", (0.9, 0.62, 0.22), 0.6)
+    plata, oro = E.material("lab_hebilla", (0.78, 0.79, 0.82), 0.2, 1.0), E.material("lab_hebilla_o", (1.0, 0.6, 0.1), 0.25, 1.0)
+    a, b, alza = 0.72 * h, 0.5 * h, 0.165 * h
+    n = 96
+    vuelta = [(a * math.cos(2 * math.pi * k / n), b * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    m = bpy.data.meshes.new("cinto")
+    filas = (-1.0, -0.6, 0.0, 0.6, 1.0)
+    m.from_pydata([(x, y, alza * q) for q in filas for x, y in vuelta], [],
+                  [(j * n + k, j * n + (k + 1) % n, (j + 1) * n + (k + 1) % n, (j + 1) * n + k) for j in range(len(filas) - 1) for k in range(n)])
+    tira = bpy.data.objects.new("cinto", m)
+    bpy.context.collection.objects.link(tira)
+    m.materials.append(piel)
+    g = tira.modifiers.new("grueso", "SOLIDIFY")
+    g.thickness, g.offset = 0.04 * h, 0
+    v = tira.modifiers.new("bisel", "BEVEL")
+    v.width, v.segments = 0.012 * h, 3
+    partes = [tira]
+    for z in (-0.74, 0.74):                                      # costura punteada, solo por fuera
+        for k in range(0, n, 2):
+            p0, p1 = (Vector((x * 1.0, y * 1.0, 0)) * (1 + 0.024 * h / Vector((x, y, 0)).length) for x, y in (vuelta[k], vuelta[k + 1]))
+            partes.append(S.tubo("puntada", (p0.x, p0.y, z * alza), (p1.x, p1.y, z * alza), 0.0065 * h, hilo))
+    de_frente = (math.radians(90), 0, 0)
+    for radio, fondo, y, mat in ((0.27, 0.05, -0.53, plata), (0.17, 0.03, -0.565, oro)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=radio * h, depth=fondo * h, location=(0, y * h, 0), rotation=de_frente, vertices=72)
+        o = S._pon(bpy.context.object, "hebilla", mat)
+        o.scale = (1.3, 1, 1)
+        bpy.ops.mesh.primitive_torus_add(major_radius=radio * 0.96 * h, minor_radius=0.02 * h, location=(0, (y - fondo / 2) * h, 0),
+                                         rotation=de_frente, major_segments=72)
+        t = S._pon(bpy.context.object, "hebilla_o", mat)
+        t.scale = (1.3, 1, 1)
+        partes += [o, t]
+    for k in range(20):                                          # perlas de plata alrededor del centro
+        ang = 2 * math.pi * k / 20
+        partes.append(S._pon(_bola((0.285 * h * math.cos(ang), -0.56 * h, 0.22 * h * math.sin(ang)), 0.013 * h), "perla", plata))
+    for ang in (-140, -118, -62, -40):                           # placas a los lados
+        t = math.radians(ang)
+        c = Vector((a * math.cos(t), b * math.sin(t), 0)) * 1.045
+        normal = Vector((math.cos(t) / a, math.sin(t) / b, 0))
+        partes.append(S.caja("placa", c, (0.13 * h, 0.03 * h, 0.2 * h), plata, 0.012 * h, rot=(0, 0, math.atan2(normal.y, normal.x) + math.pi / 2)))
+    return S._juntar(partes, "cinturon", pos)
+
+
+# ---------------------------------------------------------------- guantes de béisbol
+
+def guante(pos, alto: float, dos_pulgares: bool = False):
+    """Guante de béisbol de piel, con la palma a la cámara: dedos acolchados, red tejida y el hueco donde cae la pelota.
+    `dos_pulgares`: el de seis dedos de quien lanza con las dos manos, con un pulgar y su red a cada lado."""
+    h = alto
+    E = S.E
+    cuero, oscuro = E.material("lab_cuero", (0.4, 0.13, 0.03), 0.42), E.material("lab_cuero_o", (0.13, 0.035, 0.01), 0.55)
+    cordon = E.material("lab_cordon_g", (0.75, 0.5, 0.24), 0.6)
+    q = lambda x, y, z: (x * h, y * h, z * h)                     # noqa: E731
+    partes = []
+    palma = [_bola(q(0, 0, -0.17), (0.325 * h, 0.15 * h, 0.3 * h)), _bola(q(0, -0.03, -0.33), (0.27 * h, 0.15 * h, 0.15 * h))]
+    piel = _piel(palma, h, cuero, 10)
+    for v in piel.data.vertices:                                 # el hueco de la palma
+        d = math.hypot(v.co.x / (0.23 * h), (v.co.z + 0.1 * h) / (0.22 * h))
+        if v.co.y < 0 and d < 1:
+            v.co.y += 0.12 * h * (1 - d * d) ** 1.5
+    partes.append(piel)
+    for x, z in ((-0.27, 0.28), (-0.092, 0.375), (0.092, 0.375), (0.27, 0.28)):          # cada dedo por su lado: se ven las divisiones
+        partes.append(_piel(_miembro(q(x * 0.93, 0.03, 0.08), q(x * 1.06, -0.05, z), 0.106 * h, 0.103 * h), h, cuero, 5))
+        partes.append(_cuerda([q(x * (0.95 + 0.13 * k / 8), -0.107 - 0.047 * k / 8, 0.06 + (z - 0.06) * k / 8) for k in range(9)], 0.006 * h, oscuro))
+    for lado in ((-1, 1) if dos_pulgares else (-1,)):
+        partes.append(_piel(_miembro(q(lado * 0.27, -0.01, -0.24), q(lado * 0.49, -0.06, 0.1), 0.12 * h, 0.1 * h), h, cuero, 5))
+        for k in range(4):                                       # la red: tiras acostadas y dos cruzadas
+            z = -0.02 + 0.075 * k
+            partes.append(_cuerda([q(lado * (0.45 + 0.012 * k), -0.1, z - 0.01), q(lado * 0.38, -0.115, z + 0.01), q(lado * 0.3, -0.11, z + 0.03)], 0.024 * h, oscuro))
+        for x in (0.35, 0.41):
+            partes.append(_cuerda([q(lado * x, -0.135, -0.05), q(lado * (x + 0.006), -0.14, 0.25)], 0.01 * h, oscuro))
+    partes.append(_cuerda([q(0.265 * math.cos(a), -0.105 - 0.045 * math.sin(a), -0.16 - 0.2 * math.sin(a))
+                           for a in (math.pi * (0.08 + 0.84 * k / 24) for k in range(25))], 0.008 * h, cordon))       # la costura de la palma
+    for x, a in ((-0.09, 1), (0.09, -1)):                         # moños de cordón abajo
+        partes.append(_cuerda([q(x, -0.16, -0.38), q(x + a * 0.03, -0.18, -0.43), q(x - a * 0.02, -0.17, -0.48)], 0.009 * h, cordon))
+    o = S._juntar(partes, "guante", pos)
+    if not dos_pulgares:                                         # con su pelota en el hueco (en el de dos pulgares taparía la forma)
+        r = 0.135 * h
+        b, _ = E.balon("beisbol", (pos[0], pos[1] - 0.12 * h, pos[2] - 0.1 * h), r, nombre="pelota_guante")
+        b["sin_choque"] = 1
+        bpy.context.view_layer.update()
+        b.parent = o
+        b.matrix_parent_inverse = o.matrix_world.inverted()
+    return o
+
+
+def objeto(nombre: str, pos, alto: float):
+    if nombre == "perro_salchicha":
+        return perro_salchicha(pos, alto, bpy.context.scene.frame_end)
+    if nombre == "garrocha":
+        return garrocha(pos, alto)
+    if nombre == "cinturon":
+        return cinturon(pos, alto)
+    return guante(pos, alto, nombre == "guante_ambidiestro")
+
+
+# ---------------------------------------------------------------- la playa
+
+def fondo_playa(piso: int):
+    """Telón de playa: cielo con nubes, el mar hasta el horizonte, la espuma de la orilla, lomas y palmeras. Mismas medidas
+    que escena_lab3d.fondo_lab (100 px = 1 unidad; el piso en la fila `piso`)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = 4400, 2244
+    rnd = random.Random(4)
+    horizonte, orilla = piso - 250, piso - 42
+    col = Image.new("RGB", (1, H))
+    for y in range(H):
+        if y < horizonte:
+            k = (y / horizonte) ** 1.4
+            c = [a + (b - a) * k for a, b in zip((10, 66, 158), (120, 184, 226))]
+        elif y < orilla:
+            k = (y - horizonte) / (orilla - horizonte)
+            c = [a + (b - a) * k for a, b in zip((6, 60, 118), (44, 164, 176))]
+        else:
+            c = (222, 186, 128)
+        col.putpixel((0, y), tuple(int(v) for v in c))
+    im = col.resize((W, H))
+    nubes = Image.new("L", (W // 4, H // 4))
+    n = ImageDraw.Draw(nubes)
+    for _ in range(15):
+        x, y, t = rnd.uniform(0, W / 4), rnd.uniform(130, horizonte / 4 - 40), rnd.uniform(14, 30)
+        for k in range(7):
+            dx, r = (k - 3) * t * 0.8, t * rnd.uniform(0.75, 1.0) * (1.15 - abs(k - 3) / 4)
+            n.ellipse((x + dx - r, y - r * 0.8, x + dx + r, y + r * 0.5), fill=205)
+    im.paste((255, 255, 255), (0, 0), nubes.filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC))
+    d = ImageDraw.Draw(im)
+    for n_, c in enumerate(((104, 150, 170), (62, 124, 116))):      # lomas que entran al mar por los lados
+        for lado in (0, 1):
+            pts = [(W * lado, horizonte + 2)]
+            for k in range(41):
+                x = k / 40 * (1000 - 260 * n_)
+                pts.append((W * lado + (x if not lado else -x), horizonte - (150 - 40 * n_) * (1 - k / 40) ** 0.8 * (0.8 + 0.2 * math.sin(k * 0.7 + n_))))
+            pts.append((pts[-1][0], horizonte + 2))
+            d.polygon(pts, fill=c)
+    for _ in range(420):                                            # brillos del agua: más largos cerca de la orilla
+        y = horizonte + (orilla - horizonte) * rnd.random() ** 1.3
+        k = (y - horizonte) / (orilla - horizonte)
+        x, largo = rnd.uniform(0, W), 20 + 90 * k * rnd.random()
+        d.line((x, y, x + largo, y), fill=tuple(int(v + (255 - v) * 0.4) for v in (60, 160, 190)), width=int(2 + 4 * k))
+    for base, alto, c in ((-34, 15, (236, 250, 250)), (4, 20, (250, 254, 254))):               # espuma
+        pts = [(x, orilla + base + 9 * math.sin(x / 130) + 5 * math.sin(x / 47)) for x in range(0, W + 20, 20)]
+        d.line(pts, fill=c, width=alto)
+    im = im.filter(ImageFilter.GaussianBlur(3))
+    d = ImageDraw.Draw(im)
+    for x, alto, incl in ((1290, 700, 70), (1690, 640, -60), (2790, 720, 80), (3150, 620, -70)):       # palmeras
+        tronco = [(x + incl * (k / 20) ** 2, piso + 10 - alto * k / 20) for k in range(21)]
+        for k in range(20):
+            d.line((tronco[k], tronco[k + 1]), fill=(122 - 14 * (k % 2), 84 - 10 * (k % 2), 52), width=int(34 - 14 * k / 20))
+        cx, cy = tronco[-1]
+        for j in range(9):
+            ang = math.radians(-200 + 27.5 * j)
+            largo = 250 + 24 * (j % 3)
+            hoja = [(cx + largo * u * math.cos(ang), cy + largo * u * math.sin(ang) * 0.75 + 190 * u * u) for u in (k / 12 for k in range(13))]
+            verde = ((26, 104, 58), (38, 132, 66), (20, 88, 54))[j % 3]
+            for u, (hx, hy) in enumerate(hoja):
+                ancho = 62 * math.sin(math.pi * min(1, (u + 1) / 14)) + 6
+                for s in (-1, 1):
+                    d.line((hx, hy, hx + 26 * math.cos(ang) + s * 8, hy + ancho * 0.9), fill=verde, width=13)
+            d.line(hoja, fill=tuple(int(v * 0.8) for v in verde), width=12)
+    return im.filter(ImageFilter.GaussianBlur(3.5))
+
+
+def arena(destino: Path, con_lineas: bool) -> Path:
+    """Piso de arena: ondas del viento, huellas y, en voleibol, la cinta azul que marca la cancha."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    w, h = 1536, 2416                                             # el piso mide 30 por 47 unidades
+    r = np.random.default_rng(3)
+    suma = np.zeros((h, w), dtype="float32")
+    for celda, peso in ((220, 0.45), (60, 0.35), (14, 0.35), (2, 0.35)):
+        chico = Image.fromarray((r.random((h // celda + 2, w // celda + 2)) * 255).astype("uint8"))
+        suma += peso * (np.asarray(chico.resize((w, h), Image.BICUBIC), dtype="float32") / 255 - 0.5)
+    y = np.arange(h, dtype="float32")[:, None]
+    x = np.arange(w, dtype="float32")[None]
+    suma += 0.16 * np.sin(y / 5.2 + 2.6 * np.sin(x / 90) + 7 * suma)
+    base = np.array((224, 184, 122), dtype="float32")
+    im = Image.fromarray((base * (1 + 0.2 * suma[..., None])).clip(0, 255).astype("uint8"))
+    capa = Image.new("L", (w, h))
+    d = ImageDraw.Draw(capa)
+    rnd = random.Random(8)
+    for _ in range(420):
+        a, b = rnd.uniform(0, w), rnd.uniform(0, h)
+        d.ellipse((a - 5, b - 8, a + 5, b + 8), fill=70)
+    im.paste((150, 108, 62), (0, 0), capa.filter(ImageFilter.GaussianBlur(2.5)))
+    if con_lineas:
+        d = ImageDraw.Draw(im)
+        px = w / 30
+        y1 = h / 2 - 3.0 * px                                      # la línea del fondo, detrás de quien habla
+        d.line((0, y1, w, y1), fill=(24, 70, 170), width=6)
+    im.save(destino)
+    return destino
+
+
+def playa(con_red: bool) -> None:
+    """Lo que está parado en la arena: la red de voleibol de lado a lado, una sombrilla y la luz del día."""
+    E = S.E
+    fondo = bpy.context.scene.world.node_tree.nodes["Background"]
+    fondo.inputs[0].default_value, fondo.inputs[1].default_value = (0.5, 0.72, 1.0, 1), 0.75
+    bpy.ops.object.light_add(type="SUN", location=(-6, -6, 12), rotation=(math.radians(38), math.radians(-32), 0))
+    bpy.context.object.data.energy, bpy.context.object.data.angle = 2.2, math.radians(2)
+    bpy.context.object.data.color = (1.0, 0.93, 0.8)
+    if con_red:
+        y, z0, z1, medio = 4.4, 3.3, 5.6, 5.2
+        negro, blanco = E.material("lab_red_p", (0.03, 0.05, 0.09), 0.8), E.material("lab_red_b", (0.95, 0.72, 0.03), 0.6)
+        paso = 0.23
+        partes = [S.tubo("hilo", (-medio + paso * k, y, z0), (-medio + paso * k, y, z1), 0.013, negro) for k in range(int(2 * medio / paso) + 1)]
+        partes += [S.tubo("hilo", (-medio, y, z0 + paso * k), (medio, y, z0 + paso * k), 0.013, negro) for k in range(1, int((z1 - z0) / paso))]
+        S._juntar(partes, "red_playa", (0, 0, 0))["sin_choque"] = 1
+        for z in (z0, z1):
+            S.caja("banda_playa", (0, y, z), (2 * medio, 0.05, 0.17), blanco, 0.01)
+        for sx in (-1, 1):
+            S.tubo("poste_playa", (sx * (medio + 0.1), y, 0), (sx * (medio + 0.1), y, z1 + 0.15), 0.13, E.material("lab_poste_p", (0.02, 0.16, 0.42), 0.5))
+    x, y, alto, r = 2.6, 6.3, 3.0, 1.7                               # la sombrilla, detrás de la red
+    S.tubo("palo_s", (x, y, 0), (x + 0.25, y, alto + 0.1), 0.05, E.material("lab_palo_s", (0.9, 0.9, 0.9), 0.4))
+    n, verts, caras = 8, [(0, 0, 0.75)], []
+    for k in range(n * 4):
+        a = 2 * math.pi * k / (n * 4)
+        rr = r * (1 - 0.05 * math.sin(math.pi * (k % 4) / 4))
+        verts += [(rr * 0.6 * math.cos(a), rr * 0.6 * math.sin(a), 0.52), (rr * math.cos(a), rr * math.sin(a), 0.0)]
+    m = bpy.data.meshes.new("sombrilla")
+    for k in range(n * 4):
+        a, b = 1 + 2 * k, 1 + 2 * ((k + 1) % (n * 4))
+        caras += [(0, a, b), (a, a + 1, b + 1, b)]
+    m.from_pydata(verts, [], caras)
+    m.materials.append(E.material("lab_sombrilla", (0.8, 0.05, 0.05), 0.7))
+    m.materials.append(E.material("lab_sombrilla_b", (0.92, 0.9, 0.85), 0.7))
+    for k, p in enumerate(m.polygons):
+        p.material_index = (k // 2 // 4) % 2
+    o = bpy.data.objects.new("sombrilla", m)
+    bpy.context.collection.objects.link(o)
+    o.location, o.rotation_euler, o["sin_choque"] = (x + 0.2, y, alto - 0.6), (math.radians(12), math.radians(6), 0), 1

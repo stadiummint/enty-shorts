@@ -67,7 +67,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 ## Laboratorio 3D (sin entrar a los videos)
 
 Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo.
-`sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` (cuartos y modelos), `sports/ropa_lab3d.py` (uniformes, gorra, goggles y pelo),
+`sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` y `sports/modelos_lab3d.py` (cuartos, modelos y la playa), `sports/ropa_lab3d.py` (uniformes, gorra, goggles y pelo),
 `sports/futbol_lab3d.py` (portería, balón, tomas y el tiro), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
 protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
@@ -137,6 +137,9 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Manos abiertas de maniquí y ojos que nunca parpadean | todas | `gestos`, `caras` y `parpadear` |
 | Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja; igual en `_presenta` (`mecer`) y `_croquet`. Regla `ESCENA_QUIETA` |
 | Un objeto o un lugar sin modelo sacaba la jugada vieja de fútbol (una patada en una historia de maratón) | 055 escena 3, 101 escena 2, 052 escena 3 | se actúa el resto del dibujo en la cancha del deporte; el medidor lo sigue contando como faltante |
+| El Short de la mascota olímpica sin su perro y el de las garrochas sin garrocha: podio, «ENTY SPORTS» o alguien señalando el aire | hoja del 24 dic, 055 escenas 0, 2, 3 y 4; 050 escenas 0, 1 y 3 | `modelos_lab3d.perro_salchicha` (azul claro y con rayas de colores, como dice la voz; mueve la cola) y `garrocha` (bambú con nudos); en la pista, `foso_garrocha` pone postes, varilla y colchón al fondo |
+| El voleibol de playa se jugaba en el gimnasio; cinturón y guantes de béisbol sin modelo | cola del 24 dic, 052, 044, 072 y 053 | lugar `playa` (arena, mar, palmeras, red y sombrilla, con luz de día), `cinturon`, `guante_beisbol` y `guante_ambidiestro` |
+| El pizarrón del taller dibujaba una pelota aunque se hablara de otra cosa | 050 escena 1, 072 escena 3 | `sets_lab3d._pizarron`: plano propio de la garrocha, el cinturón y los guantes |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
@@ -282,9 +285,9 @@ python -m salud.programa --tabla         # la programación del día
 - Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo
   mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
 
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 94.7% de la cola (23 dic). Falta, en
-  orden: perro, guante de dos pulgares, parque, trapear, la vista de la T, cinturón, `trabajar`, marcador e imprenta (`python -m sports.lab3d --cola` da la lista al día).
-- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 23 dic: la jugada genérica de béisbol con cifra (029) deja
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 95.7% de la cola (24 dic). Falta, en
+  orden: la vista de la T, `titulo`, trapear, imprenta con `titulo_periodico`, marcador, periódico y lodo (`python -m sports.lab3d --cola` da la lista al día).
+- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 24 dic: en la playa juegan con tenis (van descalzos); la jugada genérica de béisbol con cifra (029) deja
   al personaje chico; en la carrera los corredores llevan las manos abiertas y no salen de los bloques
   cuando la voz habla de la salida; el mismo calzado en todos los deportes menos fútbol; el uniforme completo solo existe en
   fútbol (basquet, voleibol, hockey, béisbol y americano siguen con playera de tirantes); faltan los peinados `rizado`, `pico`,
