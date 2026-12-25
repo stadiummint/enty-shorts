@@ -1,0 +1,51 @@
+name: Stories · Poner miniaturas a los Shorts y videos largos
+
+# Le pone la miniatura a los videos de Enty Stories que no la tienen (enty/portada.py): UNA por corrida, primero la
+# del video que está por salir, con al menos 12 min entre una y otra porque YouTube responde 429 si se suben muchas
+# seguidas. Lo lanza el Reloj de Enty 35 y 20 minutos antes de cada publicación (horas en salud/programa.py); no
+# tiene horario propio. Con `atrasadas` pone todas las que falten, una por una, y si no acaba se relanza solo.
+on:
+  workflow_dispatch:
+    inputs:
+      atrasadas:
+        description: "Poner todas las que faltan, una cada 12 minutos (puede tardar horas)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: enty-stories-miniaturas
+
+jobs:
+  miniaturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main     # el historial de este momento, no el de cuando se lanzó
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libcairo2
+      - run: pip install pillow cairosvg numpy requests google-api-python-client google-auth
+      - name: Poner miniaturas
+        id: poner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m enty.portada ${{ inputs.atrasadas && '--atrasadas 300' || '' }}
+      - name: Guardar historial
+        if: ${{ always() && !inputs.atrasadas }}
+        run: >-
+          python -m salud.guardar "Historial: miniatura de Stories" data/historial.json data/historial_largos.json
+      - name: Seguir con las que faltan
+        if: steps.poner.outputs.seguir == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stories-miniaturas.yml --ref main -f atrasadas=true

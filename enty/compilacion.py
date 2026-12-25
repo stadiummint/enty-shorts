@@ -161,7 +161,8 @@ def subir(title: str, desc: str, res: dict, when: str) -> str:
         _, resp = req.next_chunk(num_retries=8)  # reintenta solo si YouTube o la red fallan un momento
     try:
         yt.thumbnails().set(videoId=resp["id"], media_body=MediaFileUpload(str(res["thumb"]), mimetype="image/jpeg")).execute()
-    except Exception as exc:  # noqa: BLE001
+        res["miniatura"] = {"miniatura_puesta": True, "miniatura_en": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    except Exception as exc:  # noqa: BLE001 — la reintenta enty/portada.py antes de que salga el video
         print(f"   (sin miniatura: {str(exc)[:120]})")
     return resp["id"]
 
@@ -194,6 +195,7 @@ def main() -> None:
     video = final / f"{slug}.mp4"
     res["video"].replace(video)
     res["video"] = video
+    res["thumb"] = res["thumb"].replace(final / f"{slug}_miniatura.jpg")   # al release, para enty/portada.py
     print(f"Video: {video} ({res['seconds'] / 60:.1f} min)")
     caps = "\n".join(f"{int(s) // 60}:{int(s) % 60:02d} {t}" for s, t in res["caps"])
     desc = (f"{len(sel)} cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o "
@@ -206,7 +208,8 @@ def main() -> None:
             vid = subir(title, desc, res, when)
         print(f"   YouTube: https://studio.youtube.com/video/{vid}/edit (programado {when})")
         hist.append({"date": hoy, "slug": slug, "title_es": title, "youtube_id": vid, "publicar_en": when,
-                     "segundos": res["seconds"], "description_es": desc.split("\n\n")[0], "compilacion": True})
+                     "segundos": res["seconds"], "description_es": desc.split("\n\n")[0], "compilacion": True,
+                     **res.get("miniatura", {})})
         HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

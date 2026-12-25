@@ -179,6 +179,7 @@ python -m salud.programa --tabla         # la programación del día
 | Qué mide | Visto en | Corrección |
 |---|---|---|
 | Un flujo que no es el Reloj ni el chequeo de salud tiene horario propio (`schedule`) | 19 dic: el horario de GitHub llegó de 4 a 6.5 horas tarde y repitió lo que el Reloj ya había lanzado; el largo de Sports arrancó 4 veces en un día | Solo `reloj.yml` y `salud.yml` llevan `schedule`; todo lo demás lo lanza el Reloj con las horas de `salud/programa.py` |
+| Un `run:` de un renglón lleva «: » y GitHub no puede leer el flujo (no se lanza) | 24 dic: `stories-miniaturas.yml` recién fusionado | Se usa `run: >-` con la orden abajo; regla en `salud/programa.py` |
 | Un flujo de producción arranca con un `push` | 19 dic: cada guion subido lanzaba otra producción; con el colchón de un mes eso son varias al día | Subir guiones solo llena la cola; la producción la arranca el Reloj una vez al día |
 | Las horas de publicación no coinciden entre `salud/programa.py`, `enty/config.py`, `sports/config.py`, los largos, `sports-diario.yml` y `salud/chequeo.py` | Cambio a 7 Shorts (18 dic): las horas estaban copiadas en 6 archivos y en el comentario del Reloj | La regla compara todos contra `salud/programa.py` |
 | Dos horarios del Reloj a menos de 5 minutos | Riesgo: el Reloj tarda en relanzarse y se saltaría el segundo | Regla de 5 minutos y marca del último horario lanzado (`--desde`): si la corrida nueva tarda hasta 20 minutos, lanza lo que pasó |
