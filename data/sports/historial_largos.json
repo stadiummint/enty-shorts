@@ -118,7 +118,9 @@
     "publicar_en": "2026-12-25T19:00:00Z",
     "segundos": 543.8,
     "description_es": "Una copa escondida en una caja de zapatos, un goleador con botines prestados, un Mundial sin final y un futbolista que jugó finales con dos países. Once historias verificadas de los Mundiales de fútbol.",
-    "largo": true
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-25T18:25:26Z"
   },
   {
     "date": "2026-12-25",
