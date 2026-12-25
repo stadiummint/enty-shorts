@@ -700,7 +700,8 @@
     "publicar_en": "2026-12-24T21:00:00Z",
     "segundos": 42.3,
     "en_lista": true,
-    "facebook_id": "1140824078959732"
+    "facebook_id": "1140824078959732",
+    "instagram_id": "18364049056173175"
   },
   {
     "date": "2026-12-24",
@@ -714,7 +715,8 @@
     "publicar_en": "2026-12-24T23:00:00Z",
     "segundos": 35.8,
     "facebook_id": "2160523648683614",
-    "instagram_id": "18431247664155139"
+    "instagram_id": "18431247664155139",
+    "en_lista": true
   },
   {
     "date": "2026-12-24",

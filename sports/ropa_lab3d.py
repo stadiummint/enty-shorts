@@ -18,12 +18,12 @@ TOBILLO = 0.095                               # lo que tapa el tenis
 
 
 def _malla(actor, nombre: str):
-    return next((o for o in actor.mallas if o.name.startswith(f"GEO-rain-{nombre}") and "nomask" not in o.name), None)
+    return actor.malla(nombre)
 
 
 def _tapado(o, tapa) -> None:
     """Cambia qué vértices esconde la máscara del actor: `tapa(vértice, escondido)` dice si queda escondido."""
-    g = o.vertex_groups["mask_modifier"]
+    g = o.vertex_groups.get("mask_modifier") or o.vertex_groups["mask"]
     quita, pone = [], []
     for v in o.data.vertices:
         estaba = any(x.group == g.index and x.weight > 0 for x in v.groups)
@@ -42,7 +42,7 @@ def de_corto(actor, deporte: str) -> None:
     if deporte not in SHORTS:
         return
     corte, vuelo = SHORTS[deporte]
-    tela, cuerpo = _malla(actor, "jeans"), _malla(actor, "body")
+    tela, cuerpo = actor.malla("pantalon"), actor.malla("body")
     import bmesh
     bm = bmesh.new()
     bm.from_mesh(tela.data)
@@ -71,6 +71,122 @@ def de_corto(actor, deporte: str) -> None:
     tela.modifiers.move(len(tela.modifiers) - 1, tela.modifiers.find("Subdivision"))
     descalzo = deporte == "natacion"
     _tapado(cuerpo, lambda co, ya: ya and not (co.z < corte + 0.035 and abs(co.x) < 0.2 and (descalzo or co.z > TOBILLO)))
+
+
+# ---------------------------------------------------------------- uniforme de fútbol: mangas, medias y botines
+
+HOMBRO = {"rain": {"cuello": (0.052, 1.305), "axila": (0.112, 1.17), "manga": 0.225, "brazo": (0.007, 1.247)}}
+
+
+def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0):
+    """Una prenda pegada al cuerpo: la malla del cuerpo recortada con los planos `cortes` (punto, normal hacia lo que se
+    queda) y `grueso(vértice)` metros por fuera de la piel. `lado` 1 o -1: solo esa mitad."""
+    import bmesh
+    cuerpo = actor.malla("body")
+    o = cuerpo.copy()
+    o.data = cuerpo.data.copy()
+    o.name = nombre
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    if lado:
+        cortes = cortes + [((lado * 0.001, 0, 0), (lado, 0, 0))]
+    for co, no in cortes:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_inner=True)
+    bm.normal_update()
+    formas = list(bm.verts.layers.shape.values())
+    for v, d in [(v, v.normal * grueso(v.co)) for v in bm.verts]:
+        v.co += d
+        for capa in formas:
+            v[capa] = v[capa] + d
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.materials.clear()
+    o.data.materials.append(mat)
+    for p in o.data.polygons:
+        p.material_index, p.use_smooth = 0, True
+    for m in list(o.modifiers):
+        if m.type in ("MASK", "VERTEX_WEIGHT_MIX", "CORRECTIVE_SMOOTH"):
+            o.modifiers.remove(m)
+    b = o.modifiers.new("grueso", "SOLIDIFY")
+    b.thickness, b.offset = 0.004, 1.0
+    o.modifiers.move(len(o.modifiers) - 1, o.modifiers.find("Subdivision"))
+    bpy.context.collection.objects.link(o)
+    o.hide_viewport = cuerpo.hide_viewport
+    actor.mallas.append(o)
+    return o
+
+
+def tela_de_equipo(actor, color) -> None:
+    """La playera de un color parejo (con su tejido): teñir la foto de la tela dejaba el blanco gris y las mangas de otro
+    tono que el pecho."""
+    for o in actor.mallas:
+        for slot in o.material_slots:
+            m = slot.material
+            if not m or not m.node_tree or not m.name.split(".0")[0].endswith(actor.datos["playera"]):
+                continue
+            b = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+            for enlace in list(b.inputs["Base Color"].links):
+                m.node_tree.links.remove(enlace)
+            b.inputs["Base Color"].default_value = (*color, 1)
+
+
+def mangas(actor, mat) -> None:
+    """La playera sin mangas del actor se vuelve de fútbol: un hombro y una manga corta a cada lado."""
+    h = HOMBRO.get(actor.nombre)
+    if not h:
+        return
+    (xc, zc), (xa, za) = h["cuello"], h["axila"]
+    y0, z0 = h["brazo"]
+    for lado in (1, -1):
+        normal = Vector((lado * (zc - za), 0, xa - xc)).normalized()
+
+        def grueso(co):
+            k = max(0.0, min(1.0, (abs(co.x) - xa) / (h["manga"] - xa)))       # la manga se abre hacia la orilla
+            return 0.007 + 0.014 * k
+        _capa(actor, f"manga{lado}", [((lado * xc, 0, zc), normal), ((lado * h["manga"], 0, 0), (-lado, 0, 0))], grueso, mat, lado)
+    # la piel de abajo no asoma por la tela cuando dobla el hombro
+    _tapado(actor.malla("body"), lambda co, ya: ya or (co.z > 1.1 and xa - 0.01 < abs(co.x) < h["manga"] - 0.04))
+
+
+def medias(actor, mat, alto: float = 0.4) -> None:
+    _capa(actor, "medias", [((0, 0, 0.06), (0, 0, 1)), ((0, 0, alto), (0, 0, -1)), ((0.22, 0, 0), (-1, 0, 0)), ((-0.22, 0, 0), (1, 0, 0))],
+          lambda co: 0.006, mat)
+
+
+def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
+    """El calzado del actor teñido de botín: cuero de un color, agujetas y suela claras."""
+    for o in actor.mallas:
+        if "shoes" not in o.name or "deformer" in o.name:
+            continue
+        for slot in o.material_slots:
+            m = slot.material
+            if not m or not m.node_tree:
+                continue
+            n = m.name.lower()
+            if ".metal" in n or ".socks" in n:
+                continue
+            m = m.copy()
+            slot.material = m
+            b = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None)
+            if b is None:
+                continue
+            for enlace in list(b.inputs["Base Color"].links):
+                m.node_tree.links.remove(enlace)
+            claro = ".laces" in n or "bottom" in o.name
+            b.inputs["Base Color"].default_value = (*(suela if claro else color), 1)
+            b.inputs["Roughness"].default_value = 0.35
+
+
+def uniforme_futbol(E, actor, color, portero: bool = False) -> None:
+    """Mangas, medias del color de la playera y botines; el portero, además, con guantes."""
+    clave = "_".join(f"{c:.2f}" for c in color)
+    mangas(actor, E.material(f"lab_manga_{clave}", color, 0.6))
+    medias(actor, E.material(f"lab_media_{clave}", color, 0.75))
+    botines(actor, (0.02, 0.02, 0.025) if sum(color) > 1.6 else (0.92, 0.92, 0.9), (0.9, 0.35, 0.02) if sum(color) <= 1.6 else (0.9, 0.9, 0.9))
+    if portero:
+        x = abs(actor.pb["FK-Hand.L"].bone.head_local.x) - 0.02
+        for lado in (1, -1):
+            _capa(actor, f"guante{lado}", [((lado * x, 0, 0), (lado, 0, 0))], lambda co: 0.007, E.material("lab_guante", (0.9, 0.9, 0.92), 0.6), lado)
 
 
 def pelo_corto(actor) -> None:

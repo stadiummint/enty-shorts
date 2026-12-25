@@ -1,0 +1,321 @@
+"""Las manos y la cara de los actores del laboratorio 3D (ver sports/lab3d.py): agarrar de verdad, parpadear y cambiar de
+gesto.
+
+SM (24 dic): «las manos no tienen físicas con el balón y lo traspasa». Antes la mano se ponía cerca del balón con una forma
+fija. Aquí la palma queda tangente al balón y cada falange se cierra hasta tocarlo (nunca más adentro); el balón, las manos
+y los brazos se mueven juntos, y `hondura` mide con la malla del actor cuánto entra la mano en el balón.
+"""
+from __future__ import annotations
+
+import math
+
+import bpy
+from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
+
+DEDOS = ("Index", "Middle", "Ring", "Pinky", "Thumb")
+ABAJO = Vector((0, 0, -1))                       # la palma en reposo (brazos en cruz) ve hacia abajo
+
+
+class _Mano:
+    """Medidas de una mano del actor en reposo (metros del actor)."""
+
+    def __init__(self, act, lado: str):
+        self.act, self.L, self.sx = act, lado.upper(), 1 if lado == "l" else -1
+        h = act.pb[f"FK-Hand.{self.L}"].bone
+        self.reposo = h.matrix_local.to_3x3()
+        self.muneca = h.head_local.copy()
+        nudillo = act.pb[f"FK-Middle1.{self.L}"].bone.head_local
+        self.dir = (nudillo - self.muneca)
+        self.largo = self.dir.length * 0.86                    # de la muñeca al centro de la palma
+        self.dir.normalize()
+        cuerpo = act.malla("body")
+        self.piel = BVHTree.FromPolygons([v.co for v in cuerpo.data.vertices], [tuple(p.vertices) for p in cuerpo.data.polygons])
+        self.abajo = (ABAJO - self.dir * ABAJO.dot(self.dir)).normalized()
+        self.grueso = self._piel(self.muneca + self.dir * self.largo, 0.014)
+
+    def _piel(self, punto: Vector, si_no: float) -> float:
+        """Del hueso a la piel de la palma."""
+        loc, _, _, dist = self.piel.ray_cast(punto, self.abajo, 0.04)
+        return dist if loc is not None else si_no
+
+    def palma(self) -> Vector:
+        return self.muneca + self.dir * self.largo + self.abajo * self.grueso
+
+    def cerrar(self, r: float) -> dict:
+        """Cuánto gira cada falange para quedar apoyada en una esfera de radio `r` (metros del actor) pegada a la palma."""
+        centro = self.palma() + self.abajo * r
+        out = {}
+        for dedo in DEDOS:
+            huesos = [self.act.pb.get(f"FK-{dedo}{k}.{self.L}") for k in (1, 2, 3)]
+            huesos = [b for b in huesos if b is not None]
+            if not huesos:
+                continue
+            puntas = [(b.bone.head_local.copy(), b.bone.tail_local.copy()) for b in huesos]
+            eje = (puntas[0][1] - puntas[0][0]).cross(self.abajo).normalized()
+            gordo = [self._piel((a + b) / 2, 0.009) for a, b in puntas]
+            giros = [0.0] * len(huesos)
+
+            def libre(giros_) -> float:
+                """Lo que falta para que la falange más cercana toque (negativo = ya está adentro)."""
+                m = Matrix.Identity(4)
+                peor = 9.0
+                for (a, b), g, rad in zip(puntas, giros_, gordo):
+                    m = m @ Matrix.Translation(a) @ Matrix.Rotation(g, 4, eje) @ Matrix.Translation(-a)
+                    if libre.desde <= puntas.index((a, b)):
+                        for k in (0.35, 0.7, 1.0):
+                            peor = min(peor, ((m @ a.lerp(b, k)) - centro).length - r - rad * (1.0 if k < 1 else 0.7))
+                return peor
+            for j in range(len(huesos)):
+                libre.desde = j
+                lo, hi = math.radians(-22), math.radians(82)
+                prueba = giros[:]
+                prueba[j] = hi
+                if libre(prueba) > 0:                          # ni cerrado del todo alcanza: se queda natural
+                    giros[j] = math.radians(38)
+                    continue
+                for _ in range(22):
+                    prueba[j] = (lo + hi) / 2
+                    if libre(prueba) > 0:
+                        lo = prueba[j]
+                    else:
+                        hi = prueba[j]
+                giros[j] = lo
+            for b, g in zip(huesos, giros):
+                local = b.bone.matrix_local.to_3x3().inverted() @ eje
+                out[b.name] = Quaternion(local.normalized(), g)
+        return out
+
+
+def _brazo(act, lado: str, muneca: Vector, polo: Vector, mano_quiero: Matrix, f: int) -> float:
+    """Hombro y codo para que la muñeca quede en `muneca` y la mano con el giro `mano_quiero` (en el rig); la mitad del
+    torcimiento de la muñeca la hace el antebrazo, como en un brazo de verdad. Regresa lo que faltó para llegar."""
+    L = lado.upper()
+    alto, bajo, punta = f"FK-Upperarm.{L}", f"FK-Forearm.{L}", f"FK-Hand.{L}"
+    S = act.mundo(alto)
+    l1 = (act.mundo(alto, True) - S).length
+    l2 = (act.mundo(bajo, True) - act.mundo(bajo)).length
+    d = muneca - S
+    falta = max(0.0, d.length - (l1 + l2) * 0.998)
+    dist = min(d.length, (l1 + l2) * 0.998)
+    d.normalize()
+    a = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+    h = math.sqrt(max(0.0, 1 - a * a)) * l1
+    p = (polo - d * polo.dot(d)).normalized()
+    b, m = act.pb[bajo], act.pb[punta]
+
+    def fija(hueso):
+        """La clave se pone antes de actualizar: si no, Blender vuelve a leer la animación de antes y borra el cambio."""
+        hueso.rotation_mode = "QUATERNION"
+        hueso.keyframe_insert("rotation_quaternion", frame=f)
+        act._upd()
+    act.apuntar(alto, S + d * (a * l1) + p * h, actualizar=False)
+    fija(act.pb[alto])
+    act.apuntar(bajo, S + d * dist, actualizar=False)
+    fija(b)
+    F = b.matrix.to_3x3().normalized()
+    suelta = F @ b.bone.matrix_local.to_3x3().inverted() @ m.bone.matrix_local.to_3x3()
+    q = (mano_quiero @ suelta.inverted()).to_quaternion()
+    eje = (F @ Vector((0, 1, 0))).normalized()
+    tuerce = 2 * math.atan2(Vector((q.x, q.y, q.z)).dot(eje), q.w)
+    tuerce = (tuerce + math.pi) % (2 * math.pi) - math.pi
+    nueva = (Matrix.Rotation(0.6 * tuerce, 3, eje) @ F).to_4x4()
+    nueva.translation = b.matrix.translation
+    b.matrix = nueva
+    fija(b)
+    nueva = mano_quiero.to_4x4()
+    nueva.translation = m.matrix.translation
+    m.matrix = nueva
+    fija(m)
+    return falta
+
+
+def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict | None = None) -> None:
+    """Las `manos` ({"l": (hacia dónde está la palma vista desde el centro del balón, hacia dónde van los dedos)}) agarran el
+    balón de radio `r` en los `cuadros`. `ruta[f]` = (centro, giro 3x3) del balón: las manos van pegadas a él."""
+    sc = bpy.context.scene
+    listas = {}
+    for lado, (u, dedos) in manos.items():
+        m = _Mano(act, lado)
+        u = Vector(u).normalized()
+        d = Vector(dedos)
+        d = (d - u * d.dot(u)).normalized()
+        listas[lado] = (m, u, d, m.cerrar(r / act.s))
+    inv = None
+    for f in cuadros:
+        if f not in ruta:
+            continue
+        sc.frame_set(f)
+        act._upd()
+        centro, giro = ruta[f]
+        inv = act.rig.matrix_world.to_3x3().normalized().inverted()
+        for lado, (m, u, d, giros) in listas.items():
+            uw, dw = giro @ u, giro @ d
+            quiere = Matrix((dw, -uw, dw.cross(-uw))).transposed()
+            trae = Matrix((m.dir, m.abajo, m.dir.cross(m.abajo))).transposed()
+            gira = quiere @ trae.inverted()
+            muneca = centro + uw * r - gira @ (m.dir * m.largo + m.abajo * m.grueso) * act.s
+            polo = act.rig.matrix_world.to_3x3() @ Vector((polos or {}).get(lado, (m.sx * 0.75, 0.25, -0.6)))
+            falta = _brazo(act, lado, muneca, polo, inv @ gira @ m.reposo, f)
+            if falta > 0.02:
+                print(f"   ✗ MANO_NO_LLEGA {lado} cuadro {f}: {falta:.2f}", flush=True)
+            for nombre, q in giros.items():
+                b = act.rig.pose.bones[nombre]
+                b.rotation_mode = "XYZ"
+                b.rotation_euler = q.to_euler("XYZ")
+                b.keyframe_insert("rotation_euler", frame=f)
+
+
+def hondura(act, centro: Vector, r: float) -> tuple[float, int]:
+    """(cuánto entra la piel del actor en el balón, cuántos vértices lo tocan) en el cuadro actual, en unidades."""
+    o = act.malla("body")
+    escondida, o.hide_viewport = o.hide_viewport, False
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = o.evaluated_get(dg)
+    me = ev.to_mesh()
+    mw = ev.matrix_world
+    peor, tocan = 0.0, 0
+    for v in me.vertices:
+        d = r - ((mw @ v.co) - centro).length
+        peor = max(peor, d)
+        tocan += d > -0.02
+    ev.to_mesh_clear()
+    o.hide_viewport = escondida
+    return peor, tocan
+
+
+# ---------------------------------------------------------------- cara y dedos que cambian
+
+def gestos(act, cambios: list) -> None:
+    """`cambios` = [(f0, f1, {"l": gesto, "r": gesto})]: la forma de cada mano por tramos (Actor.MANOS)."""
+    for f0, f1, manos in cambios:
+        for lado, gesto in manos.items():
+            act.dedos(lado, gesto)
+            for dedo in act.MANOS[gesto]:
+                for k in (1, 2, 3):
+                    b = act.pb.get(f"FK-{dedo}{k}.{lado.upper()}")
+                    if b is not None:
+                        for f in {f0, f1}:
+                            b.keyframe_insert("rotation_euler", frame=f)
+
+
+CARA = ("MSTR-Jaw", "MSTR-Lip_Bottom", "MSTR-Lip_Top", "ACT-Lips_Corner.L", "ACT-Lips_Corner.R", "MSTR-Eyebrow.L", "MSTR-Eyebrow.R")
+
+
+def caras(act, cambios: list, fps: int) -> None:
+    """`cambios` = [(cuadro, gesto)]: la cara pasa de uno a otro en un cuarto de segundo."""
+    dura = max(2, int(0.25 * fps))
+    previo = None
+    for f, gesto in cambios:
+        for g, cuando in ((previo, f), (gesto, f + dura if previo else f)):
+            if g is None:
+                continue
+            act.cara(g)
+            for n in CARA:
+                b = act.pb.get(n)
+                if b is not None:
+                    b.keyframe_insert("rotation_euler" if n == "MSTR-Jaw" else "location", frame=cuando)
+        previo = gesto
+
+
+# cuánto baja el párpado de arriba y cuánto sube el de abajo para cerrar el ojo (metros del actor)
+PARPADO = {"snow": ("MSTR-Eyelid_Upper", "MSTR-Eyelid_Lower", 0.030, 0.005), "rain": ("ACT-Eyelid_Upper", "ACT-Eyelid_Lower", 0.030, 0.004)}
+
+
+def parpadear(act, frames: int, fps: int, fase: float = 0.0) -> None:
+    """Un parpadeo cada 2 a 3 segundos (con los ojos siempre abiertos parecían maniquíes)."""
+    arriba, abajo, baja, sube = PARPADO[act.nombre]
+    t, k = 0.9 + fase, 0
+    pasos = []
+    while t * fps < frames:
+        pasos.append(int(t * fps) + 1)
+        t += (2.3, 1.7, 2.9)[k % 3]
+        k += 1
+    for f in pasos:
+        for df, cierra in ((0, 0.0), (2, 1.0), (3, 1.0), (7, 0.0)):
+            for s in ("L", "R"):
+                act.mover(f"{arriba}.{s}", 0, 0, -baja * cierra)
+                act.mover(f"{abajo}.{s}", 0, 0, max(sube * cierra, getattr(act, "entrecierra", 0.0)))
+                for n in (arriba, abajo):
+                    act.pb[f"{n}.{s}"].keyframe_insert("location", frame=f + df)
+
+
+# ---------------------------------------------------------------- con el balón en las manos
+
+# desde el centro del balón: hacia dónde queda la palma y hacia dónde van los dedos (de frente a la cámara, -y es adelante)
+DOS_MANOS = {"l": ((0.96, 0.18, -0.2), (0, -0.7, 0.7)), "r": ((-0.96, 0.18, -0.2), (0, -0.7, 0.7))}
+
+
+def _suave(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0) -> dict:
+    """De frente, con el balón entre las dos manos a la altura del pecho: lo mece como un volante (balón, manos y brazos
+    juntos: antes el balón giraba solo con las manos quietas), lo mira y luego mira a la cámara. Regresa la ruta del balón."""
+    import sports.personaje3d as P
+    s, sc = p.s, bpy.context.scene
+    inc = 4.0
+
+    def centro(f: int) -> Vector:
+        t = (f - f0) / fps
+        ofrece = _suave((t - 0.5) / 0.9) * 0.05 * s + 0.012 * s * math.sin(1.7 * t)
+        return Vector((0.012 * s * math.sin(1.1 * t), -(0.17 * s + radio) - ofrece, 0.19 * s + 0.012 * s * math.sin(2.2 * t)))
+
+    def giro(f: int) -> Matrix:
+        t = (f - f0) / fps
+        return Matrix.Rotation(math.radians(17 * math.sin(2.1 * t + 0.4)), 3, "Y") @ Matrix.Rotation(math.radians(13 * math.sin(1.5 * t)), 3, "Z")
+    previo = {"l": None, "r": None}
+    for f in range(f0, f1 + 1):
+        c, g = centro(f), giro(f)
+        kw = {}
+        for lado, sx in (("r", -1), ("l", 1)):
+            toca = c + g @ Vector((sx * (radio + 0.045 * s), 0.05 * s, -0.03 * s))
+            previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, toca, previo[lado], polo=(sx * 0.6, 0.3, -0.7))
+        t = (f - f0) / fps
+        ve = 1 - _suave((t - 0.55) / 0.35)                       # primero mira el balón y luego a la cámara
+        peso = math.sin(1.3 * t)
+        p.pose(f, pos=Vector((pos[0] + 0.012 * s * peso, pos[1], p.alto_cadera)), mira=mira, inclina=inc, cabeza=16 * ve - 3 * (1 - ve),
+               cabeza_gira=7 * ve + 3 * peso, pierna_l=2, pierna_r=2, rodilla_l=5, rodilla_r=5, abrep_l=-5, abrep_r=-5, tobillo_l=3, tobillo_r=3, **kw)
+    ruta = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        m = p.torso.matrix_world
+        ruta[f] = (m @ centro(f), m.to_3x3().normalized() @ giro(f))
+    sc.frame_set(1)
+    p.agarre = {"ruta": ruta, "r": radio, "manos": DOS_MANOS}
+    return ruta
+
+
+def al_costado(p, f0: int, f1: int, lado: str, radio: float) -> dict:
+    """El balón bajo el brazo `lado`, apoyado en la cadera: va pegado al cuerpo y la mano lo aprieta por fuera."""
+    s, sc = p.s, bpy.context.scene
+    sx = 1 if lado == "l" else -1
+    c = Vector((sx * (0.165 * s + radio * 0.97), -0.05 * s, 0.11 * s))
+    ruta = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        m = p.torso.matrix_world
+        ruta[f] = (m @ c, m.to_3x3().normalized())
+    sc.frame_set(1)
+    p.agarre = {"ruta": ruta, "r": radio, "manos": {lado: ((sx * 0.8, -0.3, 0.22), (sx * 0.1, -0.75, -0.6))}, "polos": {lado: (sx * 0.9, 0.9, -0.1)}}
+    return ruta
+
+
+def llevar(o, ruta: dict, base=(0.35, 0.1, 0.2)) -> None:
+    """El balón sigue su ruta (centro y giro) cuadro por cuadro."""
+    from mathutils import Euler
+    b = Euler(base).to_matrix()
+    o.rotation_mode = "QUATERNION"
+    previo = None
+    for f, (c, g) in ruta.items():
+        q = (g @ b).to_quaternion()
+        if previo is not None and q.dot(previo) < 0:
+            q.negate()
+        previo = q
+        o.location, o.rotation_quaternion = c, q
+        o.keyframe_insert("location", frame=f)
+        o.keyframe_insert("rotation_quaternion", frame=f)

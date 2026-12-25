@@ -1,5 +1,6 @@
 """Música deportiva original y efectos (silbato, público, golpe…), generados por código: nada que licenciar."""
 import hashlib
+import os
 from pathlib import Path
 
 import numpy as np
@@ -195,8 +196,12 @@ def eventos_3d(escenas: list[dict], durs: list[float], en_3d: list[bool], deport
     for i, (sc, d) in enumerate(zip(escenas, durs)):
         if i < len(en_3d) and en_3d[i]:
             dur = d - (recorte[i] if recorte else 0.0)
-            propio = sc.get("sonido")
-            for nombre, t, vol in tiempos.eventos(sc.get("visual", {}), sc.get("deporte", deporte), dur, vertical=vertical):
+            propio, dep = sc.get("sonido"), sc.get("deporte", deporte)
+            del_lab = None
+            if vertical and os.getenv("ENTY_3D_LAB") == "1" and sc.get("dibujo"):     # laboratorio 3D: sus tomas, sus sonidos
+                from . import lab3d
+                del_lab = lab3d.eventos(lab3d.plan_3d(sc, i, dep), dep, dur)
+            for nombre, t, vol in tiempos.eventos(sc.get("visual", {}), dep, dur, vertical=vertical) if del_lab is None else del_lab:
                 if nombre != propio:   # la escena ya trae ese sonido al entrar
                     ev.append((nombre, t0 + t, vol))
         t0 += d

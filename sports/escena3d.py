@@ -1909,6 +1909,8 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     movimiento_camara(cam, frames, idx, r.get("ancho") or 3.0, r.get("foco"), bool(r.get("travelling")),
                       r.get("mira_z"), r.get("puntos"), bool(r.get("mira_fija")), toma, r.get("cerca"),
                       r.get("banda"))
+    if lab:
+        lab.camaras(cam, r, frames)                 # los cortes de cámara y el telón lejos de la marca
     sc.rigidbody_world.point_cache.frame_start = 1
     sc.rigidbody_world.point_cache.frame_end = frames
     salida.mkdir(parents=True, exist_ok=True)
@@ -1916,12 +1918,14 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
         doblar_con_actores(deporte, [f for f in (cuadros or range(1, frames + 1)) if 1 <= f <= frames])
     if revisar:   # control de calidad: no renderiza, mide cuadro por cuadro (ver sports/calidad3d.py)
         from sports import calidad3d
-        hallazgos = calidad3d.revisar(frames) + (lab.revisar_textos(frames) if lab else [])
+        if lab:
+            lab.antes_de_revisar(frames)
+        hallazgos = calidad3d.revisar(frames) + (lab.revisar_textos(frames) + lab.revisar_escena(frames) if lab else [])
         r = calidad3d.guardar(hallazgos, salida / "calidad.json")
         print(json.dumps(r, ensure_ascii=False))
         return
     if lab:
-        lab.vestir_actores(v["dibujo"], deporte)
+        lab.vestir_actores(v["dibujo"], deporte, [f for f in (cuadros or range(1, frames + 1)) if 1 <= f <= frames], salida)
         lab.guardar_etiqueta(v["dibujo"], frames, fps, salida / "etiqueta.json")
     quiero = set(cuadros) if cuadros else None
     ultimo = max(quiero) if quiero else frames
@@ -1946,18 +1950,23 @@ def doblar_con_actores(deporte: str, frames: list) -> None:
     mio = P.prota(deporte)["equipo"]
     otros = 0
     for i, p in enumerate(P.PERSONAJES):
-        act = actor3d.Actor(nombre, (0, 0, 0), 1.65)
+        persona = getattr(p, "persona", None)         # solo el laboratorio reparte papeles (sports/reparto_lab3d.py)
+        if persona:
+            from sports import reparto_lab3d
+        act = actor3d.Actor(reparto_lab3d.REPARTO[persona]["actor"] if persona else nombre, (0, 0, 0), 1.65)
         playera, short = P.EQUIPOS[p.equipo % len(P.EQUIPOS)]
         act.ropa(playera, playera if getattr(p, "traje_entero", False) else short)
         act.quitar_bufanda()
-        if p.equipo != mio or i > 0:     # el protagonista es siempre el mismo; los demás, otras personas
+        if persona:
+            reparto_lab3d.caracterizar(act, persona)
+        elif p.equipo != mio or i > 0:     # el protagonista es siempre el mismo; los demás, otras personas
             otros += 1
             act.variar(otros)
         p.actor = act
         act.doblar(p, frames, getattr(p, "cara_actor", "sonrisa"))
         for lado, gesto in getattr(p, "dedos_actor", {}).items():    # solo el laboratorio pide manos (escena_lab3d)
             act.dedos(lado, gesto)
-        print(f"   actor {nombre} dobla a {p.raiz.name}", flush=True)
+        print(f"   actor {persona or nombre} dobla a {p.raiz.name}", flush=True)
 
 
 def cara_de_asombro(p) -> None:
