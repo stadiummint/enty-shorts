@@ -1,0 +1,194 @@
+{
+  "slug": "quien-cuida-la-noche",
+  "theme": "sentirse seguro al dormir",
+  "setting": "la nieve de noche",
+  "moral_es": "mientras duermes, siempre hay alguien que te cuida",
+  "title_es": "¿Quién cuida la noche, Enty? 🌙",
+  "title_en": "Who Watches Over the Night, Enty? 🌙",
+  "description_es": "¿Tu peque pregunta quién lo cuida mientras duerme? Enty también quería saberlo. Un cuento tranquilo para la hora de dormir, con la luna, las estrellas y muchos amigos.",
+  "description_en": "Does your little one ask who looks after them at night? Enty wondered too. A calm bedtime story with the moon, the stars and lots of friends.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… Cae la nieve, calladita. ¿Quién está despierto todavía? ¡Enty!",
+      "narration_en": "Shhh... The snow is falling softly. Who is still awake? Enty!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—Tito, si todos nos dormimos… ¿quién cuida la noche?",
+      "narration_en": "\"Tito, if we all fall asleep... who watches over the night?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—La luna —dijo Tito—. Ella mira todas las camitas, una por una.",
+      "narration_en": "\"The moon,\" said Tito. \"She looks over every little bed, one by one.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Y yo dejo mi lucecita prendida —susurró Lumi—, por si la necesitas.",
+      "narration_en": "\"And I leave my little light on,\" whispered Lumi, \"just in case you need it.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty suspiró contento. La luna miraba. Lumi brillaba. Todo estaba bien.",
+      "narration_en": "Enty sighed happily. The moon was watching. Lumi was glowing. All was well.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Buenas noches, luna. Hoy te toca a ti… —Y Enty se quedó dormido.",
+      "narration_en": "\"Good night, moon. It's your turn now...\" And Enty fell asleep.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.52,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "enty"
+    }
+  ]
+}

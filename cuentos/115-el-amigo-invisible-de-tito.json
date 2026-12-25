@@ -1,0 +1,193 @@
+{
+  "slug": "el-amigo-invisible-de-tito",
+  "theme": "amigo imaginario",
+  "setting": "el huerto",
+  "moral_es": "con imaginación, siempre cabe un amigo más",
+  "title_es": "¡Tito habla con alguien invisible! 🍓",
+  "title_en": "Tito Is Talking to Someone Invisible! 🍓",
+  "description_es": "¿Tu peque tiene un amigo imaginario? Tito también, y se llama Pipo. Un cuento divertido sobre jugar con la imaginación y respetar los juegos de los demás.",
+  "description_en": "Does your little one have an imaginary friend? So does Tito, and his name is Pipo. A funny story about imagination and respecting how others play.",
+  "scenes": [
+    {
+      "narration_es": "—¿Quieres una fresa, Pipo? —preguntó Tito. ¡Pero ahí no había nadie!",
+      "narration_en": "\"Would you like a strawberry, Pipo?\" asked Tito. But nobody was there!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¿Con quién hablas? —dijo Kiki. Miró arriba, abajo… ¡y nada!",
+      "narration_en": "\"Who are you talking to?\" said Kiki. She looked up, she looked down... nothing!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Con Pipo, mi amigo invisible. ¡Cuidado, Kiki, casi lo pisas!",
+      "narration_en": "\"With Pipo, my invisible friend. Careful, Kiki, you almost stepped on him!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki lo pensó un momentito. —Perdón, Pipo. ¿Quieres jugar conmigo?",
+      "narration_en": "Kiki thought for a moment. \"Sorry, Pipo. Do you want to play with me?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Jugaron a las escondidas toda la mañana. ¡Y Pipo ganó todas las veces!",
+      "narration_en": "They played hide-and-seek all morning. And Pipo won every single time!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "¡Ñam! Tito fue por la fresa y ya no estaba. Oye… ¿quién se la comió?",
+      "narration_en": "Yum! Tito went to get the strawberry, and it was gone. Hey... who ate it?",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    }
+  ]
+}

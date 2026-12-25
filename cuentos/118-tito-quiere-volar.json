@@ -1,0 +1,178 @@
+{
+  "slug": "tito-quiere-volar",
+  "theme": "querer ser como otro",
+  "setting": "la colina",
+  "moral_es": "lo que tú tienes, alguien más lo admira",
+  "title_es": "¡Tito quiere volar como Kiki! 🐌",
+  "title_en": "Tito Wants to Fly Like Kiki! 🐌",
+  "description_es": "¿Tu peque quiere hacer lo mismo que los demás? Tito sueña con volar y Kiki sueña con otra cosa. Un cuento con risas para querernos como somos.",
+  "description_en": "Does your little one want to be just like someone else? Tito dreams of flying, and Kiki dreams of something else. A giggly story about liking who we are.",
+  "scenes": [
+    {
+      "narration_es": "¡Uno, dos, tres… boing! ¿Qué hace un caracol saltando en la colina?",
+      "narration_en": "One, two, three... boing! Why is a snail jumping on the hill?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Quiero volar como Kiki! —dijo Tito. Saltó otra vez… ¡y plop, al pasto!",
+      "narration_en": "\"I want to fly like Kiki!\" said Tito. He jumped again... and plop, onto the grass!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¿Como yo? —dijo Kiki—. ¡Pero si yo quiero ser como tú!",
+      "narration_en": "\"Like me?\" said Kiki. \"But I want to be like you!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Tú llevas tu casita a todas partes. ¡Nunca se te olvida nada!",
+      "narration_en": "\"You take your little house everywhere. You never forget anything!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito miró su casita, redonda y brillante. ¡Qué bonita era!",
+      "narration_en": "Tito looked at his little house, so round and shiny. It was beautiful!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Y Kiki, muy seria, intentó caminar lento, lento… ¡Uy! ¡Duró dos pasitos!",
+      "narration_en": "And Kiki, very serious, tried to walk slowly, slowly... Oops! She lasted two steps!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    }
+  ]
+}

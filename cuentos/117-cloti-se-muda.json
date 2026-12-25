@@ -1,0 +1,210 @@
+{
+  "slug": "cloti-se-muda",
+  "theme": "cuando un amigo se muda",
+  "setting": "el estanque al atardecer",
+  "moral_es": "un amigo que se muda sigue siendo tu amigo",
+  "title_es": "La ranita se muda, Lumi 🐸💛",
+  "title_en": "The Little Frog Is Moving Away, Lumi 🐸💛",
+  "description_es": "¿Un amiguito de tu peque se cambió de casa o de escuela? Lumi se despide de la ranita Cloti y encuentra cómo seguir cerca. Un cuento tierno sobre la amistad.",
+  "description_en": "Did a friend of your little one move away? Lumi says goodbye to Clotty the frog and finds a way to stay close. A tender story about friendship.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué la ranita Cloti lleva su piedrita favorita? ¡Croac! ¡Se muda!",
+      "narration_en": "Why is Clotty the frog taking her favorite pebble? Ribbit! She's moving away!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.88,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Se iba al otro estanque, detrás de la colina. Lumi apagó su lucecita.",
+      "narration_en": "She was going to the other pond, behind the hill. Lumi's little light went dim.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.32,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¿Y si ya no somos amigas? —preguntó Lumi, muy bajito.",
+      "narration_en": "\"What if we're not friends anymore?\" asked Lumi, very softly.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—La amistad no se queda en el charco —dijo Enty—. ¡Se va contigo!",
+      "narration_en": "\"Friendship doesn't stay in the pond,\" said Enty. \"It goes with you!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Se dieron un abrazo largo, largo. ¡Buen viaje, Cloti! ¡Croac, croac!",
+      "narration_en": "They shared a long, long hug. Have a good trip, Clotty! Ribbit, ribbit!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Esa noche, Lumi brilló tres veces. Y desde lejos se oyó: ¡croac, croac, croac!",
+      "narration_en": "That night, Lumi blinked three times. And from far away came: ribbit, ribbit, ribbit!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    }
+  ]
+}

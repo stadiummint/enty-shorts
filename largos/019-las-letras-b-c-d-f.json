@@ -1,0 +1,1629 @@
+{
+ "slug": "las-letras-b-c-d-f",
+ "tema": "las letras B, C, D y F con palabras",
+ "title_es": "Las letras B, C, D y F con Enty 🏠 | Balón, casa, día y flor | Aprende a leer | Video para niños",
+ "miniatura": "¡B, C, D y F!",
+ "description_es": "Aprende las letras B, C, D y F con Enty: cómo suenan, cómo se dibujan y palabras fáciles como balón, casa, día y flor. Con sílabas (ba, be, bi, bo, bu), un cuento de detectives, movimiento y adivinanzas. Ideal para niños de 3 a 6 años.",
+ "tags": [
+  "letra B para niños",
+  "letra C para niños",
+  "letra D para niños",
+  "letra F para niños",
+  "sílabas ba be bi bo bu",
+  "aprender a leer",
+  "aprender con Enty"
+ ],
+ "hashtags": [
+  "#LetrasParaNiños",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "colina",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a conocer cuatro letras nuevas: la be, la ce, la de y la efe.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "B, C, D y F",
+    "items": [
+     "pelota:azul",
+     "casa",
+     "sol",
+     "flor:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Con ellas decimos balón, casa, día y flor. ¡Y al final, seremos detectives de letras!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Detectives!",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Prepara tus labios, tu lengua y tus dientes. Los vamos a usar todos. ¿Listos? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Listos?",
+    "items": [
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Esta es la be. Junta tus labios y suéltalos suavecito: ¡b, b, b!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "sub": "¡B, b, b!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "La letra B",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "La be es un palito con dos pancitas: una arriba y otra abajo. ¡Dibújala en el aire!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "sub": "Dos pancitas"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "B de balón. ¡B, b, balón! Patéalo muy lejos: ¡pum! ¿Hasta dónde llegó?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "item": "pelota:azul",
+    "sub": "Balón"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "boing",
+   "pausa": 2
+  },
+  {
+   "texto": "B de burbuja. ¡B, b, burbuja! Redonda, ligerita y… ¡pop! Se reventó.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "item": "circulo:celeste",
+    "sub": "Burbuja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "B de bosque, donde viven los árboles y cantan los pájaros. ¡Bosque!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "item": "arbol",
+    "sub": "Bosque"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Y dónde está la be en tu cuerpo? ¡En tu boca y en tus brazos! Toca tu boca. Ahora sube los brazos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Boca y brazos!",
+    "items": [
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Con la be también damos besos. Manda uno muy grande a quien esté contigo: ¡mua!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Un beso!",
+    "items": [
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Juntamos la be con las vocales. Repite conmigo: ba, be, bi, bo, bu.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "ba be bi bo bu",
+    "items": [
+     "pelota:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Bu! ¿Te asusté? ¡Bu, bu, bu! Otra vez: ba, be, bi, bo… ¡bu!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Bu!",
+    "items": [
+     "globo:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Vamos a hacer burbujas. Sopla suavecito y cuéntalas: una, dos, tres…",
+   "visual": {
+    "tipo": "contar",
+    "item": "circulo:celeste",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Cuatro, cinco, ¡seis! ¡Seis burbujas con be! Ahora reviéntalas con tu dedito: ¡pop, pop, pop!",
+   "visual": {
+    "tipo": "contar",
+    "item": "circulo:celeste",
+    "n": 6
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "Balón, burbuja y bosque. ¡Los tres con be! Dilos conmigo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota:azul",
+     "circulo:celeste",
+     "arbol"
+    ],
+    "texto": "Con B",
+    "etiquetas": [
+     "Balón",
+     "Burbuja",
+     "Bosque"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Esta es la ce. Suena allá atrás, en tu garganta, como un relojito: ¡c, c, c!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "sub": "¡C, c, c!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "La letra C",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "Su forma es un círculo que se quedó abierto. Haz una ce con tu mano, como si agarraras un vaso.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "sub": "Un círculo abierto"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "C de casa. ¡C, c, casa! Con su puerta, su techo y toda tu familia adentro.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "item": "casa",
+    "sub": "Casa"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "C de conejo. ¡C, c, conejo! Mueve tu naricita y salta: ¡boing, boing!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "item": "conejo",
+    "sub": "Conejo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "boing",
+   "pausa": 2.5
+  },
+  {
+   "texto": "C de carro. ¡C, c, carro! Agarra el volante y maneja: ¡rrrum! ¡Alto! Luz roja.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "item": "carro:rojo",
+    "sub": "Carro"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "zum",
+   "pausa": 2.5
+  },
+  {
+   "texto": "C de corazón. Pon tu mano en el pecho. ¿Lo sientes? Tum, tum, tum. ¡Corazón!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "item": "corazon:rojo",
+    "sub": "Corazón"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 3
+  },
+  {
+   "texto": "Con la A, la O y la U suena así. Repite conmigo: ca, co, cu.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "ca co cu",
+    "items": [
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Como un pajarito de reloj! Cu-cú, cu-cú. Otra vez: ca, co, ¡cu-cú!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Cu-cú!",
+    "items": [
+     "estrella:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Pero la ce guarda un secreto. Con la E y con la I cambia de voz y suena suavecita: ce, ci.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "ce ci",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "Por eso decimos cielo y cinco, muy suavecito. Dilo conmigo: cielo… cinco.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Cielo",
+    "color": "rojo",
+    "item": "nube"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Vamos a contar corazones hasta cinco. Uno, dos, tres, cuatro, ¡cinco! Cinco con ce.",
+   "visual": {
+    "tipo": "contar",
+    "item": "corazon:rojo",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Casa, conejo, carro y corazón. ¡Los cuatro con ce! Señálalos y dilos conmigo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "conejo",
+     "carro:rojo",
+     "corazon:rojo"
+    ],
+    "texto": "Con C",
+    "etiquetas": [
+     "Casa",
+     "Conejo",
+     "Carro",
+     "Corazón"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¿Recuerdas las dos? La be junta los labios: ¡b, b! La ce hace como relojito: ¡c, c!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡B, b! ¡C, c!",
+    "items": [
+     "pelota:azul",
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Esta es la de. Pon la punta de tu lengua detrás de tus dientes: ¡d, d, d!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "sub": "¡D, d, d!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "La letra D",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "Su forma es un palito con una panza muy, muy grande. ¡Comió demasiado! Dibújala en el aire.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "sub": "¡Una panzota!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "D de día. ¡D, d, día! Sale el sol y todos despertamos. ¡Buenos días!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "item": "sol",
+    "sub": "Día"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "D de dulce. ¡D, d, dulce! Como un pastel de cumpleaños. ¡Mmm! Sopla la velita: fuuu.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "item": "pastel",
+    "sub": "Dulce"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "D de dos. Levanta dos deditos. ¡Dos! Dos ojos, dos manos, dos pies.",
+   "visual": {
+    "tipo": "contar",
+    "item": "estrella:verde",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¡Y dedo también empieza con de! ¿Cuántos dedos tienes en las manos? ¡Diez! Diez también lleva de.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Diez dedos!",
+    "items": [
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Vamos a contarlos. Muévelos conmigo: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez!",
+   "visual": {
+    "tipo": "contar",
+    "item": "estrella:verde",
+    "n": 10
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Juntamos la de con las vocales. Repite conmigo: da, de, di, do, du.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "da de di do du",
+    "items": [
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Parece una canción de cuna! Da, de, di, do, du… Mécete despacito y cántala otra vez.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Da, de, di…",
+    "items": [
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Día, dulce y dos. ¡Los tres con de! Dilos conmigo: ¡día, dulce, dos!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "pastel",
+     "estrella:verde"
+    ],
+    "texto": "Con D",
+    "etiquetas": [
+     "Día",
+     "Dulce",
+     "Dos"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Y esta es la efe. Muerde suavecito tu labio de abajo y sopla: ¡fff!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "sub": "¡Fff!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "La letra F",
+   "sonido": "whoosh",
+   "pausa": 2.5
+  },
+  {
+   "texto": "Su forma es un palito con dos bracitos que saludan hacia el mismo lado. ¡Hola, efe!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "sub": "Dos bracitos"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "F de flor. Fff… ¡flor! Acércate, huélela… ¡Mmm, qué rico huele!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "item": "flor:morado",
+    "sub": "Flor"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "F de fresa. Fff… ¡fresa! Roja, con puntitos y un gorrito verde.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "item": "fresa",
+    "sub": "Fresa"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "F de farol. Fff… ¡farol! Nos da luz cuando llega la noche.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "item": "farol",
+    "sub": "Farol"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Y F de fiesta! Con globos, con música y con todos tus amigos. ¡Fff… fiesta!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Fiesta!",
+    "items": [
+     "globo:rojo",
+     "globo:amarillo",
+     "globo:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "campanita",
+   "pausa": 2
+  },
+  {
+   "texto": "Juntamos la efe con las vocales. Repite conmigo: fa, fe, fi, fo, fu.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "fa fe fi fo fu",
+    "items": [
+     "flor:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Ahora como el viento: fa, fe, fi, fo… ¡fuuuu! ¡Se volaron las hojas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Fuuuu!",
+    "items": [
+     "hoja:verde",
+     "hoja:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh",
+   "pausa": 3
+  },
+  {
+   "texto": "Flor, fresa y farol. ¡Los tres con efe! Dilos conmigo: ¡flor, fresa, farol!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor:morado",
+     "fresa",
+     "farol"
+    ],
+    "texto": "Con F",
+    "etiquetas": [
+     "Flor",
+     "Fresa",
+     "Farol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¿Y si nos tomamos una foto? ¡Foto también empieza con efe! Sonríe, no te muevas… ¡clic! ¡Qué bonita foto!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Foto!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "Y ahora, un cuento de detectives. Se llama: La fresa que desapareció. Una mañana, Enty fue por su fresa… ¡y no estaba!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "sorpresa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "capitulo": "Cuento: la fresa que desapareció",
+   "sonido": "tambor",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Seré detective! —dijo Enty—. Voy a seguir las pistas, letra por letra. ¿Me ayudas?",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Primera pista: ¡burbujas en el aire! Burbuja, con be. ¡Achís! Era Nubi, que otra vez estornudaba burbujas.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.74,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "circulo:celeste",
+      "x": 0.48,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "pop",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—Yo no tengo tu fresa —dijo Nubi—. Pero vi pasar a alguien con una casita en la espalda.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.72,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "nubi"
+   },
+   "sonido": "gota",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Segunda pista: ¡una casita! Casa, con ce. ¿Quién lleva su casa en la espalda? ¡Un caracol! ¡También con ce!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "casa",
+      "x": 0.7
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Enty buscó a Tito detrás de las plantas. Tercera pista: Tito estaba… ¡dormido! Dormido, con de. ¡Zzz!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.24,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.74,
+      "expresion": "dormido",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Y a su lado había una fresa, con efe. —¡Caso resuelto! —dijo Enty—. ¡Tito, tú tienes mi fresa!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "sorpresa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.76,
+      "expresion": "bostezo",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "fresa",
+      "x": 0.48
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "tambor",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Tito despertó y se rió: —¡La estaba cuidando! Era una sorpresa para tu… ¡fiesta! Fiesta, también con efe.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.74,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "tito"
+   },
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Y salieron todos con globos! Enty partió la fresa en pedacitos, y alcanzó para cada detective. Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.4,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.64,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.86,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "globo:rojo",
+      "x": 0.26,
+      "lugar": "aire"
+     },
+     {
+      "item": "globo:amarillo",
+      "x": 0.5,
+      "lugar": "aire"
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "campanita",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Recuerdas las pistas? Burbuja con be, casa con ce, dormido con de, y fresa con efe.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "circulo:celeste",
+     "casa",
+     "luna",
+     "fresa"
+    ],
+    "texto": "Las pistas",
+    "etiquetas": [
+     "B",
+     "C",
+     "D",
+     "F"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora formamos palabras. Yo digo los pedacitos y tú los juntas. ¡Escucha bien!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Hacemos palabras!",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Formamos palabras",
+   "sonido": "brillo"
+  },
+  {
+   "texto": "Ca… sa. Ca… sa. ¿Qué palabra es?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "ca + sa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Casa! ¡Muy bien! Ce, A, ese, A. ¡Casa!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Casa",
+    "color": "rojo",
+    "item": "casa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Bo… ca. Bo… ca. ¿Qué palabra es? Pista: la abres para comer.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "bo + ca"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Boca! Abre tu boca grandota: ¡aaa! Tiene la be y la ce. ¡Dos letras de hoy!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Boca!",
+    "items": [
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1
+  },
+  {
+   "texto": "De… do. De… do. ¿Qué palabra es? Pista: tienes diez.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "de + do"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Dedo! Mueve tus deditos. ¡Dedo lleva la de dos veces!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Dedo!",
+    "items": [
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "pop",
+   "pausa": 1
+  },
+  {
+   "texto": "Y la última. Fo… ca. Fo… ca. ¿Qué palabra es? Pista: nada en el mar y aplaude.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "fo + ca"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Foca! Aplaude como foca: ¡clap, clap, clap! ¡Ya estás leyendo con los oídos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Foca!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "¡Hora de moverse! Ponte de pie. Cada letra tiene su juego.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "estrella:rojo",
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos!",
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Con la be, bota como balón. ¡Boing, boing, boing!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "item": "pelota:azul",
+    "sub": "¡Bota!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 3
+  },
+  {
+   "texto": "Con la ce, corre en tu lugar como conejo. ¡Corre, corre, corre!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "item": "conejo",
+    "sub": "¡Corre!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Con la de, da dos vueltas despacito. Una… y dos. ¡Cuidado, no te marees!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "item": "estrella:verde",
+    "sub": "¡Da vueltas!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "Con la efe, crece como una flor. Agáchate chiquito… y sube, sube, sube. ¡Fff!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "item": "flor:morado",
+    "sub": "¡Crece!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Respira hondo, como si olieras la flor… y sopla con la efe: fff… ¡Qué bien!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Fff…",
+    "items": [
+     "flor:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Vamos a repasar. Be de balón, ce de casa, de de día y efe de flor.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota:azul",
+     "casa",
+     "sol",
+     "flor:morado"
+    ],
+    "texto": "¡Cuatro letras!",
+    "etiquetas": [
+     "B",
+     "C",
+     "D",
+     "F"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Repaso",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora con la A. Repite conmigo: ba, ca, da, fa. ¡Ba, ca, da, fa! ¡Parece un baile!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "ba ca da fa",
+    "items": [
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Y con la O: bo, co, do, fo. ¡Bo, co, do, fo! ¡Lo haces increíble!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "bo co do fo",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hora de las adivinanzas! Prepara tu dedito de detective.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivina!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "¿Cuál empieza con ce? ¡C, c! ¿La flor, el conejo o el sol?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "flor:morado",
+     "conejo",
+     "sol"
+    ],
+    "respuesta": "conejo"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El conejo! C de conejo. ¡Boing, boing!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "C",
+    "color": "rojo",
+    "item": "conejo",
+    "sub": "Conejo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "¿Cuál empieza con efe? Fff… ¿La fresa, la casa o el pato?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "fresa",
+     "casa",
+     "pato"
+    ],
+    "respuesta": "fresa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La fresa! F de fresa. ¡Y esta vez no desapareció!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "F",
+    "color": "morado",
+    "item": "fresa",
+    "sub": "Fresa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "¿Cuál empieza con be? ¡B, b! ¿La luna, el gato o el balón?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "luna",
+     "gato",
+     "pelota:azul"
+    ],
+    "respuesta": "pelota:azul"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El balón! B de balón. ¡Pum, gol!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "B",
+    "color": "azul",
+    "item": "pelota:azul",
+    "sub": "Balón"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "tambor"
+  },
+  {
+   "texto": "Última. Empieza con de, sale con el sol y termina con la noche. ¿Qué es?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "sub": "¿Qué es?"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El día! D de día. ¡Eres un gran detective de letras!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "D",
+    "color": "verde",
+    "item": "sol",
+    "sub": "Día"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 1
+  },
+  {
+   "texto": "Hoy sé detective en tu casa. Busca algo con be, con ce, con de y con efe. ¿Una cama? ¿Una bota? ¿Un foco?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A buscar!",
+    "items": [
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¡Qué bien jugamos hoy! Mis amigos y yo te mandamos un beso con be y un abrazo con todo el corazón.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "capitulo": "¡Adiós!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Si hay un adulto contigo, puede suscribirse para que aprendamos juntos muchas letras más. ¡Adiós, amiguitos! ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "pausa": 1.5
+  }
+ ]
+}

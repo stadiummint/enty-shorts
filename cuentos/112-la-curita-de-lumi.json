@@ -1,0 +1,226 @@
+{
+  "slug": "la-curita-de-lumi",
+  "theme": "dejarse poner una curita",
+  "setting": "el bosque",
+  "moral_es": "una curación da menos miedo con un amigo al lado",
+  "title_es": "¡Ay! Lumi se pegó en la cabeza 🩹",
+  "title_en": "Ouch! Lumi Bumped Her Head 🩹",
+  "description_es": "¿Tu peque se asusta cuando toca curar un golpecito? Lumi tampoco quería, hasta que Enty le enseñó a soplar. Un cuento sobre ser valiente con compañía.",
+  "description_en": "Does your little one get scared when a bump needs care? Lumi did too, until Enty showed her how to blow it better. A story about being brave together.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum! ¡Ay, ay, ay! Lumi no vio la rama y se pegó.",
+      "narration_en": "Bonk! Ow, ow, ow! Lumi didn't see the branch and bumped her head.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—Te pongo una hojita fresca —dijo Enty. —¡No! ¿Y si duele?",
+      "narration_en": "\"I'll put a cool leaf on it,\" said Enty. \"No! What if it hurts?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Soplamos juntos y cuentas hasta tres. Yo no me voy de aquí.",
+      "narration_en": "\"We'll blow together, and you count to three. I'm staying right here.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Fuuu, uno. Fuuu, dos. Fuuu… ¡tres! ¡Y la hojita ya estaba puesta!",
+      "narration_en": "Whoo, one. Whoo, two. Whoo... three! And the little leaf was already on!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¿Ya? ¡Si ni la sentí! —dijo Lumi, y su pancita brilló.",
+      "narration_en": "\"Already? I didn't even feel it!\" said Lumi, and her tummy glowed.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Al ratito, Kiki llegó volando: —¡Qué sombrero tan bonito! ¡Yo quiero uno!",
+      "narration_en": "A little later, Kiki came flying: \"What a pretty hat! I want one too!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "slug": "adivina-sin-mirar",
+  "theme": "descubrir con los sentidos",
+  "setting": "la cueva",
+  "moral_es": "también se descubre con la nariz, las manos y los oídos",
+  "title_es": "¡Enty adivina sin mirar! 👃",
+  "title_en": "Enty Guesses Without Looking! 👃",
+  "description_es": "¿Jugamos a los cinco sentidos? Enty cierra los ojos y descubre cosas con la nariz, las manos y los oídos. Un cuento para jugar a adivinar en familia.",
+  "description_en": "Shall we play with our senses? Enty closes his eyes and discovers things with his nose, hands and ears. A story to play a guessing game as a family.",
+  "scenes": [
+    {
+      "narration_es": "Cierra los ojitos… ¡Snif, snif! ¿Qué huele tan dulce en la cueva?",
+      "narration_en": "Close your eyes... Sniff, sniff! What smells so sweet in the cave?",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Una fresa! —adivinó Enty. —¡Sí! Pero la siguiente es muy difícil —dijo Kiki.",
+      "narration_en": "\"A strawberry!\" guessed Enty. \"Yes! But the next one is very hard,\" said Kiki.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty tocó despacito. Es dura, es lisa, está fría… ¡Una piedra!",
+      "narration_en": "Enty touched it slowly. It's hard, it's smooth, it's cold... A rock!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Ahora, los oídos. Plic… plic… plic… —¡Es Nubi! ¡Está goteando!",
+      "narration_en": "Now, the ears. Drip... drip... drip... \"It's Nubi! She's dripping!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Última! —dijo Kiki. Algo suave, calientito, que aprieta por todos lados…",
+      "narration_en": "\"Last one!\" said Kiki. Something soft and warm that squeezes from every side...",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty se rió sin mirar: —¡Esa es fácil! ¡Es un abrazo!",
+      "narration_en": "Enty laughed without looking: \"That one's easy! It's a hug!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.52,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    }
+  ]
+}

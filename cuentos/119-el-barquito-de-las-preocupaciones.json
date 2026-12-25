@@ -1,0 +1,208 @@
+{
+  "slug": "el-barquito-de-las-preocupaciones",
+  "theme": "soltar las preocupaciones",
+  "setting": "el estanque de noche",
+  "moral_es": "contar lo que te preocupa ayuda a dormir en paz",
+  "title_es": "Nubi tiene muchas preocupaciones 🌙",
+  "title_en": "Nubi Has Too Many Worries 🌙",
+  "description_es": "¿A tu peque le dan vueltas las cosas antes de dormir? Nubi pone sus preocupaciones en una hojita y las deja ir por el agua. Un cuento tranquilo para dormir en paz.",
+  "description_en": "Does your little one have a busy mind at bedtime? Nubi puts her worries on a little leaf and lets them float away. A calm story for a peaceful night.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… Gota, gota. ¿Quién da vueltas y vueltas en la noche?",
+      "narration_en": "Shhh... Drip, drop. Who keeps turning around and around in the night?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¿Y si mañana llueve? ¿Y si pierdo mi flor? —Nubi no podía dormir.",
+      "narration_en": "\"What if it rains tomorrow? What if I lose my flower?\" Nubi couldn't sleep.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Cuéntaselas a esta hojita —dijo Tito—. Una por una, sin prisa.",
+      "narration_en": "\"Tell them to this little leaf,\" said Tito. \"One by one, no rush.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi susurró, susurró y susurró. Luego dejó la hojita en el agua.",
+      "narration_en": "Nubi whispered, whispered and whispered. Then she set the leaf on the water.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "agua",
+          "color": "verde"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "La hojita se fue despacito, despacito… Adiós, preocupaciones. Hasta mañana.",
+      "narration_en": "The leaf drifted away, slowly, slowly... Goodbye, worries. See you tomorrow.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.55,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "agua",
+          "color": "verde"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Y Nubi, ligerita como una pluma, cerró los ojitos. Shhh… Gota… gota…",
+      "narration_en": "And Nubi, light as a feather, closed her eyes. Shhh... Drip... drop...",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

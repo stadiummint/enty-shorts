@@ -1,0 +1,1688 @@
+{
+ "slug": "palabras-con-las-vocales",
+ "tema": "palabras con las vocales A E I O U",
+ "title_es": "Palabras con las vocales A E I O U con Enty 🍇 | Casa, pez, libro, sol y luna | Video para niños",
+ "miniatura": "¡Palabras con vocales!",
+ "description_es": "Busca con Enty las vocales A, E, I, O y U escondidas en palabras fáciles como casa, pez, libro, sol y luna. Con el juego de la vocal perdida, un cuento, movimiento y adivinanzas. Ideal para niños de 3 a 6 años que empiezan a leer.",
+ "tags": [
+  "palabras con vocales",
+  "vocales a e i o u",
+  "vocales para niños",
+  "palabras con a",
+  "palabras con e",
+  "aprender a leer",
+  "aprender con Enty"
+ ],
+ "hashtags": [
+  "#VocalesParaNiños",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "girasoles",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Hola, amiguitos! Soy Enty. Hoy vamos a buscar vocales escondidas dentro de las palabras. ¡Son muy traviesas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A E I O U!",
+    "items": [
+     "abeja",
+     "estrella:amarillo",
+     "oso",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Las vocales son cinco: A, E, I, O, U. Dilas conmigo: ¡A, E, I, O, U!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "A E I O U"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¿Y sabes un secreto? ¡Todas las palabras tienen vocales! Casa, sol, mamá… y también tu nombre. ¿Las buscamos?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A buscar!",
+    "items": [
+     "casa",
+     "sol",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Empezamos con la A. Abre la boca muy grande: ¡aaa!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "sub": "¡Aaa!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Palabras con A",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "A de abeja. ¡Bzzz! La abeja busca flores para hacer su miel. Dilo conmigo: ¡abeja!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "Abeja"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "zum",
+   "pausa": 1.5
+  },
+  {
+   "texto": "A de árbol. Alto, verde y lleno de sombra. Estira tus brazos como ramas: ¡árbol!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "arbol",
+    "sub": "Árbol"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 2
+  },
+  {
+   "texto": "Pero la A también se esconde. Escucha: caaa-saaa. ¡Casa! ¿Oíste? ¡Tiene dos!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Casa",
+    "color": "rojo",
+    "item": "casa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ahora la rana. Raaa-naaa. ¡Otra vez dos! Levanta dos deditos: una, dos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rana",
+    "color": "rojo",
+    "item": "rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2
+  },
+  {
+   "texto": "Y esta palabra tiene muchas: maaan-zaaa-naaa. ¡Tres veces la A! ¡Qué glotona es la manzana!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Manzana",
+    "color": "rojo",
+    "item": "manzana"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Contemos las A de manzana con aplausos. ¡Man! ¡Za! ¡Na! Tres aplausos. ¡Otra vez tú!",
+   "visual": {
+    "tipo": "contar",
+    "item": "manzana",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "La A también vive en tu cara y en tus manos. Tócate la cara… ¡cara! Ahora mueve las manos… ¡manos! ¡Ahí está la A!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Cara y manos!",
+    "items": [
+     "estrella:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Casa, rana y manzana. En todas suena la A. Dilas conmigo, con la boca bien abierta.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "rana",
+     "manzana"
+    ],
+    "texto": "Suena la A",
+    "etiquetas": [
+     "Casa",
+     "Rana",
+     "Manzana"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Vamos con la E. Sonríe un poquito y di: ¡eee!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "sub": "¡Eee!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Palabras con E",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "E de estrella. Brilla, brilla en la noche. Abre y cierra tus manitas: ¡estrella!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "Estrella"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "¡Y E de Enty! ¡Ese soy yo! Mi nombre empieza igual que estrella.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:azul",
+    "sub": "Enty"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 1
+  },
+  {
+   "texto": "Ahora, a buscar la E escondida. Peee-raaa. ¡Pera! Primero suena la E y luego la A.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pera",
+    "color": "azul",
+    "item": "pera"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Freee-saaa. ¡Fresa! También tiene la E y la A, igual que pera. ¡Son primas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Fresa",
+    "color": "azul",
+    "item": "fresa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y este animalito nada y nada: peeez. ¡Pez! Es una palabra chiquita, con una sola vocal: la E.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pez",
+    "color": "azul",
+    "item": "pez:azul"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Haz boquita de pez y muévete como si nadaras. ¡Glu, glu, glu! ¡Peeez!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Glu, glu!",
+    "items": [
+     "pez:azul",
+     "pez:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¿Y qué tomas en la mañana? ¡Leeee-cheeee! ¡Leche tiene dos E! Haz como que tomas un traguito: glu, glu… ¡ah!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Leche!",
+    "items": [
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Pera, fresa y pez. ¿Oyes la E en las tres? Dilas conmigo: ¡pera, fresa, pez!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pera",
+     "fresa",
+     "pez:azul"
+    ],
+    "texto": "Suena la E",
+    "etiquetas": [
+     "Pera",
+     "Fresa",
+     "Pez"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Sigue la I. Estira tu sonrisa hasta las orejas: ¡iii!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "¡Iii!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Palabras con I",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "I de isla: un pedacito de tierra con agua por todos lados. ¡Iiis-la!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "sub": "Isla"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La I es flaquita y le encanta esconderse. Mira: liii-bro. ¡Libro! ¡Ahí estaba!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Libro",
+    "color": "verde",
+    "item": "libro"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Láaa-piiiz. ¡Lápiz! Primero suena la A y después la I. ¡Casi casi se nos escapa!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Lápiz",
+    "color": "verde",
+    "item": "lapiz:verde"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Y cómo dices cuando algo te gusta mucho? ¡Sííí! Es una palabra chiquita, con una I muy contenta.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Sííí!",
+    "items": [
+     "estrella:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Y el pollito hace… ¡pío, pío, pío! Po-lliii-to. ¡La I está en medio de su nombre!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pollito",
+    "color": "verde",
+    "item": "pollito"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Pía conmigo como pollito, con la I bien fuerte: ¡pííío, pííío, pííío!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pollito",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Libro, lápiz y pollito. La I se escondió en los tres, ¡pero la encontramos!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "libro",
+     "lapiz:verde",
+     "pollito"
+    ],
+    "texto": "Suena la I",
+    "etiquetas": [
+     "Libro",
+     "Lápiz",
+     "Pollito"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Vamos con la O. Pon tu boca redondita: ¡ooo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "sub": "¡Ooo!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Palabras con O",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "O de oso. Grande, peludito y muy abrazador. ¡Oso! Empieza con O… ¡y termina con O!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Oso",
+    "color": "naranja",
+    "item": "oso"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Date un abrazo de oso muy fuerte. ¡Ooooh, qué rico abrazo!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Abrazo!",
+    "items": [
+     "oso",
+     "corazon:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Glooo-booo. ¡Globo! También tiene dos. Sopla uno imaginario: fuuu… ¡y mira cómo sube!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Globo",
+    "color": "naranja",
+    "item": "globo:naranja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 2
+  },
+  {
+   "texto": "Sooool. ¡Sol! Una palabra cortita y calientita, con una sola vocal: la O.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Sol",
+    "color": "naranja",
+    "item": "sol"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Flooor. ¡Flor! También es cortita. Huélela conmigo: mmm… ¡flor!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Flor",
+    "color": "naranja",
+    "item": "flor:naranja"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "Tus ojos también tienen O, ¡dos veces! O, jos. Ábrelos muy grandes, como dos pelotitas. ¡Ooojos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Ojos!",
+    "items": [
+     "circulo:naranja",
+     "circulo:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Globo, sol y flor. Boca redondita y dilas conmigo: ¡globo, sol, flor!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:naranja",
+     "sol",
+     "flor:naranja"
+    ],
+    "texto": "Suena la O",
+    "etiquetas": [
+     "Globo",
+     "Sol",
+     "Flor"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Y la última: la U. Boquita de beso: ¡uuu!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "sub": "¡Uuu!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "capitulo": "Palabras con U",
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "U de uva. Redondita, morada y dulce. ¡Uuu-va! ¿Te gustan las uvas?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "uva",
+    "sub": "Uva"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Luuu-naaa. ¡Luna! La U y la A, igualito que uva. ¡La luna y la uva también son primas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Luna",
+    "color": "morado",
+    "item": "luna"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Nuuu-beee. ¡Nube! La U y la E. Blanca, esponjosa, y se va flotando.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Nube",
+    "color": "morado",
+    "item": "nube"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Uva, luna y nube. Boquita de beso y dilas conmigo: ¡uva, luna, nube!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva",
+     "luna",
+     "nube"
+    ],
+    "texto": "Suena la U",
+    "etiquetas": [
+     "Uva",
+     "Luna",
+     "Nube"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Ya encontramos las cinco! A de casa, E de pez, I de libro, O de sol y U de luna.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "pez:azul",
+     "libro",
+     "sol",
+     "luna"
+    ],
+    "texto": "¡Las cinco!",
+    "etiquetas": [
+     "A",
+     "E",
+     "I",
+     "O",
+     "U"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y ahora, un cuento. Se llama: La cueva que solo decía vocales. Un día, Enty encontró una cueva muy curiosa.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "sorpresa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "capitulo": "Cuento: la cueva de las vocales",
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Hola! —gritó Enty. Y la cueva contestó: —¡Ooo… aaa! ¡Solo decía las vocales!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.3,
+      "expresion": "sorpresa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "sonido": "tambor",
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Enty llamó a sus amigos. —¡Digan su nombre! —¡Kiki! —gritó Kiki. Y la cueva dijo: —¡Iii… iii!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "kiki"
+   },
+   "sonido": "zum",
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Llegó Tito, despacito. —¡Tito! Y la cueva dijo: —¡Iii… ooo! —¡Qué bien suena mi nombre! —rió Tito.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.74,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "tito"
+   },
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Después voló Nubi. —¡Nubi! Y la cueva dijo: —¡Uuu… iii!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "nubi"
+   },
+   "sonido": "gota",
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Lumi esperaba en un rincón. —Mi nombre es muy chiquito —dijo bajito—. Seguro que a la cueva no le gusta.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "triste",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "lumi"
+   },
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Inténtalo! —la animó Enty. Lumi respiró hondo y dijo: —¡Lumi! Y la cueva contestó: —¡Uuu… iii!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "lumi"
+   },
+   "sonido": "brillo",
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Lumi, suena igual que Nubi! —gritó Kiki—. ¡Sus nombres tienen las mismas vocales!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.2,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.5,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.8,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "kiki"
+   },
+   "sonido": "campanita",
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Lumi y Nubi se abrazaron. ¡Eran casi gemelas de nombre! Y todos se fueron cantando: uuu, iii, uuu, iii. Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.15,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.45,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.62,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.86,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "sonido": "campanita",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "cueva",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Ahora tú. Imagina que estás en la cueva. Di tu nombre muy despacito y escucha tus vocales.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Tu nombre!",
+    "items": [
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "¿Cuáles encontraste? ¿Una A? ¿Una O? ¡Qué nombre tan bonito tienes!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Qué bonito!",
+    "items": [
+     "estrella:rosa",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 1
+  },
+  {
+   "texto": "Vamos a jugar a la vocal perdida. A cada palabra se le escapó una vocal. ¿Me ayudas a encontrarla?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "La vocal perdida",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "La vocal perdida",
+   "sonido": "campanita",
+   "pausa": 1
+  },
+  {
+   "texto": "Esta amiga vive en el cielo de noche. L… na. ¿Qué vocal le falta?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "L_na",
+    "color": "morado",
+    "item": "luna"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La U! Luuu-na. ¡Luna! ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Luna",
+    "color": "morado",
+    "item": "luna"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Este amigo dice miau. G… to. ¿Qué vocal le falta? Escucha: gaaa-to.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "G_to",
+    "color": "rojo",
+    "item": "gato"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La A! Gaaa-to. ¡Gato! ¡Miau, qué listo eres!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Gato",
+    "color": "rojo",
+    "item": "gato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Esta es redonda y rebota. P… lota. ¿Qué vocal le falta?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "P_lota",
+    "color": "azul",
+    "item": "pelota:azul"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La E! Peee-lota. ¡Pelota! ¡Boing, boing!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pelota",
+    "color": "azul",
+    "item": "pelota:azul"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing"
+  },
+  {
+   "texto": "Este calienta todo el día. S… l. ¿Qué vocal le falta?",
+   "visual": {
+    "tipo": "grande",
+    "texto": "S_l",
+    "color": "naranja",
+    "item": "sol"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La O! Sooool. ¡Sol! ¡Encontraste todas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Sol",
+    "color": "naranja",
+    "item": "sol"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "Mira qué magia: si cambio una sola vocal, cambia la palabra. Pato… ¡peto! Mesa… ¡misa! Oso… ¡uso! ¡Qué risa!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Pato… ¡peto!",
+    "items": [
+     "pato"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y hay una palabra muy especial que tiene las cinco vocales juntas. ¿Quieres oírla? ¡Murciélago!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Murciélago!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Mur-cié-la-go. Ahí están la U, la I, la E, la A y la O. ¡Cinco! Dilo conmigo: ¡murciélago!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "U I E A O",
+    "items": [
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hora de moverse! Ponte de pie. Cada vocal tiene su movimiento.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "estrella:rojo",
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos!",
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Con la A, vuela como abeja. ¡Aaa! Aletea rápido, rápido, rápido.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "A",
+    "color": "rojo",
+    "item": "abeja",
+    "sub": "¡Vuela!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Con la E, brilla como estrella: brazos y piernas bien abiertos. ¡Eee!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "E",
+    "color": "azul",
+    "item": "estrella:amarillo",
+    "sub": "¡Brilla!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Con la I, da pasitos chiquitos de pollito. ¡Pío, pío, iii!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "I",
+    "color": "verde",
+    "item": "pollito",
+    "sub": "¡Pío, pío!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Con la O, camina pesado como oso. ¡Ooo! Un paso, otro paso.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "O",
+    "color": "naranja",
+    "item": "oso",
+    "sub": "¡Pum, pum!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 3
+  },
+  {
+   "texto": "Con la U, sube los brazos y mécelos como la luna. ¡Uuu! Despacito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "U",
+    "color": "morado",
+    "item": "luna",
+    "sub": "¡Mécete!"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "bailar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Respira hondo por la nariz… y suelta el aire con la A: aaah… ¡Qué rico descanso!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Aaah…",
+    "items": [
+     "hoja:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "Vamos a repasar. La A abre la boca: casa, rana, manzana.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "casa",
+     "rana",
+     "manzana"
+    ],
+    "texto": "A",
+    "etiquetas": [
+     "Casa",
+     "Rana",
+     "Manzana"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Repaso",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La E sonríe un poquito: pera, fresa, pez.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pera",
+     "fresa",
+     "pez:azul"
+    ],
+    "texto": "E",
+    "etiquetas": [
+     "Pera",
+     "Fresa",
+     "Pez"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "La I estira la sonrisa: libro, lápiz, pollito.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "libro",
+     "lapiz:verde",
+     "pollito"
+    ],
+    "texto": "I",
+    "etiquetas": [
+     "Libro",
+     "Lápiz",
+     "Pollito"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "La O pone boca redonda: globo, sol, flor.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "globo:naranja",
+     "sol",
+     "flor:naranja"
+    ],
+    "texto": "O",
+    "etiquetas": [
+     "Globo",
+     "Sol",
+     "Flor"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y la U da un besito: uva, luna, nube. ¡Mua!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "uva",
+     "luna",
+     "nube"
+    ],
+    "texto": "U",
+    "etiquetas": [
+     "Uva",
+     "Luna",
+     "Nube"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Todas juntas y muy fuerte: ¡A, E, I, O, U! Ahora bajito, como un secreto: a, e, i, o, u.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "A E I O U",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hora de las adivinanzas! Yo digo las vocales y tú encuentras el dibujo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivina!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Busca una palabra que suene ooo, ooo. ¿La casa, el oso o la luna?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "casa",
+     "oso",
+     "luna"
+    ],
+    "respuesta": "oso"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El oso! O, so. ¡Dos veces la O! ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Oso",
+    "color": "naranja",
+    "item": "oso"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Busca una que suene uuu, eee. ¿La nube, el gato o la fresa?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "nube",
+     "gato",
+     "fresa"
+    ],
+    "respuesta": "nube"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡La nube! Nu, be. ¡Qué oídos tan buenos tienes!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Nube",
+    "color": "morado",
+    "item": "nube"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   }
+  },
+  {
+   "texto": "Busca una que suene aaa, ooo, y que diga cuac. ¿El pato, el pez o la abeja?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pez:azul",
+     "abeja",
+     "pato"
+    ],
+    "respuesta": "pato"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El pato! Pa, to. ¡Cuac, cuac! ¡Lo lograste!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pato",
+    "color": "rojo",
+    "item": "pato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop"
+  },
+  {
+   "texto": "La más difícil: suena iii, ooo, y adentro viven los cuentos. ¿El carro, el libro o el árbol?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "carro:rojo",
+     "libro",
+     "arbol"
+    ],
+    "respuesta": "libro"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡El libro! Li, bro. ¡Encontraste todas las vocales! Date un aplauso enorme.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Libro",
+    "color": "verde",
+    "item": "libro"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Hoy, a la hora de comer, busca vocales en tu plato. ¿Qué suena en sopa? ¿Y en pan? ¿Y en leche?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A buscar!",
+    "items": [
+     "pera",
+     "zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¡Qué divertido fue buscar vocales contigo! Mis amigos y yo te mandamos un abrazo de oso. ¡Ooo, qué abrazo!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "capitulo": "¡Adiós!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Si hay un adulto contigo, puede suscribirse para que sigamos jugando con las letras. ¡Adiós, amiguitos! ¡Hasta pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "pausa": 1.5
+  }
+ ]
+}

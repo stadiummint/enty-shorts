@@ -1,0 +1,203 @@
+{
+  "slug": "enty-no-quiere-banarse",
+  "theme": "la hora del baño",
+  "setting": "el jardín al atardecer",
+  "moral_es": "bañarse puede ser la parte más divertida del día",
+  "title_es": "¡Enty no quiere bañarse! 🛁",
+  "title_en": "Enty Does Not Want a Bath! 🛁",
+  "description_es": "¿En tu casa la hora del baño es una batalla? Enty dice que no, que no y que no, hasta que Nubi convierte el baño en juego. Un cuento con burbujas para cuidar nuestro cuerpo.",
+  "description_en": "Is bath time a battle at your house? Enty says no, no and no, until Nubi turns the bath into a game. A bubbly story about taking care of our bodies.",
+  "scenes": [
+    {
+      "narration_es": "¡Puf! ¿Qué huele a calcetín viejo? ¡Es Enty, que jugó todo el día!",
+      "narration_en": "Phew! What smells like an old sock? It's Enty, who played all day long!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡A bañarse! —dijo Tito. —¡No, no y no! —Enty se cruzó de hojitas.",
+      "narration_en": "\"Bath time!\" said Tito. \"No, no and no!\" Enty crossed his little leaves.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Entonces llegó Nubi: —¿Y si yo soy tu regadera? ¡Plic, plic, plic!",
+      "narration_en": "Then Nubi floated in: \"What if I'm your shower? Drip, drip, drip!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "¡Cosquillas en la hojita! ¡Cosquillas en la panza! ¡Y burbujas por todas partes!",
+      "narration_en": "Tickles on his leaf! Tickles on his tummy! And bubbles everywhere!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "burbujas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Ya estás limpiecito —dijo Tito—. Hueles a flor. ¡Ya puedes salir!",
+      "narration_en": "\"You're all clean,\" said Tito. \"You smell like a flower. You can come out now!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¿Y qué dijo Enty? —¡No, no y no! ¡Cinco burbujas más!",
+      "narration_en": "And what did Enty say? \"No, no and no! Five more bubbles!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer",
+        "clima": "burbujas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.52,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "enty"
+    }
+  ]
+}

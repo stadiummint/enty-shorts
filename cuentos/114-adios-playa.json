@@ -1,0 +1,202 @@
+{
+  "slug": "adios-playa",
+  "theme": "despedirse de un lugar divertido",
+  "setting": "la playa al atardecer",
+  "moral_es": "es más fácil irse cuando dices adiós",
+  "title_es": "¡Kiki no se quiere ir de la playa! 🏖️",
+  "title_en": "Kiki Won't Leave the Beach! 🏖️",
+  "description_es": "¿Tu peque llora cuando hay que irse del parque o de la playa? Kiki pidió cinco minutos más, y otros cinco. Un cuento con un truquito para despedirse sin lágrimas.",
+  "description_en": "Does your little one cry when it is time to leave the park or the beach? Kiki asked for five more minutes, and five more. A story with a little trick for saying goodbye.",
+  "scenes": [
+    {
+      "narration_es": "—¡Cinco minutos más! ¡Y otros cinco! ¡Y otros cien! —gritaba Kiki.",
+      "narration_en": "\"Five more minutes! And five more! And a hundred more!\" shouted Kiki.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Pero el sol ya bajaba. Era hora de volver a casa.",
+      "narration_en": "But the sun was going down. It was time to go home.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—No quiero que se acabe —dijo Kiki, con la voz chiquita.",
+      "narration_en": "\"I don't want it to be over,\" said Kiki, in a tiny voice.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Vamos a decirle adiós a todo —propuso Enty—. ¡Adiós, olas! ¡Adiós, arena!",
+      "narration_en": "\"Let's say goodbye to everything,\" said Enty. \"Goodbye, waves! Goodbye, sand!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Adiós, conchita! ¡Adiós, sol! —Y con cada adiós, Kiki sonreía más.",
+      "narration_en": "\"Goodbye, little shell! Goodbye, sun!\" And with every goodbye, Kiki smiled more.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Y una ola le contestó bajito: ¡shhh… hasta mañaaana!",
+      "narration_en": "And a little wave whispered back: shhh... see you tomorrooow!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    }
+  ]
+}
