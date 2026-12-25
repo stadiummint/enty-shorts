@@ -12,6 +12,12 @@ subirlo y seguía con el siguiente guion, que fallaba igual; nada avisaba. Ahora
   2. Durante la pausa (3 h) ningún flujo de ese canal produce ni sube, y el chequeo de salud no los relanza.
   3. El chequeo de salud lo dice en su reporte y avisa a SM solo si un video ya no va a salir a su hora.
 
+Facebook tiene su propio freno, aparte del de YouTube: si una página publica muy seguido responde código 368
+(«Limitamos la frecuencia con la que puedes publicar…») y no dice cuánto dura. El 24 dic 2026, al volver la llave de
+Meta, salieron 14 videos por página casi juntos y desde las 7:01 PM rechazó todo. Seguir intentando puede alargarlo
+(https://developers.facebook.com/docs/graph-api/overview/rate-limiting/), así que al primer rechazo la copia a
+Facebook de ese canal espera 6 h, 12 h si vuelve a frenar y 24 h de ahí en adelante; Instagram y YouTube siguen igual.
+
   python -m salud.limites                    # muestra las pausas vigentes
   python -m salud.limites --en-pausa sports  # termina en 0 si el canal está en pausa (para usarlo en un flujo)
 """
@@ -24,8 +30,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVO = ROOT / "data" / "limites.json"     # {"sports": {"subidas_en": "2026-12-19T11:24:00Z"}}
+ARCHIVO = ROOT / "data" / "limites.json"     # {"sports": {"subidas_en": "2026-12-19T11:24:00Z", "facebook_en": …, "facebook_veces": 1}}
 PAUSA_SUBIDAS_H = 3
+PAUSAS_FACEBOOK_H = (6, 12, 24)              # tras el primer rechazo, el segundo seguido y los demás
+FILA_FACEBOOK_H = 36                         # tras el último rechazo, lo que se juntó sigue saliendo poco a poco
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 CANALES = ("stories", "sports")
 
@@ -96,6 +104,57 @@ def texto_pausa(canal: str, fresco: bool = False) -> str:
             f"{fin.astimezone(ZoneInfo('America/Mexico_City')):%H:%M} (Ciudad de México).")
 
 
+def es_freno_facebook(exc: BaseException | str) -> bool:
+    txt = str(exc)
+    return '"code": 368' in txt or "Limitamos la frecuencia" in txt
+
+
+def freno_facebook(canal: str) -> int:
+    """Cuántas veces seguidas ha frenado Facebook a este canal (0 = la última subida entró)."""
+    return _leer_local().get(canal, {}).get("facebook_veces", 0)
+
+
+def facebook_en_fila(canal: str) -> bool:
+    """Facebook frena o frenó hace poco: que falten videos ahí es la fila saliendo, no una falla nueva."""
+    marca = _leer_local().get(canal, {}).get("facebook_en", "")
+    return bool(freno_facebook(canal)) or marca > (datetime.now(timezone.utc) - timedelta(hours=FILA_FACEBOOK_H)).strftime(ISO)
+
+
+def _anotar_facebook(canal: str, **datos) -> None:
+    d = _leer_local()
+    d.setdefault(canal, {}).update(datos)
+    ARCHIVO.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def anotar_freno_facebook(canal: str) -> None:
+    _anotar_facebook(canal, facebook_en=datetime.now(timezone.utc).strftime(ISO),
+                     facebook_veces=freno_facebook(canal) + 1)
+    print(f"::warning::{texto_pausa_facebook(canal)}", flush=True)
+
+
+def facebook_acepto(canal: str) -> None:
+    if freno_facebook(canal):
+        _anotar_facebook(canal, facebook_veces=0)
+
+
+def hasta_facebook(canal: str) -> datetime | None:
+    """Hasta cuándo no se intenta publicar en Facebook, o None si no hay pausa vigente."""
+    veces, marca = freno_facebook(canal), _leer_local().get(canal, {}).get("facebook_en")
+    if not veces or not marca:
+        return None
+    horas = PAUSAS_FACEBOOK_H[min(veces, len(PAUSAS_FACEBOOK_H)) - 1]
+    fin = datetime.strptime(marca, ISO).replace(tzinfo=timezone.utc) + timedelta(hours=horas)
+    return fin if fin > datetime.now(timezone.utc) else None
+
+
+def texto_pausa_facebook(canal: str) -> str:
+    from zoneinfo import ZoneInfo
+
+    fin = hasta_facebook(canal)
+    return "" if not fin else (f"Facebook frenó las copias del canal de {canal} por publicar muy seguido; no se intenta "
+                               f"hasta las {fin.astimezone(ZoneInfo('America/Mexico_City')):%H:%M} (Ciudad de México).")
+
+
 @contextmanager
 def vigilar(canal: str):
     """Envuelve una subida: si YouTube la rechaza por el límite diario, lo anota (y deja pasar el error)."""
@@ -117,7 +176,7 @@ def main() -> None:
             print(t)
         sys.exit(0 if t else 1)
     for canal in CANALES:
-        print(f"{canal}: {texto_pausa(canal, fresco=True) or 'sin pausa'}")
+        print(f"{canal}: {texto_pausa(canal, fresco=True) or 'sin pausa'} {texto_pausa_facebook(canal)}".rstrip())
 
 
 if __name__ == "__main__":

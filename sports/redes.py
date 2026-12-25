@@ -13,6 +13,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 from enty import redes as R
+from salud import limites
 
 from . import config
 
@@ -67,38 +68,44 @@ def _marcar(rec: dict, e: dict, now: str, slug: str | None) -> None:
         rec["atrasado_en"] = now
 
 
-def shorts(slug: str | None, now: str) -> int:
+def shorts(slug: str | None, now: str, fb: R.TurnoFacebook) -> int:
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
     nets = [("Facebook", "facebook_id")] + ([("Instagram", "instagram_id")] if IG_ID else [])
     st = _estado()
-    todo = _repartir([e for e in hist if _due(e, now, slug) and any(not st.get(e["slug"], {}).get(k) for _, k in nets)],
-                     now, slug)
+    turnos = {"facebook_id": fb, "instagram_id": (ig := R.TurnoInstagram())}
+
+    def faltan(e: dict) -> list[tuple[str, str]]:
+        return [(net, k) for net, k in nets
+                if not st.get(e["slug"], {}).get(k) and turnos[k].quedan]
+
+    todo = _repartir([e for e in hist if _due(e, now, slug) and faltan(e)], now, slug)
     print(f"{len(todo)} Short(s) por publicar en {' e '.join(n for n, _ in nets)}.")
     failed = 0
     for e in todo:
+        if not faltan(e):
+            continue
         try:
             video = R.download_video(e["slug"], config.OUT / "redes")
         except Exception as exc:  # noqa: BLE001
             print(f"  ✗ {e['slug']}: no encontré el .mp4 ({exc})")
             failed += 1
             continue
+        pend = faltan(e)
         rec = st.setdefault(e["slug"], {})
-        for net, key in nets:
-            if rec.get(key):
-                continue
+        for net, key in pend:
             try:
-                rec[key] = R.facebook_reel(video, caption(e)) if key == "facebook_id" else \
-                    R.instagram_reel(video, caption(e), e.get("segundos"))
+                rec[key] = fb.subir(R.facebook_reel, video, caption(e)) if key == "facebook_id" else \
+                    ig.subir(video, caption(e), e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({rec[key]})")
                 _marcar(rec, e, now, slug)
             except Exception as exc:  # noqa: BLE001 — seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
-                failed += 1
+                failed += not limites.es_freno_facebook(exc)
             _guardar(st)
     return failed
 
 
-def largos(slug: str | None, now: str) -> int:
+def largos(slug: str | None, now: str, fb: R.TurnoFacebook) -> int:
     hist = json.loads(HIST_LARGOS.read_text(encoding="utf-8")) if HIST_LARGOS.exists() else []
     st = _estado()
     todo = _repartir([e for e in hist if _due(e, now, slug) and not st.get(e["slug"], {}).get("facebook_id")],
@@ -106,9 +113,11 @@ def largos(slug: str | None, now: str) -> int:
     print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
     failed = 0
     for e in todo:
+        if not fb.quedan:
+            break
         try:
             video = R.download_video(e["slug"], config.OUT / "redes")
-            fid = R.facebook_video(video, e["title_es"], caption(e).replace(" #Reels", ""))
+            fid = fb.subir(R.facebook_video, video, e["title_es"], caption(e).replace(" #Reels", ""))
             st = _estado()  # releer: shorts/largos comparten la marca del último atrasado
             st.setdefault(e["slug"], {})["facebook_id"] = fid
             _marcar(st[e["slug"]], e, now, slug)
@@ -116,7 +125,7 @@ def largos(slug: str | None, now: str) -> int:
             print(f"  ✓ Facebook (largo): {e['title_es']} ({fid})")
         except Exception as exc:  # noqa: BLE001
             print(f"  ✗ Facebook (largo): {e['title_es']}: {exc}")
-            failed += 1
+            failed += not limites.es_freno_facebook(exc)
     return failed
 
 
@@ -142,7 +151,8 @@ def main() -> None:
             print(R.AVISO_BLOQUEO.format(canal="Enty Sports", motivo=motivo))
             return
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    failed = largos(a.slug, now) + shorts(a.slug, now)
+    fb = R.TurnoFacebook("sports", forzado=bool(a.slug))
+    failed = shorts(a.slug, now, fb) + largos(a.slug, now, fb)   # primero los Shorts del día
     if failed:
         sys.exit(1)
 

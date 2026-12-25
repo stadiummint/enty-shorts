@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lo último al arrancar: si esperó turno, la corrida anterior ya anotó lo que subió
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -58,4 +60,4 @@ jobs:
       - name: Guardar historial
         if: always()
         run: |
-          python -m salud.guardar "Historial: publicados en Facebook e Instagram" data/historial.json data/historial_largos.json
+          python -m salud.guardar "Historial: publicados en Facebook e Instagram" data/historial.json data/historial_largos.json data/limites.json

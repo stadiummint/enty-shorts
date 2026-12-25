@@ -16,7 +16,8 @@ Revisa:
 
 Una alarma conocida se avisa una sola vez: si la llave de Meta no puede publicar, hay un aviso por canal (no uno
 por cada video que espera) y no se relanza la copia a redes. Si YouTube alcanzó su límite diario de subidas
-(salud/limites.py), no se relanza la producción hasta que pase la pausa.
+(salud/limites.py), no se relanza la producción hasta que pase la pausa. Si Facebook frena por publicar muy seguido,
+tampoco se relanza por él durante su pausa; solo se avisa si frena 3 veces seguidas.
 
 Si algo necesita a SM, abre (o actualiza) un issue "Enty necesita tu ayuda" asignado al dueño del repositorio:
 GitHub le manda un correo y un aviso en la app. Cuando todo vuelve a estar bien, el issue se cierra solo.
@@ -514,28 +515,45 @@ def revisar_redes(rep: Reporte, solo_ver: bool, meta_ok: dict[str, bool] | None 
         pend = [e for e in entradas if reciente <= (e.get("publicar_en") or "") <= ya and falta(e)]
         return pend, [e for e in pend if e["publicar_en"] <= tarde]
 
+    def freno(canal, nombre, sin_fb):
+        """Facebook frenó por publicar muy seguido: los videos esperan en fila, no es algo que SM tenga que arreglar."""
+        veces, n = limites.freno_facebook(canal), len(sin_fb)
+        if not (n and limites.facebook_en_fila(canal)):
+            return
+        rep.info.append(f"{nombre}: Facebook frenó las copias por publicar muy seguido; {n} video(s) de las últimas 30 h "
+                        "esperan y salen solos, de 2 en 2. " + limites.texto_pausa_facebook(canal))
+        if veces >= 3:
+            rep.alertas.append(f"{nombre}: Facebook lleva {veces} intentos seguidos sin dejar publicar en la página. Mira "
+                               "en Meta Business Suite si la página tiene una restricción.")
+
     # Stories: los ids de Facebook e Instagram se guardan en el mismo historial
     hay_meta = bool(os.getenv("META_PAGE_TOKEN"))
     if hay_meta:
         cortos = leer_json("data/historial.json", [])
         largos = leer_json("data/historial_largos.json", [])
-        p1, t1 = huecos(cortos, lambda e: not (e.get("facebook_id") and e.get("instagram_id")))
-        p2, t2 = huecos(largos, lambda e: not e.get("facebook_id"))
+        frenado = limites.facebook_en_fila("stories")
+        pausa = limites.hasta_facebook("stories")    # en pausa no se relanza por Facebook, solo por Instagram
+        p1, t1 = huecos(cortos, lambda e: not e.get("instagram_id") or not (e.get("facebook_id") or pausa))
+        p2, t2 = huecos(largos, lambda e: not (e.get("facebook_id") or pausa))
+        sin_fb = huecos(cortos + largos, lambda e: not e.get("facebook_id"))[0]
         if (p1 or p2) and meta_ok.get("stories") is False:
             rep.info.append(f"Enty Stories: {len(p1) + len(p2)} video(s) de las últimas 30 h esperan la llave nueva de "
                             "Meta para copiarse a Facebook/Instagram. Salen solos al guardarla.")
-            p1 = p2 = t1 = t2 = []
+            p1 = p2 = t1 = t2 = sin_fb = []
             hay_meta = False
+        freno("stories", "Enty Stories", sin_fb)
         if p1 or p2:
             lanzar("redes.yml", rep, f"Enty Stories: {len(p1) + len(p2)} video(s) ya salieron en YouTube y faltan en "
                                      "Facebook/Instagram", solo_ver)
         for e in t1 + t2:
             redes = [n for n, k in (("Facebook", "facebook_id"), ("Instagram", "instagram_id"))
-                     if not e.get(k) and (k == "facebook_id" or e in t1)]
+                     if not e.get(k) and (not frenado if k == "facebook_id" else e in t1)]
+            if not redes:
+                continue
             rep.alertas.append(f"Enty Stories: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de "
                                f"3 h sin poder subirse a {' ni '.join(redes)}. Mira el último «Stories · Copiar a "
                                "Facebook e Instagram» en Actions.")
-        if hay_meta and not (p1 or p2):
+        if hay_meta and not (p1 or p2 or sin_fb):
             rep.ok.append("Enty Stories: todo lo que ya salió está en Facebook e Instagram.")
 
     # Sports: los ids se guardan aparte en data/sports/redes.json
@@ -544,22 +562,26 @@ def revisar_redes(rep: Reporte, solo_ver: bool, meta_ok: dict[str, bool] | None 
         con_ig = bool(os.getenv("SPORTS_META_IG_USER_ID"))
         cortos = leer_json("data/sports/historial.json", [])
         largos = leer_json("data/sports/historial_largos.json", [])
-        p1, t1 = huecos(cortos, lambda e: not st.get(e["slug"], {}).get("facebook_id")
-                        or (con_ig and not st.get(e["slug"], {}).get("instagram_id")))
-        p2, t2 = huecos(largos, lambda e: not st.get(e["slug"], {}).get("facebook_id"))
+        frenado = limites.facebook_en_fila("sports")
+        pausa = limites.hasta_facebook("sports")
+        sin_ig = lambda e: con_ig and not st.get(e["slug"], {}).get("instagram_id")  # noqa: E731
+        p1, t1 = huecos(cortos, lambda e: sin_ig(e) or not (st.get(e["slug"], {}).get("facebook_id") or pausa))
+        p2, t2 = huecos(largos, lambda e: not (st.get(e["slug"], {}).get("facebook_id") or pausa))
+        sin_fb = huecos(cortos + largos, lambda e: not st.get(e["slug"], {}).get("facebook_id"))[0]
         espera_llave = bool(p1 or p2) and meta_ok.get("sports") is False
         if espera_llave:
             rep.info.append(f"Enty Sports: {len(p1) + len(p2)} video(s) de las últimas 30 h esperan la llave nueva de "
                             "Meta para copiarse a Facebook/Instagram. Salen solos al guardarla.")
-            p1 = p2 = t1 = t2 = []
+            p1 = p2 = t1 = t2 = sin_fb = []
+        freno("sports", "Enty Sports", sin_fb)
         if p1 or p2:
             lanzar("sports-redes.yml", rep, f"Enty Sports: {len(p1) + len(p2)} video(s) ya salieron en YouTube y "
                                             "faltan en Facebook/Instagram", solo_ver)
-        for e in t1 + t2:
+        for e in [x for x in t1 if not frenado or sin_ig(x)] + ([] if frenado else t2):
             rep.alertas.append(f"Enty Sports: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de "
                                "3 h sin poder subirse a Facebook/Instagram. Mira el último «Sports · Copiar a "
                                "Facebook e Instagram» en Actions.")
-        if not (p1 or p2) and not espera_llave:
+        if not (p1 or p2 or sin_fb) and not espera_llave:
             rep.ok.append("Enty Sports: todo lo que ya salió está en Facebook.")
 
 
