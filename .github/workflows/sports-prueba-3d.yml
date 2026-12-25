@@ -52,9 +52,32 @@ jobs:
           path: out-sports/prep/
           retention-days: 2
 
+  # Los personajes profesionales se bajan una sola vez y las 20 máquinas reciben esa copia (24 dic: cada una los pedía por
+  # su cuenta, varias descargas fallaron y esos pedazos salieron con el muñeco viejo).
+  actores:
+    if: inputs.actor != '' && inputs.estilo != 'ilustrado'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/enty-actores
+          key: enty-actores-rain-snow-v3
+      - run: python3 -m sports.actores
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actores-prueba
+          path: ~/.cache/enty-actores/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+
   tresd:
-    needs: preparar
-    if: inputs.estilo != 'ilustrado'
+    needs: [preparar, actores]
+    # sin los personajes no se renderiza: el video de prueba no se arma con el muñeco viejo
+    if: always() && inputs.estilo != 'ilustrado' && needs.preparar.result == 'success' && (needs.actores.result == 'success' || inputs.actor == '')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -87,10 +110,10 @@ jobs:
       - if: inputs.actor != ''
         run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy requests cairocffi
       - if: inputs.actor != ''
-        uses: actions/cache@v4
+        uses: actions/download-artifact@v4
         with:
+          name: actores-prueba
           path: ~/.cache/enty-actores
-          key: enty-actores-rain-snow-v2
       - env:
           ENTY_BLENDER_PYTHON: ${{ inputs.actor != '' && steps.py313.outputs.python-path || steps.py311.outputs.python-path }}
           ENTY_BLENDER_PYTHON_PORTADA: ${{ steps.py313.outputs.python-path }}
@@ -108,7 +131,8 @@ jobs:
 
   montar:
     needs: [preparar, tresd]
-    if: always() && needs.preparar.result == 'success'
+    # si se perdió un pedazo 3D no se arma: se vuelven a correr solo las máquinas que fallaron
+    if: always() && needs.preparar.result == 'success' && (needs.tresd.result == 'success' || inputs.estilo == 'ilustrado')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

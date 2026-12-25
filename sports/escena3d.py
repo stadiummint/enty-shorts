@@ -1938,14 +1938,23 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
 
 def doblar_con_actores(deporte: str, frames: list) -> None:
     """En los deportes de ENTY_ACTOR_JUGADAS («futbol,basquet» o «todos»), cada muñeco lo actúa el personaje
-    profesional con la ropa de su equipo. Si el actor no está (Blender viejo, sin internet), se ven los muñecos."""
+    profesional con la ropa de su equipo. Si el actor no está (Blender viejo, sin internet), se ven los muñecos; en el
+    laboratorio el pedazo falla, para que un video no mezcle personajes nuevos y muñecos (24 dic)."""
     pedidos = os.getenv("ENTY_ACTOR_JUGADAS", "")
     if not pedidos or (pedidos != "todos" and deporte not in pedidos.split(",")):
         return
     from sports import actor3d
     import sports.personaje3d as P
     nombre = os.getenv("ENTY_ACTOR", "rain")
-    if not P.PERSONAJES or not actor3d.disponible(nombre):
+    if not P.PERSONAJES:
+        return
+    if os.getenv("ENTY_3D_LAB") == "1":     # el laboratorio enseña a los personajes nuevos: sin ellos, el pedazo falla
+        from sports import reparto_lab3d
+        quienes = {reparto_lab3d.REPARTO[p.persona]["actor"] if getattr(p, "persona", None) else nombre for p in P.PERSONAJES}
+        faltan = sorted(q for q in quienes if not actor3d.disponible(q))
+        if faltan:
+            raise SystemExit(f"ACTOR_FALTA: {', '.join(faltan)}; el laboratorio no sigue con el muñeco viejo")
+    elif not actor3d.disponible(nombre):
         return
     mio = P.prota(deporte)["equipo"]
     otros = 0
