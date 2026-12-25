@@ -4,6 +4,7 @@
 """
 import argparse
 import json
+import sys
 
 from . import config, graficos as G, lab3d
 from .guion import load
@@ -28,14 +29,18 @@ def main() -> None:
                           "deporte": deporte, "idx": idx, "horizontal": False, "dur": dur})
     mias = [u for k, u in enumerate(G.unidades_3d(lista)) if k % a.de == a.parte]
     print(f"Pedazos 3D para esta máquina: {len(mias)}", flush=True)
+    perdidos = 0
     for k, u in enumerate(mias, 1):
         ok = G.render_unidad(u)
+        perdidos += not ok
         print(f"   {k}/{len(mias)} {u['carpeta']} {u['desde']}-{u['hasta']} {'✓' if ok else '✗'}", flush=True)
     # el arte 3D de cada miniatura lo hacen las últimas máquinas (son las que reciben menos pedazos)
     for j, (slug, deporte) in enumerate(portadas):
         if (a.de - 1 - j) % a.de == a.parte:
             ok = G.render_arte_portada(deporte, False, G.ruta_arte_portada(config.OUT / "prep" / slug))
             print(f"   miniatura 3D de {slug} {'✓' if ok else '✗'}", flush=True)
+    if lab3d.ACTIVO and perdidos:      # en la prueba, un pedazo perdido no se tapa con 2D: el video no se arma
+        sys.exit(f"Faltan {perdidos} pedazos 3D de la prueba")
 
 
 if __name__ == "__main__":

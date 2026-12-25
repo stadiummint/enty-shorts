@@ -5,8 +5,10 @@
 import ast
 import os
 import re
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from sports import lab3d
 
@@ -158,6 +160,25 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("Rain", siempre.split('"')[0])
         for actor in {d["actor"] for d in _constantes("reparto_lab3d.py", "REPARTO")[0].values()}:
             self.assertIn(actor.capitalize(), lab.split('"')[0])
+
+    def test_los_personajes_se_bajan_una_vez_y_sin_ellos_no_hay_video(self):
+        """24 dic: 17 máquinas bajaron a Rain y Snow a la vez, varias fallaron y el portero cambiaba al muñeco viejo a media escena."""
+        txt = (FLUJOS / "sports-prueba-3d.yml").read_text(encoding="utf-8")
+        trabajos = dict(re.findall(r"^  (\w+):\n(.*?)(?=^  \w+:\n|\Z)", txt.split("\njobs:\n", 1)[1], re.S | re.M))
+        self.assertIn("python3 -m sports.actores", trabajos["actores"])
+        self.assertNotIn("actions/cache", trabajos["tresd"])
+        self.assertIn("name: actores-prueba", trabajos["tresd"])
+        self.assertIn("needs.actores.result == 'success'", trabajos["tresd"])
+        self.assertIn("needs.tresd.result == 'success'", trabajos["montar"])
+
+    def test_un_personaje_que_no_baja_es_un_error(self):
+        from sports import actores
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(actores, "CACHE", Path(d)), \
+                mock.patch.object(actores.subprocess, "run", side_effect=OSError("sin red")), mock.patch("builtins.print"):
+            with self.assertRaises(SystemExit) as e:
+                actores.main()
+            self.assertIn("ACTOR_FALTA", str(e.exception))
+            self.assertEqual(list(Path(d).iterdir()), [])
 
     def test_los_modelos_nuevos_cuentan_como_listos(self):
         """Cada objeto de modelos_lab3d está en OBJETOS y tiene sus dos tamaños: si falta uno, la escena sale sin él."""

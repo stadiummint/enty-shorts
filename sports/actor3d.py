@@ -1,63 +1,23 @@
 """Personajes profesionales de Blender Studio (piel continua, esqueleto CloudRig y cara con controles), en lugar
 de los muñecos de cápsulas. Hoy: Rain (© Blender Foundation, CC-BY 4.0, studio.blender.org).
 
-El archivo .blend se descarga una vez (`descargar()`) y se agrega a la escena con `Actor(...)`. Las poses se
+El archivo .blend se descarga una vez (`sports/actores.py`) y se agrega a la escena con `Actor(...)`. Las poses se
 dan apuntando huesos FK hacia puntos del mundo (`apuntar`), sin depender de los ejes propios del esqueleto, y la
 cara con `cara("sonrisa" | "asombro" | "feliz")`. Necesita Blender 5.2 (el archivo es de esa versión)."""
 from __future__ import annotations
 
 import math
 import re
-import os
-from pathlib import Path
 
 import bpy
 from mathutils import Euler, Matrix, Vector
 
+from sports.actores import ACTORES, descargar
+
 CREDITO = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"  # igual que config.CREDITO_3D
-# «playera», «pantalon»… son las terminaciones de los materiales que se tiñen; «malla» y «partes», cómo se llaman sus
-# mallas (`Actor.malla`).
-ACTORES = {
-    "rain": {"url": "https://studio.blender.org/download-source/files/ec/a3/eca33a5611bd4ac174e6e03c4e5f4c7d-4.blend",
-             "coleccion": "CH-rain", "rig": "RIG-rain", "alto": 1.65, "malla": "GEO-rain-",
-             "playera": ".top", "pantalon": ".jeans", "pelo": (".hair", ".eyebrows"), "piel": (".body", ".hands"),
-             "partes": {"pantalon": "jeans", "playera": "top", "tenis": "shoes"}},
-    # Snow solo actúa en el laboratorio 3D (sports/escena_lab3d.py): es el compañero o el rival
-    "snow": {"url": "https://studio.blender.org/download-source/files/ba/0f/ba0fe6d810333b1d73c1c359e4dc03cb-6.zip",
-             "zip": "Snow/snow_v4.2.blend", "coleccion": "CH-snow", "rig": "RIG-Snow", "alto": 1.86, "malla": "GEO-snow-",
-             "realce": 7.0, "playera": ".shirt", "pantalon": ".pants", "pelo": (".hair",), "piel": (".skin", ".skin_darker"),
-             "partes": {"pantalon": "pants", "playera": "shirt", "tenis": "shoes_base"}},
-}
 # nombre del hueso en el rig de Rain → cómo lo llaman los demás
 ALIAS = {"Upperarm": "UpperArm", "Hand": "Wrist", "Shin": "Knee", "Toe": "Toes", "Index": "Finger_Index", "Middle": "Finger_Middle",
          "Ring": "Finger_Ring", "Pinky": "Finger_Pinky", "Thumb": "Finger_Thumb"}
-CACHE = Path(os.getenv("ENTY_ACTORES", str(Path.home() / ".cache" / "enty-actores")))
-
-
-def descargar(nombre: str = "rain") -> Path | None:
-    """Ruta local del .blend del actor; lo baja si no está. None si no se puede (la escena usa el muñeco de siempre)."""
-    a = ACTORES[nombre]
-    destino = CACHE / nombre / a["zip"] if a.get("zip") else CACHE / f"{nombre}.blend"
-    if destino.exists() and destino.stat().st_size > 1_000_000:
-        return destino
-    try:
-        CACHE.mkdir(parents=True, exist_ok=True)
-        tmp = CACHE / f"{nombre}.tmp"
-        # con curl: el servidor de Blender Studio rechaza al cliente de Python (403)
-        import subprocess
-        subprocess.run(["curl", "-sSfL", "--retry", "3", "--max-time", "600", "-o", str(tmp), a["url"]], check=True)
-        if tmp.stat().st_size < 1_000_000:
-            raise RuntimeError("archivo incompleto")
-        if a.get("zip"):                 # el personaje viene con sus texturas
-            import zipfile
-            zipfile.ZipFile(tmp).extractall(CACHE / nombre)
-            tmp.unlink()
-        else:
-            tmp.rename(destino)
-        return destino
-    except Exception as exc:  # noqa: BLE001
-        print(f"   (no se pudo bajar el actor {nombre}: {str(exc)[:120]})", flush=True)
-        return None
 
 
 def disponible(nombre: str = "rain") -> bool:
