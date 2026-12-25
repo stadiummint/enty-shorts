@@ -47,3 +47,5 @@ MAX_CORRIDA = int(os.getenv("SPORTS_MAX_CORRIDA", "4"))
 ESTILO = os.getenv("SPORTS_ESTILO", "ilustrado")
 
 CREDITO_3D = "Personaje 3D: Rain © Blender Foundation | studio.blender.org (CC-BY 4.0)"
+if os.getenv("ENTY_3D_LAB") == "1":        # el laboratorio 3D reparte la escena entre dos actores (sports/reparto_lab3d.py)
+    CREDITO_3D = "Personajes 3D: Rain y Snow © Blender Foundation | studio.blender.org (CC-BY 4.0)"

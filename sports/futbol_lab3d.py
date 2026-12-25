@@ -1,0 +1,464 @@
+"""El fútbol del laboratorio 3D (ver sports/lab3d.py) con medidas y jugadas de verdad.
+
+SM (24 dic): «la portería es más chica que el personaje», «el balón en unas partes es blanco por completo sin los
+hexágonos». Aquí están el balón con sus 12 pentágonos y 20 hexágonos cosidos, la portería reglamentaria (2.44 m por
+7.32 m junto a personajes de 1.75 m) y el tiro contado en varias tomas: el cobro, el balón que entra y el festejo.
+Los segundos de cada toma están en lab3d.momentos: los leen Blender y los efectos de sonido.
+"""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+import sports.personaje3d as P
+from sports import lab3d
+from sports import sets_lab3d as S
+from sports import tiempos as T
+
+METRO = 2.4                                  # unidades del mundo por metro (un personaje de 1.75 m mide 4.2)
+ANCHO, ALTO, FONDO = 7.32 * METRO, 2.44 * METRO, 1.3 * METRO
+R_BALON = 0.3                                # el reglamentario mide 0.11 m de radio (0.26): un pelo más grande para que se lea
+E = None
+
+
+# ---------------------------------------------------------------- balón
+
+def _caras_balon():
+    """Direcciones de las 32 caras de un balón (icosaedro truncado) y qué tan lejos queda cada una del centro."""
+    import numpy as np
+    g = (1 + 5 ** 0.5) / 2
+    pent = [(0, a, b * g) for a in (-1, 1) for b in (-1, 1)]
+    pent = pent + [(b, c, a) for a, b, c in pent] + [(c, a, b) for a, b, c in pent]
+    hexa = [(a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    q = [(0, a / g, b * g) for a in (-1, 1) for b in (-1, 1)]
+    hexa += q + [(b, c, a) for a, b, c in q] + [(c, a, b) for a, b, c in q]
+    n = np.array(pent + hexa, "float32")
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    return n, np.array([2.32744] * 12 + [2.26728] * 20, "float32")
+
+
+def texturas_balon(carpeta: Path) -> tuple[Path, Path]:
+    """(color, relieve) del balón: pentágonos oscuros, hexágonos blancos y la costura entre todos. Antes solo se pintaban
+    los pentágonos y entre uno y otro quedaban zonas blancas lisas."""
+    import numpy as np
+    from PIL import Image
+    color, relieve = carpeta / "futbol_lab.png", carpeta / "futbol_lab_relieve.png"
+    W, H = 2048, 1024
+    lon = (np.arange(W, dtype="float32") + 0.5) / W * 2 * math.pi - math.pi
+    lat = math.pi / 2 - (np.arange(H, dtype="float32") + 0.5) / H * math.pi
+    n, d = _caras_balon()
+    a = np.zeros((H, W, 3), "uint8")
+    alto = np.zeros((H, W), "uint8")
+    for y0 in range(0, H, 128):
+        la = lat[y0:y0 + 128, None]
+        u = np.stack([np.cos(la) * np.cos(lon), np.cos(la) * np.sin(lon), np.broadcast_to(np.sin(la), (len(la), W))], -1)
+        s = (u @ n.T) / d
+        i = np.argpartition(-s, 1, axis=-1)[..., :2]
+        v = np.take_along_axis(s, i, -1)
+        cual = np.where(v[..., 0] >= v[..., 1], i[..., 0], i[..., 1])
+        otra = np.where(v[..., 0] >= v[..., 1], i[..., 1], i[..., 0])
+        lejos = np.abs(v[..., 0] - v[..., 1]) / np.linalg.norm(n[cual] / d[cual, None] - n[otra] / d[otra, None], axis=-1)
+        base = np.where((cual < 12)[..., None], np.array((16, 17, 22), "float32"), np.array((238, 238, 236), "float32"))
+        costura = np.clip((lejos - 0.016) / 0.014, 0, 1)[..., None]            # de cada lado, en radianes
+        a[y0:y0 + 128] = base * costura + np.array((62, 64, 72), "float32") * (1 - costura)
+        alto[y0:y0 + 128] = 255 * (1 - np.exp(-(lejos / 0.05) ** 2))           # los gajos se inflan, la costura se hunde
+    Image.fromarray(a).save(color)
+    Image.fromarray(alto).save(relieve)
+    return color, relieve
+
+
+def coser_balones() -> None:
+    """El relieve de las costuras en cada balón de fútbol de la escena (el color lo pone escena3d.balon)."""
+    ruta = E.TEX / "futbol_lab_relieve.png"
+    for m in bpy.data.materials:
+        if not m.name.startswith("m_futbol") or not m.node_tree or m.node_tree.nodes.get("costura") or not ruta.exists():
+            continue
+        nt = m.node_tree
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.name, tex.image = "costura", bpy.data.images.load(str(ruta), check_existing=True)
+        tex.image.colorspace_settings.name = "Non-Color"
+        b = nt.nodes.new("ShaderNodeBump")
+        b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 0.6, 0.02
+        nt.links.new(tex.outputs["Color"], b.inputs["Height"])
+        bsdf = nt.nodes["Principled BSDF"]
+        nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
+        bsdf.inputs["Roughness"].default_value = 0.38
+
+
+# ---------------------------------------------------------------- cancha y portería
+
+def pasto(campo_png) -> Path:
+    """El pasto a franjas sin la cancha pintada: las líneas de estas tomas (la esquina, la meta) se ponen donde tocan."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.new("RGB", (1000, 1600), (38, 118, 52))
+    d = ImageDraw.Draw(im)
+    for k in range(0, 1600, 160):
+        d.rectangle((0, k, 1000, k + 80), fill=(46, 132, 60))
+    ruido = Image.effect_noise((1000, 1600), 34).convert("L")
+    im = Image.composite(im, im.point(lambda v: int(v * 0.86)), ruido.filter(ImageFilter.GaussianBlur(0.8)))
+    destino = Path(campo_png).with_name("pasto_lab.png") if campo_png else E.TEX / "pasto_lab.png"
+    im.resize((2000, 3200), Image.BICUBIC).save(destino)
+    return destino
+
+
+def _linea(a, b, ancho: float = 0.26):
+    """Línea de cal en el pasto, de `a` a `b`."""
+    a, b = Vector((*a, 0)), Vector((*b, 0))
+    d = b - a
+    o = S.caja("linea", ((a.x + b.x) / 2, (a.y + b.y) / 2, 0.006), (d.length, ancho, 0.008), E.material("lab_cal", (0.88, 0.9, 0.88), 0.9), 0)
+    o.rotation_euler.z = math.atan2(d.y, d.x)
+    o["sin_choque"] = 1
+    return o
+
+
+def _arco(c, radio: float, a0: float, a1: float, ancho: float = 0.24):
+    m = bpy.data.meshes.new("arco")
+    n, vs = 24, []
+    for k in range(n + 1):
+        a = a0 + (a1 - a0) * k / n
+        vs += [(c[0] + math.cos(a) * r, c[1] + math.sin(a) * r, 0.0115) for r in (radio - ancho / 2, radio + ancho / 2)]
+    m.from_pydata(vs, [], [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n)])
+    m.materials.append(E.material("lab_cal", (0.88, 0.9, 0.88), 0.9))
+    o = bpy.data.objects.new("linea_arco", m)
+    bpy.context.collection.objects.link(o)
+    o["sin_choque"] = 1
+    return o
+
+
+def banderin(c, frames: int) -> list:
+    """El banderín de la esquina: asta blanca y tela que se mueve con el viento."""
+    alto = 1.6 * METRO
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=alto, location=(c[0], c[1], alto / 2), vertices=20)
+    asta = bpy.context.object
+    asta.name = "asta_esquina"
+    asta.data.materials.append(E.material("lab_asta_e", (0.92, 0.92, 0.9), 0.4))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=14, y_subdivisions=8, size=1, location=(c[0], c[1], alto - 0.34), rotation=(math.radians(90), 0, 0))
+    t = bpy.context.object
+    t.name = "tela_esquina"
+    for v in t.data.vertices:
+        v.co.x, v.co.y = (v.co.x + 0.5) * 0.95 + 0.04, v.co.y * 0.62
+    t.data.materials.append(E.material("lab_tela_e", (0.85, 0.04, 0.05), 0.7))
+    t["sin_choque"] = 1
+    from mathutils import noise
+    t.shape_key_add(name="Basis")
+    for f0 in range(3):
+        k = t.shape_key_add(name=f"viento{f0}")
+        for v in t.data.vertices:
+            u = v.co.x / 0.95
+            k.data[v.index].co = v.co + Vector((-0.05 * u, -0.1 * u * u + 0.05 * u * noise.noise((v.co.x * 2, v.co.y * 2, f0)), 0)) \
+                + Vector((0, 0, 0.13 * u * math.sin(u * 5.5 - f0 * 2.09)))
+    for f in range(1, frames + 1, 2):
+        for f0 in range(3):
+            k = t.data.shape_keys.key_blocks[f"viento{f0}"]
+            k.value = max(0.0, math.cos(2 * math.pi * f / 22 - f0 * 2.09)) * (0.8 + 0.2 * math.sin(f * 0.13))
+            k.keyframe_insert("value", frame=f)
+    for q in t.data.polygons:
+        q.use_smooth = True
+    return [asta, t]
+
+
+def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
+    """Portería reglamentaria. Regresa lo que pide escena3d.gol_en_red (la red de fondo y su gancho) y sus `piezas`.
+    Sin red (`porteria: "sin_red"`, la de antes de 1891) son solo los dos postes y el travesaño."""
+    blanco = E.material("lab_poste", (0.93, 0.93, 0.93), 0.28)
+    hilo = E.material("lab_red", (0.86, 0.88, 0.9), 0.9)
+    piezas, r = [], 0.06 * METRO
+    for sx in (-1, 1):
+        x = centro_x + sx * (ANCHO / 2 + r)
+        for nombre, a, b, rad in (("poste", (x, y, 0), (x, y, ALTO + 2 * r), r), ("tubo_red", (x, y + FONDO, 0), (x, y + FONDO, ALTO), 0.04),
+                                  ("tubo_red", (x, y, ALTO + r), (x, y + FONDO, ALTO), 0.04))[:3 if con_red else 1]:
+            piezas.append(S.tubo(nombre, a, b, rad, blanco))
+    piezas.append(S.tubo("travesano", (centro_x - ANCHO / 2 - 2 * r, y, ALTO + r), (centro_x + ANCHO / 2 + 2 * r, y, ALTO + r), r, blanco))
+    info = {"red": None, "y_linea": y, "pos": (centro_x, y, 0), "ancho": ANCHO, "alto": ALTO, "piezas": piezas}
+    if not con_red:
+        return info
+    cuadro = 0.15 * METRO
+
+    def malla(nombre, loc, rot, sx, sy):
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=max(2, round(sx / cuadro)), y_subdivisions=max(2, round(sy / cuadro)), size=1,
+                                        location=loc, rotation=rot)
+        o = bpy.context.object
+        o.name = nombre
+        o.scale = (sx, sy, 1)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        o.data.materials.append(hilo)
+        o["sin_choque"] = 1
+        piezas.append(o)
+        return o
+
+    de_pie = math.radians(90)
+    red = malla("red_fondo", (centro_x, y + FONDO, ALTO / 2), (de_pie, 0, 0), ANCHO, ALTO)
+    redes = [red, malla("red_techo", (centro_x, y + FONDO / 2, ALTO), (0, 0, 0), ANCHO, FONDO)]
+    redes += [malla(f"red_lado{k}", (centro_x + sx * ANCHO / 2, y + FONDO / 2, ALTO / 2), (0, de_pie, 0), ALTO, FONDO) for k, sx in ((0, -1), (1, 1))]
+    gancho = bpy.data.objects.new("red_gancho", None)
+    bpy.context.collection.objects.link(gancho)
+    gancho.location = red.location.copy()
+    h = red.modifiers.new("gancho", "HOOK")
+    h.object, h.falloff_type, h.falloff_radius = gancho, "SMOOTH", 2.6
+    h.vertex_indices_set(list(range(len(red.data.vertices))))
+    h.center = red.location.copy()
+    for o in redes:
+        w = o.modifiers.new("hilos", "WIREFRAME")
+        w.thickness, w.use_even_offset = 0.034, False
+    return {**info, "red": red, "gancho": gancho, "y_red": y + FONDO}
+
+
+def porteria_de_fondo(lado: int = 1, con_red: bool = True) -> None:
+    """La portería detrás de quien habla: se ve un poste con su esquina y la red (entera mide más que el cuadro)."""
+    y = 4.9
+    porteria(lado * (2.5 - ANCHO / 2), y, con_red)
+    _linea((-14, y), (14, y))
+
+
+# ---------------------------------------------------------------- tomas
+
+TOMAS: list = []            # [(cosas, primer cuadro, último)]: lo que solo se ve en su toma
+
+
+def solo_en(cosas, f0: int, f1: int) -> None:
+    """`cosas` (objetos o personajes) solo se ven del cuadro `f0` al `f1`. Se aplica al final, con los actores ya puestos."""
+    TOMAS.append((list(cosas), f0, f1))
+
+
+def aplicar_tomas(frames: int, con_actores: bool) -> None:
+    """Prende y apaga cada cosa en su toma, y en el cambio de toma no hay barrido (el corte es limpio)."""
+    ventanas: dict = {}
+    for cosas, f0, f1 in TOMAS:
+        for c in cosas:
+            if isinstance(c, P.Personaje):
+                act = getattr(c, "actor", None) if con_actores else None
+                objs = act.mallas if act else [o for o in c.raiz.children_recursive if o.type == "MESH"]
+            else:
+                objs = [c, *c.children_recursive]
+            for o in objs:
+                ventanas.setdefault(o.name, (o, []))[1].append((f0, f1))
+    for o, vs in ventanas.values():
+        if o.hide_render and not o.get("toma"):
+            continue                                  # lo que ya iba escondido (el pelo que no toca, la malla del muñeco)
+        o["toma"] = 1
+        cambios = {1: not any(a <= 1 <= b for a, b in vs)}
+        for a, b in vs:
+            cambios[max(1, a)] = False
+            if b < frames and not any(x <= b + 1 <= y for x, y in vs):
+                cambios[b + 1] = True
+        for f, oculto in sorted(cambios.items()):
+            o.hide_render = oculto
+            o.keyframe_insert("hide_render", frame=f)
+
+
+def cortes(cuadros: list, frames: int) -> None:
+    """Sin barrido de movimiento en el último cuadro de una toma y el primero de la siguiente."""
+    r = bpy.context.scene.render
+    normal = r.motion_blur_shutter
+    claves = {1: normal}
+    for c in cuadros:                                  # c = primer cuadro de la toma nueva
+        claves.update({c - 2: normal, c - 1: 0.01, c: 0.01, c + 1: normal})
+    for f, v in sorted(claves.items()):
+        if 1 <= f <= frames:
+            r.motion_blur_shutter = v
+            r.keyframe_insert("motion_blur_shutter", frame=f)
+
+
+def camara(cam, tomas: list) -> None:
+    """La cámara de cada toma: (f0, f1, dónde empieza, dónde acaba, qué mira al empezar, qué mira al acabar, lente)."""
+    mira = bpy.data.objects["mira"]
+    foco = bpy.data.objects["foco"]
+    for o in (cam, mira, foco):
+        o.animation_data_clear()
+    for f0, f1, p0, p1, m0, m1, lente in tomas:
+        for f, p_, m in ((f0, p0, m0), (f1, p1, m1)):
+            cam.location, mira.location, foco.location = p_, m, m
+            cam.data.lens = lente
+            for o in (cam, mira, foco):
+                o.keyframe_insert("location", frame=f)
+            cam.data.keyframe_insert("lens", frame=f)
+    for o in (cam, mira, foco):
+        for c in E.curvas(o):
+            for k in c.keyframe_points:
+                k.interpolation, k.easing = "SINE", "EASE_IN_OUT"
+
+
+# ---------------------------------------------------------------- el tiro
+
+BALON_A = Vector((-0.1, -1.1, R_BALON))      # el balón en la toma del cobro
+RUMBO = Vector((0.8, -0.6, 0.0))             # hacia dónde corre y patea
+ESQUINA = Vector((-1.25, 0.95, 0.0))
+
+
+def _esquina(frames: int) -> list:
+    """La esquina de la cancha: las dos líneas, el cuarto de círculo, el banderín y las vallas de atrás."""
+    g, t = Vector((0.953, -0.303, 0)), Vector((-0.303, -0.953, 0))          # línea de meta y línea de banda
+    c = ESQUINA
+    fin_g, fin_t = c + g * 16, c + t * 16
+    cosas = [_linea(c.xy, fin_g.xy), _linea(c.xy, fin_t.xy)]
+    a1, a0 = math.atan2(g.y, g.x), math.atan2(t.y, t.x)
+    cosas.append(_arco(c, 1.0 * METRO, a0, a1))
+    return cosas + banderin(c, frames)
+
+
+def _espera(p, f0: int, f1: int, fps: int, mira: float) -> None:
+    """Detrás del balón, con el brazo en alto (la seña de quien va a cobrar) y luego lo baja para arrancar."""
+    x, y = p.raiz.location.x, p.raiz.location.y
+    n = max(1, f1 - f0)
+    for f in range(f0, f1 + 1):
+        k = (f - f0) / n
+        t = (f - f0) / fps
+        alto = min(1.0, k / 0.22) * (1 - max(0.0, (k - 0.72) / 0.28))
+        alto = alto * alto * (3 - 2 * alto)
+        b = math.sin(2 * math.pi * 0.7 * t)
+        p.pose(f, pos=Vector((x, y, p.alto_cadera - 0.01 * p.s)), mira=mira, inclina=2 + 2 * b * 0.5, cabeza=4 - 8 * alto, cabeza_gira=-18 * alto,
+               brazo_l=6 + 162 * alto, abre_l=10, codo_l=12, brazo_r=5 - 3 * b, codo_r=16, pierna_l=3, pierna_r=-3, rodilla_l=5, rodilla_r=5)
+
+
+def _portero(p, f0: int, f1: int, vuela: int, fps: int) -> None:
+    """En su línea, listo; ve venir el balón, salta estirado hacia él, no llega, cae y voltea a ver la red."""
+    s = p.s
+    x0, y0 = p.raiz.location.x, p.raiz.location.y
+    t_v = (vuela - f0) / fps
+    aire = 0.62                                       # segundos en el aire
+    claves = [(0.0, dict(brazo_l=26, brazo_r=26, abre_l=-48, abre_r=-48, codo_l=62, codo_r=62, inclina=14, cabeza=-8, ladea=0, gira=-14, cabeza_gira=-26)),
+              (t_v - 0.34, dict(brazo_l=28, brazo_r=28, abre_l=-52, abre_r=-52, codo_l=55, codo_r=55, inclina=16, cabeza=-14, ladea=0, gira=-8, cabeza_gira=-20)),
+              (t_v - 0.08, dict(brazo_l=-20, brazo_r=-20, abre_l=-30, abre_r=-30, codo_l=30, codo_r=30, inclina=22, cabeza=-22, ladea=4, gira=0, cabeza_gira=-8)),
+              (t_v + 0.24, dict(brazo_l=172, brazo_r=164, abre_l=26, abre_r=-4, codo_l=4, codo_r=10, inclina=-4, cabeza=-24, ladea=17, gira=10, cabeza_gira=12)),
+              (t_v + 0.42, dict(brazo_l=165, brazo_r=140, abre_l=30, abre_r=6, codo_l=10, codo_r=24, inclina=0, cabeza=-10, ladea=14, gira=16, cabeza_gira=34)),
+              (t_v + 0.85, dict(brazo_l=30, brazo_r=24, abre_l=-42, abre_r=-36, codo_l=40, codo_r=40, inclina=16, cabeza=0, ladea=4, gira=34, cabeza_gira=52)),
+              (t_v + 1.5, dict(brazo_l=10, brazo_r=8, abre_l=-26, abre_r=-26, codo_l=26, codo_r=26, inclina=10, cabeza=12, ladea=0, gira=30, cabeza_gira=46))]
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / fps - t_v
+        corre = max(0.0, min(1.0, (t + 0.34) / 0.96))                       # se va hacia el balón y con ese vuelo cae
+        corre = corre * corre * (3 - 2 * corre)
+        x = x0 + 0.8 * corre
+        a = dict(P._entre(claves, t + t_v))
+        paso = math.sin(2 * math.pi * 2.4 * (t + t_v)) if t < -0.34 else 0.0
+        if 0 <= t <= aire:
+            z = p.alto_cadera + 0.5 * T.G * aire * t - 0.5 * T.G * t * t
+            k = math.sin(math.pi * t / aire)
+            a.update(pierna_l=-6 * k, pierna_r=22 * k, rodilla_l=22 * k, rodilla_r=55 * k, tobillo_l=-26 * k, tobillo_r=-24 * k,
+                     abrep_l=-5 - 8 * k, abrep_r=-5)
+        else:
+            baja = 0.09 + 0.02 * paso if t < -0.2 else 0.09 + 0.07 * (1 - abs(t + 0.1) / 0.1) if t < 0 \
+                else 0.02 + 0.13 * math.exp(-((t - aire - 0.12) / 0.16) ** 2)
+            z = p.alto_cadera - baja * s
+            a.update(P._piernas_plantadas(p, z, 0.02 * s))
+            a.update(abrep_l=-10, abrep_r=-10)
+        p.pose(f, pos=Vector((x, y0, z)), mira=0.0, **a)
+
+
+def _vuelo_a_gol(o, info: dict, f0: int, linea: int, fin, fps: int, frames: int) -> None:
+    """Del costado (de donde se cobró) a la red del segundo palo: sale hacia el campo, dobla de regreso con el efecto y
+    entra. El último tramo y la red los hace escena3d.gol_en_red."""
+    ini = Vector((-10.5, info["y_linea"] - 0.4, 2.2)) if info.get("esquina", True) else Vector((-3.0, -9.0, 1.2))
+    fin = Vector(fin)
+    # cruza la meta casi derecho hacia la red: si entraba de lado se salía por el costado de la portería
+    medio = Vector((fin.x - 0.7, info["y_linea"] - 5.8, 0)) if info.get("esquina", True) else Vector((fin.x - 0.5, info["y_linea"] - 7, 0))
+    dur = (linea - f0) / fps
+    vz = (fin.z - ini.z + 0.5 * T.G * dur * dur) / dur
+
+    def punto(f):
+        k = (f - f0) / (linea - f0)
+        t = k * dur
+        xy = ini * (1 - k) ** 2 + medio * 2 * k * (1 - k) + fin * k * k
+        return Vector((xy.x, xy.y, ini.z + vz * t - 0.5 * T.G * t * t))
+    ultimo = linea - max(3, int(0.12 * fps))
+    for f in range(f0, ultimo + 1):
+        o.location = punto(f)
+        o.rotation_euler = (0.3, 0, (f - ultimo) * 0.55)
+        o.keyframe_insert("location", frame=f)
+        o.keyframe_insert("rotation_euler", frame=f)
+    if info["red"] is None:                           # no hay quién lo detenga: pasa, bota atrás y se va rodando
+        pos, v = punto(ultimo), (punto(ultimo) - punto(ultimo - 1)) * fps
+        for f in range(ultimo + 1, frames + 1):
+            pos, v = pos + v / fps, v - Vector((0, 0, T.G / fps))
+            if pos.z < R_BALON:
+                pos.z, v = R_BALON, Vector((v.x * 0.75, v.y * 0.75, abs(v.z) * 0.5 if abs(v.z) > 1.2 else 0.0))
+            o.location = pos
+            o.rotation_euler = (0.3, 0, (f - ultimo) * 0.55)
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+        return
+    E.gol_en_red(o, info, tuple(punto(ultimo)), tuple(fin), ultimo, (linea - ultimo) / fps, fps, frames, R_BALON)
+    info["red"].modifiers["gancho"].falloff_radius = 2.6
+
+
+def volar(bola, f0: int, toca: int, f1: int, fps: int, v0: Vector) -> None:
+    """Quieto en el pasto hasta que lo patean (`toca`) y de ahí en parábola, girando."""
+    ini, rot = bola.location.copy(), bola.rotation_euler.copy()
+    for f in [f0, *range(toca, f1 + 1)]:
+        t = max(0.0, (f - toca) / fps)
+        bola.location = ini + v0 * t - Vector((0, 0, 0.5 * T.G * t * t))
+        bola.location.z = max(ini.z, bola.location.z)
+        bola.rotation_euler = (rot.x - 14 * t, rot.y, rot.z + 9 * t)
+        bola.keyframe_insert("location", frame=f)
+        bola.keyframe_insert("rotation_euler", frame=f)
+
+
+def tiro(plan: dict, frames: int, fps: int, presenta) -> dict:
+    """El tiro como en una transmisión: (si hay tiempo) con el balón en las manos, el cobro, el balón que entra a una
+    portería de tamaño real con su portero, y el festejo de quien lo metió. `presenta(p, f0, f1)` hace la primera toma."""
+    TOMAS.clear()
+    m = {k: int(round(v * fps)) + 1 for k, v in lab3d.momentos(plan, frames / fps).items()}
+    esquina, gol = plan.get("desde") == "esquina", "gol" in m
+    s, d = 2.2, RUMBO
+    saque, cobro = m.get("saque", 1), m.get("gol", frames + 1) - 1
+    salida = BALON_A - d * 3.25
+    p = P.Personaje("prota", (salida.x, salida.y, 0), s, mira=math.atan2(d.x, -d.y), **P.prota())
+    p.cara_actor, p.caras = "amable", [(1, "amable")]
+    p.gestos = [(saque, cobro, {"l": "relajada", "r": "relajada"})]
+    tomas, cortes_ = [], []
+    if saque > 1:                                     # 1) lo tiene en las manos
+        presenta(p, 1, saque - 1)
+        c = Vector((-0.75, 0.1, 3.05))
+        tomas.append((1, saque - 1, c + Vector((-0.5, -5.4, 0.25)), c + Vector((0.15, -4.7, 0.05)), c, c, 38))
+        cortes_.append(saque)
+    p.raiz.location = Vector((salida.x, salida.y, p.alto_cadera))
+    arranca = m["contacto"] - int(1.0 * fps)          # personaje3d.patear: el pie llega al balón un segundo después
+    if arranca > saque + 2:
+        _espera(p, saque, arranca - 1, fps, math.atan2(d.x, -d.y))
+    toca = P.patear(p, arranca, fps, (salida.x, salida.y, 0), tuple(BALON_A), 0.0, R_BALON)
+    bola, _ = E.balon("futbol", tuple(BALON_A), R_BALON)
+    bola.rotation_euler = (0.3, 0.2, 0.5)
+    v0 = d * (13.0 if esquina else 15.0) + Vector((0, 0, 7.5 if esquina else 5.0))
+    volar(bola, saque, toca, min(cobro, toca + int(1.6 * fps)), fps, v0)
+    lugar_a = _esquina(frames) if esquina else []
+    if plan.get("idx", 0) % 2 == 0 and saque > 1 or not esquina:
+        mira0, mira1 = Vector((-1.15, 0, 2.05)), Vector((0.0, -0.3, 2.0))
+        tomas.append((saque, cobro, Vector((-0.6, -7.2, 1.5)), Vector((0.3, -6.3, 1.2)), mira0, mira1, 32))
+    else:                                             # bajita y del otro lado: no es la misma toma del principio
+        mira0, mira1 = Vector((-1.3, 0, 2.0)), Vector((-0.1, -0.5, 1.8))
+        tomas.append((saque, cobro, Vector((-3.0, -6.0, 0.8)), Vector((-1.7, -6.2, 0.75)), mira0, mira1, 32))
+    final = m.get("festejo", frames + 1)
+    solo_en([bola], saque, cobro)
+    if gol:                                           # 3) la portería
+        f_gol, linea = m["gol"], m["linea"]
+        fin_gol = final - 1
+        cortes_.append(f_gol)
+        y = 4.4
+        info = porteria(2.75 - ANCHO / 2, y, plan.get("porteria") != "sin_red")
+        info["esquina"] = esquina
+        cal = _linea((-16, y), (16, y))
+        fin = (1.75, y, ALTO - 0.8)
+        b2, _ = E.balon("futbol", (0, 0, 5), R_BALON, nombre="balon_gol")
+        _vuelo_a_gol(b2, info, f_gol, linea, fin, fps, frames)
+        q = P.Personaje("portero", (-0.75, y - 0.55, 0), s * 1.03, mira=0.0, **P.otro(1))
+        q.cara_actor, q.dedos_actor, q.guantes = "asombro", {"l": "relajada", "r": "relajada"}, True
+        _portero(q, f_gol, fin_gol, linea - int(0.3 * fps), fps)
+        solo_en([*info["piezas"], cal, b2, q], f_gol, fin_gol)
+        x = 0.25 if plan.get("idx", 0) % 2 == 0 else 0.9
+        tomas.append((f_gol, fin_gol, Vector((x, -7.6, 2.5)), Vector((x + 0.35, -5.6, 2.8)), Vector((-0.1, y, 3.3)), Vector((0.55, y, 3.5)), 30))
+    solo_en([p, *lugar_a], 1, cobro)
+    termina = toca + int(0.82 * fps)
+    if "festejo" in m:                                # 4) quien lo metió, festejando junto al banderín
+        cortes_.append(final)
+        P.festejar(p, max(termina, final - int(0.25 * fps)), frames, fps, 0.0, 1.0, estilo="puno")
+        solo_en([p, *lugar_a], final, frames)
+        c = Vector((p.base.x, p.base.y, 3.0))
+        tomas.append((final, frames, c + Vector((0.9, -6.2, -0.9)), c + Vector((0.2, -5.0, -0.6)), c + Vector((0, 0, 0.25)), c + Vector((0, 0, 0.35)), 34))
+        p.caras.append((final, "risa"))
+        p.gestos.append((final, frames, {"l": "puno", "r": "puno"}))
+    elif termina < cobro:
+        P.parado(p, termina + 1, cobro, fps, mira=0.35)
+    cortes(cortes_, frames)
+    return {"tomas": tomas, "ancho": 2.4, "toma": 4, "mira_z": 2.4, "puntos": []}

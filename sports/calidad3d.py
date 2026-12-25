@@ -132,7 +132,7 @@ def _objetos():
     _marcar_personajes()
     gente, solidos = [], []
     for o in bpy.data.objects:
-        if o.type != "MESH" or o.hide_render:
+        if o.type != "MESH" or (o.hide_render and not o.get("toma")):      # `toma`: solo se ve en una parte de la escena
             continue
         if o.get("personaje"):
             if not o.get("objeto_mano"):
@@ -144,11 +144,8 @@ def _objetos():
 
 def revisar(frames: int, cada: int = 2) -> list[dict]:
     sc = bpy.context.scene
-    gente, solidos = _objetos()
-    por_pj = defaultdict(list)
-    for o in gente:
-        por_pj[o["personaje"]].append(o)
-    alturas = {o["personaje"]: o.get("escala_pj", 2.3) for o in gente}
+    toda_gente, todo_solido = _objetos()
+    alturas = {o["personaje"]: o.get("escala_pj", 2.3) for o in toda_gente}
     hallazgos: list[dict] = []
 
     def anota(regla, f, a, b="", hondo=0.0):
@@ -161,6 +158,10 @@ def revisar(frames: int, cada: int = 2) -> list[dict]:
         if f % cada and f != frames:
             continue
         dg = bpy.context.evaluated_depsgraph_get()
+        gente, solidos = ([o for o in objs if not o.hide_render] for objs in (toda_gente, todo_solido))     # lo que se ve en su toma
+        por_pj = defaultdict(list)
+        for o in gente:
+            por_pj[o["personaje"]].append(o)
         m = {o.name: _Malla(o, dg, 2) for o in gente}
         ms = {o.name: _Malla(o, dg, 1) for o in solidos}
         pjs = list(por_pj)
@@ -234,6 +235,8 @@ def revisar(frames: int, cada: int = 2) -> list[dict]:
         # 4) articulaciones al revés
         for o in bpy.data.objects:
             j = o.get("articulacion")
+            if j and not any(o.name.startswith(f"{pj}_") for pj in por_pj):
+                continue
             if j == "rodilla":
                 x = math.degrees(o.matrix_basis.to_euler("XYZ").x)
                 if x < -8:                       # pose(): rodilla > 0 dobla hacia atrás

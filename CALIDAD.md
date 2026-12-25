@@ -67,7 +67,8 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 ## Laboratorio 3D (sin entrar a los videos)
 
 Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo.
-`sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` (cuartos y modelos) y `sports/ropa_lab3d.py` (short, gorra, goggles y pelo) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
+`sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` (cuartos y modelos), `sports/ropa_lab3d.py` (uniformes, gorra, goggles y pelo),
+`sports/futbol_lab3d.py` (portería, balón, tomas y el tiro), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
 protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
 con la copa o la antorcha en alto. Solo se enciende con `ENTY_3D_LAB=1`, que pone únicamente la prueba manual
@@ -81,6 +82,11 @@ python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # hoja 
 
 `--revisar` agrega reglas propias del laboratorio (`escena_lab3d.revisar_textos`): `NUMERO_TAPA_CARA` y `PALABRA_TAPA_CARA`
 (el número o su palabra encima de una cara) y `NUMERO_FUERA` y `PALABRA_FUERA` (se sale del cuadro o baja del 80% de la altura).
+`escena_lab3d.revisar_escena` (24 dic, lo que vio SM en el primer video de prueba) mide además: `PORTERIA_CHICA` (menos de 1.25 veces
+la altura del personaje; la reglamentaria mide 1.36), `BALON_GRANDE`, `PERSONAJES_IGUALES`, `MARCA_ENCIMADA` (una lámpara detrás de la
+marca), `BRAZO_TAPA_CARA` (el brazo de uno sobre la cara de otro) y `ESCENA_QUIETA` (dos segundos sin que alguien mueva las manos ni la
+cabeza). `MANO_TRASPASA` se mide al renderizar, con la malla del actor: cada mano tiene que tocar el balón y no hundirse más de 6% de su
+radio (hoy 2%); `--muestra` la imprime. `tests/test_lab3d.py` vigila el tamaño de la portería y del balón, el reparto y los sonidos del tiro.
 
 El 3D está listo para el salto cuando el medidor da 100% y `--revisar` da 0. La tarea diaria «Laboratorio 3D de Enty Sports»
 (5:43 PM) hace la hoja de muestra con el actor Rain, la critica con la skill `design-critique` (pedido de SM del 21 dic:
@@ -118,6 +124,19 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Corredores chicos y pegados a la orilla, con medio cuadro de tribuna, y la cifra chueca | 093 escenas 2 y 3 | `_seguir_carrera`: toma cerrada que sigue a la protagonista; el número voltea hacia la cámara (`GIRO_CARRERA`) |
 | Las manos tapaban el cronómetro que se estaba enseñando | 093 escena 4 | `ANCHO`: las manos van en las orillas del objeto, que ahora es más grande |
 | El año de una barra no se leía: el bisel cerraba los huecos de los números | primera vuelta de la comparación, 070 y 074 | `_letrero`: texto plano para lo chico |
+| SM: «la portería es más chica que el personaje» | video de prueba del 24 dic, 056 | `futbol_lab3d.porteria`: 7.32 × 2.44 m a la escala del personaje, con fondo, techo y red a los lados; sin red cuando el guion dice `sin_red`. Regla `PORTERIA_CHICA` |
+| SM: «el balón en unas partes es blanco por completo, sin los hexágonos» | 056 escena 0 | solo se pintaban 5 pentágonos en una franja: `texturas_balon` pinta los 12 pentágonos y 20 hexágonos con sus costuras en relieve |
+| SM: «las manos no tienen físicas con el balón y lo traspasa» | 056 escena 0 | `actuacion_lab3d.sostener`: la palma va tangente al balón y cada dedo se cierra hasta tocarlo, medido con la malla. Regla `MANO_TRASPASA` |
+| SM: «tres personajes iguales en la misma escena, eso no es coherente» | 056 escena 4 | `reparto_lab3d`: cuatro personas (dos actores, Rain y Snow, y cuatro caras, peinados y tonos de piel); en equipo, la misma playera. Regla `PERSONAJES_IGUALES` |
+| La voz contaba un gol de tiro de esquina y se veía un tiro cualquiera, sin portero y sin que la red se moviera | 056 escenas 0 y 2 | `futbol_lab3d.tiro`: varias tomas con corte limpio (balón en las manos, cobro en la esquina, portero que no llega, red que se estira, festejo); los sonidos salen de `lab3d.momentos` |
+| Balón del tamaño del pecho | 056 | radio de 0.3 (el reglamentario a escala es 0.26). Regla `BALON_GRANDE` |
+| Playera de tirantes y tenis para jugar fútbol | 056 | `ropa_lab3d.uniforme_futbol`: mangas, short, medias, botines y guantes del portero |
+| La marca Enty Sports encima de un reflector: no se leía | 056 escenas 1 y 3 | `despejar_marca` corre el telón en cada toma. Regla `MARCA_ENCIMADA` |
+| La estrella de la medalla se perdía, dorado sobre dorado | 056 escena 3 | centro de esmalte azul y estrella más grande |
+| Los puños de los de atrás tapaban la cara de adelante | 056 escena 4 | cada quien festeja distinto y con su espacio. Regla `BRAZO_TAPA_CARA` |
+| Manos abiertas de maniquí y ojos que nunca parpadean | todas | `gestos`, `caras` y `parpadear` |
+| Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja; igual en `_presenta` (`mecer`) y `_croquet`. Regla `ESCENA_QUIETA` |
+| Un objeto o un lugar sin modelo sacaba la jugada vieja de fútbol (una patada en una historia de maratón) | 055 escena 3, 101 escena 2, 052 escena 3 | se actúa el resto del dibujo en la cancha del deporte; el medidor lo sigue contando como faltante |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
@@ -267,13 +286,14 @@ python -m salud.programa --tabla         # la programación del día
   orden: perro, guante de dos pulgares, parque, trapear, la vista de la T, cinturón, `trabajar`, marcador e imprenta (`python -m sports.lab3d --cola` da la lista al día).
 - Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 23 dic: la jugada genérica de béisbol con cifra (029) deja
   al personaje chico; en la carrera los corredores llevan las manos abiertas y no salen de los bloques
-  cuando la voz habla de la salida; el mismo calzado en todos los deportes; faltan los peinados `rizado`, `pico`, `largo` y
-  `chongo`; los compañeros tienen la misma cara que el protagonista (solo cambian piel y pelo); y revisar los movimientos en
-  un video de prueba (hasta hoy solo se han visto cuadros fijos).
-- Personaje con piel continua: hecho con Rain (`sports/actor3d.py`). Falta: más actores de Blender Studio (hombres,
-  niños) con su mapa de huesos, y revisar en el control la malla del actor además del muñeco.
-- Expresiones de cara: hay sonrisa, alegría y asombro (y en el laboratorio `amable` y `risa`) fijos por escena y la mirada sigue la cabeza. Falta parpadeo y
-  que la mirada siga al balón.
+  cuando la voz habla de la salida; el mismo calzado en todos los deportes menos fútbol; el uniforme completo solo existe en
+  fútbol (basquet, voleibol, hockey, béisbol y americano siguen con playera de tirantes); faltan los peinados `rizado`, `pico`,
+  `largo` y `chongo`.
+- Los largos (3D de producción, `escena3d.porteria` y su balón) siguen con la portería chica y el balón de 5 pentágonos: SM los
+  vio en el laboratorio el 24 dic. Pasar `futbol_lab3d.porteria` y `texturas_balon` a los largos es un cambio de producción.
+- Personaje con piel continua: hecho con Rain (`sports/actor3d.py`) y, en el laboratorio, con Snow. Falta: niños, y revisar en el control la malla del actor además del muñeco.
+- Expresiones de cara: hay sonrisa, alegría y asombro fijas por escena y la mirada sigue la cabeza; en el laboratorio además `amable`, `risa`,
+  parpadeo y cambios de cara durante la escena. Falta que la mirada siga al balón.
 - Texto grande que no se entiende: en la prueba de béisbol (guion 007) la escena de Costa Rica muestra «CRI». Un niño no
   lee siglas; el número grande debe ser una cifra o una palabra completa corta (o una bandera). Falta la regla que lo
   detecte en el guion antes de producirlo.
