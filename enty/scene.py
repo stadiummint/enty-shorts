@@ -16,7 +16,7 @@ PLACES = ("jardin", "bosque", "estanque", "playa", "nieve", "girasoles", "cueva"
 TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
-         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana")
+         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "casita_hojas")
 # Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
 DE_DIBUJOS = {"castillo": ("castillo", 300), "catarina": ("mariquita", 105), "rana": ("rana", 165)}
 CIELOS = ("", "arcoiris", "sin_luna")   # `escenario.cielo`: lo que la voz dice que hay (o que falta) en el cielo
@@ -308,6 +308,10 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
         dibujo, lado = DE_DIBUJOS[name]
         k = lado * s / 300
         return f'<g transform="translate({x - 150 * k:.1f} {y - 275 * k:.1f}) scale({k:.3f})">{_thing(dibujo, None)}</g>'
+    if name == "casita_hojas":      # en los Shorts la dibuja estudio.py a su tamaño, detrás de los personajes
+        from .estudio import casita_svg
+        k = 0.42 * s
+        return f'<g transform="translate({x - 350 * k:.1f} {y - 615 * k:.1f}) scale({k:.3f})">{casita_svg(time)}</g>'
     if name == "semilla":
         return f'<ellipse cx="{x}" cy="{y - 30 * s}" rx="{24 * s}" ry="{32 * s}" fill="{t("#C68B59")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 6 * s} {y - 48 * s} q6 -8 12 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'
     if name == "manzana":

@@ -1,15 +1,13 @@
 """Imagen «estudio» de Enty Stories: el mismo elenco, los mismos colores y el mismo trazo, con mejor puesta en escena.
 
-Apagado mientras SM no apruebe la muestra: solo se usa con ENTY_ESTUDIO=1 (ver config.py). Cambia lo que rodea a los
-personajes y cómo se mueven, nunca su diseño:
+SM la aprobó el 24 dic para los Shorts: el flujo la enciende con ENTY_ESTUDIO=1 (ver config.py). Cambia lo que rodea a
+los personajes y cómo se mueven, nunca su diseño:
 
 - Actuación: hojas de Enty, antenas y alas con vida propia, parpadeo con cuadro intermedio, boca que se abre según
   el volumen de la voz, brazo que saluda y miradas hacia quien habla.
 - Fondo en capas (cielo, nubes, colinas, árboles, suelo y hojas cercanas), cada una con su profundidad.
 - Encuadre: la cámara se acerca todo lo que quepa sin cortar a nadie, en lugar de dejar medio cuadro de cielo vacío.
 - Sombras suaves pegadas a los pies, y clima detrás de los personajes para no taparles la cara.
-
-Los lugares de LUGARES tienen fondo en capas; en los demás se usa el fondo de siempre.
 """
 import math
 import random
@@ -20,18 +18,20 @@ from io import BytesIO
 from PIL import Image, ImageDraw, ImageFilter
 
 from . import config
-from .animate import (AGUA_MEDIO, AGUA_Y, BASE_HEIGHT, CORONILLA, FLYERS, GROUND_Y, LUGARES_OBJETO, PISO_OBJETO, SIZE, ancho,
+from .animate import (AGUA_MEDIO, AGUA_Y, BASE_HEIGHT, BORDE, CORONILLA, FLYERS, GROUND_Y, LUGARES_OBJETO, PISO_OBJETO, SIZE, ancho,
                       colocar, colocar_objetos, desplazamiento_caminar, en_aire, en_suelo, escala_objeto,
                       ocupado_suelo, sin_sol, _luz_cine, _medio_objeto, _weather)
 from .cast import DRAW, INK, MIRAN_IZQUIERDA, OJOS_CERRADOS, _mouth
 from .dibujos import COLORES
-from .scene import BG_H, BG_W, _arcoiris, _flower, _luna, _mushroom, _night_tint, _pumpkin, _sunflower, background, prop, sol
+from .scene import BG_H, BG_W, _arcoiris, _estrella_mar, _flower, _luna, _mushroom, _pumpkin, _sunflower, prop, sol
 
-LUGARES = ("jardin", "bosque", "huerto", "colina", "girasoles", "estanque")
+LUGARES = ("jardin", "bosque", "huerto", "colina", "girasoles", "estanque", "playa", "nieve", "cueva")
 PISO = GROUND_Y + 170                       # donde pisan Enty y Tito
 PIE = {"enty": 0.027, "tito": 0.067}        # aire transparente bajo los pies, en fracción del alto del dibujo
 ZOOM_MAX = 1.42                             # lo más cerca que llega la cámara
+ZOOM_MIN = 0.92                             # lo más lejos
 MOVIMIENTO = 0.07                           # cuánto se acerca o se aleja durante la escena
+TECHO = 352                                 # px del cuadro que ocupan arriba el sol y la marca de agua
 AIRE = 46                                   # px entre un personaje y la orilla del cuadro
 
 
@@ -215,6 +215,32 @@ def _bases(chars: list[dict], casita: list[dict]) -> list[float]:
     return out
 
 
+def _encimados(a: dict, ya: float, b: dict, yb: float) -> float:
+    """Px que se enciman a lo ancho dos que vuelan (0 si uno pasa por encima del otro sin tocarlo)."""
+    (a0, a1), (b0, b1) = VISIBLE[a["nombre"]], VISIBLE[b["nombre"]]
+    alto = min(ya - _alto(a) * (1 - a1), yb - _alto(b) * (1 - b1)) - max(ya - _alto(a) * (1 - a0), yb - _alto(b) * (1 - b0))
+    return max(0.0, (ancho(a["nombre"], a) + ancho(b["nombre"], b)) / 2 - abs(float(a["x"]) - float(b["x"])) * BG_W) if alto > 40 else 0.0
+
+
+def _aire_libre(chars: list[dict], casita: list[dict]) -> list[float]:
+    """Alturas de todos, después de separar a los que vuelan juntos (Nubi tapaba media cara de Kiki)."""
+    bases = _bases(chars, casita)
+    vuelan = [i for i, c in enumerate(chars) if c["nombre"] in FLYERS]
+    for _ in range(6):
+        for i in vuelan:
+            for j in vuelan:
+                a, b = chars[i], chars[j]
+                if i == j or float(a["x"]) > float(b["x"]):
+                    continue
+                falta = _encimados(a, bases[i], b, bases[j])
+                if falta > 0:
+                    m, n = ancho(a["nombre"], a) / 2 + BORDE, ancho(b["nombre"], b) / 2 + BORDE
+                    a["x"] = max(min(float(a["x"]) * BG_W, m), float(a["x"]) * BG_W - falta / 2 - 6) / BG_W
+                    b["x"] = min(max(float(b["x"]) * BG_W, BG_W - n), float(b["x"]) * BG_W + falta / 2 + 6) / BG_W
+                    bases = _bases(chars, casita)
+    return bases
+
+
 # Parte del dibujo con trazo, de arriba abajo (el resto es transparente)
 VISIBLE = {"enty": (0.02, 0.98), "tito": (0.19, 0.94), "lumi": (0.03, 0.95), "kiki": (0.17, 0.97), "nubi": (0.24, 0.73)}
 
@@ -224,7 +250,11 @@ VISIBLE = {"enty": (0.02, 0.98), "tito": (0.19, 0.94), "lumi": (0.03, 0.95), "ki
 CIELO = {"dia": ("#5DBDF7", "#A9E0FF", "#FFF4D2"), "atardecer": ("#8A6FCB", "#FF9C80", "#FFE0A6"), "noche": ("#141A47", "#2B3483", "#7466B4")}
 CIELO_NUBLADO = {"dia": ("#7F9AB3", "#B4C7D6", "#E3EAEE"), "atardecer": ("#7F7196", "#BE99A2", "#E9CFC0"), "noche": ("#141A47", "#262E70", "#565596")}
 PASTO = {"jardin": ("#8BE05E", "#4FB93A"), "bosque": ("#6CC769", "#36904A"), "estanque": ("#8BE05E", "#4FB93A"),
-         "girasoles": ("#A9DE6C", "#6DB445"), "huerto": ("#C4946A", "#8C5E3C"), "colina": ("#9BE272", "#58BC44")}
+         "girasoles": ("#A9DE6C", "#6DB445"), "huerto": ("#C4946A", "#8C5E3C"), "colina": ("#9BE272", "#58BC44"),
+         "playa": ("#FFE3AC", "#F3C577"), "nieve": ("#FFFFFF", "#CFE0FA"), "cueva": ("#7D6BAE", "#4C3F74")}
+SIN_PASTO = ("playa", "nieve", "cueva")
+NIEVE_ATARDECER = ("#FFF1EC", "#DDC6EA", "#C9AEDD")      # suelo claro, suelo en sombra, colinas
+CRISTALES = ("#8EECF5", "#C77DFF", "#7AF7C3", "#FFB3E6")
 COPA = {"bosque": "#3FAE62"}
 MARGEN = 220       # lo que sobra a cada lado de una capa para poder mover la cámara
 
@@ -309,16 +339,67 @@ def _hoja_forma(x, y, largo, ang, c, borde=None) -> str:
             f'<path d="M{largo * .08:.0f} 0 L{largo * .82:.0f} 0" stroke="{_mezcla(c, INK, .35)}" stroke-width="{max(3, largo * .035):.0f}" stroke-linecap="round"/></g>')
 
 
+def _pino(x, y, s, hora) -> str:
+    """Pino con nieve en cada piso (nieve)."""
+    hoja, tronco, nieve = _tono("#2E8B57", hora), _tono("#A0703E", hora), _tono("#FFFFFF", hora)
+    p = [f'<rect x="{x - 20 * s:.0f}" y="{y - 40 * s:.0f}" width="{40 * s:.0f}" height="{40 * s + 46:.0f}" fill="{tronco}" stroke="{INK}" stroke-width="8"/>']
+    for i in range(4):
+        m, y0, y1 = (150 - i * 30) * s, y - (20 + i * 105) * s, y - (205 + i * 105) * s
+        p.append(f'<path d="M{x - m:.0f} {y0:.0f} Q{x - m * .35:.0f} {y0 - 60 * s:.0f} {x:.0f} {y1:.0f} Q{x + m * .35:.0f} {y0 - 60 * s:.0f} {x + m:.0f} {y0:.0f} Q{x:.0f} {y0 + 34 * s:.0f} {x - m:.0f} {y0:.0f}Z" fill="{hoja}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+                 f'<path d="M{x - m * .52:.0f} {y0 - 48 * s:.0f} Q{x - m * .22:.0f} {y0 - 85 * s:.0f} {x:.0f} {y1 + 9 * s:.0f} Q{x + m * .22:.0f} {y0 - 85 * s:.0f} {x + m * .52:.0f} {y0 - 48 * s:.0f} q{-m * .16:.0f} {30 * s:.0f} {-m * .33:.0f} 0 q{-m * .19:.0f} {32 * s:.0f} {-m * .38:.0f} 0 q{-m * .16:.0f} {28 * s:.0f} {-m * .33:.0f} 0Z" fill="{nieve}"/>')
+    return "".join(p)
+
+
+def _palmera(x, y, s, hora, lado) -> str:
+    """Palmera inclinada hacia el centro (playa). `lado`: 1 si crece hacia la derecha, -1 hacia la izquierda."""
+    tronco, hoja = _tono("#B98350", hora), _tono("#4CB860", hora)
+    cx, cy = x + 95 * s * lado, y - 560 * s
+    p = [f'<path d="M{x - 34 * s:.0f} {y + 40} Q{x - 20 * s:.0f} {y - 300 * s:.0f} {cx - 16 * s:.0f} {cy:.0f} L{cx + 16 * s:.0f} {cy:.0f} Q{x + 24 * s:.0f} {y - 290 * s:.0f} {x + 34 * s:.0f} {y + 40}Z" fill="{tronco}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>']
+    for i in range(1, 7):
+        u = i / 7
+        px, py = x + (cx - x) * u ** 1.7, y + 20 + (cy - y) * u
+        p.append(f'<path d="M{px - 20 * s:.0f} {py:.0f} q{20 * s:.0f} {13 * s:.0f} {40 * s:.0f} 0" stroke="{_mezcla(tronco, INK, .35)}" stroke-width="{6 * s:.0f}" fill="none" stroke-linecap="round"/>')
+    for ang, largo in [(-150, 250), (-30, 250), (-185, 235), (5, 235), (-112, 215), (-68, 215), (-215, 190), (35, 190)]:
+        p.append(_hoja_forma(cx, cy, largo * s, ang, _mezcla(hoja, "#FFF6B0" if ang in (-150, -68, 5) else INK, .10), INK))
+    p.append("".join(f'<circle cx="{cx + a * s:.0f}" cy="{cy + 18 * s:.0f}" r="{23 * s:.0f}" fill="{_tono("#8A5A34", hora)}" stroke="{INK}" stroke-width="7"/>' for a in (-22, 22)))
+    return "".join(p)
+
+
+def _cristales(x, y, s, color, contorno=True) -> str:
+    """Racimo de tres cristales de colores (cueva)."""
+    b = f' stroke="{INK}" stroke-width="7" stroke-linejoin="round"' if contorno else ""
+    p = []
+    for dx, h, g in [(-46, 130, -17), (48, 112, 19), (0, 205, 0)]:
+        p.append(f'<g transform="translate({x + dx * s:.0f} {y:.0f}) rotate({g}) scale({s:.2f})"><path d="M-34 12 L-38 {-h * .68:.0f} L0 {-h} L38 {-h * .68:.0f} L34 12Z" fill="{color}"{b}/>'
+                 f'<path d="M6 8 L8 {-h * .64:.0f} L0 {-h + 12:.0f} L31 {-h * .66:.0f} L28 8Z" fill="{_mezcla(color, INK, .22)}"/>'
+                 f'<path d="M-24 {-h * .15:.0f} L-26 {-h * .62:.0f}" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".75"/></g>')
+    return "".join(p)
+
+
+def _picos(w0, w, y, alto, paso, rnd, abajo: bool) -> str:
+    """Orilla de roca con puntas redondeadas: del techo hacia abajo o del suelo hacia arriba."""
+    x, d, k = w0, f"M{w0} {y}", 1 if abajo else -1
+    while x < w0 + w:
+        a, h = paso * rnd.uniform(.7, 1.3), alto * rnd.uniform(.35, 1)
+        d += f" C{x + a * .30:.0f} {y + k * h * .3:.0f} {x + a * .38:.0f} {y + k * h:.0f} {x + a / 2:.0f} {y + k * h:.0f} S{x + a * .70:.0f} {y + k * h * .3:.0f} {x + a:.0f} {y:.0f}"
+        x += a
+    fin = y - k * 1500
+    return f"{d} L{x:.0f} {fin} L{w0} {fin}Z"
+
+
 @lru_cache(maxsize=4)
 def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, cielo: str, escala: float) -> dict[str, Capa]:
     rnd = random.Random(semilla)
     w0, w = -MARGEN, BG_W + 2 * MARGEN
     a, b, c = (CIELO_NUBLADO if nublado else CIELO)[hora]
+    if lugar == "cueva":                                  # adentro no hay cielo: penumbra morada, más clara al fondo
+        a, b, c = ("#1C1638", "#43356F", "#8069B4") if hora != "noche" else ("#151130", "#352A5E", "#64539A")
+        cielo, nublado = "", True
     sx, sy = sol(hora)
     defs = (f'<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset=".42" stop-color="{b}"/><stop offset=".74" stop-color="{c}"/></linearGradient>'
             f'<radialGradient id="h"><stop offset="0" stop-color="{"#FFF3C4" if hora != "noche" else "#C9D4FF"}" stop-opacity="{.85 if hora != "noche" else .42}"/><stop offset=".35" stop-color="{"#FFE79A" if hora != "noche" else "#AEBBFF"}" stop-opacity="{.35 if hora != "noche" else .16}"/><stop offset="1" stop-color="#FFE79A" stop-opacity="0"/></radialGradient></defs>')
     p = [defs, f'<rect x="{w0}" y="-200" width="{w}" height="{BG_H + 400}" fill="url(#s)"/>']
-    if hora == "noche":
+    if hora == "noche" and lugar != "cueva":
         for _ in range(120):
             r = rnd.choice([1.6, 2.2, 3, 4.2])
             p.append(f'<circle cx="{rnd.uniform(w0, BG_W + MARGEN):.0f}" cy="{rnd.uniform(-60, GROUND_Y - 480):.0f}" r="{r}" fill="#FFF7D6" opacity="{rnd.uniform(.35, .95):.2f}"/>')
@@ -343,16 +424,44 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
              _nube(rnd.uniform(-160, -60), rnd.uniform(820, 920), rnd.uniform(.7, .9), luz, sombra)]
     if cielo == "sin_luna":
         nubes.append(_nube(sx, sy + 90, 1.7, luz, sombra))
+    if lugar == "cueva":
+        nubes = []
     capas["nubes"] = Capa(_raster(_svg(w, 1200, "".join(nubes), w0, 0), escala), w0, 0, escala, 0.6)
 
     # colinas: cuanto más lejos, más del color del cielo
     g1, g2 = PASTO[lugar]
-    verde = "#6CC26A" if lugar == "huerto" else g2
-    p = []
+    verde = {"huerto": "#6CC26A", "nieve": "#A9C6F0"}.get(lugar, g2)
+    bruma = c
+    if lugar == "nieve" and hora != "noche":        # la nieve refleja el cielo: azulada de día, rosada al atardecer
+        bruma = "#E6F1FF" if hora == "dia" else "#FFD9CF"
+    p, olas = [], []
     if cielo == "arcoiris":
         p.append(_arcoiris(BG_W))
-    for k, (dy, amp, lejos) in enumerate([(430, 90, .62), (315, 70, .36)]):
-        base, col = GROUND_Y - dy, _mezcla(_tono(verde, hora), c, lejos)
+    if lugar == "playa":
+        mar, orilla = _tono("#2FB4E4", hora), GROUND_Y - 330
+        isla = _mezcla(_tono("#5CB86A", hora), c, .55)
+        p.append(f'<defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{_mezcla(mar, INK, .12)}"/><stop offset="1" stop-color="{_mezcla(mar, "#C9FFF6", .55 if hora != "noche" else .22)}"/></linearGradient></defs>'
+                 f'<path d="M120 {orilla + 4} Q200 {orilla - 78} 300 {orilla - 62} Q360 {orilla - 118} 450 {orilla - 50} Q520 {orilla - 34} 560 {orilla + 4}Z" fill="{isla}"/>'
+                 f'<rect x="{w0}" y="{orilla}" width="{w}" height="640" fill="url(#m)"/><path d="M{w0} {orilla} H{w0 + w}" stroke="{_mezcla(mar, "#FFFFFF", .6)}" stroke-width="5"/>')
+        for i in range(34):                               # brillos del agua; más juntos bajo el sol o la luna
+            y = orilla + 16 + rnd.random() ** 1.3 * 260
+            x = rnd.gauss(sx, 40 + (y - orilla) * .28) if i % 2 and not nublado else rnd.uniform(w0, w0 + w)
+            l = (y - orilla) * .16 + rnd.uniform(14, 34)
+            p.append(f'<path d="M{x - l:.0f} {y:.0f} H{x + l:.0f}" stroke="{"#FFF6D0" if i % 2 else "#FFFFFF"}" stroke-width="{4 + (y - orilla) * .018:.0f}" stroke-linecap="round" opacity="{.75 if i % 2 else .4}"/>')
+        for k, dy in enumerate((165, 85)):                # olas que van y vienen
+            y, a1 = GROUND_Y - dy, 150 + 40 * k
+            cresta = f"M{w0} {y} " + " ".join(f"q{a1 / 2} {-30 - 8 * k} {a1} 0" for _ in range(int(w / a1) + 2))
+            olas.append(f'<path d="{cresta} V{GROUND_Y + 90} H{w0}Z" fill="{_mezcla(mar, "#C9FFF6", .30 + .22 * k if hora != "noche" else .10 + .08 * k)}"/><path d="{cresta}" stroke="{_tono("#FFFFFF", hora) if hora != "noche" else "#B9C8F0"}" stroke-width="{12 + 5 * k}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    if lugar == "cueva":
+        for k, (arriba, alto, suelo, lejos) in enumerate([(640, 330, 470, .30), (520, 300, 300, .62)]):
+            roca = _mezcla(c, "#2A2147", lejos)
+            p.append(f'<path d="{_picos(w0, w, arriba, alto, 190, rnd, True)}" fill="{roca}"/><path d="{_picos(w0, w, GROUND_Y - suelo * .45, suelo * .8, 210, rnd, False)}" fill="{roca}"/>')
+            for _ in range(5):
+                x, y, col = rnd.uniform(w0 + 60, BG_W + 160), GROUND_Y - suelo * .45 + 30, rnd.choice(CRISTALES)
+                p.append(f'<circle cx="{x:.0f}" cy="{y - 50:.0f}" r="120" fill="{col}" opacity=".13"/><circle cx="{x:.0f}" cy="{y - 50:.0f}" r="70" fill="{col}" opacity=".16"/>'
+                         + _cristales(x, y, rnd.uniform(.35, .5) * (1 + .3 * k), _mezcla(col, roca, .30), False))
+    for k, (dy, amp, lejos) in enumerate([(430, 90, .62), (315, 70, .36)] if lugar not in ("playa", "cueva") else []):
+        base, col = GROUND_Y - dy, _mezcla(NIEVE_ATARDECER[2] if lugar == "nieve" and hora == "atardecer" else _tono(verde, hora), bruma, lejos)
         f = rnd.uniform(0, 6)
         pts = " ".join(f"L{x} {base - amp * math.sin(x / (260 - 40 * k) + f):.0f}" for x in range(w0, w0 + w + 40, 40))
         p.append(f'<path d="M{w0} {GROUND_Y + 200} {pts} L{w0 + w} {GROUND_Y + 200}Z" fill="{col}"/>')
@@ -360,17 +469,35 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
             if rnd.random() < .62:
                 x2, r = x + rnd.uniform(-25, 25), rnd.uniform(20, 32) * (1 + .5 * k)
                 y2 = base - amp * math.sin(x2 / (260 - 40 * k) + f)
+                if lugar == "nieve":
+                    p.append(f'<path d="M{x2 - r:.0f} {y2 + 8:.0f} L{x2:.0f} {y2 - r * 3:.0f} L{x2 + r:.0f} {y2 + 8:.0f}Z" fill="{_mezcla(_mezcla(_tono("#3C8A72", hora), c, lejos * .8), "#FFFFFF", .12)}"/>'
+                             f'<path d="M{x2 - r * .45:.0f} {y2 - r * 1.55:.0f} L{x2:.0f} {y2 - r * 3:.0f} L{x2 + r * .45:.0f} {y2 - r * 1.55:.0f} L{x2:.0f} {y2 - r * 1.9:.0f}Z" fill="{_mezcla(col, "#FFFFFF", .55)}"/>')
+                    continue
                 p.append(f'<g fill="{_mezcla(col, INK, .13)}"><rect x="{x2 - 3:.0f}" y="{y2 - 8:.0f}" width="6" height="26"/><ellipse cx="{x2:.0f}" cy="{y2 - r:.0f}" rx="{r * .82:.0f}" ry="{r * 1.15:.0f}"/></g>')
-    capas["colinas"] = Capa(_raster(_svg(w, 1500, "".join(p), w0, 400), escala), w0, 400, escala, 0.4)
+    y0 = 400 if lugar != "cueva" else -200                                        # la pared de la cueva llega hasta el techo
+    capas["colinas"] = Capa(_raster(_svg(w, 1900 - y0, "".join(p), w0, y0), escala), w0, y0, escala, 0.4)
+
+    if olas:
+        capas["olas"] = Capa(_raster(_svg(w, 400, "".join(olas), w0, GROUND_Y - 260), escala), w0, GROUND_Y - 260, escala, 0.2)
 
     # árboles y arbustos, a los lados
     p = []
-    if lugar != "girasoles":
+    if lugar == "nieve":
+        for x, s in [(215, .72), (BG_W - 235, .70), (-30, 1.12), (BG_W + 15, 1.2)]:
+            p.append(_pino(x + rnd.uniform(-22, 22), GROUND_Y - 6, s * rnd.uniform(.95, 1.06), hora))
+    elif lugar == "playa":
+        p += [_palmera(-20, GROUND_Y - 4, 1.05, hora, 1), _palmera(BG_W + 30, GROUND_Y - 4, .92, hora, -1)]
+    elif lugar == "cueva":
+        for x, s in [(60, 1.25), (250, .72), (BG_W - 210, .82), (BG_W - 30, 1.35)]:
+            col = CRISTALES[rnd.randrange(4)]
+            p.append("".join(f'<circle cx="{x}" cy="{GROUND_Y - 90 * s:.0f}" r="{q * s:.0f}" fill="{col}" opacity=".10"/>' for q in (240, 180, 125))
+                     + _cristales(x, GROUND_Y - 6, s, _mezcla(col, "#2B3483", .18) if hora == "noche" else col))
+    elif lugar != "girasoles":
         copa = COPA.get(lugar, "#4CB860")
         lados = [(-60, 1.05), (BG_W + 20, 1.15)] + ([(230, .8), (BG_W - 250, .78)] if lugar == "bosque" else [])
         for x, s in sorted(lados, key=lambda v: v[1]):
             p.append(_arbol(x + rnd.uniform(-30, 30), GROUND_Y - 4, s * rnd.uniform(.94, 1.08), hora, rnd, copa))
-    for x in (rnd.uniform(110, 190), rnd.uniform(520, 640), rnd.uniform(930, 1010)):
+    for x in (rnd.uniform(110, 190), rnd.uniform(520, 640), rnd.uniform(930, 1010)) if lugar not in SIN_PASTO else ():
         p.append(_arbusto(x, GROUND_Y - 22, rnd.uniform(.7, 1.0), hora, _mezcla(g2 if lugar != "huerto" else "#5DB45C", "#2E8B57", .35)))
     if lugar == "girasoles":
         for i in range(7):
@@ -378,8 +505,8 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
     capas["arboles"] = Capa(_raster(_svg(w, 900, "".join(p), w0, GROUND_Y - 800), escala), w0, GROUND_Y - 800, escala, 0.12)
 
     # suelo
-    c1, c2 = _tono(g1, hora), _tono(g2, hora)
-    borde = _mezcla(c2, INK, .30)
+    c1, c2 = NIEVE_ATARDECER[:2] if lugar == "nieve" and hora == "atardecer" else (_tono(g1, hora), _tono(g2, hora))
+    borde = _mezcla(c2, INK, .30 if lugar != "nieve" else .18)
     curva = lambda y, h: f'M{w0} {y} Q{BG_W / 2} {y - h} {w0 + w} {y}'  # noqa: E731
     p = [f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>',
          f'<path d="{curva(GROUND_Y + 10, 90)} L{w0 + w} {BG_H + 300} L{w0} {BG_H + 300}Z" fill="url(#g)"/><path d="{curva(GROUND_Y + 10, 90)}" stroke="{borde}" stroke-width="5" fill="none"/>']
@@ -391,7 +518,27 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
     if lugar == "huerto":                                                         # surcos
         for i in range(5):
             p.append(f'<path d="{curva(GROUND_Y + 70 + i * 88 + i * i * 6, 50)}" stroke="{_mezcla(c2, INK, .3)}" stroke-width="{7 + i * 2}" fill="none" opacity=".35"/>')
-    for x in range(w0, w0 + w, 38):                                              # orilla de pasto sobre el horizonte
+    if lugar == "playa":                                                          # arena mojada y ondas del viento
+        p.append(f'<path d="{curva(GROUND_Y + 14, 90)}" stroke="{_mezcla(c2, INK, .16)}" stroke-width="22" fill="none"/><path d="{curva(GROUND_Y - 2, 90)}" stroke="{_mezcla("#FFFFFF", c1, .15)}" stroke-width="12" fill="none"/>')
+        for _ in range(16):
+            x, y, l = rnd.uniform(w0, BG_W), rnd.uniform(GROUND_Y + 70, BG_H), rnd.uniform(60, 130)
+            p.append(f'<path d="M{x:.0f} {y:.0f} q{l / 4:.0f} -12 {l / 2:.0f} 0 t{l / 2:.0f} 0" stroke="{_mezcla(c2, INK, .18)}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>')
+        for _ in range(60):
+            p.append(f'<circle cx="{rnd.uniform(w0, w0 + w):.0f}" cy="{rnd.uniform(GROUND_Y + 40, BG_H + 60):.0f}" r="{rnd.uniform(2, 4):.1f}" fill="{_mezcla(c2, INK, .30)}" opacity=".5"/>')
+    elif lugar == "nieve":                                                        # montoncitos y destellos
+        for _ in range(9):
+            x, y, l = rnd.uniform(w0, w0 + w), rnd.uniform(GROUND_Y + 60, BG_H), rnd.uniform(80, 150)
+            p.append(f'<path d="M{x - l:.0f} {y:.0f} Q{x - l * .5:.0f} {y - l * .34:.0f} {x:.0f} {y - l * .32:.0f} T{x + l:.0f} {y:.0f} Q{x:.0f} {y + 16:.0f} {x - l:.0f} {y:.0f}Z" fill="{_mezcla(c1, c2, .25)}"/><path d="M{x - l:.0f} {y:.0f} Q{x:.0f} {y + 18:.0f} {x + l:.0f} {y:.0f}" stroke="{_mezcla(c2, INK, .13)}" stroke-width="7" fill="none" stroke-linecap="round"/>')
+        for _ in range(26):
+            x, y, l = rnd.uniform(w0, w0 + w), rnd.uniform(GROUND_Y + 30, BG_H), rnd.uniform(7, 14)
+            p.append(f'<path d="M{x - l:.0f} {y:.0f} Q{x:.0f} {y:.0f} {x:.0f} {y - l:.0f} Q{x:.0f} {y:.0f} {x + l:.0f} {y:.0f} Q{x:.0f} {y:.0f} {x:.0f} {y + l:.0f} Q{x:.0f} {y:.0f} {x - l:.0f} {y:.0f}Z" fill="#FFFFFF" opacity=".9"/>')
+    elif lugar == "cueva":                                                        # piedras planas y reflejos de los cristales
+        for _ in range(12):
+            x, y, l = rnd.uniform(w0, w0 + w), rnd.uniform(GROUND_Y + 60, BG_H + 40), rnd.uniform(40, 95)
+            p.append(f'<ellipse cx="{x:.0f}" cy="{y + 7:.0f}" rx="{l:.0f}" ry="{l * .24:.0f}" fill="{_mezcla(c2, INK, .35)}" opacity=".6"/><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{l:.0f}" ry="{l * .24:.0f}" fill="{_mezcla(c1, c2, .35)}"/>')
+        for _ in range(7):
+            p.append(f'<ellipse cx="{rnd.uniform(0, BG_W):.0f}" cy="{rnd.uniform(GROUND_Y + 60, BG_H):.0f}" rx="{rnd.uniform(90, 170):.0f}" ry="18" fill="{rnd.choice(CRISTALES)}" opacity=".16"/>')
+    for x in range(w0, w0 + w, 38) if lugar not in SIN_PASTO else ():                                              # orilla de pasto sobre el horizonte
         if lugar != "huerto" or rnd.random() < .35:
             u = (x - w0) / w
             y = GROUND_Y + 16 - 2 * u * (1 - u) * 90
@@ -417,16 +564,17 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
         return None
 
     cosas = []
-    for _ in range({"huerto": 4, "bosque": 4, "girasoles": 0}.get(lugar, 8)):
-        an, al = {"huerto": (160, 140), "bosque": (170, 130)}.get(lugar, (80, 135))
+    for _ in range({"huerto": 4, "bosque": 4, "girasoles": 0, "playa": 4, "nieve": 0, "cueva": 3}.get(lugar, 8)):
+        an, al = {"huerto": (160, 140), "bosque": (170, 130), "playa": (90, 90), "cueva": (150, 130)}.get(lugar, (80, 135))
         q = adorno(an, al, GROUND_Y + 60, BG_H - 60, .7, 1.05)
         if q:
             cosas.append(q)
     for x, y, s in sorted(cosas, key=lambda q: q[1]):
         p.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{(60 if lugar in ("huerto", "bosque") else 24) * s:.0f}" ry="{9 * s:.0f}" fill="{INK}" opacity=".22"/>')
         p.append(_pumpkin(x, y, s, "dia").replace("#FF9F43", _mezcla("#FF9F43", "#3A3570", .34) if hora == "noche" else _tono("#FF9F43", hora)) if lugar == "huerto" else _mushroom(x, y, s, hora) if lugar == "bosque"
+                 else _estrella_mar(x, y, s, hora) if lugar == "playa" else _cristales(x, y - 8, s * .62, rnd.choice(CRISTALES)) if lugar == "cueva"
                  else _flower(x, y, s, rnd.choice(["#FF8FA3", "#FFD166", "#C77DFF", "#FFFFFF", "#4CC9F0"]), hora))
-    for _ in range(26 if lugar != "huerto" else 9):
+    for _ in range(0 if lugar in SIN_PASTO else 26 if lugar != "huerto" else 9):
         x, y = rnd.uniform(w0, w0 + w), rnd.uniform(GROUND_Y + 40, BG_H - 20)
         if not any(k[0] < x < k[2] and k[1] < y < k[3] + 30 for k in cajas):
             p.append(_mata(x, y, rnd.uniform(.6, 1.0), _mezcla(_tono("#5CB84A", hora) if lugar == "huerto" else c2, INK, .14)))
@@ -443,6 +591,17 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
     for i in range(13):
         x = -120 + i * 118 + rnd.uniform(-20, 20)
         p.append(_hoja_forma(x, -46, rnd.uniform(120, 175), rnd.uniform(55, 125), _mezcla(oscuro, "#8BE05E", rnd.uniform(0, .18))))
+    if lugar == "nieve":                       # ramas de pino con nieve arriba y montones de nieve abajo
+        verde, nieve = _mezcla(_tono("#2E8B57", hora), INK, .30), _tono("#F2F7FF", hora)
+        p = [f'<ellipse cx="{x}" cy="{BG_H + 40}" rx="330" ry="120" fill="{nieve}"/>' for x in (-60, BG_W + 60)]
+        for x0, lado in ((-90, 1), (BG_W + 90, -1)):
+            for i in range(17):
+                x, y = x0 + lado * i * 24, -34 + i * 5
+                p.append(f'<path d="M{x} {y} l{lado * 46} {120 - i * 4} M{x} {y} l{lado * -8} {130 - i * 5}" stroke="{_mezcla(verde, "#8FD6B0", rnd.uniform(0, .2))}" stroke-width="17" stroke-linecap="round"/>')
+            p.append(f'<path d="M{x0} -44 L{x0 + lado * 400} 48" stroke="{nieve}" stroke-width="36" stroke-linecap="round"/>')
+    elif lugar == "cueva":                     # roca oscura: techo con puntas y dos piedras en las esquinas
+        roca = "#1A1430"
+        p = [f'<path d="{_picos(w0, w, -30, 190, 150, rnd, True)}" fill="{roca}"/>', *(f'<ellipse cx="{x}" cy="{BG_H + 70}" rx="300" ry="150" fill="{roca}"/>' for x in (-90, BG_W + 90))]
     e = min(escala, 1.0) / 2
     img = _raster(_svg(w, BG_H + 400, "".join(p), w0, -100), e).filter(ImageFilter.GaussianBlur(3))
     capas["cerca"] = Capa(img, w0, -100, e, -0.12)
@@ -451,9 +610,8 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
 
 # ---------------- objetos nuevos ----------------
 
-@lru_cache(maxsize=4)
-def _casita(hora: str, escala: float) -> Image.Image:
-    """Casita de hojas rojas, amarillas y cafés, con su puerta iluminada (caja 860×720, apoyada abajo)."""
+def casita_svg(hora: str) -> str:
+    """Casita de hojas rojas, amarillas y cafés, con su puerta iluminada."""
     rnd = random.Random(5)
     p = [f'<path d="M70 610 C60 330 180 120 350 60 C520 120 640 330 630 610Z" fill="{_tono("#8A5A34", hora)}" stroke="{INK}" stroke-width="10" stroke-linejoin="round"/>']
     for fila in range(6):                        # de abajo arriba, como tejas
@@ -469,7 +627,13 @@ def _casita(hora: str, escala: float) -> Image.Image:
     p.append(f'<path d="M250 612 L250 470 A100 100 0 0 1 450 470 L450 612Z" fill="#5A3A28" stroke="{INK}" stroke-width="10"/>'
              f'<path d="M272 612 L272 476 A78 78 0 0 1 428 476 L428 612Z" fill="#FFCF70"/><path d="M300 612 L300 490 A50 54 0 0 1 400 490 L400 612Z" fill="#FFE9AE"/>'
              + _hoja_forma(350, 66, 100, -120, _tono("#7ED957", hora), INK) + _hoja_forma(350, 66, 100, -58, _tono("#5CC93C", hora), INK))
-    return _raster(_svg(860, 720, "".join(p), -80, -80), escala)
+    return "".join(p)
+
+
+@lru_cache(maxsize=4)
+def _casita(hora: str, escala: float) -> Image.Image:
+    """La casita en su caja de 860×720, apoyada abajo."""
+    return _raster(_svg(860, 720, casita_svg(hora), -80, -80), escala)
 
 
 # ---------------- clima ----------------
@@ -551,10 +715,11 @@ def _plan(spec: dict, chars: list[dict], props: list[dict], bases: list[float], 
         x0, x1 = min(x0, x - m), max(x1, x + m)
         y0 = min(y0, GROUND_Y - 560 if o["nombre"] == "casita_hojas" else GROUND_Y - 760 if en_aire(o) else y0)
         y1 = max(y1, AGUA_Y + 40 if o.get("lugar") == "agua" else PISO_OBJETO if en_suelo(o) else y1)
-    # arriba queda libre la marca de agua (12 % del alto) y abajo la zona de los botones (18 %)
-    ancho_px, alto_px = x1 - x0 + 2 * AIRE, max((y1 - y0) / 0.68, 700)
-    z = max(1.0, min(ZOOM_MAX, BG_W / ancho_px, BG_H / alto_px))
-    zs = (max(1.0, z - MOVIMIENTO), z)
+    # arriba quedan libres el sol y la marca de agua (TECHO) y abajo la zona de los botones (18 %); si alguien vuela muy
+    # alto, la cámara se aleja un poco más que el fondo de siempre
+    ancho_px, alto_px = x1 - x0 + 2 * AIRE, max((max(y1, PISO if y1 > GROUND_Y else 0) + 30 - y0) / (0.815 - TECHO / config.HEIGHT), 700)
+    z = min(ZOOM_MAX, max(1.0, BG_W / ancho_px), max(ZOOM_MIN, BG_H / alto_px))
+    zs = (max(min(z, 1.0), z - MOVIMIENTO), z)
     return (zs if n % 2 == 0 else zs[::-1]), (x0 + x1) / 2, (y0, y1)
 
 
@@ -566,8 +731,10 @@ def _camara(plan: tuple, t: float, dur: float) -> tuple[float, float, float]:
     cy = pies - 0.315 * vh
     if y1 <= GROUND_Y:
         cy = (y0 + y1) / 2 + 0.04 * vh
-    cx = min(max(cx, vw / 2), BG_W - vw / 2)
-    return cx, min(max(cy, vh / 2), BG_H - vh / 2), z
+    cx = min(max(cx, vw / 2), BG_W - vw / 2) if vw < BG_W else BG_W / 2
+    if y1 <= GROUND_Y:
+        cy = min(cy, y0 + vh * (0.5 - TECHO / config.HEIGHT))
+    return cx, min(max(cy, vh / 2 - 180), BG_H - vh / 2 + 180), z
 
 
 # ---------------- cuadro ----------------
@@ -650,24 +817,22 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0) -> I
     chars = sorted(colocar([c for c in spec.get("personajes", []) if c.get("nombre") in DRAW]), key=lambda c: c["nombre"] in FLYERS)
     casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
     props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars)
-    bases = _bases(chars, casita)
+    bases = _aire_libre(chars, casita)
     plan = _plan(spec, chars, props + casita, bases, n)
     cam = _camara(plan, t, dur)
     k, ox, oy = _proyecta(cam)
     ocupado = ocupado_suelo(props, chars) + tuple((int(float(o["x"]) * BG_W - 330), GROUND_Y - 60, int(float(o["x"]) * BG_W + 330), GROUND_Y + 130) for o in casita)
     lienzo = Image.new("RGBA", (config.WIDTH, config.HEIGHT))
-    if lugar in LUGARES:
-        capas = _capas(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""), round(max(plan[0]) * config.WIDTH / BG_W, 3))
-        viento = 0.006 * math.sin(2 * math.pi * t / 4.2 + n)
-        capas["cielo"].pegar(lienzo, cam)
-        capas["nubes"].pegar(lienzo, cam, dx=(n * 6 + t) * 4)
-        capas["colinas"].pegar(lienzo, cam)
-        capas["arboles"].pegar(lienzo, cam, mece=viento)
-        capas["suelo"].pegar(lienzo, cam)
-    else:
-        w, h = config.WIDTH / k, config.HEIGHT / k
-        fondo = background(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""))
-        lienzo.paste(fondo.resize(lienzo.size, Image.BICUBIC, box=(max(0, -ox / k), max(0, -oy / k), min(BG_W, -ox / k + w), min(BG_H, -oy / k + h))))
+    lugar = lugar if lugar in LUGARES else "jardin"
+    capas = _capas(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""), round(max(plan[0]) * config.WIDTH / BG_W, 3))
+    viento = 0.006 * math.sin(2 * math.pi * t / 4.2 + n)
+    capas["cielo"].pegar(lienzo, cam)
+    capas["nubes"].pegar(lienzo, cam, dx=(n * 6 + t) * 4)
+    capas["colinas"].pegar(lienzo, cam)
+    if "olas" in capas:
+        capas["olas"].pegar(lienzo, cam, dx=34 * math.sin(2 * math.pi * t / 5.5 + n))
+    capas["arboles"].pegar(lienzo, cam, mece=viento if lugar != "cueva" else 0.0)
+    capas["suelo"].pegar(lienzo, cam)
     for o in casita:
         x, img = float(o["x"]) * BG_W, _casita(hora, 1.0)
         u = min(1.0, t / .45) if o.get("aparece") else 1.0                   # se arma con un pequeño rebote
@@ -690,9 +855,33 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0) -> I
                               xs.get(foco) if c["nombre"] != foco else None) for i, c in enumerate(chars)]
     _pon_objetos(lienzo, props, t, hora, cam, aire=False, cabezas=cabezas)
     _clima(lienzo, clima, t, semilla + n * 13, delante=True)
-    if lugar in LUGARES:
-        capas["cerca"].pegar(lienzo, cam, mece=viento * 2)
+    z = max(1.0, cam[2])                        # las hojas cercanas nunca se despegan de la orilla del cuadro
+    cerca = (cam[0], min(max(cam[1], BG_H / z / 2), BG_H - BG_H / z / 2), z)
+    capas["cerca"].pegar(lienzo, cerca, mece=viento * 2 if lugar != "cueva" else 0.0)
     return _luz(lienzo.convert("RGB"), hora)
+
+
+def cajas(spec: dict, n: int, t: float) -> tuple[list[tuple[str, tuple]], tuple | None]:
+    """Dónde quedan en el cuadro (px del video) cada personaje y el sol o la luna, sin dibujar nada; lo usa el
+    control de calidad. `t`: 0 al empezar la escena, 1 al terminar. Cuenta lo que vuela y salta."""
+    esc = spec.get("escenario", {})
+    chars = sorted(colocar([c for c in spec.get("personajes", []) if c.get("nombre") in DRAW]), key=lambda c: c["nombre"] in FLYERS)
+    casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
+    props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars)
+    bases = _aire_libre(chars, casita)
+    cam = _camara(_plan(spec, chars, props + casita, bases, n), t, 1)
+    k, ox, oy = _proyecta(cam)
+    out = []
+    for c, base in zip(chars, bases):
+        x, m, h, accion = float(c["x"]) * BG_W, ancho(c["nombre"], c) / 2, _alto(c), c.get("accion")
+        a, b = VISIBLE[c["nombre"]]
+        sube = SALTO if accion == "saltar" else 26 if accion in ("volar", "bailar") else 14
+        out.append((c["nombre"], ((x - m) * k + ox, (base - h * (1 - a) - sube) * k + oy, (x + m) * k + ox, (base - h * (1 - b)) * k + oy)))
+    astro = None
+    if esc.get("lugar") != "cueva" and not sin_sol(esc) and esc.get("cielo") != "sin_luna":
+        (sx, sy), (k, ox, oy) = sol(esc.get("hora", "dia")), _proyecta(cam, 1.0)
+        astro = ((sx - 95) * k + ox, (sy - 95) * k + oy, (sx + 95) * k + ox, (sy + 95) * k + oy)
+    return out, astro
 
 
 def boca(voz, inicio: float, cuadros: int, fps: int) -> list[float]:

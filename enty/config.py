@@ -32,7 +32,7 @@ MUSIC_VOLUME = 0.16
 # Apagado mientras no se apruebe una vista previa: con ENTY_CINE=0 los videos salen exactamente como siempre.
 CINE = os.getenv("ENTY_CINE", "0") == "1"
 # Imagen «estudio» (enty/estudio.py): personajes que actúan, fondos en capas y encuadre más cercano, con el mismo elenco,
-# colores y trazo. Apagada hasta que SM apruebe la muestra; ningún flujo la enciende.
+# colores y trazo. SM la aprobó el 24 dic; la enciende el flujo de los Shorts. Con 0, o si falla, sale la de antes.
 ESTUDIO = os.getenv("ENTY_ESTUDIO", "0") == "1"
 MUSIC_VOLUME_CINE = 0.20  # base de la música cuando baja sola al hablar
 

@@ -1,19 +1,46 @@
-"""Imagen «estudio» de Stories: no cambia el diseño del elenco, nadie sale cortado y ningún flujo la enciende."""
+"""Imagen «estudio» de Stories: no cambia el diseño del elenco, nadie sale cortado, y si falla el video sale con la de antes."""
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from enty import estudio
+from enty import animate, estudio
 from enty.animate import BASE_HEIGHT, BG_H, BG_W, FLYERS, ancho, colocar, colocar_objetos
 from enty.cast import DRAW, EXPRESSIONS, OJOS_CERRADOS
+from enty.scene import PLACES
 
 RAIZ = Path(__file__).resolve().parent.parent
 
 
 class Estudio(unittest.TestCase):
-    def test_apagado_en_los_flujos(self):
-        for f in (RAIZ / ".github" / "workflows").glob("*.yml"):
-            self.assertNotIn("ENTY_ESTUDIO", f.read_text(encoding="utf-8"), f.name)
+    def test_encendida_solo_en_los_shorts(self):
+        """SM la aprobó para los Shorts (24 dic); los largos siguen con su imagen."""
+        con = {f.name for f in (RAIZ / ".github" / "workflows").glob("*.yml") if "ENTY_ESTUDIO" in f.read_text(encoding="utf-8")}
+        self.assertEqual(con, {"short-diario.yml"})
+
+    def test_todos_los_lugares_tienen_fondo(self):
+        self.assertEqual(set(estudio.LUGARES), set(PLACES))
+
+    def test_si_falla_sale_la_imagen_de_antes(self):
+        intentos = []
+
+        def animar(story, durs, out, mouths, con_estudio):
+            intentos.append(con_estudio)
+            if con_estudio:
+                raise RuntimeError("prueba")
+            return out
+
+        with mock.patch.object(animate, "_animar", animar), mock.patch.object(animate.config, "ESTUDIO", True):
+            self.assertEqual(animate.render_scenes({}, [], Path("x.mp4")), Path("x.mp4"))
+        self.assertEqual(intentos, [True, False])
+
+    def test_anima_de_verdad(self):
+        """Un cuento cortito de punta a punta: la prueba de humo encontró un error que solo salía al repartir los cuadros."""
+        escena = {"escenario": {"lugar": "playa", "hora": "dia"}, "personajes": [{"nombre": "lumi", "x": 0.5}]}
+        with tempfile.TemporaryDirectory() as d:
+            out = animate._animar({"scenes": [escena, escena]}, [0.2, 0.2], Path(d) / "v.mp4", None, True)
+            self.assertGreater(out.stat().st_size, 5000)
 
     def test_mismo_dibujo_del_elenco(self):
         """En reposo cada trazo de cast.py sigue igual y en el mismo orden: solo se agrupa para poder moverlo."""
@@ -32,7 +59,11 @@ class Estudio(unittest.TestCase):
                     continue
                 chars = colocar([c for c in sc["personajes"] if c["nombre"] in BASE_HEIGHT])
                 props = colocar_objetos(sc.get("objetos", []), chars)
-                bases = estudio._bases(chars, [])
+                bases = estudio._aire_libre(chars, [])
+                vuelan = [(c, b) for c, b in zip(chars, bases) if c["nombre"] in FLYERS]
+                for i, (a, ya) in enumerate(vuelan):
+                    for b, yb in vuelan[i + 1:]:
+                        self.assertLessEqual(estudio._encimados(a, ya, b, yb), 70, f"{f.name} escena {n + 1}: {a['nombre']} y {b['nombre']}")
                 plan = estudio._plan(sc, chars, props, bases, n)
                 for t in (0, 1):
                     cx, cy, z = estudio._camara(plan, t, 1)
