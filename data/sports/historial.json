@@ -608,5 +608,35 @@
     "youtube_id": "gCUMzKYZQwc",
     "publicar_en": "2026-12-25T21:00:00Z",
     "segundos": 25.8
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "el-pase-hacia-adelante",
+    "title_es": "El pase que estaba prohibido en el fútbol americano 🏈",
+    "deporte": "americano",
+    "tema": "reglas",
+    "youtube_id": "1ldS2kib5ow",
+    "publicar_en": "2026-12-25T23:00:00Z",
+    "segundos": 24.1
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "la-primera-mascota-olimpica",
+    "title_es": "¿Cuál fue la primera mascota olímpica oficial? 🐶",
+    "deporte": "general",
+    "tema": "historia",
+    "youtube_id": "ZzMf4fNOBy4",
+    "publicar_en": "2026-12-26T01:00:00Z",
+    "segundos": 25.2
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "el-gol-olimpico-nacio-en-argentina",
+    "title_es": "¿Por qué se le dice «gol olímpico»? ⚽",
+    "deporte": "futbol",
+    "tema": "orígenes",
+    "youtube_id": "AHxdMBrOu6E",
+    "publicar_en": "2026-12-26T03:00:00Z",
+    "segundos": 27.8
   }
 ]
