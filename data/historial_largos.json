@@ -36,8 +36,7 @@
     "en_lista": true,
     "facebook_id": "1483119757326352",
     "atrasado_en": "2026-12-24T21:49:07Z",
-    "miniatura_en": "2026-12-25T02:11:08Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T02:11:08Z"
   },
   {
     "date": "2026-12-17",
@@ -50,8 +49,7 @@
     "description_es": "Aprende las formas con Enty y sus amigos: círculo, cuadrado, triángulo, rectángulo, estrella, corazón, óvalo y rombo. Dibujamos formas en el aire, las buscamos en casa, escuchamos un cuento sobre una casita hecha de formas, nos movemos y jugamos a las adivinanzas. Ideal para niños de 2 a 6 años.",
     "largo": true,
     "en_lista": true,
-    "miniatura_en": "2026-12-25T01:59:06Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T01:59:06Z"
   },
   {
     "date": "2026-12-19",
@@ -64,8 +62,7 @@
     "description_es": "Aprende las vocales A, E, I, O y U con Enty y sus amigos: cada vocal con su sonido, palabras que empiezan con ella y movimientos con todo el cuerpo. Incluye un cuento corto sobre un picnic, juegos de sonidos, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
     "largo": true,
     "en_lista": true,
-    "miniatura_en": "2026-12-25T01:47:04Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T01:47:04Z"
   },
   {
     "date": "2026-12-20",
@@ -81,8 +78,7 @@
       "f72INUzWO6I"
     ],
     "en_lista": true,
-    "miniatura_en": "2026-12-25T01:35:03Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T01:35:03Z"
   },
   {
     "date": "2026-12-21",
@@ -141,5 +137,26 @@
     "facebook_id": "1499600102320534",
     "miniatura_en": "2026-12-25T00:46:46Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "las-emociones",
+    "title_es": "Aprende las emociones con Enty 💛 | Alegría, tristeza, miedo, enojo y calma | Video para niños",
+    "tema": "las emociones",
+    "youtube_id": "WKc7Xhrcw_U",
+    "publicar_en": "2026-12-25T19:00:00Z",
+    "segundos": 610.9,
+    "description_es": "Aprende las emociones con Enty y sus amigos: la alegría, la tristeza, la sorpresa, el miedo, el enojo y la calma. Incluye un ejercicio de respiración para calmarse, un cuento, baile, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+    "largo": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "compilacion-2026-12-25",
+    "title_es": "Cuentos infantiles para dormir 🌙 | 16 cuentos cortos con Enty y sus amigos",
+    "youtube_id": "oYtTVQkWV-k",
+    "publicar_en": "2026-12-26T00:00:00Z",
+    "segundos": 592.1,
+    "description_es": "16 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
+    "compilacion": true
   }
 ]

@@ -599,8 +599,7 @@
     "en_lista": true,
     "facebook_id": "1040050345843651",
     "instagram_id": "18440842318151620",
-    "miniatura_en": "2026-12-25T05:23:39Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T05:23:39Z"
   },
   {
     "date": "2026-12-23",
@@ -617,8 +616,7 @@
     "facebook_id": "1713626517221891",
     "instagram_id": "17964572301278249",
     "miniatura_en": "2026-12-25T05:11:38Z",
-    "miniatura_429_en": "2026-12-25T04:11:37Z",
-    "miniatura_fallos": 1
+    "miniatura_429_en": "2026-12-25T04:11:37Z"
   },
   {
     "date": "2026-12-23",
@@ -668,8 +666,7 @@
     "en_lista": true,
     "facebook_id": "2129395334349222",
     "instagram_id": "18174533989470774",
-    "miniatura_en": "2026-12-25T03:35:27Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T03:35:27Z"
   },
   {
     "date": "2026-12-24",
@@ -685,8 +682,7 @@
     "en_lista": true,
     "facebook_id": "2293888594511570",
     "instagram_id": "17883719208634395",
-    "miniatura_en": "2026-12-25T03:23:26Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T03:23:26Z"
   },
   {
     "date": "2026-12-24",
@@ -702,8 +698,7 @@
     "en_lista": true,
     "facebook_id": "2198643147391104",
     "instagram_id": "18077063120497953",
-    "miniatura_en": "2026-12-25T03:11:25Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T03:11:25Z"
   },
   {
     "date": "2026-12-24",
@@ -719,8 +714,7 @@
     "en_lista": true,
     "facebook_id": "1140824078959732",
     "instagram_id": "18364049056173175",
-    "miniatura_en": "2026-12-25T02:59:24Z",
-    "miniatura_fallos": 1
+    "miniatura_en": "2026-12-25T02:59:24Z"
   },
   {
     "date": "2026-12-24",
@@ -770,5 +764,99 @@
     "miniatura_puesta": true,
     "instagram_id": "17986674753130897",
     "en_lista": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "la-concha-que-camina",
+    "title_es": "¡Una concha que camina sola! 🦀",
+    "theme": "hacer un amigo nuevo",
+    "setting": "la playa",
+    "moral_es": "a veces el otro también es tímido; un pasito basta para ser amigos",
+    "youtube_id": "k6su1WnZQwQ",
+    "description_es": "¿A sus hijos les cuesta hablar con niños nuevos? Lumi, muy tímida, conoce a un cangrejito igual de tímido. Un cuento sobre hacer amigos nuevos.",
+    "publicar_en": "2026-12-25T13:00:00Z",
+    "segundos": 36.1,
+    "miniatura_en": "2026-12-25T12:25:26Z",
+    "miniatura_429_en": "2026-12-25T12:25:26Z",
+    "en_lista": true,
+    "instagram_id": "18000134460026094"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "la-lluvia-toca-musica",
+    "title_es": "¡La lluvia toca música! 🎶",
+    "theme": "días de lluvia",
+    "setting": "el jardín con lluvia",
+    "moral_es": "hasta un día aburrido esconde algo divertido si escuchas con atención",
+    "youtube_id": "74gbLBDFN4U",
+    "description_es": "¿Qué hacen cuando llueve y no se puede salir? Kiki se aburre hasta que Tito le enseña a escuchar la música de la lluvia. Un cuento para los días en casa.",
+    "publicar_en": "2026-12-25T15:00:00Z",
+    "segundos": 36.1,
+    "miniatura_en": "2026-12-25T14:25:28Z",
+    "miniatura_429_en": "2026-12-25T14:25:28Z",
+    "en_lista": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "nubi-se-queda-cerquita",
+    "title_es": "¿Por qué Tito está tan calladito? 🌸",
+    "theme": "acompañar a un amigo triste",
+    "setting": "el bosque",
+    "moral_es": "a veces quedarse cerquita es la mejor manera de ayudar",
+    "youtube_id": "MN1C-LAtSJQ",
+    "description_es": "¿Cómo acompañamos a alguien que está triste? Nubi no sabe qué decirle a Tito, así que se queda cerquita. Un cuento tierno sobre la empatía.",
+    "publicar_en": "2026-12-25T17:00:00Z",
+    "segundos": 37.5,
+    "miniatura_en": "2026-12-25T16:25:50Z",
+    "miniatura_429_en": "2026-12-25T16:25:50Z",
+    "en_lista": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "un-cuento-mas-tito",
+    "title_es": "¡Uno más, Tito! ¡Otro cuento! 📖",
+    "theme": "aceptar que se acabó por hoy",
+    "setting": "la colina de noche",
+    "moral_es": "lo bonito también nos espera mañana",
+    "youtube_id": "Kti__Ofaba0",
+    "description_es": "¿En su casa también piden «uno más» a la hora de dormir? Enty quiere otro cuento y Tito le enseña que los cuentos esperan hasta mañana. Ideal para leer antes de dormir.",
+    "publicar_en": "2026-12-25T21:00:00Z",
+    "segundos": 36.3
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "kiki-y-la-flor-del-jardin",
+    "title_es": "¡Kiki quiere arrancar una flor! 🌷",
+    "theme": "cuidar las plantas",
+    "setting": "el jardín",
+    "moral_es": "las flores se cuidan donde crecen",
+    "youtube_id": "7tVVDuY2f_w",
+    "description_es": "¿Sus hijos quieren llevarse todas las flores que ven? Kiki quiere arrancar una para Lumi, y Enty le enseña una idea mejor. Un cuento sobre cuidar las plantas.",
+    "publicar_en": "2026-12-25T23:00:00Z",
+    "segundos": 31.5
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "el-eco-de-lumi",
+    "title_es": "¿Quién repite todo lo que dice Lumi? ✨",
+    "theme": "confiar en tu voz",
+    "setting": "la cueva",
+    "moral_es": "tu voz importa, aunque sea bajita",
+    "youtube_id": "hCux1DiI5Yk",
+    "description_es": "¿Tienen en casa un niño que habla muy bajito? Lumi descubre el eco de la cueva y se anima a usar su voz. Un cuento sobre la confianza.",
+    "publicar_en": "2026-12-26T01:00:00Z",
+    "segundos": 37.3
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "la-hoja-barco-de-tito",
+    "title_es": "¡Nubi se llevó la hoja de Tito! 🍃",
+    "theme": "pedir permiso",
+    "setting": "el estanque al atardecer",
+    "moral_es": "antes de usar algo de otro, se pide permiso",
+    "youtube_id": "HOy7rLtnSLQ",
+    "description_es": "¿Sus hijos toman cosas sin preguntar? Nubi se sube a la hoja-barco de Tito sin pedirla, y aprende que preguntar abre la puerta para jugar juntos. Un cuento sobre pedir permiso.",
+    "publicar_en": "2026-12-26T03:00:00Z",
+    "segundos": 32.7
   }
 ]

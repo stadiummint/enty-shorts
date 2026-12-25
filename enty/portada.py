@@ -1,23 +1,22 @@
 """Miniaturas de Enty Stories: dibuja la de cada Short (1080x1920) y pone en YouTube las que faltan.
 
   python -m enty.portada                    pone UNA: la del video que está por salir o, si no hay, una atrasada
-  python -m enty.portada --atrasadas 320    pone las que faltan una por una, durante 320 minutos como mucho
   python -m enty.portada --muestra cuentos/052-*.json --salida /tmp/portadas   solo las dibuja
 
 La miniatura de un Short es una escena del propio cuento con el título encima. La de los largos y las compilaciones
 es la que se hizo al producirlos, guardada en el release `videos`.
 
-YouTube responde 429 («demasiadas miniaturas») si se suben muchas seguidas: se pone una a la vez, con PAUSA_S entre
-una y otra (regla de SM), y una hora de espera tras un 429. La hora de cada una queda en el historial
-(`miniatura_en`) para que la respeten todas las corridas. Primero va siempre el video que está por salir.
+YouTube limita cuántas miniaturas acepta al día por canal: no publica el número, y a Stories le respondió 429
+(«demasiadas miniaturas») después de 10 en unas 3 horas y media (24 dic), y seguía 10 horas después. El canal estrena 9 videos al día, así
+que esos van primero y de las atrasadas se ponen pocas al día (`cupo_atrasadas`), para no dejar sin miniatura a un
+video que está por salir. Entre una y otra pasan PAUSA_S, y una hora tras un 429. La hora de cada una queda en el
+historial (`miniatura_en`) para que la respeten todas las corridas.
 """
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -125,7 +124,20 @@ def pendientes(entradas: list[dict], ahora: datetime) -> list[dict]:
     salieron = sorted((h for h in pend if (h.get("publicar_en") or "") <= iso),
                       key=lambda h: h.get("publicar_en") or "", reverse=True)
     salieron.sort(key=lambda h: (h.get("miniatura_fallos", 0), not (h.get("largo") or h.get("compilacion"))))
-    return por_salir + salieron
+    return por_salir + salieron[:cupo_atrasadas(entradas, ahora)]
+
+
+def cupo_atrasadas(entradas: list[dict], ahora: datetime) -> int:
+    """Cuántas miniaturas de videos ya publicados se pueden poner ahora. Ninguna si YouTube dio un 429 en las últimas
+    24 h; si no, una al día y una más por cada 5 días seguidos sin 429, por si el límite del canal ya subió."""
+    ultimo = max((h["miniatura_429_en"] for h in entradas if h.get("miniatura_429_en")), default="2026-12-24T00:00:00Z")
+    dias = (ahora - _t(ultimo)).total_seconds() / 86400
+    if dias < 1:
+        return 0
+    ayer = (ahora - timedelta(days=1)).strftime(ISO)
+    hechas = sum(1 for h in entradas if h.get("miniatura_puesta") and h.get("miniatura_en", "") > ayer
+                 and h["miniatura_en"] > (h.get("publicar_en") or ""))
+    return max(0, 1 + int(dias // 5) - hechas)
 
 
 def espera(entradas: list[dict], ahora: datetime) -> float:
@@ -157,11 +169,27 @@ def imagen(h: dict) -> Path:
     raise RuntimeError(f"no encuentro el guion de {h['slug']}")
 
 
-def poner(yt, video_id: str, thumb: Path) -> str:
+def _youtube():
+    from googleapiclient.discovery import build
+
+    from .publish import _creds
+
+    return build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+
+
+def poner(video_id: str, thumb: Path) -> str:
     from googleapiclient.http import MediaFileUpload
 
+    def subir():
+        _youtube().thumbnails().set(videoId=video_id,
+                                    media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+
     try:
-        yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+        try:
+            subir()
+        except OSError as exc:   # se cortó la conexión: no es respuesta de YouTube, se repite una vez
+            print(f"   Se cortó la conexión ({exc}); lo repito.")
+            subir()
         return PUESTA
     except Exception as exc:  # noqa: BLE001
         txt = str(exc)
@@ -192,19 +220,19 @@ def _leer() -> dict[str, list[dict]]:
     return {f: json.loads((config.ROOT / f).read_text(encoding="utf-8")) for f in HISTORIALES}
 
 
-def una(yt) -> str | None:
+def una() -> str | None:
     """Pone la que toca y lo anota. None si no hay ninguna o todavía hay que esperar."""
     hist = _leer()
     todas = [h for v in hist.values() for h in v]
     ahora = datetime.now(timezone.utc)
     pend = pendientes(todas, ahora)
     if not pend or espera(todas, ahora) > 0:
-        print(f"{len(pend)} miniaturas por poner; faltan {espera(todas, ahora) / 60:.0f} min para la siguiente.")
+        print(f"{len(pend)} miniaturas por poner ahora; espera: {espera(todas, ahora) / 60:.0f} min.")
         return None
     h = pend[0]
     print(f"{len(pend)} por poner; va {h['slug']} ({h['youtube_id']}, sale {h.get('publicar_en')}).", flush=True)
     try:
-        r = poner(yt, h["youtube_id"], imagen(h))
+        r = poner(h["youtube_id"], imagen(h))
     except Exception as exc:  # noqa: BLE001 — una imagen que no se pudo hacer no detiene a las demás
         print(f"   No pude hacer la miniatura: {str(exc)[:300]}")
         r = FALLO
@@ -215,47 +243,8 @@ def una(yt) -> str | None:
     return r
 
 
-def _al_dia() -> None:
-    subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=config.ROOT, check=True)
-    subprocess.run(["git", "checkout", "-q", "-f", "--detach", "FETCH_HEAD"], cwd=config.ROOT, check=True)
-
-
-def atrasadas(yt, minutos: int) -> list[str]:
-    """Pone las que faltan una por una. Entre una y otra lee el historial de main y guarda ahí lo que puso, para que
-    ninguna otra corrida la repita. Se detiene si no queda ninguna o si YouTube no da permiso."""
-    from salud.guardar import guardar
-
-    fin, hechas = time.monotonic() + minutos * 60, []
-    while True:
-        _al_dia()
-        todas = [h for v in _leer().values() for h in v]
-        ahora = datetime.now(timezone.utc)
-        if not pendientes(todas, ahora):
-            print("No queda ninguna miniatura por poner.")
-            break
-        falta = espera(todas, ahora)
-        if time.monotonic() + falta >= fin:
-            print("Se acabó el tiempo de esta corrida.")
-            if PUESTA in hechas and os.getenv("GITHUB_OUTPUT"):   # si no puso ninguna, relanzar sería insistir en vano
-                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-                    fh.write("seguir=si\n")
-            break
-        if falta:
-            time.sleep(falta + 1)
-            continue
-        r = una(yt)
-        guardar("Historial: miniatura de Stories", list(HISTORIALES))
-        if r:
-            hechas.append(r)
-        if r == SIN_PERMISO:
-            break
-    print(f"Puestas: {hechas.count(PUESTA)} de {len(hechas)} intentos.")
-    return hechas
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.portada")
-    ap.add_argument("--atrasadas", type=int, metavar="MINUTOS")
     ap.add_argument("--muestra", nargs="*", metavar="GUION")
     ap.add_argument("--salida", default="/tmp/portadas")
     a = ap.parse_args()
@@ -264,14 +253,8 @@ def main() -> None:
             story = json.loads(Path(g).read_text(encoding="utf-8"))
             print(portada_short(story, Path(a.salida) / f"{story['slug']}.jpg"))
         return
-    from googleapiclient.discovery import build
-
-    from .publish import _creds
-
-    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
-    hechas = atrasadas(yt, a.atrasadas) if a.atrasadas else [una(yt)]
-    if SIN_PERMISO in hechas or FALLO in hechas:
-        sys.exit("Alguna miniatura no se pudo poner (detalle arriba).")
+    if una() in (SIN_PERMISO, FALLO):
+        sys.exit("La miniatura no se pudo poner (detalle arriba).")
 
 
 if __name__ == "__main__":
