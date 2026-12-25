@@ -485,8 +485,12 @@ def render_scenes(story: dict, durs: list[float], out: Path, mouths: list[list[b
         frames = int(round(dur * fps))
         focus = spec.get("protagonista")
         for f in range(frames):
-            talk = bool(mouths and f < len(mouths[si]) and mouths[si][f])
-            frame = scene_frame(spec, f / fps, dur, si, focus, talk)
+            boca = mouths[si][f] if mouths and f < len(mouths[si]) else 0
+            if config.ESTUDIO:
+                from . import estudio
+                frame = estudio.scene_frame(spec, f / fps, dur, si, float(boca))
+            else:
+                frame = scene_frame(spec, f / fps, dur, si, focus, bool(boca))
             if last is not None and f < fade_frames:
                 frame = Image.blend(last, frame, (f + 1) / (fade_frames + 1))
             proc.stdin.write(frame.tobytes())
