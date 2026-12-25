@@ -1,0 +1,86 @@
+{
+  "slug": "el-campo-de-golf-que-cierra-los-domingos",
+  "deporte": "golf",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué el campo de golf más famoso cierra los domingos? ⛳",
+  "title_en": "Why does golf's most famous course close on Sundays? ⛳",
+  "miniatura": "Cerrado los domingos",
+  "description_es": "El Old Course de St Andrews, en Escocia, casi siempre cierra al golf los domingos. Ese día la gente pasea ahí con sus perros y hace picnics. Solo abre en ocasiones como el Abierto Británico.",
+  "description_en": "The Old Course at St Andrews, Scotland, is almost always closed to golf on Sundays. That day people walk their dogs and have picnics on it. It opens only for occasions like The Open.",
+  "hashtags": [
+    "Golf",
+    "StAndrews",
+    "Escocia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nationalclubgolfer.com/tour/why-is-the-old-course-closed-on-sundays",
+    "https://golf.com/travel/old-course-st-andrews-dogs-sundays/"
+  ],
+  "verificado": "2026-12-25: cierre de domingo por motivos religiosos y uso público con perros (las dos); frase de Old Tom Morris y picnics (National Club Golfer); excepciones como el Abierto (las dos).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el campo de golf más famoso del mundo cierra los domingos? Se vuelve parque.",
+      "narration_en": "Why does the world's most famous golf course close on Sundays? It turns into a park.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Es el Old Course de Saint Andrews, en Escocia.",
+      "narration_en": "It's the Old Course at Saint Andrews, in Scotland.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "SCO"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Hace siglos, jugar en domingo iba contra la religión, y la costumbre quedó.",
+      "narration_en": "Centuries ago, playing golf on a Sunday went against religion, and the custom stuck.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "sostiene",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Cuando pidieron abrirlo, su encargado, Tom Morris, contestó: si el golfista no necesita descanso, el campo sí.",
+      "narration_en": "When people asked to open it, its keeper, Tom Morris, answered: if the golfer doesn't need a rest, the course does.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así que los domingos mandan los perros y los picnics. ¿Tú llevarías al tuyo? Comenta.",
+      "narration_en": "So on Sundays, dogs and picnics rule. Would you take yours? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "parque",
+        "accion": "olfatear",
+        "objeto": "pelota_golf",
+        "persona": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}

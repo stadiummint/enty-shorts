@@ -1,0 +1,115 @@
+{
+  "slug": "por-que-los-ultimos-partidos-son-a-la-misma-hora",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué los últimos partidos del grupo son a la misma hora? ⚽",
+  "title_en": "Why do the last group games kick off at the same time? ⚽",
+  "miniatura": "A la misma hora",
+  "description_es": "En España 1982, Alemania y Austria jugaron un día después que Argelia y ya sabían qué resultado las clasificaba a las dos. Desde México 1986, los últimos partidos de cada grupo del Mundial empiezan al mismo tiempo.",
+  "description_en": "At Spain 1982, West Germany and Austria played a day after Algeria and already knew which result would send both through. Since Mexico 1986, the last games of each World Cup group kick off at the same time.",
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://theanalyst.com/articles/disgrace-gijon-west-germany-austria-1982-world-cup-stats",
+    "https://foxsports.com/stories/soccer/world-cups-101-most-memorable-moments-the-disgrace-of-gijon"
+  ],
+  "verificado": "2026-12-25: 25 de junio de 1982, gol de Hrubesch al minuto 10, Argelia había jugado un día antes (The Analyst); el 1-0 clasificaba a los dos y desde 1986 se juegan a la misma hora (Fox Sports). No se probó ningún acuerdo: no se dice que lo hubo.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los últimos partidos de cada grupo del Mundial empiezan a la misma hora?",
+      "narration_en": "Why do the last games in each World Cup group kick off at the same time?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos ochenta y dos, Argelia terminó un día antes que sus rivales.",
+      "narration_en": "In nineteen eighty-two, Algeria finished their group a day before their rivals.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1982",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1982",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Alemania y Austria ya sabían que un uno a cero clasificaba a las dos.",
+      "narration_en": "Germany and Austria walked out knowing a one-nil would send both of them through.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "GER",
+        "visitante": "AUT",
+        "goles_local": 1,
+        "goles_visitante": 0,
+        "extra": "1982"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "marcador": [
+          "GER",
+          "AUT",
+          1,
+          0
+        ]
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El gol cayó al minuto diez, y Argelia quedó fuera.",
+      "narration_en": "The goal came in the tenth minute, and Algeria were out.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "porteria": true,
+        "cifra": {
+          "valor": "10",
+          "etiqueta": "MINUTO",
+          "etiqueta_en": "MINUTE"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde México ochenta y seis van al mismo tiempo. ¿Te parece justo? Comenta.",
+      "narration_en": "Since Mexico eighty-six they kick off together. Fair enough? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

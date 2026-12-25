@@ -1,0 +1,85 @@
+{
+  "slug": "por-que-los-nadadores-usan-dos-gorros",
+  "deporte": "natacion",
+  "tema": "ciencia",
+  "title_es": "¿Por qué los nadadores usan dos gorros? 🏊",
+  "title_en": "Why do swimmers wear two caps? 🏊",
+  "miniatura": "Dos gorros, no uno",
+  "description_es": "Muchos nadadores olímpicos usan un gorro de látex y encima uno de silicón. El de abajo se ajusta a la cabeza, el de arriba no se arruga y entre los dos queda atrapada la correa de los goggles.",
+  "description_en": "Many Olympic swimmers wear a latex cap with a silicone one on top. The inner cap grips the head, the outer one doesn't wrinkle, and the goggle strap stays trapped between them.",
+  "hashtags": [
+    "Natacion",
+    "JuegosOlimpicos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://qz.com/756150/why-do-some-olympic-swimmers-wear-two-caps",
+    "https://www.mentalfloss.com/sports/olympics/why-do-olympic-swimmers-wear-two-caps"
+  ],
+  "verificado": "2026-12-25: látex abajo, silicón arriba, menos arrugas y menos resistencia, y goggles sujetos entre los dos (las dos fuentes).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué muchos nadadores olímpicos usan dos gorros, uno encima del otro?",
+      "narration_en": "Why do many Olympic swimmers wear two caps, one on top of the other?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "GORROS",
+          "etiqueta_en": "CAPS"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El de abajo es de látex: aprieta bien la cabeza, pero en el agua se arruga.",
+      "narration_en": "The bottom one is latex: it grips the head well, but it wrinkles in the water.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y cada arruga lo va frenando.",
+      "narration_en": "And every wrinkle slows the swimmer down.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El de arriba es de silicón, queda liso y corta mejor el agua.",
+      "narration_en": "The top one is silicone, stays smooth and cuts through the water better.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Además, la correa de los goggles queda atrapada entre los dos y no se mueve. ¿Tú con cuántos gorros nadas? Comenta.",
+      "narration_en": "Plus, the goggle strap gets trapped between them and stays put. How many caps do you swim with? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "goggles"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

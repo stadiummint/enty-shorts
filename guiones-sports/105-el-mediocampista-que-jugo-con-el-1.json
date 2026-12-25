@@ -1,0 +1,118 @@
+{
+  "slug": "el-mediocampista-que-jugo-con-el-1",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué un mediocampista jugó un Mundial con el 1? ⚽",
+  "title_en": "Why did a midfielder wear number 1 at a World Cup? ⚽",
+  "miniatura": "El 1 no era portero",
+  "description_es": "En España 1982, Argentina repartió los números por orden alfabético de apellido. Por eso Osvaldo Ardiles, mediocampista, jugó con el 1. Maradona fue la excepción: se quedó con el 10.",
+  "description_en": "At Spain 1982, Argentina gave out shirt numbers in alphabetical order by surname. That's why midfielder Osvaldo Ardiles wore number 1. Maradona was the exception and kept the 10.",
+  "hashtags": [
+    "Futbol",
+    "Argentina",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Osvaldo_Ardiles",
+    "https://futbolretro.es/los-dorsales-de-argentina-en-los-mundiales/?lang=en"
+  ],
+  "verificado": "2026-12-25: Ardiles con el 1 en 1982 por orden alfabético y Maradona con el 10 por excepción (las dos); los números alfabéticos de 1974 a 1986 (Fútbol Retro).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué un mediocampista jugó un Mundial con el uno, el número del portero?",
+      "narration_en": "Why did a midfielder play a World Cup wearing number one, the goalkeeper's number?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "porteria": true,
+        "camiseta": "azul",
+        "numero": "1",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue Osvaldo Ardiles, con Argentina, en España mil novecientos ochenta y dos.",
+      "narration_en": "It was Osvaldo Ardiles, with Argentina, at Spain nineteen eighty-two.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1982",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ARG"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los números se repartieron por orden alfabético, y su apellido empieza con A.",
+      "narration_en": "Numbers were handed out in alphabetical order, and his surname starts with A.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "camiseta": "azul",
+        "numero": "1",
+        "pelo": "corto",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Hubo una excepción: Diego Maradona pidió el diez, y se lo dieron.",
+      "narration_en": "There was one exception: Diego Maradona asked for the ten, and he got it.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "camiseta": "azul",
+        "numero": "1",
+        "pelo": "corto",
+        "cifra": {
+          "valor": "10",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así que Ardiles jugó de uno sin ser portero. ¿Qué número te tocaría por tu apellido? Comenta.",
+      "narration_en": "So Ardiles wore the one without being a goalkeeper. What number would your surname get you? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "porteria": true,
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "azul",
+        "numero": "1",
+        "pelo": "corto"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

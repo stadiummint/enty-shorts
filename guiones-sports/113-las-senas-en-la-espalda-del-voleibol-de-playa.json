@@ -1,0 +1,98 @@
+{
+  "slug": "las-senas-en-la-espalda-del-voleibol-de-playa",
+  "deporte": "voleibol",
+  "tema": "curiosidades",
+  "title_es": "¿Qué significan las señas en la espalda del voleibol de playa? 🏐",
+  "title_en": "What do the hand signals in beach volleyball mean? 🏐",
+  "miniatura": "Señas en la espalda",
+  "description_es": "En el voleibol de playa, quien bloquea le avisa a su pareja con los dedos en la espalda: un dedo, tapa la línea; dos dedos, tapa la diagonal. Cada mano habla de un rival distinto.",
+  "description_en": "In beach volleyball, the blocker tells their partner the plan with fingers behind the back: one finger means block the line, two fingers mean block the angle. Each hand is about a different opponent.",
+  "hashtags": [
+    "Voleibol",
+    "VoleibolDePlaya",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://avp.com/news/hand-signals-101-with-emily-day/",
+    "https://www.mentalfloss.com/sports/olympics/what-do-beach-volleyball-hand-signals-mean"
+  ],
+  "verificado": "2026-12-25: quién da la seña, un dedo línea, dos dedos diagonal y cada mano para un lado de la cancha (las dos); ocultas al rival (AVP).",
+  "scenes": [
+    {
+      "narration_es": "¿Qué significan las señas que hacen en la espalda en el voleibol de playa?",
+      "narration_en": "What do the signals behind the back mean in beach volleyball?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "playa",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Son un mensaje secreto: quien bloquea le avisa a su pareja sin que el rival lo vea.",
+      "narration_en": "They're a secret message: the blocker tells their partner the plan without the other team seeing it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "playa",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Un dedo: yo tapo el remate recto, el de la línea.",
+      "narration_en": "One finger means: I'll block the straight shot, down the line.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "playa",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "UN DEDO",
+          "etiqueta_en": "ONE FINGER"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Dos dedos: yo tapo la diagonal, tú cuida la línea.",
+      "narration_en": "Two fingers: I'll block the angle, you cover the line.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "playa",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "DEDOS",
+          "etiqueta_en": "FINGERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y cada mano habla de un rival distinto. ¿Ya conocías el código? Comenta.",
+      "narration_en": "And each hand is about a different opponent. Did you know the code? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "playa",
+        "accion": "presentar",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

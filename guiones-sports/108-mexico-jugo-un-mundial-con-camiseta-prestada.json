@@ -1,0 +1,112 @@
+{
+  "slug": "mexico-jugo-un-mundial-con-camiseta-prestada",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué México jugó con camiseta prestada en un Mundial? ⚽",
+  "title_en": "Why did Mexico play a World Cup game in borrowed shirts? ⚽",
+  "miniatura": "Camiseta prestada",
+  "description_es": "En Brasil 1950, México y Suiza llegaron al partido vestidos de rojo. México terminó jugando con la camiseta azul y blanca que le prestó un club de Porto Alegre. Suiza ganó 2 a 1.",
+  "description_en": "At Brazil 1950, Mexico and Switzerland both turned up in red. Mexico ended up playing in blue and white shirts lent by a club from Porto Alegre. Switzerland won 2-1.",
+  "hashtags": [
+    "Futbol",
+    "Mexico",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nmas.com.mx/deportes/el-dia-que-mexico-uso-la-playera-prestada-de-un-club-brasileno-ante-suiza/",
+    "https://www.record.com.mx/historia/a-24-dias-mexico-fue-la-primera-seleccion-que-jugo-todo-un-partido-mundialista-con-uniforme-prestado-en-1950-2026051503240318268"
+  ],
+  "verificado": "2026-12-25: 2 de julio de 1950, los dos de rojo o guinda, camiseta azul y blanca prestada por un club de Porto Alegre, Suiza 2-1 (las dos); un solo uniforme por selección (las dos). N+ dice que el club fue el Cruzeiro y Récord que fue el Gremio: por eso solo se dice «un club de Porto Alegre».",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas llegar a un Mundial y jugar con camiseta prestada? Le pasó a México.",
+      "narration_en": "Can you imagine reaching a World Cup and playing in a borrowed shirt? It happened to Mexico.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en Brasil, en mil novecientos cincuenta, contra Suiza: los dos equipos vestían de rojo.",
+      "narration_en": "It was in Brazil, in nineteen fifty, against Switzerland: both teams wore red.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1950",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "pelo": "corto",
+        "accion": "senalar",
+        "camiseta": "rojo",
+        "cifra": {
+          "valor": "1950",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En esa época las selecciones casi nunca llevaban un segundo uniforme, y México tampoco.",
+      "narration_en": "Back then national teams rarely carried a second kit, and neither did Mexico.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "MEX"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Un club de Porto Alegre les prestó camisetas de rayas azules y blancas.",
+      "narration_en": "A club from Porto Alegre lent them blue and white striped shirts.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "pelo": "corto",
+        "accion": "presentar",
+        "objeto": "balon",
+        "camiseta": "azul"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Suiza ganó dos a uno. ¿Tú habrías cedido la camiseta? Comenta.",
+      "narration_en": "Switzerland won two to one. Would you have given up your shirt? Comment below.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "MEX",
+        "visitante": "SUI",
+        "goles_local": 1,
+        "goles_visitante": 2,
+        "extra": "1950"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "pelo": "corto",
+        "accion": "senalar",
+        "camiseta": "azul",
+        "marcador": [
+          "MEX",
+          "SUI",
+          1,
+          2
+        ]
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "slug": "12-porques-del-basquet",
+  "title_es": "12 porqués del básquet que casi nadie sabe responder 🏀",
+  "title_en": "12 basketball questions almost nobody can answer 🏀",
+  "miniatura": "Los porqués del básquet",
+  "description_es": "Por qué los Lakers se llaman así si en Los Ángeles no hay tantos lagos, por qué rechinan los tenis y por qué el aro se dobla. Doce respuestas del básquet, cada una con dos fuentes o más.",
+  "description_en": "Why the Lakers are named after lakes, why sneakers squeak and why the rim bends. Twelve basketball answers, each checked against two or more sources.",
+  "tags": [
+    "curiosidades del básquet",
+    "historia del básquet",
+    "NBA",
+    "reglas del básquet",
+    "por qué",
+    "Lakers",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Basquet",
+    "NBA",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-25: cada respuesta con 2 fuentes abiertas o más. Primer cinco contra cinco: se suele citar Chicago-Iowa de 1896, otras fuentes dan Yale-Penn de 1897, por eso se dice «suele citarse». Salto tras cada canasta: eliminado en la temporada 1937-38. Rechinido: estudio publicado en Nature en febrero de 2026. Alley-oop: el origen francés es el más probable, no seguro. Resorte de Ehrat: cultivadora según Wikipedia y la biografía del Smithsonian.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué un equipo de Los Ángeles se llama como los lagos de otro estado?",
+      "narration_en": "Why is a Los Angeles team named after the lakes of another state?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy van doce preguntas del básquet que has tenido enfrente mil veces y que casi nadie sabe responder.",
+      "narration_en": "Today, twelve basketball questions that have been right in front of you and that almost nobody can answer.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un resorte de tractor, un grito de circo, un piso hecho con sobras y unos tenis que tocan música.",
+      "narration_en": "There's a farm machine spring, a circus shout, a floor made of leftovers and sneakers that play music.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Los Lakers sin lagos",
+      "capitulo_en": "The Lakers without lakes",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+        "https://csmonitor.com/1982/0211/021139.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los Lakers se llaman así? La palabra viene de «lake», lago en inglés.",
+          "narration_en": "Why are the Lakers called that? The word comes from lake.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El equipo no nació en California. Empezó a jugar en Mineápolis, en mil novecientos cuarenta y siete.",
+          "narration_en": "The team wasn't born in California. It started playing in Minneapolis, in nineteen forty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1947",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "A Minnesota le dicen la tierra de los diez mil lagos, y de ahí salió el nombre.",
+          "narration_en": "Minnesota is known as the land of ten thousand lakes, and that's where the name came from.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10000"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos sesenta se mudaron a Los Ángeles y decidieron no cambiarlo.",
+          "narration_en": "In nineteen sixty they moved to Los Angeles and decided not to change it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1960",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El dueño bromeó: no podíamos ponerles los Oceánicos. Además, ya tenían muchos trofeos con ese nombre.",
+          "narration_en": "The owner joked: we couldn't call them the Oceaneers. Besides, they already had plenty of trophies with that name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Suena tan natural que hoy casi nadie se pregunta dónde quedó el agua.",
+          "narration_en": "It sounds so natural that today hardly anyone asks where the water went.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El jazz de Utah",
+      "capitulo_en": "The jazz of Utah",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+        "https://csmonitor.com/1982/0211/021139.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y por qué el equipo de Utah se llama Jazz, si esa música es de Nueva Orleans?",
+          "narration_en": "And why is Utah's team called the Jazz, if that music comes from New Orleans?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Por lo mismo: el equipo nació en Nueva Orleans, en mil novecientos setenta y cuatro.",
+          "narration_en": "Same reason: the team was born in New Orleans, in nineteen seventy-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1974",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los aficionados eligieron el nombre en un concurso. Le ganó a opciones como Blues, Pilotos y Caballeros.",
+          "narration_en": "Fans picked the name in a contest. It beat options like Blues, Pilots and Knights.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cinco años después se mudaron a Salt Lake City. Pensaron en otro nombre y al final se quedaron con el de siempre.",
+          "narration_en": "Five years later they moved to Salt Lake City. They thought about a new name and kept the old one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1979",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Les gustó que nadie más se llamara así, y que sonara a un juego rápido e improvisado.",
+          "narration_en": "They liked that nobody else had it, and that it sounded like fast, improvised basketball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Dos equipos, dos mudanzas y dos nombres que cuentan de dónde vienen, no dónde juegan.",
+          "narration_en": "Two teams, two moves and two names that tell you where they came from, not where they play.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "De nueve a cinco jugadores",
+      "capitulo_en": "From nine players to five",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.history.com/articles/how-a-canadian-invented-basketball",
+        "https://en.wikipedia.org/wiki/History_of_basketball",
+        "https://www.basketballmanitoba.ca/2006/08/rules-history.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué juegan cinco contra cinco? Al principio eran muchos más.",
+          "narration_en": "Why is it five against five? At first there were many more.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En el primer partido de la historia fueron nueve por lado. La clase tenía dieciocho alumnos y la partieron en dos.",
+          "narration_en": "The first game ever was nine a side. The class had eighteen students and they split it in half.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Las primeras reglas aceptaban desde tres hasta cuarenta jugadores, según el tamaño del salón.",
+          "narration_en": "The first rules allowed anywhere from three to forty players, depending on the size of the room.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "40"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El primer cinco contra cinco que suele citarse es de enero de mil ochocientos noventa y seis, en Iowa.",
+          "narration_en": "The first five-on-five usually mentioned was in January of eighteen ninety-six, in Iowa.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1896",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los visitantes, de Chicago, ganaron quince a doce.",
+          "narration_en": "The visitors, from Chicago, won fifteen to twelve.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "Iowa",
+            "visitante": "Chicago",
+            "goles_local": 12,
+            "goles_visitante": 15,
+            "extra": "1896"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Para mil novecientos, el cinco ya era la regla. Imagina hoy a cuarenta persiguiendo el mismo balón.",
+          "narration_en": "By nineteen hundred, five was the rule. Imagine forty people chasing the same ball today.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los números prohibidos",
+      "capitulo_en": "The forbidden numbers",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://scrippsnews.com/stories/why-ncaa-basketball-players-can-t-wear-digits-6-through-9/",
+        "https://defector.com/college-basketball-players-can-wear-digits-above-5-again"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en el básquet universitario nadie usaba el seis, el siete, el ocho ni el nueve?",
+          "narration_en": "Why did nobody in college basketball wear six, seven, eight or nine?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Mira tu mano: tienes cinco dedos, y ahí está la respuesta.",
+          "narration_en": "Look at your hand: you have five fingers, and there is the answer.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuando el árbitro marca una falta, le muestra el número del jugador a la mesa con los dedos.",
+          "narration_en": "When the referee calls a foul, he shows the player's number to the scorer's table with his fingers.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Un veintitrés es fácil: dos dedos en una mano y tres en la otra. Un sesenta y ocho no se puede.",
+          "narration_en": "Twenty-three is easy: two fingers on one hand and three on the other. Sixty-eight is impossible.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "23"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por eso el número más alto permitido en Estados Unidos era el cincuenta y cinco.",
+          "narration_en": "That's why the highest number allowed in the United States was fifty-five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "55"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La regla venía de los años cincuenta y cayó en dos mil veintitrés. Ahora se vale del cero al noventa y nueve.",
+          "narration_en": "The rule dated from the fifties and fell in twenty twenty-three. Now anything from zero to ninety-nine is fine.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1957",
+              "2023"
+            ]
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El gran Bill Russell alcanzó a usar el seis en la universidad, justo antes de que lo prohibieran.",
+          "narration_en": "The great Bill Russell got to wear six in college, right before it was banned.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El salto después de cada canasta",
+      "capitulo_en": "A jump ball after every basket",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www2.ljworld.com/news/2003/apr/06/mayer_you_gotta/",
+        "https://www.basketballmanitoba.ca/2006/08/rules-history.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué después de una canasta saca el otro equipo? Durante décadas no fue así.",
+          "narration_en": "Why does the other team get the ball after a basket? For decades it didn't work that way.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Cada vez que alguien anotaba, todos volvían al centro y el árbitro lanzaba el balón al aire.",
+          "narration_en": "Every time someone scored, everybody went back to the center and the referee tossed the ball up.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un equipo con el jugador más alto podía anotar, ganar el salto y volver a atacar.",
+          "narration_en": "A team with the tallest player could score, win the jump and attack again.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Eso se terminó en la temporada de mil novecientos treinta y siete.",
+          "narration_en": "That ended in the nineteen thirty-seven season.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1937",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Desde entonces el juego casi no se detiene, y el salto quedó para el arranque.",
+          "narration_en": "Since then the game hardly stops, and the jump was left for the opening.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Imagina un partido de hoy con un salto después de cada canasta. No se acabaría nunca.",
+          "narration_en": "Imagine a game today with a jump ball after every basket. It would never end.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La madera de las canchas",
+      "capitulo_en": "The wood on the court",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.si.com/nba/2015/12/02/nba-hardwood-floors-basketball-court-celtics-nets-magic-nuggets-hornets",
+        "https://www.wunc.org/sports/2025-04-02/maple-hardwood-the-very-foundation-of-the-final-four-is-ingrained-with-basketballs-rich-history"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué casi todas las canchas de la NBA son de la misma madera?",
+          "narration_en": "Why are almost all NBA courts made of the same wood?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es arce, el árbol cuya hoja aparece en la bandera de Canadá.",
+          "narration_en": "It's maple, the tree whose leaf is on Canada's flag.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se usa porque es más duro que otras maderas, tiene la veta más cerrada y es de color claro.",
+          "narration_en": "It's used because it's harder than other woods, has a tighter grain and is light in color.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Tiene que aguantar mucho: en una arena, el piso se quita y se pone unas setenta veces al año.",
+          "narration_en": "It has to take a lot: in one arena, the floor is swapped in and out about seventy times a year.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "70"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La madera viene sobre todo del norte de Estados Unidos, de lugares como Wisconsin y Michigan.",
+          "narration_en": "The wood comes mostly from the northern United States, from places like Wisconsin and Michigan.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En un conteo de dos mil quince, veintinueve de los treinta equipos la usaban. ¿Quién era el otro?",
+          "narration_en": "In a two thousand fifteen count, twenty-nine of the thirty teams used it. Who was the other one?",
+          "visual": {
+            "tipo": "numero",
+            "valor": "29"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El piso de sobras de Boston",
+      "capitulo_en": "Boston's floor of leftovers",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://nbcsportsboston.com/nba/boston-celtics/ever-wonder-series-why-do-the-celtics-have-a-parquet-floor/335971",
+        "https://www.woodfloorbusiness.com/business/history/article/15125488/vintage-moments-why-does-the-celtics-court-have-square-panels"
+      ],
+      "scenes": [
+        {
+          "narration_es": "Boston. ¿Por qué la cancha de los Celtics parece un tablero de cuadros?",
+          "narration_en": "Boston. Why does the Celtics' court look like a checkerboard?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El piso se encargó en mil novecientos cuarenta y seis, justo después de la guerra, y faltaba madera.",
+          "narration_en": "The floor was ordered in nineteen forty-six, right after the war, and lumber was scarce.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1946",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Entonces juntaron sobras de roble. Como eran pedazos cortos, los acomodaron en cuadros para aprovecharlos todos.",
+          "narration_en": "So they gathered scraps of oak. The pieces were short, so they laid them in squares to use them all.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Salieron doscientos cuarenta y siete paneles, unidos con tornillos.",
+          "narration_en": "That made two hundred forty-seven panels, held together with bolts.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "247"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Costó once mil dólares y duró cincuenta y tres años. Pasó por tres arenas distintas.",
+          "narration_en": "It cost eleven thousand dollars and lasted fifty-three years. It lived in three different arenas.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "53"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo cambiaron en mil novecientos noventa y nueve, y el nuevo copió el dibujo. Lo que era ahorro ya era tradición.",
+          "narration_en": "It was replaced in nineteen ninety-nine, and the new one copied the pattern. What began as thrift was now tradition.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1999",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Globetrotters no eran de Harlem",
+      "capitulo_en": "The Globetrotters weren't from Harlem",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.history.com/articles/10-things-you-may-not-know-about-the-harlem-globetrotters",
+        "https://en.wikipedia.org/wiki/Abe_Saperstein"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde son los Harlem Globetrotters? No, no son de Harlem.",
+          "narration_en": "Where are the Harlem Globetrotters from? No, not from Harlem.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nacieron en el sur de Chicago, a unos mil trescientos kilómetros de ese barrio de Nueva York.",
+          "narration_en": "They were born on the South Side of Chicago, about eight hundred miles from that New York neighborhood.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1300",
+            "unidad": "km"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Su representante, Abe Saperstein, les puso Harlem porque era el corazón de la cultura afroamericana.",
+          "narration_en": "Their manager, Abe Saperstein, added Harlem because it was the heart of African American culture.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y «globetrotters», trotamundos, para que en los pueblos creyeran que venían de muy lejos.",
+          "narration_en": "And globetrotters so that small towns would believe they had come from far away.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "También ganaban en serio: en mil novecientos cuarenta y ocho vencieron a los Lakers de Mineápolis, que ese año fueron campeones.",
+          "narration_en": "They could really play, too: in nineteen forty-eight they beat the Minneapolis Lakers, champions that year.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1948",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Y en Harlem? Jugaron ahí por primera vez hasta mil novecientos sesenta y ocho, cuarenta años después.",
+          "narration_en": "And in Harlem? They didn't play there until nineteen sixty-eight, forty years later.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1928",
+              "1968"
+            ]
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Hoy se les conoce por divertir: a sus rivales de siempre, los Generals, les han ganado más de dieciséis mil veces.",
+          "narration_en": "Today they are known for the fun: they have beaten their usual rivals, the Generals, more than sixteen thousand times.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "16000"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El grito de circo del alley-oop",
+      "capitulo_en": "The circus shout behind the alley-oop",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Alley-oop",
+        "https://www.merriam-webster.com/wordplay/basketball-words"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué se llama alley-oop esa jugada en la que atrapan el balón en el aire y la clavan?",
+          "narration_en": "Why is it called an alley-oop when a player catches the ball in midair and dunks it?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo más probable es que venga del circo. Los acróbatas gritaban en francés «allez hop» justo antes de saltar.",
+          "narration_en": "It most likely comes from the circus. Acrobats shouted allez hop, in French, right before they jumped.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Al deporte no entró por el básquet, sino por el fútbol americano, en los años cincuenta.",
+          "narration_en": "It didn't enter sports through basketball, but through football, in the nineteen fifties.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1950",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En San Francisco le decían así a un pase muy alto para un receptor que saltaba más que nadie, R. C. Owens.",
+          "narration_en": "In San Francisco it was the name for a very high pass to a receiver who outjumped everyone, R. C. Owens.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En esos mismos años, Bill Russell y K. C. Jones ya hacían la jugada en el básquet universitario.",
+          "narration_en": "In those same years, Bill Russell and K. C. Jones were already running the play in college basketball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El básquet se quedó con la palabra. Y tiene sentido: sigue siendo un acróbata a punto de volar.",
+          "narration_en": "Basketball kept the word. And it makes sense: it's still an acrobat about to fly.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El rechinido de los tenis",
+      "capitulo_en": "The squeak of the sneakers",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://www.smithsonianmag.com/smart-news/why-do-basketball-players-shoes-squeak-on-the-court-heres-the-physics-behind-the-iconic-high-pitched-sounds-180988289/",
+        "https://www.sciencenews.org/article/basketball-sneakers-squeak-physics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué rechinan los tenis en la cancha? Un estudio de dos mil veintiséis lo explicó.",
+          "narration_en": "Why do sneakers squeak on the court? A twenty twenty-six study explained it.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Unos físicos deslizaron un tenis sobre un vidrio y lo grabaron desde abajo con cámaras de alta velocidad.",
+          "narration_en": "Physicists slid a sneaker over glass and filmed it from below with high-speed cameras.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Vieron que la suela no resbala pareja: pedacitos se despegan y corren como una arruga en un mantel.",
+          "narration_en": "They saw that the sole doesn't slide evenly: tiny patches lift off and travel like a wrinkle in a tablecloth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Eso pasa unas cuatro mil ochocientas veces por segundo, y ese ritmo es el sonido que oyes.",
+          "narration_en": "It happens about four thousand eight hundred times per second, and that rhythm is the sound you hear.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4800"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las rayas de la suela ordenan el ruido. Con hule liso solo sale un murmullo.",
+          "narration_en": "The ridges on the sole organize the noise. Smooth rubber only makes a murmur.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hasta cortaron bloques de hule afinados y tocaron con ellos la marcha de La guerra de las galaxias.",
+          "narration_en": "They even cut tuned rubber blocks and played the march from Star Wars with them.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El aro que se dobla",
+      "capitulo_en": "The rim that bends",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Breakaway_rim",
+        "https://si.edu/object/breakaway-basketball-rim-invented-arthur-ehrat:nmah_1294158"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el aro se dobla cuando alguien se cuelga? Por un resorte de máquina agrícola.",
+          "narration_en": "Why does the rim bend when someone hangs on it? Because of a spring from a farm machine.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes eran fijos. Con las clavadas se torcían, y a veces se rompía el tablero y el partido se detenía horas.",
+          "narration_en": "They used to be fixed. Dunks bent them, and sometimes the backboard broke and the game stopped for hours.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un entrenador se quejó con su tío, Arthur Ehrat, que trabajaba con granos en Illinois y casi no sabía de básquet.",
+          "narration_en": "A coach complained to his uncle, Arthur Ehrat, who worked with grain in Illinois and barely knew basketball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ehrat le puso al aro un resorte de cultivadora: cede con el peso y regresa solo a su lugar.",
+          "narration_en": "Ehrat fitted the rim with a cultivator spring: it gives under the weight and snaps back into place.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hizo el primero en mil novecientos setenta y seis. La patente le llegó en mil novecientos ochenta y dos.",
+          "narration_en": "He made the first one in nineteen seventy-six. The patent came in nineteen eighty-two.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1976",
+              "1982"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por esos años lo adoptó la NBA. Cada clavada que ves hoy termina en una idea que salió del campo.",
+          "narration_en": "Around then the NBA adopted it. Every dunk you see ends in an idea from the farm.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La locura de marzo",
+      "capitulo_en": "March Madness",
+      "deporte": "basquet",
+      "fuentes": [
+        "https://slate.com/news-and-politics/2004/03/why-is-it-called-march-madness.html",
+        "https://www.mentalfloss.com/sports/basketball/how-march-madness-ncaa-basketball-tournament-got-its-name"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué al torneo universitario de Estados Unidos le dicen la locura de marzo?",
+          "narration_en": "Why is the American college tournament called March Madness?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El apodo no nació en las universidades, sino en un torneo de preparatorias de Illinois.",
+          "narration_en": "The nickname wasn't born in college, but at a high school tournament in Illinois.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ese torneo se juega desde mil novecientos ocho, así que la locura es más vieja que su nombre.",
+          "narration_en": "That tournament has been played since nineteen oh eight, so the madness is older than its name.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Lo usó Henry Porter, un directivo escolar, en un artículo de mil novecientos treinta y nueve.",
+          "narration_en": "Henry Porter, a school sports official, used it in an article in nineteen thirty-nine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1939",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Le gustó tanto que tres años después escribió un poema sobre el básquet de marzo.",
+          "narration_en": "He liked it so much that three years later he wrote a poem about March basketball.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1942",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pasaron cuarenta años. En mil novecientos ochenta y dos, el narrador Brent Musburger lo dijo en televisión nacional.",
+          "narration_en": "Forty years went by. In nineteen eighty-two, broadcaster Brent Musburger said it on national television.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1982",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y así, el apodo de unos muchachos de preparatoria se volvió el del gran torneo universitario.",
+          "narration_en": "And so a nickname for high school kids became the name of the big college tournament.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un equipo con lagos ajenos, un piso de sobras, un resorte de granja. En el básquet, casi nada está ahí porque sí.",
+      "narration_en": "A team with someone else's lakes, a floor of leftovers, a farm spring. In basketball, almost nothing is there by chance.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuántas de las doce sabías? ¿Qué otra cosa del básquet quieres que te expliquemos? Dinos en los comentarios.",
+      "narration_en": "How many of the twelve did you know? What else about basketball should we explain? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

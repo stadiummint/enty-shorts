@@ -1,0 +1,956 @@
+{
+  "slug": "12-estadios-de-futbol-y-por-que-se-llaman-asi",
+  "title_es": "¿Por qué se llaman así? 12 estadios de fútbol y su historia ⚽",
+  "title_en": "Why are they called that? 12 soccer stadiums and their stories ⚽",
+  "miniatura": "¿Por qué se llaman así?",
+  "description_es": "El Maracaná se llama como un loro, San Mamés como un santo al que los leones no quisieron comerse y el Azteca salió de una votación. Doce estadios de fútbol y de dónde viene su nombre, cada uno con dos fuentes o más.",
+  "description_en": "The Maracanã is named after a parrot, San Mamés after a saint the lions wouldn't eat, and the Azteca came from a public vote. Twelve soccer stadiums and where their names come from, each checked against two or more sources.",
+  "tags": [
+    "estadios de fútbol",
+    "historia del fútbol",
+    "Maracaná",
+    "Estadio Azteca",
+    "Monumental",
+    "por qué se llama",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Estadios",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-25: cada nombre con 2 fuentes abiertas o más. The Kop: no hay prueba de quién le puso el nombre, por eso no se dice. Azteca: las fuentes escriben al ganador como Torres Vázquez o Vázquez Torres, no se nombra. Camp Nou: votación de 2001. Craven Cottage: el motivo de la casita de 1905 no está documentado, solo se dice que la hizo Leitch. San Mamés y los leones: es leyenda y así se cuenta. Mestalla: la acequia, LaLiga y el Tribunal de las Aguas.",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que el estadio más famoso de Brasil se llama como un loro?",
+      "narration_en": "Did you know that Brazil's most famous stadium is named after a parrot?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy vamos a doce estadios de fútbol para responder lo mismo en todos: ¿por qué se llaman así?",
+      "narration_en": "Today we visit twelve soccer stadiums to answer the same thing in each: why is it called that?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un santo entre leones, una casita que se quemó, una acequia que había que saltar y una herradura.",
+      "narration_en": "There's a saint among lions, a cottage that burned down, a ditch you had to jump over and a horseshoe.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El loro del Maracaná",
+      "capitulo_en": "The parrot of the Maracanã",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
+        "https://theculturetrip.com/south-america/brazil/articles/a-history-of-the-maracana-stadium"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué se llama Maracaná? Primero fue un ave, luego un río y al final un estadio.",
+          "narration_en": "Why is it called the Maracanã? First it was a bird, then a river and finally a stadium.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Maracaná es una palabra tupí, un idioma indígena de Brasil, para un tipo de loro de la región.",
+          "narration_en": "Maracanã is a word in Tupi, an indigenous language of Brazil, for a kind of parrot from the area.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Así se llamó un río de Río de Janeiro, y junto a él se construyó el estadio para el Mundial de mil novecientos cincuenta.",
+          "narration_en": "A river in Rio de Janeiro took that name, and the stadium was built near it for the nineteen fifty World Cup.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1950",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero ese es el apodo. El nombre oficial es Estadio Periodista Mário Filho.",
+          "narration_en": "But that's the nickname. The official name is Journalist Mário Filho Stadium.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Fue un cronista deportivo que peleó por que se construyera. Le pusieron su nombre en mil novecientos sesenta y seis.",
+          "narration_en": "He was a sportswriter who pushed hard to get it built. It was named after him in nineteen sixty-six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Al lado hay una arena más chica, y ya te imaginas el nombre: Maracanãzinho, el pequeño Maracaná.",
+          "narration_en": "Next door there is a smaller arena, and you can guess the name: Maracanãzinho, the little Maracanã.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El santo de los leones",
+      "capitulo_en": "The saint of the lions",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.laliga.com/en-GB/news/why-are-the-players-from-athletic-called-lions",
+        "https://sanmames.athletic-club.eus/en/blog/lions-athletic-club-players/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a los jugadores del Athletic de Bilbao les dicen leones? La respuesta está en el nombre de su estadio.",
+          "narration_en": "Why are Athletic Bilbao's players called lions? The answer is in the name of their stadium.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llama San Mamés, porque junto al terreno había una ermita dedicada a ese santo.",
+          "narration_en": "It's called San Mamés, because next to the site stood a chapel dedicated to that saint.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cuenta la leyenda que a Mamés, un joven del siglo tercero, lo echaron a los leones en un circo romano.",
+          "narration_en": "Legend says that Mamés, a young man from the third century, was thrown to the lions in a Roman circus.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero los leones no lo atacaron: se echaron a sus pies.",
+          "narration_en": "But the lions didn't attack him: they lay down at his feet.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El estadio abrió en mil novecientos trece, y sus jugadores se quedaron con el apodo.",
+          "narration_en": "The stadium opened in nineteen thirteen, and its players took on the nickname.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1913",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y a los del equipo filial, claro, les dicen los cachorros.",
+          "narration_en": "And the reserve team, of course, are called the cubs.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los cien años del Centenario",
+      "capitulo_en": "The hundred years of the Centenario",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://inside.fifa.com/es/news/estadio-centenario-90-anos-de-un-icono-del-futbol-mundial",
+        "https://en.wikipedia.org/wiki/Estadio_Centenario"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué cumplía cien años cuando abrió el Centenario de Montevideo? No era un club.",
+          "narration_en": "What was turning one hundred when Montevideo's Centenario opened? It wasn't a club.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era la primera Constitución de Uruguay, jurada en mil ochocientos treinta.",
+          "narration_en": "It was Uruguay's first Constitution, sworn in eighteen thirty.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1830",
+              "1930"
+            ]
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El estadio se hizo contra reloj para el primer Mundial, en menos de un año.",
+          "narration_en": "The stadium was built against the clock for the first World Cup, in under a year.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La lluvia retrasó la obra, y los primeros partidos del torneo se jugaron en otras canchas.",
+          "narration_en": "Rain delayed the work, and the first games of the tournament were played at other grounds.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Abrió justo el día del aniversario, el dieciocho de julio, y Uruguay le ganó uno a cero a Perú.",
+          "narration_en": "It opened on the anniversary itself, July eighteenth, and Uruguay beat Peru one to nothing.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1-0",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Su torre tiene nueve balcones, uno por cada franja de la bandera uruguaya.",
+          "narration_en": "Its tower has nine balconies, one for each stripe on the Uruguayan flag.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil novecientos ochenta y tres, la FIFA lo declaró monumento histórico del fútbol mundial.",
+          "narration_en": "In nineteen eighty-three, FIFA declared it a historical monument of world football.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1983",
+            "contar": false
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La tribuna que es un cerro",
+      "capitulo_en": "The stand that is a hill",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.liverpoolfc.com/news/120-years-ago-today-story-anfields-famous-spion-kop-begins",
+        "https://www.fourfourtwo.com/us/features/why-is-the-kop-called-the-kop"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué la tribuna más famosa de Liverpool se llama The Kop?",
+          "narration_en": "Why is Liverpool's most famous stand called the Kop?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es la mitad de un nombre: Spion Kop, un cerro de Sudáfrica. En afrikáans quiere decir cerro del espía.",
+          "narration_en": "It's half of a name: Spion Kop, a hill in South Africa. In Afrikaans it means spy hill.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ahí hubo una batalla en mil novecientos, y muchos de los soldados que murieron eran de Liverpool.",
+          "narration_en": "There was a battle there in nineteen hundred, and many of the soldiers who died were from Liverpool.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Seis años después, el club levantó una tribuna enorme de tierra, con ciento treinta y dos escalones.",
+          "narration_en": "Six years later, the club raised a huge earth terrace, with one hundred thirty-two steps.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "132"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Parecía un cerro, y la gente le puso ese nombre en recuerdo de los suyos.",
+          "narration_en": "It looked like a hill, and people gave it that name in memory of their own.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cabían veinte mil personas de pie. Desde mil novecientos noventa y cuatro todos van sentados.",
+          "narration_en": "It held twenty thousand people standing. Since nineteen ninety-four everyone has a seat.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20000"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El primer gol frente a esa tribuna lo metió Joe Hewitt, el mismo día en que se estrenó.",
+          "narration_en": "The first goal in front of that stand was scored by Joe Hewitt, on the very day it opened.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El estadio de la Luz",
+      "capitulo_en": "The Stadium of Light",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Est%C3%A1dio_da_Luz",
+        "https://stadiumdb.com/stadiums/por/estadio_da_luz"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el Benfica juega en el Estadio de la Luz? No es por las lámparas.",
+          "narration_en": "Why does Benfica play at the Stadium of Light? It's not because of the lamps.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Luz es el nombre del barrio, que lo tomó de una iglesia cercana, la de Nuestra Señora de la Luz.",
+          "narration_en": "Luz, or light, is the name of the neighborhood, taken from a nearby church, Our Lady of Light.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primer estadio abrió ahí en mil novecientos cincuenta y cuatro, y la gente le decía simplemente la Luz.",
+          "narration_en": "The first stadium opened there in nineteen fifty-four, and people simply called it the Light.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1954",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cuando hicieron el nuevo, en dos mil tres, el arquitecto se tomó el nombre en serio.",
+          "narration_en": "When the new one was built, in two thousand three, the architect took the name seriously.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2003",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Le puso un techo que deja pasar el sol, colgado de cuatro arcos de acero de cuarenta y tres metros.",
+          "narration_en": "He gave it a roof that lets the sun through, hung from four steel arches forty-three meters high.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "43",
+            "unidad": "m"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que ahora sí: el Estadio de la Luz está lleno de luz.",
+          "narration_en": "So now it's true: the Stadium of Light is full of light.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El puente de Stamford Bridge",
+      "capitulo_en": "The bridge in Stamford Bridge",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Stamford_Bridge_(stadium)",
+        "https://nbcsports.com/soccer/news/chelsea-ever-wonder-why-home-is-called-stamford-bridge"
+      ],
+      "scenes": [
+        {
+          "narration_es": "La casa del Chelsea se llama Stamford Bridge. ¿Y dónde está el puente?",
+          "narration_en": "Chelsea's home is called Stamford Bridge. So where is the bridge?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Había un arroyo que pasaba detrás de donde hoy está la tribuna este, y puentes para cruzarlo.",
+          "narration_en": "There was a creek running behind what is now the East Stand, and bridges to cross it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Uno aparece en documentos de mil cuatrocientos diez, porque ya necesitaba reparación.",
+          "narration_en": "One of them shows up in records from fourteen ten, because it already needed repairs.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1410",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su nombre antiguo quería decir el puente del vado de arena. Con los siglos se fue deformando hasta Stamford.",
+          "narration_en": "Its old name meant the bridge at the sandy ford. Over the centuries it slowly turned into Stamford.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El puente que existe ahora es de ladrillo, y se construyó alrededor de mil ochocientos sesenta.",
+          "narration_en": "The bridge that exists now is made of brick, and it was built around eighteen sixty.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1860",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Otra sorpresa: el estadio es más viejo que el equipo. Abrió en mil ochocientos setenta y siete, para el atletismo.",
+          "narration_en": "Another surprise: the stadium is older than the team. It opened in eighteen seventy-seven, for athletics.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1877",
+              "1905"
+            ]
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Se lo ofrecieron al Fulham y dijo que no. Entonces los dueños fundaron su propio club: el Chelsea.",
+          "narration_en": "It was offered to Fulham, who said no. So the owners founded a club of their own: Chelsea.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La casita del Fulham",
+      "capitulo_en": "Fulham's little cottage",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Craven_Cottage",
+        "https://nbcsports.com/soccer/news/fulham-ever-wonder-why-there-is-an-actual-cottage-at-craven-cottage"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y por qué el estadio del Fulham se llama cabaña? Craven Cottage: la cabaña de Craven.",
+          "narration_en": "And why is Fulham's stadium called a cottage? Craven Cottage: the cottage of Craven.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Porque hubo una. La construyó el barón Craven en mil setecientos ochenta, entre árboles y junto al Támesis.",
+          "narration_en": "Because there was one. Baron Craven built it in seventeen eighty, among trees and beside the Thames.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1780",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se quemó en mil ochocientos ochenta y ocho y el terreno quedó abandonado.",
+          "narration_en": "It burned down in eighteen eighty-eight and the land was abandoned.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1888",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cuando llegó el Fulham, la maleza era tanta que tardaron dos años en poder jugar.",
+          "narration_en": "When Fulham arrived, it was so overgrown that it took two years before they could play.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos cinco, un arquitecto levantó en la esquina una casita nueva, y ahí sigue.",
+          "narration_en": "In nineteen five, an architect put up a new little house in the corner, and it's still there.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1905",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que el estadio de la cabaña volvió a tener su cabaña.",
+          "narration_en": "So the cottage stadium got its cottage back.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El nombre que ganó por correo",
+      "capitulo_en": "The name that won by mail",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.90min.com/es/posts/por-que-al-estadio-azteca-le-dicen-el-coloso-de-santa-ursula",
+        "https://www.excelsior.com.mx/adrenalina/estadio-azteca-todos-los-nombres-en-su-historia/1705132",
+        "https://www.clarosports.com/futbol/liga-mx/historia-de-los-nombres-del-estadio-azteca-cuantos-ha-tenido-y-por-cuanto-tiempo/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién le puso Azteca al Estadio Azteca? La gente, por correo.",
+          "narration_en": "Who named the Azteca Stadium? The people, by mail.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes de abrirlo se pidieron propuestas en todo México, y Azteca fue la ganadora.",
+          "narration_en": "Before it opened, people all over Mexico sent in ideas, and Azteca was the winner.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El premio fue para el primero que la mandó, un señor de León, Guanajuato: dos lugares por noventa y nueve años.",
+          "narration_en": "The prize went to the first person who sent it, a man from León, Guanajuato: two seats for ninety-nine years.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "99"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El apodo es otra historia: Coloso por su tamaño, y Santa Úrsula por los terrenos donde está.",
+          "narration_en": "The nickname is another story: Colossus for its size, and Santa Úrsula for the land it stands on.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Abrió el veintinueve de mayo de mil novecientos sesenta y seis, con un América contra Torino que quedó dos a dos.",
+          "narration_en": "It opened on May twenty-ninth, nineteen sixty-six, with a two-two draw between América and Torino.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "América",
+            "visitante": "Torino",
+            "goles_local": 2,
+            "goles_visitante": 2,
+            "extra": "1966"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos noventa y siete le pusieron Guillermo Cañedo, por un directivo. La gente nunca lo adoptó.",
+          "narration_en": "In nineteen ninety-seven it was renamed Guillermo Cañedo, after an executive. People never took to it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1997",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Desde dos mil veinticinco lleva el nombre de un banco. Pero pregunta en la calle y te dirán: el Azteca.",
+          "narration_en": "Since twenty twenty-five it has carried a bank's name. But ask on the street and they'll say: the Azteca.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El campo que siempre será nuevo",
+      "capitulo_en": "The ground that will always be new",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.fcbarcelona.com/en/football/first-team/news/1103784/camp-nou-the-mysteries-of-the-fc-barcelona-stadiums-name",
+        "https://www.laliga.com/noticias/historia-camp-nou-estadio-fc-barcelona"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué quiere decir Camp Nou? Algo muy sencillo: campo nuevo, en catalán.",
+          "narration_en": "What does Camp Nou mean? Something very simple: new ground, in Catalan.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Abrió en mil novecientos cincuenta y siete. El club quería ponerle Joan Gamper, como su fundador.",
+          "narration_en": "It opened in nineteen fifty-seven. The club wanted to name it after its founder, Joan Gamper.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1957",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Las autoridades de la época no lo permitieron, y quedó un nombre muy serio: Estadio del Fútbol Club Barcelona.",
+          "narration_en": "The authorities of the time didn't allow it, so it got a very formal name: Football Club Barcelona Stadium.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Nadie lo usaba. La gente decía el campo nuevo, para distinguirlo del anterior, Les Corts.",
+          "narration_en": "Nobody used it. People said the new ground, to tell it apart from the old one, Les Corts.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En dos mil uno votaron los socios, y ganó Camp Nou con sesenta y ocho por ciento.",
+          "narration_en": "In two thousand one the members voted, and Camp Nou won with sixty-eight percent.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "68",
+            "unidad": "%"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "O sea que tardó más de cuarenta años en llamarse, oficialmente, como todos le decían.",
+          "narration_en": "So it took more than forty years to be officially called what everyone already called it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "40"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Un estadio con dos nombres",
+      "capitulo_en": "One stadium, two names",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/San_Siro",
+        "https://www.goal.com/es-cl/noticias/por-que-el-estadio-del-inter-y-el-milan-se-llama-san-siro-y-giuseppe-meazza/blt1e3318c254c54204"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿San Siro o Giuseppe Meazza? Es el mismo estadio, y según cómo le digas se adivina a quién le vas.",
+          "narration_en": "San Siro or Giuseppe Meazza? It's the same stadium, and what you call it gives away your team.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "San Siro es el barrio de Milán donde se inauguró en mil novecientos veintiséis.",
+          "narration_en": "San Siro is the Milan neighborhood where it opened in nineteen twenty-six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1926",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primer partido fue un clásico: el Inter le ganó seis a tres al Milan.",
+          "narration_en": "The first match was a derby: Inter beat Milan six to three.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "Milan",
+            "visitante": "Inter",
+            "goles_local": 3,
+            "goles_visitante": 6,
+            "extra": "1926"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos ochenta le pusieron Giuseppe Meazza, goleador de la ciudad y dos veces campeón del mundo.",
+          "narration_en": "In nineteen eighty it was named after Giuseppe Meazza, a local star and two-time world champion.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1980",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Meazza jugó en los dos equipos, pero muchos más años en el Inter.",
+          "narration_en": "Meazza played for both clubs, but for many more years at Inter.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por eso los del Inter le dicen Meazza y los del Milan prefieren San Siro.",
+          "narration_en": "That's why Inter fans say Meazza and Milan fans prefer San Siro.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y no se pelean por eso: comparten la misma casa desde mil novecientos cuarenta y siete.",
+          "narration_en": "And they manage just fine: they have shared the same home since nineteen forty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1947",
+            "contar": false
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La acequia de Mestalla",
+      "capitulo_en": "The ditch of Mestalla",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.laliga.com/noticias/diez-cosas-que-quiza-no-sabias-de-mestalla",
+        "https://tribunaldelasaguas.org/en/mestalla"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué es Mestalla? Antes que un estadio, fue un canal de agua para regar huertos.",
+          "narration_en": "What is Mestalla? Before it was a stadium, it was a water channel for irrigating farmland.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La acequia de Mestalla toma agua del río Turia, en Valencia, y es varios siglos más vieja que el fútbol.",
+          "narration_en": "The Mestalla channel takes water from the Turia river, in Valencia, and is centuries older than soccer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pasaba pegada a la grada sur, y para entrar al partido había que saltarla.",
+          "narration_en": "It ran right beside the south stand, and to get into the match you had to jump over it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al principio la cancha era de tierra. El pasto llegó en mil novecientos veintisiete.",
+          "narration_en": "At first the pitch was dirt. The grass arrived in nineteen twenty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1927",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Durante veinticinco años el estadio se llamó Luis Casanova, como un presidente del club.",
+          "narration_en": "For twenty-five years the stadium was called Luis Casanova, after a club president.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "25"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y en mil novecientos noventa y cuatro, el propio Casanova escribió una carta: pidió que le devolvieran su nombre, Mestalla.",
+          "narration_en": "And in nineteen ninety-four, Casanova himself wrote a letter: he asked them to bring back the name Mestalla.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1994",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La herradura del Monumental",
+      "capitulo_en": "The horseshoe of the Monumental",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.cronista.com/informacion-gral/la-historia-de-la-cancha-de-river-como-era-el-estadio-monumental-60-anos-atras",
+        "https://lapaginamillonaria.com/riverplate/Las-otras-grandes-reformas-del-Monumental-20200808-0003.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué al Monumental de River le decían la herradura? Porque le faltaba un lado.",
+          "narration_en": "Why was River Plate's Monumental called the horseshoe? Because it was missing a side.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se planeó con cuatro tribunas, pero no alcanzó el dinero. En mil novecientos treinta y ocho abrió con tres.",
+          "narration_en": "It was planned with four stands, but the money ran out. In nineteen thirty-eight it opened with three.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1938",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo estrenaron el veintiséis de mayo, en un partido contra Peñarol, de Uruguay.",
+          "narration_en": "It was opened on May twenty-sixth, with a match against Peñarol, of Uruguay.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Así pasó veinte años, abierto hacia el Río de la Plata.",
+          "narration_en": "It stayed that way for twenty years, open toward the River Plate.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hasta que River vendió a un joven, Enrique Omar Sívori, a la Juventus, por una cifra récord: diez millones de pesos.",
+          "narration_en": "Until River sold a young player, Enrique Omar Sívori, to Juventus, for a record fee: ten million pesos.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10000000"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con esa venta se cerró el estadio en mil novecientos cincuenta y ocho.",
+          "narration_en": "That sale paid to close the stadium in nineteen fifty-eight.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1938",
+              "1958"
+            ]
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "¿Y cómo se llama esa tribuna? Sívori. Pocos jugadores han dejado algo tan grande al irse.",
+          "narration_en": "And what is that stand called? Sívori. Few players have left something so big behind.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un loro, un santo, una carta, una venta. Los nombres de los estadios guardan historias que no salen en el marcador.",
+      "narration_en": "A parrot, a saint, a letter, a transfer. Stadium names hold stories that never show up on the scoreboard.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál te sorprendió más? ¿Y por qué se llama así el estadio de tu equipo? Cuéntanos en los comentarios.",
+      "narration_en": "Which one surprised you most? And how did your team's stadium get its name? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

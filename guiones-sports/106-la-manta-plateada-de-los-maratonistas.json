@@ -1,0 +1,93 @@
+{
+  "slug": "la-manta-plateada-de-los-maratonistas",
+  "deporte": "atletismo",
+  "tema": "ciencia",
+  "title_es": "¿Por qué los maratonistas se tapan con una manta plateada? 🏃",
+  "title_en": "Why do marathon runners wrap up in silver blankets? 🏃",
+  "miniatura": "La manta de la NASA",
+  "description_es": "La manta plateada que reciben los corredores al llegar a la meta viene de un material que la NASA desarrolló en 1964: plástico muy delgado con una capa de metal que refleja el calor del cuerpo.",
+  "description_en": "The silver blanket runners get at the finish line comes from a material NASA developed in 1964: very thin plastic with a metal coating that reflects body heat.",
+  "hashtags": [
+    "Maraton",
+    "NASA",
+    "Atletismo",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nasa.gov/offices/oct/40-years-of-nasa-spinoff/emergency-blankets/",
+    "https://en.wikipedia.org/wiki/Space_blanket",
+    "https://www.techbriefs.com/component/content/article/1280-reflecting-on-space-benefits-a-shining-example"
+  ],
+  "verificado": "2026-12-25: desarrollo de la NASA en 1964 y uso al terminar la carrera para evitar un cambio brusco de temperatura (NASA); plástico con metal y hasta 97 % del calor radiado (Wikipedia); aluminio vaporizado y Maratón de Nueva York de 1979 (Tech Briefs).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los maratonistas se tapan con una manta plateada? Viene del espacio.",
+      "narration_en": "Why do marathon runners wrap up in silver blankets? They come from space.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La NASA desarrolló ese material en mil novecientos sesenta y cuatro.",
+      "narration_en": "NASA developed the material in nineteen sixty-four.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1964",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "USA"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Es plástico delgadito con metal, y refleja casi todo el calor que irradia el cuerpo.",
+      "narration_en": "It's a very thin plastic with a metal coating that sends back almost all the heat the body radiates.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "97",
+        "unidad": "%"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "97%",
+          "etiqueta": "CALOR",
+          "etiqueta_en": "HEAT"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Al cruzar la meta dejas de correr, sigues sudado y te enfrías muy rápido.",
+      "narration_en": "When you cross the line you stop running, you're still sweaty and you cool down very fast.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso el corredor termina envuelto como un satélite. ¿Tú correrías un maratón? Comenta.",
+      "narration_en": "That's why runners end up wrapped like a satellite. Would you run a marathon? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

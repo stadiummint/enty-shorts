@@ -1,0 +1,101 @@
+{
+  "slug": "por-que-los-receptores-se-pintan-las-unas",
+  "deporte": "beisbol",
+  "tema": "curiosidades",
+  "title_es": "¿Por qué los receptores se pintan las uñas? ⚾",
+  "title_en": "Why do catchers paint their nails? ⚾",
+  "miniatura": "Uñas de colores",
+  "description_es": "Algunos receptores de Grandes Ligas se pintan las uñas o les pegan calcomanías brillantes para que el pitcher vea bien sus señas. Antes probaron con cinta y hasta con corrector de papel.",
+  "description_en": "Some big league catchers paint their nails or wear bright stickers so the pitcher can read their signs. Before that they tried tape and even correction fluid.",
+  "hashtags": [
+    "Beisbol",
+    "GrandesLigas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.distractify.com/p/why-do-baseball-catchers-paint-their-nails",
+    "https://melmagazine.com/en-us/story/everything-we-know-about-baseball-manicures-and-nail-polish"
+  ],
+  "verificado": "2026-12-25: señas visibles para el pitcher, 60 pies 6 pulgadas, Russell Martin con uñas naranjas en 2011 (las dos); cinta y corrector de Jorge Posada en 2009 (MEL). 18.44 m es la conversión de 60 pies 6 pulgadas. Se dice «algunos»: muchos equipos ya usan señas electrónicas.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué algunos receptores del béisbol se pintan las uñas? Para hablar con el pitcher.",
+      "narration_en": "Why do some baseball catchers paint their nails? To talk to the pitcher.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "guante_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El receptor pide cada lanzamiento con los dedos, y el pitcher está a más de dieciocho metros.",
+      "narration_en": "The catcher calls each pitch with his fingers, and the pitcher is more than sixty feet away.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "18",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "guante_beisbol",
+        "pelo": "corto",
+        "cifra": {
+          "valor": "18",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Pero los dedos se confunden con el pantalón.",
+      "narration_en": "But fingers can blend in with the pants.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "guante_beisbol"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Probaron con cinta y corrector. En dos mil once, Russell Martin salió con uñas naranjas.",
+      "narration_en": "They tried tape and even white correction fluid. In two thousand eleven, Russell Martin showed up with orange nails.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2011",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "guante_beisbol",
+        "pelo": "corto",
+        "cifra": {
+          "valor": "2011",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde el montículo, parecen semáforo. ¿Ya te habías fijado? Comenta.",
+      "narration_en": "From the mound, those nails are a traffic light. Had you ever noticed? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

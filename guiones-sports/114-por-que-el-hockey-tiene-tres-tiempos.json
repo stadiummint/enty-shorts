@@ -1,0 +1,97 @@
+{
+  "slug": "por-que-el-hockey-tiene-tres-tiempos",
+  "deporte": "hockey",
+  "tema": "reglas",
+  "title_es": "¿Por qué el hockey tiene tres tiempos y no dos? 🏒",
+  "title_en": "Why does hockey have three periods instead of two halves? 🏒",
+  "miniatura": "Tres tiempos, no dos",
+  "description_es": "Hasta 1910, el hockey profesional se jugaba en dos tiempos de 30 minutos. El hielo terminaba lleno de nieve y surcos, así que pasaron a tres tiempos de 20 para limpiarlo una vez más y dar otro descanso.",
+  "description_en": "Until 1910, pro hockey was played in two 30-minute halves. The ice ended up snowy and rutted, so the game moved to three 20-minute periods to clean it one more time and add another rest.",
+  "hashtags": [
+    "Hockey",
+    "Hielo",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nbcchicago.com/news/sports/why-hockey-games-are-played-in-three-periods/2999809/",
+    "https://www.espn.com/magazine/jump_030121_answerguy.html"
+  ],
+  "verificado": "2026-12-25: dos tiempos de 30 minutos hasta 1910, hielo con nieve y surcos, una limpieza y un descanso más (las dos); tres de 20 minutos (NBC).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el hockey tiene tres tiempos y no dos? La culpa es del hielo.",
+      "narration_en": "Why does hockey have three periods and not two halves? Blame the ice.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "disco"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hasta mil novecientos diez se jugaban dos tiempos de treinta minutos.",
+      "narration_en": "Until nineteen ten, they played two halves of thirty minutes.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1910",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "30",
+          "etiqueta": "MINUTOS",
+          "etiqueta_en": "MINUTES"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El hielo acababa lleno de nieve y surcos, y el juego se hacía lento.",
+      "narration_en": "The ice ended up full of snow and ruts, and the game slowed down.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Entonces lo partieron en tres tiempos de veinte: una limpieza más y otro descanso.",
+      "narration_en": "So they split it into three periods of twenty: one more cleaning and one more rest.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "trabajar",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "TIEMPOS",
+          "etiqueta_en": "PERIODS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Los mismos sesenta minutos, con mejor hielo. ¿Al fútbol le pondrías tres tiempos? Comenta.",
+      "narration_en": "The same sixty minutes, on better ice. Would you give soccer three periods? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

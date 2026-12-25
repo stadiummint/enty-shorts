@@ -1,0 +1,95 @@
+{
+  "slug": "por-que-las-canchas-del-us-open-son-azules",
+  "deporte": "tenis",
+  "tema": "ciencia",
+  "title_es": "¿Por qué las canchas del US Open son azules? 🎾",
+  "title_en": "Why are the US Open courts blue? 🎾",
+  "miniatura": "Azules por una razón",
+  "description_es": "El US Open estrenó sus canchas azules en 2005. El azul es casi el opuesto del amarillo de la pelota, así que la pelota resalta más para el público y los jugadores.",
+  "description_en": "The US Open introduced its blue courts in 2005. Blue is nearly the opposite of the ball's yellow, so the ball stands out more for fans and players.",
+  "hashtags": [
+    "Tenis",
+    "USOpen",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.mentalfloss.com/sports/real-reason-us-open-changed-courts-green-blue",
+    "https://www.si.com/tennis/2015/08/21/how-us-open-makes-courts-colors-science"
+  ],
+  "verificado": "2026-12-25: cambio a azul en 2005, antes verde (Mental Floss); azul casi opuesto al color de la pelota en el círculo cromático y color registrado «US Open Blue» (Sports Illustrated y Mental Floss).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las canchas del US Open son azules? Para que no pierdas la pelota.",
+      "narration_en": "Why are the US Open courts blue? So you don't lose sight of the ball.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antes eran verdes, el color de siempre en el tenis.",
+      "narration_en": "They used to be green, the classic color in tennis.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En dos mil cinco, el torneo las pintó de azul.",
+      "narration_en": "In two thousand five, the tournament painted them blue.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2005",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "2005",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El azul es casi el opuesto del amarillo: sobre ese fondo, la pelota resalta para jugadores y público.",
+      "narration_en": "Blue is almost the opposite of yellow: on that background, the ball pops for players and fans.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Ese tono hasta tiene nombre registrado: US Open Blue. ¿Prefieres la cancha azul, verde o naranja? Comenta.",
+      "narration_en": "That shade even has a trademarked name: US Open Blue. Do you prefer blue, green or orange courts? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
