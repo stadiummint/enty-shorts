@@ -568,5 +568,45 @@
     "segundos": 26.6,
     "miniatura_en": "2026-12-25T02:25:58Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "las-garrochas-de-bambu",
+    "title_es": "¿Por qué los saltadores usaban garrochas de bambú? 🏃",
+    "deporte": "atletismo",
+    "tema": "ciencia",
+    "youtube_id": "e8MPvv7JhLE",
+    "publicar_en": "2026-12-25T13:00:00Z",
+    "segundos": 24.5
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "el-ingeniero-que-invento-la-red",
+    "title_es": "¿Por qué las porterías de fútbol tienen red? ⚽",
+    "deporte": "futbol",
+    "tema": "inventos",
+    "youtube_id": "fiAoxe4vgIs",
+    "publicar_en": "2026-12-25T15:00:00Z",
+    "segundos": 26.6
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "el-voleibol-de-playa-llego-a-los-olimpicos",
+    "title_es": "¿Desde cuándo el voleibol de playa es olímpico? 🏐",
+    "deporte": "voleibol",
+    "tema": "historia",
+    "youtube_id": "AvJndqRcvQE",
+    "publicar_en": "2026-12-25T17:00:00Z",
+    "segundos": 25.1
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "cuando-se-atrapaba-sin-guante",
+    "title_es": "¿Por qué los primeros guantes de béisbol eran color piel? ⚾",
+    "deporte": "beisbol",
+    "tema": "historia",
+    "youtube_id": "gCUMzKYZQwc",
+    "publicar_en": "2026-12-25T21:00:00Z",
+    "segundos": 25.8
   }
 ]
