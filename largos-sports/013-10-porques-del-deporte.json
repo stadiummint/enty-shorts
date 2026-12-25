@@ -107,8 +107,8 @@
           "narration_en": "It was Cleveland, who took the field with numbers that same April sixteenth and won five to four in eleven innings.",
           "visual": {
             "tipo": "marcador",
-            "local": "CLE",
-            "visitante": "DET",
+            "local": "Cleveland",
+            "visitante": "Detroit",
             "goles_local": 5,
             "goles_visitante": 4,
             "extra": "1929"

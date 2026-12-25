@@ -597,8 +597,8 @@
           "narration_en": "When she came off, the score was tied at two. Tampa Bay was a brand-new team in its first season.",
           "visual": {
             "tipo": "marcador",
-            "local": "TB",
-            "visitante": "STL",
+            "local": "Tampa Bay",
+            "visitante": "St. Louis",
             "goles_local": 2,
             "goles_visitante": 2,
             "extra": "1992"

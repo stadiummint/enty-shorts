@@ -20,6 +20,7 @@ TTS_EXAGGERATION = os.getenv("SPORTS_TTS_EXAGGERATION", "0.75")
 
 # Video
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
+MARCA_X, MARCA_Y, MARCA_ANCHO = 48, 150, 194   # la marca de agua de los Shorts, arriba a la izquierda (px)
 SCENE_PAD_S = 0.35       # ritmo más rápido que en Stories
 MAX_SECONDS = 58
 MUSIC_VOLUME = 0.13          # música fija (si no se usa la mezcla que baja con la voz)

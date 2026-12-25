@@ -867,6 +867,35 @@ def periodico(ctx, x, y, w, t, color=(0.99, 0.86, 0.25), titulo="L'AUTO"):
     ctx.restore()
 
 
+def motocicleta(ctx, x, piso, s, t, color=(0.20, 0.24, 0.34)):
+    """La moto que guía a los ciclistas en el keirin. Devuelve lo mismo que `bicicleta`: asiento, manubrio y pedal."""
+    r = 1.0 * s
+    atras, adelante = (x - 1.6 * s, piso - r), (x + 1.7 * s, piso - r)
+    for cx, cy in (atras, adelante):
+        circulo(ctx, cx, cy, r, (0.16, 0.16, 0.2), 6)
+        circulo(ctx, cx, cy, r * 0.58, (0.82, 0.84, 0.88), 5)
+        for k in range(3):
+            a = t * 9 + k * math.pi / 3
+            miembro(ctx, cx - math.cos(a) * r * 0.5, cy - math.sin(a) * r * 0.5, cx + math.cos(a) * r * 0.5,
+                    cy + math.sin(a) * r * 0.5, 0.07 * s, (0.45, 0.45, 0.5), 0)
+    man = (x + 0.95 * s, piso - 2.75 * s)
+    miembro(ctx, adelante[0], adelante[1], man[0], man[1], 0.24 * s, (0.75, 0.77, 0.82), 5)      # horquilla
+    ctx.new_path()                                                                                 # motor
+    rect_r(ctx, x - 0.65 * s, piso - 1.55 * s, 1.35 * s, 1.0 * s, 0.2 * s)
+    relleno(ctx, (0.62, 0.64, 0.70), 6)
+    miembro(ctx, x - 0.2 * s, piso - 0.62 * s, x - 2.5 * s, piso - 0.62 * s, 0.26 * s, (0.80, 0.82, 0.86), 5)   # escape
+    ctx.new_path()                                                                                 # cuerpo y tanque
+    ctx.move_to(x - 2.3 * s, piso - 2.25 * s)
+    ctx.curve_to(x - 1.2 * s, piso - 2.35 * s, x - 0.6 * s, piso - 2.0 * s, x - 0.1 * s, piso - 2.45 * s)
+    ctx.curve_to(x + 0.5 * s, piso - 2.75 * s, x + 1.1 * s, piso - 2.3 * s, x + 0.95 * s, piso - 1.85 * s)
+    ctx.line_to(x - 0.6 * s, piso - 1.45 * s)
+    ctx.line_to(x - 1.9 * s, piso - 1.75 * s)
+    ctx.close_path()
+    relleno(ctx, color, 7)
+    circulo(ctx, x + 1.35 * s, piso - 2.35 * s, 0.3 * s, (1.0, 0.92, 0.55), 5)                     # faro
+    return (x - 0.75 * s, piso - 2.2 * s), man, (x + 0.1 * s, piso - 0.95 * s)
+
+
 def bicicleta(ctx, x, piso, s, t, color=(0.85, 0.2, 0.2)):
     r = 1.05 * s
     for dx in (-1.55 * s, 1.55 * s):
@@ -890,14 +919,14 @@ def bicicleta(ctx, x, piso, s, t, color=(0.85, 0.2, 0.2)):
     return sill, man, ped
 
 
-def ciclista(ctx, persona, x, piso, s, t, color_bici=(0.85, 0.2, 0.2)):
-    """Persona montada en bici, pedaleando."""
-    sill, man, ped = bicicleta(ctx, x, piso, s, t, color_bici)
+def ciclista(ctx, persona, x, piso, s, t, color_bici=(0.85, 0.2, 0.2), moto: bool = False):
+    """Persona montada en bici, pedaleando; con `moto`, la que guía a los ciclistas en el keirin."""
+    sill, man, ped = motocicleta(ctx, x, piso, s, t) if moto else bicicleta(ctx, x, piso, s, t, color_bici)
     p = persona
     cad = (sill[0], sill[1] - 0.15 * s)
     hom = (cad[0] + 0.95 * s, cad[1] - 1.35 * s)
     for lado in (0, math.pi):   # piernas pedaleando
-        a = t * 9 + lado
+        a = 0.3 if moto else t * 9 + lado
         pie = (ped[0] + math.cos(a) * 0.5 * s, ped[1] + math.sin(a) * 0.5 * s)
         rod = ((cad[0] + pie[0]) / 2 + 0.55 * s, (cad[1] + pie[1]) / 2 - 0.25 * s)
         miembro2(ctx, cad, rod, pie, 0.4 * s, p.piel)
@@ -908,7 +937,26 @@ def ciclista(ctx, persona, x, piso, s, t, color_bici=(0.85, 0.2, 0.2)):
     ctx.line_to(hom[0] + 0.45 * s, hom[1] + 0.2 * s)
     ctx.line_to(cad[0] + 0.5 * s, cad[1] + 0.25 * s)
     ctx.close_path()
-    relleno(ctx, p.camiseta)
+    if getattr(p, "lunares", False):      # el mejor escalador del Tour: blanca con lunares rojos
+        ctx.save()
+        torso = ctx.copy_path()
+        ctx.clip()
+        ctx.set_source_rgb(0.98, 0.98, 0.98)
+        ctx.paint()
+        for i in range(-4, 8):
+            for j in range(-7, 4):
+                ctx.new_path()
+                ctx.arc(cad[0] + (i + (j % 2) * 0.5) * 0.36 * s, cad[1] + j * 0.31 * s, 0.11 * s, 0, 2 * math.pi)
+                ctx.set_source_rgb(0.88, 0.16, 0.18)
+                ctx.fill()
+        ctx.restore()
+        ctx.new_path()
+        ctx.append_path(torso)
+        ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(7)
+        ctx.stroke()
+    else:
+        relleno(ctx, p.camiseta)
     miembro2(ctx, hom, (hom[0] + 0.3 * s, hom[1] + 0.6 * s), man, 0.34 * s, p.piel)
     circulo(ctx, man[0], man[1], 0.22 * s, p.piel, 5)
     cx, cy, r = hom[0] + 0.55 * s, hom[1] - 0.85 * s, 0.95 * s
@@ -956,7 +1004,14 @@ FRANJAS = {"FRA": ("v", [hx("0055a4"), (1, 1, 1), hx("ef4135")]),
            "CAN": ("v", [hx("d80621"), (1, 1, 1), (1, 1, 1), hx("d80621")]),
            "ENG": ("cruz", [(1, 1, 1), hx("ce1124")]),
            "SCO": ("aspa", [hx("005eb8"), (1, 1, 1)]),
-           "JAM": ("aspa", [hx("009b3a"), hx("fed100")])}
+           "JAM": ("aspa", [hx("009b3a"), hx("fed100")]),
+           "IRL": ("v", [hx("169b62"), (1, 1, 1), hx("ff883e")]),
+           "AUT": ("h", [hx("ed2939"), (1, 1, 1), hx("ed2939")]),
+           "EGY": ("h", [hx("ce1126"), (1, 1, 1), (0.05, 0.05, 0.05)]),
+           "URU": ("h", [(1, 1, 1), hx("0038a8")] * 4 + [(1, 1, 1)]),
+           "DEN": ("cruz_nordica", [hx("c8102e"), (1, 1, 1)]),
+           "SUI": ("cruz_corta", [hx("d52b1e"), (1, 1, 1)]),
+           "URS": ("urs", [hx("cc0000"), hx("ffd700")])}
 
 
 def bandera(ctx, x, y, w, t, pais: str):
@@ -1019,6 +1074,56 @@ def bandera(ctx, x, y, w, t, pais: str):
             ctx.fill()
             ctx.arc(0, 0, h * 0.22, 0, 2 * math.pi)
             ctx.set_source_rgb(*hx("002776"))
+            ctx.fill()
+        if pais == "EGY":    # el águila dorada, en sencillo
+            for px, py in ((0, -0.13), (0.05, -0.08), (0.13, -0.11), (0.10, 0.08), (0.04, 0.12), (-0.04, 0.12), (-0.10, 0.08), (-0.13, -0.11), (-0.05, -0.08)):
+                ctx.line_to(px * h, py * h)
+            ctx.close_path()
+            ctx.set_source_rgb(*hx("c09300"))
+            ctx.fill()
+        if pais == "URU":    # el sol en su cuadro blanco
+            ctx.rectangle(-w, -h, w * 0.5 + w * 0.37, h + h * 0.06)
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.fill()
+            sx, sy, r = -w * 0.32, -h * 0.22, h * 0.13
+            for k in range(16):
+                a = k * math.pi / 8
+                ctx.move_to(sx + math.cos(a - 0.14) * r, sy + math.sin(a - 0.14) * r)
+                ctx.line_to(sx + math.cos(a) * r * 1.7, sy + math.sin(a) * r * 1.7)
+                ctx.line_to(sx + math.cos(a + 0.14) * r, sy + math.sin(a + 0.14) * r)
+            ctx.arc(sx, sy, r, 0, 2 * math.pi)
+            ctx.set_source_rgb(*hx("fcd116"))
+            ctx.fill()
+    elif modo in ("cruz_nordica", "cruz_corta", "urs"):
+        ctx.rectangle(-w, -h, w * 2, h * 2)
+        ctx.set_source_rgb(*cols[0])
+        ctx.fill()
+        ctx.set_source_rgb(*cols[1])
+        if modo == "cruz_nordica":
+            ctx.rectangle(-w * 0.22, -h, w * 0.11, h * 2)
+            ctx.rectangle(-w, -w * 0.055, w * 2, w * 0.11)
+            ctx.fill()
+        elif modo == "cruz_corta":
+            ctx.rectangle(-h * 0.1, -h * 0.32, h * 0.2, h * 0.64)
+            ctx.rectangle(-h * 0.32, -h * 0.1, h * 0.64, h * 0.2)
+            ctx.fill()
+        else:      # la Unión Soviética: hoz, martillo y estrella
+            cx, cy, r = -w * 0.30, -h * 0.12, h * 0.13
+            ctx.set_line_width(h * 0.035)
+            ctx.new_path()
+            ctx.arc(cx, cy, r, -math.pi * 0.45, math.pi * 0.75)
+            ctx.stroke()
+            ctx.move_to(cx - r * 0.7, cy - r * 0.6)
+            ctx.line_to(cx + r * 0.9, cy + r * 1.05)
+            ctx.stroke()
+            ctx.set_line_width(h * 0.06)
+            ctx.move_to(cx - r * 0.95, cy - r * 0.35)
+            ctx.line_to(cx - r * 0.35, cy - r * 0.9)
+            ctx.stroke()
+            for k in range(10):
+                a, rr = -math.pi / 2 + k * math.pi / 5, h * (0.06 if k % 2 == 0 else 0.025)
+                ctx.line_to(cx + math.cos(a) * rr, cy - r * 1.75 + math.sin(a) * rr)
+            ctx.close_path()
             ctx.fill()
     elif modo == "usa":
         for i in range(13):
@@ -1200,6 +1305,39 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
             ctx.set_source_rgb(*((0.55, 0.56, 0.62) if nombre.endswith("blanca") else (1, 1, 1)))
             ctx.set_line_width(tam * 0.09)
             ctx.stroke()
+    elif nombre == "raqueta":      # con la pelota rebotando en las cuerdas
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(0.55 + math.sin(t * 5) * 0.10)
+        miembro(ctx, 0, tam * 0.35, 0, tam * 1.25, tam * 0.20, (0.20, 0.22, 0.32), max(4, tam * 0.05))
+        ctx.save()
+        ctx.scale(0.78, 1)
+        ctx.new_path()
+        ctx.arc(0, -tam * 0.35, tam * 0.72, 0, 2 * math.pi)
+        ctx.restore()
+        aro = ctx.copy_path()
+        ctx.set_source_rgba(1, 1, 1, 0.75)
+        ctx.fill_preserve()
+        ctx.save()
+        ctx.clip()
+        for k in range(-5, 6):
+            ctx.move_to(k * tam * 0.13, -tam * 1.2)
+            ctx.line_to(k * tam * 0.13, tam * 0.5)
+            ctx.move_to(-tam, -tam * 0.35 + k * tam * 0.14)
+            ctx.line_to(tam, -tam * 0.35 + k * tam * 0.14)
+        ctx.set_source_rgb(0.62, 0.64, 0.70)
+        ctx.set_line_width(max(2, tam * 0.018))
+        ctx.stroke()
+        ctx.restore()
+        for ancho, color in ((0.20, TINTA), (0.12, (0.88, 0.20, 0.22))):
+            ctx.new_path()
+            ctx.append_path(aro)
+            ctx.set_source_rgb(*color)
+            ctx.set_line_width(tam * ancho)
+            ctx.stroke()
+        ctx.restore()
+        rebote = abs(math.sin(t * 5))
+        circulo(ctx, x + tam * (0.15 - 0.75 * rebote), y - tam * (0.35 + 0.35 * rebote), tam * 0.2, COLOR_TENIS["tenis"], max(3, tam * 0.04))
     elif nombre == "pelota_golf":
         circulo(ctx, x, y, tam, (0.98, 0.98, 0.98), max(4, tam * 0.07))
         for i in range(-3, 4):
@@ -1828,8 +1966,12 @@ def camiseta(ctx, x, y, w, color, t, numero="", lunares=None):
 def fondo_cielo_campo(ctx, t, pasto=(0.36, 0.72, 0.36), horizonte=0.6, nublado: bool = False):
     cielo = ((0.40, 0.46, 0.54), (0.66, 0.71, 0.77)) if nublado else ((0.45, 0.72, 0.95), (0.80, 0.90, 0.98))
     gradiente_v(ctx, 0, 0, W, H * horizonte, *cielo)
-    for i, (cx, cy) in enumerate(((W * 0.2, H * 0.16), (W * 0.75, H * 0.24))):   # nubes
-        cx = (cx + t * 18 * (i + 1)) % (W + 300) - 150
+    # nubes: la alta va y viene a la derecha y la baja cruza por debajo de la marca de agua. Antes una pasaba justo
+    # detrás de «ENTY» (blanco sobre blanco) y no se leía (revisión del 24 dic)
+    for cx, cy in ((W * 0.62 + math.sin(t * 0.25) * 60, H * 0.15), ((W * 0.75 + t * 30) % (W + 300) - 150, H * 0.265)):
+        x0, y0 = ctx.user_to_device(cx - 60, cy - 85)
+        x1, y1 = ctx.user_to_device(cx + 160, cy + 70)
+        _anota((x0, y0, x1, y1), "nube", "")
         for dx, dy, rr in ((0, 0, 60), (55, -25, 55), (110, 0, 50), (55, 10, 60)):
             ctx.arc(cx + dx, cy + dy, rr, 0, 2 * math.pi)
             ctx.set_source_rgb(*((0.56, 0.61, 0.68) if nublado else (1, 1, 1)))
@@ -2483,13 +2625,19 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         fondo_carretera(ctx, t)
         if plan.get("arco"):
             arco_triunfo(ctx, W * 0.5, H * 0.7, 430)
-        lider = Persona(semilla if prota is None else prota, CAMISETAS["amarillo"], "")   # el protagonista del Short
+        # el protagonista del Short: de amarillo, o con la camiseta que diga el guion (`lunares`: el mejor escalador)
+        lider = Persona(semilla if prota is None else prota, CAMISETAS.get(plan.get("camiseta"), CAMISETAS["amarillo"]), "")
+        lider.lunares = plan.get("camiseta") == "lunares"
+        moto = bool(plan.get("moto"))      # keirin: la moto va adelante y todos la siguen
+        otras = [c for c in ("azul", "rojo", "blanco", "morado") if c != plan.get("camiseta")]
         for i, dx in enumerate((-0.55, 0.15, -0.2)):   # el grupo atrás y el de amarillo adelante
             x = W * (0.5 + dx) + math.sin(t * 1.5 + i) * 20
-            (gente[i + 1] if i < 2 else gente[3]).camiseta = CAMISETAS[("azul", "rojo", "blanco")[i]]   # solo el líder, de amarillo
+            (gente[i + 1] if i < 2 else gente[3]).camiseta = CAMISETAS[otras[i]]   # nadie más lleva la del líder
             ciclista(ctx, gente[i + 1] if i < 2 else gente[3], x - 160, H * 0.78, 62, t + i * 0.3,
                      list(CAMISETAS.values())[i])
-        ciclista(ctx, lider, W * 0.68 + math.sin(t) * 25, H * 0.9, 78, t)
+        ciclista(ctx, lider, W * (0.30 if moto else 0.68) + math.sin(t) * (12 if moto else 25), H * 0.9, 78, t)
+        if moto:
+            ciclista(ctx, Persona(semilla + 50, CAMISETAS["naranja"], ""), W * 0.74 + math.sin(t * 0.8) * 12, H * 0.9, 74, t, moto=True)
     elif lugar == "fabrica":
         fondo_fabrica(ctx, t)
         n = int(plan.get("grupo", 3))

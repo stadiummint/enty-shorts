@@ -513,8 +513,8 @@
           "narration_en": "It was one of the first official shootouts. George Best scored the first and United won four to three.",
           "visual": {
             "tipo": "marcador",
-            "local": "HUL",
-            "visitante": "MUN",
+            "local": "Hull",
+            "visitante": "Man. United",
             "goles_local": 3,
             "goles_visitante": 4,
             "extra": "1970"

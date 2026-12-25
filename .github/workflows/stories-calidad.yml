@@ -13,11 +13,13 @@ on:
     paths:
       - "enty/**"
       - "cuentos/**"
+      - "largos/**"
       - ".github/workflows/stories-calidad.yml"
   push:
     branches: [main]
     paths:
       - "cuentos/**"
+      - "largos/**"
   workflow_dispatch:
 
 permissions:

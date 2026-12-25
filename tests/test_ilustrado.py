@@ -56,6 +56,38 @@ class Dibujo2D(unittest.TestCase):
         self.assertIn("VOZ_SIN_DIBUJO", reglas(arena, "Se juega en la arena."))
         self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**arena, "lugar": "playa"}, "Se juega en la arena."))
 
+    def test_la_marca_de_agua_se_ve_todo_el_video(self):
+        """24 dic: en el 2D la marca desaparecía en el cierre y una nube blanca pasaba detrás."""
+        from sports import config
+        from sports.__main__ import fin_marca
+        g = {"scenes": [{"visual": {"tipo": "pregunta"}}, {"visual": {"tipo": "cierre"}}]}
+        with mock.patch.object(config, "ESTILO", "ilustrado"):
+            self.assertEqual(fin_marca(g, [4.0, 5.0]), 9.0)
+        for plan in ({"lugar": "diamante"}, {"lugar": "carretera"}, {"lugar": "tenis"}, {"lugar": "lodo"}):
+            errores = calidad2d.revisar_escena("prueba", plan, "Ganó la carrera.", 30.0, 1, "es")
+            self.assertNotIn("MARCA_SOBRE_NUBE", {e["regla"] for e in errores}, plan)
+
+    def test_moto_lunares_y_raqueta_si_la_voz_los_nombra(self):
+        for frase, plan, extra in (
+                ("Una moto va delante.", {"lugar": "carretera", "_deporte": "ciclismo"}, {"moto": True}),
+                ("El mejor escalador viste de lunares.", {"lugar": "carretera", "_deporte": "ciclismo"}, {"camiseta": "lunares"}),
+                ("Cada raquetazo gasta el fieltro.", {"lugar": "objeto", "objeto": "pelota_tenis", "_deporte": "tenis"}, {"objeto": "raqueta"})):
+            self.assertIn("VOZ_SIN_DIBUJO", reglas(plan, frase), frase)
+            self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**plan, **extra}, frase), frase)
+
+    def test_el_largo_de_un_solo_deporte_abre_en_ese_deporte(self):
+        """24 dic: el largo de los Mundiales abría con corredores en una pista de atletismo."""
+        from sports import largo
+        ep = {"intro": [{}], "datos": [{"deporte": "futbol", "scenes": [{}]}] * 2, "cierre": [{}]}
+        self.assertEqual({s["deporte"] for s in largo.escenas(ep)}, {"futbol"})
+        ep["datos"] = [{"deporte": d, "scenes": [{}]} for d in ("futbol", "tenis")]
+        self.assertEqual(largo.escenas(ep)[0]["deporte"], "general")
+
+    def test_cada_bandera_del_2d_esta_para_el_3d(self):
+        from sports import config
+        for pais in ilustrado.FRANJAS:
+            self.assertTrue((config.ASSETS / "banderas" / f"{pais}.png").exists(), pais)
+
     def test_la_porteria_se_dibuja(self):
         base = {"lugar": "estadio", "accion": "senalar"}
         a, b = (ilustrado.dibujar_escena(p, 1.0, 4.0, 0, 11) for p in (base, {**base, "porteria": True}))

@@ -49,7 +49,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `TEXTO_EN_ZONA_UI` | número, etiqueta, título o marcador abajo del 80% de la altura, donde YouTube pone título y botones | comparación con `cifra` (se dibujaba en y = 1920) | en la comparación no se dibuja la cifra: los números ya van en las barras |
 | `SUBTITULO_TAPA_TEXTO` | el subtítulo se encima más de 8% con un número, título o marcador | subtítulos sobre el número (18 dic) | subtítulos en y = 285 y números más abajo |
 | `TEXTOS_ENCIMADOS` | dos textos fijos se enciman más de 15% | — | — |
-| `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `FRANJAS`; clubes y universidades, nombre completo |
+| `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `FRANJAS`; clubes y universidades, nombre completo. 24 dic: `--cola` también lo mide en los marcadores de los largos; el 3D pone la bandera (`assets/sports/banderas`) o el nombre completo del club en un letrero |
 | `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
 | `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
 | `OTRO_DEPORTE` | un deporte que no es fútbol dibujado con el estadio o el balón de fútbol; balón o pelota en atletismo, natación o ciclismo | revisión del 18 dic: 49 escenas de la cola (voleibol, tenis, americano, básquet) salían con balón de fútbol y todos los cierres en el estadio de fútbol | `_plan` usa el lugar y el objeto de cada deporte, también en el cierre; balones nuevos de voleibol, básquet y americano; el estadio dibuja el objeto del plan |
@@ -61,8 +61,9 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
 | `TROFEO_CONTRADICE` | la voz habla de la Copa Stanley o del trofeo del Super Bowl y se dibuja la copa dorada genérica | revisión del 21 dic: «el trofeo de plata con un balón arriba» y la Copa Stanley salían como la misma copa dorada | objetos `trofeo_americano` y `copa_hockey`; `trofeo` ahora tiene asas |
 | `OBJETO_SIN_DIBUJO` | un `objeto` que `ilustrado.objeto()` no conoce (no se dibujaría nada) | revisión del 21 dic, al agregar objetos | la guía de Sports trae la lista al día |
-| `VOZ_SIN_DIBUJO` | la voz dice «descalzo» o «sin zapatos» y el corredor lleva tenis | revisión del 22 dic, en la cola: «Ganó el maratón olímpico ¡corriendo descalzo!» | `descalzo: true` en el `dibujo`; vale para todo el Short. 23 dic: también la garrocha (`objeto: garrocha`) y la arena del voleibol (`lugar: playa`) |
+| `VOZ_SIN_DIBUJO` | la voz dice «descalzo» o «sin zapatos» y el corredor lleva tenis | revisión del 22 dic, en la cola: «Ganó el maratón olímpico ¡corriendo descalzo!» | `descalzo: true` en el `dibujo`; vale para todo el Short. 23 dic: también la garrocha (`objeto: garrocha`) y la arena del voleibol (`lugar: playa`). 24 dic: también moto y lunares en ciclismo (`moto: true`, `camiseta: lunares`) y raquetas en tenis (`objeto: raqueta`) |
 | `PROTAGONISTA_FUERA` | la cabeza del protagonista se sale del cuadro | revisión del 23 dic: en «El maratón que se ganó descalzo» y «El nadador que llevó el surf al mundo» salía por la orilla y solo se veía a los demás (en el maratón, con tenis) | corredores y nadadores siempre en cuadro: se mueven las marcas del carril; nadie más lleva la playera del protagonista |
+| `MARCA_SOBRE_NUBE` | una nube blanca pasa detrás de la marca de agua | revisión del 24 dic: en béisbol, tenis, ciclismo y banderas «ENTY» quedaba blanco sobre blanco | en `fondo_cielo_campo()` una nube va y viene a la derecha y la otra cruza por debajo de la marca |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -166,6 +167,7 @@ python -m enty.calidad --cola
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
+| `OBJETO_ENCIMADO` | en los cuentos de los largos, un dibujo tapa a un personaje o a otro dibujo (más de 35%) | revisión del 24 dic, «El día y la noche»: el sol en la cabeza de Lumi y una estrella detrás de Nubi | `largo.acomodar()` lo corre al hueco más cercano; en los largos en cola también se mide `OJOS_ABIERTOS` |
 | `tests/test_estudio.py` | dos que vuelan se enciman; un lugar sin fondo en capas; un trazo del elenco distinto al de `cast.py`; que si la imagen nueva falla el video salga con la anterior | revisión del 24 dic, antes de publicar: Nubi tapaba media cara de Kiki (23 pares en los cuentos escritos) | `estudio._aire_libre()` los separa a los lados |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
@@ -260,8 +262,27 @@ python -m salud.programa --tabla         # la programación del día
 | «Doce» enseñaba un pez y «quince mariposas» una | largo «Contamos del 10 al 20» | la tarjeta `grande` dibuja tantos como dice el número y `contar` llega a 20; prueba en `tests/test_stories.py` |
 | En los paneos laterales se veía la orilla del fondo y el vacío | largo «10 datos de los deportes de invierno» | `TELON_LADOS = 1.5`: el telón 3D llega a x = ±88 (hacen falta unos 80) |
 
+## Corregidos el 24 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| La marca de agua desaparecía en el cierre | 5 Shorts de Sports (home, lunares, tenis, goggles y básquet) | `fin_marca()`: en el 2D se queda todo el video; prueba en `tests/test_ilustrado.py` |
+| «Viste de lunares» con el líder de amarillo | «La camiseta de lunares del Tour» | `camiseta` viste al líder de `carretera`, y `lunares` es la del mejor escalador |
+| Dos soles o dos lunas en el cielo | largo «El día y la noche» | si la escena trae sol o luna, el fondo no dibuja el suyo |
+| La pelota roja salía azul y las estrellas amarillas salían rojas al dar la respuesta | mismo largo | `heredar_color()`; la estrella sin color es amarilla |
+| La pizarra se quedaba vacía al cambiar de parte y el «10» se salía por la izquierda | mismo largo | lo primero aparece en el primer cuadro; el número se achica hasta que cabe |
+| El farol casi no se veía sobre la pizarra crema | mismo largo | luz y vidrio de un amarillo más fuerte |
+| El largo de los Mundiales abría con corredores de atletismo | «11 historias de los Mundiales» | si todos los datos son de un deporte, la introducción y el cierre también |
+
 ## Lo que sigue (para llegar a calidad de película)
 
+- Sports (revisión del 24 dic): la zona de strike no se dibuja; el voleibol sostiene un balón donde la voz habla de bolsas de hule;
+  en tenis nadie le pega a la pelota con la mano ni con guante; en `alberca` siempre nadan crol aunque la voz diga pecho; el disco
+  de hockey sale negro aunque la voz diga de madera; en los pases de básquet nadie pasa el balón.
+- Largos de Sports (revisión del 24 dic): las jugadas del 3D se repiten (festejo y dominadas) y no actúan la voz (la caja de
+  zapatos, los botines prestados); un número puede quedar tapado por los brazos de quien brinca.
+- Stories (revisión del 24 dic): en los largos los dibujos de «pijama» y «dientes» son un corazón y una estrella; Kiki no llega a
+  tocar el girasol cuando la voz dice que toma néctar.
 - Stories (revisión del 23 dic): «detrás de la flor» y «bajo el hongo» salen al lado o encima («Lumi se anima a bailar», «¿Dónde
   está el libro de Tito?»); Tito no se mete en su concha ni da vueltas («Tito dice que no») y el trueno no trae relámpago.
 - Sports 2D (revisión del 23 dic): el básquet de 1891 sale con tablero moderno y sin balcón («¿Por qué hay tablero en el básquet?»;
@@ -287,9 +308,6 @@ python -m salud.programa --tabla         # la programación del día
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- Largos de Sports (3D): siguen saliendo siglas sueltas («FRA», «ENG», «SCO»; revisión del 19 dic). `SIGLA_SUELTA` solo
-  mide el 2D; falta medirla en los guiones de `largos-sports/` (el largo en cola, 007, no trae siglas).
-
 - La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 95.7% de la cola (24 dic). Falta, en
   orden: la vista de la T, `titulo`, trapear, imprenta con `titulo_periodico`, marcador, periódico y lodo (`python -m sports.lab3d --cola` da la lista al día).
 - Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 24 dic: en la playa juegan con tenis (van descalzos); la jugada genérica de béisbol con cifra (029) deja

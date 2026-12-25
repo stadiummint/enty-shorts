@@ -587,8 +587,8 @@
           "narration_en": "It was September tenth, nineteen seventy-eight, in San Diego. The Raiders were losing twenty to fourteen.",
           "visual": {
             "tipo": "marcador",
-            "local": "SD",
-            "visitante": "OAK",
+            "local": "San Diego",
+            "visitante": "Raiders",
             "goles_local": 20,
             "goles_visitante": 14,
             "extra": "1978"
@@ -619,8 +619,8 @@
           "narration_en": "The Raiders won twenty-one to twenty. Years later, Stabler admitted he had let it go on purpose.",
           "visual": {
             "tipo": "marcador",
-            "local": "SD",
-            "visitante": "OAK",
+            "local": "San Diego",
+            "visitante": "Raiders",
             "goles_local": 20,
             "goles_visitante": 21,
             "extra": "1978"

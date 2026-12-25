@@ -249,7 +249,7 @@ def svg(spec: str) -> str:
     c = color(col, "rojo") if col else None
     body = None
     if name in SHAPES:
-        body = _shape(name, c or COLORES["rojo"])
+        body = _shape(name, c or COLORES["amarillo" if name == "estrella" else "rojo"])
     elif name in THINGS:
         body = _thing(name, c)
     elif name in PROPS_OK:

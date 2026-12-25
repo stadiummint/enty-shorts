@@ -1011,6 +1011,48 @@ def _texto_pop(txt, pos, tam, color, f0, fps, nombre):
     return t
 
 
+BANDERAS = ROOT / "assets" / "sports" / "banderas"
+
+
+def _letrero(nombre: str) -> Path:
+    """El nombre de un club en letras blancas sobre azul: en letras 3D chicas y con volumen no se leía."""
+    from tempfile import gettempdir
+
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (1080, 330), (16, 24, 58))
+    tam = 260
+    while True:
+        f = ImageFont.truetype(str(FONT), tam)
+        caja = f.getbbox(nombre.upper())
+        if caja[2] - caja[0] <= 980 or tam < 60:
+            break
+        tam -= 8
+    ImageDraw.Draw(im).text((540 - (caja[0] + caja[2]) / 2, 165 - (caja[1] + caja[3]) / 2), nombre.upper(), font=f, fill=(255, 255, 255))
+    out = Path(gettempdir()) / f"letrero_{abs(hash(nombre))}_{os.getpid()}.png"
+    im.save(out)
+    return out
+
+
+def _equipo(eq: str, pos, f0: int, fps: int, nombre: str) -> None:
+    """El equipo de un lado del marcador: un país va con su bandera (un niño no lee «URU»; regla de SM de no usar siglas
+    sueltas) y un club con su nombre completo en un letrero."""
+    img = BANDERAS / f"{eq.upper()}.png"
+    pais = img.exists()
+    ancho, alto = (2.3, 2.3 * 0.66) if pais else (2.9 if VERTICAL else 3.6, 0.89 if VERTICAL else 1.1)
+    z = 3.0 + (pos[2] - 3.0) * ESCALA_Z - (0.3 if VERTICAL else 0.0) + SUBE_TEXTO
+    y = FONDO_TEXTO if SUBE_TEXTO else min(pos[1], 0.6)
+    for borde, atras, mat in ((0.0, 0.0, material(f"equipo_{eq}", (0.9, 0.9, 0.9), 0.7, imagen=img if pais else _letrero(eq))),
+                              (0.14, 0.03, material("equipo_marco", WHITE, 0.5))):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(pos[0], y + atras, z), rotation=(math.radians(90), 0, 0))
+        o = bpy.context.object
+        o.name = f"{nombre}_marco" if borde else nombre
+        o.scale = (ancho + borde, alto + borde, 1)
+        o["sin_choque"] = 1
+        o["caja"] = (-ancho / 2, ancho / 2, -alto / 2, alto / 2)
+        o.data.materials.append(mat)
+        aparecer(o, f0, fps, giro=False)
+
+
 def _pegar_a_mano(obj, p, f0: int, f1: int, lado="r", desfase=(0, 0, 0)):
     """El objeto sigue la mano del personaje entre f0 y f1 (para cargar el balón antes de soltarlo)."""
     sc = bpy.context.scene
@@ -1613,12 +1655,12 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         a, b = str(v.get("local", "")), str(v.get("visitante", ""))
         ga, gb = str(v.get("goles_local", "")), str(v.get("goles_visitante", ""))
         for k, (eq, gol) in enumerate(((a, ga), (b, gb))):
-            x = (-1 if k == 0 else 1) * (4.4 if lateral else 2.15)
+            x = (-1 if k == 0 else 1) * (4.4 if lateral else 2.15 if VERTICAL else 3.1)
             _texto_pop(gol, (x, 2.5, 8.6), 3.0, YELLOW, int(0.2 * fps) + k * 5, fps, f"gol{k}")
             if eq:
-                _texto_pop(eq, (x, 2.5, 10.7), 1.9, WHITE, int(0.4 * fps) + k * 5, fps, f"eq{k}")
+                _equipo(eq, (x, 2.5, 11.3), int(0.4 * fps) + k * 5, fps, f"eq{k}")
         if v.get("extra"):
-            _texto_pop(v["extra"], (0, 2.5, 11.4), 1.5, TURQ, int(0.6 * fps), fps, "extra")
+            _texto_pop(v["extra"], (0, 2.5, 11.4 if not VERTICAL else 13.2), 1.5, TURQ, int(0.6 * fps), fps, "extra")
         r = jugada()
         r["ancho"] = max(r["ancho"], 3.2)
         return r

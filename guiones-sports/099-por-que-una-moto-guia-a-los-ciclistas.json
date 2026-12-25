@@ -25,9 +25,8 @@
         "tipo": "pregunta"
       },
       "dibujo": {
-        "lugar": "pregunta",
-        "accion": "pensar",
-        "objeto": "cronometro"
+        "lugar": "carretera",
+        "moto": true
       },
       "sonido": "silbato"
     },
@@ -45,7 +44,8 @@
           "valor": "30",
           "etiqueta": "KM/H",
           "etiqueta_en": "KM/H"
-        }
+        },
+        "moto": true
       },
       "sonido": "golpe"
     },
@@ -63,7 +63,8 @@
           "valor": "50",
           "etiqueta": "KM/H",
           "etiqueta_en": "KM/H"
-        }
+        },
+        "moto": true
       },
       "sonido": "redoble"
     },
@@ -91,7 +92,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "moto": true
       },
       "sonido": "campana"
     }
