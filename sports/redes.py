@@ -72,10 +72,11 @@ def shorts(slug: str | None, now: str, fb: R.TurnoFacebook) -> int:
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
     nets = [("Facebook", "facebook_id")] + ([("Instagram", "instagram_id")] if IG_ID else [])
     st = _estado()
+    turnos = {"facebook_id": fb, "instagram_id": (ig := R.TurnoInstagram())}
 
     def faltan(e: dict) -> list[tuple[str, str]]:
         return [(net, k) for net, k in nets
-                if not st.get(e["slug"], {}).get(k) and (k != "facebook_id" or fb.quedan)]
+                if not st.get(e["slug"], {}).get(k) and turnos[k].quedan]
 
     todo = _repartir([e for e in hist if _due(e, now, slug) and faltan(e)], now, slug)
     print(f"{len(todo)} Short(s) por publicar en {' e '.join(n for n, _ in nets)}.")
@@ -94,7 +95,7 @@ def shorts(slug: str | None, now: str, fb: R.TurnoFacebook) -> int:
         for net, key in pend:
             try:
                 rec[key] = fb.subir(R.facebook_reel, video, caption(e)) if key == "facebook_id" else \
-                    R.instagram_reel(video, caption(e), e.get("segundos"))
+                    ig.subir(video, caption(e), e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({rec[key]})")
                 _marcar(rec, e, now, slug)
             except Exception as exc:  # noqa: BLE001 — seguimos con la otra red

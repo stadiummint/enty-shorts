@@ -318,7 +318,7 @@ class FacebookFrena(unittest.TestCase):
             return "id"
         return f
 
-    def _corrida(self, canal, cortos, largos=(), error=None):
+    def _corrida(self, canal, cortos, largos=(), error=None, error_ig=None):
         """Una corrida completa de la copia, sin tocar la red. Devuelve lo que intentó subir, en orden."""
         from enty import redes as R
         from sports import redes as S
@@ -332,7 +332,7 @@ class FacebookFrena(unittest.TestCase):
                 mock.patch.object(R, "download_video", side_effect=lambda slug, d: slug), \
                 mock.patch.object(R, "facebook_reel", side_effect=self._sube("fb", error)), \
                 mock.patch.object(R, "facebook_video", side_effect=self._sube("fb", error)), \
-                mock.patch.object(R, "instagram_reel", side_effect=self._sube("ig")), \
+                mock.patch.object(R, "instagram_reel", side_effect=self._sube("ig", error_ig)), \
                 mock.patch.object(R, "ATRASADOS_DESDE", "2000-01-01T00:00:00Z"), \
                 mock.patch.object(cfg, "HISTORY_FILE", self.d / "historial.json"), \
                 mock.patch.object(cfg, "DATA", self.d), \
@@ -391,6 +391,20 @@ class FacebookFrena(unittest.TestCase):
                 cortos = [self._v("viejo", 90), self._v("ayer", 20), self._v("hoy", 1)]
                 self.assertEqual(self._fb(canal, cortos, [self._v("largo-viejo", 95)]), ["hoy", "ayer"])
                 self.assertEqual(self._fb(canal, [self._v("viejo", 90), self._v("hoy", 1)]), ["hoy", "viejo"])
+
+    def test_a_instagram_tampoco_van_mas_de_dos_por_corrida(self):
+        limites.anotar_freno_facebook("stories")
+        cortos = [self._v(f"s{h}", h) for h in (30, 20, 10, 5)]
+        self.assertEqual(self._corrida("stories", cortos), ["ig:s5", "ig:s10"])
+
+    def test_si_la_cuenta_de_instagram_no_responde_se_intenta_una_vez_por_corrida(self):
+        """25 dic, 9:06 AM: Meta dejó de encontrar la cuenta y cada corrida lo intentaba con cada Short."""
+        limites.anotar_freno_facebook("stories")
+        no_existe = RuntimeError('[ig contenedor] Meta respondió 400: {"message": "Unsupported post request. Object with '
+                                 'ID does not exist", "code": 100, "error_subcode": 33}')
+        with self.assertRaises(SystemExit):   # en rojo: esto sí hay que mirarlo
+            self._corrida("stories", [self._v("a", 1), self._v("b", 2)], error_ig=no_existe)
+        self.assertEqual(self.subidos, ["ig:a"])
 
     def test_en_pausa_los_atrasados_de_instagram_siguen_saliendo(self):
         limites.anotar_freno_facebook("stories")

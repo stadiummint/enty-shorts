@@ -300,10 +300,10 @@ def diagnostico() -> None:
 # ---------------------------------------------------------------- atrasados
 # Si las redes se caen unos días (p. ej. Meta bloquea la cuenta), al volver no subimos todo de golpe:
 # lo de las últimas 36 h sale primero (lo más nuevo antes) y lo atrasado de uno en uno, cada 8 h, el más viejo antes.
-# A Facebook van como mucho 2 videos por corrida: el 24 dic salieron 14 casi juntos y frenó la página (código 368).
+# A cada red van como mucho 2 videos por corrida: el 24 dic salieron 14 casi juntos y Facebook frenó (código 368).
 AL_DIA_HORAS = 36
 ATRASADO_CADA_HORAS = 8
-FB_POR_CORRIDA = 2
+POR_CORRIDA = 2
 LIMITE_MIN = 20  # GitHub corta la corrida a los 30 min: pasado esto no se empieza otra subida y sigue en la próxima
 ATRASADOS_DESDE = os.getenv("ENTY_ATRASADOS_DESDE") or "2026-12-17T00:00:00Z"  # lo anterior a esto ya no se sube
 
@@ -344,7 +344,7 @@ class TurnoFacebook:
 
     def __init__(self, canal: str, forzado: bool = False):
         self.canal = canal
-        self.quedan = FB_POR_CORRIDA
+        self.quedan = POR_CORRIDA
         if not forzado and limites.hasta_facebook(canal):
             print(limites.texto_pausa_facebook(canal))
             self.quedan = 0
@@ -360,6 +360,23 @@ class TurnoFacebook:
             raise
         limites.facebook_acepto(self.canal)
         return fid
+
+
+class TurnoInstagram:
+    """Igual de pocos videos por corrida, y ninguno más si Meta no deja usar la cuenta (no la encuentra o la restringe)."""
+    CUENTA = ('"error_subcode": 33', '"error_subcode": 2207050', '"error_subcode": 2207051', '"code": 368')
+
+    def __init__(self):
+        self.quedan = POR_CORRIDA
+
+    def subir(self, *args) -> str:
+        self.quedan -= 1
+        try:
+            return instagram_reel(*args)
+        except Exception as exc:
+            if any(c in str(exc) for c in self.CUENTA):
+                self.quedan = 0
+            raise
 
 
 def largos(slug: str | None, fb: TurnoFacebook, inicio: float) -> None:
@@ -429,10 +446,11 @@ def cortos(slug: str | None, fb: TurnoFacebook, inicio: float) -> int:
 
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    turnos = {"facebook_id": fb, "instagram_id": (ig := TurnoInstagram())}
 
     def faltan(e: dict) -> list[tuple[str, str]]:
         return [(net, key) for net, key in (("Facebook", "facebook_id"), ("Instagram", "instagram_id"))
-                if not e.get(key) and (key != "facebook_id" or fb.quedan)]
+                if not e.get(key) and turnos[key].quedan]
 
     if slug:
         todo = [e for e in hist if e.get("slug") == slug]
@@ -470,7 +488,7 @@ def cortos(slug: str | None, fb: TurnoFacebook, inicio: float) -> int:
                 if key == "facebook_id":
                     e[key] = fb.subir(facebook_reel, video, text)
                 else:
-                    e[key] = instagram_reel(video, text, e.get("segundos"))
+                    e[key] = ig.subir(video, text, e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
                 if not slug and es_atrasado(e, now):
                     e["atrasado_en"] = now
