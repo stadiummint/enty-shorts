@@ -62,9 +62,10 @@ def produce(g: dict, work, final) -> dict:
     final.mkdir(parents=True, exist_ok=True)
     video = final / f"{g['slug']}.mp4"
     # La marca va arriba a la izquierda: abajo a la derecha quedaba debajo de los botones de Shorts (me gusta,
-    # comentar, compartir). En el cierre se quita, porque ahí la marca ya sale en grande dentro de la escena.
+    # comentar, compartir). En el cierre se quita, porque ahí la marca ya sale en grande dentro de la escena (en el
+    # laboratorio 3D el cierre es la gente festejando, sin letrero: la marca se queda).
     wm_w = int(config.WIDTH * 0.18)
-    fin_marca = total - durs[-1] if (g["scenes"][-1].get("visual") or {}).get("tipo") == "cierre" else total
+    fin_marca = total - durs[-1] if (g["scenes"][-1].get("visual") or {}).get("tipo") == "cierre" and not lab3d.ACTIVO else total
     fc = (f"[1:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.6[wm];"
           f"[0:v][wm]overlay=48:150:enable='lt(t,{fin_marca:.3f})'[v]")
     _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]), "-filter_complex", fc,

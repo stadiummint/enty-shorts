@@ -439,10 +439,10 @@ def tiro(plan: dict, frames: int, fps: int, presenta) -> dict:
         info = porteria(2.75 - ANCHO / 2, y, plan.get("porteria") != "sin_red")
         info["esquina"] = esquina
         cal = _linea((-16, y), (16, y))
-        fin = (1.75, y, ALTO - 0.8)
+        fin = (1.9, y, ALTO - 0.8)
         b2, _ = E.balon("futbol", (0, 0, 5), R_BALON, nombre="balon_gol")
         _vuelo_a_gol(b2, info, f_gol, linea, fin, fps, frames)
-        q = P.Personaje("portero", (-0.75, y - 0.55, 0), s * 1.03, mira=0.0, **P.otro(1))
+        q = P.Personaje("portero", (-1.2, y - 0.55, 0), s * 1.03, mira=0.0, **P.otro(1))
         q.cara_actor, q.dedos_actor, q.guantes = "asombro", {"l": "relajada", "r": "relajada"}, True
         _portero(q, f_gol, fin_gol, linea - int(0.3 * fps), fps)
         solo_en([*info["piezas"], cal, b2, q], f_gol, fin_gol)

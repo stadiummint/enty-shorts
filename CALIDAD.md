@@ -84,7 +84,7 @@ python -m sports.lab3d --muestra guiones-sports/031-*.json --escala 40   # hoja 
 (el número o su palabra encima de una cara) y `NUMERO_FUERA` y `PALABRA_FUERA` (se sale del cuadro o baja del 80% de la altura).
 `escena_lab3d.revisar_escena` (24 dic, lo que vio SM en el primer video de prueba) mide además: `PORTERIA_CHICA` (menos de 1.25 veces
 la altura del personaje; la reglamentaria mide 1.36), `BALON_GRANDE`, `PERSONAJES_IGUALES`, `MARCA_ENCIMADA` (una lámpara detrás de la
-marca), `BRAZO_TAPA_CARA` (el brazo de uno sobre la cara de otro) y `ESCENA_QUIETA` (dos segundos sin que alguien mueva las manos ni la
+marca), `BRAZO_TAPA_CARA` (el brazo de uno sobre la cara de otro), `BALON_CRUZA_MANO` (en pantalla, el balón del gol pasa por el guante del portero) y `ESCENA_QUIETA` (dos segundos sin que alguien mueva las manos ni la
 cabeza). `MANO_TRASPASA` se mide al renderizar, con la malla del actor: cada mano tiene que tocar el balón y no hundirse más de 6% de su
 radio (hoy 2%); `--muestra` la imprime. `tests/test_lab3d.py` vigila el tamaño de la portería y del balón, el reparto y los sonidos del tiro.
 
@@ -136,6 +136,8 @@ escenas destraba a lo que menos; se ataca en ese orden.
 | Los puños de los de atrás tapaban la cara de adelante | 056 escena 4 | cada quien festeja distinto y con su espacio. Regla `BRAZO_TAPA_CARA` |
 | Manos abiertas de maniquí y ojos que nunca parpadean | todas | `gestos`, `caras` y `parpadear` |
 | Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja; igual en `_presenta` (`mecer`) y `_croquet`. Regla `ESCENA_QUIETA` |
+| En los dos goles el balón pasaba en pantalla justo por el guante del portero: parecía que lo traspasaba, aunque iba por detrás | segundo video de prueba del 24 dic, 056 escenas 0 y 2 | el portero arranca más lejos y el balón entra junto al poste. Regla `BALON_CRUZA_MANO`, que mide en el cuadro y no solo en el mundo |
+| El cierre salía sin la marca Enty Sports: se quitaba porque el cierre viejo la traía en letras grandes | mismo video, escena 4 | en el laboratorio la marca se queda todo el video |
 | Un objeto o un lugar sin modelo sacaba la jugada vieja de fútbol (una patada en una historia de maratón) | 055 escena 3, 101 escena 2, 052 escena 3 | se actúa el resto del dibujo en la cancha del deporte; el medidor lo sigue contando como faltante |
 | El Short de la mascota olímpica sin su perro y el de las garrochas sin garrocha: podio, «ENTY SPORTS» o alguien señalando el aire | hoja del 24 dic, 055 escenas 0, 2, 3 y 4; 050 escenas 0, 1 y 3 | `modelos_lab3d.perro_salchicha` (azul claro y con rayas de colores, como dice la voz; mueve la cola) y `garrocha` (bambú con nudos); en la pista, `foso_garrocha` pone postes, varilla y colchón al fondo |
 | El voleibol de playa se jugaba en el gimnasio; cinturón y guantes de béisbol sin modelo | cola del 24 dic, 052, 044, 072 y 053 | lugar `playa` (arena, mar, palmeras, red y sombrilla, con luz de día), `cinturon`, `guante_beisbol` y `guante_ambidiestro` |
