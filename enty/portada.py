@@ -61,16 +61,11 @@ def _renglones(texto: str) -> list[Image.Image]:
         size -= 8
 
 
-def _arriba(sc: dict) -> float:
+def _arriba(sc: dict, i: int) -> float:
     """Hasta dónde llega (px de la miniatura) el personaje más alto de la escena."""
-    from .calidad import _caja_personaje
-    from .animate import BASE_HEIGHT, FLYERS, SIZE, colocar
-    from .scene import BG_H, BG_W, GROUND_Y
+    from .estudio import cajas
 
-    chars = [c for c in colocar(sc.get("personajes", [])) if c.get("nombre") in BASE_HEIGHT]
-    tops = [(float(c.get("x", 0.5)) * BG_W, GROUND_Y + 170 - h, h) for c in chars if c["nombre"] not in FLYERS
-            for h in [BASE_HEIGHT[c["nombre"]] * SIZE.get(c.get("tamano", "normal"), 1.0) * c.get("_k", 1.0)]]
-    return min((_caja_personaje(c, tops)[1] for c in chars), default=BG_H) * H / BG_H
+    return min((k[1] for _, k in cajas(sc, i, 0)[0]), default=H)
 
 
 def elegir_escena(story: dict, alto_titulo: float) -> int:
@@ -80,7 +75,7 @@ def elegir_escena(story: dict, alto_titulo: float) -> int:
 
     def nota(i: int) -> float:
         sc = story["scenes"][i]
-        tapa = max(0.0, alto_titulo - (_arriba(sc) + BAJAR_MAX))
+        tapa = max(0.0, alto_titulo - (_arriba(sc, i) + BAJAR_MAX))
         nombres = {c.get("nombre") for c in sc.get("personajes", [])}
         n = len(nombres)
         return -tapa / 40 + min(n, 3) + (1.5 if sc.get("objetos") else 0) - (3 if n == 0 else 0) - i * 0.4 \
@@ -90,17 +85,14 @@ def elegir_escena(story: dict, alto_titulo: float) -> int:
 
 
 def portada_short(story: dict, out: Path) -> Path:
-    from .animate import scene_frame
+    from .estudio import scene_frame
 
     sprites = _renglones(titulo(story))
     alto = TITULO_Y + sum(s.height - 22 for s in sprites) + TITULO_AIRE
     i = elegir_escena(story, alto)
-    antes, config.CINE = config.CINE, True      # el mismo acabado que llevan hoy los videos
-    try:
-        im = scene_frame(story["scenes"][i], 1.0, 4.0, i, None)
-    finally:
-        config.CINE = antes
-    baja = int(max(0, min(BAJAR_MAX, alto - _arriba(story["scenes"][i]))))
+    sc = story["scenes"][i]
+    im = scene_frame(sc, 1.0, 4.0, i, cerca=False)      # la misma imagen que llevan hoy los videos, sin las hojas de la orilla
+    baja = int(max(0, min(BAJAR_MAX, alto - _arriba(sc, i))))
     if baja:    # la escena baja para dejar libre el título; arriba sigue el cielo con el color de su borde
         borde = sorted(im.getpixel((x, 0)) for x in range(0, W, 8))
         lienzo = Image.new("RGB", (W, H), borde[len(borde) // 2])

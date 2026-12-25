@@ -116,6 +116,8 @@ def render(story: dict, images: list[Path] | None, voices: dict[str, list[Path]]
     silent = work / "video_mudo.mp4"
     if images is None:
         from .animate import mouth_track, render_scenes
+        if config.ESTUDIO:
+            from .estudio import boca as mouth_track
         mouths = [mouth_track(v, 0.3 if i == 0 else 0.0, int(round(d * config.FPS)), config.FPS)
                   if sc.get("habla") else []
                   for i, (sc, v, d) in enumerate(zip(story["scenes"], voices["es"], durs))]

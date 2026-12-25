@@ -144,7 +144,7 @@ escenas destraba a lo que menos; se ataca en ese orden.
 ## Reglas de Enty Stories (Shorts de cuentos)
 
 `enty/calidad.py` calcula, sin renderizar, dónde queda cada personaje, el sol y la marca de agua en cada escena de los
-cuentos (con lo que salta, camina o vuela) y mide:
+cuentos (con lo que salta, camina o vuela, y con la cámara de `enty/estudio.py`, que dibuja los Shorts) y mide:
 
 ```bash
 python -m enty.calidad --todos    # segundos; el PR lo corre solo (.github/workflows/stories-calidad.yml)
@@ -153,16 +153,17 @@ python -m enty.calidad --cola
 
 | Regla | Qué mide | Visto en | Corrección |
 |---|---|---|---|
-| `SOL_TAPA_PERSONAJE` | el sol (con su halo) toca a un personaje | revisión del 18 dic: al atardecer el sol quedaba en la cabeza de Enty (cometa, concha, regalo, abrazo en la nieve) | `scene.sol()`: el sol y la luna van siempre arriba a la derecha (y = 300), por encima de donde vuelan Kiki, Lumi y Nubi; la luz del atardecer entra por ese lado |
-| `MARCA_TAPA_PERSONAJE` | la marca de agua toca a un personaje | revisión del 18 dic: abajo a la derecha tapaba a Tito casi en cada cuento | marca de agua arriba a la izquierda (40 px, 170 px), en el cielo |
+| `SOL_TAPA_PERSONAJE` | el sol o la luna toca a un personaje en el cuadro, con la cámara al empezar y al terminar la escena | revisión del 18 dic: al atardecer el sol quedaba en la cabeza de Enty; 24 dic, antes de publicar la imagen nueva: 41 casos con la cámara más cerca | `scene.sol()`: siempre arriba a la derecha; `estudio._plan()` deja libres los primeros 352 px (`TECHO`) y, si alguien vuela muy alto, aleja la cámara (hasta 0.92) |
+| `MARCA_TAPA_PERSONAJE` | la marca de agua toca a un personaje, medido igual | revisión del 18 dic: abajo a la derecha tapaba a Tito casi en cada cuento; 24 dic: 32 casos con la cámara más cerca | marca de agua arriba a la izquierda (40 px, 170 px), en el cielo, y el mismo `TECHO` de la cámara |
 | `PERSONAJES_ENCIMADOS` | Enty y Tito (los del suelo) se enciman, contando lo que caminan y saltan | revisión del 18 dic: Tito delante de Enty en el regalo y en la concha | `animate.colocar()`: si el guion los pone muy cerca se reparten a 28% y 72%; quien camina se detiene antes de chocar |
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
-| `PERSONAJE_CORTADO` | un personaje queda a menos de 50 px de la orilla | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al cuadro según su ancho |
+| `PERSONAJE_CORTADO` | un personaje queda a menos de 20 px de la orilla del cuadro, con la cámara puesta | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al fondo y `estudio._plan()` encuadra a todos con 46 px de aire |
 | `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
 | `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina o ranas y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
+| `tests/test_estudio.py` | dos que vuelan se enciman; un lugar sin fondo en capas; un trazo del elenco distinto al de `cast.py`; que si la imagen nueva falla el video salga con la anterior | revisión del 24 dic, antes de publicar: Nubi tapaba media cara de Kiki (23 pares en los cuentos escritos) | `estudio._aire_libre()` los separa a los lados |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
 ## Programación (qué corre y a qué hora)

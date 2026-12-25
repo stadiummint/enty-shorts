@@ -1,5 +1,6 @@
 """Anima cada escena: personajes que respiran, saltan, caminan, vuelan y parpadean, clima y cámara suave."""
 import math
+import os
 import random
 import subprocess
 from functools import lru_cache
@@ -114,7 +115,7 @@ PISO_OBJETO = GROUND_Y + 210   # donde se apoya un objeto: un poco más cerca qu
 CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), "regalo": (64, 165), "estrella": (62, 134),
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
                "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "libro_cerrado": (88, 62), "farol": (60, 185), "corazon": (76, 142),
-               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125)}
+               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "casita_hojas": (150, 250)}
 
 
 def en_aire(o: dict) -> bool:
@@ -122,7 +123,8 @@ def en_aire(o: dict) -> bool:
 
 
 def en_suelo(o: dict) -> bool:
-    return LUGARES_OBJETO.get(o.get("lugar", "suelo"), "suelo") == "suelo"
+    """La casita de hojas no cuenta: es parte del lugar y va detrás de los personajes."""
+    return LUGARES_OBJETO.get(o.get("lugar", "suelo"), "suelo") == "suelo" and o.get("nombre") != "casita_hojas"
 
 
 def escala_objeto(o: dict) -> float:
@@ -472,27 +474,59 @@ def _encuadre_cine(canvas: Image.Image, spec: dict, t: float, dur: float, scene_
     return Image.fromarray(px.clip(0, 255).astype("uint8"), "RGB")
 
 
+def _cuadro(tarea: tuple) -> Image.Image:
+    """Un cuadro (para repartirlos entre los núcleos). `estudio`: la imagen de los Shorts; si no, la de antes."""
+    con_estudio, spec, t, dur, si, boca = tarea
+    if con_estudio:
+        from . import estudio
+        return estudio.scene_frame(spec, t, dur, si, float(boca))
+    return scene_frame(spec, t, dur, si, spec.get("protagonista"), bool(boca))
+
+
 def render_scenes(story: dict, durs: list[float], out: Path, mouths: list[list[bool]] | None = None) -> Path:
+    """Anima el cuento. Si la imagen «estudio» falla, el video sale con la de antes: nunca se queda un horario vacío."""
+    if config.ESTUDIO:
+        try:
+            return _animar(story, durs, out, mouths, True)
+        except Exception as e:  # noqa: BLE001
+            print(f"La imagen «estudio» falló ({type(e).__name__}: {e}); este video sale con la imagen anterior", flush=True)
+    return _animar(story, durs, out, mouths, False)
+
+
+def _animar(story: dict, durs: list[float], out: Path, mouths: list[list[bool]] | None, con_estudio: bool) -> Path:
+    import multiprocessing as mp
+
     fps = config.FPS
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{config.WIDTH}x{config.HEIGHT}", "-r", str(fps), "-i", "-",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", str(out)],
         stdin=subprocess.PIPE)
-    last = None
     fade_frames = int(FADE_S * fps)
-    for si, (spec, dur) in enumerate(zip(story["scenes"], durs)):
-        frames = int(round(dur * fps))
-        focus = spec.get("protagonista")
-        for f in range(frames):
-            talk = bool(mouths and f < len(mouths[si]) and mouths[si][f])
-            frame = scene_frame(spec, f / fps, dur, si, focus, talk)
-            if last is not None and f < fade_frames:
-                frame = Image.blend(last, frame, (f + 1) / (fade_frames + 1))
-            proc.stdin.write(frame.tobytes())
-            if f == frames - 1:
-                last = frame
-    proc.stdin.close()
+    cuadros = [int(round(d * fps)) for d in durs]
+    tareas = ((con_estudio, spec, f / fps, dur, si, mouths[si][f] if mouths and f < len(mouths[si]) else 0)
+              for si, (spec, dur) in enumerate(zip(story["scenes"], durs)) for f in range(cuadros[si]))
+    # Los cuadros se reparten entre los núcleos. `spawn`: la voz ya cargó PyTorch con sus hilos y un `fork` podría
+    # quedarse trabado. La imagen de antes, que es el respaldo, va en un solo proceso para no depender de esto.
+    grupo = mp.get_context("spawn").Pool(os.cpu_count() or 1) if con_estudio else None
+    try:
+        listos = grupo.imap(_cuadro, tareas) if grupo else map(_cuadro, tareas)
+        last = frame = None
+        for n in cuadros:
+            for f in range(n):
+                frame = listos.next(timeout=300) if grupo else next(listos)
+                if last is not None and f < fade_frames:
+                    frame = Image.blend(last, frame, (f + 1) / (fade_frames + 1))
+                proc.stdin.write(frame.tobytes())
+            last = frame
+        proc.stdin.close()
+    except BaseException:
+        proc.kill()
+        proc.wait()
+        raise
+    finally:
+        if grupo:
+            grupo.terminate()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al codificar la animación")
     return out
