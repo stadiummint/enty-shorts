@@ -152,5 +152,15 @@
     "segundos": 610.9,
     "description_es": "Aprende las emociones con Enty y sus amigos: la alegría, la tristeza, la sorpresa, el miedo, el enojo y la calma. Incluye un ejercicio de respiración para calmarse, un cuento, baile, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
     "largo": true
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "compilacion-2026-12-25",
+    "title_es": "Cuentos infantiles para dormir 🌙 | 16 cuentos cortos con Enty y sus amigos",
+    "youtube_id": "oYtTVQkWV-k",
+    "publicar_en": "2026-12-26T00:00:00Z",
+    "segundos": 592.1,
+    "description_es": "16 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
+    "compilacion": true
   }
 ]
