@@ -809,8 +809,9 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
         _pon(lienzo, img, x * k + ox - img.width / 2, y * k + oy - img.height + 20 * k / ZOOM_MAX)
 
 
-def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0) -> Image.Image:
-    """Un cuadro de la escena `n`. `voz`: 0 callado, hasta 1 con la boca bien abierta (de quien está en `habla`)."""
+def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerca: bool = True) -> Image.Image:
+    """Un cuadro de la escena `n`. `voz`: 0 callado, hasta 1 con la boca bien abierta (de quien está en `habla`).
+    `cerca`: con las hojas de la orilla del cuadro."""
     esc = spec.get("escenario", {})
     lugar, hora, clima = esc.get("lugar", "jardin"), esc.get("hora", "dia"), esc.get("clima", "despejado")
     semilla = 1000 + len(lugar) * 31 + sum(map(ord, hora))      # el mismo lugar se ve igual en todo el cuento
@@ -855,9 +856,10 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0) -> I
                               xs.get(foco) if c["nombre"] != foco else None) for i, c in enumerate(chars)]
     _pon_objetos(lienzo, props, t, hora, cam, aire=False, cabezas=cabezas)
     _clima(lienzo, clima, t, semilla + n * 13, delante=True)
-    z = max(1.0, cam[2])                        # las hojas cercanas nunca se despegan de la orilla del cuadro
-    cerca = (cam[0], min(max(cam[1], BG_H / z / 2), BG_H - BG_H / z / 2), z)
-    capas["cerca"].pegar(lienzo, cerca, mece=viento * 2 if lugar != "cueva" else 0.0)
+    if cerca:                                   # las hojas cercanas nunca se despegan de la orilla del cuadro
+        z = max(1.0, cam[2])
+        orilla = (cam[0], min(max(cam[1], BG_H / z / 2), BG_H - BG_H / z / 2), z)
+        capas["cerca"].pegar(lienzo, orilla, mece=viento * 2 if lugar != "cueva" else 0.0)
     return _luz(lienzo.convert("RGB"), hora)
 
 
