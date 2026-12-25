@@ -1119,10 +1119,10 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
     if lugar == "fabrica":
         return _fabrica(plan, deporte, frames, fps)
-    if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
-        return None
     if lab3d.es_tiro(plan, deporte):
         return _tiro(plan, frames, fps)
+    if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
+        return None
     if plan.get("porteria") and deporte == "futbol":
         F.porteria_de_fondo(1 if accion == "senalar" else -1, plan["porteria"] != "sin_red")
     if accion == "croquet" and lugar == "golf":
@@ -1425,7 +1425,7 @@ def _fabrica(plan, deporte, frames, fps):
     n = max(1, min(2, int(plan.get("grupo") or 2)))
     alto_mesa, y_mesa = 1.95, -0.95
     S.mesa(0.0, y_mesa, alto_mesa, 4.4, 1.15)
-    alto = 0.86 if nombre == "balon_americano" else 0.7 if nombre in lab3d.BALONES else 0.8
+    alto = 2 * GRANDES[nombre] if nombre in GRANDES else 0.86 if nombre == "balon_americano" else 0.7 if nombre in lab3d.BALONES else 0.8
     for i in range(n):
         x = 0.0 if n == 1 else (-0.98, 0.98)[i]
         p = P.Personaje(f"obrero{i}", (x, 0.12, 0), 2.1, **(P.prota() if i == 0 else P.otro(1)))
@@ -1500,8 +1500,8 @@ def _croquet(plan, frames, fps):
                 pr = q
         sigue = _suave(t / 0.8)                                      # la mirada va con la pelota y luego a la cámara
         fin = _suave((t - rueda / fps - 0.1) / 0.4)
-        ve = max(0.0, math.sin(2 * math.pi * 0.62 * (f - 1) / fps)) ** 0.7 * (1 - _suave((t + 1.0) / 0.3))     # mide: mira el hoyo y regresa
-        p.pose(f, pos=raiz, mira=0.0, inclina=inc, cabeza=8 * (1 - sigue) - 6 * sigue - (16 + 12 * math.sin(2 * math.pi * 0.7 * t)) * fin - 26 * ve,
+        ve = max(math.exp(-((f - c) / (0.24 * fps)) ** 2) for c in (0.45 * fps, golpe - 1.25 * fps))     # mide: mira el hoyo y regresa
+        p.pose(f, pos=raiz, mira=0.0, inclina=inc, cabeza=12 * (1 - sigue) - 14 * sigue - (8 + 12 * math.sin(2 * math.pi * 0.7 * t)) * fin - 26 * ve,
                cabeza_gira=14 * fin * math.sin(2 * math.pi * 0.35 * t),
                eul_hombro_l=manos["l"][0], eul_codo_l=manos["l"][1], eul_hombro_r=manos["r"][0], eul_codo_r=manos["r"][1],
                pierna_l=6, pierna_r=6, rodilla_l=12, rodilla_r=12, tobillo_l=6, tobillo_r=6, abrep_l=-abre, abrep_r=-abre)

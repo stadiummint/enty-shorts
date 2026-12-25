@@ -91,7 +91,9 @@ def momentos(plan: dict, dur: float) -> dict:
 
 
 def es_tiro(plan: dict, deporte: str) -> bool:
-    return deporte == "futbol" and plan.get("lugar") == "estadio" and plan.get("accion") == "patear"
+    """El tiro nuevo. También cuando el lugar todavía no tiene set (imprenta, parque…): la jugada vieja traía la portería chica."""
+    return deporte == "futbol" and plan.get("accion") in (None, "patear") and \
+        (plan.get("lugar") == "estadio" or plan.get("lugar") not in SETS | set(CANCHAS) | {None})
 
 
 def eventos(plan: dict, deporte: str, dur: float) -> list | None:

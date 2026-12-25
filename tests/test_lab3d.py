@@ -139,6 +139,12 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual([e[0] for e in lab3d.eventos({**plan, "porteria": "sin_red"}, "futbol", 6.0)], ["patada", "publico"])
         self.assertIsNone(lab3d.eventos({"lugar": "hielo", "accion": "patinar"}, "hockey", 5.0))
 
+    def test_un_lugar_sin_set_no_saca_la_jugada_vieja_de_futbol(self):
+        self.assertTrue(lab3d.es_tiro({"lugar": "imprenta"}, "futbol"))
+        for plan, dep in (({"lugar": "imprenta"}, "beisbol"), ({"lugar": "pregunta"}, "futbol"), ({}, "futbol"),
+                          ({"lugar": "estadio", "accion": "senalar"}, "futbol")):
+            self.assertFalse(lab3d.es_tiro(plan, dep), plan)
+
     def test_si_la_voz_dice_esquina_se_cobra_de_esquina(self):
         d = {"lugar": "estadio", "accion": "patear", "porteria": True}
         self.assertEqual(lab3d.plan_3d({"dibujo": d, "narration_es": "Pateó un tiro de esquina."}, 0, "futbol")["desde"], "esquina")
