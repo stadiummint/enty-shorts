@@ -95,11 +95,12 @@ class Programa(unittest.TestCase):
         self.assertLess(max(horas), programa.LISTO_DESDE)
         self.assertLess(programa.LISTO_DESDE, programa.HORAS_SHORTS[0])
 
-    def test_cada_video_de_sports_tiene_dos_intentos_de_miniatura_antes_de_salir(self):
+    def test_cada_video_tiene_dos_intentos_de_miniatura_antes_de_salir(self):
         p = programa.plan()
         for h in programa.HORAS_SHORTS + [programa.HORA_LARGO]:
             for antes in programa.MINIATURA_ANTES_MIN:
-                self.assertIn("sports-miniaturas.yml", p[programa._mas(h, -antes)])
+                for flujo in ("sports-miniaturas.yml", "stories-miniaturas.yml"):
+                    self.assertIn(flujo, p[programa._mas(h, -antes)])
 
     def test_disparadores(self):
         texto = "name: x\n# on: no\non:\n  workflow_dispatch:\n    inputs:\n      a:\n  schedule:\n    - cron: '1 * * * *'\njobs:\n  push:\n"

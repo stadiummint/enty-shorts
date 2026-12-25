@@ -77,7 +77,7 @@ SALUD = [
 ]
 
 # ---------------------------------------------------------------- lo que acompaña a cada publicación
-MINIATURA_ANTES_MIN = (35, 20)   # dos intentos antes de cada video de Sports (YouTube deja poner una cada 10 min)
+MINIATURA_ANTES_MIN = (35, 20)   # dos intentos antes de cada video (YouTube deja poner una cada 10 min por canal)
 REDES_DESPUES_MIN = 1            # copia a Facebook e Instagram un minuto después de publicarse en YouTube
 REDES_REPASO = "23:30"           # por si alguna copia se atrasó
 ANALISIS = "21:10"               # números del día, antes de la revisión diaria de Claude
@@ -96,8 +96,9 @@ def entradas() -> list[tuple[str, str, str, str]]:
     for h in HORAS_SHORTS + [HORA_LARGO]:
         cual = "el largo" if h == HORA_LARGO else "el Short"
         for antes in MINIATURA_ANTES_MIN:
-            out.append((_mas(h, -antes), "sports-miniaturas.yml", "Miniatura de Sports",
-                        f"Pone la miniatura del video que está por salir ({cual} de las {h}); una por corrida"))
+            for flujo, canal in (("stories-miniaturas.yml", "Stories"), ("sports-miniaturas.yml", "Sports")):
+                out.append((_mas(h, -antes), flujo, f"Miniatura de {canal}",
+                            f"Pone la miniatura del video que está por salir ({cual} de las {h}); una por corrida"))
         # el largo se copia un minuto después que los Shorts para no subir dos videos a la vez
         despues = REDES_DESPUES_MIN + (1 if h == HORA_LARGO else 0)
         for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):

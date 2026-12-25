@@ -37,4 +37,4 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: for f in out/compilacion/final/*.mp4; do if [ -e "$f" ]; then for i in 1 2 3 4; do gh release upload videos "$f" --clobber && break; echo "reintento subir $f"; sleep $((i * 15)); done; fi; done
+        run: for f in out/compilacion/final/*.mp4 out/compilacion/final/*.jpg; do if [ -e "$f" ]; then for i in 1 2 3 4; do gh release upload videos "$f" --clobber && break; echo "reintento subir $f"; sleep $((i * 15)); done; fi; done

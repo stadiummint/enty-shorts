@@ -103,6 +103,16 @@ Para volver a la aprobación manual: variable de Actions `ENTY_AUTO_SCHEDULE=0`.
 Necesita el secreto `META_PAGE_TOKEN` (token de página que no caduca, sacado del Explorador de la API Graph).
 Para publicar un video a mano: Actions → "Copiar a Facebook e Instagram" → Run workflow → escribe el slug.
 
+## Miniaturas de Enty Stories
+
+`enty/portada.py` dibuja la miniatura de cada Short (una escena del cuento con el título encima) y la pone con el flujo
+**Stories · Poner miniaturas** (`stories-miniaturas.yml`), que el Reloj lanza 35 y 20 minutos antes de cada publicación:
+una por corrida, primero la del video que está por salir. Los largos y las compilaciones la llevan desde que se suben y,
+si YouTube la rechazó, la pone este flujo con la imagen del release `videos`. Entre una y otra pasan al menos 12 minutos
+(una hora tras un 429). Para ponerse al día: Actions → ese flujo → `atrasadas` = sí; pone las que falten una por una y,
+si no acaba en 5 horas, se relanza solo. Para verlas sin subirlas:
+`python -m enty.portada --muestra cuentos/052-*.json --salida /tmp/portadas`. El guion puede traer `miniatura` (texto corto).
+
 ## Video largo educativo diario (1:00 pm)
 
 - Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Los escribe la tarea programada de Claude «Guiones de Enty Stories» (colchón de 30 en cola, hasta 2 al día).
