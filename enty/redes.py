@@ -20,6 +20,8 @@ from pathlib import Path
 
 import requests
 
+from salud import limites
+
 from . import config
 from .publish import _creds
 
@@ -297,9 +299,11 @@ def diagnostico() -> None:
 
 # ---------------------------------------------------------------- atrasados
 # Si las redes se caen unos días (p. ej. Meta bloquea la cuenta), al volver no subimos todo de golpe:
-# lo de las últimas 36 h sale normal y lo atrasado sale de uno en uno, cada 4 h, el más viejo primero.
+# lo de las últimas 36 h sale primero (lo más nuevo antes) y lo atrasado de uno en uno, cada 8 h, el más viejo antes.
+# A Facebook van como mucho 2 videos por corrida: el 24 dic salieron 14 casi juntos y frenó la página (código 368).
 AL_DIA_HORAS = 36
-ATRASADO_CADA_HORAS = 4
+ATRASADO_CADA_HORAS = 8
+FB_POR_CORRIDA = 2
 LIMITE_MIN = 20  # GitHub corta la corrida a los 30 min: pasado esto no se empieza otra subida y sigue en la próxima
 ATRASADOS_DESDE = os.getenv("ENTY_ATRASADOS_DESDE") or "2026-12-17T00:00:00Z"  # lo anterior a esto ya no se sube
 
@@ -314,14 +318,14 @@ def es_atrasado(e: dict, now: str) -> bool:
 
 
 def repartir(due: list[dict], now: str, ultimo_atrasado: str) -> list[dict]:
-    """De lo que ya llegó a su hora: todo lo reciente y, como mucho, un atrasado si ya pasaron 4 h del último."""
-    al_dia = [e for e in due if not es_atrasado(e, now)]
+    """De lo que ya llegó a su hora: lo reciente y, al final, un atrasado si ya pasaron 8 h del último."""
+    al_dia = sorted((e for e in due if not es_atrasado(e, now)), key=lambda e: e["publicar_en"], reverse=True)
     atras = sorted((e for e in due if es_atrasado(e, now) and e["publicar_en"] >= ATRASADOS_DESDE),
                    key=lambda e: e["publicar_en"])
     if not atras:
         return al_dia
     if ultimo_atrasado and ultimo_atrasado > _hace(now, ATRASADO_CADA_HORAS):
-        print(f"{len(atras)} atrasado(s) en cola; el siguiente sale 4 h después del último ({ultimo_atrasado}).")
+        print(f"{len(atras)} atrasado(s) en cola; el siguiente sale {ATRASADO_CADA_HORAS} h después del último ({ultimo_atrasado}).")
         return al_dia
     print(f"{len(atras)} atrasado(s) en cola; esta vez sale: {atras[0].get('title_es', atras[0]['slug'])}.")
     return al_dia + atras[:1]
@@ -335,7 +339,30 @@ def _ultimo_atrasado_stories() -> str:
     return max(marcas, default="")
 
 
-def largos(slug: str | None = None) -> None:
+class TurnoFacebook:
+    """Lo que Facebook acepta en una corrida: pocos videos, y ninguno más desde que frena (código 368)."""
+
+    def __init__(self, canal: str, forzado: bool = False):
+        self.canal = canal
+        self.quedan = FB_POR_CORRIDA
+        if not forzado and limites.hasta_facebook(canal):
+            print(limites.texto_pausa_facebook(canal))
+            self.quedan = 0
+
+    def subir(self, funcion, *args) -> str:
+        self.quedan -= 1
+        try:
+            fid = funcion(*args)
+        except Exception as exc:
+            if limites.es_freno_facebook(exc):
+                limites.anotar_freno_facebook(self.canal)
+                self.quedan = 0
+            raise
+        limites.facebook_acepto(self.canal)
+        return fid
+
+
+def largos(slug: str | None, fb: TurnoFacebook, inicio: float) -> None:
     """Videos largos: a su hora (1:00 pm) se suben a Facebook como video normal. Instagram no, porque ahí
     solo caben Reels cortos."""
     from datetime import datetime, timezone
@@ -349,6 +376,8 @@ def largos(slug: str | None = None) -> None:
         todo = repartir(todo, now, _ultimo_atrasado_stories())
     print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
     for e in todo:
+        if not fb.quedan or _sin_tiempo(inicio):
+            break
         try:
             video = download_video(e["slug"], config.OUT / "redes")
             text = (f"{e['title_es']}\n\n{e.get('description_es', '').strip()}\n\n"
@@ -356,7 +385,7 @@ def largos(slug: str | None = None) -> None:
                     f"▶️ Más videos en YouTube: {YT_CANAL}\n\n"
                     + ("#CuentosInfantiles #CuentosParaDormir #Enty" if e.get("compilacion")
                        else "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty"))
-            e["facebook_id"] = facebook_video(video, e["title_es"], text)
+            e["facebook_id"] = fb.subir(facebook_video, video, e["title_es"], text)
             if not slug and es_atrasado(e, now):
                 e["atrasado_en"] = now
             print(f"  ✓ Facebook (largo): {e['title_es']} ({e['facebook_id']})")
@@ -388,18 +417,27 @@ def main() -> None:
         if motivo:  # una línea y fuera: sin esto cada corrida fallaba video por video (64 corridas rojas al día)
             print(AVISO_BLOQUEO.format(canal="Enty Stories", motivo=motivo))
             return
+    fb = TurnoFacebook("stories", forzado=bool(args.slug))
+    failed = cortos(args.slug, fb, inicio)   # primero los Shorts del día; los largos, con lo que quede del turno
+    largos(args.slug, fb, inicio)
+    if failed:
+        sys.exit(1)
+
+
+def cortos(slug: str | None, fb: TurnoFacebook, inicio: float) -> int:
+    from datetime import datetime, timezone
+
     hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
-    largos(args.slug)
-    if args.slug and not any(e.get("slug") == args.slug for e in hist):
-        return
-    if args.slug:
-        todo = [e for e in hist if e.get("slug") == args.slug]
-        if not todo:
-            sys.exit(f"No encontré {args.slug} en el historial.")
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def faltan(e: dict) -> list[tuple[str, str]]:
+        return [(net, key) for net, key in (("Facebook", "facebook_id"), ("Instagram", "instagram_id"))
+                if not e.get(key) and (key != "facebook_id" or fb.quedan)]
+
+    if slug:
+        todo = [e for e in hist if e.get("slug") == slug]
     else:
-        from datetime import datetime, timezone
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        pend = [e for e in hist if not (e.get("facebook_id") and e.get("instagram_id"))]
+        pend = [e for e in hist if faltan(e)]
         # con horario: se publica cuando llega su hora; sin horario: cuando ya está público en YouTube
         todo = repartir([e for e in pend if e.get("publicar_en") and e["publicar_en"] <= now], now,
                         _ultimo_atrasado_stories())
@@ -416,6 +454,8 @@ def main() -> None:
         if _sin_tiempo(inicio):
             print(f"Ya pasaron {LIMITE_MIN} min: {len(todo) - i} video(s) quedan para la siguiente corrida.")
             break
+        if not faltan(e):
+            continue
         try:
             video = download_video(e["slug"], config.OUT / "redes")
         except (FileNotFoundError, subprocess.CalledProcessError):
@@ -423,24 +463,23 @@ def main() -> None:
             failed += 1
             continue
         text = caption(e)
-        for net, key in (("Facebook", "facebook_id"), ("Instagram", "instagram_id")):
-            if e.get(key) or _sin_tiempo(inicio):
-                continue
+        for net, key in faltan(e):
+            if _sin_tiempo(inicio):
+                break
             try:
                 if key == "facebook_id":
-                    e[key] = facebook_reel(video, text)
+                    e[key] = fb.subir(facebook_reel, video, text)
                 else:
                     e[key] = instagram_reel(video, text, e.get("segundos"))
                 print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
-                if not args.slug and es_atrasado(e, now):
+                if not slug and es_atrasado(e, now):
                     e["atrasado_en"] = now
             except Exception as exc:  # seguimos con la otra red
                 print(f"  ✗ {net}: {e['title_es']}: {exc}")
-                failed += 1
+                failed += not limites.es_freno_facebook(exc)   # el freno ya quedó anotado: no es una corrida fallida
             # tras cada red, no al final del video: si la corrida se corta en Instagram, lo de Facebook ya quedó anotado
             config.HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
-    if failed:
-        sys.exit(1)
+    return failed
 
 
 if __name__ == "__main__":
