@@ -18,6 +18,7 @@ import sports.personaje3d as P
 from sports import actuacion_lab3d as A
 from sports import futbol_lab3d as F
 from sports import lab3d
+from sports import modelos_lab3d as M
 from sports import reparto_lab3d as X
 from sports import ropa_lab3d as R
 from sports import sets_lab3d as S
@@ -285,13 +286,15 @@ def objeto3d(nombre: str, pos, alto: float):
         return S.canasta_chica(pos, alto)
     if nombre in ("camiseta_amarilla", "camiseta_lunares"):
         return S.camiseta(pos, alto, nombre.endswith("lunares"), P.ROPA == "ciclismo")
+    if nombre in M.OBJETOS:
+        return M.objeto(nombre, pos, alto)
     return None
 
 
 # de canto no se reconocen (el balón de americano, de punta, parecía un barril): se mecen de frente en vez de girar
-PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares"}
+PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", *M.OBJETOS}
 # cuánto hay del centro a la base, en partes de `alto` (lo demás mide `alto` de arriba a abajo)
-MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48, "goggles": 0.23, "camiseta_amarilla": 0.4, "camiseta_lunares": 0.4}
+MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48, "goggles": 0.23, "camiseta_amarilla": 0.4, "camiseta_lunares": 0.4, **M.MEDIO}
 
 
 def sobre(nombre: str, x: float, y: float, base: float, alto: float):
@@ -526,7 +529,10 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
                 P.EQUIPOS[k] = antes
         blanco = plan["camiseta"] == "blanco"         # en tenis, de blanco es de pies a cabeza (Wimbledon)
         P.EQUIPOS[mio] = (color, antes[1] if not blanco else (0.9, 0.9, 0.9) if deporte == "tenis" else (0.02, 0.05, 0.15))
-    fondo = fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE))
+    en_playa = plan.get("lugar") == "playa"
+    if en_playa:
+        campo_png = M.arena(E.TEX / "arena.png", deporte == "voleibol")
+    fondo = M.fondo_playa(PISO) if en_playa else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE))
     fondo.save(E.TEX / f"tribuna_{deporte}.png")
     # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
     from PIL import Image, ImageOps
@@ -1119,6 +1125,10 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
     if lugar == "fabrica":
         return _fabrica(plan, deporte, frames, fps)
+    if lugar == "playa":
+        M.playa(deporte == "voleibol")
+    if obj == "garrocha" and lugar == "pista":
+        M.foso_garrocha()
     if lab3d.es_tiro(plan, deporte):
         return _tiro(plan, frames, fps)
     if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
@@ -1147,7 +1157,7 @@ def _bandera(plan, frames, fps):
 
 # cuánto mide de ancho lo que se enseña con las dos manos, en partes de `alto`: las manos van en sus orillas, no encima
 ANCHO = {"cronometro": 0.84, "camiseta_amarilla": 0.62, "camiseta_lunares": 0.62}
-ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05}      # en la columna que comparte cuadro con una persona
+ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, **M.CHICO}      # en la columna que comparte cuadro con una persona
 
 
 def _pregunta(plan, deporte, frames, fps):
@@ -1174,6 +1184,7 @@ def _objeto(plan, deporte, frames, fps):
     pedestal(0.0, 0.0, base, 1.05)
     if nombre in ("balon_americano", "guantes_boxeo"):
         alto = 2.3 if nombre == "guantes_boxeo" else 2.4
+    alto = M.GRANDE.get(nombre, alto)
     o, centro = sobre(nombre or "medalla", 0.0, 0.0, base, alto)
     if o is None:
         return None

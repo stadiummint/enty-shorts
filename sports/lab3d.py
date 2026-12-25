@@ -30,7 +30,7 @@ ACTIVO = os.getenv("ENTY_3D_LAB") == "1"
 
 # lugares donde ya hay escenario 3D: la cancha de su deporte (escena3d.escenario) o un set propio del laboratorio
 CANCHAS = {"estadio": "futbol", "diamante": "beisbol", "hielo": "hockey", "carretera": "ciclismo", "pista": "atletismo",
-           "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis"}
+           "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis", "playa": "voleibol"}
 SETS = {"pregunta", "objeto", "bandera", "taller", "fabrica", "comparacion"}
 # deportes que comparten lugar: en el resto, el lugar manda (natación «en el mar» de un Short de deporte general
 # sale en la alberca, no en el estadio de fútbol que tocaría al deporte general)
@@ -55,7 +55,8 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet"
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
-                          "camiseta_amarilla", "camiseta_lunares"}
+                          "camiseta_amarilla", "camiseta_lunares",
+                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro"}     # modelos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo"}

@@ -118,6 +118,30 @@ def _pizarron(objeto: str | None) -> Path:
         d.rounded_rectangle((cx - 230, cy - 90, cx - 120, cy + 90), radius=52, outline=gis, width=9)
         d.rectangle((cx - 115, cy + 95, cx + 115, cy + 210), outline=gis, width=9)
         flecha(cx + 235, cy - 230, cx + 235, cy + 210)
+    elif objeto == "garrocha":                             # la caña doblada, con sus nudos
+        eje = [(cx - 300 + 600 * k / 40, cy + 190 - 330 * k / 40 - 130 * math.sin(math.pi * k / 40)) for k in range(41)]
+        for dy in (-16, 16):
+            d.line([(x, y + dy) for x, y in eje], fill=gis, width=8)
+        for x, y in eje[::5]:
+            d.line((x - 7, y - 24, x + 7, y + 24), fill=gis, width=9)
+        flecha(cx - 300, cy + 270, cx + 300, cy + 270)
+    elif objeto == "cinturon":
+        d.rounded_rectangle((cx - 330, cy - 62, cx + 330, cy + 62), radius=20, outline=gis, width=9)
+        d.ellipse((cx - 150, cy - 118, cx + 150, cy + 118), fill=(30, 70, 60), outline=gis, width=9)
+        d.ellipse((cx - 85, cy - 66, cx + 85, cy + 66), outline=gis, width=8)
+        flecha(cx - 330, cy + 190, cx + 330, cy + 190)
+    elif objeto in ("guante_beisbol", "guante_ambidiestro"):
+        for lado in ((-1, 1) if objeto.endswith("ambidiestro") else (-1,)):
+            d.line((cx + lado * 120, cy + 90, cx + lado * 215, cy - 70), fill=gis, width=92)
+            d.ellipse((cx + lado * 215 - 46, cy - 116, cx + lado * 215 + 46, cy - 24), fill=gis)
+            d.line((cx + lado * 120, cy + 90, cx + lado * 215, cy - 70), fill=(30, 70, 60), width=74)
+            d.ellipse((cx + lado * 215 - 37, cy - 107, cx + lado * 215 + 37, cy - 33), fill=(30, 70, 60))
+        for k, alto in enumerate((190, 225, 225, 190)):
+            x = cx + (k - 1.5) * 84
+            d.rounded_rectangle((x - 40, cy - alto, x + 40, cy + 40), radius=40, fill=(30, 70, 60), outline=gis, width=9)
+        d.ellipse((cx - 175, cy - 70, cx + 175, cy + 220), fill=(30, 70, 60), outline=gis, width=9)
+        d.ellipse((cx - 85, cy - 5, cx + 85, cy + 140), outline=tenue, width=7)
+        flecha(cx - 230, cy + 285, cx + 230, cy + 285)
     else:
         d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=gis, width=9)
         if objeto in ("balon", "balon_cafe"):
