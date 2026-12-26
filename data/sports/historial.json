@@ -652,5 +652,45 @@
     "segundos": 27.8,
     "miniatura_en": "2026-12-26T02:25:31Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-jugador-mas-bajo-de-la-nba",
+    "title_es": "Medía 1.60 y jugó 14 temporadas en la NBA 🏀",
+    "deporte": "basquet",
+    "tema": "superación",
+    "youtube_id": "-bamCxjnYRE",
+    "publicar_en": "2026-12-26T13:00:00Z",
+    "segundos": 26.1
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-portero-de-los-cinco-mundiales",
+    "title_es": "¿Quién fue el primer futbolista que jugó 5 Mundiales? ⚽",
+    "deporte": "futbol",
+    "tema": "récords",
+    "youtube_id": "8NsopkgUGEo",
+    "publicar_en": "2026-12-26T15:00:00Z",
+    "segundos": 30.8
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-punto-de-29-minutos",
+    "title_es": "Un solo punto de tenis duró 29 minutos 🎾",
+    "deporte": "tenis",
+    "tema": "récords",
+    "youtube_id": "k_lg3yy6-XU",
+    "publicar_en": "2026-12-26T17:00:00Z",
+    "segundos": 27.1
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-estadio-de-pele-y-maradona",
+    "title_es": "¿En qué estadio fueron campeones Pelé y Maradona? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "J1xxyZz1u5E",
+    "publicar_en": "2026-12-26T21:00:00Z",
+    "segundos": 28.2
   }
 ]
