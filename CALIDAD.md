@@ -333,13 +333,17 @@ python -m salud.programa --tabla         # la programación del día
 
 | Error | Visto en | Corrección |
 |---|---|---|
-| Deportistas y selecciones con cara y playera inventadas | todos los Shorts 2D (lo pidió SM) | 35 personas y 62 uniformes con ficha; reglas `PERSONA_SIN_DIBUJO` y `FICHA_DESCONOCIDA` |
+| Deportistas y selecciones con cara y playera inventadas | todos los Shorts 2D (lo pidió SM) | 37 personas y 64 uniformes con ficha; reglas `PERSONA_SIN_DIBUJO` y `FICHA_DESCONOCIDA` |
 | Banderas dibujadas a mano, sin escudo (España, México, Argentina) | todas las escenas `bandera` y los marcadores, 2D y largos | archivos oficiales con sus proporciones; México lleva su escudo |
 | La misma copa, medalla y balón para todo | Bota de Oro, Cy Young, final de 1930, México 86 | `sports/trofeos.py` |
 | El mismo estadio para todos los partidos | Azteca, Maracaná, Centenario… | 24 lugares en `sports/sedes.py`; regla `SEDE_SIN_DIBUJO` |
 | El objeto no salía si el personaje señalaba en `estadio` | 082, la Bota de Oro | se dibuja a su lado |
 
-Las fichas marcadas «de memoria» en `referencia` no se pudieron comparar con una foto: se confirman cuando se usen.
+| Fichas hechas de memoria que no eran como la realidad | 065 (Arizona iba de blanco y San Francisco de rojo), 066 (Broughton, rapado y de pantalón oscuro), 044, 074, 084, 096, 100, 103, 111; Cy Young, Bota de Oro, copa Jules Rimet, medalla de 1968 y balones de 1982 y 1986 | comparadas una por una con cuadros de video de YouTube y corregidas |
+| McCracken e Infante salían como jugadores cualquiera | 070 y 088 | fichas `bill-mccracken` y `ricardo-infante` |
+| Un compañero sin playera tenía el pecho de otro color que los brazos | boxeo y natación | la piel se elige antes de vestirlo; prueba en `tests/test_reales.py` |
+
+Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 
 ## Lo que sigue (para llegar a calidad de película)
 

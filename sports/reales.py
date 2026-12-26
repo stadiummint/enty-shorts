@@ -628,10 +628,10 @@ class Jugador(il.Persona):
 
     def __init__(self, semilla: int, equipo: str, numero: str = "", nina: bool = False):
         super().__init__(semilla, nina=nina)
-        vestir(self, equipo, numero)
         u = equipos().get(equipo, {})
-        if u.get("pieles"):                      # el plantel de esa época
+        if u.get("pieles"):                      # el plantel de esa época; antes de vestir: sin playera, el pecho es del tono de la piel
             self.piel = il.hx(u["pieles"][semilla % len(u["pieles"])])
+        vestir(self, equipo, numero)
         if u.get("pelos"):
             self.color_pelo = il.hx(u["pelos"][semilla // 2 % len(u["pelos"])])
         self.gorro, self.color_gorro = u.get("gorro", ""), _color(u.get("color_gorro"), self.camiseta)

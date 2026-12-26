@@ -30,7 +30,7 @@
         "lugar": "estadio",
         "porteria": true,
         "accion": "senalar",
-        "equipo": "newcastle-1920"
+        "persona": "bill-mccracken"
       },
       "sonido": "silbato"
     },

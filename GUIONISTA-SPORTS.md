@@ -85,7 +85,7 @@ Para que una escena no lleve lo que sigue del resto, pon el campo vacío (`"pers
 
 **Si el guion nombra a alguien, un uniforme o un estadio de fútbol sin ficha, agrégala** en el mismo commit, copiando el formato de una parecida, un renglón por ficha:
 
-1. Busca en internet cómo era en ese año: tono de piel, pelo, barba, lentes, complexión; colores y dibujo del uniforme; niveles, techo y color de las gradas. No lo inventes.
+1. Busca en internet cómo era en ese año y míralo en fotos o cuadros de video (las miniaturas de YouTube sirven), no de memoria: tono de piel, pelo, barba, lentes, complexión; colores y dibujo del uniforme; niveles, techo y color de las gradas. No lo inventes.
 2. Escribe en `referencia` de dónde salió; si algo no se pudo confirmar, dilo ahí («de memoria, confirmar»).
 3. En `alias` va cómo lo dice la voz, para que el control sepa a quién buscar.
 4. Corre `python -m sports.reales --validar` y `python -m sports.sedes --validar`.

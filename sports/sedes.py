@@ -597,6 +597,7 @@ def _alberca68(ctx, f, fase, noche):
         ctx.set_source_rgb(0.46, 0.48, 0.52)
         ctx.set_line_width(6)
         ctx.stroke()
+    _banda(ctx, 0.155, 0.225, 0.012, (0.62, 0.36, 0.26))                          # la pared de ladrillo
     _banda(ctx, 0.215, 0.41, 0.012, (0.72, 0.71, 0.68))
     _gente(ctx, 0.222, 0.395, 0.012, [il.hx(c) for c in f["publico"]], fase, 60, 15)
     for x in (0.2, 0.5, 0.8):                   # los pasillos de las gradas
@@ -656,9 +657,9 @@ def _pista_roja(ctx, color):
 def _hayward(ctx, f, fase, noche):
     _cielo(ctx, noche)
     colores, c = [il.hx(q) for q in f["publico"]], 0.03
-    _caja(ctx, W * 0.80, H * 0.13, 96, H * 0.24, (0.70, 0.58, 0.44), 6)           # la torre
+    _caja(ctx, W * 0.80, H * 0.13, 96, H * 0.24, (0.74, 0.76, 0.79), 6)           # la torre, gris
     for k in range(6):
-        _raya(ctx, [(W * 0.80, H * (0.15 + 0.035 * k)), (W * 0.80 + 96, H * (0.165 + 0.035 * k))], (0.50, 0.38, 0.28), 5)
+        _raya(ctx, [(W * 0.80, H * (0.15 + 0.035 * k)), (W * 0.80 + 96, H * (0.165 + 0.035 * k))], (0.52, 0.55, 0.60), 5)
     for i, (y0, y1) in enumerate(((0.36, 0.445), (0.475, 0.56))):
         _banda(ctx, y0 - 0.008, 0.60, c, (0.86, 0.87, 0.86))
         _banda(ctx, y0, y1, c, (0.14, 0.42, 0.26), 3)

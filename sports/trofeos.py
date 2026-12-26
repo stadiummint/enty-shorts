@@ -2,6 +2,9 @@
 
 `OBJETOS` es la lista de nombres que se pueden pedir en `objeto`. Cada uno se dibuja centrado en (x, y) y cabe en un
 radio `r`. Van sin letreros, marcas ni logotipos: se reconocen por su forma y sus colores.
+
+El 26 dic se compararon con cuadros de video de YouTube (piezas reales o réplicas). La medalla de 1968 es la de Bob
+Beamon (la victoria sentada a la izquierda y el arco del estadio); su listón azul claro, el que lleva Felipe Muñoz.
 """
 from __future__ import annotations
 
@@ -86,33 +89,37 @@ def copa_mundial(ctx, x, y, r):
 
 
 def jules_rimet(ctx, x, y, r):
-    """La copa del Mundial de 1930 a 1970: la victoria con alas que sostiene un vaso octagonal, en base azul."""
+    """La copa del Mundial de 1930 a 1970: la victoria con las alas en alto que sostiene un vaso, en base azul con placas de oro."""
     b = _borde(r)
-    for lado in (-1, 1):                                  # alas
+    for lado in (-1, 1):                                  # las alas suben pegadas al vaso y terminan en punta
         ctx.new_path()
-        ctx.move_to(x + lado * r * 0.08, y + r * 0.10)
-        ctx.curve_to(x + lado * r * 0.45, y + r * 0.05, x + lado * r * 0.52, y - r * 0.25, x + lado * r * 0.50, y - r * 0.48)
-        ctx.curve_to(x + lado * r * 0.36, y - r * 0.38, x + lado * r * 0.2, y - r * 0.3, x + lado * r * 0.08, y - r * 0.2)
+        ctx.move_to(x + lado * r * 0.08, y + r * 0.16)
+        ctx.curve_to(x + lado * r * 0.40, y + r * 0.02, x + lado * r * 0.60, y - r * 0.40, x + lado * r * 0.46, y - r * 1.0)
+        ctx.line_to(x + lado * r * 0.30, y - r * 0.72)
+        ctx.line_to(x + lado * r * 0.08, y - r * 0.30)
         ctx.close_path()
         il.relleno(ctx, ORO, b)
-        for k in (0.0, 0.12):
-            _linea(ctx, [(x + lado * r * 0.14, y - r * (0.12 - k)), (x + lado * r * 0.40, y - r * (0.24 - k))], ORO_SOMBRA, r * 0.03)
-        il.miembro(ctx, x + lado * r * 0.09, y - r * 0.24, x + lado * r * 0.17, y - r * 0.56, r * 0.07, ORO, b * 0.7)
-    _simetrica(ctx, x, [(r * 0.11, y - r * 0.28), (r * 0.14, y - r * 0.1, r * 0.10, y, r * 0.13, y + r * 0.1),
-                        (r * 0.18, y + r * 0.3, r * 0.22, y + r * 0.45, r * 0.26, y + r * 0.62)])      # la túnica
+        for k in range(4):                                # plumas
+            _linea(ctx, [(x + lado * r * (0.16 + 0.05 * k), y - r * (0.06 + 0.17 * k)), (x + lado * r * (0.33 + 0.045 * k), y - r * (0.14 + 0.19 * k))],
+                   ORO_SOMBRA, r * 0.03)
+    _simetrica(ctx, x, [(r * 0.12, y - r * 0.30), (r * 0.16, y - r * 0.1, r * 0.10, y, r * 0.12, y + r * 0.12),
+                        (r * 0.14, y + r * 0.26, r * 0.14, y + r * 0.34, r * 0.24, y + r * 0.46)])      # la túnica
     il.relleno(ctx, ORO, b)
     for k in (-0.07, 0.03, 0.12):
-        _linea(ctx, [(x + r * k * 0.6, y + r * 0.08), (x + r * k * 1.4, y + r * 0.56)], ORO_SOMBRA, r * 0.03)
-    il.circulo(ctx, x, y - r * 0.40, r * 0.12, ORO, b)
-    _simetrica(ctx, x, [(r * 0.40, y - r), (r * 0.36, y - r * 0.72), (r * 0.20, y - r * 0.54)])          # el vaso
+        _linea(ctx, [(x + r * k * 0.6, y + r * 0.04), (x + r * k * 1.2, y + r * 0.42)], ORO_SOMBRA, r * 0.03)
+    _simetrica(ctx, x, [(r * 0.36, y - r * 0.94), (r * 0.33, y - r * 0.72), (r * 0.18, y - r * 0.54)])   # el vaso
     il.relleno(ctx, ORO_CLARO, b)
     for k in (-0.17, 0.0, 0.17):
-        _linea(ctx, [(x + r * k * 1.3, y - r * 0.97), (x + r * k * 0.7, y - r * 0.57)], ORO_SOMBRA, r * 0.03)
-    _simetrica(ctx, x, [(r * 0.30, y + r * 0.62), (r * 0.36, y + r)])                                    # lapislázuli
-    il.relleno(ctx, (0.13, 0.22, 0.55), b)
-    ctx.rectangle(x - r * 0.2, y + r * 0.72, r * 0.4, r * 0.16)
-    ctx.set_source_rgb(*ORO)
-    ctx.fill()
+        _linea(ctx, [(x + r * k * 1.2, y - r * 0.91), (x + r * k * 0.7, y - r * 0.57)], ORO_SOMBRA, r * 0.03)
+    for lado in (-1, 1):                                  # los brazos que lo sostienen
+        il.miembro(ctx, x + lado * r * 0.10, y - r * 0.24, x + lado * r * 0.20, y - r * 0.56, r * 0.07, ORO, b * 0.7)
+    il.circulo(ctx, x, y - r * 0.40, r * 0.12, ORO, b)
+    _simetrica(ctx, x, [(r * 0.26, y + r * 0.46), (r * 0.26, y + r * 0.88), (r * 0.32, y + r * 0.92), (r * 0.32, y + r)])
+    il.relleno(ctx, (0.16, 0.25, 0.58), b)                                                               # lapislázuli
+    for px, an in ((-0.225, 0.07), (-0.11, 0.22), (0.155, 0.07)):                                        # placas de oro
+        ctx.rectangle(x + r * px, y + r * 0.54, r * an, r * 0.28)
+        ctx.set_source_rgb(*ORO)
+        ctx.fill()
 
 
 def trofeo_nba(ctx, x, y, r):
@@ -135,54 +142,66 @@ def trofeo_nba(ctx, x, y, r):
 
 
 def jarra_clarete(ctx, x, y, r):
-    """La jarra de plata del Open Británico de golf."""
+    """La jarra de plata del Open Británico de golf: alta y delgada, con asa de voluta y una base de plata ancha."""
     b = _borde(r)
-    for color, g in ((il.TINTA, 0.17), (PLATA, 0.09)):   # asa
-        _linea(ctx, [(x + r * 0.14, y - r * 0.72), (x + r * 0.75, y - r * 0.80, x + r * 0.70, y - r * 0.1, x + r * 0.34, y + r * 0.12)], color, r * g)
-    _simetrica(ctx, x, [(r * 0.17, y - r * 0.88), (r * 0.12, y - r * 0.6, r * 0.13, y - r * 0.4, r * 0.18, y - r * 0.32),
-                        (r * 0.46, y - r * 0.18, r * 0.50, y + r * 0.35, r * 0.16, y + r * 0.52), (r * 0.10, y + r * 0.66),
-                        (r * 0.30, y + r * 0.72)])
+    for color, g in ((il.TINTA, 0.15), (PLATA, 0.075)):   # asa
+        _linea(ctx, [(x + r * 0.10, y - r * 0.80), (x + r * 0.36, y - r * 1.10, x + r * 0.62, y - r * 0.86, x + r * 0.42, y - r * 0.62)], color, r * g)
+        _linea(ctx, [(x + r * 0.42, y - r * 0.62), (x + r * 0.30, y - r * 0.48, x + r * 0.50, y - r * 0.36, x + r * 0.28, y - r * 0.24)], color, r * g)
+    _simetrica(ctx, x, [(r * 0.13, y - r * 0.88), (r * 0.09, y - r * 0.66, r * 0.09, y - r * 0.52, r * 0.13, y - r * 0.44),
+                        (r * 0.34, y - r * 0.36, r * 0.36, y - r * 0.2, r * 0.33, y - r * 0.05), (r * 0.30, y + r * 0.2, r * 0.24, y + r * 0.36, r * 0.12, y + r * 0.44),
+                        (r * 0.09, y + r * 0.54), (r * 0.26, y + r * 0.62)])
     il.relleno(ctx, PLATA, b)
     ctx.new_path()                                        # el pico y la tapa
-    ctx.move_to(x + r * 0.17, y - r * 0.88)
-    ctx.line_to(x - r * 0.34, y - r * 0.98)
-    ctx.curve_to(x - r * 0.24, y - r * 0.8, x - r * 0.16, y - r * 0.74, x - r * 0.13, y - r * 0.66)
-    ctx.line_to(x + r * 0.14, y - r * 0.68)
+    ctx.move_to(x + r * 0.13, y - r * 0.86)
+    ctx.curve_to(x + r * 0.02, y - r * 1.0, x - r * 0.16, y - r * 0.98, x - r * 0.30, y - r * 1.0)
+    ctx.curve_to(x - r * 0.22, y - r * 0.84, x - r * 0.14, y - r * 0.78, x - r * 0.10, y - r * 0.70)
+    ctx.line_to(x + r * 0.11, y - r * 0.70)
     ctx.close_path()
     il.relleno(ctx, PLATA, b)
-    for yy in (-0.30, 0.02, 0.32):
-        w = {-0.30: 0.20, 0.02: 0.40, 0.32: 0.34}[yy]
-        _linea(ctx, [(x - r * w, y + r * yy), (x, y + r * (yy + 0.08), x, y + r * (yy + 0.08), x + r * w, y + r * yy)], PLATA_SOMBRA, r * 0.035)
-    il._brillo(ctx, x - r * 0.26, y - r * 0.05, y + r * 0.22, r * 0.07)
-    _simetrica(ctx, x, [(r * 0.34, y + r * 0.72), (r * 0.40, y + r)])
-    il.relleno(ctx, (0.25, 0.16, 0.10), b)
-    ctx.rectangle(x - r * 0.36, y + r * 0.81, r * 0.72, r * 0.09)
-    ctx.set_source_rgb(*PLATA)
-    ctx.fill()
+    for yy, w in ((-0.30, 0.31), (-0.02, 0.32), (0.22, 0.26)):
+        _linea(ctx, [(x - r * w, y + r * yy), (x, y + r * (yy + 0.07), x, y + r * (yy + 0.07), x + r * w, y + r * yy)], PLATA_SOMBRA, r * 0.035)
+    il._brillo(ctx, x - r * 0.19, y - r * 0.18, y + r * 0.10, r * 0.06)
+    for y0, y1, w in ((0.62, 0.80, 0.34), (0.80, 1.0, 0.42)):                                            # los anillos con los nombres
+        _simetrica(ctx, x, [(r * w, y + r * y0), (r * w, y + r * y1)])
+        il.relleno(ctx, PLATA, b)
+        _linea(ctx, [(x - r * (w - 0.05), y + r * (y0 + y1) / 2), (x + r * (w - 0.05), y + r * (y0 + y1) / 2)], PLATA_SOMBRA, r * 0.03)
 
 
 def copa_wimbledon(ctx, x, y, r):
-    """La copa dorada de Wimbledon: dos asas, tapa y una piña arriba."""
+    """La copa dorada de Wimbledon: dos asas altas de voluta, franja labrada, tapa con piña y base dorada."""
     b = _borde(r)
     for lado in (-1, 1):
         for color, g in ((il.TINTA, 0.15), (ORO, 0.08)):
-            _linea(ctx, [(x + lado * r * 0.40, y - r * 0.36), (x + lado * r * 0.86, y - r * 0.62, x + lado * r * 0.78, y + r * 0.10, x + lado * r * 0.30, y + r * 0.16)], color, r * g)
-    _simetrica(ctx, x, [(r * 0.44, y - r * 0.42), (r * 0.48, y, r * 0.30, y + r * 0.28, r * 0.10, y + r * 0.38), (r * 0.09, y + r * 0.56), (r * 0.30, y + r * 0.70)])
+            _linea(ctx, [(x + lado * r * 0.42, y - r * 0.02), (x + lado * r * 0.62, y - r * 0.10, x + lado * r * 0.52, y - r * 0.36, x + lado * r * 0.60, y - r * 0.46)], color, r * g)
+            _linea(ctx, [(x + lado * r * 0.60, y - r * 0.46), (x + lado * r * 0.84, y - r * 0.64, x + lado * r * 0.70, y - r * 0.80, x + lado * r * 0.50, y - r * 0.54)], color, r * g)
+    _simetrica(ctx, x, [(r * 0.46, y - r * 0.46), (r * 0.46, y - r * 0.24), (r * 0.44, y + r * 0.06, r * 0.36, y + r * 0.26, r * 0.12, y + r * 0.36), (r * 0.09, y + r * 0.48), (r * 0.28, y + r * 0.60)])
     il.relleno(ctx, ORO, b)
-    _linea(ctx, [(x - r * 0.42, y - r * 0.12), (x + r * 0.42, y - r * 0.12)], ORO_SOMBRA, r * 0.05)
-    _simetrica(ctx, x, [(r * 0.08, y - r * 0.72), (r * 0.34, y - r * 0.68, r * 0.44, y - r * 0.54, r * 0.48, y - r * 0.42)])
+    ctx.rectangle(x - r * 0.42, y - r * 0.42, r * 0.84, r * 0.15)                                        # la franja labrada
+    ctx.set_source_rgb(*ORO_SOMBRA)
+    ctx.fill()
+    for k in range(7):
+        il.circulo(ctx, x + r * (-0.36 + 0.12 * k), y - r * 0.345, r * 0.035, ORO_CLARO, 0)
+    for k in range(-3, 4):                                # gajos de la parte baja
+        _linea(ctx, [(x + r * 0.11 * k, y + r * 0.08), (x + r * 0.045 * k, y + r * 0.32)], ORO_SOMBRA, r * 0.028)
+    _simetrica(ctx, x, [(r * 0.10, y - r * 0.76), (r * 0.18, y - r * 0.66, r * 0.42, y - r * 0.64, r * 0.48, y - r * 0.46)])
     il.relleno(ctx, ORO_CLARO, b)
-    il.circulo(ctx, x, y - r * 0.80, r * 0.11, ORO, b)
+    il.circulo(ctx, x, y - r * 0.82, r * 0.10, ORO, b)
     for k in (-1, 0, 1):
-        il.miembro(ctx, x, y - r * 0.89, x + k * r * 0.09, y - r * 1.0, r * 0.03, ORO, b * 0.6)
-    _simetrica(ctx, x, [(r * 0.40, y + r * 0.70), (r * 0.44, y + r)])
-    il.relleno(ctx, (0.25, 0.16, 0.10), b)
-    il._brillo(ctx, x - r * 0.26, y - r * 0.32, y, r * 0.07)
+        il.miembro(ctx, x, y - r * 0.90, x + k * r * 0.08, y - r * 1.0, r * 0.03, ORO, b * 0.6)
+    _simetrica(ctx, x, [(r * 0.38, y + r * 0.60), (r * 0.38, y + r)])
+    il.relleno(ctx, ORO, b)
+    _linea(ctx, [(x - r * 0.34, y + r * 0.68), (x + r * 0.34, y + r * 0.68)], ORO_CLARO, r * 0.05)
+    il._brillo(ctx, x - r * 0.28, y - r * 0.18, y + r * 0.02, r * 0.07)
 
 
 def bota_oro(ctx, x, y, r):
-    """La Bota de Oro: un zapato de futbol dorado en su base."""
+    """La Bota de Oro: un zapato de futbol dorado, con el talón en alto, sobre una base negra."""
     b = _borde(r)
+    ctx.save()
+    ctx.translate(x, y - r * 0.08)
+    ctx.rotate(math.radians(38))
+    ctx.scale(0.86, 0.86)
+    ox, oy, x, y = x, y, 0.0, 0.0
     ctx.new_path()
     ctx.move_to(x - r * 0.72, y - r * 0.52)
     ctx.curve_to(x - r * 0.50, y - r * 0.62, x - r * 0.30, y - r * 0.60, x - r * 0.16, y - r * 0.50)
@@ -200,66 +219,88 @@ def bota_oro(ctx, x, y, r):
         ctx.rectangle(x + r * px - r * 0.05, y + r * 0.36, r * 0.1, r * 0.12)
         il.relleno(ctx, ORO_SOMBRA, b * 0.8)
     il._brillo(ctx, x - r * 0.56, y - r * 0.36, y - r * 0.05, r * 0.07)
-    _simetrica(ctx, x, [(r * 0.62, y + r * 0.52), (r * 0.70, y + r * 0.88)])
-    il.relleno(ctx, (0.40, 0.24, 0.14), b)
-    ctx.rectangle(x - r * 0.3, y + r * 0.62, r * 0.6, r * 0.14)
-    ctx.set_source_rgb(*ORO)
-    ctx.fill()
+    ctx.restore()
+    x, y = ox, oy
+    il.miembro(ctx, x + r * 0.22, y + r * 0.58, x + r * 0.22, y + r * 0.72, r * 0.12, ORO, b * 0.8)       # el poste
+    _simetrica(ctx, x + r * 0.05, [(r * 0.78, y + r * 0.70), (r * 0.84, y + r * 0.98)])
+    il.relleno(ctx, (0.15, 0.15, 0.18), b)
 
 
 def placa_pitcher(ctx, x, y, r):
-    """El premio al mejor pitcher (Cy Young): una placa de madera con una mano que sostiene la pelota."""
+    """El premio al mejor pitcher (Cy Young): placa de madera negra con una mano de plata que sostiene la pelota. Sin letras."""
     b = _borde(r)
+    negro, plata = (0.15, 0.15, 0.18), PLATA
     ctx.new_path()
-    il.rect_r(ctx, x - r * 0.72, y - r * 0.95, r * 1.44, r * 1.9, r * 0.12)
-    il.relleno(ctx, (0.42, 0.24, 0.13), b)
-    ctx.new_path()
-    il.rect_r(ctx, x - r * 0.62, y - r * 0.85, r * 1.24, r * 1.7, r * 0.08)
-    ctx.set_source_rgb(*ORO_SOMBRA)
-    ctx.set_line_width(r * 0.03)
-    ctx.stroke()
-    plata = (0.86, 0.87, 0.90)
-    il.miembro(ctx, x, y + r * 0.34, x, y + r * 0.12, r * 0.30, plata, b)
-    il.pelota_beisbol(ctx, x, y - r * 0.32, r * 0.36, 0.3)
-    for k in (-0.22, 0.0, 0.2):                           # los dedos sobre la pelota
-        il.miembro(ctx, x + r * k * 0.8, y + r * 0.06, x + r * k, y - r * 0.40, r * 0.11, plata, b * 0.7)
-    il.miembro(ctx, x - r * 0.14, y + r * 0.12, x - r * 0.38, y - r * 0.14, r * 0.11, plata, b * 0.7)
-    ctx.new_path()
-    il.rect_r(ctx, x - r * 0.44, y + r * 0.52, r * 0.88, r * 0.24, r * 0.04)
-    il.relleno(ctx, ORO, b * 0.8)
+    ctx.move_to(x - r * 0.76, y - r * 0.74)               # arriba termina en curva
+    ctx.curve_to(x - r * 0.4, y - r * 1.02, x + r * 0.4, y - r * 1.02, x + r * 0.76, y - r * 0.74)
+    ctx.line_to(x + r * 0.76, y + r * 0.86)
+    ctx.curve_to(x + r * 0.4, y + r * 1.0, x - r * 0.4, y + r * 1.0, x - r * 0.76, y + r * 0.86)
+    ctx.close_path()
+    il.relleno(ctx, negro, b)
+    _linea(ctx, [(x - r * 0.58, y - r * 0.68), (x - r * 0.3, y - r * 0.84, x + r * 0.3, y - r * 0.84, x + r * 0.58, y - r * 0.68)], plata, r * 0.07)
+    for lado in (-1, 1):                                  # los dos rayos en V
+        ctx.new_path()
+        ctx.move_to(x + lado * r * 0.62, y - r * 0.56)
+        ctx.line_to(x + lado * r * 0.48, y - r * 0.64)
+        ctx.line_to(x + lado * r * 0.10, y + r * 0.34)
+        ctx.line_to(x + lado * r * 0.22, y + r * 0.34)
+        ctx.close_path()
+        il.relleno(ctx, PLATA_SOMBRA, b * 0.6)
+    il.miembro(ctx, x, y + r * 0.32, x, y + r * 0.10, r * 0.26, plata, b)
+    il.circulo(ctx, x, y - r * 0.28, r * 0.30, PLATA_CLARA, b)                                           # la pelota, también de plata
+    for lado in (-1, 1):
+        _linea(ctx, [(x + lado * r * 0.10, y - r * 0.54), (x + lado * r * 0.02, y - r * 0.40, x + lado * r * 0.02, y - r * 0.30, x + lado * r * 0.10, y - r * 0.22)], PLATA_SOMBRA, r * 0.03)
+    for k in (-0.17, 0.0, 0.17):                          # los dedos sobre la pelota
+        il.miembro(ctx, x + r * k * 0.8, y + r * 0.04, x + r * k, y - r * 0.26, r * 0.10, plata, b * 0.7)
+    il.miembro(ctx, x - r * 0.12, y + r * 0.10, x - r * 0.32, y - r * 0.12, r * 0.10, plata, b * 0.7)
+    _simetrica(ctx, x, [(r * 0.26, y + r * 0.36), (r * 0.44, y + r * 0.52), (r * 0.44, y + r * 0.78)])
+    il.relleno(ctx, plata, b * 0.8)
     for k in (0, 1):
-        _linea(ctx, [(x - r * (0.32 - 0.08 * k), y + r * (0.60 + 0.08 * k)), (x + r * (0.32 - 0.08 * k), y + r * (0.60 + 0.08 * k))], ORO_SOMBRA, r * 0.03)
+        _linea(ctx, [(x - r * (0.32 - 0.06 * k), y + r * (0.60 + 0.09 * k)), (x + r * (0.32 - 0.06 * k), y + r * (0.60 + 0.09 * k))], PLATA_SOMBRA, r * 0.03)
 
 
 def medalla_1968(ctx, x, y, r):
-    """La medalla de oro de México 68: la victoria sentada, con su palma y su corona, y el Coliseo atrás. Sin aros."""
+    """La medalla de oro de México 68: la victoria sentada a la izquierda, con su corona en alto y su palma, el arco del
+    estadio abajo a la derecha y el listón azul claro de natación. Sin letras ni aros."""
     b = _borde(r)
     for lado in (-1, 1):
-        il.miembro(ctx, x, y - r * 0.62, x + lado * r * 0.42, y - r * 1.25, r * 0.10, (0.72, 0.60, 0.30), b * 0.8)
+        il.miembro(ctx, x, y - r * 0.80, x + lado * r * 0.34, y - r * 1.25, r * 0.15, (0.55, 0.76, 0.92), b * 0.8)
+    ctx.new_path()
+    il.rect_r(ctx, x - r * 0.13, y - r * 0.94, r * 0.26, r * 0.30, r * 0.04)                             # la pieza que une
+    il.relleno(ctx, ORO, b * 0.8)
     il.circulo(ctx, x, y + r * 0.1, r * 0.80, ORO, b * 1.3)
     il.circulo(ctx, x, y + r * 0.1, r * 0.70, ORO_CLARO, b * 0.5)
     ctx.save()
     ctx.arc(x, y + r * 0.1, r * 0.68, 0, 2 * math.pi)
     ctx.clip()
-    for k in range(4):                                    # los arcos del Coliseo
+    ctx.set_source_rgb(*ORO)                              # el estadio
+    ctx.new_path()
+    ctx.move_to(x - r * 0.05, y + r * 0.86)
+    ctx.curve_to(x + r * 0.05, y + r * 0.40, x + r * 0.45, y + r * 0.30, x + r * 0.75, y + r * 0.36)
+    ctx.line_to(x + r * 0.75, y + r * 0.9)
+    ctx.close_path()
+    ctx.fill()
+    _linea(ctx, [(x - r * 0.05, y + r * 0.86), (x + r * 0.05, y + r * 0.40, x + r * 0.45, y + r * 0.30, x + r * 0.75, y + r * 0.36)], ORO_SOMBRA, r * 0.04)
+    for ax, ay in ((0.16, 0.58), (0.29, 0.50), (0.43, 0.46), (0.57, 0.45)):
         ctx.new_path()
-        ctx.arc(x + r * (0.14 + 0.16 * k), y + r * 0.22, r * 0.055, math.pi, 2 * math.pi)
-        ctx.line_to(x + r * (0.195 + 0.16 * k), y + r * 0.38)
-        ctx.line_to(x + r * (0.085 + 0.16 * k), y + r * 0.38)
+        ctx.arc(x + r * ax, y + r * ay, r * 0.045, math.pi, 2 * math.pi)
+        ctx.line_to(x + r * (ax + 0.045), y + r * (ay + 0.13))
+        ctx.line_to(x + r * (ax - 0.045), y + r * (ay + 0.13))
         ctx.close_path()
         ctx.set_source_rgb(*ORO_SOMBRA)
         ctx.fill()
     ctx.restore()
-    for q, g in ((((-0.12, -0.02), (-0.16, 0.34)), 0.20), (((-0.16, 0.34), (0.16, 0.42)), 0.17), (((0.16, 0.42), (0.18, 0.66)), 0.11),
-                 (((-0.10, -0.02), (0.18, -0.30)), 0.07), (((-0.16, 0.0), (-0.36, 0.18)), 0.07)):
+    for q, g in ((((-0.24, -0.02), (-0.28, 0.30)), 0.19), (((-0.28, 0.30), (-0.04, 0.40)), 0.16), (((-0.04, 0.40), (-0.10, 0.66)), 0.13),
+                 (((-0.22, -0.04), (-0.02, -0.34)), 0.07), (((-0.28, 0.0), (-0.46, 0.18)), 0.07)):
         (ax, ay), (cx, cy) = q
         _linea(ctx, [(x + r * ax, y + r * ay), (x + r * cx, y + r * cy)], ORO_SOMBRA, r * g)
-    il.circulo(ctx, x - r * 0.12, y - r * 0.20, r * 0.10, ORO_SOMBRA, 0)
-    ctx.arc(x + r * 0.22, y - r * 0.37, r * 0.09, 0, 2 * math.pi)
+    il.circulo(ctx, x - r * 0.24, y - r * 0.20, r * 0.095, ORO_SOMBRA, 0)
+    ctx.new_path()
+    ctx.arc(x + r * 0.02, y - r * 0.42, r * 0.085, 0, 2 * math.pi)
     ctx.set_source_rgb(*ORO_SOMBRA)
     ctx.set_line_width(r * 0.04)
     ctx.stroke()
-    _linea(ctx, [(x - r * 0.40, y + r * 0.22), (x - r * 0.55, y, x - r * 0.52, y - r * 0.15, x - r * 0.42, y - r * 0.28)], ORO_SOMBRA, r * 0.05)
+    _linea(ctx, [(x - r * 0.48, y + r * 0.26), (x - r * 0.60, y + r * 0.05, x - r * 0.58, y - r * 0.08, x - r * 0.50, y - r * 0.20)], ORO_SOMBRA, r * 0.05)
 
 
 # ---------------------------------------------------------------- balones de los Mundiales
@@ -315,32 +356,31 @@ def balon_1930(ctx, x, y, r, giro=0.0):
 
 
 def _triadas(ctx, x, y, r, giro, dibuja):
-    """Los balones de 1978 a 1998: veinte triángulos curvos que forman doce círculos blancos."""
+    """Los balones de 1978 a 1998 vistos de frente: cinco triángulos curvos rodean un círculo blanco."""
+    ctx.save()
     ctx.translate(x, y)
     ctx.rotate(giro)
-    centros = [(0.0, 0.0, 1.0, math.pi / 2)]
-    centros += [(math.cos(a) * r * 0.80, math.sin(a) * r * 0.80, 0.62, a + math.pi)
-                for a in (math.pi / 2 + k * 2 * math.pi / 3 + math.pi / 3 for k in range(3))]
-    for cx, cy, k, a in centros:
+    for i in range(5):
         ctx.save()
-        ctx.translate(cx, cy)
-        ctx.rotate(a)
-        ctx.scale(k, k)
+        ctx.rotate(i * 2 * math.pi / 5 - math.pi / 2)
+        ctx.translate(r * 0.68, 0)
+        ctx.scale(0.80, 1.0)                              # hacia la orilla, la esfera los angosta
         dibuja()
         ctx.restore()
-    ctx.rotate(-giro)
-    ctx.translate(-x, -y)
+    ctx.restore()
 
 
 def _triangulo(ctx, r, k=1.0):
+    """Tres puntas cortadas y lados hundidos; el lado que da al centro del balón es el que forma el círculo blanco."""
     ctx.new_path()
+    largo, corte, hundido = r * 0.42 * k, 0.17, r * 0.13 * k
     for i in range(3):
         a, s = i * 2 * math.pi / 3, (i + 1) * 2 * math.pi / 3
-        if i == 0:
-            ctx.move_to(math.cos(a) * r * 0.52 * k, math.sin(a) * r * 0.52 * k)
         m = (a + s) / 2
-        ctx.curve_to(math.cos(m) * r * 0.10 * k, math.sin(m) * r * 0.10 * k, math.cos(m) * r * 0.10 * k, math.sin(m) * r * 0.10 * k,
-                     math.cos(s) * r * 0.52 * k, math.sin(s) * r * 0.52 * k)
+        (ctx.move_to if i == 0 else ctx.line_to)(math.cos(a + corte) * largo, math.sin(a + corte) * largo)
+        ctx.curve_to(math.cos(m) * hundido + math.cos(a) * r * 0.05, math.sin(m) * hundido + math.sin(a) * r * 0.05,
+                     math.cos(m) * hundido + math.cos(s) * r * 0.05, math.sin(m) * hundido + math.sin(s) * r * 0.05,
+                     math.cos(s - corte) * largo, math.sin(s - corte) * largo)
     ctx.close_path()
 
 
@@ -352,7 +392,7 @@ def balon_tango(ctx, x, y, r, giro=0.0):
         _triangulo(ctx, r)
         ctx.set_source_rgb(*il.TINTA)
         ctx.fill()
-        _triangulo(ctx, r, 0.62)
+        _triangulo(ctx, r, 0.80)
         ctx.set_source_rgb(0.97, 0.97, 0.95)
         ctx.set_line_width(r * 0.03)
         ctx.stroke()
@@ -369,19 +409,19 @@ def balon_azteca(ctx, x, y, r, giro=0.0):
         ctx.set_source_rgb(*il.TINTA)
         ctx.fill()
         ctx.set_source_rgb(0.97, 0.97, 0.95)
-        for i in range(3):                                # una greca escalonada en cada punta
+        for i in range(3):                                # escalones y greca en cada punta
             ctx.save()
             ctx.rotate(i * 2 * math.pi / 3)
-            for px, ancho in ((0.14, 0.13), (0.20, 0.09), (0.26, 0.05)):
+            for px, ancho in ((0.30, 0.10), (0.265, 0.05), (0.13, 0.11), (0.165, 0.05)):
                 ctx.rectangle(r * px, -r * ancho / 2, r * 0.035, r * ancho)
-            ctx.rectangle(r * 0.33, -r * 0.012, r * 0.10, r * 0.024)
             ctx.fill()
             ctx.restore()
-        ctx.arc(0, 0, r * 0.075, 0, 2 * math.pi)          # el sol del centro
-        ctx.set_line_width(r * 0.025)
-        ctx.stroke()
-        ctx.arc(0, 0, r * 0.03, 0, 2 * math.pi)
-        ctx.fill()
+        for i in range(3):                                # el centro, un sol de tres picos
+            ctx.save()
+            ctx.rotate(math.pi / 3 + i * 2 * math.pi / 3)
+            ctx.rectangle(0, -r * 0.018, r * 0.085, r * 0.036)
+            ctx.fill()
+            ctx.restore()
     _triadas(ctx, x, y, r, giro, d)
     _fin_esfera(ctx, x, y, r)
 

@@ -21,6 +21,12 @@ class Fichas(unittest.TestCase):
 
 
 class Elenco(unittest.TestCase):
+    def test_sin_playera_el_pecho_es_del_tono_de_la_piel(self):
+        for equipo in ("boxeo-1747", "MEX-natacion-1968"):
+            for semilla in range(6):
+                j = reales.Jugador(semilla, equipo)
+                self.assertEqual(j.camiseta, j.piel)
+
     def test_el_deportista_sigue_todo_el_short(self):
         g = {"slug": "x", "deporte": "futbol", "scenes": [
             {"dibujo": {"lugar": "pregunta", "persona": "hugo-sanchez"}},
