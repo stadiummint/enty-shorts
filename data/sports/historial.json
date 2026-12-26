@@ -692,5 +692,35 @@
     "youtube_id": "J1xxyZz1u5E",
     "publicar_en": "2026-12-26T21:00:00Z",
     "segundos": 28.2
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-tour-que-se-gano-por-ocho-segundos",
+    "title_es": "Ganó el Tour de Francia por solo 8 segundos 🚴",
+    "deporte": "ciclismo",
+    "tema": "récords",
+    "youtube_id": "Cqqz7KnK5MA",
+    "publicar_en": "2026-12-26T23:00:00Z",
+    "segundos": 27.7
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "la-final-de-los-dos-balones",
+    "title_es": "¿Por qué la primera final del Mundial usó 2 balones? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "6vpKBKcT4ZE",
+    "publicar_en": "2026-12-27T01:00:00Z",
+    "segundos": 27.3
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-tibio-munoz",
+    "title_es": "¿Por qué a un campeón olímpico le decían «el Tibio»? 🏊",
+    "deporte": "natacion",
+    "tema": "superación",
+    "youtube_id": "k1MISRCfSU8",
+    "publicar_en": "2026-12-27T03:00:00Z",
+    "segundos": 29.5
   }
 ]
