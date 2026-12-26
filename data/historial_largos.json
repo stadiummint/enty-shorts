@@ -160,6 +160,7 @@
     "publicar_en": "2026-12-26T00:00:00Z",
     "segundos": 592.1,
     "description_es": "16 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
-    "compilacion": true
+    "compilacion": true,
+    "en_lista": true
   }
 ]
