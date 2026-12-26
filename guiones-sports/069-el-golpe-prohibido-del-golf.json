@@ -26,7 +26,8 @@
       },
       "dibujo": {
         "lugar": "golf",
-        "accion": "croquet"
+        "accion": "croquet",
+        "persona": "sam-snead"
       },
       "sonido": "golpe"
     },

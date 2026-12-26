@@ -29,7 +29,8 @@
       "dibujo": {
         "lugar": "estadio",
         "porteria": true,
-        "accion": "senalar"
+        "accion": "senalar",
+        "persona": "bill-mccracken"
       },
       "sonido": "silbato"
     },

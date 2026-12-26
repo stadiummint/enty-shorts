@@ -29,7 +29,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon"
+        "objeto": "balon",
+        "persona": "hugo-sanchez"
       },
       "sonido": "silbato"
     },
@@ -48,7 +49,8 @@
         "cifra": {
           "valor": "1990",
           "etiqueta": "AÑO"
-        }
+        },
+        "sede": "bernabeu-1990"
       },
       "sonido": "golpe"
     },
@@ -84,7 +86,8 @@
         "cifra": {
           "valor": "1951",
           "etiqueta": "RÉCORD"
-        }
+        },
+        "objeto": "bota_oro"
       },
       "sonido": "publico"
     },

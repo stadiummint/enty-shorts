@@ -85,7 +85,7 @@ class Dibujo2D(unittest.TestCase):
 
     def test_cada_bandera_del_2d_esta_para_el_3d(self):
         from sports import config
-        for pais in ilustrado.FRANJAS:
+        for pais in ilustrado.BANDERAS:
             self.assertTrue((config.ASSETS / "banderas" / f"{pais}.png").exists(), pais)
 
     def test_la_porteria_se_dibuja(self):

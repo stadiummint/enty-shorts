@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "tenis",
         "superficie": "dura",
-        "accion": "senalar"
+        "accion": "senalar",
+        "sede": "arthur-ashe"
       },
       "sonido": "silbato"
     },
@@ -40,7 +41,8 @@
       "dibujo": {
         "lugar": "tenis",
         "superficie": "pasto",
-        "accion": "senalar"
+        "accion": "senalar",
+        "sede": ""
       },
       "sonido": "golpe"
     },

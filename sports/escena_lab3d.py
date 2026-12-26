@@ -916,7 +916,8 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
     for p in P.PERSONAJES:                     # en la alberca el actor nadaba con pantalón y tenis
         p.traje_entero = P.ROPA == "natacion"
         p.cara_actor = getattr(p, "cara_actor", "amable")
-    if plan.get("marcador") and not bpy.data.objects.get("tablero"):
+    # (la jugada vieja trae su propio marcador y no tiene «numero»)
+    if plan.get("marcador") and bpy.data.objects.get("numero") and not bpy.data.objects.get("tablero"):
         _tablero(plan, bpy.context.scene.render.fps)
     n = _numero_abajo()
     if P.ROPA == "atletismo" and r.get("travelling"):
@@ -1170,8 +1171,8 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     E = S.E = F.E = C.E = N.E = modulo
     DEPORTE = deporte
     F.TOMAS.clear()
-    if plan.get("objeto") in lab3d.PARECIDOS:
-        plan = {**plan, "objeto": lab3d.PARECIDOS[plan["objeto"]]}
+    plan = lab3d.parecido(plan)
+    S.PLAYERA = plan.get("tela_playera")
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
     E.SUBE_TEXTO, E.FONDO_TEXTO = 0.0, 0.6
     if obj and obj not in lab3d.OBJETOS:         # sin modelo todavía: se actúa lo demás; la jugada vieja no viene al caso

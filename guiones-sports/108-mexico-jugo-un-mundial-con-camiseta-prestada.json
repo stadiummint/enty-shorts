@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon"
+        "objeto": "balon",
+        "equipo": "MEX-guinda"
       },
       "sonido": "silbato"
     },
@@ -44,13 +45,15 @@
         "lugar": "estadio",
         "noche": false,
         "pelo": "corto",
-        "accion": "senalar",
+        "accion": "juntos",
         "camiseta": "rojo",
         "cifra": {
           "valor": "1950",
           "etiqueta": "MUNDIAL",
           "etiqueta_en": "WORLD CUP"
-        }
+        },
+        "rival": "SUI-1950",
+        "objeto": "balon_cafe"
       },
       "sonido": "golpe"
     },
@@ -77,8 +80,9 @@
         "noche": false,
         "pelo": "corto",
         "accion": "presentar",
-        "objeto": "balon",
-        "camiseta": "azul"
+        "objeto": "balon_cafe",
+        "camiseta": "azul",
+        "equipo": "MEX-1950-prestada"
       },
       "sonido": "publico"
     },
@@ -97,14 +101,16 @@
         "lugar": "estadio",
         "noche": false,
         "pelo": "corto",
-        "accion": "senalar",
+        "accion": "juntos",
         "camiseta": "azul",
         "marcador": [
           "MEX",
           "SUI",
           1,
           2
-        ]
+        ],
+        "equipo": "MEX-1950-prestada",
+        "rival": "SUI-1950"
       },
       "sonido": "campana"
     }

@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon"
+        "objeto": "balon",
+        "equipo": "BRA"
       },
       "sonido": "silbato"
     },
@@ -46,7 +47,10 @@
         "cifra": {
           "valor": "1950",
           "etiqueta": "MUNDIAL"
-        }
+        },
+        "equipo": "BRA-1950",
+        "sede": "maracana-1950",
+        "noche": false
       },
       "sonido": "golpe"
     },
@@ -71,9 +75,8 @@
         "valor": "19"
       },
       "dibujo": {
-        "lugar": "estadio",
-        "accion": "presentar",
-        "objeto": "camiseta_amarilla"
+        "lugar": "objeto",
+        "objeto": "playera_BRA"
       },
       "sonido": "publico"
     },
@@ -87,7 +90,8 @@
         "lugar": "estadio",
         "accion": "festejar",
         "grupo": 3,
-        "camiseta": "amarillo"
+        "camiseta": "amarillo",
+        "sede": ""
       },
       "sonido": "campana"
     }

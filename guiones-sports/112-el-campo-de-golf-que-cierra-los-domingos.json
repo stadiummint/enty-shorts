@@ -27,7 +27,9 @@
       },
       "dibujo": {
         "lugar": "golf",
-        "accion": "senalar"
+        "accion": "senalar",
+        "sede": "st-andrews",
+        "persona": "tom-morris"
       },
       "sonido": "silbato"
     },

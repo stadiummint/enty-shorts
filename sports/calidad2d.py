@@ -8,7 +8,7 @@ Dibuja cada escena en varios momentos, con sus subtítulos, y mide las reglas 2D
 la orilla, subtítulos encima de un número o título, números en la zona que tapa YouTube, siglas sueltas, escenas
 vacías, escenas que truenan, un protagonista que cambia de cara entre escenas, una pelota de
 otro color del que dice la voz, un protagonista que se sale del cuadro, banderas que no se saben dibujar y escenas de un
-guion sin `dibujo`. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
+guion sin `dibujo`, y personas, uniformes o lugares reales sin ficha o que la voz nombra y no se dibujan. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 
 from PIL import ImageStat
 
-from . import config, ilustrado
+from . import config, ilustrado, reales, sedes, trofeos
 from .calidad import DEPORTES
 
 W, H = ilustrado.W, ilustrado.H
@@ -62,7 +62,11 @@ COLOR_OBJETO = {"pelota_tenis": "amarill", "pelota_tenis_blanca": "blanc", "pelo
 
 
 # trofeos con forma propia: con la copa dorada la imagen contradice a la voz (revisión del 21 dic)
-TROFEO_DICHO = {r"Copa Stanley|Stanley Cup": "copa_hockey", r"Lombardi|Super Bowl": "trofeo_americano"}
+TROFEO_DICHO = {r"Copa Stanley|Stanley Cup": "copa_hockey", r"Lombardi|Super Bowl": "trofeo_americano",
+                # con forma real desde el 26 dic
+                r"Copa del Mundo|World Cup trophy|copa del Mundial": "copa_mundial", r"Jules Rimet": "jules_rimet",
+                r"Bota de Oro|Golden (Shoe|Boot)": "bota_oro", r"Cy Young": "placa_pitcher",
+                r"Jarra de Clarete|Claret Jug": "jarra_clarete", r"Larry O.Brien": "trofeo_nba"}
 # lo que la voz nombra y tiene dibujo propio (revisión del 23 dic): patrón → (cómo se pide, si el plan ya lo trae)
 VOZ_PIDE = [
     (r"garrocha", "atletismo", "`objeto: garrocha`", lambda p: p.get("objeto") == "garrocha"),
@@ -77,7 +81,10 @@ QUIETO = ("lanzar", "presentar", "festejar", "senalar")
 VOZ_LANZA = [("beisbol", "diamante", r"\bpitcher|\blanzador|\blanz(a|ó|an|aba|ar|ará)\b"),
              ("americano", "estadio", r"\bpases?\b|\blanz\w+")]
 LUGARES_VOZ = ("pista", "gimnasio", "objeto", "taller", "carretera", "tenis")
-OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto)))   # los que `objeto` sabe dibujar
+OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto))) | trofeos.OBJETOS   # los que se saben dibujar
+# lugares donde se ve de cerca a una persona: si la voz la nombra, tiene que ser ella
+CON_PERSONA = ("estadio", "diamante", "hielo", "carretera", "pista", "tenis", "golf", "gimnasio", "alberca", "playa",
+               "pregunta", "taller", "bandera", "imprenta")
 
 
 def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, idioma: str,
@@ -97,7 +104,7 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         if re.fullmatch(r"[A-Z]{2,4}", etq) and etq not in PALABRAS:
             err("SIGLA_SUELTA", f"«{etq}» en la cifra: usa la bandera o la palabra completa", 0)
     for eq in (plan.get("marcador") or [])[:2]:
-        if re.fullmatch(r"[A-Z]{2,4}", str(eq)) and eq not in ilustrado.FRANJAS:
+        if re.fullmatch(r"[A-Z]{2,4}", str(eq)) and eq not in ilustrado.BANDERAS:
             err("SIGLA_SUELTA", f"«{eq}» en el marcador: sin bandera dibujada va el nombre completo", 0)
     # lo que la voz dice que se ve y el dibujo contradice (revisión del 22 dic)
     if re.search(r"descalz|sin zapatos|barefoot|without shoes", frase, re.I) and not plan.get("descalzo"):
@@ -112,13 +119,14 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
                 and re.search(patron, frase, re.I):
             err("ACCION_CONTRADICE", "la voz habla de lanzar y el dibujo batea o patea: pon `accion: lanzar`", 0)
     obj = str(plan.get("objeto", ""))
-    if obj and not obj.startswith(("bandera_", "pelota_tenis")) and obj not in OBJETOS:
+    if obj and not obj.startswith(("bandera_", "pelota_tenis", "playera_")) and obj not in OBJETOS:
         err("OBJETO_SIN_DIBUJO", f"«{obj}» no está en la lista de objetos: no se dibujaría nada", 0)
+    errores += _fichas(nombre, plan, frase, idioma)
     paises = [str(plan.get("pais", "")).upper()] if plan.get("lugar") == "bandera" else []
     if obj.startswith("bandera_"):
         paises.append(obj.split("_", 1)[1].upper())
     for pais in paises:
-        if pais not in ilustrado.FRANJAS:
+        if pais not in ilustrado.BANDERAS:
             err("BANDERA_EN_BLANCO", f"la bandera de «{pais}» no está dibujada: saldría una tela blanca", 0)
     estadio_ajeno = plan.get("lugar") == "estadio" and dep not in ("futbol", "americano")   # americano usa la cancha
     if dep and dep != "futbol" and (estadio_ajeno or obj in ("balon", "balon_clasico", "futbol")):
@@ -173,6 +181,28 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     return errores
 
 
+def _fichas(nombre: str, plan: dict, frase: str, idioma: str) -> list[dict]:
+    """Personas, uniformes y lugares reales: que existan sus fichas y que se vea a quien la voz nombra (SM, 26 dic)."""
+    malas = []
+    for campo, lista, donde in (("persona", reales.personas(), "reparto.json"), ("acompana", reales.personas(), "reparto.json"),
+                                ("equipo", reales.equipos(), "reparto.json"), ("rival", reales.equipos(), "reparto.json"),
+                                ("sede", sedes.sedes(), "sedes.json")):
+        v = plan.get(campo)
+        if isinstance(v, str) and v and v not in lista:
+            malas.append(("FICHA_DESCONOCIDA", f"`{campo}: {v}` no está en data/sports/{donde}: saldría un personaje o lugar genérico"))
+    obj = str(plan.get("objeto", ""))
+    if obj.startswith("playera_") and obj.split("_", 1)[1] not in reales.equipos():
+        malas.append(("FICHA_DESCONOCIDA", f"«{obj}»: ese equipo no está en data/sports/reparto.json"))
+    sede = sedes.sedes().get(plan.get("sede") or "")
+    if sede and sede["lugar"] != plan.get("lugar"):
+        malas.append(("SEDE_CONTRADICE", f"`sede: {plan['sede']}` es para `lugar: {sede['lugar']}` y la escena pide {plan.get('lugar')}"))
+    if idioma == "es" and plan.get("lugar") in CON_PERSONA:
+        nombradas = reales.nombrados(frase)
+        if nombradas and not {plan.get("persona"), plan.get("acompana")} & set(nombradas):
+            malas.append(("PERSONA_SIN_DIBUJO", f"la voz nombra a {', '.join(nombradas)} y se dibuja a otro: pon `persona` o `acompana`"))
+    return [{"escena": nombre, "idioma": idioma, "regla": r, "detalle": d, "segundo": 0} for r, d in malas]
+
+
 def _escenas_guion(ruta: Path) -> list[tuple]:
     g = json.loads(ruta.read_text(encoding="utf-8"))
     out, todos = [], ilustrado.planes(g)
@@ -198,6 +228,11 @@ def revisar_guion(ruta: Path) -> list[dict]:
                             "segundo": 0})
     for e in _escenas_guion(ruta):
         errores += revisar_escena(*e, rostros=rostros)
+    todos = ilustrado.planes(g)
+    for juntas in sedes.nombradas(" ".join(sc.get("narration_es", "") for sc in g["scenes"])):
+        if not {p.get("sede") for p in todos} & set(juntas):
+            errores.append({"escena": g.get("slug", ruta.stem), "idioma": "es", "regla": "SEDE_SIN_DIBUJO", "segundo": 0,
+                            "detalle": f"la voz nombra un lugar con ficha y ninguna escena lo dibuja: pon `sede: {juntas[0]}`"})
     if len(rostros) > 1:
         slug = json.loads(ruta.read_text(encoding="utf-8")).get("slug", ruta.stem)
         detalle = "; ".join(f"escenas {sorted(v)}: {k}" for k, v in rostros.items())
@@ -253,7 +288,9 @@ def main() -> None:
         from . import largo
         hechos = {h["slug"] for h in largo.load_history()}
         largos += [p for p in sorted(largo.LARGOS.glob("*.json")) if largo.load(p).get("slug") not in hechos]
-    errores = [e for r in largos for e in revisar_largo(r)]
+    errores = [{"escena": "fichas", "idioma": "es", "regla": "FICHA_MAL", "detalle": d, "segundo": 0}
+               for d in reales.validar() + sedes.validar()]
+    errores += [e for r in largos for e in revisar_largo(r)]
     for e in escenas:
         errores += revisar_escena(*e)
     for r in rutas:

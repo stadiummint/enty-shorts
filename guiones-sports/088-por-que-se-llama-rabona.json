@@ -29,7 +29,8 @@
         "lugar": "pregunta",
         "accion": "pensar",
         "objeto": "balon",
-        "pelo": "corto"
+        "pelo": "corto",
+        "persona": "ricardo-infante"
       },
       "sonido": "silbato"
     },

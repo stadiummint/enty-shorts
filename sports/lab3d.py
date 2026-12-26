@@ -50,6 +50,23 @@ def deporte_de(plan: dict, deporte: str) -> str:
 ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar"}
 DE_UN_LUGAR = {"croquet": "golf"}       # acciones que solo tienen sentido en su lugar
 JUGADA = {None, "patear", "correr", "patinar"}
+
+
+def parecido(plan: dict) -> dict:
+    """El plan con lo que el 3D ya sabe hacer en lugar de lo que solo tiene el 2D. Sin esto la escena caía en la jugada
+    vieja, con la portería chica y sin el número del marcador (26 dic). `faltantes` lo sigue contando como pendiente."""
+    out, obj = dict(plan), str(plan.get("objeto") or "")
+    if obj in PARECIDOS:
+        out["objeto"] = PARECIDOS[obj]
+    elif obj.startswith("playera_"):               # la playera de un equipo con ficha, en su color
+        ficha = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["equipos"].get(obj[8:], {})
+        out["objeto"] = "camiseta_amarilla"
+        out["tela_playera"] = [ficha.get("color", "#f8d62b"), ficha.get("cuello") or ficha.get("color", "#f8d62b")]
+    if plan.get("accion") == "juntos":             # los dos equipos de pie: por ahora, uno solo
+        out["accion"] = "senalar" if plan.get("marcador") else "presentar"
+        if out.get("objeto") not in OBJETOS:
+            out.pop("objeto", None)
+    return out
 # objetos que ya tienen modelo 3D (los balones y pelotas son los de cada deporte, con su textura)
 BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet", "balon_voleibol": "voleibol",
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
@@ -59,7 +76,8 @@ OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbat
                           "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta"}     # tenis_lab3d y modelos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
-PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo"}
+PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo",
+             "balon_1930": "balon_cafe", "balon_tango": "balon", "balon_azteca": "balon", "medalla_1968": "medalla"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
@@ -178,24 +196,15 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
 
 
 def tela_bandera(pais: str) -> Path:
-    """PNG plano de la bandera (el mismo dibujo del 2D, sin el asta y sin la onda: la onda la hace la tela 3D)."""
+    """PNG plano de la bandera oficial, la misma del 2D (sin asta y sin onda: la onda la hace la tela 3D)."""
     from . import ilustrado
     from PIL import Image
     destino = config.OUT / "lab3d" / "telas" / f"{pais}.png"
-    if destino.exists():
-        return destino
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    cairo = ilustrado.cairo
-    w = 1200
-    h = int(w * 0.66)
-    sup = cairo.ImageSurface(cairo.FORMAT_RGB24, w + 200, h + 200)
-    ctx = cairo.Context(sup)
-    ilustrado.bandera(ctx, (w + 200) / 2, (h + 200) / 2, w, 0.0, pais)
-    sup.flush()
-    img = Image.frombuffer("RGBA", (sup.get_width(), sup.get_height()), bytes(sup.get_data()), "raw", "BGRA", 0, 1)
-    # la onda del 2D mueve las orillas de arriba y abajo hasta 10 px: se recorta por dentro
-    x0, y0 = 100 + 4, 100 + 14
-    img.convert("RGB").crop((x0, y0, x0 + w - 8, y0 + h - 28)).resize((1024, 680)).save(destino)
+    if not destino.exists():
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        origen = ilustrado.DIR_BANDERAS / f"{pais}.png"
+        img = Image.open(origen).convert("RGB") if origen.exists() else Image.new("RGB", (900, 600), "white")
+        img.resize((1024, 680), Image.LANCZOS).save(destino)
     return destino
 
 
@@ -204,7 +213,7 @@ def tela_equipo(nombre: str) -> Path:
     del club, en dos renglones si trae dos palabras."""
     from . import ilustrado
     from PIL import Image
-    if nombre.upper() in ilustrado.FRANJAS:
+    if nombre.upper() in ilustrado.BANDERAS:
         return tela_bandera(nombre.upper())
     destino = config.OUT / "lab3d" / "telas" / f"equipo_{re.sub(r'[^a-z0-9]+', '_', nombre.lower())}.png"
     destino.parent.mkdir(parents=True, exist_ok=True)

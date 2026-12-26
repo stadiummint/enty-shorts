@@ -28,7 +28,8 @@
         "lugar": "pregunta",
         "accion": "pensar",
         "objeto": "jabalina",
-        "pelo": "corto"
+        "pelo": "corto",
+        "persona": "uwe-hohn"
       },
       "sonido": "silbato"
     },
@@ -49,7 +50,8 @@
           "etiqueta_en": "METERS"
         },
         "pelo": "corto",
-        "objeto": "jabalina"
+        "objeto": "jabalina",
+        "sede": "berlin-este-1984"
       },
       "sonido": "golpe"
     },

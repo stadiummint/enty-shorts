@@ -26,7 +26,10 @@
         "tipo": "pregunta"
       },
       "dibujo": {
-        "lugar": "alberca"
+        "lugar": "pregunta",
+        "persona": "felipe-munoz",
+        "accion": "pensar",
+        "objeto": "medalla_1968"
       },
       "sonido": "silbato"
     },
@@ -38,7 +41,9 @@
         "objeto": "medalla"
       },
       "dibujo": {
-        "lugar": "alberca"
+        "lugar": "alberca",
+        "estilo": "pecho",
+        "sede": "alberca-mexico-68"
       },
       "sonido": "whoosh"
     },
@@ -54,7 +59,8 @@
         "cifra": {
           "valor": "1968",
           "etiqueta": "AÑO"
-        }
+        },
+        "estilo": "pecho"
       },
       "sonido": "publico"
     },
@@ -71,7 +77,8 @@
         "cifra": {
           "valor": "50",
           "etiqueta": "METROS"
-        }
+        },
+        "estilo": "pecho"
       },
       "sonido": "redoble"
     },
@@ -83,7 +90,7 @@
       },
       "dibujo": {
         "lugar": "objeto",
-        "objeto": "medalla"
+        "objeto": "medalla_1968"
       },
       "sonido": "campana"
     }

@@ -28,7 +28,10 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "presentar",
-        "objeto": "balon_cafe"
+        "objeto": "balon_1930",
+        "equipo": "URU-1930",
+        "sede": "centenario",
+        "noche": false
       },
       "sonido": "silbato"
     },
@@ -41,7 +44,7 @@
       },
       "dibujo": {
         "lugar": "objeto",
-        "objeto": "balon_cafe",
+        "objeto": "balon_1930",
         "cifra": {
           "valor": "1930",
           "etiqueta": "MUNDIAL"
@@ -58,7 +61,8 @@
       },
       "dibujo": {
         "lugar": "bandera",
-        "pais": "ARG"
+        "pais": "ARG",
+        "equipo": "ARG-1930"
       },
       "sonido": "whoosh"
     },
@@ -75,11 +79,14 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "senalar",
+        "accion": "juntos",
         "cifra": {
           "valor": "4-2",
           "etiqueta": "GOLES"
-        }
+        },
+        "rival": "ARG-1930",
+        "objeto": "balon_1930",
+        "noche": false
       },
       "sonido": "redoble"
     },
@@ -92,7 +99,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "presentar",
-        "objeto": "balon_cafe"
+        "objeto": "balon_1930",
+        "noche": false
       },
       "sonido": "campana"
     }

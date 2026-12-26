@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon"
+        "objeto": "balon",
+        "equipo": "MEX-guinda"
       },
       "sonido": "silbato"
     },
@@ -87,7 +88,8 @@
           "valor": "1958",
           "etiqueta": "MUNDIAL",
           "etiqueta_en": "WORLD CUP"
-        }
+        },
+        "equipo": "MEX-1958"
       },
       "sonido": "publico"
     },
@@ -102,7 +104,8 @@
         "noche": false,
         "accion": "presentar",
         "objeto": "balon",
-        "camiseta": "verde"
+        "camiseta": "verde",
+        "equipo": "MEX-1958"
       },
       "sonido": "campana"
     }

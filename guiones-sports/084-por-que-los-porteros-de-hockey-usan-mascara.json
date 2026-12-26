@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "disco"
+        "objeto": "disco",
+        "persona": "jacques-plante"
       },
       "sonido": "silbato"
     },
@@ -46,7 +47,8 @@
         "cifra": {
           "valor": "1959",
           "etiqueta": "AÑO"
-        }
+        },
+        "rival": "rangers-1959"
       },
       "sonido": "golpe"
     },
@@ -59,7 +61,9 @@
       },
       "dibujo": {
         "lugar": "hielo",
-        "accion": "patinar"
+        "accion": "patinar",
+        "gorro": "mascara_portero",
+        "rival": "rangers-1959"
       },
       "sonido": "redoble"
     },
@@ -82,7 +86,9 @@
           "NUEVA YORK",
           3,
           1
-        ]
+        ],
+        "gorro": "mascara_portero",
+        "rival": "rangers-1959"
       },
       "sonido": "publico"
     },
@@ -94,7 +100,9 @@
       },
       "dibujo": {
         "lugar": "hielo",
-        "accion": "festejar"
+        "accion": "festejar",
+        "gorro": "mascara_portero",
+        "rival": "rangers-1959"
       },
       "sonido": "campana"
     }
