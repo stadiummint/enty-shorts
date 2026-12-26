@@ -423,12 +423,15 @@ def canasta_chica(pos, alto: float):
     return _juntar(partes, "canasta", pos)
 
 
+PLAYERA = None      # [color, cuello] en hex cuando la playera es la de un equipo (lab3d.parecido); None = la del líder
+
+
 def _tela_camiseta(lunares: bool, cierre: bool) -> Path:
     """La tela vista de frente: amarilla (la del líder) o blanca con lunares rojos (la del mejor escalador), con cuello,
     puños y cierre. El dibujo se proyecta sobre el modelo."""
     from PIL import Image, ImageDraw
     n = 1024
-    im = Image.new("RGB", (n, n), (246, 246, 243) if lunares else (255, 192, 0))
+    im = Image.new("RGB", (n, n), (246, 246, 243) if lunares else PLAYERA[0] if PLAYERA else (255, 192, 0))
     d = ImageDraw.Draw(im)
     if lunares:
         paso = n / 8.5
@@ -501,7 +504,8 @@ def camiseta(pos, alto: float, lunares: bool, cierre: bool = True):
     borde.thickness, borde.offset = 0.012 * h, -1.0
     bpy.ops.mesh.primitive_torus_add(major_radius=0.102 * h, minor_radius=0.017 * h, location=(0, 0.0, 0.372 * h),
                                      rotation=(math.radians(14), 0, 0), major_segments=48)
-    cuello = _pon(bpy.context.object, "cuello", E.material(f"lab_cuello_{int(lunares)}", (0.6, 0.012, 0.02) if lunares else (0.72, 0.36, 0.0), 0.7))
+    tono = (0.6, 0.012, 0.02) if lunares else tuple((int(PLAYERA[1][k:k + 2], 16) / 255) ** 2.2 for k in (1, 3, 5)) if PLAYERA else (0.72, 0.36, 0.0)
+    cuello = _pon(bpy.context.object, "cuello", E.material(f"lab_cuello_{int(lunares)}", tono, 0.7))
     cuello.scale = (1.0, 0.8, 1.6)
     return _juntar([cuerpo, cuello], "camiseta", pos)
 

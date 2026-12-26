@@ -338,10 +338,10 @@ python -m salud.programa --tabla         # la programación del día
 | La misma copa, medalla y balón para todo | Bota de Oro, Cy Young, final de 1930, México 86 | `sports/trofeos.py` |
 | El mismo estadio para todos los partidos | Azteca, Maracaná, Centenario… | 24 lugares en `sports/sedes.py`; regla `SEDE_SIN_DIBUJO` |
 | El objeto no salía si el personaje señalaba en `estadio` | 082, la Bota de Oro | se dibuja a su lado |
-
 | Fichas hechas de memoria que no eran como la realidad | 065 (Arizona iba de blanco y San Francisco de rojo), 066 (Broughton, rapado y de pantalón oscuro), 044, 074, 084, 096, 100, 103, 111; Cy Young, Bota de Oro, copa Jules Rimet, medalla de 1968 y balones de 1982 y 1986 | comparadas una por una con cuadros de video de YouTube y corregidas |
 | McCracken e Infante salían como jugadores cualquiera | 070 y 088 | fichas `bill-mccracken` y `ricardo-infante` |
 | Un compañero sin playera tenía el pecho de otro color que los brazos | boxeo y natación | la piel se elige antes de vestirlo; prueba en `tests/test_reales.py` |
+| Laboratorio 3D: portería chica, o Blender se caía sin `numero` | 11 escenas de la cola con `accion: juntos`, balones de cada Mundial o `playera_XXX` (campos nuevos del 2D) | `lab3d.parecido`: mientras no tengan modelo salen con lo más parecido (la playera, en el color de su ficha); el medidor los sigue contando como pendientes. Todo campo u objeto nuevo del 2D se agrega también ahí; prueba en `tests/test_lab3d.py` |
 
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 
@@ -378,8 +378,9 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
   portería de fútbol, y algunos números salen sin la palabra que dice qué son.
 - Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha
   y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
-- Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano` y `copa_hockey` (mientras tanto salen con
-  el más parecido, `lab3d.PARECIDOS`) y la vista de la T (`vista`).
+- Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano`, `copa_hockey`, `balon_1930`, `balon_tango`,
+  `balon_azteca` y `medalla_1968`, las playeras de cada equipo (`playera_XXX`) y la acción `juntos` (mientras tanto salen con
+  lo más parecido, `lab3d.parecido`) y la vista de la T (`vista`).
 - Sports 3D (22 dic): en una `comparacion` de equipos con `gana`, los brazos del equipo que festeja todavía se rozan
   (medido con 9 contra 9 y 5 contra 3; ningún guion en cola se revisó con ese caso en los largos).
 - Largos de Sports (3D; revisión del 21 dic, «10 palabras»): balón de fútbol y copa en deportes que no son fútbol.

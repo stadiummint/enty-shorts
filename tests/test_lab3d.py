@@ -194,6 +194,17 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.faltantes(plan, "voleibol"), [])
         self.assertEqual(lab3d.deporte_de(plan, "voleibol"), "voleibol")
 
+    def test_lo_que_solo_tiene_el_2d_no_cae_en_la_jugada_vieja(self):
+        """El 26 dic, `juntos` y los balones de cada Mundial sacaban la portería chica o tiraban Blender (sin «numero»)."""
+        for obj in ("balon_1930", "balon_tango", "balon_azteca", "medalla_1968", "playera_BRA", "playera_ARG-1986-azul"):
+            plan = {"lugar": "objeto", "objeto": obj}
+            self.assertIn(lab3d.parecido(plan)["objeto"], lab3d.OBJETOS)
+            self.assertIn(f"objeto {obj}", lab3d.faltantes(plan, "futbol"))      # sigue pendiente en el medidor
+        self.assertEqual(lab3d.parecido({"objeto": "playera_ARG-1986-azul"})["tela_playera"][0], "#2450ae")
+        for extra in ({}, {"cifra": {"valor": "4-2"}}, {"marcador": ["GER", "AUT", 1, 0]}):
+            plan = lab3d.parecido({"lugar": "estadio", "accion": "juntos", "rival": "AUT-1982", **extra})
+            self.assertIn(plan["accion"], lab3d.ACCIONES)
+
     def test_moto_raqueta_titulo_y_marcador_del_25_de_diciembre(self):
         for plan, dep in (({"lugar": "carretera", "moto": True}, "ciclismo"), ({"lugar": "objeto", "objeto": "raqueta"}, "tenis"),
                           ({"lugar": "diamante", "titulo": "STRUCK"}, "beisbol"),
