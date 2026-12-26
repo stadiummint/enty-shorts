@@ -148,6 +148,30 @@ class Persona:
         self.parpadeo = r.random() * 3
         self.zapato = (0.15, 0.15, 0.18)
         self.descalzo = False
+        # lo que cambia un uniforme real (reales.vestir) o un retrato (reales.Retrato)
+        self.uniforme: dict = {}
+        self.ancho = 1.0                       # complexión: ancho del cuerpo
+        self.calceta = (0.97, 0.97, 0.97)
+        self.manga = None                      # color de la manga; None = el de la playera
+        self.manga_larga = self.sin_mangas = False
+        self.pantalon_largo = False
+        self.color_numero = self.hombrera = None
+
+    def _silueta(self, ctx, x, hombro_y, cadera_y, s):
+        a = self.ancho
+        ctx.new_path()
+        ctx.move_to(x - 0.78 * a * s, hombro_y + 0.1 * s)
+        ctx.curve_to(x - 0.9 * a * s, hombro_y - 0.1 * s, x - 0.4 * a * s, hombro_y - 0.15 * s, x, hombro_y - 0.15 * s)
+        ctx.curve_to(x + 0.4 * a * s, hombro_y - 0.15 * s, x + 0.9 * a * s, hombro_y - 0.1 * s, x + 0.78 * a * s, hombro_y + 0.1 * s)
+        ctx.line_to(x + 0.68 * a * s, cadera_y + 0.15 * s)
+        ctx.line_to(x - 0.68 * a * s, cadera_y + 0.15 * s)
+        ctx.close_path()
+
+    def _craneo(self, ctx, x, y, r):
+        circulo(ctx, x, y, r, self.piel)
+        for lado in (-1, 1):   # orejas
+            circulo(ctx, x + lado * r * 0.97, y + r * 0.1, r * 0.2, self.piel, 5)
+        circulo(ctx, x, y, r, self.piel)
 
     def dibujar(self, ctx, x, piso, s, t, pose: dict | None = None):
         """`x`, `piso`: dónde pisa. pose: brazos ('arriba', 'senala', 'cadera', 'pensar', 'abajo', 'aplaude',
@@ -169,7 +193,7 @@ class Persona:
         self._paso = paso or 0.0
         self._tiro = p.get("tiro", 0.0)      # con `brazos: lanza`: de 0 (atrás) a 1 (ya soltó)
         for lado in (-1, 1):
-            hx_ = x + lado * 0.34 * s
+            hx_ = x + lado * 0.34 * self.ancho * s
             if sentado:
                 rod = (hx_ + 0.95 * s * (1 if mira >= 0 else -1) * 0 + lado * 0.1 * s, cadera_y + 0.05 * s)
                 rod = (hx_ + 0.9 * s * (-1 if mira < 0 else 1) if False else hx_, cadera_y)
@@ -188,16 +212,17 @@ class Persona:
             else:
                 pie = (hx_ + dx, piso - 0.12 * s + (salto * 0.15))
             rod = ((hx_ + pie[0]) / 2 + 0.06 * s, (cadera_y + pie[1]) / 2)
-            miembro2(ctx, (hx_, cadera_y), rod, pie, 0.42 * s, self.piel)
+            miembro2(ctx, (hx_, cadera_y), rod, pie, (0.5 if self.pantalon_largo else 0.42) * s,
+                     self.pantalon if self.pantalon_largo else self.piel)
             # short
             miembro(ctx, hx_, cadera_y, hx_ + (rod[0] - hx_) * 0.45, cadera_y + (rod[1] - cadera_y) * 0.45,
                     0.62 * s, self.pantalon)
             if self.descalzo:
                 self._pie(ctx, pie[0], pie[1] + 0.12 * s, s)
                 continue
-            # calceta
-            miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * 0.42,
-                    pie[1] + (rod[1] - pie[1]) * 0.42, 0.44 * s, (0.97, 0.97, 0.97), 5)
+            if not self.pantalon_largo:   # calceta
+                miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * 0.42,
+                        pie[1] + (rod[1] - pie[1]) * 0.42, 0.44 * s, self.calceta, 5)
             self._zapato(ctx, pie[0], pie[1] + 0.12 * s, s, lado)
             if p.get("patines"):   # la cuchilla debajo de la bota
                 miembro(ctx, pie[0] - 0.3 * s, pie[1] + 0.24 * s, pie[0] + 0.42 * s, pie[1] + 0.24 * s, 0.07 * s,
@@ -205,38 +230,35 @@ class Persona:
         if self.pelo == "largo":     # cae por detrás de los hombros: encima de la playera parecía una capucha (23 dic)
             self._pelo_atras(ctx, x, cab_y, cab_r)
         # torso (camiseta)
-        ctx.new_path()
-        ctx.move_to(x - 0.78 * s, hombro_y + 0.1 * s)
-        ctx.curve_to(x - 0.9 * s, hombro_y - 0.1 * s, x - 0.4 * s, hombro_y - 0.15 * s, x, hombro_y - 0.15 * s)
-        ctx.curve_to(x + 0.4 * s, hombro_y - 0.15 * s, x + 0.9 * s, hombro_y - 0.1 * s, x + 0.78 * s, hombro_y + 0.1 * s)
-        ctx.line_to(x + 0.68 * s, cadera_y + 0.15 * s)
-        ctx.line_to(x - 0.68 * s, cadera_y + 0.15 * s)
-        ctx.close_path()
+        self._silueta(ctx, x, hombro_y, cadera_y, s)
         relleno(ctx, ropa)
+        if self.uniforme:
+            from . import reales
+            reales.tela(ctx, self, x, hombro_y, cadera_y, s)
         if self.numero:
             ocupadas = p.get("brazos") == "sostiene"      # las manos van al pecho: el número sube para que no lo tapen
+            chico = 0.82 if self.uniforme and len(self.numero) > 1 else 1.0      # con dos cifras se salía del uniforme
             _texto_cairo(ctx, self.numero, x, hombro_y + 0.36 * s if ocupadas else (hombro_y + cadera_y) / 2 + 0.05 * s,
-                         0.6 * s if ocupadas else 0.85 * s,
-                         (1, 1, 1) if sum(ropa) < 2.4 else TINTA)
+                         (0.6 if ocupadas else 0.85) * chico * s,
+                         self.color_numero or ((1, 1, 1) if sum(ropa) < 2.4 else TINTA),
+                         ropa if self.uniforme.get("patron") else None)
         # brazos
         brazos = p.get("brazos", "abajo")
         for lado in (-1, 1):
-            hom = (x + lado * 0.72 * s, hombro_y + 0.15 * s)
+            hom = (x + lado * 0.72 * self.ancho * s, hombro_y + 0.15 * s)
             codo, mano = self._brazo(brazos, lado, hom, s, t, cab_y, x)
-            miembro2(ctx, hom, codo, mano, 0.36 * s, self.piel)
-            miembro(ctx, hom[0], hom[1], hom[0] + (codo[0] - hom[0]) * 0.35, hom[1] + (codo[1] - hom[1]) * 0.35,
-                    0.5 * s, ropa)
+            miembro2(ctx, hom, codo, mano, 0.36 * s, (self.manga or ropa) if self.manga_larga else self.piel)
+            if not self.sin_mangas:
+                miembro(ctx, hom[0], hom[1], hom[0] + (codo[0] - hom[0]) * 0.35, hom[1] + (codo[1] - hom[1]) * 0.35,
+                        0.5 * s, (self.hombrera or ropa) if self.manga_larga else (self.manga or ropa))
             circulo(ctx, mano[0], mano[1], 0.24 * s, self.piel, 5)
-        self.manos = [self._brazo(brazos, lado, (x + lado * 0.72 * s, hombro_y + 0.15 * s), s, t, cab_y, x)[1]
+        self.manos = [self._brazo(brazos, lado, (x + lado * 0.72 * self.ancho * s, hombro_y + 0.15 * s), s, t, cab_y, x)[1]
                       for lado in (-1, 1)]
         # cuello y cabeza
         miembro(ctx, x, cuello_y + 0.15 * s, x, cab_y + cab_r * 0.6, 0.42 * s, self.piel)
         if self.pelo != "largo":
             self._pelo_atras(ctx, x, cab_y, cab_r)
-        circulo(ctx, x, cab_y, cab_r, self.piel)
-        for lado in (-1, 1):   # orejas
-            circulo(ctx, x + lado * cab_r * 0.97, cab_y + cab_r * 0.1, cab_r * 0.2, self.piel, 5)
-        circulo(ctx, x, cab_y, cab_r, self.piel)
+        self._craneo(ctx, x, cab_y, cab_r)
         self._cara(ctx, x + mira * cab_r * 0.22, cab_y, cab_r, t, p.get("boca", "sonrisa"))
         self._pelo_frente(ctx, x, cab_y, cab_r)
         self.cabeza = (x, cab_y, cab_r)
@@ -381,10 +403,17 @@ class Persona:
             circulo(ctx, x, y - r * 1.15, r * 0.36, c, 5)
 
 
-def _texto_cairo(ctx, txt, x, y, alto, color):
+def _texto_cairo(ctx, txt, x, y, alto, color, borde=None):
     ctx.select_font_face("DejaVu Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(alto)
     xb, yb, ancho, alto_t = ctx.text_extents(txt)[:4]   # pycairo y cairocffi devuelven lo mismo como tupla
+    if borde:                    # sobre rayas, el número lleva su borde para leerse
+        ctx.move_to(x - ancho / 2 - xb, y - alto_t / 2 - yb)
+        ctx.text_path(txt)
+        ctx.set_source_rgb(*borde)
+        ctx.set_line_width(alto * 0.22)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke()
     ctx.move_to(x - ancho / 2 - xb, y - alto_t / 2 - yb)
     ctx.set_source_rgb(*color)
     ctx.show_text(txt)
@@ -970,6 +999,14 @@ def ciclista(ctx, persona, x, piso, s, t, color_bici=(0.85, 0.2, 0.2), moto: boo
     miembro2(ctx, hom, (hom[0] + 0.3 * s, hom[1] + 0.6 * s), man, 0.34 * s, p.piel)
     circulo(ctx, man[0], man[1], 0.22 * s, p.piel, 5)
     cx, cy, r = hom[0] + 0.55 * s, hom[1] - 0.85 * s, 0.95 * s
+    if getattr(p, "protagonista", False):
+        _anota((cx - r, cy - r, cx + r, cy + r), "protagonista", p.rasgos())
+    if getattr(p, "ficha", None):         # una persona real: su cara, su pelo y su casco
+        p._pelo_atras(ctx, cx, cy, r)
+        p._craneo(ctx, cx, cy, r)
+        p._cara(ctx, cx + r * 0.2, cy, r, t, "sonrisa")
+        p._pelo_frente(ctx, cx, cy, r)
+        return
     circulo(ctx, cx, cy, r, p.piel)
     p._cara(ctx, cx + r * 0.2, cy, r, t, "sonrisa")
     ctx.new_path()   # casco
@@ -999,190 +1036,68 @@ def maquina_hielo(ctx, x, piso, s, t, persona=None):
         persona.dibujar(ctx, x + w * 0.18, piso - h - 0.3 * s, s * 0.75, t, {"sentado": True, "brazos": "sostiene", "mira": -1})
 
 
-FRANJAS = {"FRA": ("v", [hx("0055a4"), (1, 1, 1), hx("ef4135")]),
-           "MEX": ("v", [hx("006847"), (1, 1, 1), hx("ce1126")]),
-           "ITA": ("v", [hx("009246"), (1, 1, 1), hx("ce2b37")]),
-           "CRI": ("h", [hx("002b7f"), (1, 1, 1), hx("ce1126"), hx("ce1126"), (1, 1, 1), hx("002b7f")]),
-           "ARG": ("h", [hx("74acdf"), (1, 1, 1), hx("74acdf")]),
-           "COL": ("h", [hx("fcd116"), hx("fcd116"), hx("003893"), hx("ce1126")]),
-           "ESP": ("h", [hx("aa151b"), hx("f1bf00"), hx("f1bf00"), hx("aa151b")]),
-           "ALE": ("h", [(0.1, 0.1, 0.1), hx("dd0000"), hx("ffce00")]),
-           "BRA": ("h", [hx("009c3b")]), "USA": ("usa", []), "JPN": ("jpn", []),
-           "GER": ("h", [(0.1, 0.1, 0.1), hx("dd0000"), hx("ffce00")]),
-           "HUN": ("h", [hx("ce2939"), (1, 1, 1), hx("477050")]),
-           "NED": ("h", [hx("ae1c28"), (1, 1, 1), hx("21468b")]),
-           "CAN": ("v", [hx("d80621"), (1, 1, 1), (1, 1, 1), hx("d80621")]),
-           "ENG": ("cruz", [(1, 1, 1), hx("ce1124")]),
-           "SCO": ("aspa", [hx("005eb8"), (1, 1, 1)]),
-           "JAM": ("aspa", [hx("009b3a"), hx("fed100")]),
-           "IRL": ("v", [hx("169b62"), (1, 1, 1), hx("ff883e")]),
-           "AUT": ("h", [hx("ed2939"), (1, 1, 1), hx("ed2939")]),
-           "EGY": ("h", [hx("ce1126"), (1, 1, 1), (0.05, 0.05, 0.05)]),
-           "URU": ("h", [(1, 1, 1), hx("0038a8")] * 4 + [(1, 1, 1)]),
-           "DEN": ("cruz_nordica", [hx("c8102e"), (1, 1, 1)]),
-           "SUI": ("cruz_corta", [hx("d52b1e"), (1, 1, 1)]),
-           "URS": ("urs", [hx("cc0000"), hx("ffd700")])}
+# Las banderas oficiales, con su escudo y sus proporciones (paquete svg-country-flags, dominio público). Antes se
+# dibujaban a mano con franjas y la de España, Costa Rica o Argentina salían sin escudo (pedido de SM, 26 dic).
+DIR_BANDERAS = ROOT / "assets/sports/banderas_2d"
+BANDERAS = {p.stem for p in DIR_BANDERAS.glob("*.png")}
+
+
+@lru_cache(maxsize=16)
+def _tela(pais: str):
+    """(superficie de cairo, ancho, alto) de una bandera."""
+    img = Image.open(DIR_BANDERAS / f"{pais}.png").convert("RGBA")
+    return _superficie(img), img.width, img.height
+
+
+def _superficie(img: Image.Image):
+    """Una imagen de Pillow como superficie de cairo."""
+    r, g, b, a = img.convert("RGBA").split()
+    datos = bytearray(Image.merge("RGBA", (b, g, r, a)).tobytes())
+    return cairo.ImageSurface.create_for_data(datos, cairo.FORMAT_ARGB32, img.width, img.height)
 
 
 def bandera(ctx, x, y, w, t, pais: str):
-    """Banderas sencillas (las que salen en los guiones). Un país que no está aquí saldría en blanco: el control
-    lo marca (`BANDERA_EN_BLANCO`, revisión del 20 dic: Hungría salió como una tela blanca)."""
-    franjas = FRANJAS
-    h = w * 0.66
-    miembro(ctx, x - w / 2 - 12, y - h / 2 - 20, x - w / 2 - 12, y + h * 1.6, 14, (0.6, 0.6, 0.65), 4)
+    """La bandera de `pais` ondeando en su asta. Un código que no está en `BANDERAS` sale en blanco: el control lo marca
+    (`BANDERA_EN_BLANCO`)."""
+    tela = _tela(pais) if pais in BANDERAS else None
+    h = w * (tela[2] / tela[1] if tela else 0.66)
+    if h > w * 0.76:                 # Suiza es cuadrada
+        w, h = w * 0.76 * w / h, w * 0.76
+    alto_asta = w * 0.66
+    miembro(ctx, x - w / 2 - 12, y - h / 2 - 20, x - w / 2 - 12, y + max(h, alto_asta) * 1.6, 14, (0.6, 0.6, 0.65), 4)
     ctx.save()
-    ctx.translate(x, y)
-    ctx.new_path()   # tela ondeando
-    n = 16
-    for k in range(n + 1):
+    ctx.translate(x - w / 2, y - h / 2)
+    n = 48
+
+    def onda(u):
+        return math.sin(t * 4 + u * 5) * 12 * u
+
+    for k in range(n):               # la tela, en tiras que suben y bajan
         u = k / n
-        ctx.line_to(-w / 2 + u * w, -h / 2 + math.sin(t * 4 + u * 5) * 10 * u)
-    for k in range(n, -1, -1):
-        u = k / n
-        ctx.line_to(-w / 2 + u * w, h / 2 + math.sin(t * 4 + u * 5) * 10 * u)
-    ctx.close_path()
-    ctx.save()
-    ctx.clip_preserve()
-    modo, cols = franjas.get(pais, ("otro", []))
-    if modo == "v":
-        for i, c in enumerate(cols):
-            ctx.rectangle(-w / 2 + i * w / len(cols), -h, w / len(cols) + 1, h * 2)
-            ctx.set_source_rgb(*c)
-            ctx.fill()
-        if pais == "MEX":    # escudo en sencillo: sin él se leía como la bandera de Italia (21 dic)
-            ctx.arc(0, h * 0.02, h * 0.15, 0.05 * math.pi, 0.95 * math.pi)
-            ctx.set_source_rgb(*hx("4f7f3a"))
-            ctx.set_line_width(h * 0.035)
-            ctx.stroke()
-            aguila = ((-0.02, -0.15), (0.05, -0.13), (0.09, -0.09), (0.04, -0.08), (0.12, -0.02), (0.09, 0.07), (0.03, 0.05),
-                      (0.02, 0.11), (-0.03, 0.11), (-0.04, 0.05), (-0.11, 0.08), (-0.12, -0.03), (-0.05, -0.07))
-            for px, py in aguila:
-                ctx.line_to(px * h, py * h)
-            ctx.close_path()
-            ctx.set_source_rgb(*hx("8a5a2b"))
-            ctx.fill()
-        if pais == "CAN":    # la hoja de arce: sin ella se leía como la bandera de Perú (21 dic)
-            mitad = [(0, -0.36), (0.06, -0.24), (0.13, -0.28), (0.10, -0.08), (0.20, -0.17), (0.23, -0.11), (0.34, -0.13),
-                     (0.30, -0.02), (0.35, 0.02), (0.18, 0.15), (0.20, 0.21), (0.02, 0.19), (0.02, 0.36)]
-            for px, py in mitad + [(-a, b) for a, b in reversed(mitad)]:
-                ctx.line_to(px * h, py * h)
-            ctx.close_path()
-            ctx.set_source_rgb(*cols[0])
-            ctx.fill()
-    elif modo == "h":
-        for i, c in enumerate(cols):
-            ctx.rectangle(-w, -h / 2 - 15 + i * (h + 30) / len(cols), w * 2, (h + 30) / len(cols) + 1)
-            ctx.set_source_rgb(*c)
-            ctx.fill()
-        if pais == "BRA":
-            ctx.move_to(0, -h * 0.4)
-            ctx.line_to(w * 0.42, 0)
-            ctx.line_to(0, h * 0.4)
-            ctx.line_to(-w * 0.42, 0)
-            ctx.close_path()
-            ctx.set_source_rgb(*hx("ffdf00"))
-            ctx.fill()
-            ctx.arc(0, 0, h * 0.22, 0, 2 * math.pi)
-            ctx.set_source_rgb(*hx("002776"))
-            ctx.fill()
-        if pais == "EGY":    # el águila dorada, en sencillo
-            for px, py in ((0, -0.13), (0.05, -0.08), (0.13, -0.11), (0.10, 0.08), (0.04, 0.12), (-0.04, 0.12), (-0.10, 0.08), (-0.13, -0.11), (-0.05, -0.08)):
-                ctx.line_to(px * h, py * h)
-            ctx.close_path()
-            ctx.set_source_rgb(*hx("c09300"))
-            ctx.fill()
-        if pais == "URU":    # el sol en su cuadro blanco
-            ctx.rectangle(-w, -h, w * 0.5 + w * 0.37, h + h * 0.06)
+        ctx.save()
+        ctx.rectangle(u * w, onda(u) - 1, w / n + 1.2, h + 2)
+        ctx.clip()
+        if tela:
+            ctx.translate(0, onda(u))
+            ctx.scale(w / tela[1], h / tela[2])
+            ctx.set_source_surface(tela[0], 0, 0)
+        else:
             ctx.set_source_rgb(1, 1, 1)
-            ctx.fill()
-            sx, sy, r = -w * 0.32, -h * 0.22, h * 0.13
-            for k in range(16):
-                a = k * math.pi / 8
-                ctx.move_to(sx + math.cos(a - 0.14) * r, sy + math.sin(a - 0.14) * r)
-                ctx.line_to(sx + math.cos(a) * r * 1.7, sy + math.sin(a) * r * 1.7)
-                ctx.line_to(sx + math.cos(a + 0.14) * r, sy + math.sin(a + 0.14) * r)
-            ctx.arc(sx, sy, r, 0, 2 * math.pi)
-            ctx.set_source_rgb(*hx("fcd116"))
-            ctx.fill()
-    elif modo in ("cruz_nordica", "cruz_corta", "urs"):
-        ctx.rectangle(-w, -h, w * 2, h * 2)
-        ctx.set_source_rgb(*cols[0])
+        ctx.paint()
+        ctx.restore()
+        luz = math.cos(t * 4 + u * 5) * 0.13 * u        # los pliegues
+        ctx.rectangle(u * w, onda(u), w / n + 1, h)
+        ctx.set_source_rgba(*((1, 1, 1) if luz > 0 else (0, 0, 0)), abs(luz))
         ctx.fill()
-        ctx.set_source_rgb(*cols[1])
-        if modo == "cruz_nordica":
-            ctx.rectangle(-w * 0.22, -h, w * 0.11, h * 2)
-            ctx.rectangle(-w, -w * 0.055, w * 2, w * 0.11)
-            ctx.fill()
-        elif modo == "cruz_corta":
-            ctx.rectangle(-h * 0.1, -h * 0.32, h * 0.2, h * 0.64)
-            ctx.rectangle(-h * 0.32, -h * 0.1, h * 0.64, h * 0.2)
-            ctx.fill()
-        else:      # la Unión Soviética: hoz, martillo y estrella
-            cx, cy, r = -w * 0.30, -h * 0.12, h * 0.13
-            ctx.set_line_width(h * 0.035)
-            ctx.new_path()
-            ctx.arc(cx, cy, r, -math.pi * 0.45, math.pi * 0.75)
-            ctx.stroke()
-            ctx.move_to(cx - r * 0.7, cy - r * 0.6)
-            ctx.line_to(cx + r * 0.9, cy + r * 1.05)
-            ctx.stroke()
-            ctx.set_line_width(h * 0.06)
-            ctx.move_to(cx - r * 0.95, cy - r * 0.35)
-            ctx.line_to(cx - r * 0.35, cy - r * 0.9)
-            ctx.stroke()
-            for k in range(10):
-                a, rr = -math.pi / 2 + k * math.pi / 5, h * (0.06 if k % 2 == 0 else 0.025)
-                ctx.line_to(cx + math.cos(a) * rr, cy - r * 1.75 + math.sin(a) * rr)
-            ctx.close_path()
-            ctx.fill()
-    elif modo == "usa":
-        for i in range(13):
-            ctx.rectangle(-w, -h / 2 - 15 + i * (h + 30) / 13, w * 2, (h + 30) / 13 + 1)
-            ctx.set_source_rgb(*((hx("b22234")) if i % 2 == 0 else (1, 1, 1)))
-            ctx.fill()
-        ctx.rectangle(-w / 2 - 10, -h / 2 - 15, w * 0.42, h * 0.55)
-        ctx.set_source_rgb(*hx("3c3b6e"))
-        ctx.fill()
-    elif modo == "jpn":
-        ctx.rectangle(-w, -h, w * 2, h * 2)
-        ctx.set_source_rgb(1, 1, 1)
-        ctx.fill()
-        ctx.arc(0, 0, h * 0.28, 0, 2 * math.pi)
-        ctx.set_source_rgb(*hx("bc002d"))
-        ctx.fill()
-    elif modo == "cruz":     # Inglaterra: cruz roja sobre blanco
-        ctx.rectangle(-w, -h, w * 2, h * 2)
-        ctx.set_source_rgb(*cols[0])
-        ctx.fill()
-        ctx.rectangle(-w, -h * 0.1, w * 2, h * 0.2)
-        ctx.rectangle(-h * 0.1, -h, h * 0.2, h * 2)
-        ctx.set_source_rgb(*cols[1])
-        ctx.fill()
-    elif modo == "aspa":     # Escocia y Jamaica: un aspa (X) de esquina a esquina
-        ctx.rectangle(-w, -h, w * 2, h * 2)
-        ctx.set_source_rgb(*cols[0])
-        ctx.fill()
-        for a, b in ((-1, -1), (-1, 1)):
-            ctx.move_to(a * w / 2, b * h / 2)
-            ctx.line_to(-a * w / 2, -b * h / 2)
-        ctx.set_source_rgb(*cols[1])
-        ctx.set_line_width(h * 0.2)
-        ctx.stroke()
-        if pais == "JAM":    # triángulos negros a los lados
-            for lado in (-1, 1):
-                ctx.move_to(lado * w / 2, -h / 2 + h * 0.12)
-                ctx.line_to(lado * w * 0.1, 0)
-                ctx.line_to(lado * w / 2, h / 2 - h * 0.12)
-                ctx.close_path()
-            ctx.set_source_rgb(0.05, 0.05, 0.05)
-            ctx.fill()
-    else:
-        ctx.rectangle(-w, -h, w * 2, h * 2)
-        ctx.set_source_rgb(1, 1, 1)
-        ctx.fill()
-    ctx.restore()
+    ctx.new_path()
+    for k in range(n + 1):
+        ctx.line_to(k / n * w, onda(k / n))
+    for k in range(n, -1, -1):
+        ctx.line_to(k / n * w, h + onda(k / n))
+    ctx.close_path()
     ctx.set_source_rgb(*TINTA)
     ctx.set_line_width(7)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.stroke()
     ctx.restore()
 
@@ -1471,6 +1386,13 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         goggles(ctx, x, y, tam)
     elif nombre == "draisiana":      # la primera bici (1817): dos ruedas de madera, sin pedales
         draisiana(ctx, x, y, tam, t)
+    elif nombre.startswith("playera_"):   # la playera de un equipo con ficha: playera_BRA-1950
+        from . import reales
+        reales.playera(ctx, x, y, tam, nombre.split("_", 1)[1], t)
+    else:                            # trofeos y balones reales
+        from . import trofeos
+        if nombre in trofeos.OBJETOS:
+            trofeos.dibujar(ctx, nombre, x, y, tam, t)
 
 
 def home(ctx, x, y, tam):
@@ -2201,8 +2123,11 @@ def fondo_tenis(ctx, t, superficie: str = "dura"):
 
 def fondo_golf(ctx, t, hoyo: bool = True):
     fondo_cielo_campo(ctx, t, pasto=(0.45, 0.78, 0.40), horizonte=0.58)
-    if not hoyo:      # ahí va el objeto que se señala: el palo de la bandera lo atravesaba (22 dic)
-        return
+    if hoyo:          # si se señala un objeto va ahí mismo: el palo de la bandera lo atravesaba (22 dic)
+        hoyo_golf(ctx, t)
+
+
+def hoyo_golf(ctx, t):
     ctx.save()
     ctx.translate(W * 0.68, H * 0.72)
     ctx.scale(1, 0.3)
@@ -2403,37 +2328,55 @@ def nadador_arriba(ctx, persona, x, y, s, t):
     ctx.stroke()
 
 
-def nadador(ctx, persona, x, y, s, t, con_goggles: bool = False):
-    """Nadador de crol visto de lado: cuerpo en el agua, brazo que da la vuelta, gorro."""
+def nadador(ctx, persona, x, y, s, t, con_goggles: bool = False, pecho: bool = False):
+    """Nadador de lado: cuerpo en el agua, brazo que da la vuelta (o de `pecho`, que sube y se estira) y gorro. Una
+    persona real va con su pelo y sin playera."""
+    real = getattr(persona, "ficha", None) or persona.uniforme
+    if pecho:
+        ciclo = math.sin(t * 3.4)
+        y -= max(0.0, ciclo) * 0.45 * s                   # sale a respirar
+        adelante = max(0.0, -ciclo)
+        for d in (0.0, 0.28):
+            miembro(ctx, x + 0.5 * s, y + (0.1 + d) * s, x + (1.5 + 1.1 * adelante) * s, y + (0.65 - 0.35 * adelante + d) * s,
+                    0.32 * s, persona.piel)
     ctx.new_path()
     rect_r(ctx, x - 2.6 * s, y - 0.35 * s, 3.4 * s, 0.7 * s, 0.35 * s)
-    relleno(ctx, persona.camiseta)
-    a = t * 6
-    hom = (x + 0.6 * s, y - 0.1 * s)
-    mano = (hom[0] + math.cos(a) * 1.6 * s, hom[1] + math.sin(a) * 1.3 * s)
-    miembro(ctx, hom[0], hom[1], mano[0], mano[1], 0.34 * s, persona.piel)
-    circulo(ctx, x + 1.35 * s, y - 0.2 * s, 0.75 * s, persona.piel)
-    ctx.new_path()
-    ctx.arc(x + 1.35 * s, y - 0.2 * s, 0.8 * s, math.pi, 2 * math.pi)
-    ctx.close_path()
-    relleno(ctx, (0.95, 0.25, 0.3), 5)
-    persona._cara(ctx, x + 1.5 * s, y - 0.1 * s, 0.75 * s, t, "o")
+    relleno(ctx, persona.piel if real else persona.camiseta)
+    if real:                                              # el traje de baño
+        ctx.new_path()
+        rect_r(ctx, x - 1.75 * s, y - 0.37 * s, 0.75 * s, 0.74 * s, 0.1 * s)
+        relleno(ctx, persona.pantalon, 5)
+    if not pecho:
+        a = t * 6
+        hom = (x + 0.6 * s, y - 0.1 * s)
+        mano = (hom[0] + math.cos(a) * 1.6 * s, hom[1] + math.sin(a) * 1.3 * s)
+        miembro(ctx, hom[0], hom[1], mano[0], mano[1], 0.34 * s, persona.piel)
+    cx, cy, r = x + 1.35 * s, y - (0.4 if pecho else 0.2) * s, (0.9 if getattr(persona, "ficha", None) else 0.75) * s
+    if getattr(persona, "ficha", None):
+        persona._pelo_atras(ctx, cx, cy, r)
+        persona._craneo(ctx, cx, cy, r)
+        persona._cara(ctx, cx + 0.12 * s, cy, r, t, "o")
+        persona._pelo_frente(ctx, cx, cy, r)
+    else:
+        circulo(ctx, cx, cy, r, persona.piel)
+        ctx.new_path()
+        ctx.arc(cx, cy, 0.8 * s, math.pi, 2 * math.pi)
+        ctx.close_path()
+        relleno(ctx, (0.95, 0.25, 0.3), 5)
+        persona._cara(ctx, x + 1.5 * s, cy + 0.1 * s, r, t, "o")
     if getattr(persona, "protagonista", False):
-        _anota((x + 0.6 * s, y - 0.95 * s, x + 2.1 * s, y + 0.55 * s), "protagonista", persona.rasgos())
+        _anota((cx - r, cy - r, cx + r, cy + r), "protagonista", persona.rasgos())
     if con_goggles:
-        goggles(ctx, x + 1.5 * s, y - 0.12 * s, 0.5 * s)
+        goggles(ctx, x + 1.5 * s, cy + 0.08 * s, 0.5 * s)
     for k in range(3):   # espuma
         circulo(ctx, x - 2.6 * s - k * 0.5 * s, y + math.sin(t * 9 + k) * 0.2 * s, 0.25 * s, (1, 1, 1), 0)
 
 
 def _bandera_chica(pais: str, w: int) -> Image.Image:
     """La bandera sola, sin asta, para el marcador."""
-    grande = 480
-    sup = cairo.ImageSurface(cairo.FORMAT_RGB24, grande, int(grande * 0.66))
-    bandera(cairo.Context(sup), grande / 2, grande * 0.33, grande + 40, 0, pais)
-    sup.flush()
-    img = Image.frombuffer("RGBA", (grande, int(grande * 0.66)), bytes(sup.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
-    return img.resize((w, int(w * 0.66)), Image.LANCZOS)
+    img = Image.open(DIR_BANDERAS / f"{pais}.png").convert("RGB")
+    k = min(w / img.width, w * 0.72 / img.height)
+    return img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))), Image.LANCZOS)
 
 
 def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: float, cy: float):
@@ -2449,7 +2392,7 @@ def marcador(img: Image.Image, local: str, visita: str, gl: str, gv: str, t: flo
         _anota((x0, y0, x0 + w, y0 + h), "marcador", f"{local} {gl}-{gv} {visita}")
     texto_con_borde(img, f"{gl} - {gv}", W / 2, cy + 20 * k, 150, (255, 205, 40), grosor=6, escala=k)
     for nombre, lado in ((local, -1), (visita, 1)):
-        if nombre.upper() in FRANJAS:     # un país va con su bandera, no con la sigla (regla de SM; 21 dic)
+        if nombre.upper() in BANDERAS:     # un país va con su bandera, no con la sigla (regla de SM; 21 dic)
             b = _bandera_chica(nombre.upper(), max(8, int(190 * k)))
             img.paste(b, (int(W / 2 + lado * 275 * k - b.width / 2), int(cy + 10 * k - b.height / 2)))
         else:
@@ -2578,6 +2521,14 @@ def _festejan(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
                          {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
 
 
+def _juntos(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
+    """Dos personas frente a frente, de cuerpo entero: el protagonista y `acompana`, o su rival."""
+    for i, mira in ((0, 1), (1, -1)):
+        gente[i].dibujar(ctx, W * (0.29 + 0.42 * i), piso, 112, t + i, {"brazos": "abajo", "mira": mira})
+    if plan.get("objeto"):
+        objeto(ctx, plan["objeto"], W * 0.5, piso - 70, 70, t * 0.5)
+
+
 def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es",
                    prota: int | None = None) -> Image.Image:
     sup = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
@@ -2600,18 +2551,32 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         for i in range(1, 4):
             gente[i].camiseta = otras[(semilla + i) % len(otras)]
     gente[0] = Persona(semilla if prota is None else prota, cam, num, pelo=plan.get("pelo"))
-    gente[0].protagonista = True
+    gente[0].protagonista = not plan.get("_ajenos")
     for i in range(1, 4):   # nadie más se parece al protagonista (misma piel y mismo pelo)
         k = 0
         while gente[i].rasgos() == gente[0].rasgos() or (gente[i].piel, gente[i].pelo) == (gente[0].piel, gente[0].pelo):
             k += 1
             gente[i] = Persona(semilla + i + 100 * k, gente[i].camiseta)
+    if plan.get("persona") or plan.get("equipo"):      # personas y uniformes de la vida real (SM, 26 dic)
+        from . import reales
+        reales.elenco(plan, gente, semilla, semilla if prota is None else prota)
+    real = bool(gente[0].uniforme)
     gente[0].descalzo = bool(plan.get("descalzo"))
-    if plan.get("_deporte") == "tenis" and plan.get("camiseta") == "blanco":
+    if not real and plan.get("_deporte") == "tenis" and plan.get("camiseta") == "blanco":
         for p in gente:      # Wimbledon: todos de blanco, hasta los zapatos (22 dic)
             p.camiseta, p.pantalon, p.zapato = CAMISETAS["blanco"], (0.93, 0.93, 0.95), (0.98, 0.98, 0.98)
     piso = H * 0.86
     cifra_y, cifra_x = H * 0.36, W / 2
+
+    def lugar_real() -> bool:
+        """Pinta encima del fondo genérico el estadio o lugar que pide `sede`, si es de este `lugar`."""
+        from . import sedes
+        f = sedes.sedes().get(plan.get("sede") or "")
+        if not f or f["lugar"] != lugar:
+            return False
+        sedes.pintar(ctx, plan["sede"], t, plan.get("noche"))
+        return True
+
     if lugar == "sala_tv":
         fondo_sala(ctx, t)
         tele_antigua(ctx, W * 0.5, H * 0.62, 520, t, plan.get("pantalla", "bn_partido"))
@@ -2641,10 +2606,13 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         objeto(ctx, plan.get("objeto", "balon"), W * 0.74, H * 0.62 - rebote, 130, t * 2)
     elif lugar == "diamante":
         fondo_diamante(ctx, t)
+        lugar_real()
         cifra_x = W * 0.66
         p = gente[0]
         if accion == "lanzar":
             _lanza(ctx, p, plan, piso, t)
+        elif accion == "juntos":
+            _juntos(ctx, gente, plan, piso, t)
         elif accion in ("presentar", "festejar"):      # antes toda escena del diamante era un bateo (23 dic)
             if accion == "festejar":
                 _festejan(ctx, gente, plan, piso, t)
@@ -2679,18 +2647,27 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                     objeto(ctx, "disco", px + lado * 100, py + 6, 30, t)
     elif lugar == "carretera":
         fondo_carretera(ctx, t)
-        if plan.get("arco"):
+        if not lugar_real() and plan.get("arco"):
             arco_triunfo(ctx, W * 0.5, H * 0.7, 430)
         # el protagonista del Short: de amarillo, o con la camiseta que diga el guion (`lunares`: el mejor escalador)
         lider = Persona(semilla if prota is None else prota, CAMISETAS.get(plan.get("camiseta"), CAMISETAS["amarillo"]), "")
         lider.lunares = plan.get("camiseta") == "lunares"
+        lider.protagonista = True
+        if real:                           # el ciclista de la vida real, y su rival (`acompana`) pegado atrás
+            lider = gente[0]
         moto = bool(plan.get("moto"))      # keirin: la moto va adelante y todos la siguen
         otras = [c for c in ("azul", "rojo", "blanco", "morado") if c != plan.get("camiseta")]
         for i, dx in enumerate((-0.55, 0.15, -0.2)):   # el grupo atrás y el de amarillo adelante
             x = W * (0.5 + dx) + math.sin(t * 1.5 + i) * 20
-            (gente[i + 1] if i < 2 else gente[3]).camiseta = CAMISETAS[otras[i]]   # nadie más lleva la del líder
-            ciclista(ctx, gente[i + 1] if i < 2 else gente[3], x - 160, H * 0.78, 62, t + i * 0.3,
-                     list(CAMISETAS.values())[i])
+            if plan.get("acompana") and i == 1:            # el rival con nombre se dibuja aparte, más cerca
+                continue
+            g = (gente[1], gente[2], gente[3])[i] if not plan.get("acompana") else (gente[2], gente[1], gente[3])[i]
+            if real:                                       # los demás del pelotón son inventados
+                g = Persona(semilla + 60 + i)
+            g.camiseta = CAMISETAS[otras[i]]               # nadie más lleva la del líder
+            ciclista(ctx, g, x - 160, H * 0.78, 62, t + i * 0.3, list(CAMISETAS.values())[i])
+        if plan.get("acompana"):
+            ciclista(ctx, gente[1], W * 0.29 + math.sin(t * 1.3) * 18, H * 0.84, 72, t + 0.4, (0.2, 0.35, 0.8))
         ciclista(ctx, lider, W * (0.30 if moto else 0.68) + math.sin(t) * (12 if moto else 25), H * 0.9, 78, t)
         if moto:
             ciclista(ctx, Persona(semilla + 50, CAMISETAS["naranja"], ""), W * 0.74 + math.sin(t * 0.8) * 12, H * 0.9, 74, t, moto=True)
@@ -2727,7 +2704,11 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             elif lugar == "alberca" and plan.get("vista") == "fondo":
                 fondo_carril(ctx, t)
             else:
-                {"pista": fondo_pista, "golf": lambda c, s: fondo_golf(c, s, not (accion == "senalar" and plan.get("objeto"))), "alberca": fondo_alberca}[lugar](ctx, t)
+                con_hoyo = not (accion == "senalar" and plan.get("objeto"))
+                {"pista": fondo_pista, "golf": lambda c, s: fondo_golf(c, s, con_hoyo), "alberca": fondo_alberca}[lugar](ctx, t)
+        if not (lugar == "alberca" and plan.get("vista") == "fondo") and lugar_real() and lugar == "golf" \
+                and con_hoyo and plan["sede"] != "st-andrews":      # ahí se ve el puente
+            hoyo_golf(ctx, t)
         if accion not in ("festejar", "correr") and lugar != "alberca":   # quien señala o sostiene va a la izquierda:
             cifra_x = W * 0.64                                             # la cifra al centro le tapaba la cara (18 dic)
         if lugar == "alberca" and plan.get("vista") == "fondo":
@@ -2736,7 +2717,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             for i in range(3):
                 # la cámara va con ellos: el protagonista avanza hasta quedar adelante y nunca sale del cuadro (23 dic)
                 x = W * ((0.36, 0.52, 0.44)[i] + (0.26, 0.04, 0.08)[i] * ease(t / max(dur, 0.1))) + math.sin(t * 1.3 + i * 2) * 24
-                nadador(ctx, gente[i], x, H * (0.56 + i * 0.11) + 40, 62, t + i, plan.get("objeto") == "goggles")
+                nadador(ctx, gente[i], x, H * (0.56 + i * 0.11) + 40, 62, t + i, plan.get("objeto") == "goggles",
+                        plan.get("estilo") == "pecho")
         elif lugar == "pista" and accion in ("correr", "presentar", ""):
             for y in range(6):      # la pista pasa bajo sus pies: la cámara corre con ellos
                 for j in range(-1, 5):
@@ -2781,6 +2763,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             objeto(ctx, "pelota_golf", x, H * 0.905, 30, t)
         elif accion == "festejar":
             _festejan(ctx, gente, plan, piso, t)
+        elif accion == "juntos":
+            _juntos(ctx, gente, plan, piso, t)
         elif accion == "lanzar":
             _lanza(ctx, gente[0], plan, piso, t)
         else:
@@ -2829,7 +2813,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                titulo=plan.get("titulo_periodico", ""))
         cifra_y = H * 0.33
     else:   # estadio
-        fondo_estadio(ctx, t, noche=plan.get("noche", True), gente=not plan.get("niebla"))
+        fondo_estadio(ctx, t, noche=plan.get("noche", True), gente=not plan.get("niebla") and not plan.get("sede"))
+        lugar_real()
         if plan.get("niebla"):       # la niebla va detrás del personaje: él se ve, la cancha no
             niebla(ctx, t)
         elif plan.get("porteria"):   # `true`, o "sin_red" para la época en que no la tenía
@@ -2839,6 +2824,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         if accion == "lanzar":
             cifra_x = W * 0.64
             _lanza(ctx, gente[0], plan, piso, t)
+        elif accion == "juntos":
+            _juntos(ctx, gente, plan, piso, t)
         elif accion == "patear":
             ciclo = (t % 2.2) / 2.2
             gente[0].dibujar(ctx, W * 0.3, piso, 135, t, {"patada": ease(min(1, ciclo * 2.5)), "mira": 1,
@@ -2861,6 +2848,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                 mx = sum(m[0] for m in p.manos) / 2
                 my = sum(m[1] for m in p.manos) / 2
                 objeto(ctx, plan.get("objeto", "balon"), mx, my - 60, 95, t * 0.8)
+            elif accion == "senalar" and plan.get("objeto"):      # lo que señala, a su lado (antes no se dibujaba)
+                objeto(ctx, plan["objeto"], W * 0.74, H * 0.62, 120, t)
     sup.flush()
     img = Image.frombuffer("RGBA", (W, H), bytes(sup.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
     if plan.get("marcador"):
@@ -2901,6 +2890,20 @@ def planes(guion: dict) -> list[dict]:
         if valor:
             for p in out:
                 p.setdefault(campo, valor)
+    # el deportista real y su uniforme siguen todo el Short, y el estadio en cada escena de ese mismo lugar. Una escena
+    # se sale con `persona: ""`, `equipo: ""` o `sede: ""`; en la fábrica y la sala nadie va de uniforme.
+    for campo in ("persona", "equipo"):
+        valor = next((p[campo] for p in out if isinstance(p.get(campo), str) and p[campo]), None)
+        for p in out if valor else ():
+            if p.get("lugar") not in ("fabrica", "sala_tv", "parque"):
+                p.setdefault(campo, valor)
+            else:
+                p["_ajenos"] = True        # los que cosen no son el deportista: no cuentan como otro protagonista
+    for lugar in {p.get("lugar") for p in out if p.get("sede")}:
+        valor = next(p["sede"] for p in out if p.get("sede") and p.get("lugar") == lugar)
+        for p in out:
+            if p.get("lugar") == lugar:
+                p.setdefault("sede", valor)
     return out
 
 
@@ -2956,7 +2959,8 @@ if __name__ == "__main__":
     if a.cuadro is not None:
         base = Path(a.salida).with_suffix("")
         for i, s in enumerate(g["scenes"]):
-            img = dibujar_escena(_plan(s, i, g.get("deporte", "futbol")), a.cuadro, durs[i], i, 11 + i * 7)
+            sem, prota = semillas(g.get("slug", "x"), i)
+            img = dibujar_escena(planes(g)[i], a.cuadro, durs[i], i, sem, prota=prota)
             subtitulos(img, s.get("narration_es", ""), a.cuadro, durs[i] - 0.4)
             img.save(f"{base}_{i}.png")
         print("listo")

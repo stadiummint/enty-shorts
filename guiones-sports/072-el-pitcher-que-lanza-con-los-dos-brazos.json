@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "guante_ambidiestro"
+        "objeto": "guante_ambidiestro",
+        "persona": "pat-venditte"
       },
       "sonido": "silbato"
     },

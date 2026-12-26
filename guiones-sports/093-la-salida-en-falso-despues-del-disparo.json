@@ -30,7 +30,8 @@
         "lugar": "pregunta",
         "accion": "pensar",
         "objeto": "cronometro",
-        "pelo": "corto"
+        "pelo": "corto",
+        "persona": "devon-allen"
       },
       "sonido": "silbato"
     },
@@ -50,7 +51,8 @@
           "etiqueta": "SEGUNDOS",
           "etiqueta_en": "SECONDS"
         },
-        "pelo": "corto"
+        "pelo": "corto",
+        "sede": "hayward-field"
       },
       "sonido": "golpe"
     },

@@ -178,24 +178,15 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
 
 
 def tela_bandera(pais: str) -> Path:
-    """PNG plano de la bandera (el mismo dibujo del 2D, sin el asta y sin la onda: la onda la hace la tela 3D)."""
+    """PNG plano de la bandera oficial, la misma del 2D (sin asta y sin onda: la onda la hace la tela 3D)."""
     from . import ilustrado
     from PIL import Image
     destino = config.OUT / "lab3d" / "telas" / f"{pais}.png"
-    if destino.exists():
-        return destino
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    cairo = ilustrado.cairo
-    w = 1200
-    h = int(w * 0.66)
-    sup = cairo.ImageSurface(cairo.FORMAT_RGB24, w + 200, h + 200)
-    ctx = cairo.Context(sup)
-    ilustrado.bandera(ctx, (w + 200) / 2, (h + 200) / 2, w, 0.0, pais)
-    sup.flush()
-    img = Image.frombuffer("RGBA", (sup.get_width(), sup.get_height()), bytes(sup.get_data()), "raw", "BGRA", 0, 1)
-    # la onda del 2D mueve las orillas de arriba y abajo hasta 10 px: se recorta por dentro
-    x0, y0 = 100 + 4, 100 + 14
-    img.convert("RGB").crop((x0, y0, x0 + w - 8, y0 + h - 28)).resize((1024, 680)).save(destino)
+    if not destino.exists():
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        origen = ilustrado.DIR_BANDERAS / f"{pais}.png"
+        img = Image.open(origen).convert("RGB") if origen.exists() else Image.new("RGB", (900, 600), "white")
+        img.resize((1024, 680), Image.LANCZOS).save(destino)
     return destino
 
 
@@ -204,7 +195,7 @@ def tela_equipo(nombre: str) -> Path:
     del club, en dos renglones si trae dos palabras."""
     from . import ilustrado
     from PIL import Image
-    if nombre.upper() in ilustrado.FRANJAS:
+    if nombre.upper() in ilustrado.BANDERAS:
         return tela_bandera(nombre.upper())
     destino = config.OUT / "lab3d" / "telas" / f"equipo_{re.sub(r'[^a-z0-9]+', '_', nombre.lower())}.png"
     destino.parent.mkdir(parents=True, exist_ok=True)

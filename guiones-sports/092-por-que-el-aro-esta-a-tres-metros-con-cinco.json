@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "canasta"
+        "objeto": "balon_cafe",
+        "persona": "james-naismith"
       },
       "sonido": "silbato"
     },
@@ -46,7 +47,8 @@
           "valor": "1891",
           "etiqueta": "AÑO",
           "etiqueta_en": "YEAR"
-        }
+        },
+        "sede": "springfield-1891"
       },
       "sonido": "golpe"
     },
@@ -74,7 +76,7 @@
       "dibujo": {
         "lugar": "gimnasio",
         "accion": "sostiene",
-        "objeto": "balon_basquet",
+        "objeto": "balon_cafe",
         "cifra": {
           "valor": "3.05",
           "etiqueta": "METROS",
@@ -92,7 +94,7 @@
       "dibujo": {
         "lugar": "gimnasio",
         "accion": "sostiene",
-        "objeto": "balon_basquet"
+        "objeto": "balon_cafe"
       },
       "sonido": "campana"
     }

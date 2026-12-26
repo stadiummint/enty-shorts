@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "pelota_golf"
+        "objeto": "pelota_golf",
+        "persona": "lawson-little"
       },
       "sonido": "silbato"
     },

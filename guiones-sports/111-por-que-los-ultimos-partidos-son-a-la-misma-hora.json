@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "cronometro"
+        "objeto": "cronometro",
+        "equipo": "GER-1982"
       },
       "sonido": "silbato"
     },
@@ -43,12 +44,14 @@
       "dibujo": {
         "lugar": "estadio",
         "noche": false,
-        "accion": "senalar",
+        "accion": "juntos",
         "cifra": {
           "valor": "1982",
           "etiqueta": "MUNDIAL",
           "etiqueta_en": "WORLD CUP"
-        }
+        },
+        "sede": "molinon-1982",
+        "rival": "ALG-1982"
       },
       "sonido": "golpe"
     },
@@ -66,13 +69,14 @@
       "dibujo": {
         "lugar": "estadio",
         "noche": false,
-        "accion": "senalar",
+        "accion": "juntos",
         "marcador": [
           "GER",
           "AUT",
           1,
           0
-        ]
+        ],
+        "rival": "AUT-1982"
       },
       "sonido": "redoble"
     },
@@ -107,7 +111,8 @@
         "lugar": "estadio",
         "noche": false,
         "accion": "presentar",
-        "objeto": "balon"
+        "objeto": "balon_azteca",
+        "sede": "azteca"
       },
       "sonido": "campana"
     }

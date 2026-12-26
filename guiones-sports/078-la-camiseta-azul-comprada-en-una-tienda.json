@@ -30,7 +30,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon"
+        "objeto": "balon",
+        "persona": "diego-maradona"
       },
       "sonido": "silbato"
     },
@@ -49,7 +50,8 @@
         "cifra": {
           "valor": "1986",
           "etiqueta": "MUNDIAL"
-        }
+        },
+        "sede": "azteca"
       },
       "sonido": "golpe"
     },
@@ -81,7 +83,7 @@
       },
       "dibujo": {
         "lugar": "fabrica",
-        "objeto": "balon"
+        "objeto": "playera_ARG-1986-azul"
       },
       "sonido": "publico"
     },
@@ -93,10 +95,12 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "festejar",
+        "accion": "juntos",
         "grupo": 3,
         "camiseta": "azul",
-        "numero": 10
+        "numero": 10,
+        "rival": "ENG-1986",
+        "objeto": "balon_azteca"
       },
       "sonido": "campana"
     }

@@ -29,7 +29,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "guantes_boxeo"
+        "objeto": "guantes_boxeo",
+        "persona": "jack-broughton"
       },
       "sonido": "campana"
     },

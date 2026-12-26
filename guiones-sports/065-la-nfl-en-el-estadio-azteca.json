@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon_americano"
+        "objeto": "balon_americano",
+        "equipo": "cardinals-2005"
       },
       "sonido": "silbato"
     },
@@ -53,11 +54,14 @@
         "valor": "103467"
       },
       "dibujo": {
-        "lugar": "objeto",
+        "lugar": "estadio",
         "objeto": "balon_americano",
         "cifra": {
           "valor": "103,467"
-        }
+        },
+        "sede": "azteca",
+        "accion": "presentar",
+        "noche": true
       },
       "sonido": "redoble"
     },
@@ -69,13 +73,15 @@
         "objeto": "trofeo"
       },
       "dibujo": {
-        "lugar": "objeto",
+        "lugar": "estadio",
         "objeto": "balon_americano",
         "cifra": {
           "valor": "2005",
           "etiqueta": "RÉCORD",
           "etiqueta_en": "RECORD"
-        }
+        },
+        "accion": "senalar",
+        "noche": true
       },
       "sonido": "golpe"
     },
@@ -91,12 +97,15 @@
         "extra": "2005"
       },
       "dibujo": {
-        "lugar": "objeto",
+        "lugar": "estadio",
         "objeto": "balon_americano",
         "cifra": {
           "valor": "31-14",
           "etiqueta": "PUNTOS"
-        }
+        },
+        "accion": "juntos",
+        "rival": "49ers-2005",
+        "noche": true
       },
       "sonido": "campana"
     }

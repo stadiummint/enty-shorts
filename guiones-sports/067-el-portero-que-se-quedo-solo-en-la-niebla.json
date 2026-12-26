@@ -28,8 +28,11 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "presentar",
-        "objeto": "balon",
-        "niebla": true
+        "objeto": "balon_cafe",
+        "niebla": true,
+        "persona": "sam-bartram",
+        "sede": "stamford-bridge-1937",
+        "noche": false
       },
       "sonido": "silbato"
     },
@@ -81,7 +84,8 @@
         "cifra": {
           "valor": "15",
           "etiqueta": "MINUTOS"
-        }
+        },
+        "noche": false
       },
       "sonido": "redoble"
     },
@@ -94,8 +98,9 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "presentar",
-        "objeto": "balon",
-        "niebla": true
+        "objeto": "balon_cafe",
+        "niebla": true,
+        "noche": false
       },
       "sonido": "campana"
     }

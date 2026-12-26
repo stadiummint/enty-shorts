@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon_basquet"
+        "objeto": "balon_basquet",
+        "persona": "lew-alcindor"
       },
       "sonido": "silbato"
     },
@@ -72,11 +73,11 @@
       },
       "dibujo": {
         "lugar": "gimnasio",
-        "accion": "festejar",
+        "accion": "senalar",
         "cifra": {
           "valor": "30-0",
-          "etiqueta": "TEMPORADA",
-          "etiqueta_en": "SEASON"
+          "etiqueta": "JUEGOS",
+          "etiqueta_en": "GAMES"
         }
       },
       "sonido": "publico"

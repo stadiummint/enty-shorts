@@ -49,7 +49,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `TEXTO_EN_ZONA_UI` | número, etiqueta, título o marcador abajo del 80% de la altura, donde YouTube pone título y botones | comparación con `cifra` (se dibujaba en y = 1920) | en la comparación no se dibuja la cifra: los números ya van en las barras |
 | `SUBTITULO_TAPA_TEXTO` | el subtítulo se encima más de 8% con un número, título o marcador | subtítulos sobre el número (18 dic) | subtítulos en y = 285 y números más abajo |
 | `TEXTOS_ENCIMADOS` | dos textos fijos se enciman más de 15% | — | — |
-| `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `FRANJAS`; clubes y universidades, nombre completo. 24 dic: `--cola` también lo mide en los marcadores de los largos; el 3D pone la bandera (`assets/sports/banderas`) o el nombre completo del club en un letrero |
+| `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `BANDERAS`; clubes y universidades, nombre completo. 24 dic: `--cola` también lo mide en los marcadores de los largos; el 3D pone la bandera (`assets/sports/banderas`) o el nombre completo del club en un letrero |
 | `ACCION_CONTRADICE` | la voz habla de un pitcher, un lanzamiento o un pase y el dibujo batea o patea | revisión del 25 dic: «El pase hacia adelante»; en la cola, 064 | `accion: lanzar` |
 | `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
 | `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
@@ -58,13 +58,18 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 
 | `PROTAGONISTA_CAMBIA` | quien señala, presenta o piensa tiene otra piel o pelo en otra escena del mismo Short | revisión del 19 dic: en voleibol, Bolt, Pickles, hockey y tenis el protagonista cambiaba de cara en cada escena (regla de SM: «el mismo protagonista de principio a fin») | `ilustrado.semillas()`: el protagonista sale de la semilla del `slug`, no de la escena; los demás cambian y nunca se le parecen. El control usa las mismas semillas que el render |
 | `COLOR_CONTRADICE` | la voz dice «pelotas blancas/negras/amarillas» y se dibuja una pelota de otro color | revisión del 19 dic: tenis decía «se jugó con pelotas blancas» y «Wimbledon siguió con pelotas blancas» con la pelota amarilla en pantalla | objetos `pelota_tenis_blanca` y `pelota_tenis_negra`; la guía de Sports pide el color que dice la voz |
-| `BANDERA_EN_BLANCO` | una escena `bandera` (o un objeto `bandera_XXX`) de un país que el dibujo no conoce: saldría una tela blanca | revisión del 20 dic: en «El campeón que nadó en el mar» la bandera de Hungría (HUN) salió blanca | `ilustrado.FRANJAS` agrega HUN, GER, ENG, SCO, JAM, NED y CAN (todos los países de la cola) |
+| `BANDERA_EN_BLANCO` | una escena `bandera` (o un objeto `bandera_XXX`) de un país que el dibujo no conoce: saldría una tela blanca | revisión del 20 dic: en «El campeón que nadó en el mar» la bandera de Hungría (HUN) salió blanca | las banderas agregan HUN, GER, ENG, SCO, JAM, NED y CAN (todos los países de la cola) |
 | `ESCENA_SIN_DIBUJO` | una escena de un guion sin el campo `dibujo` (obligatorio desde el 19 dic) | revisión del 20 dic: los 7 Shorts del día no traían `dibujo` y salieron genéricos: la natación «en el mar, sin alberca» con carriles de alberca, «el pasto de Wimbledon» en cancha azul, «el lodo del béisbol» sin lodo, «4 medallas» sin medalla | se escribió `dibujo` en los 15 guiones de la cola que no lo traían (021 a 035); lugar nuevo `lodo`, `superficie: pasto/arcilla` en tenis y objetos `antorcha`, `draisiana` y `saco_verde` |
 | `TROFEO_CONTRADICE` | la voz habla de la Copa Stanley o del trofeo del Super Bowl y se dibuja la copa dorada genérica | revisión del 21 dic: «el trofeo de plata con un balón arriba» y la Copa Stanley salían como la misma copa dorada | objetos `trofeo_americano` y `copa_hockey`; `trofeo` ahora tiene asas |
 | `OBJETO_SIN_DIBUJO` | un `objeto` que `ilustrado.objeto()` no conoce (no se dibujaría nada) | revisión del 21 dic, al agregar objetos | la guía de Sports trae la lista al día |
 | `VOZ_SIN_DIBUJO` | la voz dice «descalzo» o «sin zapatos» y el corredor lleva tenis | revisión del 22 dic, en la cola: «Ganó el maratón olímpico ¡corriendo descalzo!» | `descalzo: true` en el `dibujo`; vale para todo el Short. 23 dic: también la garrocha (`objeto: garrocha`) y la arena del voleibol (`lugar: playa`). 24 dic: también moto y lunares en ciclismo (`moto: true`, `camiseta: lunares`) y raquetas en tenis (`objeto: raqueta`) |
 | `PROTAGONISTA_FUERA` | la cabeza del protagonista se sale del cuadro | revisión del 23 dic: en «El maratón que se ganó descalzo» y «El nadador que llevó el surf al mundo» salía por la orilla y solo se veía a los demás (en el maratón, con tenis) | corredores y nadadores siempre en cuadro: se mueven las marcas del carril; nadie más lleva la playera del protagonista |
 | `MARCA_SOBRE_NUBE` | una nube blanca pasa detrás de la marca de agua | revisión del 24 dic: en béisbol, tenis, ciclismo y banderas «ENTY» quedaba blanco sobre blanco | en `fondo_cielo_campo()` una nube va y viene a la derecha y la otra cruza por debajo de la marca |
+| `PERSONA_SIN_DIBUJO` | la voz nombra a una persona con ficha y en la escena se ve a otra | SM, 26 dic: «que los personajes se parezcan»; 22 guiones de la cola sacaban a un muñeco cualquiera | campo `persona` o `acompana`; fichas en `data/sports/reparto.json`, dibujo en `sports/reales.py` |
+| `SEDE_SIN_DIBUJO` | la voz nombra un estadio o lugar con ficha y ninguna escena lo dibuja | SM, 26 dic: «incluyendo lugares, estadios» | campo `sede`; fichas en `data/sports/sedes.json`, dibujo en `sports/sedes.py` |
+| `SEDE_CONTRADICE` | la `sede` no es del `lugar` de la escena (el Azteca en un campo de golf) y no se dibujaría | regla nueva, 26 dic | — |
+| `FICHA_DESCONOCIDA` | `persona`, `acompana`, `equipo`, `rival`, `sede` o `playera_XXX` sin ficha | regla nueva, 26 dic | `python -m sports.reales --validar` y `python -m sports.sedes --validar` |
+| `FICHA_MAL` | una ficha con un campo o valor que no se sabe dibujar | regla nueva, 26 dic | igual |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -109,6 +114,9 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
 
+- **Personas y lugares reales (SM, 26 dic):** desde hoy el 2D dibuja a los deportistas, uniformes, trofeos y estadios de la vida real.
+  El 3D tiene que mostrar lo mismo antes del 17 de enero y con las mismas fichas (`reparto.json` y `sedes.json`), no con otras. El medidor
+  ya cuenta como faltantes los campos `persona`, `acompana`, `equipo`, `rival` y `sede`, así que su porcentaje baja hasta que se hagan.
 - **Tiempo de máquina:** el Short de prueba del 24 dic (27.8 s) usó 6.7 horas de máquina repartidas en 20. Siete Shorts son unas 47
   horas: cerca de 2 horas y media con las 20 máquinas libres, y a las 3:30 AM empieza el largo. Si el ensayo no cabe, se baja el tiempo por pedazo
   o se produce un día antes; no se quita calidad ni se atrasa un video.
@@ -320,6 +328,18 @@ python -m salud.programa --tabla         # la programación del día
 | La garrocha parecía una ramita | «Las garrochas de bambú» | más del doble de larga en las manos y al señalarla |
 | Festejaban dos aunque el guion pidiera tres | garrochas y «Cuando se atrapaba sin guante» | `_festejan()` respeta `grupo` fuera del estadio |
 | Una escena de un largo salió en 2D plano entre las de 3D | «10 hazañas del deporte latinoamericano», escena 34 | se esperaba un cuadro más de los que Blender hace, por redondear distinto la duración: `graficos.cuadros_3d()` cuenta igual en los dos lados; prueba en `tests/test_ilustrado.py` |
+
+## Corregidos el 26 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Deportistas y selecciones con cara y playera inventadas | todos los Shorts 2D (lo pidió SM) | 35 personas y 62 uniformes con ficha; reglas `PERSONA_SIN_DIBUJO` y `FICHA_DESCONOCIDA` |
+| Banderas dibujadas a mano, sin escudo (España, México, Argentina) | todas las escenas `bandera` y los marcadores, 2D y largos | archivos oficiales con sus proporciones; México lleva su escudo |
+| La misma copa, medalla y balón para todo | Bota de Oro, Cy Young, final de 1930, México 86 | `sports/trofeos.py` |
+| El mismo estadio para todos los partidos | Azteca, Maracaná, Centenario… | 24 lugares en `sports/sedes.py`; regla `SEDE_SIN_DIBUJO` |
+| El objeto no salía si el personaje señalaba en `estadio` | 082, la Bota de Oro | se dibuja a su lado |
+
+Las fichas marcadas «de memoria» en `referencia` no se pudieron comparar con una foto: se confirman cuando se usen.
 
 ## Lo que sigue (para llegar a calidad de película)
 

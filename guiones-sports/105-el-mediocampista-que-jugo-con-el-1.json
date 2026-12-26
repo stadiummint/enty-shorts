@@ -32,7 +32,8 @@
         "porteria": true,
         "camiseta": "azul",
         "numero": "1",
-        "pelo": "corto"
+        "pelo": "corto",
+        "persona": "osvaldo-ardiles"
       },
       "sonido": "silbato"
     },
@@ -84,15 +85,12 @@
       "dibujo": {
         "lugar": "estadio",
         "noche": false,
-        "accion": "senalar",
+        "accion": "juntos",
         "camiseta": "azul",
         "numero": "1",
         "pelo": "corto",
-        "cifra": {
-          "valor": "10",
-          "etiqueta": "NÚMERO",
-          "etiqueta_en": "NUMBER"
-        }
+        "acompana": "diego-maradona",
+        "rival": "ARG-1982"
       },
       "sonido": "publico"
     },
@@ -107,7 +105,7 @@
         "noche": false,
         "porteria": true,
         "accion": "presentar",
-        "objeto": "balon",
+        "objeto": "balon_tango",
         "camiseta": "azul",
         "numero": "1",
         "pelo": "corto"

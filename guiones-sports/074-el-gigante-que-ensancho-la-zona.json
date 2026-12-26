@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon_basquet"
+        "objeto": "balon_basquet",
+        "persona": "george-mikan"
       },
       "sonido": "silbato"
     },

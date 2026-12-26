@@ -31,7 +31,9 @@
         "cifra": {
           "valor": "8",
           "etiqueta": "SEGUNDOS"
-        }
+        },
+        "persona": "greg-lemond",
+        "sede": "paris"
       },
       "sonido": "silbato"
     },
@@ -78,7 +80,8 @@
         "cifra": {
           "valor": "3285",
           "etiqueta": "KILÓMETROS"
-        }
+        },
+        "acompana": "laurent-fignon"
       },
       "sonido": "redoble"
     },

@@ -29,7 +29,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "pelota_beisbol"
+        "objeto": "pelota_beisbol",
+        "persona": "fernando-valenzuela"
       },
       "sonido": "silbato"
     },
@@ -60,7 +61,8 @@
           "etiqueta": "VICTORIAS",
           "etiqueta_en": "WINS"
         },
-        "accion": "lanzar"
+        "accion": "lanzar",
+        "sede": "dodger-stadium"
       },
       "sonido": "publico"
     },
@@ -73,7 +75,7 @@
       },
       "dibujo": {
         "lugar": "objeto",
-        "objeto": "medalla",
+        "objeto": "placa_pitcher",
         "cifra": {
           "valor": "2",
           "etiqueta": "PREMIOS",

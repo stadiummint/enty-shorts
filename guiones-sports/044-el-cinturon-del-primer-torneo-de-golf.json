@@ -45,7 +45,9 @@
         "cifra": {
           "valor": "1860",
           "etiqueta": "AÑO"
-        }
+        },
+        "sede": "prestwick-1860",
+        "persona": "willie-park"
       },
       "sonido": "publico"
     },

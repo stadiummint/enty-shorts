@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon"
+        "objeto": "balon_azteca",
+        "equipo": "MEX"
       },
       "sonido": "silbato"
     },
@@ -42,7 +43,7 @@
       },
       "dibujo": {
         "lugar": "fabrica",
-        "objeto": "balon_cafe",
+        "objeto": "balon_tango",
         "cifra": {
           "valor": "1982",
           "etiqueta": "MUNDIAL",
@@ -60,7 +61,7 @@
       "dibujo": {
         "lugar": "lodo",
         "accion": "sostiene",
-        "objeto": "balon"
+        "objeto": "balon_tango"
       },
       "sonido": "redoble"
     },
@@ -74,7 +75,7 @@
       },
       "dibujo": {
         "lugar": "objeto",
-        "objeto": "balon",
+        "objeto": "balon_azteca",
         "titulo": "AZTECA"
       },
       "sonido": "publico"
@@ -88,8 +89,10 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "presentar",
-        "objeto": "balon",
-        "camiseta": "verde"
+        "objeto": "balon_azteca",
+        "camiseta": "verde",
+        "sede": "azteca",
+        "noche": false
       },
       "sonido": "campana"
     }

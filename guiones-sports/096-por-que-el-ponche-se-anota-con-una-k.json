@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "pelota_beisbol"
+        "objeto": "pelota_beisbol",
+        "persona": "henry-chadwick"
       },
       "sonido": "silbato"
     },
@@ -54,7 +55,9 @@
       },
       "dibujo": {
         "lugar": "diamante",
-        "titulo": "STRUCK"
+        "titulo": "STRUCK",
+        "sede": "campo-1857",
+        "accion": "presentar"
       },
       "sonido": "redoble"
     },
@@ -67,7 +70,8 @@
       },
       "dibujo": {
         "lugar": "diamante",
-        "titulo": "K"
+        "titulo": "K",
+        "accion": "presentar"
       },
       "sonido": "publico"
     },
