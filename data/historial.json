@@ -878,5 +878,89 @@
     "miniatura_puesta": true,
     "instagram_id": "18130789579917507",
     "en_lista": true
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "el-sueno-feo-de-enty",
+    "title_es": "¡Enty tuvo un sueño feo! 🌙",
+    "theme": "después de un sueño feo",
+    "setting": "el bosque de noche",
+    "moral_es": "un sueño feo pasa pensando en algo bonito y con compañía",
+    "youtube_id": "ItQf5xNLBdw",
+    "description_es": "¿Su hijo despierta a veces por un sueño feo? Lumi acompaña a Enty y le enseña a pensar en algo bonito para volver a dormir. Un cuento tranquilo para antes de dormir.",
+    "publicar_en": "2026-12-26T13:00:00Z",
+    "segundos": 35.1
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "yo-puedo-solito-dice-tito",
+    "title_es": "¡Yo puedo solito! dice Tito 🐌",
+    "theme": "dejar que otros lo intenten",
+    "setting": "la colina",
+    "moral_es": "a veces ayudar es animar y esperar",
+    "youtube_id": "YQJ5oA6I2yc",
+    "description_es": "¿Sus hijos quieren hacer las cosas solitos? Tito sube la colina con su manzana y Kiki aprende que animar también es ayudar. Un cuento sobre la autonomía.",
+    "publicar_en": "2026-12-26T15:00:00Z",
+    "segundos": 35.6
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "la-pelota-perdida-en-la-playa",
+    "title_es": "¡Enty encontró una pelota en la playa! 🏝️",
+    "theme": "devolver lo que encuentras",
+    "setting": "la playa",
+    "moral_es": "lo que encuentras se devuelve a su dueño",
+    "youtube_id": "Nty-feku7D8",
+    "description_es": "¿Qué hacen sus hijos cuando encuentran algo que no es suyo? Enty encuentra una pelota preciosa y la devuelve a Kiki. Un cuento sobre la honestidad.",
+    "publicar_en": "2026-12-26T17:00:00Z",
+    "segundos": 36.1
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "lumi-prueba-la-manzana",
+    "title_es": "¡Lumi no quiere probar la manzana! 🍎",
+    "theme": "probar comida nueva",
+    "setting": "el huerto al atardecer",
+    "moral_es": "probar un poquito puede darnos una sorpresa rica",
+    "youtube_id": "6FrncyxpQFk",
+    "description_es": "¿A sus hijos les cuesta probar comida nueva? Tito invita a Lumi a dar solo un mordisquito, y Lumi descubre un sabor dulce. Un cuento sobre animarse a probar.",
+    "publicar_en": "2026-12-26T21:00:00Z",
+    "segundos": 36.7
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "la-ultima-fresa",
+    "title_es": "¡Solo queda una fresa! 🍓",
+    "theme": "repartir en partes iguales",
+    "setting": "el jardín al atardecer",
+    "moral_es": "cuando hay poquito, repartirlo alcanza para los dos",
+    "youtube_id": "tLQcHap-A0o",
+    "description_es": "¿Se pelean sus hijos por lo último que queda? Nubi y Kiki quieren la misma fresa, y Tito les da una idea justa. Un cuento sobre repartir.",
+    "publicar_en": "2026-12-26T23:00:00Z",
+    "segundos": 40.5
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "kiki-termina-su-cometa",
+    "title_es": "¡Kiki deja todo a la mitad! 🪁",
+    "theme": "terminar lo que empiezas",
+    "setting": "los girasoles",
+    "moral_es": "terminar lo que empiezas se siente muy bien",
+    "youtube_id": "ZSzoyRk8SUg",
+    "description_es": "¿Sus hijos empiezan mil cosas y no terminan ninguna? Enty ayuda a Kiki a terminar su cometa y juntos la ven volar. Un cuento sobre la constancia.",
+    "publicar_en": "2026-12-27T01:00:00Z",
+    "segundos": 39.9
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "sombras-en-la-cueva",
+    "title_es": "¡Un conejo en la pared de la cueva! 🐰",
+    "theme": "las sombras no asustan",
+    "setting": "la cueva de noche",
+    "moral_es": "lo que asusta en la oscuridad a veces es solo una sombra",
+    "youtube_id": "lZQgb9aLad0",
+    "description_es": "¿A sus hijos les dan miedo las sombras de noche? Tito y Lumi le enseñan a Kiki que con una lucecita las sombras se vuelven un juego. Un cuento tranquilo para dormir.",
+    "publicar_en": "2026-12-27T03:00:00Z",
+    "segundos": 32.7
   }
 ]
