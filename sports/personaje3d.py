@@ -1005,7 +1005,7 @@ def _ik(l1: float, l2: float, dx: float, dz: float) -> tuple[float, float, float
     return linea, a, doblez
 
 
-def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, giro: float) -> None:
+def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, giro: float, espalda: float = 50.0) -> None:
     """Un cuadro en la bici: `giro` es el ángulo de las ruedas (distancia recorrida / radio: ruedan sin patinar)
     y `fase` el de los pedales. Las piernas y los brazos se resuelven para que los pies vayan pegados a los
     pedales y las manos al manubrio."""
@@ -1025,7 +1025,7 @@ def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, 
         ped.keyframe_insert("rotation_euler", frame=f)
     s = p.s
     hx, hz = ASIENTO[0], ASIENTO[1] + 0.03 + 0.12 * s          # cadera sentada en el asiento
-    inclina = math.radians(50)                                   # postura de ruta
+    inclina = math.radians(espalda)                              # postura de ruta
     a = {}
     for lado, desfase in (("r", 0.0), ("l", math.pi)):
         fi = fase + desfase
@@ -1039,7 +1039,7 @@ def pedalada(p: Personaje, bici, ruedas, f: int, base, ang: float, fase: float, 
     linea, ab, dob = _ik(0.28 * s, 0.29 * s, MANUBRIO[0] - hombro[0], hombro[1] - (MANUBRIO[1] + 0.04 * s))
     brazo = math.degrees(linea - ab + inclina)                   # el codo queda abajo y atrás
     cadera = base + Vector((hx * math.cos(ang), hx * math.sin(ang), hz))
-    p.pose(f, pos=cadera, mira=ang + math.pi / 2, inclina=math.degrees(inclina), cabeza=-38,
+    p.pose(f, pos=cadera, mira=ang + math.pi / 2, inclina=math.degrees(inclina), cabeza=12 - espalda,
            brazo_l=brazo, brazo_r=brazo, codo_l=math.degrees(dob), codo_r=math.degrees(dob), abre_l=0, abre_r=0,
            ladea=2.0 * math.sin(fase), **a)
 

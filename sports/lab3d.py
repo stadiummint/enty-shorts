@@ -56,7 +56,7 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet"
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
-                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro"}     # modelos_lab3d
+                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta"}     # tenis_lab3d y modelos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo"}
@@ -66,7 +66,7 @@ PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05
 SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
-CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria"}
+CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -116,7 +116,7 @@ def visual_de_jugada(v: dict) -> dict:
     jugada con ese número aunque el `visual` viejo diga otra cosa (una comparación de 9 contra 9 encimaba a los dos
     equipos de hockey: CUERPOS_SE_ATRAVIESAN en el control del laboratorio, 21 dic)."""
     d = v.get("dibujo") or {}
-    cifra = (d.get("cifra") or {}).get("valor")
+    cifra = (d.get("cifra") or {}).get("valor") or d.get("titulo")
     if d.get("lugar") in CANCHAS and d.get("accion") in JUGADA and cifra:    # la unidad («min») sobra: va la palabra
         return {"tipo": "numero", "valor": str(cifra), "dibujo": d}
     if d.get("lugar") in CANCHAS and d.get("accion") in JUGADA and v.get("tipo") in ("cierre", "pregunta", "linea_tiempo", "comparacion"):
@@ -159,6 +159,10 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
     plan = ilustrado._plan(sc, idx, deporte)
     if plan.get("lugar") == "bandera" and plan.get("pais"):
         plan["tela"] = str(tela_bandera(plan["pais"]))
+    if plan.get("marcador"):          # [local, visita, goles, goles]: el resultado es el dato y va al centro del tablero
+        local, visita, a, b = plan["marcador"]
+        plan["cifra"] = {"valor": f"{a} - {b}"}
+        plan["telas"] = [str(tela_equipo(local)), str(tela_equipo(visita))]
     c = plan.get("cifra") or {}
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),
@@ -168,6 +172,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
     plan["slug"], plan["idx"] = slug, idx
     if re.search(r"\besquina\b|c[óo]rner", sc.get("narration_es", "").lower()) and plan.get("accion") == "patear":
         plan["desde"] = "esquina"          # la voz dice de dónde se cobra: la escena lo muestra
+    if plan.get("lugar") == "carretera" and re.search(r"\bse aparta\b", sc.get("narration_es", "").lower()):
+        plan["moto"] = "se aparta"         # la voz dice que la moto deja de guiar: se ve cómo sale de la fila
     return plan
 
 
@@ -190,6 +196,24 @@ def tela_bandera(pais: str) -> Path:
     # la onda del 2D mueve las orillas de arriba y abajo hasta 10 px: se recorta por dentro
     x0, y0 = 100 + 4, 100 + 14
     img.convert("RGB").crop((x0, y0, x0 + w - 8, y0 + h - 28)).resize((1024, 680)).save(destino)
+    return destino
+
+
+def tela_equipo(nombre: str) -> Path:
+    """Lo que va a cada lado del marcador: la bandera si es un país (un niño no lee «MEX»; regla de SM) o el nombre completo
+    del club, en dos renglones si trae dos palabras."""
+    from . import ilustrado
+    from PIL import Image
+    if nombre.upper() in ilustrado.FRANJAS:
+        return tela_bandera(nombre.upper())
+    destino = config.OUT / "lab3d" / "telas" / f"equipo_{re.sub(r'[^a-z0-9]+', '_', nombre.lower())}.png"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGB", (config.WIDTH, 720), (24, 38, 92))
+    renglones = nombre.upper().split() if len(nombre) > 9 else [nombre.upper()]
+    tam = min(280, int(1500 / max(map(len, renglones))))
+    for k, txt in enumerate(renglones):
+        ilustrado.texto_con_borde(img, txt, config.WIDTH / 2, 360 + (k - (len(renglones) - 1) / 2) * tam * 1.15, tam, (255, 255, 255), grosor=4)
+    img.save(destino)
     return destino
 
 
