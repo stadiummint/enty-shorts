@@ -72,6 +72,10 @@ VOZ_PIDE = [
     (r"\blunares", "ciclismo", "`camiseta: lunares`", lambda p: "lunares" in (p.get("camiseta"), str(p.get("objeto")).split("_")[-1])),
     (r"\bmoto\b", "ciclismo", "`lugar: carretera` con `moto: true`", lambda p: bool(p.get("moto"))),
 ]
+# el dibujo hace otra cosa que la voz (revisión del 25 dic): un pitcher bateando, un pase pateado
+QUIETO = ("lanzar", "presentar", "festejar", "senalar")
+VOZ_LANZA = [("beisbol", "diamante", r"\bpitcher|\blanzador|\blanz(a|ó|an|aba|ar|ará)\b"),
+             ("americano", "estadio", r"\bpases?\b|\blanz\w+")]
 LUGARES_VOZ = ("pista", "gimnasio", "objeto", "taller", "carretera", "tenis")
 OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto)))   # los que `objeto` sabe dibujar
 
@@ -103,6 +107,10 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         for patron, deporte, pide, cumple in VOZ_PIDE:
             if idioma == "es" and dep == deporte and re.search(patron, frase, re.I) and not cumple(plan):
                 err("VOZ_SIN_DIBUJO", f"la voz dice «{re.search(patron, frase, re.I).group(0)}» y no se dibuja: pon {pide}", 0)
+    for deporte, lugar, patron in VOZ_LANZA:
+        if idioma == "es" and dep == deporte and plan.get("lugar") == lugar and plan.get("accion") not in QUIETO \
+                and re.search(patron, frase, re.I):
+            err("ACCION_CONTRADICE", "la voz habla de lanzar y el dibujo batea o patea: pon `accion: lanzar`", 0)
     obj = str(plan.get("objeto", ""))
     if obj and not obj.startswith(("bandera_", "pelota_tenis")) and obj not in OBJETOS:
         err("OBJETO_SIN_DIBUJO", f"«{obj}» no está en la lista de objetos: no se dibujaría nada", 0)
@@ -214,6 +222,12 @@ def revisar_largo(ruta: Path) -> list[dict]:
 def _matriz() -> list[tuple]:
     out = []
     for d in DEPORTES:
+        for lugar in ("diamante", "estadio", "pista"):
+            if {"diamante": "beisbol", "estadio": "americano", "pista": "atletismo"}[lugar] == d:
+                for accion, extra in (("lanzar", {}), ("festejar", {"grupo": 3})):
+                    out += [(f"{d}/{accion}", {"lugar": lugar, "accion": accion, "_deporte": d, **extra,
+                                               "cifra": {"valor": "42", "etiqueta": "METROS"}}, FRASE, 5.0, 1, i)
+                            for i in ("es", "en")]
         for k, v in enumerate(TIPOS):
             for idioma in ("es", "en"):
                 out.append((f"{d}/{v['tipo']}{k}", {**ilustrado._plan({"visual": v}, k, d), "_deporte": d}, FRASE, 5.0, k,

@@ -37,7 +37,7 @@
       ],
       "objetos": [
         {
-          "nombre": "concha",
+          "nombre": "cangrejo",
           "x": 0.55,
           "tamano": "normal",
           "lugar": "suelo"
@@ -66,7 +66,7 @@
       ],
       "objetos": [
         {
-          "nombre": "concha",
+          "nombre": "cangrejo",
           "x": 0.65,
           "tamano": "normal",
           "lugar": "suelo"
@@ -169,7 +169,7 @@
       ],
       "objetos": [
         {
-          "nombre": "concha",
+          "nombre": "cangrejo",
           "x": 0.65,
           "tamano": "normal",
           "lugar": "suelo"
@@ -206,7 +206,7 @@
       ],
       "objetos": [
         {
-          "nombre": "concha",
+          "nombre": "cangrejo",
           "x": 0.52,
           "tamano": "normal",
           "lugar": "suelo"

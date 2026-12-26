@@ -29,7 +29,7 @@
       ],
       "objetos": [
         {
-          "nombre": "cometa",
+          "nombre": "cometa_sin_cola",
           "x": 0.75,
           "tamano": "normal",
           "lugar": "suelo"
@@ -64,7 +64,7 @@
       ],
       "objetos": [
         {
-          "nombre": "cometa",
+          "nombre": "cometa_sin_cola",
           "x": 0.75,
           "tamano": "normal",
           "lugar": "suelo"
@@ -106,7 +106,7 @@
       ],
       "objetos": [
         {
-          "nombre": "cometa",
+          "nombre": "cometa_sin_cola",
           "x": 0.5,
           "tamano": "normal",
           "lugar": "suelo"

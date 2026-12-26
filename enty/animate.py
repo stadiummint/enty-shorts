@@ -115,7 +115,9 @@ PISO_OBJETO = GROUND_Y + 210   # donde se apoya un objeto: un poco más cerca qu
 CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), "regalo": (64, 165), "estrella": (62, 134),
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
                "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "libro_cerrado": (88, 62), "farol": (60, 185), "corazon": (76, 142),
-               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "casita_hojas": (150, 250)}
+               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "casita_hojas": (150, 250),
+               "cangrejo": (176, 199), "flor_marchita": (112, 184), "media_fresa": (54, 130), "cometa_sin_cola": (74, 264),
+               **{f"sombra_{n}": (170, 300) for n in ("conejo", "mariposa", "enty", "lumi", "nubi", "tito", "kiki")}}   # con su luz
 
 
 def en_aire(o: dict) -> bool:
@@ -129,7 +131,7 @@ def en_suelo(o: dict) -> bool:
 
 def escala_objeto(o: dict) -> float:
     """Una semilla a su tamaño real casi no se veía en el teléfono (revisión del 22 dic): va más grande."""
-    return ESCALA_OBJETO.get(o.get("tamano", "normal"), 1.0) * (ESCALA_SEMILLA if o.get("nombre") == "semilla" else 1.0)
+    return ESCALA_OBJETO.get(o.get("tamano", "normal"), 1.0) * {"semilla": ESCALA_SEMILLA, "cangrejo": 1.4}.get(o.get("nombre"), 1.0)
 
 
 def _medio_objeto(o: dict) -> float:

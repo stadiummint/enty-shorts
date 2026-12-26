@@ -29,7 +29,7 @@
       ],
       "objetos": [
         {
-          "nombre": "flor",
+          "nombre": "flor_marchita",
           "x": 0.32,
           "tamano": "normal",
           "lugar": "suelo"
@@ -66,7 +66,7 @@
       ],
       "objetos": [
         {
-          "nombre": "flor",
+          "nombre": "flor_marchita",
           "x": 0.5,
           "tamano": "normal",
           "lugar": "suelo"

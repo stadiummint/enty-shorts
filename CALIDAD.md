@@ -50,6 +50,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `SUBTITULO_TAPA_TEXTO` | el subtítulo se encima más de 8% con un número, título o marcador | subtítulos sobre el número (18 dic) | subtítulos en y = 285 y números más abajo |
 | `TEXTOS_ENCIMADOS` | dos textos fijos se enciman más de 15% | — | — |
 | `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `FRANJAS`; clubes y universidades, nombre completo. 24 dic: `--cola` también lo mide en los marcadores de los largos; el 3D pone la bandera (`assets/sports/banderas`) o el nombre completo del club en un letrero |
+| `ACCION_CONTRADICE` | la voz habla de un pitcher, un lanzamiento o un pase y el dibujo batea o patea | revisión del 25 dic: «El pase hacia adelante»; en la cola, 064 | `accion: lanzar` |
 | `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
 | `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
 | `OTRO_DEPORTE` | un deporte que no es fútbol dibujado con el estadio o el balón de fútbol; balón o pelota en atletismo, natación o ciclismo | revisión del 18 dic: 49 escenas de la cola (voleibol, tenis, americano, básquet) salían con balón de fútbol y todos los cierres en el estadio de fútbol | `_plan` usa el lugar y el objeto de cada deporte, también en el cierre; balones nuevos de voleibol, básquet y americano; el estadio dibuja el objeto del plan |
@@ -192,7 +193,7 @@ python -m enty.calidad --cola
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 20 px de la orilla del cuadro, con la cámara puesta | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al fondo y `estudio._plan()` encuadra a todos con 46 px de aire |
 | `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
-| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina o ranas y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
+| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina, ranas, el cangrejo, una flor marchita, media fresa, una cometa sin cola o una sombra en la pared de la cueva y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
@@ -307,8 +308,28 @@ python -m salud.programa --tabla         # la programación del día
 | El farol casi no se veía sobre la pizarra crema | mismo largo | luz y vidrio de un amarillo más fuerte |
 | El largo de los Mundiales abría con corredores de atletismo | «11 historias de los Mundiales» | si todos los datos son de un deporte, la introducción y el cierre también |
 
+## Corregidos el 25 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| La concha que camina no caminaba y el cangrejo nunca salía | «La concha que camina» | objeto `cangrejo` (concha con patitas, ojos y pinza, que se mueve); regla `VOZ_SIN_DIBUJO` |
+| La flor «agachadita y sin color» salía rosa y derecha | «Nubi se queda cerquita» | objeto `flor_marchita`; misma regla |
+| Las sombras de la pared no se dibujaban; la fresa «a la mitad», entera; la cometa «sin cola», con cola | en la cola, 069, 067 y 068 | objetos `sombra_*` (silueta sobre un círculo de luz), `media_fresa` y `cometa_sin_cola`; misma regla |
+| Enty cortado en la orilla y encima de Tito en las despedidas | largo «Las emociones», y los nueve de la cola | `largo.colocar_gente()` los mete al cuadro y los separa; reglas `PERSONAJE_CORTADO` y `PERSONAJES_ENCIMADOS` también en los largos |
+| Un pase se veía como patada y un pitcher salía bateando | «El pase hacia adelante»; en la cola, 064, 072 y 073 | `accion: lanzar` en `diamante`, `estadio` y `pista`; regla `ACCION_CONTRADICE` |
+| La garrocha parecía una ramita | «Las garrochas de bambú» | más del doble de larga en las manos y al señalarla |
+| Festejaban dos aunque el guion pidiera tres | garrochas y «Cuando se atrapaba sin guante» | `_festejan()` respeta `grupo` fuera del estadio |
+| Una escena de un largo salió en 2D plano entre las de 3D | «10 hazañas del deporte latinoamericano», escena 34 | se esperaba un cuadro más de los que Blender hace, por redondear distinto la duración: `graficos.cuadros_3d()` cuenta igual en los dos lados; prueba en `tests/test_ilustrado.py` |
+
 ## Lo que sigue (para llegar a calidad de película)
 
+- Sports (revisión del 25 dic): la mascota salchicha sale café aunque la voz diga cabeza y cola azul claro; el guante «color piel» sale café;
+  el gol olímpico se tira de frente y no desde la esquina; nadie salta con la garrocha y la de metal o fibra se ve igual que la de bambú;
+  en la playa juegan con zapatos. En el laboratorio 3D falta actuar `accion: lanzar` (nueva en el 2D).
+- Largos de Sports (revisión del 25 dic): los datos `general` (Fangio, Soraya Jiménez) salen con portería y balón de fútbol; un poste del
+  arco de meta pasa por delante de los corredores.
+- Stories (revisión del 25 dic): no hay cara de enojo y «Enojo» se enseña con la triste; el libro queda junto a Tito cuando Enty lo
+  abraza; Nubi y Tito no se suben a la hoja-barco; en tomas cerradas una nube blanca pasa detrás de la marca de agua.
 - Sports (revisión del 24 dic): la zona de strike no se dibuja; el voleibol sostiene un balón donde la voz habla de bolsas de hule;
   en tenis nadie le pega a la pelota con la mano ni con guante; en `alberca` siempre nadan crol aunque la voz diga pecho; el disco
   de hockey sale negro aunque la voz diga de madera; en los pases de básquet nadie pasa el balón.

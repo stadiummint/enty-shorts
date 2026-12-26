@@ -24,7 +24,13 @@ OBJETO_ENCIMADO = 0.35              # parte del ancho de un objeto del suelo que
 
 # Lo que la voz dice que se ve y el dibujo tiene que mostrar (revisión del 22 dic: el arcoíris de «El regalo de Nubi»,
 # el castillo de «Lumi y los celos» y la catarina de «El bichito de la hoja» no aparecían).
-VOZ_OBJETO = {r"\bcatarina": "catarina", r"\bcastillo": "castillo", r"\b(rana|ranita)s?\b": "rana"}
+VOZ_OBJETO = {r"\bcatarina": "catarina", r"\bcastillo": "castillo", r"\b(rana|ranita)s?\b": "rana",
+              # revisión del 25 dic: la concha que camina no tenía cangrejo y la flor «sin color» salía rosa y derecha
+              r"cangrej\w+ (tímido|asom\w+|sali\w*|camin\w+)|concha[^.!?]*\b(camin\w+|se movi\w+)": "cangrejo",
+              r"flor\w*[^.!?]* (se puso|está|estaba) (tristona|marchita)|agachadita y sin color": "flor_marchita",
+              r"mitad para cada": "media_fresa", r"cometa sin cola": "cometa_sin_cola"}
+# Una sombra que alguien ve en la pared (revisión del 25 dic, «Sombras en la cueva»): va dibujada
+VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en la pared\b"
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
 VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
 VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
@@ -39,6 +45,8 @@ def revisar_voz(sc: dict) -> list[str]:
     objetos = {o.get("nombre") for o in sc.get("objetos", [])}
     errores = [f"VOZ_SIN_DIBUJO la voz nombra «{o}» y no está en `objetos`"
                for patron, o in VOZ_OBJETO.items() if re.search(patron, voz) and o not in objetos]
+    if re.search(VOZ_SOMBRA, voz) and esc.get("lugar") == "cueva" and not any(str(o).startswith("sombra_") for o in objetos):
+        errores.append("VOZ_SIN_DIBUJO la voz habla de una sombra en la pared: pon `sombra_conejo`, `sombra_mariposa` o `sombra_` y el nombre del personaje, en `aire`")
     if re.search(VOZ_LIBRO_CERRADO, voz) and "libro" in objetos:
         errores.append("LIBRO_ABIERTO la voz dice que el libro está cerrado y se dibuja abierto: usa `libro_cerrado`")
     if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":
@@ -113,6 +121,7 @@ def revisar_largo(path: Path) -> list[str]:
         vis, voz = p.get("visual", {}), p.get("texto", "").lower()
         if vis.get("tipo") != "escena":
             continue
+        errores += [f"{ep['slug']} parte {i}: {e}" for e in largo.gente_mal(vis)]
         errores += [f"{ep['slug']} parte {i}: OBJETO_ENCIMADO {e}" for e in largo.encimados(vis)]
         if re.search(VOZ_OJOS, voz) and not any(c.get("expresion") in OJOS_CERRADOS for c in vis.get("personajes", [])):
             errores.append(f"{ep['slug']} parte {i}: OJOS_ABIERTOS la voz dice que alguien duerme o cierra los ojos: usa «dormido» o «bostezo»")

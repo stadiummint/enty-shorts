@@ -27,7 +27,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "medalla",
+        "objeto": "jabalina",
         "pelo": "corto"
       },
       "sonido": "silbato"
@@ -42,13 +42,14 @@
       },
       "dibujo": {
         "lugar": "pista",
-        "accion": "festejar",
+        "accion": "lanzar",
         "cifra": {
           "valor": "104.80",
           "etiqueta": "METROS",
           "etiqueta_en": "METERS"
         },
-        "pelo": "corto"
+        "pelo": "corto",
+        "objeto": "jabalina"
       },
       "sonido": "golpe"
     },

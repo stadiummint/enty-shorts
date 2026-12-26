@@ -156,8 +156,14 @@
       ],
       "objetos": [
         {
-          "nombre": "fresa",
-          "x": 0.5,
+          "nombre": "media_fresa",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "media_fresa",
+          "x": 0.6,
           "tamano": "normal",
           "lugar": "suelo"
         }
@@ -191,7 +197,20 @@
           "tamano": "normal"
         }
       ],
-      "objetos": []
+      "objetos": [
+        {
+          "nombre": "media_fresa",
+          "x": 0.4,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "media_fresa",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
     },
     {
       "narration_es": "Y Nubi, feliz, regó el jardín. ¡Mañana habrá muchas fresas más!",
