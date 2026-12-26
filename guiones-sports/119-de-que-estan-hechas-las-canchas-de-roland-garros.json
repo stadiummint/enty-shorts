@@ -1,0 +1,102 @@
+{
+  "slug": "de-que-estan-hechas-las-canchas-de-roland-garros",
+  "deporte": "tenis",
+  "tema": "ciencia",
+  "title_es": "¿De qué están hechas las canchas de Roland Garros? 🎾",
+  "title_en": "What are the French Open courts made of? 🎾",
+  "miniatura": "No es arcilla",
+  "description_es": "Las canchas rojas de Roland Garros no son de arcilla: arriba llevan unos milímetros de ladrillo molido sobre piedra caliza. Cada año se agregan toneladas de polvo nuevo y se riegan para que no vuele.",
+  "description_en": "The red courts at Roland Garros aren't really clay: they're a few millimeters of crushed brick over limestone. Tons of fresh dust go on every year, and the courts are watered to hold it down.",
+  "hashtags": [
+    "Tenis",
+    "RolandGarros",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.si.com/tennis/2014/05/21/how-roland-garros-prepares-clay-courts-french-open",
+    "https://wearetennis.bnpparibas/en/news-tennis/portrait-interview/2618-clay-model-the-courts-of-roland-garros",
+    "https://ceramics.org/ceramic-tech-today/clay-courts-tennis/"
+  ],
+  "verificado": "2026-12-26: ladrillo molido, capa de 1 a 3 mm y piedra caliza debajo (las tres); 40 toneladas para 20 canchas (Sports Illustrated y We Are Tennis); riego después de cada partido (Sports Illustrated).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que las canchas de arcilla de Roland Garros no son de arcilla?",
+      "narration_en": "Did you know the clay courts at Roland Garros aren't made of clay?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Lo rojo es ladrillo molido, y la capa mide apenas unos tres milímetros.",
+      "narration_en": "The red part is crushed brick, and the layer is only about three millimeters thick.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3",
+        "unidad": "mm"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "arcilla",
+        "sede": "roland-garros",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "MILÍMETROS",
+          "etiqueta_en": "MILLIMETERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Debajo hay piedra caliza blanca, y más abajo, capas de piedra que dejan pasar el agua.",
+      "narration_en": "Underneath is white limestone, and below that, layers of stone that let water drain.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Para sus veinte canchas usan unas cuarenta toneladas de ladrillo.",
+      "narration_en": "Its twenty courts take about forty tons of brick.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "40"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "arcilla",
+        "sede": "roland-garros",
+        "cifra": {
+          "valor": "40",
+          "etiqueta": "TONELADAS",
+          "etiqueta_en": "TONS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Las riegan después de cada partido para que no se vuele. ¿Pasto, dura o ladrillo? Comenta.",
+      "narration_en": "They water them after every match so it won't blow away. Grass, hard or brick? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "arcilla",
+        "sede": "roland-garros",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

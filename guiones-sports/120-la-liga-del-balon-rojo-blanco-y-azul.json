@@ -1,0 +1,92 @@
+{
+  "slug": "la-liga-del-balon-rojo-blanco-y-azul",
+  "deporte": "basquet",
+  "tema": "historia",
+  "title_es": "¿Por qué una liga de básquet usó un balón de tres colores? 🏀",
+  "title_en": "Why did a basketball league use a three-color ball? 🏀",
+  "miniatura": "El balón de tres colores",
+  "description_es": "George Mikan, primer comisionado de la ABA, decía que el balón café casi no se veía de lejos. Lo cambió por uno rojo, blanco y azul, que hoy sobrevive en el concurso de triples de la NBA.",
+  "description_en": "George Mikan, the ABA's first commissioner, said the brown ball was hard to see from far away. He switched to a red, white and blue one that lives on in the NBA's three-point contest.",
+  "hashtags": [
+    "Basquetbol",
+    "NBA",
+    "ABA",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.aol.com/why-not-show-ball-red-094613313.html",
+    "https://www.smithsonianmag.com/arts-culture/aba-short-lived-impact-on-court-eternal-180964775/",
+    "https://en.wikipedia.org/wiki/George_Mikan"
+  ],
+  "verificado": "2026-12-26: Mikan pidió el balón de colores porque el café casi no se veía (Smithsonian, AOL); ABA de 1967 a 1976 (AOL, Wikipedia); sigue en el concurso de triples (AOL, Wikipedia); lentes gruesos (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas una liga profesional con un balón rojo, blanco y azul?",
+      "narration_en": "Can you imagine a pro league with a red, white and blue basketball?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "bandera_USA",
+        "persona": "george-mikan"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Existió: la ABA nació en mil novecientos sesenta y siete para competir con la NBA.",
+      "narration_en": "It was real: the ABA was born in nineteen sixty-seven to compete with the NBA.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1967",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "cifra": {
+          "valor": "1967",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Su jefe era George Mikan, un gigante de lentes gruesos.",
+      "narration_en": "Its boss was George Mikan, a giant in thick glasses.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Decía que el balón café casi no se veía de lejos, y pidió uno de colores.",
+      "narration_en": "He said the brown ball was hard to see from far away, so he ordered a colorful one.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_cafe"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La liga cerró, pero ese balón sigue en el concurso de triples. ¿Lo usarías siempre? Comenta.",
+      "narration_en": "The league is gone, but that ball lives on in the three-point contest. Would you use it always? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

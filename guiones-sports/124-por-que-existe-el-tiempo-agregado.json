@@ -1,0 +1,103 @@
+{
+  "slug": "por-que-existe-el-tiempo-agregado",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el árbitro agrega minutos en el fútbol? ⚽",
+  "title_en": "Why do soccer referees add extra minutes? ⚽",
+  "miniatura": "¿Por qué agregan minutos?",
+  "description_es": "En noviembre de 1891, Stoke perdía 2 a 1 con Aston Villa y tuvo un penal casi al final. Un jugador del Villa pateó el balón fuera del estadio y se acabó el tiempo. Esa temporada cambió la regla.",
+  "description_en": "In November 1891, Stoke trailed Aston Villa 2-1 and won a penalty right at the end. A Villa player kicked the ball out of the ground and time ran out. The law was changed that season.",
+  "hashtags": [
+    "Futbol",
+    "Reglas",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.footballsite.co.uk/DYK/DYK05-Penalties.htm",
+    "https://www.planetfootball.com/quick-reads/nine-football-laws-werent-always-place-crossbars-handball-referees"
+  ],
+  "verificado": "2026-12-26: 21 de noviembre de 1891, Stoke 1-2 Aston Villa, penal a segundos del final, un jugador del Villa sacó el balón del estadio y el árbitro pitó antes de que volviera; esa temporada se permitió agregar tiempo para tirar penales (las dos).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el árbitro agrega minutos? Todo empezó con una trampa genial.",
+      "narration_en": "Why does the referee add minutes? It all started with a brilliant trick.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Inglaterra, mil ochocientos noventa y uno. El Stoke perdía dos a uno contra el Aston Villa.",
+      "narration_en": "England, eighteen ninety-one. Stoke were losing two to one against Aston Villa.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "Stoke",
+        "visitante": "Aston Villa",
+        "goles_local": 1,
+        "goles_visitante": 2,
+        "extra": "1891"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "marcador": [
+          "Stoke",
+          "Aston Villa",
+          1,
+          2
+        ]
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Faltaban segundos y le dieron un penal. Podía empatar.",
+      "narration_en": "With seconds left they were given a penalty. They could tie it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "porteria": true,
+        "objeto": "balon_cafe"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Un jugador del Villa pateó el balón fuera del estadio. Cuando volvió, ya no había tiempo.",
+      "narration_en": "A Villa player kicked the ball out of the ground. By the time it came back, time was up.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "patear",
+        "objeto": "balon_cafe"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Esa temporada cambiaron la regla: el penal se tira aunque acabe el tiempo. ¿Trampa o ingenio? Comenta.",
+      "narration_en": "That season they changed the rule: the penalty is taken even if time runs out. Cheating or clever? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}

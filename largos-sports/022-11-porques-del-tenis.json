@@ -1,0 +1,885 @@
+{
+  "slug": "11-porques-del-tenis",
+  "title_es": "11 porqués del tenis que casi nadie sabe responder 🎾",
+  "title_en": "11 tennis whys almost nobody can answer 🎾",
+  "miniatura": "¿Por qué 15, 30 y 40?",
+  "description_es": "¿Por qué se cuenta quince, treinta y cuarenta? ¿Quién fue Roland Garros? ¿Qué hace un halcón en Wimbledon? Once porqués del tenis, cada uno con dos fuentes o más.",
+  "description_en": "Why is it fifteen, thirty, forty? Who was Roland Garros? What is a hawk doing at Wimbledon? Eleven tennis whys, each checked against two or more sources.",
+  "tags": [
+    "tenis",
+    "datos curiosos del tenis",
+    "por qué 15 30 40",
+    "Wimbledon",
+    "Roland Garros",
+    "Copa Davis",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Tenis",
+    "Wimbledon",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-26: cada dato con 2 fuentes abiertas. El origen de 15-30-40 y de «love» no está probado: se cuenta como teorías. Raqueta espagueti: las fuentes dan rachas distintas para Vilas (46 y 53), por eso no se dice número. Grand Slam: la frase de 1933 fue de dos periodistas, no se afirma quién fue el primero.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué en el tenis se cuenta quince, treinta y cuarenta, y no uno, dos y tres?",
+      "narration_en": "Why does tennis count fifteen, thirty, forty, and not one, two, three?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy respondemos once porqués de un deporte que tiene reglas muy raras, y casi todas con una buena historia.",
+      "narration_en": "Today we answer eleven whys about a sport with very odd rules, nearly all with a good story.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un aviador, un halcón con credencial, una raqueta prohibida y una ponchera de plata.",
+      "narration_en": "There's an aviator, a hawk with an ID card, a banned racket and a silver punch bowl.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El grito que le dio nombre",
+      "capitulo_en": "The shout that named it",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.olympics.com/ioc/news/a-brief-history-of-tennis",
+        "https://en.wikipedia.org/wiki/Tennis"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué se llama tenis? Lo más probable es que venga de un grito en francés.",
+          "narration_en": "Why is it called tennis? Most likely, it comes from a shout in French.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Hace unos nueve siglos, en el norte de Francia, se jugaba a pegarle a una pelota con la palma de la mano.",
+          "narration_en": "Some nine centuries ago, in northern France, people played at hitting a ball with the palm of the hand.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Le decían juego de palma. Hasta un rey, Luis décimo, era fanático.",
+          "narration_en": "They called it the game of the palm. Even a king, Louis the Tenth, was a big fan.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Antes de sacar, el jugador le avisaba al otro: «¡Tenez!», que quiere decir algo así como «¡ahí te va!».",
+          "narration_en": "Before serving, the player warned the other: \"Tenez!\", which means something like \"here it comes!\"",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los ingleses oyeron tenez, lo dijeron a su manera y quedó tennis.",
+          "narration_en": "The English heard tenez, said it their own way, and it became tennis.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Las reglas modernas se escribieron en Inglaterra, en la década de mil ochocientos setenta. El grito ya no se usa; el nombre, sí.",
+          "narration_en": "The modern rules were written in England, in the eighteen seventies. The shout is gone; the name stayed.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1870"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Quince, treinta, cuarenta",
+      "capitulo_en": "Fifteen, thirty, forty",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://time.com/5040182/tennis-scoring-system-history",
+        "https://en.wikipedia.org/wiki/Tennis_scoring_system"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los puntos van de quince, treinta y luego cuarenta? ¿No debería ser cuarenta y cinco?",
+          "narration_en": "Why do points go fifteen, thirty and then forty? Shouldn't it be forty-five?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pues sí. En los textos más antiguos, del siglo quince, aparece justo eso: cuarenta y cinco.",
+          "narration_en": "Well, yes. In the oldest texts, from the fifteenth century, that's exactly what appears: forty-five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "45"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un poema inglés sobre una batalla de mil cuatrocientos quince ya cuenta así: quince, treinta, cuarenta y cinco.",
+          "narration_en": "An English poem about a battle in fourteen fifteen already counts that way: fifteen, thirty, forty-five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1415"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Con el tiempo se acortó a cuarenta, quizá porque es más rápido de gritar.",
+          "narration_en": "Over time it was shortened to forty, maybe because it's quicker to call out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La teoría más famosa dice que se contaba con un reloj: un cuarto de vuelta por cada punto.",
+          "narration_en": "The most famous theory says people kept score on a clock face: a quarter turn for each point.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El problema es que los relojes de esa época casi nunca tenían manecilla de los minutos.",
+          "narration_en": "The trouble is that clocks back then almost never had a minute hand.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así que la respuesta honesta es esta: nadie lo sabe con certeza. Llevamos seis siglos contando así sin saber por qué.",
+          "narration_en": "So the honest answer is this: nobody knows for sure. We've been counting this way for six centuries without knowing why.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El amor vale cero",
+      "capitulo_en": "Love means zero",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.mentalfloss.com/sports/where-did-tennis-get-its-scoring-system",
+        "https://time.com/5040182/tennis-scoring-system-history"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en inglés el cero del tenis se dice «love», o sea, amor?",
+          "narration_en": "Why is zero in tennis called \"love\"?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Un marcador de quince a cero se canta «fifteen love». Y nadie se está enamorando.",
+          "narration_en": "A score of fifteen to zero is called \"fifteen love.\" And nobody is falling in love.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "0"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La teoría más conocida habla de un huevo. En francés se dice «l'oeuf», y un huevo se parece a un cero.",
+          "narration_en": "The best-known theory is about an egg. In French it's \"l'oeuf,\" and an egg looks like a zero.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Otra dice que viene de una palabra holandesa, «lof», que significa honor.",
+          "narration_en": "Another says it comes from a Dutch word, \"lof,\" which means honor.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y otra, que viene de jugar por amor: sin apostar nada, solo por gusto.",
+          "narration_en": "And another, that it comes from playing for love: with nothing at stake, just for fun.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los expertos no se ponen de acuerdo. Pero ir perdiendo y que te griten amor tiene su gracia.",
+          "narration_en": "The experts can't agree. But being behind and having someone shout love at you is kind of sweet.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El aviador del torneo",
+      "capitulo_en": "The tournament's aviator",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.kpbs.org/news/international/2026/05/26/why-the-french-open-is-named-after-roland-garros-who-didnt-play-tennis",
+        "https://en.wikipedia.org/wiki/Roland_Garros_(aviator)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién fue Roland Garros? No fue un campeón de tenis: fue un piloto de avión.",
+          "narration_en": "Who was Roland Garros? He wasn't a tennis champion: he was an airplane pilot.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En septiembre de mil novecientos trece fue el primero en cruzar el mar Mediterráneo volando sin escalas.",
+          "narration_en": "In September nineteen thirteen he was the first to fly nonstop across the Mediterranean Sea.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1913",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Salió del sur de Francia y aterrizó en Túnez casi ocho horas después.",
+          "narration_en": "He took off from the south of France and landed in Tunisia almost eight hours later.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "unidad": "h"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le quedaban menos de dos galones de gasolina. Unos siete litros.",
+          "narration_en": "He had less than two gallons of fuel left. That's about seven liters.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ya antes había roto récords de altura. Y para ese cruce despegó antes de las seis de la mañana.",
+          "narration_en": "He had already broken altitude records. And for that crossing he took off before six in the morning.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos veintiocho París estrenó un estadio de tenis, y un antiguo compañero de escuela propuso ponerle su nombre.",
+          "narration_en": "In nineteen twenty-eight Paris opened a tennis stadium, and an old schoolmate suggested naming it after him.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1928",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Garros había muerto diez años antes, como héroe. Hoy su nombre lo repite medio mundo cada primavera.",
+          "narration_en": "Garros had died ten years earlier, a hero. Today half the world says his name every spring.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El Grand Slam de las cartas",
+      "capitulo_en": "The Grand Slam from cards",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Grand_Slam_(tennis)",
+        "https://phrases.org.uk/meanings/165250.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué ganar los cuatro torneos grandes se llama Grand Slam? Por un juego de cartas.",
+          "narration_en": "Why is winning the four big tournaments called a Grand Slam? Because of a card game.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En el bridge, un grand slam es llevarse las trece bazas de la mano. O sea, ganarlo todo.",
+          "narration_en": "In bridge, a grand slam means taking all thirteen tricks in a hand. In other words, winning everything.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "13"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El golf tomó la expresión en mil novecientos treinta, cuando Bobby Jones ganó sus cuatro grandes torneos.",
+          "narration_en": "Golf borrowed the phrase in nineteen thirty, when Bobby Jones won his four big tournaments.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Tres años después, el australiano Jack Crawford iba por el cuarto título del tenis, y los periodistas la usaron con él.",
+          "narration_en": "Three years later, the Australian Jack Crawford was chasing tennis's fourth title, and reporters used it for him.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1933",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El primero en completarlo fue el estadounidense Don Budge, en mil novecientos treinta y ocho.",
+          "narration_en": "The first to complete it was the American Don Budge, in nineteen thirty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1938",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Entre las mujeres lo han completado tres: Maureen Connolly, Margaret Court y Steffi Graf.",
+          "narration_en": "Among the women, three have completed it: Maureen Connolly, Margaret Court and Steffi Graf.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y Rod Laver, de Australia, lo logró dos veces: en mil novecientos sesenta y dos y en mil novecientos sesenta y nueve.",
+          "narration_en": "And Rod Laver, of Australia, did it twice: in nineteen sixty-two and nineteen sixty-nine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La ponchera de la Copa Davis",
+      "capitulo_en": "The Davis Cup punch bowl",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.tenniscanada.com/news/davis-cup-trophy-fun-facts/",
+        "https://www.tennis.com/news/articles/meet-the-man-for-whom-the-davis-cup-is-named"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el trofeo de la Copa Davis parece una ensaladera? Porque es un tazón para servir ponche.",
+          "narration_en": "Why does the Davis Cup trophy look like a salad bowl? Because it's a bowl for serving punch.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo donó en mil novecientos Dwight Davis, un jugador de veintiún años que venía de estudiar en Harvard.",
+          "narration_en": "It was donated in nineteen hundred by Dwight Davis, a twenty-one-year-old player from Harvard.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Quería un duelo entre países. El primero fue en Boston: Estados Unidos contra las Islas Británicas.",
+          "narration_en": "He wanted a duel between countries. The first was in Boston: the United States against the British Isles.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Davis puso el trofeo, fue el capitán, jugó… y ganó tres a cero.",
+          "narration_en": "Davis supplied the trophy, captained the team, played… and won three-nil.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "USA",
+            "visitante": "GBR",
+            "goles_local": 3,
+            "goles_visitante": 0,
+            "extra": "1900"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El tazón original es de plata y mide unos treinta y tres centímetros de alto. Nada que ver con lo de hoy.",
+          "narration_en": "The original bowl is silver and stands about thirty-three centimeters tall. Nothing like today's.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuando ya no cupieron los nombres de los campeones, le agregaron una charola y luego bases de madera.",
+          "narration_en": "When the champions' names no longer fit, they added a tray and then wooden bases.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Aquel tazón hoy es una torre de más de un metro de alto que pesa unos ciento cinco kilos.",
+          "narration_en": "That bowl is now a tower more than a meter tall that weighs about a hundred and five kilos.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "105",
+            "unidad": "kg"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El halcón de Wimbledon",
+      "capitulo_en": "Wimbledon's hawk",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Rufus_the_Hawk",
+        "https://www.npr.org/2014/07/05/328203629/pigeons-fly-in-fear-as-rufus-the-hawk-guards-wimbledons-grass"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué hace un halcón volando en Wimbledon? Trabajar: espanta palomas.",
+          "narration_en": "What is a hawk doing flying around Wimbledon? Working: it scares off pigeons.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "A las palomas les encantan las semillas del pasto de las canchas. Para ellas es un banquete.",
+          "narration_en": "Pigeons love the grass seed on the courts. To them it's a feast.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Por eso, en dos mil ocho, llegó Rufus, un halcón de Harris que tenía apenas dieciocho semanas.",
+          "narration_en": "So, in two thousand eight, along came Rufus, a Harris's hawk who was just eighteen weeks old.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2008",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "No está ahí para comérselas. Con que lo vean volar basta para que se vayan, y luego le dan su premio.",
+          "narration_en": "He isn't there to eat them. Seeing him fly is enough to make them leave, and then he gets his treat.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hasta tuvo su propia credencial, con foto y puesto: espantador de aves.",
+          "narration_en": "He even had his own ID card, with a photo and a job title: bird scarer.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y no trabaja solo durante el torneo: patrulla las canchas todo el año.",
+          "narration_en": "And he doesn't work only during the tournament: he patrols the courts all year round.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En dos mil doce alguien se lo robó de un coche. Tres días después apareció sano y salvo.",
+          "narration_en": "In twenty twelve someone stole him from a car. Three days later he turned up safe and sound.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2012",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El techo contra la lluvia",
+      "capitulo_en": "The roof against the rain",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://uk.sports.yahoo.com/news/day-2009-centre-court-roof-050000802.html",
+        "https://www.wtatennis.com/news/1709283/safina-mauresmo-thrill-in-first-encounter-under-centre-court-roof",
+        "https://en.wikipedia.org/wiki/Centre_Court"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué la cancha central de Wimbledon tiene un techo que se abre y se cierra? Por la lluvia de Londres.",
+          "narration_en": "Why does Wimbledon's Centre Court have a roof that opens and closes? Because of London's rain.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Durante más de un siglo, si llovía, se tapaba el pasto y todos a esperar.",
+          "narration_en": "For more than a century, if it rained, they covered the grass and everyone waited.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El techo se estrenó en dos mil nueve, en un partido entre Dinara Safina y Amélie Mauresmo.",
+          "narration_en": "The roof made its debut in two thousand nine, in a match between Dinara Safina and Amélie Mauresmo.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2009",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Empezó a llover en el segundo set, y el techo tardó unos siete minutos en cerrarse.",
+          "narration_en": "It started raining in the second set, and the roof took about seven minutes to close.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7",
+            "unidad": "min"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero no se juega de inmediato: el aire acondicionado puede tardar hasta cuarenta y cinco minutos en dejar todo listo.",
+          "narration_en": "But play doesn't start right away: the air conditioning can take up to forty-five minutes to get everything ready.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Esa tarde la gente vio algo rarísimo: tenis sobre pasto, bajo techo. Ganó Safina en tres sets.",
+          "narration_en": "That afternoon people saw something very rare: tennis on grass, indoors. Safina won in three sets.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La raqueta espagueti",
+      "capitulo_en": "The spaghetti racket",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Spaghetti_racquet",
+        "https://www.tennismajors.com/atp/october-2-1977-day-nastase-his-spaghetti-racket-frustrated-vilas-294714.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué hay una regla que dice cómo deben ir las cuerdas de una raqueta? Por la raqueta espagueti.",
+          "narration_en": "Why is there a rule about how a racket must be strung? Because of the spaghetti racket.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La inventó un alemán, Werner Fischer. Tenía doble encordado, con tubitos de plástico que parecían pasta.",
+          "narration_en": "A German, Werner Fischer, invented it. It was double-strung, with little plastic tubes that looked like pasta.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Las cuerdas se movían libres y le daban a la pelota un efecto que nadie sabía devolver.",
+          "narration_en": "The strings moved freely and gave the ball a spin nobody knew how to return.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Fischer no era ingeniero ni tenista famoso. Se dedicaba a las plantas: era horticultor.",
+          "narration_en": "Fischer wasn't an engineer or a famous player. He worked with plants: he was a horticulturist.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En octubre de mil novecientos setenta y siete, Ilie Nastase la usó en una final contra el argentino Guillermo Vilas.",
+          "narration_en": "In October nineteen seventy-seven, Ilie Nastase used it in a final against the Argentine Guillermo Vilas.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1977",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Vilas llevaba una racha larguísima sin perder. Tras dos sets, se hartó y se fue de la cancha.",
+          "narration_en": "Vilas was on a very long winning streak. After two sets, he had had enough and walked off the court.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "La prohibieron esos mismos días, y en mil novecientos setenta y ocho se definió por primera vez cómo debe ser una raqueta.",
+          "narration_en": "It was banned within days, and in nineteen seventy-eight the rules defined for the first time what a racket must be.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1978",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El tenis que se fue de los Juegos",
+      "capitulo_en": "The sport that left the Games",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.olympics.com/ioc/news/a-brief-history-of-tennis",
+        "https://en.wikipedia.org/wiki/Tennis_at_the_Summer_Olympics"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el tenis desapareció de los Juegos Olímpicos durante sesenta y cuatro años? Por un pleito.",
+          "narration_en": "Why did tennis vanish from the Olympic Games for sixty-four years? Because of a dispute.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Estuvo desde los primeros Juegos modernos, los de Atenas, en mil ochocientos noventa y seis.",
+          "narration_en": "It was there from the first modern Games, in Athens, in eighteen ninety-six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1896",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Después de París, en mil novecientos veinticuatro, los dirigentes del tenis y los olímpicos no se entendieron.",
+          "narration_en": "After Paris, in nineteen twenty-four, tennis officials and Olympic officials couldn't see eye to eye.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1924",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La pelea era por definir quién era amateur y quién no. Nadie cedió, y el tenis se quedó fuera.",
+          "narration_en": "The fight was over who counted as an amateur. Neither side gave in, and tennis was left out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Se asomó en México, en mil novecientos sesenta y ocho, pero solo como deporte de exhibición.",
+          "narration_en": "It popped up in Mexico, in nineteen sixty-eight, but only as a demonstration sport.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Se asomó otra vez en Los Ángeles, en mil novecientos ochenta y cuatro, solo para jugadores jóvenes.",
+          "narration_en": "It appeared again in Los Angeles, in nineteen eighty-four, only for young players.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1984",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Volvió de verdad en Seúl, en mil novecientos ochenta y ocho, ya con los profesionales. Y no se ha vuelto a ir.",
+          "narration_en": "It truly came back in Seoul, in nineteen eighty-eight, now with the professionals. And it hasn't left since.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1988",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El ojo que todo lo ve",
+      "capitulo_en": "The all-seeing eye",
+      "deporte": "tenis",
+      "fuentes": [
+        "https://www.tennismajors.com/atp/march-6-2006-the-birth-of-of-hawk-eye-and-the-challenge-system-325509.html",
+        "https://www.si.com/tennis/2015/11/11/history-of-hawk-eye-tennis-umpiring"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los tenistas empezaron a pedir la repetición en la pantalla? Por un partido lleno de errores.",
+          "narration_en": "Why did tennis players start asking for the replay on the screen? Because of a match full of mistakes.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en el US Open de dos mil cuatro. Serena Williams perdió en cuartos de final contra Jennifer Capriati.",
+          "narration_en": "It was at the two thousand four US Open. Serena Williams lost in the quarterfinals to Jennifer Capriati.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2004",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En el último set le marcaron mal varias pelotas, y por la televisión todo el mundo lo vio.",
+          "narration_en": "In the last set several balls were called wrong, and everyone saw it on television.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El torneo la llamó para disculparse. Ya existía una solución, creada para el críquet: el ojo de halcón.",
+          "narration_en": "The tournament called her to apologize. A solution already existed, made for cricket: Hawk-Eye.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Son diez cámaras rápidas alrededor de la cancha que calculan dónde botó la pelota.",
+          "narration_en": "It uses ten high-speed cameras around the court to work out where the ball bounced.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Al principio cada jugador podía equivocarse dos veces por set. Después, ya no podía pedir más.",
+          "narration_en": "At first each player could be wrong twice per set. After that, no more reviews.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Se estrenó en el torneo de Miami, en dos mil seis. La primera jugadora que pidió revisión… estaba equivocada.",
+          "narration_en": "It debuted at the Miami tournament, in two thousand six. The first player to ask for a review… was wrong.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2006",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un grito, un huevo, un aviador, un halcón. El tenis está lleno de cosas raras que ya vemos como normales.",
+      "narration_en": "A shout, an egg, an aviator, a hawk. Tennis is full of odd things we've come to see as normal.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál no te sabías? ¿Y qué otra regla del tenis te gustaría que explicáramos? Cuéntanos en los comentarios.",
+      "narration_en": "Which one was new to you? And what other tennis rule would you like us to explain? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

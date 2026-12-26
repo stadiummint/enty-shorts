@@ -1,0 +1,880 @@
+{
+  "slug": "11-camisetas-de-futbol-y-por-que-son-de-ese-color",
+  "title_es": "¿Por qué juegan de ese color? 11 camisetas de fútbol y su historia ⚽",
+  "title_en": "Why that color? 11 soccer shirts and the stories behind them ⚽",
+  "miniatura": "¿Por qué ese color?",
+  "description_es": "Italia juega de azul por una familia real, la Juventus dejó el rosa por un pedido a Inglaterra y el Athletic cambió de colores por unas compras de último minuto. Once camisetas de fútbol y de dónde salió su color.",
+  "description_en": "Italy wear blue because of a royal family, Juventus gave up pink after an order from England, and Athletic Bilbao changed colors after some last-minute shopping. Eleven soccer shirts and where their colors came from.",
+  "tags": [
+    "camisetas de fútbol",
+    "historia del fútbol",
+    "por qué Italia juega de azul",
+    "Juventus",
+    "River Plate",
+    "Athletic Club",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Camisetas",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-26: cada historia con 2 fuentes abiertas. River: hay varias versiones de la banda y así se cuenta. Juventus: la fecha usual es 1903, pero una nota de 1901 ya la describe de blanco y negro, por eso se dice «se suele decir». Croacia: la leyenda del ajedrez se cuenta como leyenda. Arsenal: el origen del regalo del Forest tiene dos versiones; solo se dice que los uniformes venían de ahí. Independiente quedó fuera porque las fuentes no coinciden.",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que la Juventus jugaba de rosa antes de vestir de blanco y negro?",
+      "narration_en": "Did you know Juventus played in pink before they wore black and white?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy abrimos once camisetas de fútbol para responder lo mismo en todas: ¿por qué son de ese color?",
+      "narration_en": "Today we open up eleven soccer shirts to answer the same thing in each: why that color?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay una familia real, una compra de último minuto, un tablero de ajedrez y un entrenador que quería gigantes.",
+      "narration_en": "There's a royal family, a last-minute purchase, a chessboard and a manager who wanted giants.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El azul de Italia",
+      "capitulo_en": "Italy's blue",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://figc.it/en/national-teams/news/happy-birthday-azzurri-shirt-112-years-old-today-with-the-new-adidas-kit-set-to-be-unveiled-in-the-following-days",
+        "https://www.fourfourtwo.com/features/why-do-italy-play-in-blue"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Italia juega de azul si su bandera es verde, blanca y roja? Por una familia de reyes.",
+          "narration_en": "Why do Italy play in blue if their flag is green, white and red? Because of a family of kings.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Su primer partido fue en mil novecientos diez, contra Francia, y ahí jugó de blanco: todavía no había elegido color.",
+          "narration_en": "Their first match was in nineteen ten, against France, and they played in white: they hadn't picked a color yet.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1910",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Aun así no le fue nada mal: ganó seis goles a dos.",
+          "narration_en": "Even so, it went rather well: they won six goals to two.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ITA",
+            "visitante": "FRA",
+            "goles_local": 6,
+            "goles_visitante": 2,
+            "extra": "1910"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El azul se estrenó en enero de mil novecientos once, en Milán, en un partido contra Hungría.",
+          "narration_en": "The blue made its debut in January nineteen eleven, in Milan, in a match against Hungary.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1911",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Se jugó en la Arena Cívica, ante unas cinco mil personas que vieron por primera vez a Italia de azul.",
+          "narration_en": "It was played at the Arena Civica, before some five thousand people who saw Italy in blue for the first time.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Era el color de la casa de Saboya, la familia que reinaba en Italia en esos años.",
+          "narration_en": "It was the color of the House of Savoy, the family that ruled Italy in those years.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "La monarquía se acabó en mil novecientos cuarenta y seis. El azul se quedó, y por eso les dicen azzurri.",
+          "narration_en": "The monarchy ended in nineteen forty-six. The blue stayed, and that's why they're called the Azzurri.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1946",
+            "contar": false
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La Juventus de rosa",
+      "capitulo_en": "Juventus in pink",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://leftlion.co.uk/features/2021/09/tom-gordon-savage-notts-county-juventus/",
+        "https://juventus.com/en/news/articles/black-and-white-brothers-unite-in-the-name-of-tom-savage"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De qué color jugaba la Juventus antes de sus famosas rayas? De rosa.",
+          "narration_en": "What color did Juventus wear before their famous stripes? Pink.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La tela la cosió la mamá de dos de los fundadores, los hermanos Canfari. Con los partidos y las lavadas, las camisetas se acabaron.",
+          "narration_en": "The mother of two of the founders, the Canfari brothers, sewed the fabric. After enough matches, the shirts wore out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En el equipo jugaba un inglés de Nottingham, Tom Savage, que vendía encajes en Turín. Él escribió a su ciudad para pedir otras.",
+          "narration_en": "The team had an Englishman from Nottingham, Tom Savage, who worked in the lace trade in Turin. He wrote home for new ones.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Llegó una caja con camisetas de rayas blancas y negras, los colores del Notts County, un club de Nottingham.",
+          "narration_en": "A box arrived with black and white striped shirts, the colors of Notts County, a Nottingham club.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los jugadores esperaban rojo y no les gustó. Se suele decir que fue en mil novecientos tres, y ya nunca cambiaron.",
+          "narration_en": "The players expected red and weren't happy. It's usually dated to nineteen oh three, and they never changed again.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1903",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuando la Juventus estrenó estadio, en dos mil once, invitó a jugar justamente al Notts County.",
+          "narration_en": "When Juventus opened their new stadium, in twenty eleven, the guests they invited were, of course, Notts County.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2011",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El fuego del Milan",
+      "capitulo_en": "Milan's fire",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.acmilan.com/en/club/history",
+        "https://ca.sports.yahoo.com/news/football-biggest-clubs-got-colours-161000898.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el Milan viste de rojo y negro? Lo explicó su fundador, y sonaba a amenaza.",
+          "narration_en": "Why do AC Milan wear red and black? Their founder explained it, and it sounded like a threat.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El club nació en diciembre de mil ochocientos noventa y nueve, y lo fundó un inglés: Herbert Kilpin.",
+          "narration_en": "The club was born in December eighteen ninety-nine, and an Englishman founded it: Herbert Kilpin.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1899",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "A Kilpin se le atribuye esta frase: «Seremos un equipo de diablos».",
+          "narration_en": "Kilpin is credited with this line: \"We will be a team of devils.\"",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El rojo sería como el fuego, y el negro, para darles miedo a los rivales.",
+          "narration_en": "Red would be like fire, and black would strike fear into opponents.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "También hay una razón menos dramática: ya había usado esos colores en su equipo anterior, en Nottingham.",
+          "narration_en": "There's a less dramatic reason too: he had already worn those colors at his old team, in Nottingham.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Otra vez Nottingham. Y espera, porque esa ciudad inglesa va a salir una vez más en esta lista.",
+          "narration_en": "Nottingham again. And hold on, because that English city shows up once more on this list.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La noche del Inter",
+      "capitulo_en": "Inter's night",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.inter.it/en/news/2017-07-1-black-and-blue-two-colours-one-club",
+        "https://espndeportes.espn.com/futbol/italia/nota/_/id/6868409/el-personaje-giorgio-muggiani-el-desertor-del-milan-que-fundo-al-inter"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y por qué el Inter, su gran vecino, es azul y negro? Porque nació peleado con el Milan.",
+          "narration_en": "And why are Inter, their great neighbors, blue and black? Because they were born from a split with Milan.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La noche del nueve de marzo de mil novecientos ocho, unos cuarenta socios del Milan se juntaron en un restaurante.",
+          "narration_en": "On the night of March ninth, nineteen oh eight, some forty Milan members met in a restaurant.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Querían un club que aceptara jugadores extranjeros. Por eso le pusieron Internacional.",
+          "narration_en": "They wanted a club that would welcome foreign players. That's why they called it Internazionale.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "«Porque somos hermanos del mundo», dijeron esa noche.",
+          "narration_en": "\"Because we are brothers of the world,\" they said that night.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Años después, en mil novecientos veintiocho, lo obligaron a llamarse Ambrosiana. Recuperó su nombre en mil novecientos cuarenta y cinco.",
+          "narration_en": "Years later, in nineteen twenty-eight, it was forced to become Ambrosiana. It got its name back in nineteen forty-five.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1928",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los colores los escogió uno de ellos, Giorgio Muggiani: el azul, como lo opuesto al rojo del Milan.",
+          "narration_en": "One of them, Giorgio Muggiani, chose the colors: blue, as the opposite of Milan's red.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y el club lo cuenta todavía más bonito: son los colores del cielo y de la noche.",
+          "narration_en": "And the club tells it even more beautifully: they are the colors of the sky and the night.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las mangas del Arsenal",
+      "capitulo_en": "Arsenal's sleeves",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://dailycannon.com/2016/12/why-do-arsenal-play-in-red-with-white-sleeves/",
+        "https://museumofjerseys.com/2023/03/04/origin-stories-arsenals-white-sleeves/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el Arsenal tiene la camiseta roja y las mangas blancas? Son dos historias distintas.",
+          "narration_en": "Why do Arsenal have a red shirt with white sleeves? Those are two different stories.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La roja es de mil ochocientos ochenta y seis, cuando el club acababa de nacer y casi no tenía dinero.",
+          "narration_en": "The red dates from eighteen eighty-six, when the club had just been born and had almost no money.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1886",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Tan nuevo era que ni siquiera se llamaba Arsenal: su primer nombre fue Dial Square, y comprar uniformes costaba.",
+          "narration_en": "It was so new it wasn't even called Arsenal: its first name was Dial Square, and kits cost money.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Llegaron tres jugadores del Nottingham Forest, y el equipo empezó a jugar con uniformes de ese club, de rojo oscuro.",
+          "narration_en": "Three Nottingham Forest players joined, and the team started playing in that club's dark red kit.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Las mangas llegaron en mil novecientos treinta y tres, por idea de su entrenador, Herbert Chapman.",
+          "narration_en": "The sleeves came in nineteen thirty-three, an idea of their manager, Herbert Chapman.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1933",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pidió por teléfono chalecos rojos para usarlos sobre una camisa blanca. ¿A dónde? A Nottingham.",
+          "narration_en": "He phoned in an order for red sleeveless jerseys to wear over a white shirt. Where from? Nottingham.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Los estrenaron contra el Liverpool y perdieron uno a cero. Las mangas blancas se quedaron de todos modos.",
+          "narration_en": "They wore them first against Liverpool and lost one-nil. The white sleeves stayed anyway.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "Arsenal",
+            "visitante": "Liverpool",
+            "goles_local": 0,
+            "goles_visitante": 1,
+            "extra": "1933"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La banda de River",
+      "capitulo_en": "River's sash",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://museumofjerseys.com/2018/11/10/origin-stories-river-plate/",
+        "https://www.elgrafico.com.ar/articulo/%C2%A1habla-memoria!/33281/detras-de-estos-colores-hay-una-historia%E2%80%A6",
+        "https://www.elgrafico.com.ar/articulo/las-cronicas-de-el-grafico/48251/aqui-estan-estos-son-los-colores-del-campeon"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde salió la banda roja de River Plate? Hay más de una versión, y ninguna está probada.",
+          "narration_en": "Where did River Plate's red sash come from? There's more than one version, and none is proven.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo seguro es que River empezó en mil novecientos uno con camisas blancas, porque eran las más fáciles de conseguir.",
+          "narration_en": "What's certain is that River started in nineteen oh one in white shirts, because they were the easiest to find.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1901",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Una versión dice que se toparon con otro equipo que también vestía de blanco, y se prendieron cintas rojas para distinguirse.",
+          "narration_en": "One version says they met another team also in white, and pinned on red ribbons to stand out.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La otra es de carnaval: unos socios arrancaron tiras rojas de una carroza en La Boca y se las cruzaron en el pecho.",
+          "narration_en": "The other is a carnival tale: some members tore red strips off a float in La Boca and pinned them to their chests.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Luego la banda desapareció: durante más de veinte años River usó rayas verticales.",
+          "narration_en": "Then the sash disappeared: for more than twenty years River wore vertical stripes.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1909",
+              "1932"
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Volvió en mil novecientos treinta y dos, y desde entonces casi nadie se imagina a River sin ella.",
+          "narration_en": "It came back in nineteen thirty-two, and since then hardly anyone can picture River without it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1932",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los gigantes de Liverpool",
+      "capitulo_en": "Liverpool's giants",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.liverpoolfc.com/news/60-years-liverpool-wear-all-red-strip-first-time",
+        "https://bootroom.liverpoolfc.com/history/timeline/1944-1969/reds-sport-all-red-kit-for-first-time"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el Liverpool viste de rojo de pies a cabeza? Para que sus jugadores se vieran más grandes.",
+          "narration_en": "Why do Liverpool wear red from head to toe? So their players would look bigger.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Al principio jugaba de azul y blanco. Después pasó a camiseta roja con pantalón blanco.",
+          "narration_en": "At first they played in blue and white. Later they moved to red shirts with white shorts.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos sesenta y cuatro, su entrenador, Bill Shankly, tuvo una idea y llamó a su defensa Ron Yeats.",
+          "narration_en": "In nineteen sixty-four, their manager, Bill Shankly, had an idea and called over his defender Ron Yeats.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1964",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le dio un pantalón rojo para que se lo probara. Le gustó tanto que decidió: desde ahora, todo de rojo.",
+          "narration_en": "He handed him red shorts to try on. He liked it so much that he decided: from now on, all in red.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Lo estrenaron contra el Anderlecht, de Bélgica, y ganaron tres a cero. Yeats metió uno de los goles.",
+          "narration_en": "They wore it first against Anderlecht, of Belgium, and won three-nil. Yeats scored one of the goals.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "Liverpool",
+            "visitante": "Anderlecht",
+            "goles_local": 3,
+            "goles_visitante": 0,
+            "extra": "1964"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Faltaban las medias. Se volvieron rojas unas semanas después, para el partido de vuelta en Bélgica.",
+          "narration_en": "The socks were still missing. They turned red a few weeks later, for the return match in Belgium.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Shankly lo resumió así: «Los jugadores parecían gigantes. Y jugamos como gigantes».",
+          "narration_en": "Shankly summed it up like this: \"The players looked like giants. And we played like giants.\"",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La compra del Athletic",
+      "capitulo_en": "Athletic's shopping trip",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.athletic-club.eus/en/news/2021/01/09/how-athletic-turned-red-and-white/",
+        "https://www.atleticodemadrid.com/noticias/cumplimos-110-anos-vestidos-de-rojiblanco"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el Athletic de Bilbao y el Atlético de Madrid visten igual? Por una compra de último minuto.",
+          "narration_en": "Why do Athletic Bilbao and Atlético Madrid dress alike? Because of some last-minute shopping.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Los dos jugaban de azul y blanco. En la Navidad de mil novecientos nueve, Juan Elorduy viajó a Inglaterra por camisetas nuevas.",
+          "narration_en": "Both played in blue and white. At Christmas nineteen oh nine, Juan Elorduy traveled to England for new shirts.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1909",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Las buscó azules y blancas, como las del Blackburn, y no las encontró. Y ya tenía que tomar el barco.",
+          "narration_en": "He looked for blue and white ones, like Blackburn's, and couldn't find them. And he had a boat to catch.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En el puerto de Southampton vio las del equipo local, de rayas rojas y blancas: los colores de la bandera de Bilbao.",
+          "narration_en": "In the port of Southampton he saw the local team's, in red and white stripes: the colors of Bilbao's flag.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Compró cincuenta. Bilbao se quedó con veinticinco, y las otras veinticinco acabaron en Madrid.",
+          "narration_en": "He bought fifty. Bilbao kept twenty-five, and the other twenty-five ended up in Madrid.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "50"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Bilbao las estrenó en mil novecientos diez y Madrid un año después. Más de un siglo más tarde, siguen siendo rojiblancos.",
+          "narration_en": "Bilbao first wore them in nineteen ten and Madrid a year later. More than a century on, both are still red and white.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              "1910",
+              "1911"
+            ]
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El ajedrez de Croacia",
+      "capitulo_en": "Croatia's chessboard",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://museumofjerseys.com/2017/09/21/cold-war-classic-no-2-croatia-v-usa-1990/",
+        "https://en.wikipedia.org/wiki/Croatian_checkerboard"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Croacia juega con un tablero de ajedrez en la camiseta? Es su escudo, y tiene siglos.",
+          "narration_en": "Why do Croatia play with a chessboard on their shirt? It's their coat of arms, and it's centuries old.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El tablero rojo y blanco ya aparecía en escudos del siglo quince.",
+          "narration_en": "The red and white checkerboard already appeared on coats of arms in the fifteenth century.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "15"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Una leyenda cuenta que un rey croata cayó preso en Venecia y se jugó la libertad en el ajedrez.",
+          "narration_en": "A legend tells of a Croatian king held prisoner in Venice who played chess for his freedom.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ganó las tres partidas y quedó libre. Es una historia preciosa, pero los historiadores no la dan por cierta.",
+          "narration_en": "He won all three games and walked free. It's a lovely story, but historians don't take it as fact.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En octubre de mil novecientos noventa, Croacia jugó en Zagreb contra Estados Unidos con el tablero en el pecho.",
+          "narration_en": "In October nineteen ninety, Croatia played the United States in Zagreb with the checkerboard on their chests.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1990",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Esa camiseta la diseñó el artista Miroslav Šutej, el mismo que dibujó el escudo y los billetes del país.",
+          "narration_en": "That shirt was designed by the artist Miroslav Šutej, who also drew the country's coat of arms and banknotes.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La flor de Australia",
+      "capitulo_en": "Australia's flower",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://pmc.gov.au/government/australian-national-symbols/australian-national-colours",
+        "https://en.wikipedia.org/wiki/National_colours_of_Australia"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Australia juega de amarillo y verde si su bandera es azul, blanca y roja? Por una flor.",
+          "narration_en": "Why do Australia play in yellow and green if their flag is blue, white and red? Because of a flower.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Es la acacia dorada, la flor nacional: un árbol de hojas verdes que se llena de bolitas amarillas.",
+          "narration_en": "It's the golden wattle, the national flower: a green-leaved tree that fills up with little yellow puffs.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los deportistas la adoptaron antes que el gobierno. El equipo de críquet ya llevaba esos colores en mil ochocientos noventa y nueve.",
+          "narration_en": "Athletes adopted it before the government did. The cricket team already wore those colors in eighteen ninety-nine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1899",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La selección de fútbol se los puso por primera vez en mil novecientos veinticuatro.",
+          "narration_en": "The national soccer team put them on for the first time in nineteen twenty-four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1924",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y no fueron oficiales hasta el diecinueve de abril de mil novecientos ochenta y cuatro. ¡Sesenta años después!",
+          "narration_en": "And they weren't official until April nineteenth, nineteen eighty-four. Sixty years later!",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1984",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Allá no dicen amarillo: dicen verde y oro. El oro es también por sus playas y sus campos de trigo.",
+          "narration_en": "Down there they don't say yellow: they say green and gold. The gold is also for their beaches and grain fields.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La franja de Perú",
+      "capitulo_en": "Peru's sash",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://elcomercio.pe/somos/historia-camiseta-peruana-futbol-noticia-471064-noticia/",
+        "https://www.bbva.com/es/camiseta-peruana-cumplira-82-anos-mundial-rusia-2018/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Perú lleva una franja roja cruzada en el pecho? Porque su primera camiseta se parecía a otra.",
+          "narration_en": "Why do Peru wear a red sash across the chest? Because their first shirt looked like someone else's.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En su debut, en mil novecientos veintisiete, jugó con rayas verticales rojas y blancas.",
+          "narration_en": "In their debut, in nineteen twenty-seven, they played in vertical red and white stripes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1927",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El problema es que así vestía Paraguay. Perú dejó las rayas y probó varias camisetas blancas con detalles rojos.",
+          "narration_en": "The problem is that Paraguay dressed that way. Peru dropped the stripes and tried several white shirts with red details.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La franja cruzada apareció en los Juegos Olímpicos de Berlín, en mil novecientos treinta y seis.",
+          "narration_en": "The diagonal sash appeared at the Berlin Olympic Games, in nineteen thirty-six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1936",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Antes, los primeros equipos peruanos habían usado hasta una camiseta toda roja.",
+          "narration_en": "Earlier on, the first Peruvian teams had even worn an all-red shirt.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La llevaban contra Austria, en uno de los partidos más recordados de su historia.",
+          "narration_en": "They wore it against Austria, in one of the most remembered matches in their history.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "No se sabe bien a quién se le ocurrió. Pero desde entonces basta ver esa franja para saber quién juega.",
+          "narration_en": "It isn't clear who came up with it. But ever since, one look at that sash tells you who's playing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Una familia real, una flor, una caja que llegó por correo. Los colores que gritamos en la tribuna casi siempre empezaron por casualidad.",
+      "narration_en": "A royal family, a flower, a box in the mail. The colors we cheer for almost always began by chance.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál te sorprendió más? ¿Y de qué color juega tu equipo, y por qué? Cuéntanos en los comentarios.",
+      "narration_en": "Which one surprised you most? And what color does your team wear, and why? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

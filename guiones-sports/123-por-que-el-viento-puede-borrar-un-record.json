@@ -1,0 +1,103 @@
+{
+  "slug": "por-que-el-viento-puede-borrar-un-record",
+  "deporte": "atletismo",
+  "tema": "reglas",
+  "title_es": "¿Por qué el viento puede borrar un récord de 100 metros? 🏃",
+  "title_en": "Why can the wind wipe out a 100-meter record? 🏃",
+  "miniatura": "El viento borró el récord",
+  "description_es": "En abril de 1996, Obadele Thompson, de Barbados, corrió los 100 metros en 9.69 segundos en El Paso, Texas. No valió como récord: el viento a favor pasaba de cinco metros por segundo y el límite es dos.",
+  "description_en": "In April 1996, Obadele Thompson of Barbados ran the 100 meters in 9.69 seconds in El Paso, Texas. It didn't count as a record: the tailwind was over five meters per second, and the limit is two.",
+  "hashtags": [
+    "Atletismo",
+    "100metros",
+    "Records",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Wind_assistance",
+    "https://ar5iv.labs.arxiv.org/html/physics/9705004"
+  ],
+  "verificado": "2026-12-26: 9.69 en El Paso, abril de 1996, viento de más de 5 m/s y límite de 2.0 m/s (las dos); habría sido récord mundial (Wikipedia); en 1996 el récord era más lento.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que el viento puede borrar un récord de cien metros?",
+      "narration_en": "Did you know the wind can wipe out a hundred-meter record?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro",
+        "persona": "obadele-thompson"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos noventa y seis, un velocista de Barbados corrió en nueve segundos con sesenta y nueve.",
+      "narration_en": "In nineteen ninety-six, a sprinter from Barbados ran it in nine point six nine seconds.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9.69",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "persona": "obadele-thompson",
+        "cifra": {
+          "valor": "9.69",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Era más rápido que el récord mundial, pero no contó.",
+      "narration_en": "It was faster than the world record, but it didn't count.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "persona": "obadele-thompson"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El viento lo empujaba a más de cinco metros por segundo. El límite es dos.",
+      "narration_en": "The wind was pushing him at over five meters per second. The limit is two.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2",
+        "unidad": "m/s"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "persona": "obadele-thompson",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "LÍMITE",
+          "etiqueta_en": "LIMIT"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso junto a la pista hay un aparato que mide el viento. ¿Es justo? Comenta.",
+      "narration_en": "That's why there's a wind gauge beside the track. Is it fair? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "persona": "obadele-thompson"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

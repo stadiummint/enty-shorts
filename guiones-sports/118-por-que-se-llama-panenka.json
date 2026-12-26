@@ -1,0 +1,97 @@
+{
+  "slug": "por-que-se-llama-panenka",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué ese penal se llama Panenka? ⚽",
+  "title_en": "Why is that penalty called a Panenka? ⚽",
+  "miniatura": "¿Por qué se llama Panenka?",
+  "description_es": "Antonín Panenka practicaba penales con su portero y apostaban un chocolate o una cerveza. Se le ocurrió picarla al centro, y así ganó la Eurocopa de 1976 para Checoslovaquia ante Alemania Federal.",
+  "description_en": "Antonín Panenka practiced penalties with a goalkeeper for a chocolate bar or a beer. He came up with a soft chip down the middle, and it won Euro 1976 for Czechoslovakia against West Germany.",
+  "hashtags": [
+    "Futbol",
+    "Panenka",
+    "Eurocopa",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.fourfourtwo.com/person/player/if-id-missed-that-penalty-they-might-have-sent-me-down-a-mine-for-50-years-instead-i-became-a-national-hero-antonin-panenka-on-the-origin-of-his-historic-penalty",
+    "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf20f3c7c-b771e0f19059-1000--panenka-relives-his-chip-for-glory",
+    "https://en.wikipedia.org/wiki/Anton%C3%ADn_Panenka"
+  ],
+  "verificado": "2026-12-26: apuestas de chocolate o cerveza con el portero (UEFA, FourFourTwo); final de 1976 en Belgrado contra Alemania Federal, 2-2, y Maier se lanzó a su izquierda (FourFourTwo, Wikipedia); el portero que se lanza ya no puede regresar (UEFA).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué un penal picado al centro se llama Panenka? Por una apuesta.",
+      "narration_en": "Why is a penalty chipped down the middle called a Panenka? Because of a bet.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon",
+        "persona": "antonin-panenka"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antonín Panenka retaba a un portero, y el que perdía pagaba un chocolate o una cerveza.",
+      "narration_en": "Antonín Panenka took penalties against a goalkeeper, and the loser paid with chocolate or beer.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Y notó algo: el portero se lanza antes y ya no puede regresar.",
+      "narration_en": "Then he noticed something: the keeper dives early, and he can't get back.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Lo hizo en la final de la Eurocopa de mil novecientos setenta y seis, y Checoslovaquia ganó.",
+      "narration_en": "He did it in the nineteen seventy-six European final, and Czechoslovakia were champions.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1976",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "cifra": {
+          "valor": "1976",
+          "etiqueta": "FINAL",
+          "etiqueta_en": "FINAL"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde ese día lleva su apellido. ¿Tú te atreverías? Comenta.",
+      "narration_en": "It has carried his name ever since. Would you dare? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

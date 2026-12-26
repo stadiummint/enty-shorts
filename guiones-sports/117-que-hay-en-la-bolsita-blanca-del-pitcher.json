@@ -1,0 +1,87 @@
+{
+  "slug": "que-hay-en-la-bolsita-blanca-del-pitcher",
+  "deporte": "beisbol",
+  "tema": "curiosidades",
+  "title_es": "¿Qué hay en la bolsita blanca del pitcher? ⚾",
+  "title_en": "What's inside the pitcher's little white bag? ⚾",
+  "miniatura": "¿Qué hay en la bolsita?",
+  "description_es": "Detrás del montículo hay una bolsita de tela con polvo de brea, una resina que sale de la savia del abeto. Seca el sudor y mejora el agarre, y es la única sustancia pegajosa que las Grandes Ligas permiten.",
+  "description_en": "Behind the mound sits a small cloth bag of rosin powder, made from fir tree sap. It dries sweat and improves grip, and it's the only sticky substance the major leagues allow.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "Pitcher",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.baseball-reference.com/bullpen/Rosin",
+    "https://fansided.com/2023/04/19/rosin-mlb-allowed-sticky-substance-rules",
+    "https://www.mlb.com/news/faq-sticky-stuff-and-new-rule-enforcement"
+  ],
+  "verificado": "2026-12-26: polvo de resina de savia de abeto y para qué sirve (Baseball-Reference, FanSided); única sustancia permitida y prohibido mezclarla con bloqueador (MLB, FanSided); si la pelota le pega, sigue en juego (Baseball-Reference).",
+  "scenes": [
+    {
+      "narration_es": "¿Qué hay en la bolsita blanca que toca el pitcher?",
+      "narration_en": "What's in that little white bag the pitcher keeps touching?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Polvo de brea: una resina que sale de la savia de un árbol, el abeto.",
+      "narration_en": "Rosin powder: a resin that comes from the sap of a tree, the fir.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Seca el sudor y evita que la pelota se resbale al lanzarla.",
+      "narration_en": "It dries the sweat on his hand and keeps the ball from slipping as he throws it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "lanzar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Es lo único pegajoso que permiten las Grandes Ligas, y está prohibido mezclarlo con bloqueador.",
+      "narration_en": "It's the only sticky stuff the major leagues allow, and mixing it with sunscreen is banned.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y si un batazo le pega, la jugada sigue. ¿Ya la habías visto? Comenta.",
+      "narration_en": "And if a batted ball hits the bag, play goes on. Had you noticed it before? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

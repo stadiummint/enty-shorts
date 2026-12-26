@@ -1,0 +1,111 @@
+{
+  "slug": "por-que-argentina-jugo-de-amarillo",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Argentina jugó de amarillo en un Mundial? ⚽",
+  "title_en": "Why did Argentina play a World Cup game in yellow? ⚽",
+  "miniatura": "Argentina de amarillo",
+  "description_es": "En Suecia 1958, Argentina y Alemania Federal llegaron con camisetas que se confundían. Argentina perdió el sorteo, no llevaba otro uniforme y jugó con la camiseta amarilla del IFK Malmö, un club sueco.",
+  "description_en": "At Sweden 1958, Argentina and West Germany turned up in shirts that looked too alike. Argentina lost the toss, had no second kit and played in the yellow shirts of IFK Malmö, a Swedish club.",
+  "hashtags": [
+    "Futbol",
+    "Argentina",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.elgrafico.com.ar/articulo/1104/56451/el-dia-que-argentina-se-vistio-de-amarillo",
+    "https://en.wikipedia.org/wiki/1958_FIFA_World_Cup_Group_1",
+    "https://www.footballkitarchive.com/argentina-1958-away-kit/86181"
+  ],
+  "verificado": "2026-12-26: debut de 1958 contra Alemania Federal, sorteo perdido y sin uniforme suplente, 3-1 (El Gráfico); camiseta amarilla del IFK Malmö (las tres); gol de Corbatta al minuto 3 (Wikipedia; El Gráfico dice que puso arriba a Argentina).",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que Argentina jugó un partido de Mundial vestida de amarillo?",
+      "narration_en": "Did you know Argentina once played a World Cup game dressed in yellow?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_cafe",
+        "equipo": "ARG-1958-amarilla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en Suecia, en mil novecientos cincuenta y ocho, contra Alemania, que vestía de blanco.",
+      "narration_en": "It was in Sweden, in nineteen fifty-eight, against Germany, who wore white.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1958",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "juntos",
+        "rival": "GER-1982",
+        "cifra": {
+          "valor": "1958",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El árbitro vio que las camisetas se confundían. Hubo sorteo, y Argentina perdió.",
+      "narration_en": "The referee thought the shirts looked too alike. They tossed for it, and Argentina lost.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "equipo": "ARG",
+        "accion": "juntos",
+        "rival": "GER-1982"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Como no llevaba otro uniforme, un club sueco, el Malmö, le prestó sus camisetas amarillas.",
+      "narration_en": "They had no second kit, so a Swedish club, Malmö, lent them its yellow shirts.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "SWE"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Argentina metió el primer gol, pero perdió tres a uno. ¿Te gusta de amarillo? Comenta.",
+      "narration_en": "Argentina scored first but lost three to one. Do you like them in yellow? Comment below.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "ARG",
+        "visitante": "GER",
+        "goles_local": 1,
+        "goles_visitante": 3,
+        "extra": "1958"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "juntos",
+        "rival": "GER-1982",
+        "marcador": [
+          "ARG",
+          "GER",
+          1,
+          3
+        ]
+      },
+      "sonido": "campana"
+    }
+  ]
+}

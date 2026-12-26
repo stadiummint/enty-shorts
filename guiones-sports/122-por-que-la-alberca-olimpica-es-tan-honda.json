@@ -1,0 +1,93 @@
+{
+  "slug": "por-que-la-alberca-olimpica-es-tan-honda",
+  "deporte": "natacion",
+  "tema": "ciencia",
+  "title_es": "¿Por qué la alberca olímpica es tan honda? 🏊",
+  "title_en": "Why is an Olympic pool so deep? 🏊",
+  "miniatura": "¿Por qué tan honda?",
+  "description_es": "Muchas albercas olímpicas miden tres metros de hondo. Con más agua debajo hay menos turbulencia entre el nadador y el fondo. La de París 2024 medía 2.15 metros y dio de qué hablar.",
+  "description_en": "Many Olympic pools are three meters deep. More water below means less turbulence between the swimmer and the bottom. The Paris 2024 pool was 2.15 meters deep, and people talked about it.",
+  "hashtags": [
+    "Natacion",
+    "JuegosOlimpicos",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.npr.org/2024/08/02/nx-s1-5055865/paris-olympic-pool-slow-records",
+    "https://www.unsw.edu.au/newsroom/news/2024/08/is-the-shallow-pool-in-paris-really-slowing-olympic-swimmers-dow"
+  ],
+  "verificado": "2026-12-26: 3 m en varias sedes olímpicas y 2.15 m en París (las dos); más hondo, menos turbulencia (NPR); el autor de la UNSW duda de que el efecto sea grande: por eso se dice «la idea».",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué una alberca olímpica es tan honda si todos nadan arriba?",
+      "narration_en": "Why is an Olympic pool so deep if everyone swims at the top?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Muchas miden tres metros de fondo: ahí no alcanza a pararse ni un gigante.",
+      "narration_en": "Many are three meters deep: not even a giant could stand in one.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La idea es calmar el agua: cada brazada la revuelve, también hacia abajo.",
+      "narration_en": "The idea is to calm the water: every stroke stirs it up, downward too.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con el fondo lejos hay menos turbulencia, y el nadador avanza más parejo.",
+      "narration_en": "With the bottom far away there's less turbulence, and swimmers move more smoothly.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La de París medía dos metros con quince, y muchos la llamaron lenta. ¿Tú qué crees? Comenta.",
+      "narration_en": "The Paris pool was two point one five meters deep, and many called it slow. What do you think? Comment below.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2.15",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "2.15",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

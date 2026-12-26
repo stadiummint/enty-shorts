@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-paises-bajos-juega-de-naranja",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué Países Bajos juega de naranja? ⚽",
+  "title_en": "Why do the Netherlands play in orange? ⚽",
+  "miniatura": "¿Y por qué naranja?",
+  "description_es": "La bandera de Países Bajos es roja, blanca y azul, pero su selección viste de naranja por la familia real, la casa de Orange. La primera bandera sí llevaba una franja naranja.",
+  "description_en": "The Dutch flag is red, white and blue, but the national team wears orange for the royal family, the House of Orange. The first flag did have an orange stripe.",
+  "hashtags": [
+    "Futbol",
+    "PaisesBajos",
+    "Holanda",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.goal.com/en/news/why-netherlands-wear-orange-dutch-oranje-tradition-explained/blt4876b1216a779cb5",
+    "https://dutchreview.com/featured/why-do-the-netherlands-love-orange-the-full-explainer/",
+    "https://www.nbcnewyork.com/news/local/why-does-the-netherlands-wear-orange/3982518/"
+  ],
+  "verificado": "2026-12-26: color de la familia real, casa de Orange-Nassau (las tres); título desde 1544 y bandera original con naranja que pasó a rojo (DutchReview, NBC); por qué cambió no se sabe con certeza: hay tres teorías.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Países Bajos juega de naranja si su bandera no tiene naranja?",
+      "narration_en": "Why do the Netherlands play in orange if there's no orange in their flag?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon",
+        "equipo": "NED"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Su bandera es roja, blanca y azul. El naranja es de la familia real.",
+      "narration_en": "The flag is red, white and blue. The orange belongs to the royal family.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "NED"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Se llama casa de Orange, un título que heredó en mil quinientos cuarenta y cuatro.",
+      "narration_en": "It's called the House of Orange, a title inherited in fifteen forty-four.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1544",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1544",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y hay más: la primera bandera sí llevaba naranja. Con los años esa franja se volvió roja.",
+      "narration_en": "And there's more: the first flag did have orange. Over the years that stripe turned red.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La bandera cambió; la camiseta, no. ¿Qué selección viste mejor? Comenta.",
+      "narration_en": "The flag changed; the shirt didn't. Which national team dresses best? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

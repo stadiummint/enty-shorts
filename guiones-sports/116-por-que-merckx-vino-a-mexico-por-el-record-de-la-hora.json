@@ -1,0 +1,97 @@
+{
+  "slug": "por-que-merckx-vino-a-mexico-por-el-record-de-la-hora",
+  "deporte": "ciclismo",
+  "tema": "récords",
+  "title_es": "¿Por qué Merckx fue a México por el récord de la hora? 🚴",
+  "title_en": "Why did Merckx go to Mexico for the hour record? 🚴",
+  "miniatura": "49 km en una hora",
+  "description_es": "El 25 de octubre de 1972, Eddy Merckx recorrió 49.431 kilómetros en una hora en el velódromo olímpico de la Ciudad de México. Eligió la altura porque el aire es más delgado y frena menos.",
+  "description_en": "On October 25, 1972, Eddy Merckx covered 49.431 kilometers in one hour at Mexico City's Olympic velodrome. He chose altitude because the thinner air slows a rider down less.",
+  "hashtags": [
+    "Ciclismo",
+    "Mexico",
+    "EddyMerckx",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://remezcla.com/features/sports/eddy-merckx-cycling-record-mexico-city/",
+    "https://cyclinglegends.co.uk/blogs/quick-reads/merckxs-hour-record",
+    "https://bikeraceinfo.com/riderhistories/Merckx-Hour-Record.html"
+  ],
+  "verificado": "2026-12-26: 25 de octubre de 1972, 49.431 km (Remezcla, Cycling Legends); aire delgado como motivo y entrenamiento en casa respirando aire con menos oxígeno (Remezcla, BikeRaceInfo); velódromo olímpico de 1968 (Remezcla, Cycling Legends).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Eddy Merckx cruzó el mar para pedalear una sola hora en México?",
+      "narration_en": "Why did Eddy Merckx cross an ocean to ride for just one hour in Mexico?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "cronometro",
+        "persona": "eddy-merckx"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Por el aire: a dos mil metros de altura es más delgado y frena menos.",
+      "narration_en": "Because of the air: two thousand meters up, it's thinner and slows you down less.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2000",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "2000",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Para acostumbrarse, entrenó en casa con menos oxígeno.",
+      "narration_en": "To get used to it, he trained at home on less oxygen.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "cronometro"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En octubre de mil novecientos setenta y dos recorrió cuarenta y nueve kilómetros y medio, casi exactos.",
+      "narration_en": "In October nineteen seventy-two he covered almost exactly forty-nine and a half kilometers.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "49.4",
+        "unidad": "km"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "49.4",
+          "etiqueta": "KILÓMETROS",
+          "etiqueta_en": "KILOMETERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Dijo que fue la hora más intensa de su carrera. ¿Cuánto aguantarías tú? Comenta.",
+      "narration_en": "He called it the most intense hour of his career. How long would you last? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
