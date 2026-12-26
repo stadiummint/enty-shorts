@@ -144,7 +144,8 @@ class Actor:
     MANOS = {"senala": {"Index": 2, "Middle": 78, "Ring": 82, "Pinky": 84, "Thumb": 38},
              "puno": {"Index": 80, "Middle": 82, "Ring": 84, "Pinky": 84, "Thumb": 40},
              "relajada": {"Index": 14, "Middle": 20, "Ring": 25, "Pinky": 28, "Thumb": 10},
-             "agarra": {"Index": 24, "Middle": 24, "Ring": 26, "Pinky": 28, "Thumb": 12}}
+             "agarra": {"Index": 24, "Middle": 24, "Ring": 26, "Pinky": 28, "Thumb": 12},
+             "manubrio": {"Index": 62, "Middle": 66, "Ring": 68, "Pinky": 70, "Thumb": 34}}
 
     def dedos(self, lado: str, gesto: str) -> None:
         """Forma de la mano (`MANOS`): señalar con el índice, puño, relajada o agarrando algo redondo."""

@@ -194,6 +194,24 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.faltantes(plan, "voleibol"), [])
         self.assertEqual(lab3d.deporte_de(plan, "voleibol"), "voleibol")
 
+    def test_moto_raqueta_titulo_y_marcador_del_25_de_diciembre(self):
+        for plan, dep in (({"lugar": "carretera", "moto": True}, "ciclismo"), ({"lugar": "objeto", "objeto": "raqueta"}, "tenis"),
+                          ({"lugar": "diamante", "titulo": "STRUCK"}, "beisbol"),
+                          ({"lugar": "estadio", "accion": "senalar", "marcador": ["MEX", "SUI", 1, 2]}, "futbol")):
+            self.assertEqual(lab3d.faltantes(plan, dep), [])
+        self.assertEqual(lab3d.visual_de_jugada({"tipo": "icono", "dibujo": {"lugar": "diamante", "titulo": "K"}})["valor"], "K")
+
+    def test_el_resultado_va_al_centro_del_marcador(self):
+        plan = lab3d.plan_3d({"narration_es": "Suiza ganó.", "dibujo": {"lugar": "estadio", "accion": "senalar", "marcador": ["MEX", "SUI", 1, 2]}}, 4, "futbol")
+        self.assertEqual(plan["cifra"]["valor"], "1 - 2")
+        self.assertTrue(all(Path(t).exists() for t in plan["telas"]))
+
+    def test_si_la_voz_dice_que_la_moto_se_aparta_se_ve(self):
+        def moto(voz):
+            return lab3d.plan_3d({"narration_es": voz, "dibujo": {"lugar": "carretera", "moto": True}}, 3, "ciclismo")["moto"]
+        self.assertEqual(moto("Cuando faltan tres vueltas, la moto se aparta."), "se aparta")
+        self.assertIs(moto("La moto marca el paso."), True)
+
 
 def _constantes(archivo: str, *nombres: str) -> list:
     """Constantes de un módulo que importa Blender, sin importarlo (las pruebas corren sin bpy)."""
