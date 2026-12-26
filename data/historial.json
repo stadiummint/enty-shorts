@@ -909,7 +909,8 @@
     "publicar_en": "2026-12-26T15:00:00Z",
     "segundos": 35.6,
     "miniatura_en": "2026-12-26T14:25:29Z",
-    "miniatura_puesta": true
+    "miniatura_puesta": true,
+    "en_lista": true
   },
   {
     "date": "2026-12-26",
