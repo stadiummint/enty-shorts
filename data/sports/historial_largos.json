@@ -130,7 +130,9 @@
     "publicar_en": "2026-12-26T19:00:00Z",
     "segundos": 531.3,
     "description_es": "Fangio, Lorena Ochoa, Vilas, Clemente, Soraya Jiménez, la Generación Dorada y las Morenas del Caribe: diez hazañas verificadas de deportistas de América Latina que hicieron historia.",
-    "largo": true
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-26T18:25:25Z"
   },
   {
     "date": "2026-12-26",
