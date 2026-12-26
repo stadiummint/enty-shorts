@@ -1,0 +1,232 @@
+{
+  "slug": "la-torre-de-lumi",
+  "theme": "hablarte bonito",
+  "setting": "la nieve al atardecer",
+  "moral_es": "háblate como le hablarías a un buen amigo",
+  "title_es": "¡Lumi está enojada con Lumi! 💛",
+  "title_en": "Lumi Is Mad at Lumi! 💛",
+  "description_es": "¿Tu peque se dice cosas feas cuando algo no le sale? A Lumi se le cae su torre y Enty le enseña a hablarse con cariño. Un cuento sobre tratarse bonito.",
+  "description_en": "Does your little one say unkind things about themselves? Lumi's tower falls, and Enty helps her use kinder words. A story about being your own good friend.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum! La torre de piedras de Lumi se cayó en la nieve.",
+      "narration_en": "Crash! Lumi's stone tower tumbled into the snow.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Todo me sale mal! ¡Qué torpe eres, Lumi! —se dijo bajito.",
+      "narration_en": "\"I get everything wrong! You're so clumsy, Lumi,\" she told herself softly.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.48,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¡Oye! —dijo Enty—. Lumi es mi amiga. ¿Le dirías eso a una amiga?",
+      "narration_en": "\"Hey!\" said Enty. \"Lumi is my friend. Would you say that to a friend?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi pensó y pensó. —No… A una amiga le diría: «Inténtalo, yo te acompaño».",
+      "narration_en": "Lumi thought and thought. \"No... I'd tell a friend: try again, I'm right here.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Y se lo dijo a ella misma. Una piedrita… otra piedrita… ¡y otra!",
+      "narration_en": "So she said it to herself. One little stone... another... and one more!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.36,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.51,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¡Pum! Se cayó otra vez. —Inténtalo, Lumi —dijo Lumi—. ¡Yo te acompaño!",
+      "narration_en": "Crash! It fell again. \"Try again, Lumi,\" said Lumi. \"I'm right here!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "lumi"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "slug": "la-cometa-viejita",
+  "theme": "arreglar en vez de tirar",
+  "setting": "el huerto al atardecer",
+  "moral_es": "lo viejito, con cariño, puede volver a volar",
+  "title_es": "¡Enty iba a tirar su cometa! 🪁",
+  "title_en": "Enty Almost Threw Away His Kite! 🪁",
+  "description_es": "¿Qué hacen en casa con los juguetes viejitos? Enty quiere tirar su cometa, y Lumi tiene una idea mejor. Un cuento sobre arreglar y cuidar lo que ya tenemos.",
+  "description_en": "What do you do with worn-out toys? Enty wants to toss his old kite, but Lumi has a better idea. A story about fixing and caring for what we already have.",
+  "scenes": [
+    {
+      "narration_es": "¡Cric, crac! A la cometa de Enty se le cayó la cola.",
+      "narration_en": "Crick, crack! The tail fell right off Enty's kite.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa_sin_cola",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Ya está viejita. La voy a tirar —dijo Enty, muy serio.",
+      "narration_en": "\"It's old now. I'll throw it away,\" said Enty, very serious.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa_sin_cola",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi susurró: —¿Y si le ponemos una cola nueva, hecha de hojas?",
+      "narration_en": "Lumi whispered, \"What if we make it a new tail, out of leaves?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.75,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Una hoja verde, una naranja, una amarilla… Amarra, amarra, ¡y listo!",
+      "narration_en": "One green leaf, one orange, one yellow... Tie, tie, tie, and done!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.82,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.38,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "naranja"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "amarillo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¡Fiuuu! La cometa viejita subió, subió y subió. ¡Más alto que nunca!",
+      "narration_en": "Wheee! The old kite went up, up and up. Higher than ever!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "azul"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—No estaba viejita —dijo Enty—. ¡Estaba esperando su cola nueva!",
+      "narration_en": "\"It wasn't old,\" said Enty. \"It was just waiting for its new tail!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "azul"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    }
+  ]
+}

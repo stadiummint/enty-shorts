@@ -1,0 +1,228 @@
+{
+  "slug": "un-deseo-para-tito",
+  "theme": "desear algo bueno para otro",
+  "setting": "la playa de noche",
+  "moral_es": "desear algo bueno para otro también te hace feliz",
+  "title_es": "Nubi solo tiene un deseo ⭐",
+  "title_en": "Nubi Has Just One Wish ⭐",
+  "description_es": "¿Qué pediría tu peque si viera una estrella fugaz? Nubi tiene un solo deseo y lo guarda para un amigo. Un cuento suave para dormir pensando en alguien que quieres.",
+  "description_en": "What would your little one wish for on a shooting star? Nubi has just one wish, and she saves it for a friend. A gentle bedtime story about thinking of someone you love.",
+  "scenes": [
+    {
+      "narration_es": "¡Fiuuu! ¿Viste eso? ¡Una estrella cruzó el cielo de la playa!",
+      "narration_en": "Whoosh! Did you see that? A star flew across the sky over the beach!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Pide un deseo, Nubi! —dijo Lumi—. Pero solo uno.",
+      "narration_en": "\"Make a wish, Nubi!\" said Lumi. \"But only one.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "¿Una concha gigante? ¿Mil burbujas? Nubi pensó, pensó… y miró a Tito.",
+      "narration_en": "A giant shell? A thousand bubbles? Nubi thought and thought... and looked at Tito.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ]
+    },
+    {
+      "narration_es": "Tito buscaba su piedrita favorita, y no aparecía. Nubi cerró los ojos y deseó.",
+      "narration_en": "Tito was looking for his favorite pebble, but it was gone. Nubi closed her eyes and wished.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "dormido",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Lumi alumbró la arena y… ¡ahí estaba! —¡Mi piedrita! —dijo Tito.",
+      "narration_en": "Lumi lit up the sand and... there it was! \"My pebble!\" said Tito.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.48,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi no dijo nada. Solo sonrió. Shhh… ¿Y tú, por quién pedirías un deseo?",
+      "narration_en": "Nubi said nothing. She just smiled. Shhh... And you, who would you make a wish for?",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.48,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

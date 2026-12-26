@@ -1,0 +1,240 @@
+{
+  "slug": "quien-arropa-a-tito",
+  "theme": "cuidar a quien te cuida",
+  "setting": "el bosque de noche",
+  "moral_es": "quien siempre cuida también necesita que lo cuiden",
+  "title_es": "¿Quién arropa a Tito? 🌙",
+  "title_en": "Who Tucks Tito In? 🌙",
+  "description_es": "¿Quién cuida a quien siempre cuida? Tito les da las buenas noches a todos, y hoy sus amigos se las dan a él. Un cuento tranquilo para dormir y agradecer a quien nos cuida.",
+  "description_en": "Who takes care of the one who always cares? Tito says good night to everyone, and tonight his friends do it for him. A calm bedtime story about giving care back.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… Todas las noches, alguien camina despacito por el bosque. ¿Quién será?",
+      "narration_en": "Shhh... Every night, someone walks slowly through the forest. Who could it be?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Es Tito. —Buenas noches, Lumi. Buenas noches, Enty. ¿Están calientitos?",
+      "narration_en": "It's Tito. \"Good night, Lumi. Good night, Enty. Are you nice and warm?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Pero Enty se quedó pensando: —Lumi, ¿y quién arropa a Tito?",
+      "narration_en": "But Enty started to wonder. \"Lumi, who tucks Tito in?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "De puntitas, le llevaron una hojita suave. Lumi bajó su lucecita.",
+      "narration_en": "On tiptoe, they brought him a soft little leaf. Lumi dimmed her tiny light.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.24,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "amarillo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Buenas noches, Tito. Hoy te cuidamos nosotros. Y Tito sonrió, muy calientito.",
+      "narration_en": "\"Good night, Tito. Tonight we take care of you.\" And Tito smiled, all warm and cozy.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "amarillo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Los tres cerraron los ojitos. Shhh… ¿Y a ti, quién te arropa?",
+      "narration_en": "All three closed their eyes. Shhh... And who tucks you in?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "amarillo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "slug": "quien-se-duerme-primero",
+  "theme": "contar para dormir",
+  "setting": "la cueva de noche",
+  "moral_es": "cuando el cuerpo descansa, el sueño llega solito",
+  "title_es": "¿Quién se duerme primero? 😴",
+  "title_en": "Who Will Fall Asleep First? 😴",
+  "description_es": "¿Buscas un cuento cortito para la hora de dormir? Cuenta con Enty y sus amigos: tres, dos, uno… y a descansar. Un cuento muy calmado para cerrar el día.",
+  "description_en": "Looking for a short bedtime story? Count along with Enty and his friends: three, two, one... and rest. A very calm way to end the day.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… Tres amigos despiertos en la cueva. ¿Quién se duerme primero?",
+      "narration_en": "Shhh... Three friends awake in the cave. Who will fall asleep first?",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Yo no tengo sueño! —dijo Kiki. Y bostezó: aaaah…",
+      "narration_en": "\"I'm not sleepy!\" said Kiki. And then she yawned: aaaah...",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "bostezo",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Kiki cerró los ojitos. Shhh… Quedan dos amigos despiertos.",
+      "narration_en": "Kiki closed her eyes. Shhh... Two friends still awake.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Tito se metió despacito en su casita y se durmió. Queda uno.",
+      "narration_en": "Tito slowly tucked himself into his shell and fell asleep. One left.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Entonces… yo cuido el… el… —dijo Enty, y también se durmió.",
+      "narration_en": "\"Then I... will watch the... the...\" said Enty, and he fell asleep too.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tres amigos dormiditos en la cueva. Shhh… ¿Y tú? ¿Sigues despierto?",
+      "narration_en": "Three friends fast asleep in the cave. Shhh... And you? Are you still awake?",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.35,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

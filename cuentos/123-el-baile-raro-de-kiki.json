@@ -1,0 +1,202 @@
+{
+  "slug": "el-baile-raro-de-kiki",
+  "theme": "avisar para ir al baño",
+  "setting": "los girasoles",
+  "moral_es": "cuando el cuerpo avisa, es mejor ir a tiempo",
+  "title_es": "¡El baile raro de Kiki! 💃",
+  "title_en": "Kiki's Funny Little Dance! 💃",
+  "description_es": "¿Tu peque se aguanta las ganas de ir al baño por seguir jugando? A Kiki le pasa lo mismo. Un cuento divertido para aprender a avisar a tiempo, sin pena.",
+  "description_en": "Does your little one hold it in just to keep playing? So does Kiki! A funny story about listening to your body and going to the potty in time.",
+  "scenes": [
+    {
+      "narration_es": "¡Tiqui, tiqui, tiqui! ¿Por qué Kiki baila tan raro?",
+      "narration_en": "Ticky, ticky, ticky! Why is Kiki dancing so funny?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¡Qué buen baile! —dijo Enty. Y también bailó: ¡tiqui, tiqui!",
+      "narration_en": "\"What a great dance!\" said Enty, and he danced too. Ticky, ticky!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—No es un baile —dijo Kiki, apretadita—. ¡Es que tengo ganas de ir al baño!",
+      "narration_en": "\"It's not a dance,\" squeaked Kiki. \"I need to go potty!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¿Y por qué no vas? —¡Porque se acaba el juego! —El juego te espera.",
+      "narration_en": "\"Then why don't you go?\" \"Because the game will end!\" \"The game will wait for you.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "¡Zuuum! Kiki fue rapidísimo. Y regresó con una sonrisa enorme: —¡Ahhh!",
+      "narration_en": "Zoooom! Kiki went super fast, and came back with a giant smile. \"Ahhh!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Siguieron jugando… hasta que Enty empezó: ¡tiqui, tiqui, tiqui! ¡Corre, Enty!",
+      "narration_en": "They kept on playing... until Enty started: ticky, ticky, ticky! Hurry, Enty!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    }
+  ]
+}

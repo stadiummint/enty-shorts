@@ -1,0 +1,206 @@
+{
+  "slug": "el-tesoro-que-no-se-guarda",
+  "theme": "disfrutar lo que no se guarda",
+  "setting": "la colina al atardecer",
+  "moral_es": "lo más bonito no siempre se guarda, a veces se mira juntos",
+  "title_es": "¡Kiki busca un tesoro dorado! ✨",
+  "title_en": "Kiki Is Hunting for Golden Treasure! ✨",
+  "description_es": "¿Cuándo fue la última vez que vieron juntos un atardecer? Kiki busca un tesoro que brilla y descubre que no cabe en ninguna caja. Un cuento sobre disfrutar el momento.",
+  "description_en": "When did you last watch a sunset together? Kiki hunts for a shiny treasure and finds one that fits in no box. A story about enjoying the moment.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum, zum! ¿Dónde está el tesoro dorado? ¡Kiki lo busca volando!",
+      "narration_en": "Zoom, zoom! Where is the golden treasure? Kiki is flying all over to find it!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Buscó detrás de una piedra. ¡Nada! Buscó junto a una flor. ¡Nada!",
+      "narration_en": "She looked behind a rock. Nothing! She looked beside a flower. Nothing!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.25,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Tito, ¡no lo encuentro! —Siéntate aquí y espera poquito —dijo Tito.",
+      "narration_en": "\"Tito, I can't find it!\" \"Sit right here and wait a little,\" said Tito.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Entonces el cielo se pintó de naranja, de rosa y de… ¡dorado!",
+      "narration_en": "Then the sky turned orange, and pink, and... gold!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡El tesoro! ¿Lo guardo en una caja? —No cabe —se rió Tito.",
+      "narration_en": "\"The treasure! Can I keep it in a box?\" \"It won't fit,\" laughed Tito.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "amarillo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Así que lo miraron juntos. Y mañana, ¡zum, zum!, el tesoro regresa.",
+      "narration_en": "So they watched it together. And tomorrow, zoom, zoom, the treasure comes back.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

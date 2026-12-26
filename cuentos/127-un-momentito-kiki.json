@@ -1,0 +1,237 @@
+{
+  "slug": "un-momentito-kiki",
+  "theme": "esperar cuando alguien está ocupado",
+  "setting": "el bosque",
+  "moral_es": "cuando alguien está ocupado, puedes avisar y esperar un momentito",
+  "title_es": "¡Tito, Tito, Tito! ¡Mírame! 📖",
+  "title_en": "Tito, Tito, Tito! Look at Me! 📖",
+  "description_es": "¿Te interrumpen justo cuando estás ocupado? Kiki quiere que Tito la mire ¡ya! y juntos inventan una señal secreta. Un cuento sobre esperar un momentito.",
+  "description_en": "Do you get interrupted right when you are busy? Kiki wants Tito to look now, so they invent a secret signal. A story about waiting just a moment.",
+  "scenes": [
+    {
+      "narration_es": "¡Tito! ¡Tito! ¡Titooo! Kiki daba vueltas alrededor del libro. ¡Zum, zum!",
+      "narration_en": "Tito! Tito! Titooo! Kiki flew around and around his book. Zoom, zoom!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito perdió su página. Empezó otra vez. ¡Y la perdió otra vez!",
+      "narration_en": "Tito lost his page. He started again. And he lost it again!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Kiki, hagamos una señal —dijo Tito—. Tócame el caracol, y yo sabré que esperas.",
+      "narration_en": "\"Kiki, let's have a signal,\" said Tito. \"Tap my shell, and I'll know you're waiting.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Toc! Kiki tocó el caracol y esperó. Una hojita… dos hojitas… tres hojitas.",
+      "narration_en": "Tap! Kiki tapped the shell and waited. One leaf... two leaves... three leaves.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¡Terminé! Ahora mis dos ojitos son para ti —dijo Tito.",
+      "narration_en": "\"Done! Now both my eyes are all for you,\" said Tito.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro_cerrado",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Mira! ¡Ya sé bailar en el aire! ¡Toc, toc, toc! ¿Otra vez, Tito?",
+      "narration_en": "\"Look! I can dance in the air!\" Tap, tap, tap! \"Again, Tito?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro_cerrado",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "kiki"
+    }
+  ]
+}

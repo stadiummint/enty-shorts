@@ -1,0 +1,212 @@
+{
+  "slug": "el-doctor-tito",
+  "theme": "ir al doctor",
+  "setting": "el jardín",
+  "moral_es": "ir al doctor es más fácil cuando sabes qué va a pasar",
+  "title_es": "¡A Nubi le toca ir al doctor! 🩺",
+  "title_en": "It's Nubi's Turn at the Doctor! 🩺",
+  "description_es": "¿A tu peque le toca revisión? El doctor Tito revisa a Nubi pasito a pasito y ella descubre que no era para tanto. Un cuento para llegar al doctor con más calma.",
+  "description_en": "Does your little one have a checkup coming? Doctor Tito checks Nubi step by step, and it turns out just fine. A story for a calmer visit to the doctor.",
+  "scenes": [
+    {
+      "narration_es": "¡Toc, toc! ¿Quién sigue? ¡Le toca revisión a Nubi!",
+      "narration_en": "Knock, knock! Who's next? It's time for Nubi's checkup!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Nubi se hizo chiquita, chiquita. —Doctor Tito… ¿qué me vas a hacer?",
+      "narration_en": "Nubi made herself very, very small. \"Doctor Tito... what will you do to me?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Primero escucho tu pancita con esta concha. —¡Prrr! —sonó la pancita.",
+      "narration_en": "\"First, I listen to your tummy with this shell.\" \"Prrrt!\" went the tummy.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Ahora di «aaaa». —¡Aaaa! —cantó Nubi, y le salió una canción.",
+      "narration_en": "\"Now say ahhh.\" \"Ahhh!\" sang Nubi, and it turned into a song.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—¡Listo! Estás sana y muy esponjosa. —¿Ya? ¿Eso era todo?",
+      "narration_en": "\"All done! You are healthy and very fluffy.\" \"Already? That was it?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Otra vez, otra vez! —pidió Nubi—. ¡Toc, toc! ¡Ahora yo soy la doctora!",
+      "narration_en": "\"Again, again!\" said Nubi. \"Knock, knock! Now I'm the doctor!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "nubi"
+    }
+  ]
+}

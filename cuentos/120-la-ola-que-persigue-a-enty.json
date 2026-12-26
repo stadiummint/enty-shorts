@@ -1,0 +1,194 @@
+{
+  "slug": "la-ola-que-persigue-a-enty",
+  "theme": "perder el miedo al mar",
+  "setting": "la playa",
+  "moral_es": "lo que da miedo se conoce poquito a poquito",
+  "title_es": "¡Una ola persigue a Enty! 🌊",
+  "title_en": "A Wave Is Chasing Enty! 🌊",
+  "description_es": "¿A tu peque le da miedo el mar? Enty corre cada vez que llega la ola, hasta que descubre que también puede jugar con ella. Un cuento sobre conocer lo que da miedo poquito a poquito.",
+  "description_en": "Is your little one afraid of the sea? Enty runs away from every wave until he finds out it can be a game. A story about getting to know scary things bit by bit.",
+  "scenes": [
+    {
+      "narration_es": "¡Corre, Enty, corre! ¡Una ola viene detrás de ti! ¡Fuuush!",
+      "narration_en": "Run, Enty, run! There's a wave right behind you! Whoosh!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Me quiere atrapar! —gritó Enty, y se escondió detrás de Tito.",
+      "narration_en": "\"It wants to catch me!\" cried Enty, hiding behind Tito.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Mírala bien —dijo Tito—. Viene… y se va. Viene… y se va.",
+      "narration_en": "\"Look closely,\" said Tito. \"It comes... and it goes. It comes... and it goes.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty puso un piecito. ¡Glup! El agua le hizo cosquillas y se fue.",
+      "narration_en": "Enty dipped in one little foot. Bloop! The water tickled him and slipped away.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Ahora te persigo yo! —dijo Enty, corriendo detrás de la ola.",
+      "narration_en": "\"Now I'm chasing you!\" said Enty, running after the wave.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Pero la ola dio la vuelta y… ¡corre, Enty, corre!",
+      "narration_en": "But then the wave turned around and... run, Enty, run!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    }
+  ]
+}
