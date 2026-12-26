@@ -62,7 +62,8 @@
       "dibujo": {
         "lugar": "hielo",
         "accion": "patinar",
-        "gorro": "mascara_portero"
+        "gorro": "mascara_portero",
+        "rival": "rangers-1959"
       },
       "sonido": "redoble"
     },
@@ -100,7 +101,8 @@
       "dibujo": {
         "lugar": "hielo",
         "accion": "festejar",
-        "gorro": "mascara_portero"
+        "gorro": "mascara_portero",
+        "rival": "rangers-1959"
       },
       "sonido": "campana"
     }
