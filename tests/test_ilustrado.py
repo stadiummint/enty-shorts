@@ -140,5 +140,21 @@ class Reintento3D(unittest.TestCase):
         self.assertEqual(len(intentos), 2)
 
 
+    def test_los_cuadros_3d_son_los_que_hace_blender(self):
+        """25 dic: con 6.35 s y un pelito se esperaban 191 cuadros, Blender hacía 190 y la escena salía en 2D."""
+        for k in range(20000, 90000, 7):
+            dur = k / 10000
+            blender = max(2, int(round(float(f"{dur:.3f}") * graficos.FPS_3D)))
+            self.assertEqual(graficos.cuadros_3d(dur), blender)
+            self.assertEqual(graficos.unidades_3d([{"dur": dur}])[-1]["hasta"], blender)
+
+    def test_quien_lanza_no_batea_ni_patea(self):
+        plan = {"lugar": "diamante", "_deporte": "beisbol"}
+        frase = "El pitcher lanza la primera bola."
+        reglas = lambda p: {e["regla"] for e in calidad2d.revisar_escena("x", p, frase, 4.0, 1, "es")}
+        self.assertIn("ACCION_CONTRADICE", reglas(plan))
+        self.assertEqual(reglas({**plan, "accion": "lanzar"}), set())
+
+
 if __name__ == "__main__":
     unittest.main()

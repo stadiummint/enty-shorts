@@ -6,7 +6,7 @@ from io import BytesIO
 
 from PIL import Image
 
-from .cast import INK
+from .cast import DRAW, INK, sprite
 
 # El fondo se dibuja un poco más grande que el video para poder mover la cámara.
 BG_W, BG_H = 1188, 2112
@@ -16,7 +16,10 @@ PLACES = ("jardin", "bosque", "estanque", "playa", "nieve", "girasoles", "cueva"
 TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
-         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "casita_hojas")
+         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "casita_hojas",
+         "cangrejo", "flor_marchita", "media_fresa", "cometa_sin_cola", "sombra_conejo", "sombra_mariposa",
+         "sombra_enty", "sombra_lumi", "sombra_nubi", "sombra_tito", "sombra_kiki")
+SOMBRA, LUZ = (22, 20, 52, 235), (255, 214, 130, 150)   # sombras en la pared y la luz que las recorta
 # Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
 DE_DIBUJOS = {"castillo": ("castillo", 300), "catarina": ("mariquita", 105), "rana": ("rana", 165)}
 CIELOS = ("", "arcoiris", "sin_luna")   # `escenario.cielo`: lo que la voz dice que hay (o que falta) en el cielo
@@ -299,7 +302,7 @@ def background(place: str, time: str, seed: int, nublado: bool = False,
 
 # ---------- objetos que pueden aparecer en la historia ----------
 
-CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
+CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa", "cometa_sin_cola", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
 
 
 def prop_svg_inline(name, x, y, s, time="dia", color=None):
@@ -338,10 +341,11 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
         return _mushroom(x, y, s * 1.2, time)
     if name == "hoja":
         return f'<path d="M{x - 60 * s} {y - 20 * s} Q{x - 10 * s} {y - 120 * s} {x + 70 * s} {y - 80 * s} Q{x + 20 * s} {y + 10 * s} {x - 60 * s} {y - 20 * s}Z" fill="{t(color or "#FF9F43")}" stroke="{INK}" stroke-width="7"/><path d="M{x - 50 * s} {y - 25 * s} L{x + 60 * s} {y - 78 * s}" stroke="{INK}" stroke-width="5"/>'
-    if name == "cometa":
+    if name in ("cometa", "cometa_sin_cola"):
         return (f'<path d="M{x} {y - 260 * s} L{x + 70 * s} {y - 170 * s} L{x} {y - 60 * s} L{x - 70 * s} {y - 170 * s}Z" fill="{t(color or "#FF6B6B")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
                 f'<path d="M{x} {y - 260 * s} L{x} {y - 60 * s} M{x - 70 * s} {y - 170 * s} L{x + 70 * s} {y - 170 * s}" stroke="{INK}" stroke-width="5"/>'
-                f'<path d="M{x} {y - 60 * s} q-30 40 0 80 q30 40 0 80" stroke="{INK}" stroke-width="5" fill="none"/>')
+                + ("" if name == "cometa_sin_cola" else
+                   f'<path d="M{x} {y - 60 * s} q-30 40 0 80 q30 40 0 80" stroke="{INK}" stroke-width="5" fill="none"/>'))
     if name == "piedra":
         return f'<path d="M{x - 80 * s} {y} Q{x - 90 * s} {y - 70 * s} {x - 20 * s} {y - 90 * s} Q{x + 70 * s} {y - 100 * s} {x + 85 * s} {y} Z" fill="{t("#A8B2C8")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
     if name == "fresa":
@@ -351,6 +355,43 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
     if name == "concha":
         return (f'<path d="M{x - 50 * s} {y} Q{x} {y - 110 * s} {x + 50 * s} {y}Z" fill="{t(color or "#FFB3C6")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
                 + "".join(f'<path d="M{x} {y} L{x + dx * s} {y - 60 * s}" stroke="{INK}" stroke-width="4"/>' for dx in (-30, -10, 10, 30)))
+    if name == "media_fresa":        # partida a lo largo: se ve la pulpa clara por dentro
+        return (f'<path d="M{x - 50 * s} {y - 100 * s} Q{x} {y - 120 * s} {x + 50 * s} {y - 100 * s} Q{x + 40 * s} {y - 20 * s} {x} {y} Q{x - 40 * s} {y - 20 * s} {x - 50 * s} {y - 100 * s}Z" fill="{t("#FF4D6D")}" stroke="{INK}" stroke-width="7"/>'
+                f'<path d="M{x - 33 * s} {y - 90 * s} Q{x} {y - 102 * s} {x + 33 * s} {y - 90 * s} Q{x + 27 * s} {y - 34 * s} {x} {y - 18 * s} Q{x - 27 * s} {y - 34 * s} {x - 33 * s} {y - 90 * s}Z" fill="{t("#FFB8C4")}"/>'
+                f'<path d="M{x} {y - 84 * s} Q{x + 15 * s} {y - 60 * s} {x} {y - 34 * s} Q{x - 15 * s} {y - 60 * s} {x} {y - 84 * s}Z" fill="{t("#FFF1F3")}"/>'
+                f'<path d="M{x - 34 * s} {y - 108 * s} l17 -18 l17 14 l17 -14 l17 18Z" fill="#5CC93C" stroke="{INK}" stroke-width="5"/>')
+    if name == "flor_marchita":      # la flor triste: tallo doblado, cabeza caída y pétalos sin color
+        cx, cy = x + 62 * s, y - 96 * s
+        petalos = "".join(f'<ellipse cx="{cx + dx * s:.1f}" cy="{cy + dy * s:.1f}" rx="{17 * s:.1f}" ry="{27 * s:.1f}" transform="rotate({g} {cx + dx * s:.1f} {cy + dy * s:.1f})" fill="{t("#CFC3B8")}" stroke="{INK}" stroke-width="6"/>'
+                          for dx, dy, g in ((-30, 6, 62), (30, 6, -62), (-17, 28, 28), (17, 28, -28), (0, 34, 0)))
+        return (f'<path d="M{x} {y} C{x - 14 * s} {y - 90 * s} {x - 6 * s} {y - 176 * s} {x + 32 * s} {y - 172 * s} Q{x + 62 * s} {y - 168 * s} {cx} {cy - 8 * s}" stroke="{INK}" stroke-width="{20 * s}" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{x} {y} C{x - 14 * s} {y - 90 * s} {x - 6 * s} {y - 176 * s} {x + 32 * s} {y - 172 * s} Q{x + 62 * s} {y - 168 * s} {cx} {cy - 8 * s}" stroke="{t("#9AA86B")}" stroke-width="{11 * s}" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{x - 5 * s} {y - 50 * s} Q{x - 54 * s} {y - 52 * s} {x - 60 * s} {y - 6 * s} Q{x - 22 * s} {y - 12 * s} {x - 5 * s} {y - 50 * s}Z" fill="{t("#A9AF7A")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+                f'{petalos}<ellipse cx="{cx}" cy="{cy}" rx="{25 * s}" ry="{20 * s}" fill="{t("#B79A63")}" stroke="{INK}" stroke-width="6"/>')
+    if name == "cangrejo":           # el cangrejito ermitaño: la concha con sus patitas, sus pinzas y sus ojos
+        naranja, lineas = t("#FF8A3D"), ""
+        for tinta, grosor in ((INK, 19), (naranja, 9)):      # primero el contorno y encima el color
+            lineas += "".join(f'<path d="M{x + a * s} {y - 18 * s} Q{x + b * s} {y - 30 * s} {x + c * s} {y}" stroke="{tinta}" stroke-width="{grosor * s}" fill="none" stroke-linecap="round"/>'
+                              for a, b, c in ((-22, -30, -40), (0, -4, -10), (22, 22, 20), (48, 60, 54)))
+            lineas += f'<path d="M{x + 56 * s} {y - 26 * s} L{x + 92 * s} {y - 34 * s}" stroke="{tinta}" stroke-width="{grosor * s}" stroke-linecap="round"/>'
+        ojos = "".join(f'<path d="M{x + 58 * s} {y - 34 * s} L{x + ox * s} {y - 68 * s}" stroke="{INK}" stroke-width="{6 * s}"/>'
+                       f'<circle cx="{x + ox * s}" cy="{y - 72 * s}" r="{12 * s}" fill="#fff" stroke="{INK}" stroke-width="{4 * s}"/>'
+                       f'<circle cx="{x + (ox + 3) * s}" cy="{y - 72 * s}" r="{5.5 * s}" fill="{INK}"/>' for ox in (52, 78))
+        pinza = (f'<path d="M{x + 88 * s} {y - 26 * s} Q{x + 84 * s} {y - 62 * s} {x + 114 * s} {y - 66 * s} L{x + 106 * s} {y - 46 * s} L{x + 126 * s} {y - 50 * s} Q{x + 122 * s} {y - 20 * s} {x + 88 * s} {y - 26 * s}Z" '
+                 f'fill="{naranja}" stroke="{INK}" stroke-width="{5 * s}" stroke-linejoin="round"/>')
+        cara = f'<ellipse cx="{x + 52 * s}" cy="{y - 26 * s}" rx="{24 * s}" ry="{18 * s}" fill="{naranja}" stroke="{INK}" stroke-width="{5 * s}"/>'
+        return lineas + ojos + cara + pinza + prop_svg_inline("concha", x - 8 * s, y - 14 * s, 1.15 * s, time, color)
+    if name.startswith("sombra_"):   # sombras en la pared: solo la silueta (la de un personaje la hace `prop`)
+        if name == "sombra_conejo":
+            return (f'<g fill="#16143A"><ellipse cx="{x}" cy="{y - 62 * s}" rx="{62 * s}" ry="{56 * s}"/>'
+                    f'<ellipse cx="{x - 30 * s}" cy="{y - 158 * s}" rx="{19 * s}" ry="{62 * s}" transform="rotate(-11 {x - 30 * s} {y - 158 * s})"/>'
+                    f'<ellipse cx="{x + 32 * s}" cy="{y - 156 * s}" rx="{19 * s}" ry="{62 * s}" transform="rotate(15 {x + 32 * s} {y - 156 * s})"/></g>')
+        if name == "sombra_mariposa":
+            return (f'<g fill="#16143A"><ellipse cx="{x}" cy="{y - 105 * s}" rx="{11 * s}" ry="{58 * s}"/>'
+                    + "".join(f'<path d="M{x} {y - 112 * s} C{x + g * 30 * s} {y - 226 * s} {x + g * 128 * s} {y - 214 * s} {x + g * 116 * s} {y - 138 * s} Q{x + g * 106 * s} {y - 98 * s} {x} {y - 104 * s}Z"/>'
+                              f'<path d="M{x} {y - 104 * s} C{x + g * 74 * s} {y - 104 * s} {x + g * 106 * s} {y - 62 * s} {x + g * 70 * s} {y - 26 * s} Q{x + g * 26 * s} {y - 8 * s} {x} {y - 84 * s}Z"/>'
+                              f'<path d="M{x} {y - 158 * s} Q{x + g * 8 * s} {y - 196 * s} {x + g * 30 * s} {y - 206 * s}" stroke="#16143A" stroke-width="{6 * s}" fill="none" stroke-linecap="round"/>' for g in (-1, 1)) + "</g>")
+        return ""
     if name == "libro":
         return (f'<path d="M{x - 80 * s} {y - 20 * s} L{x} {y} L{x + 80 * s} {y - 20 * s} L{x + 80 * s} {y - 110 * s} L{x} {y - 90 * s} L{x - 80 * s} {y - 110 * s}Z" fill="#fff" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
                 f'<path d="M{x} {y} L{x} {y - 90 * s}" stroke="{INK}" stroke-width="6"/>')
@@ -373,6 +414,27 @@ def prop(name: str, scale: float = 1.0, time: str = "dia", color: str | None = N
     import cairosvg
 
     size = int(320 * scale) + 40
+    if name.startswith("sombra_") and name.split("_")[1] in DRAW:     # la silueta del propio personaje
+        quien = sprite(name.split("_")[1], height=int(230 * scale))
+        lienzo = Image.new("RGBA", (max(size, quien.width), size))
+        lienzo.paste(quien, ((lienzo.width - quien.width) // 2, size - 20 - quien.height))
+        return _silueta(lienzo)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
            f'{prop_svg_inline(name, size / 2, size - 20, scale, time, color)}</svg>')
-    return Image.open(BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert("RGBA")
+    img = Image.open(BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert("RGBA")
+    return _silueta(img) if name.startswith("sombra_") else img
+
+
+def _silueta(img: Image.Image) -> Image.Image:
+    """La sombra sobre un círculo de luz: en la cueva, negro sobre morado no se veía."""
+    from PIL import ImageDraw, ImageFilter
+    img = img.crop(img.getbbox())
+    ancho, alto = int(max(img.size) * 1.6), int(max(img.size) * 1.45)
+    luz = Image.new("L", (ancho // 4, alto // 4), 0)
+    ImageDraw.Draw(luz).ellipse((ancho // 32, alto // 32, ancho // 4 - ancho // 32, alto // 4 - alto // 32), fill=LUZ[3])
+    out = Image.new("RGBA", (ancho, alto), LUZ[:3] + (0,))
+    out.putalpha(luz.filter(ImageFilter.GaussianBlur(ancho / 90)).resize((ancho, alto), Image.BILINEAR))
+    forma = Image.new("RGBA", img.size, SOMBRA[:3] + (0,))
+    forma.putalpha(img.getchannel("A").point(lambda a: a * SOMBRA[3] // 255))
+    out.alpha_composite(forma, ((ancho - img.width) // 2, (alto - img.height) // 2))
+    return out

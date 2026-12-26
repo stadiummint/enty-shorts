@@ -82,7 +82,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "objeto",
+        "lugar": "estadio",
+        "accion": "lanzar",
         "objeto": "balon_americano"
       },
       "sonido": "campana"

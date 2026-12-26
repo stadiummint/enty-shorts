@@ -167,6 +167,7 @@ class Persona:
         # piernas
         paso = p.get("paso")
         self._paso = paso or 0.0
+        self._tiro = p.get("tiro", 0.0)      # con `brazos: lanza`: de 0 (atrás) a 1 (ya soltó)
         for lado in (-1, 1):
             hx_ = x + lado * 0.34 * s
             if sentado:
@@ -265,6 +266,15 @@ class Persona:
             k = abs(math.sin(t * 9 + self.fase))
             codo = (hom[0] + lado * 0.35 * s, hom[1] + 0.85 * s)
             mano = (x + lado * (0.12 + 0.35 * k) * s, hom[1] + 0.55 * s)
+        elif brazos == "lanza":     # un brazo tira (de arriba hacia adelante) y el otro hace equilibrio
+            if lado < 0:
+                codo = (hom[0] - 0.5 * s, hom[1] + 0.45 * s)
+                mano = (hom[0] - 1.05 * s, hom[1] + (0.1 + 0.9 * self._tiro) * s)
+            else:
+                ang = -1.35 + 1.2 * self._tiro          # 0: en alto, sin tapar la cara; 1: adelante, a la altura del hombro
+                codo = (hom[0] + 0.85 * s * math.cos(ang), hom[1] + 0.85 * s * math.sin(ang))
+                mano = (codo[0] + 0.95 * s * math.cos(ang + 0.55 - 0.3 * self._tiro),
+                        codo[1] + 0.95 * s * math.sin(ang + 0.55 - 0.3 * self._tiro))
         elif brazos == "corre":     # codos a 90 grados y cada brazo al revés que su pierna
             k = math.sin(self._paso + (math.pi if lado < 0 else 0))
             codo = (hom[0] + (lado * 0.22 - 0.35 * k) * s, hom[1] + 0.8 * s)
@@ -1269,6 +1279,14 @@ def perro(ctx, x, piso, s, t, mira: int = 1, olfatea: bool = False, salta: float
 COLOR_TENIS = {"tenis": (0.85, 0.95, 0.25), "blanca": (0.97, 0.97, 0.95), "negra": (0.16, 0.16, 0.18)}
 
 
+def jabalina(ctx, x, y, tam, angulo):
+    """La jabalina, con su punta de metal y su agarre, inclinada `angulo` radianes."""
+    c, s = math.cos(angulo) * tam * 1.9, math.sin(angulo) * tam * 1.9
+    miembro(ctx, x - c, y - s, x + c, y + s, max(6, tam * 0.13), (0.96, 0.96, 0.98), 5)
+    miembro(ctx, x + c * 0.86, y + s * 0.86, x + c, y + s, max(6, tam * 0.13), (0.45, 0.49, 0.56), 3)
+    miembro(ctx, x - c * 0.1, y - s * 0.1, x + c * 0.12, y + s * 0.12, max(8, tam * 0.19), (0.90, 0.22, 0.24), 3)
+
+
 def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
     _anota((x - tam, y - tam, x + tam, y + tam), "objeto", nombre)
@@ -1410,6 +1428,8 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
             b0, b1, b2 = (1 - u) ** 3, 3 * u * (1 - u), u ** 3
             nx, ny = (b0 * puntas[0][i] + b1 * medio[i] + b2 * puntas[1][i] for i in (0, 1))
             circulo(ctx, nx, ny, max(4, tam * 0.115), (0.70, 0.54, 0.24), 4)
+    elif nombre == "jabalina":
+        jabalina(ctx, x, y, tam, -0.5)
     elif nombre == "perro_salchicha":
         perro_salchicha(ctx, x, y, tam, t)
     elif nombre == "disco":
@@ -2503,6 +2523,32 @@ def semillas(slug: str, idx: int) -> tuple[int, int]:
     return base + idx * 7, base
 
 
+def _lanza(ctx, p, plan: dict, piso: float, t: float) -> None:
+    """El protagonista lanza: carga el brazo, suelta y el objeto cruza el cuadro. Un pitcher salía bateando y un pase,
+    pateado (revisión del 25 dic)."""
+    ciclo = (t % 2.4) / 2.4
+    suelta = 0.42                      # en qué parte del ciclo sale de la mano
+    tiro = ease(min(1.0, max(0.0, (ciclo - 0.28) / 0.2)))
+    pose = {"brazos": "lanza", "tiro": tiro, "mira": 1, "boca": "abierta" if ciclo > suelta else "sonrisa"}
+    p.dibujar(ctx, W * 0.3, piso, 125, t, pose)
+    obj = plan.get("objeto") or {"beisbol": "pelota_beisbol", "americano": "balon_americano",
+                                 "atletismo": "jabalina"}.get(plan.get("_deporte"), "balon")
+    tam = {"pelota_beisbol": 40, "jabalina": 125}.get(obj, 72)
+    x, y, sube = p.manos[1][0], p.manos[1][1], -0.42
+    if ciclo > suelta:                 # en el aire: sube y baja, y sale por la derecha
+        k = (ciclo - suelta) / (1 - suelta)
+        alto = 200 if obj == "pelota_beisbol" else 520
+        x, y = x + k * W * 0.6, y - alto * 4 * k * (1 - k) * 0.55
+        sube = -0.55 + 1.1 * k
+    if obj == "jabalina":
+        _anota((x - tam, y - tam, x + tam, y + tam), "objeto", obj)
+        jabalina(ctx, x, y, tam, sube)
+        if ciclo <= suelta:            # la lleva junto a la cabeza: pasa por detrás de él
+            p.dibujar(ctx, W * 0.3, piso, 125, t, pose)
+    else:
+        objeto(ctx, obj, x, y, tam, t * (3 if ciclo > suelta else 0.2))
+
+
 def _bateo(ctx, p, plan: dict, piso: float, t: float) -> None:
     """El protagonista batea; con `objeto` no vuela otra pelota encima de él."""
     ciclo = (t % 2.4) / 2.4
@@ -2521,6 +2567,15 @@ def _bateo(ctx, p, plan: dict, piso: float, t: float) -> None:
         pelota_beisbol(ctx, W * 0.6 + k * W * 0.6, piso - 380 - k * 700, 34, t * 6)
     if plan.get("objeto"):
         objeto(ctx, plan["objeto"], W * 0.72, H * 0.47, 120, t)
+
+
+def _festejan(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
+    """Dos personas con los brazos arriba, o las que pida `grupo` (antes fuera del estadio siempre eran dos; 25 dic)."""
+    n = min(3, max(2, int(plan.get("grupo", 2))))
+    for i in range(n):
+        x = W * (0.32 + 0.36 * i) if n == 2 else W * (0.22 + 0.28 * i)
+        gente[i].dibujar(ctx, x, piso - (i % 2) * 20 * (n > 2), 110 if n == 2 else 94, t + i,
+                         {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
 
 
 def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idioma: str = "es",
@@ -2588,12 +2643,13 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         fondo_diamante(ctx, t)
         cifra_x = W * 0.66
         p = gente[0]
-        if accion in ("presentar", "festejar"):      # antes toda escena del diamante era un bateo (23 dic)
-            for i in range(2 if accion == "festejar" else 1):
-                gente[i].dibujar(ctx, W * (0.32 + 0.36 * i), piso, 110 if accion == "festejar" else 130, t + i,
-                                 {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"}
-                                 if accion == "festejar" else {"brazos": "sostiene", "mira": 1})
-            if accion == "presentar":
+        if accion == "lanzar":
+            _lanza(ctx, p, plan, piso, t)
+        elif accion in ("presentar", "festejar"):      # antes toda escena del diamante era un bateo (23 dic)
+            if accion == "festejar":
+                _festejan(ctx, gente, plan, piso, t)
+            else:
+                p.dibujar(ctx, W * 0.32, piso, 130, t, {"brazos": "sostiene", "mira": 1})
                 mx, my = (sum(m[k] for m in p.manos) / 2 for k in (0, 1))
                 objeto(ctx, plan.get("objeto") or "pelota_beisbol", mx, my - 50, 85, t)
         else:
@@ -2724,9 +2780,9 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             relleno(ctx, (0.45, 0.47, 0.54), 6)
             objeto(ctx, "pelota_golf", x, H * 0.905, 30, t)
         elif accion == "festejar":
-            for i in range(2):
-                gente[i].dibujar(ctx, W * (0.32 + 0.36 * i), piso, 110, t + i,
-                                 {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
+            _festejan(ctx, gente, plan, piso, t)
+        elif accion == "lanzar":
+            _lanza(ctx, gente[0], plan, piso, t)
         else:
             p = gente[0]
             antorcha_en_alto = plan.get("objeto") == "antorcha" and accion != "senalar"   # se lleva en alto, no en el pecho
@@ -2738,9 +2794,9 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             elif obj and accion != "senalar":
                 mx = sum(m[0] for m in p.manos) / 2
                 my = sum(m[1] for m in p.manos) / 2
-                objeto(ctx, obj, mx, my - 50, 70, t)
+                objeto(ctx, obj, mx, my - 50, 150 if obj == "garrocha" else 70, t)   # una garrocha es más alta que quien la lleva
             elif obj:
-                objeto(ctx, obj, W * 0.72, H * 0.62, 110, t)
+                objeto(ctx, obj, W * (0.70 if obj == "garrocha" else 0.72), H * 0.62, 165 if obj == "garrocha" else 110, t)
     elif lugar == "comparacion":
         fondo_pregunta(ctx, t)
         its = (plan.get("items") or [])[:2]
@@ -2780,7 +2836,10 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             porteria(ctx, con_red=plan["porteria"] != "sin_red")
         if accion == "senalar":
             cifra_x = W * 0.64
-        if accion == "patear":
+        if accion == "lanzar":
+            cifra_x = W * 0.64
+            _lanza(ctx, gente[0], plan, piso, t)
+        elif accion == "patear":
             ciclo = (t % 2.2) / 2.2
             gente[0].dibujar(ctx, W * 0.3, piso, 135, t, {"patada": ease(min(1, ciclo * 2.5)), "mira": 1,
                                                           "brazos": "abajo", "boca": "abierta"})

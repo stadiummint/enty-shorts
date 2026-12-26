@@ -27,7 +27,14 @@
           "tamano": "normal"
         }
       ],
-      "objetos": [],
+      "objetos": [
+        {
+          "nombre": "sombra_kiki",
+          "x": 0.62,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ],
       "sonido": "pop"
     },
     {
@@ -94,7 +101,14 @@
           "tamano": "normal"
         }
       ],
-      "objetos": [],
+      "objetos": [
+        {
+          "nombre": "sombra_kiki",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ],
       "habla": "tito"
     },
     {
@@ -124,7 +138,14 @@
           "tamano": "normal"
         }
       ],
-      "objetos": [],
+      "objetos": [
+        {
+          "nombre": "sombra_conejo",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ],
       "sonido": "brillo"
     },
     {
@@ -154,7 +175,14 @@
           "tamano": "normal"
         }
       ],
-      "objetos": []
+      "objetos": [
+        {
+          "nombre": "sombra_mariposa",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "aire"
+        }
+      ]
     },
     {
       "narration_es": "Y jugaron a las sombras, bajito, bajito, hasta quedarse dormidos. Buenas noches.",
@@ -191,7 +219,20 @@
           "tamano": "normal"
         }
       ],
-      "objetos": [],
+      "objetos": [
+        {
+          "nombre": "sombra_conejo",
+          "x": 0.24,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "sombra_mariposa",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
       "sonido": "campanita"
     }
   ]

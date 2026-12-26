@@ -80,7 +80,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "diamante"
+        "lugar": "diamante",
+        "accion": "lanzar"
       },
       "sonido": "campana"
     }

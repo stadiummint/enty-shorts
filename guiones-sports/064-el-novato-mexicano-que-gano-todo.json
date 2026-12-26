@@ -59,7 +59,8 @@
           "valor": "8",
           "etiqueta": "VICTORIAS",
           "etiqueta_en": "WINS"
-        }
+        },
+        "accion": "lanzar"
       },
       "sonido": "publico"
     },

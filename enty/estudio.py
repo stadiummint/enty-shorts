@@ -713,7 +713,7 @@ def _plan(spec: dict, chars: list[dict], props: list[dict], bases: list[float], 
     for o in props:
         x, m = float(o.get("x", .5)) * BG_W, (330 if o["nombre"] == "casita_hojas" else _medio_objeto(o))
         x0, x1 = min(x0, x - m), max(x1, x + m)
-        y0 = min(y0, GROUND_Y - 560 if o["nombre"] == "casita_hojas" else GROUND_Y - 760 if en_aire(o) else y0)
+        y0 = min(y0, GROUND_Y - 560 if o["nombre"] == "casita_hojas" else GROUND_Y - 1130 if o["nombre"].startswith("sombra_") else GROUND_Y - 760 if en_aire(o) else y0)
         y1 = max(y1, AGUA_Y + 40 if o.get("lugar") == "agua" else PISO_OBJETO if en_suelo(o) else y1)
     # arriba quedan libres el sol y la marca de agua (TECHO) y abajo la zona de los botones (18 %); si alguien vuela muy
     # alto, la cámara se aleja un poco más que el fondo de siempre
@@ -795,8 +795,10 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
             continue
         x, lugar = float(o.get("x", .5)) * BG_W, LUGARES_OBJETO.get(o.get("lugar", "suelo"), "suelo")
         y = PISO_OBJETO
+        if o["nombre"] == "cangrejo":        # la concha que camina, camina: pasitos de lado
+            x, y = x + 26 * math.sin(2 * math.pi * t / 3.6), y - 5 * abs(math.sin(2 * math.pi * t / 0.45))
         if aire:
-            y = GROUND_Y - 500 + 20 * math.sin(2 * math.pi * t / 2.4 + i)
+            y = GROUND_Y - (690 if o["nombre"].startswith("sombra_") else 500) + 20 * math.sin(2 * math.pi * t / 2.4 + i)
         elif lugar == "cabeza" and cabezas:
             x, y = min(cabezas, key=lambda q: abs(q[0] - x))
         elif lugar == "agua":

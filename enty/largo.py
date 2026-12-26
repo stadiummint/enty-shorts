@@ -368,12 +368,50 @@ def _actor(canvas: Image.Image, name: str, x: float, t: float, i: int, expr: str
 # ---------- objetos de una escena ----------
 
 ASTROS = ("sol", "luna")
+ORILLA = 24                         # aire a cada lado de un personaje, en px
 AIRE_Y = 330                        # altura normal de lo que flota
 VISIBLE = {"enty": .80, "lumi": .80, "nubi": .92, "tito": .92, "kiki": .88}   # parte del ancho del dibujo que ocupa cada uno
 
 
 def trae_astro(vis: dict) -> bool:
     return any(o.get("item", "").split(":")[0] in ASTROS for o in vis.get("objetos", []))
+
+
+def colocar_gente(vis: dict) -> list[dict]:
+    """Los personajes de la escena, enteros dentro del cuadro y sin que uno del suelo tape a otro (revisión del 25 dic: en
+    las despedidas Enty salía cortado en la orilla y encima de Tito). Se corren lo menos posible y guardan su orden."""
+    gente = [{**c, "x": float(c.get("x", 0.5))} for c in vis.get("personajes", [])]
+
+    def medio(c):       # medio ancho del dibujo, con lo que se mueve
+        a, _, b, _ = caja_personaje(c)
+        return ((b - a) / 2 + {"caminar": 150, "volar": 18}.get(c.get("accion"), 0) + ORILLA) / W
+
+    for c in gente:
+        c["x"] = min(max(c["x"], medio(c)), 1 - medio(c))
+    suelo = sorted((c for c in gente if c.get("nombre", "enty") not in FLYERS), key=lambda c: c["x"])
+    if sum(2 * medio(c) for c in suelo) > 1:            # no caben: quedan como los pidió el guion
+        return gente
+    for a, b in zip(suelo, suelo[1:]):                  # hacia la derecha…
+        b["x"] = max(b["x"], a["x"] + medio(a) + medio(b))
+    tope = 1.0
+    for c in reversed(suelo):                           # …y de regreso, lo que se haya salido
+        c["x"] = min(c["x"], tope - medio(c))
+        tope = c["x"] - medio(c)
+    antes = [float(c.get("x", 0.5)) for c in vis.get("personajes", [])]
+    for c, x0 in zip(gente, antes):                     # quien vuela bajito le abre paso al que se corrió a la derecha
+        for s, x1 in zip(gente, antes):
+            if c.get("nombre") in FLYERS and c["nombre"] != "nubi" and s in suelo and s["x"] > x1 + 0.005 and x1 < x0:
+                c["x"] = min(max(c["x"], s["x"] + medio(s) + 0.6 * medio(c)), 1 - medio(c))
+    return gente
+
+
+def gente_mal(vis: dict) -> list[str]:
+    """Personajes que, ya colocados, salen cortados por la orilla o encimados en el suelo."""
+    cajas = [(c.get("nombre", "enty"), caja_personaje(c)) for c in colocar_gente(vis)]
+    out = [f"PERSONAJE_CORTADO {n} sale del cuadro" for n, k in cajas if k[0] < 0 or k[2] > W]
+    suelo = [(n, k) for n, k in cajas if n not in FLYERS]
+    return out + [f"PERSONAJES_ENCIMADOS {n} y {m}" for i, (n, a) in enumerate(suelo) for m, b in suelo[i + 1:]
+                  if min(a[2], b[2]) - max(a[0], b[0]) > 1]
 
 
 def caja_personaje(c: dict) -> tuple[float, float, float, float]:
@@ -393,7 +431,7 @@ def acomodar(vis: dict) -> list[tuple[dict, float, float, int]]:
     """(objeto, x, y, lado) de cada dibujo de la escena. El guion dice por dónde va; si ahí taparía a un personaje, lo que
     flota sube y se corre al hueco más cercano (el sol salía en la cabeza de Lumi y la estrella detrás de Nubi) y lo del
     suelo se corre a un lado (revisión del 24 dic)."""
-    gente = [caja_personaje(c) for c in vis.get("personajes", [])]
+    gente = [caja_personaje(c) for c in colocar_gente(vis)]
     puestos, out = [], []
     for o in vis.get("objetos", []):
         lado = int(220 * {"pequeno": .7, "grande": 1.4}.get(o.get("tamano"), 1.0))
@@ -420,7 +458,7 @@ def acomodar(vis: dict) -> list[tuple[dict, float, float, int]]:
 def encimados(vis: dict) -> list[str]:
     """Dibujos que, ya acomodados, siguen tapando a un personaje o a otro dibujo."""
     puestos = [(o["item"], (x - l * .42, y - l * .42, x + l * .42, y + l * .42)) for o, x, y, l in acomodar(vis)]
-    gente = [(c.get("nombre"), caja_personaje(c)) for c in vis.get("personajes", [])]
+    gente = [(c.get("nombre"), caja_personaje(c)) for c in colocar_gente(vis)]
     out = []
     for i, (n, a) in enumerate(puestos):
         area = (a[2] - a[0]) * (a[3] - a[1])
@@ -570,7 +608,7 @@ def _frame(ep: dict, i: int, t: float, seg: dict, els: list[dict], talk: bool) -
         canvas = _base(lugar, hora, False, not trae_astro(vis)).copy()
         for o, ox, oy, lado in acomodar(vis):
             _paste_center(canvas, dibujos.imagen(o["item"], lado), ox, oy + (14 * math.sin(t * 2) if o.get("lugar") == "aire" else 0))
-        chars = sorted(vis.get("personajes", []), key=lambda c: c.get("nombre") in FLYERS)
+        chars = sorted(colocar_gente(vis), key=lambda c: c.get("nombre") in FLYERS)
         speaker = vis.get("habla") or ("enty" if any(c.get("nombre") == "enty" for c in chars) else None)
         for j, c in enumerate(chars):
             n = c.get("nombre", "enty")

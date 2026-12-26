@@ -5,7 +5,7 @@
 import importlib.util
 import unittest
 
-from enty import animate, calidad, dibujos
+from enty import animate, calidad, dibujos, scene
 
 CAIRO = importlib.util.find_spec("cairosvg") is not None
 
@@ -127,6 +127,33 @@ class VozYDibujo(unittest.TestCase):
         for n in (1, 2, 12, 15, 20):
             vis = {"tipo": "grande", "texto": str(n), "item": "pez:naranja", "sub": "Peces"}
             self.assertEqual(sum("spec" in e for e in largo.plan(vis, None, 5.0, 4.0)), n)
+
+
+    def test_cangrejo_flor_y_sombras_se_dibujan(self):
+        """25 dic: la concha caminaba sola sin cangrejo, la flor «sin color» era rosa y las sombras no salían."""
+        for voz, objeto, lugar in (("¡Una concha que camina sola por la arena!", "cangrejo", "playa"),
+                                   ("Su flor favorita se puso tristona.", "flor_marchita", "bosque"),
+                                   ("Kiki vio una sombra gigante en la pared de la cueva.", "sombra_kiki", "cueva"),
+                                   ("¡Una mitad para cada quien!", "media_fresa", "jardin"),
+                                   ("Una cometa sin cola.", "cometa_sin_cola", "colina")):
+            sc = {"narration_es": voz, "personajes": [], "escenario": {"lugar": lugar}}
+            self.assertTrue(any("VOZ_SIN_DIBUJO" in e for e in calidad.revisar_voz(sc)), voz)
+            sc["objetos"] = [{"nombre": objeto}]
+            self.assertEqual(calidad.revisar_voz(sc), [])
+            self.assertIsNotNone(scene.prop(objeto).getbbox())
+        sc = {"narration_es": "El cangrejito se escondió.", "personajes": [], "objetos": [{"nombre": "concha"}]}
+        self.assertEqual(calidad.revisar_voz(sc), [])
+
+    def test_en_los_largos_nadie_sale_cortado_ni_encimado(self):
+        """25 dic, «Las emociones»: Enty en 0.12 salía cortado y encima de Tito en 0.32."""
+        from enty import largo
+        gente = [{"nombre": n, "x": x} for n, x in (("enty", .12), ("tito", .32), ("kiki", .51), ("nubi", .69), ("lumi", .88))]
+        self.assertEqual(largo.gente_mal({"personajes": gente}), [])
+        puestos = [c["x"] for c in largo.colocar_gente({"personajes": gente})]
+        self.assertEqual(puestos, sorted(puestos))
+        self.assertEqual(largo.gente_mal({"personajes": [{"nombre": "tito", "x": .95}, {"nombre": "enty", "x": .9}]}), [])
+        bien = [{"nombre": "enty", "x": .3}, {"nombre": "tito", "x": .7}]
+        self.assertEqual(largo.colocar_gente({"personajes": bien}), bien)
 
 
 if __name__ == "__main__":

@@ -787,11 +787,17 @@ def blender_cmd(visual: dict, deporte: str, dur: float, idx: int, campo: Path, s
     return cmd
 
 
+def cuadros_3d(dur: float) -> int:
+    """Cuántos cuadros tiene una escena 3D. Blender recibe la duración con tres decimales, así que aquí se cuenta con la
+    misma: si no, a veces se esperaba un cuadro de más y la escena entera salía en 2D plano (revisión del 25 dic)."""
+    return max(2, int(round(round(dur, 3) * FPS_3D)))
+
+
 def unidades_3d(escenas: list[dict]) -> list[dict]:
     """Parte cada escena en pedazos de TROZO_3D cuadros. escenas: [{carpeta, visual, deporte, dur, idx, horizontal}]."""
     out = []
     for e in escenas:
-        n = max(2, int(round(e["dur"] * FPS_3D)))
+        n = cuadros_3d(e["dur"])
         for a in range(1, n + 1, TROZO_3D):
             out.append({**e, "desde": a, "hasta": min(n, a + TROZO_3D - 1)})
     return out
@@ -842,7 +848,7 @@ def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, s
     """Cuadros 3D con físicas de una escena: une los pedazos ya hechos en otras máquinas (trozos/*.mp4) o, si no
     hay y se permite, la renderiza aquí. Si falta algo o Blender falla regresa None y la escena va en 2D."""
     cuadros = carpeta / "cuadros"
-    n = max(2, int(round(dur * FPS_3D)))
+    n = cuadros_3d(dur)
     trozos = sorted((carpeta / "trozos").glob("*.mp4"))
     if not any(cuadros.glob("*.png")) and trozos:
         esperados = len(range(1, n + 1, TROZO_3D))
