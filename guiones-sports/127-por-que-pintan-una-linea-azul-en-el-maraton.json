@@ -1,0 +1,91 @@
+{
+  "slug": "por-que-pintan-una-linea-azul-en-el-maraton",
+  "deporte": "atletismo",
+  "tema": "curiosidades",
+  "title_es": "¿Para qué es la línea azul del maratón? 🏃",
+  "title_en": "What is the blue line in a marathon for? 🏃",
+  "miniatura": "¿Para qué es la línea azul?",
+  "description_es": "En muchos maratones hay una línea azul pintada en la calle. Marca la ruta más corta para que nadie corra de más. La primera, en Melbourne 1956, era verde.",
+  "description_en": "Many marathons have a blue line painted on the street. It marks the shortest route so nobody runs extra. The first one, at Melbourne 1956, was green.",
+  "hashtags": [
+    "Maraton",
+    "Atletismo",
+    "Running",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://aims-worldrunning.org/articles/293-the-blue-line.html",
+    "https://runabc.co.uk/the-story-behind-the-famous-blue-line"
+  ],
+  "verificado": "2026-12-27: línea verde en Melbourne 1956, azul para Montreal 1976, ruta más corta, azul para no confundirse con las marcas blancas y amarillas (las dos). En la práctica se separa un poco del trazo exacto, por eso se dice «casi».",
+  "scenes": [
+    {
+      "narration_es": "¿Para qué es la línea azul del maratón? Para no correr de más.",
+      "narration_en": "Why do they paint a blue line on the marathon street? So nobody runs extra.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Marca casi la ruta más corta: quien se abre en cada curva suma metros.",
+      "narration_en": "It marks nearly the shortest route: drift wide on every bend and you add meters without noticing.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La primera, en los Juegos de mil novecientos cincuenta y seis, era verde.",
+      "narration_en": "The first one, at the nineteen fifty-six Games, was green.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1956",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1956",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Después eligieron el azul, porque el blanco y el amarillo ya eran del tránsito.",
+      "narration_en": "Later they chose blue, because white and yellow already belonged to traffic.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "A veces la borran apenas pasa el último corredor. ¿Tú ya la seguiste? Comenta.",
+      "narration_en": "Some cities wash it off as soon as the last runner goes by. Have you followed it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

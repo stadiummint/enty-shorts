@@ -1,0 +1,101 @@
+{
+  "slug": "por-que-una-bici-no-puede-pesar-menos-de-6-8-kilos",
+  "deporte": "ciclismo",
+  "tema": "reglas",
+  "title_es": "¿Por qué una bici de carreras no puede ser más ligera? 🚴",
+  "title_en": "Why can't a racing bike be any lighter? 🚴",
+  "miniatura": "¿Bici demasiado ligera?",
+  "description_es": "Desde el año 2000, el reglamento de la UCI prohíbe competir con bicicletas de menos de 6.8 kilos. La idea era frenar la carrera tecnológica y evitar piezas peligrosamente ligeras. Hubo equipos que tuvieron que ponerle peso a sus bicis.",
+  "description_en": "Since 2000, UCI rules have banned racing on bikes under 6.8 kilos. The idea was to slow the technology race and avoid dangerously light parts. Some teams had to add weight to their bikes.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrance",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.bikeradar.com/features/tech/should-the-uci-bike-weight-limit-be-changed",
+    "https://www.cyclingnews.com/features/how-light-is-too-light",
+    "https://www.cyclingnews.com/pro-cycling/rules/lorena-wiebes-bike-weight-disqualification-how-did-it-happen-what-happens-next-and-whos-to-blame-heres-everything-we-know/"
+  ],
+  "verificado": "2026-12-27: mínimo de 6.8 kg vigente desde 2000 (las tres); motivo: seguridad y frenar la tecnología (BikeRadar, Cyclingnews); equipos que agregaron peso, como en el Tour de 2003 (Cyclingnews, BikeRadar).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué una bici de carreras no puede ser más ligera? Porque está prohibido.",
+      "narration_en": "Why can't a racing bike be any lighter? Because it's against the rules.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El reglamento exige un mínimo: seis kilos con ochocientos gramos.",
+      "narration_en": "The rulebook sets a minimum: six point eight kilos.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "6.8",
+        "unidad": "kg",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "6.8",
+          "etiqueta": "KILOS",
+          "etiqueta_en": "KILOS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Llegó en el año dos mil, por miedo a piezas tan ligeras que se rompieran.",
+      "narration_en": "The rule arrived in the year two thousand, over fears of parts so light they could break.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2000",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "2000",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Mejoraron tanto que, en el Tour de dos mil tres, una salió con pesas para cumplir.",
+      "narration_en": "Bikes got so good that, at the two thousand three Tour, one started with weights attached.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2003",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "2003",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¡Pesas en una bici de carreras! Más ligera no se puede. ¿Quitarías la regla? Comenta.",
+      "narration_en": "Weights on a racing bike! Any lighter is not allowed. Would you scrap the rule? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

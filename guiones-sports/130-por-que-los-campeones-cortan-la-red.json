@@ -1,0 +1,94 @@
+{
+  "slug": "por-que-los-campeones-cortan-la-red",
+  "deporte": "basquet",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué los campeones de básquet cortan la red? 🏀",
+  "title_en": "Why do basketball champions cut down the net? 🏀",
+  "miniatura": "¿Por qué cortan la red?",
+  "description_es": "En 1947, el entrenador Everett Case, de North Carolina State, quiso un recuerdo del título de su conferencia. No había escalera, así que sus jugadores lo cargaron para que cortara la red. La costumbre venía de las preparatorias de Indiana.",
+  "description_en": "In 1947, North Carolina State coach Everett Case wanted a souvenir of his conference title. There was no ladder, so his players lifted him up to cut down the net. The custom came from Indiana high schools.",
+  "hashtags": [
+    "Basquetbol",
+    "Basquet",
+    "Tradiciones",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Cutting_down_the_nets",
+    "https://www.nbcnewyork.com/news/sports/ncaab/cutting-down-nets-march-madness-tradition-origins/"
+  ],
+  "verificado": "2026-12-27: 1947, Everett Case, título de la Southern Conference, los jugadores lo cargaron (las dos); origen en preparatorias de Indiana (Wikipedia); sin escalera y el último corte para el entrenador (NBC).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los campeones de básquet cortan la red? Porque un entrenador quería un recuerdo.",
+      "narration_en": "Why do basketball champions cut down the net? Because a coach wanted a souvenir.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "canasta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos cuarenta y siete, su universidad ganó y él quiso la red.",
+      "narration_en": "In nineteen forty-seven his college won the title, and he wanted to take the net home.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1947",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 3,
+        "cifra": {
+          "valor": "1947",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "No había escalera, así que sus jugadores lo cargaron en hombros.",
+      "narration_en": "There was no ladder, so his players lifted him onto their shoulders.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "La idea la traía de Indiana, donde ya lo hacían los equipos de preparatoria.",
+      "narration_en": "He brought the idea from Indiana, where high school teams were already doing it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "canasta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy cada jugador corta un pedazo, y el último es del entrenador. ¿Tú lo guardarías? Comenta.",
+      "narration_en": "Today each player snips a piece, and the last cut is the coach's. Would you keep yours? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "canasta"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

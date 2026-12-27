@@ -1,0 +1,85 @@
+{
+  "slug": "para-que-sirven-los-carriles-que-flotan",
+  "deporte": "natacion",
+  "tema": "ciencia",
+  "title_es": "¿Para qué sirven los discos que flotan en la alberca? 🏊",
+  "title_en": "What are the floating discs in a pool for? 🏊",
+  "miniatura": "¿Para qué son esos discos?",
+  "description_es": "Las líneas que separan los carriles no solo marcan el camino: sus discos giran y rompen las olas para que no molesten al nadador de al lado. Las de discos anchos se estrenaron en los Juegos de Barcelona 1992.",
+  "description_en": "Lane lines don't just mark the way: their discs spin and break up the waves so they don't bother the swimmer next door. The wide-disc version debuted at the Barcelona 1992 Games.",
+  "hashtags": [
+    "Natacion",
+    "JuegosOlimpicos",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.worldaquatics.com/news/3704436/taming-a-swimmers-wake-a-look-into-the-history-and-innovative-spirit-of-malmstem-ab",
+    "https://swimswam.com/malmsten-unwavering-olympic-success/",
+    "https://patents.google.com/patent/US3755829A/en"
+  ],
+  "verificado": "2026-12-27: antes, cuerdas con flotadores que casi no calmaban las olas (World Aquatics); discos que giran y absorben la energía de la ola (patente de 1973); entrenador sueco Tommy Malmsten, Montreal 1976 y discos de 15 cm en Barcelona 1992 (World Aquatics, SwimSwam).",
+  "scenes": [
+    {
+      "narration_es": "¿Para qué sirven los discos que flotan entre los carriles? Para matar las olas.",
+      "narration_en": "What are the floating discs between swimming lanes for? To kill the waves.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Cada nadador hace olas, y sin freno le pegarían al de al lado.",
+      "narration_en": "Every swimmer makes waves, and with nothing to stop them they'd hit the next lane.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los discos giran con el agua y le quitan la fuerza.",
+      "narration_en": "The discs spin when the water hits them, and that takes away its force.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Antes eran cuerdas con flotadores, hasta que un entrenador sueco se hartó de tanta ola.",
+      "narration_en": "They used to be ropes with floats, until a Swedish coach got fed up with the waves.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Los más grandes se estrenaron en Barcelona noventa y dos. ¿Te has colgado de uno? Comenta.",
+      "narration_en": "The big discs debuted in Barcelona in nineteen ninety-two. Ever hung on one? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "1992",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

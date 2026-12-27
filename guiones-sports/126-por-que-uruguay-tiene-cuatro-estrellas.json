@@ -1,0 +1,103 @@
+{
+  "slug": "por-que-uruguay-tiene-cuatro-estrellas",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Uruguay lleva 4 estrellas si ganó 2 Mundiales? ⚽",
+  "title_en": "Why does Uruguay wear 4 stars with only 2 World Cups? ⚽",
+  "miniatura": "¿4 estrellas con 2 Mundiales?",
+  "description_es": "Uruguay ganó los Mundiales de 1930 y 1950, pero su camiseta lleva cuatro estrellas. Las otras dos son por los torneos olímpicos de 1924 y 1928, que se jugaron antes de que existiera el Mundial.",
+  "description_en": "Uruguay won the 1930 and 1950 World Cups, but its shirt has four stars. The other two stand for the 1924 and 1928 Olympic tournaments, played before the World Cup existed.",
+  "hashtags": [
+    "Futbol",
+    "Uruguay",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Four_stars_above_Uruguay%27s_football_crest",
+    "https://www.montevideo.com.uy/Deportes/-Por-que-Uruguay-deberia-mantener-sus-cuatro-estrellas--Cuando-empezo-a-usarlas--uc794030"
+  ],
+  "verificado": "2026-12-27: estrellas por 1924, 1928, 1930 y 1950, en la camiseta desde 1992; en 2021 la FIFA pidió quitar dos y Uruguay las conservó (las dos). El reconocimiento oficial se discute: se cuenta como la postura de Uruguay.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Uruguay lleva cuatro estrellas si solo ganó dos Mundiales?",
+      "narration_en": "Why does Uruguay wear four stars if it only won two World Cups?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "objeto": "playera_URU",
+        "equipo": "URU"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Dos son por mil novecientos treinta y mil novecientos cincuenta. Las otras son anteriores.",
+      "narration_en": "Two are for nineteen thirty and nineteen fifty. The others came earlier.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          1930,
+          1950
+        ]
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "URU"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil novecientos veinticuatro y mil novecientos veintiocho ganó el fútbol de los Juegos Olímpicos.",
+      "narration_en": "In nineteen twenty-four and nineteen twenty-eight it won Olympic soccer.",
+      "visual": {
+        "tipo": "linea_tiempo",
+        "anios": [
+          1924,
+          1928
+        ]
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "festejar",
+        "grupo": 3,
+        "cifra": {
+          "valor": "1924",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Para Uruguay, esos torneos eran el campeonato del mundo de su época.",
+      "narration_en": "For Uruguay, those tournaments were the world championship of their day.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "presentar",
+        "objeto": "medalla"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En dos mil veintiuno la FIFA pidió quitar dos, y ahí siguen las cuatro. ¿Son justas? Comenta.",
+      "narration_en": "In twenty twenty-one FIFA asked to remove two, and all four are still there. Fair? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "objeto": "playera_URU"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "por-que-un-foul-cuenta-como-strike",
+  "deporte": "beisbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué un foul cuenta como strike? ⚾",
+  "title_en": "Why does a foul ball count as a strike? ⚾",
+  "miniatura": "¿Por qué el foul es strike?",
+  "description_es": "Hasta 1900, un foul no contaba como strike, y había bateadores que se quedaban pegando fouls hasta conseguir la base por bolas. La Liga Nacional cambió la regla en 1901 y la Americana la adoptó para 1903.",
+  "description_en": "Until 1900 a foul ball was not a strike, and some hitters kept fouling pitches off until they earned a walk. The National League changed the rule in 1901 and the American League adopted it for 1903.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://sabr.org/bioproj/person/roy-thomas-2/",
+    "https://www.baseball-reference.com/bullpen/foul_strike_rule"
+  ],
+  "verificado": "2026-12-27: Roy Thomas (Filadelfia) y sus fouls, hasta 27 en un turno según se cuenta (SABR); Liga Nacional 1901 (las dos); Liga Americana desde 1903 (Baseball Reference). El 27 se dice como «cuentan».",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué un foul cuenta como strike? Por un bateador que no se dejaba ponchar.",
+      "narration_en": "Why does a foul ball count as a strike? Because of a hitter who refused to strike out.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antes, un foul no costaba nada. Podías pegar los que quisieras.",
+      "narration_en": "Back then, a foul cost nothing. You could hit as many as you wanted.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Cuentan que uno de Filadelfia llegó a pegar veintisiete en un solo turno.",
+      "narration_en": "They say one Philadelphia hitter fouled off twenty-seven in a single at-bat.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "27"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "27",
+          "etiqueta": "FOULS",
+          "etiqueta_en": "FOULS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El pitcher se cansaba, el público se aburría y él caminaba a primera.",
+      "narration_en": "The pitcher got tired, the crowd got bored, and he strolled to first base.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "lanzar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En mil novecientos uno cambió la regla: los dos primeros fouls son strikes. ¿Es justo? Comenta.",
+      "narration_en": "In nineteen oh one the rule changed: the first two fouls are strikes. Is that fair? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "1901",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "por-que-el-arbitro-cuenta-con-los-dedos-al-portero",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el árbitro le cuenta con los dedos al portero? ⚽",
+  "title_en": "Why does the referee count on their fingers at the keeper? ⚽",
+  "miniatura": "¿Qué le cuenta el árbitro?",
+  "description_es": "Desde la temporada 2025-26, si el portero retiene el balón con las manos más de ocho segundos, es tiro de esquina para el rival. El árbitro marca los últimos cinco segundos con la mano. Antes eran seis segundos y tiro libre indirecto, pero casi nunca se pitaba.",
+  "description_en": "Since the 2025-26 season, a goalkeeper who holds the ball for more than eight seconds gives away a corner. The referee counts down the last five seconds by hand. It used to be six seconds and an indirect free kick, but it was hardly ever called.",
+  "hashtags": [
+    "Futbol",
+    "Reglas",
+    "Porteros",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.theifab.com/news/the-ifab-tackles-goalkeeper-time-wasting",
+    "https://www.skysports.com/football/news/11095/13321150/eight-second-rule-to-reduce-time-wasting-by-goalkeepers-approved-for-next-season"
+  ],
+  "verificado": "2026-12-27: ocho segundos, tiro de esquina y cuenta visual de cinco segundos desde 2025-26 (las dos); la de seis segundos casi no se pitaba y solo hubo cuatro castigos en cientos de partidos de prueba (Sky Sports).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el árbitro le cuenta con los dedos al portero? Porque se le acaba el tiempo.",
+      "narration_en": "Why does the referee count on their fingers at the goalkeeper? Because time is running out.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Desde dos mil veinticinco, solo puede retener el balón ocho segundos.",
+      "narration_en": "Since twenty twenty-five, the keeper can hold the ball for only eight seconds.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true,
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los últimos cinco se los marca el árbitro con la mano en alto.",
+      "narration_en": "The referee signals the last five with a raised hand.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true,
+        "cifra": {
+          "valor": "5",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Si se pasa, es tiro de esquina para el rival.",
+      "narration_en": "Go over, and it's a corner kick for the other team.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Antes eran seis segundos y tiro libre, pero casi nadie lo pitaba. ¿Ya viste que lo marquen? Comenta.",
+      "narration_en": "It used to be six seconds and a free kick, but hardly anyone called it. Have you seen it given? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "objeto": "silbato"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

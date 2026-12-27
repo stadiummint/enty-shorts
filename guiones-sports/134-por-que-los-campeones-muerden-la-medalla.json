@@ -1,0 +1,92 @@
+{
+  "slug": "por-que-los-campeones-muerden-la-medalla",
+  "deporte": "general",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué los campeones muerden la medalla? 🥇",
+  "title_en": "Why do champions bite their medals? 🥇",
+  "miniatura": "¿Por qué la muerden?",
+  "description_es": "Antes se mordían las monedas para saber si eran de oro. Los campeones olímpicos lo hacen por otra razón: se lo piden los fotógrafos. Las últimas medallas de oro puro se dieron en 1912, y en 2010 un atleta alemán se rompió un diente posando.",
+  "description_en": "People used to bite coins to check if they were gold. Olympic champions do it for another reason: photographers ask them to. The last pure gold medals were awarded in 1912, and in 2010 a German athlete chipped a tooth posing.",
+  "hashtags": [
+    "JuegosOlimpicos",
+    "Medallas",
+    "Deportes",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://olympics.com/en/news/olympic-winners-athlete-bite-medal",
+    "https://www.mentalfloss.com/sports/olympics/why-do-olympians-bite-their-medals"
+  ],
+  "verificado": "2026-12-27: lo piden los fotógrafos, costumbre de morder monedas y diente roto de David Moeller en 2010 con su medalla de plata (las dos); oro puro hasta 1912 (Olympics.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los campeones muerden la medalla? No es para ver si es de oro.",
+      "narration_en": "Why do champions bite their medals? It's not to check if they're gold.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Eso se hacía con las monedas: en el oro, el diente deja marca.",
+      "narration_en": "People did that with coins: gold is soft, and teeth leave a mark.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Las últimas olímpicas de oro puro se dieron en mil novecientos doce.",
+      "narration_en": "The last pure gold Olympic medals were awarded in nineteen twelve.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1912",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla",
+        "cifra": {
+          "valor": "1912",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Se lo piden los fotógrafos, porque esa foto llega a las portadas.",
+      "narration_en": "They bite because photographers ask them to: that picture makes the front page.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "titulo_periodico": "ORO"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En dos mil diez, un alemán se rompió un diente posando así. ¿Tú la morderías? Comenta.",
+      "narration_en": "In twenty ten, a German athlete chipped a tooth posing like that. Would you bite it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "medalla"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

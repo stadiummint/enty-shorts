@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-los-tenistas-cambian-de-lado",
+  "deporte": "tenis",
+  "tema": "reglas",
+  "title_es": "¿Por qué los tenistas cambian de lado? 🎾",
+  "title_en": "Why do tennis players switch sides? 🎾",
+  "miniatura": "¿Por qué cambian de lado?",
+  "description_es": "En el tenis, los jugadores cambian de lado después del primer juego, del tercero y de cada juego impar, para que los dos sufran el mismo sol y el mismo viento. Tienen 90 segundos, menos en el primer cambio de cada set.",
+  "description_en": "In tennis, players change ends after the first, third and every odd game, so both face the same sun and wind. They get 90 seconds, except at the first changeover of each set.",
+  "hashtags": [
+    "Tenis",
+    "Reglas",
+    "GrandSlam",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf",
+    "https://www.tennis.com/baseline/articles/breaking-the-rules-making-changes-to-the-changeover"
+  ],
+  "verificado": "2026-12-27: reglas 10 y 29: juegos impares, 90 segundos, sin descanso tras el primer juego del set, cada seis puntos en la muerte súbita (reglamento 2026); motivo: emparejar condiciones como el sol y el viento (Tennis.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los tenistas cambian de lado a cada rato? Por culpa del sol y del viento.",
+      "narration_en": "Why do tennis players keep switching sides? Blame the sun and the wind.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "De un lado el sol te ciega al sacar. Del otro, no.",
+      "narration_en": "On one side the sun blinds you when you serve. On the other, it doesn't.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Para que sea parejo, cambian después de cada juego impar: uno, tres, cinco.",
+      "narration_en": "To keep it fair, they switch after every odd game: one, three, five.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1 3 5",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Tienen noventa segundos, pero en el primer cambio del set no hay descanso.",
+      "narration_en": "They get ninety seconds. But at the first switch of each set, there is no rest.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "90",
+        "unidad": "s"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "90",
+          "etiqueta": "SEGUNDOS",
+          "etiqueta_en": "SECONDS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así el sol les toca a los dos. ¿Sol o viento, qué estorba más? Comenta.",
+      "narration_en": "That way they both get the sun. Sun or wind, which bothers you more? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "dura",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

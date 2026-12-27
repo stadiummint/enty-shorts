@@ -1,0 +1,102 @@
+{
+  "slug": "por-que-se-llama-chilena",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué se llama chilena esa patada? ⚽",
+  "title_en": "Why is the bicycle kick called a «chilena»? ⚽",
+  "miniatura": "¿Por qué se llama chilena?",
+  "description_es": "La historia más contada dice que la chilena nació en 1914 en Talcahuano, Chile, con Ramón Unzaga, un jugador nacido en España. El nombre se quedó después de la Copa América de 1916. En Perú le dicen chalaca, por el Callao.",
+  "description_en": "The most common story says the bicycle kick was born in 1914 in Talcahuano, Chile, with Ramón Unzaga, a player born in Spain. The name «chilena» stuck after the 1916 Copa América. In Peru it is called a chalaca, after Callao.",
+  "hashtags": [
+    "Futbol",
+    "Chilena",
+    "CopaAmerica",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.eluniverso.com/deportes/columnistas-deportes/chalaca-o-chilena-una-joya-sudamericana-nota/",
+    "https://en.wikipedia.org/wiki/Ram%C3%B3n_Unzaga"
+  ],
+  "verificado": "2026-12-27: Unzaga, 1914, estadio El Morro de Talcahuano, nacido en el País Vasco; el nombre «chilena» tras la Copa América de 1916 (las dos); en Perú, chalaca (El Universo). El origen se discute: se dice «cuentan».",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué se llama chilena esa patada de espaldas? Cuentan que la inventó un español.",
+      "narration_en": "Why is the bicycle kick called a chilena in Spanish? The story says a Spaniard invented it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Vivía en Talcahuano, un puerto de Chile, y la estrenó en mil novecientos catorce.",
+      "narration_en": "He lived in Talcahuano, a port in Chile, and first tried it in nineteen fourteen.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1914",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "patear",
+        "objeto": "balon_cafe",
+        "cifra": {
+          "valor": "1914",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Dos años después la hizo en Argentina, en la primera Copa América.",
+      "narration_en": "Two years later he did it in Argentina, at the first Copa América.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1916",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "noche": false,
+        "accion": "festejar",
+        "grupo": 3,
+        "cifra": {
+          "valor": "1916",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Como jugaba para Chile, la gente la llamó «la chilena».",
+      "narration_en": "Since he played for Chile, people called it «the Chilean».",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "CHI"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Pero en Perú le dicen chalaca, y aseguran que nació en el Callao. ¿Tú cómo le dices? Comenta.",
+      "narration_en": "But in Peru it's the chalaca, and they swear it was born in Callao. What do you call it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "PER"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

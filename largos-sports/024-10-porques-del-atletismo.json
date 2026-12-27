@@ -1,0 +1,836 @@
+{
+  "slug": "10-porques-del-atletismo",
+  "title_es": "10 porqués del atletismo que casi nadie sabe responder 🏃",
+  "title_en": "10 track and field whys almost nobody can answer 🏃",
+  "miniatura": "¿Por qué un martillo sin martillo?",
+  "description_es": "¿Por qué el martillo no parece un martillo? ¿Por qué la bala pesa 7.26 kilos? ¿Puede ganar la liebre? Diez porqués del atletismo, cada uno con dos fuentes o más.",
+  "description_en": "Why doesn't the hammer look like a hammer? Why does the shot weigh 7.26 kilos? Can the pacemaker win? Ten track and field whys, each checked against two or more sources.",
+  "tags": [
+    "atletismo",
+    "datos curiosos del atletismo",
+    "lanzamiento de martillo",
+    "carrera de relevos",
+    "maratón",
+    "Juegos Olímpicos",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Atletismo",
+    "JuegosOlimpicos",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-27: cada dato con 2 fuentes abiertas. La leyenda irlandesa del martillo se cuenta como leyenda. 800 m de 1928: arrancaron nueve y terminaron las nueve (Olympics.com). Foto de llegada: siete centésimas entre Miller y Felix (Sports Illustrated).",
+  "intro": [
+    {
+      "narration_es": "¿Por qué el lanzamiento de martillo se hace con algo que no se parece en nada a un martillo?",
+      "narration_en": "Why is the hammer throw done with something that looks nothing like a hammer?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy respondemos diez porqués del atletismo, el deporte que todos hicimos alguna vez en la escuela.",
+      "narration_en": "Today we answer ten whys about track and field, the sport we all tried once at school.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "10"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un pescuezo que no cuenta, una liebre que ganó un coche y una mentira que duró treinta y dos años.",
+      "narration_en": "There's a neck that doesn't count, a rabbit that won a car and a lie that lasted thirty-two years.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El martillo que no es martillo",
+      "capitulo_en": "The hammer that isn't a hammer",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Hammer_throw",
+        "https://worldathletics.org/disciplines/throws/hammer-throw"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué se llama martillo si es una bola con un cable? Porque antes sí era un martillo.",
+          "narration_en": "Why is it called a hammer if it's a ball on a wire? Because it used to be one.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En la Edad Media, en Escocia e Inglaterra, la gente competía lanzando mazos de verdad, con mango de madera.",
+          "narration_en": "In the Middle Ages, in Scotland and England, people competed by throwing real sledgehammers.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Una leyenda irlandesa va más atrás: un guerrero que arrancó la rueda de un carro y la lanzó lejísimos.",
+          "narration_en": "An Irish legend goes further back: a warrior who took a chariot wheel and hurled it far away.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy son tres piezas: una bola de metal, un cable de acero y una agarradera.",
+          "narration_en": "Today it has three parts: a metal ball, a steel wire and a grip.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La de los hombres pesa siete kilos con doscientos sesenta gramos; la de las mujeres, cuatro kilos.",
+          "narration_en": "The men's weighs seven point two six kilos; the women's, four kilos.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "7.26",
+                "valor": 7.26
+              },
+              {
+                "etiqueta": "4",
+                "valor": 4
+              }
+            ],
+            "unidad": "kg"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El atleta gira y gira, y por eso lanza desde adentro de una jaula de diez metros de alto.",
+          "narration_en": "The athlete spins and spins, which is why they throw from inside a cage ten meters high.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "10",
+            "unidad": "m"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Los hombres compiten en los Juegos desde mil novecientos. Las mujeres tuvieron que esperar cien años exactos.",
+          "narration_en": "Men have competed at the Games since nineteen hundred. Women had to wait exactly one hundred years.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              1900,
+              2000
+            ]
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La bala que sí era una bala",
+      "capitulo_en": "The shot that really was a shot",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Shot_put",
+        "https://worldathletics.org/disciplines/throws/shot-put"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y por qué se llama lanzamiento de bala? Aquí el nombre es literal: eran balas de cañón.",
+          "narration_en": "And why is it called the shot put? Here the name is literal: they were cannonballs.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En la Edad Media, los soldados competían a ver quién lanzaba más lejos una bala de cañón.",
+          "narration_en": "In the Middle Ages, soldiers held contests to see who could hurl a cannonball the farthest.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Por eso pesa una cantidad tan rara: siete kilos con doscientos sesenta gramos.",
+          "narration_en": "And its weight is such an odd number: seven point two six kilos.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7.26",
+            "unidad": "kg"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En libras es un número redondo: dieciséis. El deporte tomó forma en Gran Bretaña, donde todo se medía en libras.",
+          "narration_en": "In pounds it's a round number: sixteen. The sport took shape in Great Britain, where everything was measured in pounds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "16"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y ojo, que en realidad no se lanza: se empuja, con la mano pegada al cuello.",
+          "narration_en": "And note that it isn't really thrown: it's pushed, starting with the hand against the neck.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Durante décadas nadie giraba antes de soltarla, hasta que un soviético, Aleksandr Baryshnikov, empezó a dar vueltas como trompo.",
+          "narration_en": "For decades nobody spun before releasing it, until a Soviet, Aleksandr Baryshnikov, began turning like a top.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1972"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En mil novecientos setenta y seis, con ese giro, puso el récord del mundo en veintidós metros.",
+          "narration_en": "In nineteen seventy-six, with that spin, he set the world record at twenty-two meters.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22",
+            "unidad": "m"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El relevo que llenó un estadio",
+      "capitulo_en": "The relay that filled a stadium",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://pennrelays.com/sports/2018/11/2/about-the-relays.aspx",
+        "https://worldathletics.org/heritage/plaque/news/heritage-plaque-penn-relays"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde salieron las carreras de relevos? En buena parte, de una universidad que no quería aburrir a su público.",
+          "narration_en": "Where did relay races come from? In good part, from a university that didn't want to bore its crowd.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa y tres, la de Pensilvania buscaba animar su competencia de primavera.",
+          "narration_en": "In eighteen ninety-three, the University of Pennsylvania wanted to liven up its spring meet.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1893"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La idea: cuatro corredores por equipo, un cuarto de milla cada uno. Invitaron a Princeton.",
+          "narration_en": "The idea: four runners per team, a quarter mile each. They invited Princeton.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Princeton ganó por ocho yardas. Al año siguiente, los de casa se cobraron la revancha.",
+          "narration_en": "Princeton won by eight yards. The next year, the home side got its revenge.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8",
+            "unidad": "yd"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Dos años después hicieron un festival solo de relevos, y llegaron cinco mil personas.",
+          "narration_en": "Two years later they staged a whole relay meet, and five thousand people came.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5000"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo curioso es que no había testigo. El que llegaba tenía que tocar la mano de su compañero.",
+          "narration_en": "The curious part: there was no baton. The runner coming in had to touch the next one.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El famoso palito apareció en los Juegos hasta mil novecientos doce, junto con la zona de entrega.",
+          "narration_en": "The famous stick only reached the Games in nineteen twelve, along with the exchange zone.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1912"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las vallas que no perdonaban",
+      "capitulo_en": "The hurdles that showed no mercy",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/110_metres_hurdles",
+        "https://en.wikipedia.org/wiki/Hurdling"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se vale tirar las vallas? Hoy sí. Hace un siglo te podían descalificar.",
+          "narration_en": "Are you allowed to knock hurdles over? Today, yes. A century ago you could be disqualified.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Las primeras carreras, en Inglaterra, usaban barreras de madera tan pesadas que chocar con una dolía de verdad.",
+          "narration_en": "The first races, in England, used wooden barriers so heavy that hitting one really hurt.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1830"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Muchos corredores no volaban: brincaban, caían con los dos pies y volvían a arrancar.",
+          "narration_en": "Many runners didn't fly over: they jumped, landed on both feet and started again.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hasta mil novecientos treinta y cinco, si tirabas más de tres, quedabas fuera.",
+          "narration_en": "Until nineteen thirty-five, if you knocked down more than three, you were out.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ese año llegó la valla en forma de ele, que cae hacia adelante cuando la golpeas.",
+          "narration_en": "That year came the L-shaped hurdle, which tips forward when you hit it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1935"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lleva un contrapeso: puedes tirarla, pero cada golpe te roba tiempo. La valla misma cobra el castigo.",
+          "narration_en": "It has a counterweight: you can knock it over, but every hit costs you time. The hurdle hands out the penalty.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "¿Y la altura? Un metro con siete, más o menos, porque en mil ochocientos sesenta y cuatro la midieron en pulgadas: cuarenta y dos.",
+          "narration_en": "And the height? About one meter seven, because in eighteen sixty-four they measured it in inches: forty-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1864"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los sirvientes que caminaban por dinero",
+      "capitulo_en": "The servants who walked for money",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://olympics.com/en/news/all-you-need-to-know-about-race-walking",
+        "https://worldathletics.org/disciplines/race-walks/20-kilometres-race-walk",
+        "https://en.wikipedia.org/wiki/Racewalking"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué existe una carrera donde está prohibido correr? La marcha nació al lado de un carruaje.",
+          "narration_en": "Why is there a race where running is banned? Race walking was born beside a carriage.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Hace unos tres siglos, los nobles ingleses viajaban en coche de caballos, y sus sirvientes iban a pie, junto a las ruedas.",
+          "narration_en": "Some three centuries ago, English nobles rode in coaches, and their footmen walked beside the wheels.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un día los patrones quisieron saber cuál sirviente caminaba mejor. Hubo carreras de seis días.",
+          "narration_en": "One day the masters wanted to know whose footman walked best. Some races lasted six days.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hoy hay dos reglas. La primera: siempre debe haber un pie en el suelo.",
+          "narration_en": "Today there are two rules. The first: one foot must always be on the ground.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La segunda: la pierna que avanza va estirada hasta que el cuerpo pasa sobre ella. De ahí el movimiento de cadera.",
+          "narration_en": "The second: the leading leg stays straight until the body passes over it. Hence that famous hip swing.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y los jueces lo revisan a simple vista, sin cámaras. Con tres tarjetas rojas de jueces distintos, quedas fuera.",
+          "narration_en": "And judges check it with the naked eye, not with cameras. Three red cards and you're out.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En video se nota que casi todos despegan un instante. Si el ojo no lo ve, se vale.",
+          "narration_en": "On video, you can see most of them leave the ground for an instant. If the eye misses it, it's fine.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La cabeza no cuenta",
+      "capitulo_en": "The head doesn't count",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://www.si.com/olympics/2016/08/16/rio-olympics-400-meters-shaunae-miller-dive-allyson-felix",
+        "https://qz.com/759267/this-is-a-totally-fair-way-to-win-an-olympic-gold-medal-in-track",
+        "https://en.wikipedia.org/wiki/Photo_finish"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los velocistas se avientan con el pecho en la meta? Porque es lo único que cuenta.",
+          "narration_en": "Why do sprinters lunge at the line with their chest? Because it's the only thing that counts.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ni la cabeza, ni el cuello, ni los brazos, ni los pies: gana el primer torso que llega a la línea.",
+          "narration_en": "Not the head, the neck, the arms or the feet: the first torso to reach the line wins.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Para verlo hay una cámara muy rara, que no mira la pista entera: solo mira la rayita de la meta.",
+          "narration_en": "To see it there's a very odd camera that doesn't look at the whole track: only at the finish line.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Toma miles de rebanadas por segundo y las pega una junto a otra. Por eso los corredores salen estirados.",
+          "narration_en": "It takes thousands of slices per second and joins them side by side. That's why runners look stretched.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En los Juegos ya había cámara en mil novecientos doce, en Estocolmo.",
+          "narration_en": "The Games already had a camera in nineteen twelve, in Stockholm.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1912"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En Río, en dos mil dieciséis, la bahameña Shaunae Miller se lanzó de clavado en la final de cuatrocientos metros.",
+          "narration_en": "In Rio, in twenty sixteen, Shaunae Miller of the Bahamas dived across the line in the four hundred meter final.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2016"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ganó por siete centésimas. Hubo quejas, pero es legal: su torso llegó primero, aunque llegara acostado.",
+          "narration_en": "She won by seven hundredths. People complained, but it's legal: her torso got there first, even lying down.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "0.07",
+            "unidad": "s"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La pista que nació para caballos",
+      "capitulo_en": "The track that was made for horses",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/All-weather_running_track",
+        "https://olympics.com/ioc/news/a-major-leap-in-track-technology"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué las pistas parecen de goma? El cambio olímpico llegó en México, en mil novecientos sesenta y ocho.",
+          "narration_en": "Why do tracks look like rubber? The Olympic change came in Mexico, in nineteen sixty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1968"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes se corría sobre tierra y ceniza molida. Si llovía, había lodo; si no llovía, había polvo.",
+          "narration_en": "Before that, people ran on dirt and crushed cinders. When it rained, there was mud.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Una empresa de Estados Unidos desarrolló una superficie sintética pensada, al principio, para las carreras de caballos.",
+          "narration_en": "An American company developed a synthetic surface first meant for horse racing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La marca se llamaba Tartán, y en muchos países así le decimos todavía a cualquier pista.",
+          "narration_en": "The brand was called Tartan, and in many countries people still call any track that.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Quien la vendió para los Juegos conocía el tema: Bill Nieder, campeón olímpico de bala.",
+          "narration_en": "The man who sold it for the Games knew the sport: Bill Nieder, an Olympic shot put champion.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La pista nueva devolvía el impulso, y México está a más de dos mil metros de altura. Fue una lluvia de récords.",
+          "narration_en": "The new track gave energy back, and Mexico City sits over two thousand meters up. Records rained down.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Desde entonces, todos los Juegos se han corrido en pista sintética. La ceniza se quedó en las fotos viejas.",
+          "narration_en": "Since then, every Games has used a synthetic track. Cinders stayed behind in the old photos.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "bandera_meta"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La liebre que se ganó un coche",
+      "capitulo_en": "The rabbit that won a car",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://www.deseret.com/1994/3/7/19095662/pilkington-stuns-field-in-marathon/",
+        "https://www.washingtontimes.com/news/2004/apr/11/20040411-014911-2179r/",
+        "https://en.wikipedia.org/wiki/Pacemaker_(running)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en algunas carreras hay corredores a los que les pagan por no terminar? Son las liebres.",
+          "narration_en": "Why do some races have runners who get paid not to finish? They're called rabbits.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Su trabajo es ir adelante, marcar el ritmo y cortar el aire para los demás. Luego se salen.",
+          "narration_en": "Their job is to lead, set the pace and cut through the air for the rest. Then they step off.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se volvieron famosas en mil novecientos cincuenta y cuatro: dos ayudaron a correr la primera milla en menos de cuatro minutos.",
+          "narration_en": "They became famous in nineteen fifty-four: two of them helped run the first mile under four minutes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1954"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero ¿y si la liebre no se sale? En el maratón de Los Ángeles de mil novecientos noventa y cuatro pasó.",
+          "narration_en": "But what if the rabbit doesn't stop? At the nineteen ninety-four Los Angeles Marathon, it happened.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1994"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "A Paul Pilkington lo contrataron para ir adelante hasta un poco más de la mitad. Para entonces iba muy adelante de todos.",
+          "narration_en": "Paul Pilkington was hired to lead until just past halfway. By then he was well ahead of everyone.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Se sentía bien, así que siguió. Ganó en dos horas, doce minutos y trece segundos.",
+          "narration_en": "He felt good, so he kept going. He won in two hours, twelve minutes and thirteen seconds.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2:12:13"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El segundo lugar cruzó la meta creyendo que había ganado. La liebre se llevó el premio y un coche nuevo.",
+          "narration_en": "The runner-up thought the rabbit had dropped out long ago. The rabbit took the prize money and a new car.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La mentira de los ochocientos metros",
+      "capitulo_en": "The eight hundred meter lie",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://olympics.com/en/news/in-amsterdam-in-1928-lina-radke-was-the-first-female-olympic-800m-champion-but",
+        "https://worldathletics.org/heritage/plaque/list/lina-radke",
+        "https://en.wikipedia.org/wiki/800_metres"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué las mujeres pasaron treinta y dos años sin correr ochocientos metros en los Juegos? Por una mentira.",
+          "narration_en": "Why did women go thirty-two years without running eight hundred meters at the Games? Because of a lie.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "32"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Ámsterdam, en mil novecientos veintiocho, se corrió la prueba por primera vez.",
+          "narration_en": "In Amsterdam, in nineteen twenty-eight, the event was run for the first time.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1928"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ganó la alemana Lina Radke, con récord del mundo: dos minutos con diecisiete segundos, casi exactos, y con una japonesa pegada a sus talones.",
+          "narration_en": "Germany's Lina Radke won in world record time: just under two minutes and seventeen seconds, with a Japanese runner right behind her.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "cronometro"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero un periodista escribió que habían corrido once pobres mujeres, y que cinco abandonaron y cinco se desplomaron.",
+          "narration_en": "But one reporter wrote of eleven wretched women, with five dropping out and five collapsing.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La película y los registros dicen otra cosa: arrancaron nueve y llegaron las nueve.",
+          "narration_en": "The film and the records say otherwise: nine started, and all nine finished.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Estaban cansadas, claro, como cualquiera después de una final. Pero el escándalo bastó para quitar la prueba.",
+          "narration_en": "They were tired, of course, like anyone after a final. But the uproar was enough to drop the event.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Volvió en Roma, en mil novecientos sesenta. Hoy las mujeres corren todas las distancias, desde los cien metros hasta el maratón.",
+          "narration_en": "It returned in Rome, in nineteen sixty. Today women run every distance, from the hundred meters to the marathon.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1960"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La plastilina que cazaba tramposos",
+      "capitulo_en": "The clay that caught fouls",
+      "deporte": "atletismo",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Long_jump",
+        "https://worldathletics.org/news/news/competition-rule-changes-november-2021",
+        "https://past.jamaica-gleaner.com/article/sports/20220329/mixed-reviews-new-tech-jump-events"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué había plastilina en el salto de longitud? Para descubrir pisadas que nadie veía.",
+          "narration_en": "Why was there modeling clay in the long jump? To catch footprints nobody could see.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El saltador llega a toda velocidad y despega de una tabla de veinte centímetros.",
+          "narration_en": "The jumper arrives at full speed and takes off from a board twenty centimeters wide.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20",
+            "unidad": "cm"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Si se pasa de la línea, aunque sea por un pelito, el salto no vale. Pero ¿quién alcanza a verlo?",
+          "narration_en": "Go past the line, even by a hair, and the jump doesn't count. But who can see that?",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Por eso, justo después de la tabla, se ponía una tira de plastilina. Si quedaba la marca del zapato, era nulo.",
+          "narration_en": "So right after the board there was a strip of clay. If the shoe left a mark, it was a foul.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "silbato"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En dos mil veintiuno la regla se hizo más clara: no se puede romper el plano de la línea, ni siquiera en el aire.",
+          "narration_en": "In twenty twenty-one the rule got clearer: you can't break the plane of the line, not even in the air.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2021"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y en dos mil veintidós, en un Mundial bajo techo, la plastilina le dejó el lugar a un sistema electrónico: luz verde o luz roja.",
+          "narration_en": "And in twenty twenty-two, at an indoor world championship, clay gave way to an electronic system: green light or red light.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2022"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "No a todos les gustó el cambio. La plastilina, al menos, cualquiera se podía acercar a verla con sus propios ojos.",
+          "narration_en": "Not everyone in the sport was happy. With clay, at least, you could go and look.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "medalla"
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Mazos, balas de cañón, sirvientes y liebres. El deporte más simple del mundo está lleno de historias raras.",
+      "narration_en": "Sledgehammers, cannonballs, footmen and rabbits. The simplest sport in the world is full of odd stories.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál no te sabías? ¿Y qué prueba hacías tú en la escuela? Cuéntanos en los comentarios.",
+      "narration_en": "Which one was new to you? And what event did you do at school? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "slug": "11-apodos-de-selecciones-y-por-que-se-llaman-asi",
+  "title_es": "¿Por qué les dicen así? 11 apodos de selecciones de fútbol ⚽",
+  "title_en": "Why are they called that? 11 national team nicknames ⚽",
+  "miniatura": "¿Por qué la Vinotinto?",
+  "description_es": "¿Por qué Venezuela es la Vinotinto, Bélgica los Diablos Rojos y Honduras la catracha? Once apodos de selecciones y la historia detrás de cada uno, con dos fuentes o más.",
+  "description_en": "Why is Venezuela the Red Wine, Belgium the Red Devils and Honduras the Catrachos? Eleven national team nicknames and the story behind each, checked against two or more sources.",
+  "tags": [
+    "apodos de selecciones",
+    "selecciones de fútbol",
+    "por qué se llama la Vinotinto",
+    "la Celeste",
+    "ticos y catrachos",
+    "Diablos Rojos",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Selecciones",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-27: cada dato con 2 fuentes abiertas. El origen de «tico» se cuenta como teoría. Vinotinto: las fuentes coinciden en la Guardia Nacional y en 1938, pero difieren en el torneo del estreno, por eso no se nombra. Socceroos: se usa la versión documentada de 1972, no la de 1967. Inglaterra: las fuentes dan 1872 o 1879 para la camiseta, por eso se dice «a finales del siglo diecinueve».",
+  "intro": [
+    {
+      "narration_es": "¿Por qué a la selección de Venezuela le dicen la Vinotinto, y a la de Honduras, la catracha?",
+      "narration_en": "Why is Venezuela's national team called the Red Wine, and Honduras the Catracha?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy van once apodos de selecciones de fútbol, de América a Japón, y la historia de dónde salió cada uno.",
+      "narration_en": "Today, eleven national team nicknames, from the Americas to Japan, and the story of where each one came from.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un uniforme prestado, un general de apellido difícil y un canguro con botines.",
+      "narration_en": "There's a borrowed uniform, a general with a tricky last name and a kangaroo in soccer boots.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "La Celeste que no sale de la bandera",
+      "capitulo_en": "The sky blue that honors a club",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/River_Plate_F.C.",
+        "https://www.elobservador.com.uy/nota/cien-anos-de-la-camiseta-celeste-20114111940"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Uruguay es la Celeste? La respuesta está en un club que se llamaba River Plate.",
+          "narration_en": "Why is Uruguay the Celeste, the sky blue? The answer lies with a club called River Plate.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ojo: no el de Buenos Aires. Era otro River Plate, uno de Montevideo que ya no existe.",
+          "narration_en": "Careful: not the one from Buenos Aires. It was another River Plate, from Montevideo, long gone now.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En abril de mil novecientos diez recibió al Alumni, el equipo más ganador de Argentina.",
+          "narration_en": "In April nineteen ten it hosted Alumni, the most successful team in Argentina.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1910"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los dos uniformes se parecían demasiado, así que River salió con una camiseta de repuesto: celeste.",
+          "narration_en": "The two uniforms looked too much alike, so River wore a spare shirt: sky blue.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y ganó dos a uno. Ganarle a ese Alumni, el gran campeón del otro lado del río, era una hazaña.",
+          "narration_en": "And it won two to one. Beating that Alumni, the great champion from across the river, was a feat.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2-1"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuatro meses después, Uruguay jugó contra Argentina y se vistió de celeste en honor a ese triunfo.",
+          "narration_en": "Four months later, Uruguay played Argentina and dressed in sky blue to honor that win.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ganó tres a uno el día del estreno. Con un debut así, ¿quién iba a cambiar de color?",
+          "narration_en": "It won three to one on the shirt's first day. After a debut like that, who would switch colors?",
+          "visual": {
+            "tipo": "marcador",
+            "local": "URU",
+            "visitante": "ARG",
+            "goles_local": 3,
+            "goles_visitante": 1,
+            "extra": "1910"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El uniforme prestado de Venezuela",
+      "capitulo_en": "Venezuela's borrowed uniform",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/es-cl/noticias/por-que-le-dicen-la-vinotinto-a-la-seleccion-venezolana/1mb611fmtkoxw17t8gqss0zuo1",
+        "https://en.wikipedia.org/wiki/Venezuela_national_football_team"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Venezuela juega de color vino, si su bandera es amarilla, azul y roja?",
+          "narration_en": "Why does Venezuela play in wine red, if its flag is yellow, blue and red?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Porque su primera ropa de juego no era suya. Se la prestaron.",
+          "narration_en": "Because its first playing kit wasn't its own. It was borrowed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Fue en mil novecientos treinta y ocho, el año en que la selección jugó sus primeros partidos.",
+          "narration_en": "It was nineteen thirty-eight, the year the national team played its first matches.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1938"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los jugadores no tenían uniforme, y la Guardia Nacional les pasó su ropa deportiva.",
+          "narration_en": "The players had no uniforms, so the National Guard handed over its sports gear.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y la Guardia Nacional usaba justo ese color: un rojo oscuro, como una copa de vino tinto.",
+          "narration_en": "And the National Guard used exactly that color: a dark red, like a glass of red wine.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Vino tinto, en una sola palabra: Vinotinto. Así se llama hoy el equipo, y también su gente.",
+          "narration_en": "Red wine, in Spanish, all in one word: Vinotinto. That's the team's name today, and its fans' too.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Su mejor Copa América fue la de dos mil once: terminó en cuarto lugar, la más alta de su historia.",
+          "narration_en": "Its best Copa América was in twenty eleven: it finished fourth, the highest in its history.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2011"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El general que nadie sabía pronunciar",
+      "capitulo_en": "The general nobody could pronounce",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Hondurans",
+        "https://observador.cr/ticos-catrachos-chapines-guanacos-istmenos-y-nicas-el-origen-de-los-gentilicios-de-centroamerica/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a la selección de Honduras le dicen la catracha? Por el apellido de un general.",
+          "narration_en": "Why is the Honduran team called the Catracha? Because of a general's last name.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Florencio Xatruch. El apellido es catalán, y ya desde ahí la cosa era difícil.",
+          "narration_en": "His name was Florencio Xatruch, with a last name from Catalonia. It was tricky from the start.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Alrededor de mil ochocientos cincuenta y siete llevó soldados hondureños a Nicaragua, para defenderla de los filibusteros.",
+          "narration_en": "Around eighteen fifty-seven he led Honduran soldiers to Nicaragua, to defend it from foreign mercenaries.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1857"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cuando ganaron, la gente de Nicaragua los recibió gritando: ¡ahí vienen los xatruches!",
+          "narration_en": "After they won, the people of Nicaragua greeted them shouting: here come the Xatruches!",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero ese apellido se les enredaba en la lengua a los nicaragüenses. Primero dijeron catruches.",
+          "narration_en": "But that last name tied their tongues in knots. First they said catruches.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y de tanto repetirlo, terminó en catrachos. Así se les quedó a todos los hondureños.",
+          "narration_en": "And after so much repeating, it ended up as catrachos. The name stuck to all Hondurans.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Los hondureños lo llevan con orgullo. Cada vez que juega su selección, alguien grita, sin saberlo, el nombre de aquel general.",
+          "narration_en": "Hondurans wear it with pride. Whenever their team plays, somebody is shouting that general's name without knowing it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El momentico de los ticos",
+      "capitulo_en": "The Ticos and their little moment",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://rfef.es/es/que-nuestros-proximos-rivales-se-hacen-llamar-ticos-y-viven-pura-vida",
+        "https://observador.cr/ticos-catrachos-chapines-guanacos-istmenos-y-nicas-el-origen-de-los-gentilicios-de-centroamerica/",
+        "https://qcostarica.com/why-ticos-are-called-ticos"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Y por qué a los de Costa Rica les dicen ticos? Por su manera de hablar.",
+          "narration_en": "And why are Costa Ricans called Ticos? Because of the way they talk.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En casi todos lados, un gato chiquito es un gatito, y un momento corto es un momentito.",
+          "narration_en": "In most Spanish-speaking places, a small cat is a gatito, and a short moment is a momentito.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En Costa Rica no: ahí es un gatico, y es un momentico.",
+          "narration_en": "Not in Costa Rica: there it's a gatico, and it's a momentico.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "A sus vecinos les daba curiosidad, y de tanto oír tico, tico, les pusieron ticos.",
+          "narration_en": "Their neighbors found it curious, and after hearing tico, tico so often, they named them Ticos.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La teoría más contada dice que pasó en esa misma guerra del general Xatruch, hacia mil ochocientos cincuenta y seis.",
+          "narration_en": "The most common theory says it happened in that same war as General Xatruch's, around eighteen fifty-six.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1856"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los soldados de varios países pelearon juntos, y los costarricenses se delataban en cuanto abrían la boca.",
+          "narration_en": "Soldiers from several countries fought side by side, and Costa Ricans gave themselves away the moment they spoke.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Nadie sabe la fecha exacta. Pero dos selecciones de la misma región deben su apodo a cómo suena una palabra.",
+          "narration_en": "Nobody knows the exact date. But two teams from the same region owe their nickname to how a word sounds.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los Diablos Rojos de Bélgica",
+      "capitulo_en": "Belgium's Red Devils",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://focusonbelgium.be/en/facts/did-you-know-our-devils-havent-always-been-red",
+        "https://en.wikipedia.org/wiki/History_of_the_Belgium_national_football_team"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a los belgas les dicen los Diablos Rojos? Se lo deben a un periodista.",
+          "narration_en": "Why are the Belgians called the Red Devils? They owe it to a journalist.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En abril de mil novecientos seis, Bélgica recibió a Países Bajos en la ciudad de Amberes.",
+          "narration_en": "In April nineteen oh six, Belgium hosted the Netherlands in the city of Antwerp.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1906"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los holandeses eran los favoritos. Eso, contó la prensa, fue lo que encendió a los belgas.",
+          "narration_en": "The Dutch were the favorites. That, the press wrote, is what fired up the Belgians.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El resultado sorprendió a todos: cinco a cero para los de casa.",
+          "narration_en": "The result surprised everyone: five nil to the home side.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BEL",
+            "visitante": "NED",
+            "goles_local": 5,
+            "goles_visitante": 0,
+            "extra": "1906"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El que lo escribió se llamaba Pierre Walckiers. Dirigía el periódico oficial de la liga.",
+          "narration_en": "The man who wrote it was Pierre Walckiers. He ran the league's official paper.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Vio las camisetas rojas, vio cómo corrían, y los llamó diablos rojos.",
+          "narration_en": "He saw the red shirts, saw how they ran, and called them red devils.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Eso sí: en los años setenta jugaron de blanco, y durante un tiempo fueron los Diablos Blancos.",
+          "narration_en": "Mind you, in the seventies they played in white, and for a while they were the White Devils.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1970"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los muchachos de Sudáfrica",
+      "capitulo_en": "South Africa's boys",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.sowetan.co.za/news/south-africa/2021-02-22-we-gave-bafana-bafana-to-the-nation/",
+        "https://www.aljazeera.com/features/2015/1/29/african-football-whats-in-a-nickname"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Sudáfrica se llama Bafana Bafana? Suena a canción, y nació en una redacción.",
+          "narration_en": "Why is South Africa called Bafana Bafana? It sounds like a song, and it was born in a newsroom.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos noventa y dos, la selección volvió a jugar después de muchos años fuera del fútbol internacional.",
+          "narration_en": "In nineteen ninety-two, the team returned after many years away from international soccer.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1992"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Tres columnistas del periódico Sowetan pensaron que un equipo nuevo necesitaba un nombre propio.",
+          "narration_en": "Three columnists at the Sowetan newspaper felt a new team needed a name of its own.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Uno de ellos, Molefi Mika, propuso una palabra de su tierra, repetida dos veces. Quiere decir «los muchachos».",
+          "narration_en": "One of them, Molefi Mika, proposed one local word said twice. It means «the boys».",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "No la inventó ese día: así le decían ya al equipo de fútbol del propio periódico.",
+          "narration_en": "He didn't make it up that day: it was already the nickname of the paper's own staff team.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "La publicaron en agosto, y al público le encantó gritarla en la tribuna.",
+          "narration_en": "They printed it in August, and the crowd loved shouting it from the stands.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Cuatro años después, los muchachos ganaron la Copa Africana en su propia casa.",
+          "narration_en": "Four years later, the boys won the Africa Cup of Nations on home soil.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1996"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El canguro con botines",
+      "capitulo_en": "The kangaroo in soccer boots",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://footballaustralia.com.au/how-socceroos-got-their-name",
+        "https://wordhistories.net/2022/07/23/socceroo/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué es un Socceroo? Mitad soccer, mitad canguro. Y así se llama la selección de Australia.",
+          "narration_en": "What's a Socceroo? Half soccer, half kangaroo. And that's the name of Australia's team.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes hubo otra idea. En mil novecientos sesenta y siete, un periodista pidió apodos a sus lectores.",
+          "narration_en": "There was another idea first. In nineteen sixty-seven, a journalist asked his readers for nicknames.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1967"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "¿Quién ganó? Los Emús, el pájaro que corre y no vuela. Por suerte, no prendió.",
+          "narration_en": "Who won? The Emus, the bird that runs but can't fly. Luckily, it didn't catch on.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mayo de mil novecientos setenta y dos, la federación presentó una mascota rumbo al Mundial de Alemania.",
+          "narration_en": "In May nineteen seventy-two, the federation unveiled a mascot for the World Cup in Germany.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1972"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Era un canguro con botines de fútbol, y se llamaba Socceroo.",
+          "narration_en": "It was a kangaroo in soccer boots, and its name was Socceroo.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Ese mismo año, el periodista Tony Horstead usó el nombre de la mascota para los jugadores.",
+          "narration_en": "That same year, journalist Tony Horstead used the mascot's name for the players.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "A algunos periódicos serios les pareció ridículo. Pero Australia llegó a aquel Mundial, y el canguro ganó la discusión.",
+          "narration_en": "Some serious papers found it ridiculous. But Australia made that World Cup, and the kangaroo won the argument.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1974"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los tres leones de Inglaterra",
+      "capitulo_en": "England's three lions",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://royalcentral.co.uk/features/three-lions-on-a-shirt-and-the-king-who-helped-put-them-there-162991/",
+        "https://historyrevealed.com/period/medieval/three-lions-england-football-shirt-history-why-king-henry-i"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Inglaterra lleva tres leones en el pecho, si ahí nunca hubo leones sueltos?",
+          "narration_en": "Why does England wear three lions on its chest, if no lions roam there?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Son más viejos que el fútbol. Muchísimo más: tienen unos nueve siglos.",
+          "narration_en": "They're older than soccer. Much older: they go back some nine centuries.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "900"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primer león lo usó un rey, Enrique primero, como señal de fuerza.",
+          "narration_en": "The first lion was used by a king, Henry the First, as a sign of strength.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil ciento veintiuno se casó con Adeliza de Lovaina. La familia de ella también tenía un león: ya eran dos.",
+          "narration_en": "In eleven twenty-one he married Adeliza of Louvain. Her family had a lion too: that made two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El tercero llegó con otra reina, Leonor de Aquitania. En su familia, claro, había otro león.",
+          "narration_en": "The third came with another queen, Eleanor of Aquitaine. Her family, of course, had one more lion.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Su hijo, Ricardo Corazón de León, juntó a los tres en su escudo. ¿Quién más iba a ser?",
+          "narration_en": "Her son, Richard the Lionheart, put all three on his shield. Who else would it be?",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "A finales del siglo diecinueve, la federación de fútbol los puso en la camiseta. Dos bodas y un rey, en un uniforme.",
+          "narration_en": "In the late nineteenth century, the football association put them on the shirt. Two weddings and a king, on one uniform.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las águilas que subieron de categoría",
+      "capitulo_en": "The eagles that got an upgrade",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.goal.com/en-ke/news/goalpedia-how-did-nigeria-super-eagles-get-their-name/xetnqcs121rh1kj1s5f04si3x",
+        "https://mg.co.za/africa/2020-06-04-remembering-the-original-super-eagles/",
+        "https://www.aljazeera.com/features/2015/1/29/african-football-whats-in-a-nickname"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué las águilas de Nigeria son súper? Porque perdieron una final.",
+          "narration_en": "Why are Nigeria's eagles super? Because they lost a final.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Su primera selección, la de mil novecientos cuarenta y nueve, viajó en barco a Inglaterra y casi todos jugaban descalzos.",
+          "narration_en": "Its first team, in nineteen forty-nine, sailed to England, and nearly all of them played barefoot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1949"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Después usaron camisetas rojas, y durante unos años también fueron los Diablos Rojos, como los belgas.",
+          "narration_en": "Later they wore red shirts, and for some years they were the Red Devils too, like the Belgians.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos sesenta el país se hizo independiente, y el equipo estrenó nombre: Águilas Verdes.",
+          "narration_en": "In nineteen sixty the country became independent, and the team got a new name: Green Eagles.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1960"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Verdes por la bandera, y águilas porque hay una en el escudo del país.",
+          "narration_en": "Green for the flag, and eagles because there's one on the country's coat of arms.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos ochenta y ocho perdieron la final de África uno a cero contra Camerún.",
+          "narration_en": "In nineteen eighty-eight they lost the African final one nil to Cameroon.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "NGR",
+            "visitante": "CMR",
+            "goles_local": 0,
+            "goles_visitante": 1,
+            "extra": "1988"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Volvieron a casa como subcampeones, y los recibieron como héroes. Desde esa fiesta son las Súper Águilas.",
+          "narration_en": "They came home as runners-up and were welcomed as heroes. Since that party, they've been the Super Eagles.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La estrella que venía de un barco",
+      "capitulo_en": "The star that came from a ship",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://hakaimagazine.com/article-short/origins-ghanas-iconic-black-star-line/",
+        "https://en.wikipedia.org/wiki/Black_Star_of_Africa",
+        "https://www.goal.com/en-qa/news/goalpedia-why-are-ghana-called-the-black-stars/5dku4uqbcdz81ptuxkoo68yfp"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los de Ghana son las Estrellas Negras? Por su bandera, que lleva una justo en el centro.",
+          "narration_en": "Why are Ghana the Black Stars? Because of their flag, which has one right in the center.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pero la estrella es más vieja que el país. Y empezó en el mar.",
+          "narration_en": "But the star is older than the country. And it began at sea.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos diecinueve, el jamaicano Marcus Garvey fundó una compañía de barcos para unir a los africanos del mundo.",
+          "narration_en": "In nineteen nineteen, Jamaica's Marcus Garvey founded a shipping company to connect Africans around the world.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1919"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Había una naviera famosa, la Estrella Blanca, la misma del Titanic. Él llamó a la suya Estrella Negra.",
+          "narration_en": "There was a famous line called White Star, the one that ran the Titanic. He called his Black Star.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La compañía duró apenas tres años, pero la idea no se hundió.",
+          "narration_en": "The company lasted barely three years, but the idea didn't sink.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y siete nació Ghana, y puso la estrella en su bandera y también en sus barcos.",
+          "narration_en": "In nineteen fifty-seven Ghana was born, and it put the star on its flag and on its ships too.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1957"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "De la bandera pasó al equipo. Cada partido de Ghana lleva el nombre de aquellos barcos.",
+          "narration_en": "From the flag it passed to the team. Every Ghana match carries the name of those ships.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El samurái que eligió la gente",
+      "capitulo_en": "The samurai the fans picked",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://web-japan.org/trends/buzz/bz0606.html",
+        "https://www.fourfourtwo.com/competition/why-do-japan-wear-blue-samurai-myth-and-an-unlucky-charm"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué Japón es el Samurái Azul? Parece un nombre de hace siglos, pero es de este siglo.",
+          "narration_en": "Why is Japan the Samurai Blue? It sounds centuries old, but it's from this century.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació en enero de dos mil seis, unos meses antes del Mundial de Alemania.",
+          "narration_en": "It was born in January two thousand six, a few months before the World Cup in Germany.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2006"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La federación japonesa buscaba un lema. Puso varias opciones y dejó votar a los aficionados.",
+          "narration_en": "The Japanese association wanted a slogan. It offered several options and let the fans vote.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Samurái Azul ganó por paliza, y el lema se convirtió en apodo.",
+          "narration_en": "Samurai Blue won by a landslide, and the slogan became a nickname.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "¿Y por qué azul, si la bandera es blanca y roja? Lo más probable es que venga de una universidad.",
+          "narration_en": "And why blue, if the flag is white and red? Most likely, it comes from a university.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos treinta, la selección se armó con alumnos de Tokio, que ya jugaban de azul claro.",
+          "narration_en": "In nineteen thirty, the team was built from Tokyo students, who already played in light blue.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Un día probaron el rojo, de mil novecientos ochenta y ocho a mil novecientos noventa y dos. No fueron al Mundial, y volvió el azul.",
+          "narration_en": "They did try red, from nineteen eighty-eight to nineteen ninety-two. They missed the World Cup, and blue came back.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              1988,
+              1992
+            ]
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un club, un general, una boda, un canguro. Ningún apodo salió de una oficina de publicidad... bueno, uno sí.",
+      "narration_en": "A club, a general, a wedding, a kangaroo. No nickname came from a marketing office... well, one did.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál te gustó más? ¿Y sabes de dónde viene el apodo de tu selección? Cuéntanos en los comentarios.",
+      "narration_en": "Which one did you like best? And do you know where your team's nickname comes from? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}
