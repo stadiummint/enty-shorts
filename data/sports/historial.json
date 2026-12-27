@@ -736,5 +736,45 @@
     "segundos": 29.5,
     "miniatura_en": "2026-12-27T02:25:35Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-novato-mexicano-que-gano-todo",
+    "title_es": "El novato mexicano que ganó dos premios en un año ⚾",
+    "deporte": "beisbol",
+    "tema": "superación",
+    "youtube_id": "1heM_o9JOlM",
+    "publicar_en": "2026-12-27T13:00:00Z",
+    "segundos": 27.7
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "la-nfl-en-el-estadio-azteca",
+    "title_es": "¿Dónde fue el primer partido oficial de la NFL fuera de EE. UU.? 🏈",
+    "deporte": "americano",
+    "tema": "récords",
+    "youtube_id": "vAl1oY14DA4",
+    "publicar_en": "2026-12-27T15:00:00Z",
+    "segundos": 27.4
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "por-que-los-boxeadores-usan-guantes",
+    "title_es": "¿Por qué los boxeadores usan guantes? 🥊",
+    "deporte": "general",
+    "tema": "orígenes",
+    "youtube_id": "IKloQMeGfxw",
+    "publicar_en": "2026-12-27T17:00:00Z",
+    "segundos": 35.0
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-portero-que-se-quedo-solo-en-la-niebla",
+    "title_es": "El portero que se quedó solo en la niebla ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "MZoz1R0PXys",
+    "publicar_en": "2026-12-27T21:00:00Z",
+    "segundos": 28.8
   }
 ]
