@@ -1,7 +1,8 @@
 name: Stories · Copiar a Facebook e Instagram
 
 # Un minuto después de cada publicación en YouTube sube a Facebook e Instagram el video de ese horario y lo mete
-# en su lista de YouTube. Lo lanza el Reloj de Enty (horas en salud/programa.py); no tiene horario propio.
+# en su lista de YouTube. De noche sube a Facebook un video atrasado cada 2 horas. Lo lanza el Reloj de Enty
+# (horas en salud/programa.py); no tiene horario propio.
 # Si la llave de Meta no puede publicar, termina en segundos sin intentar nada (el chequeo de salud avisa una vez).
 on:
   workflow_dispatch:

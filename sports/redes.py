@@ -10,10 +10,9 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+import time
 
 from enty import redes as R
-from salud import limites
 
 from . import config
 
@@ -48,85 +47,23 @@ def caption(e: dict) -> str:
             f"▶️ Más en YouTube: {YT_CANAL}\n\n#DatosCuriosos #Deportes #SportsFacts #EntySports #Reels")
 
 
-def _due(e: dict, now: str, slug: str | None) -> bool:
-    """Le toca si ya llegó su hora. Lo de más de 36 h solo entra si es de ATRASADOS_DESDE en adelante, y
-    luego `_repartir` lo deja salir de uno en uno (así, al volver las redes, no se sube todo de golpe)."""
-    if slug:
-        return e.get("slug") == slug
-    return bool(e.get("publicar_en") and e["publicar_en"] <= now
-                and (not R.es_atrasado(e, now) or e["publicar_en"] >= R.ATRASADOS_DESDE))
+def caption_largo(e: dict) -> str:
+    return caption(e).replace(" #Reels", "")
 
 
-def _repartir(todo: list[dict], now: str, slug: str | None) -> list[dict]:
-    if slug:
-        return todo
-    return R.repartir(todo, now, max((v.get("atrasado_en") or "" for v in _estado().values()), default=""))
-
-
-def _marcar(rec: dict, e: dict, now: str, slug: str | None) -> None:
-    if not slug and R.es_atrasado(e, now):
-        rec["atrasado_en"] = now
-
-
-def shorts(slug: str | None, now: str, fb: R.TurnoFacebook) -> int:
-    hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
-    nets = [("Facebook", "facebook_id")] + ([("Instagram", "instagram_id")] if IG_ID else [])
+def _cola() -> list[R.Video]:
+    """Shorts y largos ya producidos. Lo copiado se anota en redes.json, no en el historial."""
     st = _estado()
-    turnos = {"facebook_id": fb, "instagram_id": (ig := R.TurnoInstagram())}
+    cola = []
+    for path, largo in ((config.HISTORY_FILE, False), (HIST_LARGOS, True)):
+        for e in json.loads(path.read_text(encoding="utf-8")) if path.exists() else []:
+            rec = st.get(e["slug"], {})
 
-    def faltan(e: dict) -> list[tuple[str, str]]:
-        return [(net, k) for net, k in nets
-                if not st.get(e["slug"], {}).get(k) and turnos[k].quedan]
-
-    todo = _repartir([e for e in hist if _due(e, now, slug) and faltan(e)], now, slug)
-    print(f"{len(todo)} Short(s) por publicar en {' e '.join(n for n, _ in nets)}.")
-    failed = 0
-    for e in todo:
-        if not faltan(e):
-            continue
-        try:
-            video = R.download_video(e["slug"], config.OUT / "redes")
-        except Exception as exc:  # noqa: BLE001
-            print(f"  ✗ {e['slug']}: no encontré el .mp4 ({exc})")
-            failed += 1
-            continue
-        pend = faltan(e)
-        rec = st.setdefault(e["slug"], {})
-        for net, key in pend:
-            try:
-                rec[key] = fb.subir(R.facebook_reel, video, caption(e)) if key == "facebook_id" else \
-                    ig.subir(video, caption(e), e.get("segundos"))
-                print(f"  ✓ {net}: {e['title_es']} ({rec[key]})")
-                _marcar(rec, e, now, slug)
-            except Exception as exc:  # noqa: BLE001 — seguimos con la otra red
-                print(f"  ✗ {net}: {e['title_es']}: {exc}")
-                failed += not limites.es_freno_facebook(exc)
-            _guardar(st)
-    return failed
-
-
-def largos(slug: str | None, now: str, fb: R.TurnoFacebook) -> int:
-    hist = json.loads(HIST_LARGOS.read_text(encoding="utf-8")) if HIST_LARGOS.exists() else []
-    st = _estado()
-    todo = _repartir([e for e in hist if _due(e, now, slug) and not st.get(e["slug"], {}).get("facebook_id")],
-                     now, slug)
-    print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
-    failed = 0
-    for e in todo:
-        if not fb.quedan:
-            break
-        try:
-            video = R.download_video(e["slug"], config.OUT / "redes")
-            fid = fb.subir(R.facebook_video, video, e["title_es"], caption(e).replace(" #Reels", ""))
-            st = _estado()  # releer: shorts/largos comparten la marca del último atrasado
-            st.setdefault(e["slug"], {})["facebook_id"] = fid
-            _marcar(st[e["slug"]], e, now, slug)
-            _guardar(st)
-            print(f"  ✓ Facebook (largo): {e['title_es']} ({fid})")
-        except Exception as exc:  # noqa: BLE001
-            print(f"  ✗ Facebook (largo): {e['title_es']}: {exc}")
-            failed += not limites.es_freno_facebook(exc)
-    return failed
+            def guardar(slug: str = e["slug"], rec: dict = rec) -> None:
+                st[slug] = rec
+                _guardar(st)
+            cola.append(R.Video(e, rec, largo, caption_largo if largo else caption, guardar))
+    return cola
 
 
 def main() -> None:
@@ -134,6 +71,7 @@ def main() -> None:
     ap.add_argument("--slug")
     ap.add_argument("--verificar", action="store_true", help="solo revisa que el token sirva (no publica nada)")
     a = ap.parse_args()
+    inicio = time.monotonic()
     if not _setup():
         return
     if a.verificar:
@@ -150,10 +88,8 @@ def main() -> None:
         if motivo:
             print(R.AVISO_BLOQUEO.format(canal="Enty Sports", motivo=motivo))
             return
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    fb = R.TurnoFacebook("sports", forzado=bool(a.slug))
-    failed = shorts(a.slug, now, fb) + largos(a.slug, now, fb)   # primero los Shorts del día
-    if failed:
+    cola = _cola()
+    if R.facebook("sports", cola, a.slug) + (R.instagram(cola, inicio, a.slug) if IG_ID else 0):
         sys.exit(1)
 
 

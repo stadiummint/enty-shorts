@@ -79,7 +79,11 @@ SALUD = [
 # ---------------------------------------------------------------- lo que acompaña a cada publicación
 MINIATURA_ANTES_MIN = (35, 20)   # dos intentos antes de cada video (YouTube deja poner una cada 10 min por canal)
 REDES_DESPUES_MIN = 1            # copia a Facebook e Instagram un minuto después de publicarse en YouTube
-REDES_REPASO = "23:30"           # por si alguna copia se atrasó
+# Después del último horario del día sale a Facebook lo atrasado, un video por canal cada 2 horas (SM, 27 dic): así la
+# página recibe siempre lo mismo, un video cada 2 horas. Estas corridas también repasan Instagram.
+HORAS_ATRASADOS = ["23:05", "01:05", "03:05", "05:05"]
+ATRASADOS_DESDE = "2026-12-17T00:00:00Z"   # lo anterior a esto ya no se copia
+CADA_HORAS = 2                   # separación entre publicaciones: pasado esto, a un video ya se le fue su hora
 ANALISIS = "21:10"               # números del día, antes de la revisión diaria de Claude
 
 
@@ -87,6 +91,12 @@ def _mas(hhmm: str, minutos: int) -> str:
     h, m = map(int, hhmm.split(":"))
     t = (h * 60 + m + minutos) % (24 * 60)
     return f"{t // 60:02d}:{t % 60:02d}"
+
+
+def es_hora_de_atrasados(now: datetime) -> bool:
+    """De noche, desde la primera hora de atrasados hasta media hora después de la última (el Reloj puede ir tarde)."""
+    hhmm = now.astimezone(TZ).strftime("%H:%M")
+    return hhmm >= HORAS_ATRASADOS[0] or hhmm <= _mas(HORAS_ATRASADOS[-1], 30)
 
 
 def entradas() -> list[tuple[str, str, str, str]]:
@@ -106,8 +116,10 @@ def entradas() -> list[tuple[str, str, str, str]]:
                         f"Copia lo que acaba de salir ({cual} de las {h}) y lo mete en su lista de YouTube"))
     out.append((_mas(HORA_COMPILACION, REDES_DESPUES_MIN + 1), "redes.yml", "Copia a Facebook e Instagram (Stories)",
                 f"Copia lo que acaba de salir (la compilación de las {HORA_COMPILACION}) y lo mete en su lista de YouTube"))
-    for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):
-        out.append((REDES_REPASO, flujo, f"Copia a Facebook e Instagram ({canal})", "Repaso: copia lo que se haya atrasado"))
+    for h in HORAS_ATRASADOS:
+        for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):
+            out.append((h, flujo, f"Copia a Facebook e Instagram ({canal})",
+                        "Sube a Facebook un video atrasado de cada canal y repasa Instagram"))
     out.append((ANALISIS, "analisis.yml", "Análisis de redes", "Guarda los números del día de YouTube, Facebook e Instagram"))
     return sorted(out, key=lambda e: (e[0], e[1]))
 
