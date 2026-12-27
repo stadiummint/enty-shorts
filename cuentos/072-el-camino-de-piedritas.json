@@ -38,13 +38,13 @@
       "objetos": [
         {
           "nombre": "piedra",
-          "x": 0.45,
+          "x": 0.5,
           "tamano": "pequeno",
           "lugar": "aire"
         },
         {
           "nombre": "piedra",
-          "x": 0.58,
+          "x": 0.15,
           "tamano": "pequeno",
           "lugar": "aire"
         }

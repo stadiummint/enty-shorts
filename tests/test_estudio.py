@@ -76,6 +76,16 @@ class Estudio(unittest.TestCase):
                         self.assertGreaterEqual(base - h * (1 - a), cy - BG_H / z / 2, donde)
                         self.assertLessEqual(base - h * (1 - b), cy + BG_H / z / 2, donde)
 
+    def test_ninguna_nube_pasa_detras_de_la_marca(self):
+        """26 dic: en tomas cercanas la nube blanca borraba «ENTY»."""
+        from enty.estudio import Capa, nubes_libres
+        from PIL import Image
+        nube = lambda x, y: Capa(Image.new("RGBA", (200, 90), "white"), x, y, 1.0, 0.6)  # noqa: E731
+        plan = ((1.0, 1.0), estudio.BG_W / 2, (estudio.GROUND_Y - 600, estudio.GROUND_Y + 50))
+        k, ox, oy = estudio._proyecta(estudio._camara(plan, 0, 4), 0.6)
+        encima, lejos = nube((100 - ox) / k, (250 - oy) / k), nube((700 - ox) / k, (250 - oy) / k)
+        self.assertEqual(nubes_libres([encima, lejos], plan, 0, 4.0), [lejos])
+
 
 if __name__ == "__main__":
     unittest.main()

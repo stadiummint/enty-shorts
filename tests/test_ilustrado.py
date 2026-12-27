@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from sports import calidad2d, graficos, ilustrado
+from sports import calidad2d, graficos, ilustrado, tiempos
 
 
 def reglas(plan, frase="El equipo ganó el partido."):
@@ -154,6 +154,21 @@ class Reintento3D(unittest.TestCase):
         reglas = lambda p: {e["regla"] for e in calidad2d.revisar_escena("x", p, frase, 4.0, 1, "es")}
         self.assertIn("ACCION_CONTRADICE", reglas(plan))
         self.assertEqual(reglas({**plan, "accion": "lanzar"}), set())
+
+    def test_un_dato_de_otro_deporte_no_sale_con_futbol(self):
+        """26 dic: el salto de esquí del largo «10 reglas» salía con portería y balón de fútbol."""
+        self.assertNotEqual(tiempos.BALON["general"], "futbol")
+        for v in ({"tipo": "numero", "valor": "7"}, {"tipo": "icono", "objeto": "rueda"}, {"tipo": "icono"}):
+            self.assertFalse({n for n, _, _ in tiempos.eventos(v, "general", 5.0)} & {"patada", "red"})
+
+    def test_antes_de_1930_se_juega_de_dia(self):
+        """26 dic: un partido de 1925 salía de noche y con reflectores."""
+        def noche(voz, **dibujo):
+            return ilustrado.planes({"scenes": [{"narration_es": voz, "dibujo": {"lugar": "estadio", **dibujo}}]})[0].get("noche", True)
+        self.assertFalse(noche("En mil novecientos veinticinco bastaron dos."))
+        self.assertFalse(noche("Fue en mil novecientos treinta."))
+        self.assertTrue(noche("En mil novecientos treinta y ocho."))
+        self.assertTrue(noche("En mil novecientos veinticinco.", noche=True))
 
 
 if __name__ == "__main__":

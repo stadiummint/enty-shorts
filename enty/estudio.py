@@ -15,11 +15,11 @@ import re
 from functools import lru_cache
 from io import BytesIO
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 from . import config
-from .animate import (AGUA_MEDIO, AGUA_Y, BASE_HEIGHT, BORDE, CORONILLA, FLYERS, GROUND_Y, LUGARES_OBJETO, PISO_OBJETO, SIZE, ancho,
-                      colocar, colocar_objetos, desplazamiento_caminar, en_aire, en_suelo, escala_objeto,
+from .animate import (AGUA_MEDIO, AGUA_Y, BASE_HEIGHT, BORDE, CORONILLA, FLYERS, FONDO_AGUA, GROUND_Y, LUGARES_OBJETO, SIZE, ancho,
+                      colocar, colocar_objetos, desplazamiento_caminar, en_aire, en_suelo, escala_objeto, piso_objeto,
                       ocupado_suelo, sin_sol, _luz_cine, _medio_objeto, _weather)
 from .cast import DRAW, INK, MIRAN_IZQUIERDA, OJOS_CERRADOS, _mouth
 from .dibujos import COLORES
@@ -284,6 +284,23 @@ class Capa:
         lienzo.paste(franja, (0, a), franja)
 
 
+def nubes_libres(nubes: list[Capa], plan: tuple, n: int, dur: float) -> list[Capa]:
+    """Las nubes que en ningún momento de la escena quedan detrás de la marca de agua: de cerca, la blanca la borraba
+    (revisión del 26 dic). La nube grande que tapa la luna (`sin_luna`) está del otro lado y nunca la toca."""
+    from .render import MARCA_ANCHO, MARCA_X, MARCA_Y
+
+    aire, lado = 14, config.WIDTH * MARCA_ANCHO
+    marca = (MARCA_X - aire, MARCA_Y - aire, MARCA_X + lado + aire, MARCA_Y + lado + aire)
+
+    def choca(nube: Capa, t: float) -> bool:
+        k, ox, oy = _proyecta(_camara(plan, t, dur), nube.fondo)
+        x, y = (nube.x0 + (n * 6 + t) * 4) * k + ox, nube.y0 * k + oy
+        w, h = nube.img.width * k / nube.escala, nube.img.height * k / nube.escala
+        return x < marca[2] and x + w > marca[0] and y < marca[3] and y + h > marca[1]
+
+    return [nube for nube in nubes if not any(choca(nube, dur * u / 4) for u in range(5))]
+
+
 def _proyecta(cam: tuple[float, float, float], fondo: float = 0.0) -> tuple[float, float, float]:
     """(escala, x, y) para pasar del fondo al cuadro con la cámara (centro x, centro y, zoom)."""
     cx, cy, z = cam
@@ -418,6 +435,7 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
     luz, sombra = {"dia": ("#FFFFFF", "#CFE6F7"), "atardecer": ("#FFE9D6", "#F2A9A0"), "noche": ("#4A549F", "#38418A")}[hora]
     if nublado:
         luz, sombra = {"dia": ("#C9D5DE", "#A3B4C2"), "atardecer": ("#CDB6BC", "#A58E9C"), "noche": ("#3F488C", "#303872")}[hora]
+    # (cada una va en su propia capa: la que en esta toma pasaría detrás de la marca no se dibuja; 26 dic)
     nubes = [_nube(rnd.uniform(90, 330), rnd.uniform(560, 680), rnd.uniform(1.0, 1.25), luz, sombra),
              _nube(rnd.uniform(800, 1050), rnd.uniform(660, 800), rnd.uniform(.75, .95), luz, sombra),
              _nube(rnd.uniform(330, 400), rnd.uniform(330, 440), rnd.uniform(.6, .75), luz, sombra),
@@ -426,7 +444,7 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
         nubes.append(_nube(sx, sy + 90, 1.7, luz, sombra))
     if lugar == "cueva":
         nubes = []
-    capas["nubes"] = Capa(_raster(_svg(w, 1200, "".join(nubes), w0, 0), escala), w0, 0, escala, 0.6)
+    capas["nubes"] = [Capa(_raster(_svg(w, 1200, nube, w0, 0), escala), w0, 0, escala, 0.6) for nube in nubes]
 
     # colinas: cuanto más lejos, más del color del cielo
     g1, g2 = PASTO[lugar]
@@ -714,7 +732,7 @@ def _plan(spec: dict, chars: list[dict], props: list[dict], bases: list[float], 
         x, m = float(o.get("x", .5)) * BG_W, (330 if o["nombre"] == "casita_hojas" else _medio_objeto(o))
         x0, x1 = min(x0, x - m), max(x1, x + m)
         y0 = min(y0, GROUND_Y - 560 if o["nombre"] == "casita_hojas" else GROUND_Y - 1130 if o["nombre"].startswith("sombra_") else GROUND_Y - 760 if en_aire(o) else y0)
-        y1 = max(y1, AGUA_Y + 40 if o.get("lugar") == "agua" else PISO_OBJETO if en_suelo(o) else y1)
+        y1 = max(y1, AGUA_Y + 40 if o.get("lugar") == "agua" else AGUA_Y + FONDO_AGUA + 20 if o.get("lugar") == "fondo" else piso_objeto(o) if en_suelo(o) else y1)
     # arriba quedan libres el sol y la marca de agua (TECHO) y abajo la zona de los botones (18 %); si alguien vuela muy
     # alto, la cámara se aleja un poco más que el fondo de siempre
     ancho_px, alto_px = x1 - x0 + 2 * AIRE, max((max(y1, PISO if y1 > GROUND_Y else 0) + 30 - y0) / (0.815 - TECHO / config.HEIGHT), 700)
@@ -788,13 +806,21 @@ def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[floa
     return x, y - h * (1 + s) * (1 - CORONILLA[nombre])
 
 
+@lru_cache(maxsize=64)
+def _objeto(nombre: str, escala: float, hora: str, color: str | None) -> Image.Image:
+    """El dibujo de un objeto del cuento. De noche baja solo un poco: es lo que la voz nombra, y con el tono de noche
+    completo una fresa salía morada y no se reconocía (revisión del 26 dic)."""
+    dia = prop(nombre, escala, "dia", color)
+    return dia if hora != "noche" else Image.blend(dia, prop(nombre, escala, "noche", color), .35)
+
+
 def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
     k, ox, oy = _proyecta(cam)
     for i, o in enumerate(props):
         if o["nombre"] == "casita_hojas" or en_aire(o) != aire:
             continue
         x, lugar = float(o.get("x", .5)) * BG_W, LUGARES_OBJETO.get(o.get("lugar", "suelo"), "suelo")
-        y = PISO_OBJETO
+        y = piso_objeto(o)
         if o["nombre"] == "cangrejo":        # la concha que camina, camina: pasitos de lado
             x, y = x + 26 * math.sin(2 * math.pi * t / 3.6), y - 5 * abs(math.sin(2 * math.pi * t / 0.45))
         if aire:
@@ -803,10 +829,20 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
             x, y = min(cabezas, key=lambda q: abs(q[0] - x))
         elif lugar == "agua":
             x, y = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO), AGUA_Y + 7 * math.sin(2 * math.pi * t / 1.8 + i)
+        elif lugar == "fondo":
+            x, y = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO), AGUA_Y + FONDO_AGUA
         else:
             _pon_sombra(lienzo, x * k + ox, y * k + oy - 2, _medio_objeto(o) * 2.2, k, .9)
         e = escala_objeto(o)
-        img = prop(o["nombre"], e * ZOOM_MAX, hora if hora == "noche" else "dia", COLORES.get(o.get("color")))
+        img = _objeto(o["nombre"], e * ZOOM_MAX, hora, COLORES.get(o.get("color")))
+        if lugar == "fondo":                 # bajo el agua: azulado y con burbujas que suben
+            azul = Image.new("RGBA", img.size, ImageColor.getrgb(_tono("#6FD3F7", hora)) + (255,))
+            azul.putalpha(img.getchannel("A"))
+            img = Image.blend(img, azul, .42)
+            for j in range(3):
+                u = (t / 1.6 + j / 3) % 1
+                r, bx, by = (7 + 3 * j) * k, (x - 34 + 34 * j) * k + ox, (y - 70 - 80 * u) * k + oy
+                ImageDraw.Draw(lienzo, "RGBA").ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255, int(230 * (1 - u))), width=max(2, int(3 * k)))
         img = img.resize((round(img.width * k / ZOOM_MAX), round(img.height * k / ZOOM_MAX)), Image.BILINEAR)
         _pon(lienzo, img, x * k + ox - img.width / 2, y * k + oy - img.height + 20 * k / ZOOM_MAX)
 
@@ -830,7 +866,8 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     capas = _capas(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""), round(max(plan[0]) * config.WIDTH / BG_W, 3))
     viento = 0.006 * math.sin(2 * math.pi * t / 4.2 + n)
     capas["cielo"].pegar(lienzo, cam)
-    capas["nubes"].pegar(lienzo, cam, dx=(n * 6 + t) * 4)
+    for nube in nubes_libres(capas["nubes"], plan, n, dur):
+        nube.pegar(lienzo, cam, dx=(n * 6 + t) * 4)
     capas["colinas"].pegar(lienzo, cam)
     if "olas" in capas:
         capas["olas"].pegar(lienzo, cam, dx=34 * math.sin(2 * math.pi * t / 5.5 + n))

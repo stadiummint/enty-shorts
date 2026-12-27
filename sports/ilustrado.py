@@ -640,12 +640,12 @@ def fondo_sala(ctx, t):
     ctx.stroke()
 
 
-def fondo_estadio(ctx, t, noche=True, gente=True):
+def fondo_estadio(ctx, t, noche=True, gente=True, luces=True):
     if noche:
         gradiente_v(ctx, 0, 0, W, H * 0.55, (0.07, 0.08, 0.22), (0.17, 0.16, 0.38))
     else:
         gradiente_v(ctx, 0, 0, W, H * 0.55, (0.45, 0.72, 0.95), (0.75, 0.88, 0.98))
-    for lx in (160, W - 160):   # torres de luz
+    for lx in (160, W - 160) if luces else ():   # torres de luz
         miembro(ctx, lx, H * 0.36, lx, 105, 16, (0.55, 0.55, 0.6), 4)
         ctx.new_path()
         rect_r(ctx, lx - 80, 50, 160, 70, 10)      # más arriba que la marca de agua, que se perdía encima (23 dic)
@@ -2704,7 +2704,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             elif lugar == "alberca" and plan.get("vista") == "fondo":
                 fondo_carril(ctx, t)
             else:
-                con_hoyo = not (accion == "senalar" and plan.get("objeto"))
+                con_hoyo = accion != "senalar"      # ahí va lo que señala (el del guion o la pelota)
                 {"pista": fondo_pista, "golf": lambda c, s: fondo_golf(c, s, con_hoyo), "alberca": fondo_alberca}[lugar](ctx, t)
         if not (lugar == "alberca" and plan.get("vista") == "fondo") and lugar_real() and lugar == "golf" \
                 and con_hoyo and plan["sede"] != "st-andrews":      # ahí se ve el puente
@@ -2813,7 +2813,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                titulo=plan.get("titulo_periodico", ""))
         cifra_y = H * 0.33
     else:   # estadio
-        fondo_estadio(ctx, t, noche=plan.get("noche", True), gente=not plan.get("niebla") and not plan.get("sede"))
+        fondo_estadio(ctx, t, noche=plan.get("noche", True), luces=plan.get("noche", True), gente=not plan.get("niebla") and not plan.get("sede"))
         lugar_real()
         if plan.get("niebla"):       # la niebla va detrás del personaje: él se ve, la cancha no
             niebla(ctx, t)
@@ -2859,10 +2859,10 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         its = (plan.get("items") or [])[:2]
         for i, it in enumerate(its):
             x = W * (0.3 + 0.4 * i)
-            texto_con_borde(img, str(it.get("valor", "")), x, H * 0.4, 170, (255, 255, 255), grosor=12,
+            texto_con_borde(img, str(it.get("valor", "")), x, H * 0.4 - (100 if plan.get("unidad") else 0), 170, (255, 255, 255), grosor=12,
                             escala=pop(t, 0.3 + i * 0.25))
             if plan.get("unidad"):
-                texto_con_borde(img, _etq(str(plan["unidad"]).upper(), idioma), x, H * 0.4 + 120, 70, (255, 205, 40), grosor=8,
+                texto_con_borde(img, _etq(str(plan["unidad"]).upper(), idioma), x, H * 0.4 + 14, 70, (255, 205, 40), grosor=8,
                                 escala=pop(t, 0.4 + i * 0.25))
             if it.get("etiqueta"):      # qué es cada barra (1869, HOY): sin esto solo se leían dos números
                 texto_con_borde(img, _etq(str(it["etiqueta"]).upper(), idioma), x, H * 0.755, 84, (255, 255, 255),
@@ -2877,6 +2877,9 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         texto_con_borde(img, plan["titulo"], W / 2, cifra_y, 150, (255, 255, 255), grosor=12, escala=pop(t, 0.25),
                         tipo="titulo")
     return img
+
+
+ANTES_DE_LA_LUZ = r"\bmil ochocientos|\bmil novecientos (uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci\w+|veint\w+|treinta(?! y))\b"
 
 
 def planes(guion: dict) -> list[dict]:
@@ -2904,6 +2907,11 @@ def planes(guion: dict) -> list[dict]:
         for p in out:
             if p.get("lugar") == lugar:
                 p.setdefault("sede", valor)
+    # una historia de antes de 1930 se jugaba de día: casi ningún estadio tenía reflectores (revisión del 26 dic)
+    if re.search(ANTES_DE_LA_LUZ, " ".join(sc.get("narration_es", "") for sc in escenas).lower()):
+        for p in out:
+            if p.get("lugar") == "estadio":
+                p.setdefault("noche", False)
     return out
 
 

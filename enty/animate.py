@@ -103,7 +103,10 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
 # dónde puede ir un objeto del cuento; «cielo» lo usan los guiones para lo que está arriba (antes caía al suelo)
 LUGARES_OBJETO = {"suelo": "suelo", "aire": "aire", "cielo": "aire", "arriba": "aire", "arbol": "aire",
                   "cabeza": "cabeza",   # sobre la cabeza del personaje más cercano, y se mueve con él
-                  "agua": "agua"}       # flota en el estanque
+                  "agua": "agua",       # flota en el estanque
+                  "fondo": "fondo"}     # se hundió: en el fondo del estanque, bajo el agua
+FONDO_AGUA = 48   # cuánto más abajo que la línea de flotación queda lo que se hundió
+FRENTE = 95       # cuánto más cerca va un objeto que no cabe entre dos personajes
 AGUA_Y, AGUA_MEDIO = GROUND_Y + 372, 300   # línea de flotación y medio ancho útil del estanque
 CORONILLA = {"enty": 0.075, "tito": 0.30, "lumi": 0.20, "kiki": 0.27, "nubi": 0.31}   # fracción del alto del dibujo
 
@@ -116,7 +119,7 @@ CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), 
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
                "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "libro_cerrado": (88, 62), "farol": (60, 185), "corazon": (76, 142),
                "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "casita_hojas": (150, 250),
-               "cangrejo": (176, 199), "flor_marchita": (112, 184), "media_fresa": (54, 130), "cometa_sin_cola": (74, 264),
+               "cangrejo": (176, 199), "flor_marchita": (112, 184), "flor_cerrada": (50, 215), "manzana_mordida": (60, 142), "media_fresa": (54, 130), "cometa_sin_cola": (74, 264),
                **{f"sombra_{n}": (170, 300) for n in ("conejo", "mariposa", "enty", "lumi", "nubi", "tito", "kiki")}}   # con su luz
 
 
@@ -138,11 +141,16 @@ def _medio_objeto(o: dict) -> float:
     return CAJA_OBJETO.get(o.get("nombre"), (70, 140))[0] * ESCALA_OBJETO.get(o.get("tamano", "normal"), 1.0)
 
 
+def piso_objeto(o: dict) -> float:
+    return PISO_OBJETO + o.get("_frente", 0)
+
+
 def caja_objeto(o: dict) -> tuple[float, float, float, float]:
     """Caja de un objeto del suelo, ya colocado."""
     medio, x = _medio_objeto(o), float(o.get("x", 0.5)) * BG_W
     alto = CAJA_OBJETO.get(o.get("nombre"), (70, 140))[1] * ESCALA_OBJETO.get(o.get("tamano", "normal"), 1.0)
-    return x - medio, PISO_OBJETO - alto, x + medio, PISO_OBJETO
+    y = piso_objeto(o)
+    return x - medio, y - alto, x + medio, y
 
 
 def franja_suelo(c: dict) -> tuple[float, float]:
@@ -158,7 +166,8 @@ def franja_suelo(c: dict) -> tuple[float, float]:
 def colocar_objetos(props: list[dict], chars: list[dict]) -> list[dict]:
     """Los objetos del suelo se corren al hueco libre más cercano para que ni un personaje ni otro objeto los tape
     (revisión del 21 dic: el farol quedaba detrás de Enty justo cuando la voz decía que lo abraza). Si no hay
-    hueco se quedan donde menos se encimen: se dibujan delante del personaje, así que siempre se ven."""
+    hueco se quedan donde menos se encimen: se dibujan delante del personaje, así que siempre se ven. Entre dos
+    personajes van en medio y más al frente: pegados a uno le tapaban el cuerpo (revisión del 26 dic)."""
     out = [dict(p) for p in props or []]
     franjas = [(*franja_suelo(c), 1) for c in chars if c.get("nombre") in BASE_HEIGHT and c["nombre"] not in FLYERS]
     for p in out:
@@ -172,6 +181,11 @@ def colocar_objetos(props: list[dict], chars: list[dict]) -> list[dict]:
 
         lugares = [min(max(x0 + d, orilla), BG_W - orilla) for k in range(0, BG_W, 12) for d in (k, -k)]
         x = min(lugares, key=lambda v: (round(encima(v)), abs(v - x0)))
+        gente = sorted(f[:2] for f in franjas if f[2] == 1)
+        medios = [(a[1] + b[0]) / 2 for a, b in zip(gente, gente[1:])]
+        medios = [m for m in medios if not any(pe == 3 and a < m + medio and b > m - medio for a, b, pe in franjas)]
+        if round(encima(x)) and medios:
+            x, p["_frente"] = min(medios, key=lambda m: abs(m - x0)), FRENTE
         p["x"] = x / BG_W
         franjas.append((x - medio, x + medio, 3))   # peor tapar otro objeto que quedar delante de un personaje
     return out
@@ -207,8 +221,10 @@ def _props(canvas: Image.Image, props: list[dict], t: float, time: str, aire: bo
         elif lugar == "agua":
             x = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO)
             y = AGUA_Y + 7 * math.sin(2 * math.pi * t / 1.8 + i)
+        elif lugar == "fondo":
+            x, y = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO), AGUA_Y + FONDO_AGUA
         else:
-            y = PISO_OBJETO
+            y = piso_objeto(p)
         canvas.paste(img, (int(x - img.width / 2), int(y - img.height + 20)), img)
 
 

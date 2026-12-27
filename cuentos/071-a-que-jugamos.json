@@ -204,7 +204,13 @@
       "objetos": [
         {
           "nombre": "cometa",
-          "x": 0.6,
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "pelota",
+          "x": 0.85,
           "tamano": "normal",
           "lugar": "aire"
         }
