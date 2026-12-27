@@ -47,7 +47,7 @@ def deporte_de(plan: dict, deporte: str) -> str:
 
 
 # acciones que el laboratorio actúa; None (o patear/correr/patinar…) es la jugada del deporte de siempre
-ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar"}
+ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar", "juntos"}
 DE_UN_LUGAR = {"croquet": "golf"}       # acciones que solo tienen sentido en su lugar
 JUGADA = {None, "patear", "correr", "patinar"}
 
@@ -62,13 +62,97 @@ def parecido(plan: dict) -> dict:
         ficha = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["equipos"].get(obj[8:], {})
         out["objeto"] = "camiseta_amarilla"
         out["tela_playera"] = [ficha.get("color", "#f8d62b"), ficha.get("cuello") or ficha.get("color", "#f8d62b")]
-    if plan.get("accion") == "juntos":             # los dos equipos de pie: por ahora, uno solo
-        out["accion"] = "senalar" if plan.get("marcador") else "presentar"
-        if out.get("objeto") not in OBJETOS:
-            out.pop("objeto", None)
     return out
+
+
+# lo que las fichas de data/sports/reparto.json ya tienen en 3D (sports/fichas_lab3d.py); lo demás cuenta como pendiente
+PEINADOS = {"corto", "raya", "peinado_atras", "rizado", "rizado_largo", "melena", "afro", "rapado", "rasurado", "entradas", "calvo", "cresta"}
+GORROS = {"", "gorra", "boina", "sombrero_paja"}
+VESTIDOS = {"playera", "beisbol", "saco", "sueter", "tirantes", "torso"}
+SIN_ELENCO = {"fabrica", "alberca"}             # ahí no va el deportista: los que cosen van de civil y los nadadores son otros
+
+
+def elenco(guion: dict) -> list[dict]:
+    """El protagonista de cada escena con la misma regla del 2D (ilustrado.planes): la persona, el uniforme, la playera y el
+    peinado siguen de principio a fin aunque solo una escena los traiga."""
+    from . import ilustrado
+    planes = ilustrado.planes(guion)
+    balon = next((p["objeto"] for p in planes if p.get("objeto") in BALONES and BALONES[p["objeto"]] == "futbol"), None)
+    out = [{k: p[k] for k in ("persona", "equipo", "camiseta", "pelo") if p.get(k)} for p in planes]
+    return [{**d, "balon": balon} if balon else d for d in out]        # en 1958 el balón es de cuero en todas las escenas
+
+
+def fichas(plan: dict) -> dict:
+    """Quién es cada personaje de la escena, ya resuelto para Blender: `prota` y `acompana` (personas con nombre), `suyo` y
+    `rival` (gente de un equipo, sin nombre). Las mismas reglas de reales.elenco."""
+    datos = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))
+    P, Q = datos["personas"], datos["equipos"]
+    if plan.get("lugar") in SIN_ELENCO:
+        return {}
+
+    def persona(clave: str, equipo: str | None, gorro: str | None = None) -> dict:
+        f = dict(P[clave])
+        u = Q.get(equipo or f.get("equipo") or "")
+        return _con_gorro({**f, "clave": clave, "uniforme": u}, gorro)
+
+    def _con_gorro(f: dict, gorro: str | None = None) -> dict:
+        u = f["uniforme"] or {}
+        cual = gorro or f.get("gorro") or u.get("gorro") or ""
+        f["gorro"] = "" if cual == "ninguno" else cual
+        f["color_gorro"] = f.get("color_gorro") or u.get("color_gorro") or u.get("color", "#1c2a55")
+        return f
+
+    def jugador(equipo: str, i: int) -> dict:
+        u = Q[equipo]
+        pieles, pelos = u.get("pieles") or ["#dcaa82", "#8a5a3a", "#efc3a0"], u.get("pelos") or ["#1c1511", "#3c281b"]
+        return _con_gorro({"clave": f"{equipo}-{i}", "uniforme": u, "piel": pieles[i % len(pieles)], "color_pelo": pelos[i % len(pelos)],
+                           "pelo": ("corto", "raya", "rizado", "peinado_atras")[i % 4], "cara": (1.0, 0.94, 1.05)[i % 3],
+                           "nariz": (1.0, 1.25, 0.9)[i % 3], "quijada": (0.62, 0.7, 0.58)[i % 3]})
+    quien, otro, eq, rival = (plan.get(k) if isinstance(plan.get(k), str) else None for k in ("persona", "acompana", "equipo", "rival"))
+    out = {}
+    if quien in P:
+        out["prota"] = persona(quien, eq, plan.get("gorro"))
+        eq = eq or P[quien].get("equipo")
+    elif eq in Q:
+        out["prota"] = _con_gorro({**jugador(eq, 0)}, plan.get("gorro"))
+    if out and plan.get("numero"):
+        out["prota"]["numero"] = str(plan["numero"])
+    if eq in Q:
+        out["suyo"] = [jugador(eq, i) for i in (1, 2, 3)]
+    if rival in Q:
+        out["rival"] = [jugador(rival, i) for i in (1, 2, 3)]
+    if otro in P:
+        out["acompana"] = persona(otro, rival)
+    return out
+
+
+def _falta_elenco(plan: dict, deporte: str) -> list[str]:
+    """Lo que las personas y uniformes de la escena piden y el 3D todavía no sabe vestir."""
+    out = []
+    f = fichas(plan)
+    papel = {"persona": "prota", "acompana": "acompana", "equipo": "prota", "rival": "rival"}
+    for campo, cual in papel.items():
+        if plan.get(campo) and cual not in f:
+            out.append(f"campo {campo}")
+    if plan.get("rival") and plan.get("accion") not in ("juntos", "festejar"):       # solo ahí se ve a los de enfrente
+        out.append("campo rival")
+    if plan.get("gorro") and plan["gorro"] not in GORROS | {"ninguno"}:
+        out.append(f"gorro {plan['gorro']}")
+    vistos = [f["prota"]] if "prota" in f and (plan.get("persona") or plan.get("equipo")) else []
+    vistos += [f["acompana"]] if "acompana" in f else f.get("rival", [])[:1] if plan.get("accion") == "juntos" else []
+    for x in vistos:
+        u = x["uniforme"] or {}
+        if x["gorro"] not in GORROS:
+            out.append(f"gorro {x['gorro']}")
+        if x.get("pelo", "corto") not in PEINADOS:
+            out.append(f"peinado {x['pelo']}")
+        if u.get("tipo", "playera") not in VESTIDOS:
+            out.append(f"uniforme {u['tipo']}")
+    return sorted(set(out))
+
+
 # objetos que ya tienen modelo 3D (los balones y pelotas son los de cada deporte, con su textura)
-BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_basquet": "basquet", "balon_voleibol": "voleibol",
+BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", "balon_tango": "futbol", "balon_basquet": "basquet", "balon_voleibol": "voleibol",
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
@@ -77,14 +161,15 @@ OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbat
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo",
-             "balon_1930": "balon_cafe", "balon_tango": "balon", "balon_azteca": "balon", "medalla_1968": "medalla"}
+             "balon_1930": "balon_cafe", "medalla_1968": "medalla"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
 SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
-CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador"}
+CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador",
+          "persona", "acompana", "equipo", "rival", "gorro"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -165,16 +250,21 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"pelo {plan['pelo']}")
     if plan.get("superficie", "dura") not in {"dura", *SUPERFICIES}:
         out.append(f"superficie {plan['superficie']}")
+    out += _falta_elenco(plan, deporte)
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
         out.append(f"campo {k}")
     return out
 
 
-def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "") -> dict:
+def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None = None) -> dict:
     """El `dibujo` resuelto igual que en el 2D (ilustrado._plan) y lo que Blender necesita y no puede hacer solo:
-    la tela de la bandera se pinta aquí con el mismo dibujo del 2D (Blender no tiene cairo)."""
+    la tela de la bandera se pinta aquí con el mismo dibujo del 2D (Blender no tiene cairo). `sigue` es lo que el protagonista
+    trae de las otras escenas (`elenco`)."""
     from . import ilustrado
-    plan = ilustrado._plan(sc, idx, deporte)
+    plan = {**(sigue or {}), **ilustrado._plan(sc, idx, deporte)}
+    plan["fichas"] = fichas(plan)
+    if re.search(r"\bmide el viento\b|\banem[óo]metro\b", sc.get("narration_es", "").lower()) and plan.get("lugar") == "pista":
+        plan["aparato"] = "anemometro"      # la voz habla del aparato que está junto a la pista: se ve y se señala
     if plan.get("lugar") == "bandera" and plan.get("pais"):
         plan["tela"] = str(tela_bandera(plan["pais"]))
     if plan.get("marcador"):          # [local, visita, goles, goles]: el resultado es el dato y va al centro del tablero
@@ -288,10 +378,12 @@ def medir(rutas: list[Path]) -> dict:
 # ---------------------------------------------------------------- muestras y control (corren Blender)
 
 def _trabajos(rutas: list[Path], base: Path) -> list[dict]:
-    out = []
+    out, sigue = [], {}
     for g, i, sc, dep, _ in _escenas(rutas):
+        if g["slug"] not in sigue:
+            sigue[g["slug"]] = elenco(g)
         palabras = len(sc.get("narration_es", "").split())
-        plan = plan_3d(sc, i, dep, g["slug"])
+        plan = plan_3d(sc, i, dep, g["slug"], sigue[g["slug"]][i])
         visual = {**sc.get("visual", {}), "dibujo": plan}
         out.append({"nombre": f"{g['slug']}#{i}", "visual": visual, "deporte": deporte_de(plan, dep), "idx": i,
                     "segundos": max(3.0, palabras / 2.6 + 0.6), "salida": str(base / g["slug"] / f"{i:02d}")})

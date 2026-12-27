@@ -195,15 +195,46 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.deporte_de(plan, "voleibol"), "voleibol")
 
     def test_lo_que_solo_tiene_el_2d_no_cae_en_la_jugada_vieja(self):
-        """El 26 dic, `juntos` y los balones de cada Mundial sacaban la portería chica o tiraban Blender (sin «numero»)."""
-        for obj in ("balon_1930", "balon_tango", "balon_azteca", "medalla_1968", "playera_BRA", "playera_ARG-1986-azul"):
+        """El 26 dic, los balones de cada Mundial sacaban la portería chica o tiraban Blender (sin «numero»)."""
+        for obj in ("balon_1930", "medalla_1968", "playera_BRA", "playera_ARG-1986-azul"):
             plan = {"lugar": "objeto", "objeto": obj}
             self.assertIn(lab3d.parecido(plan)["objeto"], lab3d.OBJETOS)
             self.assertIn(f"objeto {obj}", lab3d.faltantes(plan, "futbol"))      # sigue pendiente en el medidor
         self.assertEqual(lab3d.parecido({"objeto": "playera_ARG-1986-azul"})["tela_playera"][0], "#2450ae")
-        for extra in ({}, {"cifra": {"valor": "4-2"}}, {"marcador": ["GER", "AUT", 1, 0]}):
-            plan = lab3d.parecido({"lugar": "estadio", "accion": "juntos", "rival": "AUT-1982", **extra})
-            self.assertIn(plan["accion"], lab3d.ACCIONES)
+
+    def test_personas_y_equipos_reales_del_26_de_diciembre(self):
+        """La persona y el uniforme salen de las mismas fichas del 2D; lo que el 3D no sabe vestir sigue pendiente."""
+        f = lab3d.fichas({"lugar": "pista", "persona": "obadele-thompson"})
+        self.assertEqual((f["prota"]["pelo"], f["prota"]["uniforme"]["tipo"]), ("rapado", "tirantes"))
+        self.assertEqual(lab3d.faltantes({"lugar": "pista", "accion": "correr", "persona": "obadele-thompson"}, "atletismo"), [])
+        juntos = {"lugar": "estadio", "accion": "juntos", "equipo": "ARG", "rival": "GER-1982", "marcador": ["ARG", "GER", 1, 3]}
+        self.assertEqual(lab3d.faltantes(juntos, "futbol"), [])
+        self.assertEqual(lab3d.fichas(juntos)["rival"][0]["uniforme"]["nombre"], "Alemania Federal, 1982")
+        for plan, falta in (({"accion": "juntos", "rival": "49ers-2005"}, "gorro casco_americano"),
+                            ({"accion": "senalar", "gorro": "mascara_portero"}, "gorro mascara_portero"),
+                            ({"accion": "patear", "rival": "GER-1982"}, "campo rival"), ({"persona": "nadie"}, "campo persona")):
+            self.assertIn(falta, lab3d.faltantes({"lugar": "estadio", **plan}, "futbol"))
+
+    def test_cada_ficha_que_el_medidor_da_por_lista_se_puede_vestir(self):
+        """Los nombres que acepta el medidor existen en el código que esculpe el pelo y el gorro."""
+        src = (ROOT / "sports" / "fichas_lab3d.py").read_text(encoding="utf-8")
+        for nombre in (lab3d.PEINADOS | lab3d.GORROS | lab3d.VESTIDOS) - {"", "playera", "corto"}:
+            self.assertIn(f'"{nombre}"', src)
+
+    def test_el_protagonista_es_el_mismo_en_todo_el_short(self):
+        guion = {"slug": "x", "deporte": "futbol", "scenes": [
+            {"dibujo": {"lugar": "pregunta", "accion": "pensar", "objeto": "balon_cafe", "equipo": "ARG-1958-amarilla"}},
+            {"dibujo": {"lugar": "estadio", "accion": "juntos", "rival": "GER-1982"}},
+            {"dibujo": {"lugar": "estadio", "accion": "juntos", "equipo": "ARG", "rival": "GER-1982"}}]}
+        planes = [lab3d.plan_3d(sc, i, "futbol", "x", lab3d.elenco(guion)[i]) for i, sc in enumerate(guion["scenes"])]
+        self.assertEqual([p["fichas"]["prota"]["uniforme"]["color"] for p in planes[:2]], ["#f2c230"] * 2)
+        self.assertEqual(planes[2]["fichas"]["prota"]["uniforme"]["nombre"], "Argentina")
+        self.assertEqual(planes[1]["balon"], "balon_cafe")
+
+    def test_si_la_voz_habla_del_aparato_del_viento_se_ve(self):
+        sc = {"narration_es": "Junto a la pista hay un aparato que mide el viento.", "dibujo": {"lugar": "pista", "accion": "senalar"}}
+        self.assertEqual(lab3d.plan_3d(sc, 4, "atletismo")["aparato"], "anemometro")
+        self.assertNotIn("aparato", lab3d.plan_3d({**sc, "narration_es": "El viento empuja."}, 4, "atletismo"))
 
     def test_moto_raqueta_titulo_y_marcador_del_25_de_diciembre(self):
         for plan, dep in (({"lugar": "carretera", "moto": True}, "ciclismo"), ({"lugar": "objeto", "objeto": "raqueta"}, "tenis"),

@@ -70,6 +70,40 @@ def texturas_balon(carpeta: Path) -> tuple[Path, Path]:
     return color, relieve
 
 
+def texturas_triadas(carpeta: Path, azteca: bool) -> Path:
+    """El balón de los Mundiales de 1978 y 1982 (doce círculos blancos entre triángulos curvos) y el de México 1986, con los
+    mismos triángulos llenos de grecas escalonadas. El dibujo, sin marca ni letras."""
+    import numpy as np
+    from PIL import Image
+    color = carpeta / f"futbol_{'azteca' if azteca else 'tango'}_lab.png"
+    W, H = 2048, 1024
+    lon = (np.arange(W, dtype="float32") + 0.5) / W * 2 * math.pi - math.pi
+    lat = math.pi / 2 - (np.arange(H, dtype="float32") + 0.5) / H * math.pi
+    n, _ = _caras_balon()
+    a = np.zeros((H, W, 3), "uint8")
+    blanco, tinta = np.array((240, 240, 237), "float32"), np.array((18, 20, 30), "float32")
+    for y0 in range(0, H, 128):
+        la = lat[y0:y0 + 128, None]
+        u = np.stack([np.cos(la) * np.cos(lon), np.cos(la) * np.sin(lon), np.broadcast_to(np.sin(la), (len(la), W))], -1)
+        cerca = -np.partition(-(u @ n[:12].T), 2, axis=-1)
+        lejos = np.degrees(np.arccos(np.clip(cerca[..., 0], -1, 1)))                   # del círculo más cercano (37.4 en el centro)
+        tercero = np.degrees(np.arccos(np.clip(cerca[..., 2], -1, 1)))                 # las puntas se cortan antes de tocarse
+        k = np.clip((lejos - 25.0) / 0.35, 0, 1) * np.clip((51.5 - tercero) / 0.35, 0, 1)
+        orilla = np.clip((np.abs(lejos - 26.6) - 0.4) / 0.25, 0, 1)
+        k = k * np.maximum(orilla, 0)                                                  # el filete blanco por dentro
+        if azteca:
+            t = u @ n[12:].T
+            c = n[12:][t.argmax(-1)]                                                   # el centro de su triángulo
+            eje = np.cross(c, np.array((0.31, 0.52, 0.79), "float32"))
+            eje /= np.linalg.norm(eje, axis=-1, keepdims=True)
+            q = np.stack([(u * eje).sum(-1), (u * np.cross(c, eje)).sum(-1)], -1) / 0.044
+            escalon = np.abs(np.floor(q[..., 0])) + np.abs(np.floor(q[..., 1]))        # rombos escalonados, como una greca
+            k = k * np.where((escalon % 3 == 1) & (lejos > 27.4), 0.0, 1.0)
+        a[y0:y0 + 128] = blanco * (1 - k[..., None]) + tinta * k[..., None]
+    Image.fromarray(a).save(color)
+    return color
+
+
 def coser_balones() -> None:
     """El relieve de las costuras en cada balón de fútbol de la escena (el color lo pone escena3d.balon)."""
     ruta = E.TEX / "futbol_lab_relieve.png"

@@ -26,8 +26,27 @@ ORDEN = ("rain", "snow", "ada", "leo")           # el protagonista, y los demás
 CABEZA = {"rain": {"barba": 1.355, "ojos": 1.475, "nariz": (-0.128, 1.435)}, "snow": {"barba": 1.475, "ojos": 1.625, "nariz": (-0.14, 1.585)}}
 
 
-def repartir(personajes: list) -> None:
-    """A cada muñeco, su persona. Nadie se repite en la escena (hasta cuatro)."""
+E = None                # sports.escena3d, como lo corre Blender, y el deporte de la escena (los pone escena_lab3d.escena)
+DEPORTE = ""
+
+
+def repartir(personajes: list, fichas: dict | None = None) -> None:
+    """A cada muñeco, su persona. Nadie se repite en la escena (hasta cuatro). Con `fichas` (lab3d.fichas), el protagonista
+    es la persona real del guion, los de su equipo llevan su uniforme y los de enfrente el del rival."""
+    fichas = fichas or {}
+    if fichas and personajes:
+        mio, van = personajes[0].equipo, {"suyo": 0, "rival": 0}
+        for i, p in enumerate(personajes):
+            if getattr(p, "guantes", False):           # el portero viste distinto a todos
+                continue
+            lado = "suyo" if p.equipo == mio else "rival"
+            f = fichas.get("prota") if i == 0 else fichas.get("acompana") if i == 1 and "acompana" in fichas else None
+            if f is None and i and van[lado] < len(fichas.get(lado, ())):
+                f = fichas[lado][van[lado]]
+                van[lado] += 1
+            if f and f.get("uniforme"):
+                p.persona = f"ficha:{f['clave']}"
+                REPARTO[p.persona] = {"actor": "snow", "ficha": f}
     for i, p in enumerate(personajes):
         if not getattr(p, "persona", None):
             p.persona = ORDEN[i % len(ORDEN)]
@@ -35,6 +54,14 @@ def repartir(personajes: list) -> None:
 
 def caracterizar(act, quien: str) -> None:
     d = REPARTO[quien]
+    if d.get("ficha"):
+        from sports import fichas_lab3d as K
+        f = d["ficha"]
+        rasgos(act, **K.rasgos(f))
+        K.caracterizar(E, act, f)
+        K.uniforme(E, act, f["uniforme"], DEPORTE)
+        act.ficha = f
+        return
     if d.get("tinte"):
         act.tenir(*d["tinte"])
     if d.get("rasgos"):

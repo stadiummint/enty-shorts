@@ -269,6 +269,118 @@ def guante(pos, alto: float, dos_pulgares: bool = False):
     return o
 
 
+def textura_cuero(carpeta: Path) -> tuple[Path, Path]:
+    """(color, relieve) del balón de cuero de antes de los años 60: seis caras de tres tiras cada una, la costura entre todas
+    y el corte cerrado con agujetas. Liso y café parecía una pelota de chocolate (crítica del 26 dic, 115)."""
+    import numpy as np
+    from PIL import Image
+    color, relieve = carpeta / "cuero_lab.png", carpeta / "cuero_lab_relieve.png"
+    W, H = 2048, 1024
+    lon = (np.arange(W, dtype="float32") + 0.5) / W * 2 * math.pi - math.pi
+    lat = math.pi / 2 - (np.arange(H, dtype="float32") + 0.5) / H * math.pi
+    la = lat[:, None]
+    u = np.stack([np.cos(la) * np.cos(lon), np.cos(la) * np.sin(lon), np.broadcast_to(np.sin(la), (H, W))], -1)
+    cara = np.abs(u).argmax(-1)
+    m = np.take_along_axis(u, cara[..., None], -1)[..., 0]
+    a1 = np.arctan(np.take_along_axis(u, ((cara + 1) % 3)[..., None], -1)[..., 0] / np.abs(m)) / (math.pi / 4)     # a lo ancho
+    a2 = np.arctan(np.take_along_axis(u, ((cara + 2) % 3)[..., None], -1)[..., 0] / np.abs(m)) / (math.pi / 4)     # a lo largo
+    entre = np.abs(np.abs(a1) - 1 / 3)
+    borde = np.minimum(1 - np.abs(a1), 1 - np.abs(a2))
+    lejos = np.minimum(entre, borde)
+    tira = (cara * 2 + (m > 0)) * 3 + np.clip(np.floor((a1 + 1) * 1.5), 0, 2).astype(int)
+    azar = np.random.default_rng(7)
+    tono = azar.uniform(0.86, 1.1, 18).astype("float32")[tira]
+    chico = Image.fromarray(azar.integers(0, 255, (128, 256), "uint8")).resize((W, H), Image.BICUBIC)
+    tono = tono * (0.93 + 0.14 * np.asarray(chico, "float32") / 255)                                   # el cuero gastado
+    costura = np.clip((lejos - 0.012) / 0.022, 0, 1)
+    img = np.array((150, 84, 38), "float32") * tono[..., None]
+    img = img * costura[..., None] + np.array((48, 25, 12), "float32") * (1 - costura[..., None])
+    alto = 1 - np.exp(-(lejos / 0.05) ** 2)
+    for frente in (cara == 1) & (m < 0), (cara == 0) & (m > 0):                                       # las agujetas, en dos caras
+        ojal = (np.abs(a1) < 0.012) & (np.abs(a2) < 0.5)
+        cruza = (np.abs(a1) < 0.13) & (np.abs((a2 * 7) % 1 - 0.5) < 0.17) & (np.abs(a2) < 0.5)
+        img[frente & ojal] = (40, 20, 10)
+        img[frente & cruza] = (222, 196, 150)
+        alto = np.where(frente & cruza, 1.3, alto)
+    Image.fromarray(np.clip(img, 0, 255).astype("uint8")).save(color)
+    Image.fromarray(np.clip(alto / 1.3 * 255, 0, 255).astype("uint8")).save(relieve)
+    return color, relieve
+
+
+def cuero(E):
+    """El material del balón de cuero, con la costura hundida."""
+    m = bpy.data.materials.get("lab_cuero")
+    if m:
+        return m
+    color, relieve = textura_cuero(E.TEX)
+    m = E.material("lab_cuero", rough=0.62, imagen=color)
+    nt = m.node_tree
+    tex, b = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeBump")
+    tex.image = bpy.data.images.load(str(relieve))
+    tex.image.colorspace_settings.name = "Non-Color"
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 0.7, 0.03
+    nt.links.new(tex.outputs["Color"], b.inputs["Height"])
+    nt.links.new(b.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    return m
+
+
+def anemometro(E, x: float, y: float, alto: float, frames: int, fps: int) -> None:
+    """El aparato que mide el viento junto a la pista: tripié, caja con su pantalla y tres copas que giran con el aire."""
+    metal, negro = E.material("lab_ane_metal", (0.62, 0.64, 0.68), 0.35, 0.7), E.material("lab_ane_negro", (0.02, 0.022, 0.03), 0.5)
+    rojo = E.material("lab_ane_copa", (0.85, 0.06, 0.04), 0.4)
+
+    def tubo(a: Vector, b: Vector, r: float, mat):
+        d = b - a
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d.length, location=(a + b) / 2, vertices=24)
+        o = bpy.context.object
+        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        o.data.materials.append(mat)
+        o["sin_choque"] = 1
+        for p in o.data.polygons:
+            p.use_smooth = len(p.vertices) == 4
+        o.name = "anemometro"
+        return o
+    nudo = Vector((x, y, alto * 0.46))
+    for k in range(3):
+        g = math.radians(30 + 120 * k)
+        tubo(nudo, Vector((x + 0.62 * math.cos(g), y + 0.62 * math.sin(g), 0.03)), 0.04, negro)
+    eje = Vector((x, y, alto - 0.12))
+    tubo(nudo - Vector((0, 0, 0.12)), eje, 0.045, metal)
+    S.caja("anemometro_caja", (x, y - 0.06, alto * 0.56), (0.62, 0.22, 0.42), negro, 0.05)["sin_choque"] = 1
+    S.caja("anemometro_luz", (x, y - 0.175, alto * 0.57), (0.48, 0.02, 0.24), E.material("lab_ane_luz", (0.1, 0.75, 0.35), 0.4, emision=1.6), 0.02)["sin_choque"] = 1
+    bpy.ops.object.empty_add(location=eje)
+    rotor = bpy.context.object
+    piezas = [tubo(eje - Vector((0, 0, 0.09)), eje + Vector((0, 0, 0.12)), 0.09, metal)]
+    for k in range(3):
+        g = math.radians(120 * k)
+        fuera, lado = Vector((math.cos(g), math.sin(g), 0)), Vector((-math.sin(g), math.cos(g), 0))
+        piezas.append(tubo(eje, eje + fuera * 0.36, 0.025, metal))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.17, location=(0, 0, 0), segments=32, ring_count=16)
+        c = bpy.context.object                                       # media esfera hueca: la copa
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(c.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 0.005], context="VERTS")
+        bm.to_mesh(c.data)
+        bm.free()
+        c.modifiers.new("grueso", "SOLIDIFY").thickness = 0.025
+        c.rotation_euler = lado.to_track_quat("Z", "Y").to_euler()
+        c.location = eje + fuera * 0.4
+        c.data.materials.append(rojo)
+        c.name = "anemometro_copa"
+        c["sin_choque"] = 1
+        for p in c.data.polygons:
+            p.use_smooth = True
+        piezas.append(c)
+    bpy.context.view_layer.update()
+    for q in piezas:
+        q.parent, q.matrix_parent_inverse = rotor, rotor.matrix_world.inverted()
+    for f in range(1, frames + 1):                                  # ráfagas: gira más rápido y más lento
+        t = (f - 1) / fps
+        rotor.rotation_euler.z = -(5.5 * t + 1.1 * math.sin(1.3 * t))
+        rotor.keyframe_insert("rotation_euler", frame=f)
+
+
 def objeto(nombre: str, pos, alto: float):
     if nombre == "perro_salchicha":
         return perro_salchicha(pos, alto, bpy.context.scene.frame_end)
