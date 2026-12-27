@@ -1490,7 +1490,7 @@ def accion_deporte(deporte: str, frames: int, fps: int, f0: int = 1, x0: float =
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
         return [(f0, (0, -0.3, 0.0))]
-    # fútbol, americano y general: patada (a gol o, en americano, entre los postes)
+    # fútbol y americano: patada (a gol o, en americano, entre los postes)
     sale, pelota = (x0 - 1.9, -3.4, 0), (x0 - 0.3, -0.4, 0.42)
     arco = None
     if tipo == "americano":
@@ -1617,6 +1617,14 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
                 return {"ancho": 2.7, "travelling": True, "mira_z": 2.3 if VERTICAL else None, "mira_fija": VERTICAL,
                         "puntos": [(-1.6, y0, z0), (2.6, y0, z0)] if VERTICAL else None}
             return {"ancho": 3.2, "travelling": True}
+        if deporte == "general":   # esquí, rugby, bádminton...: sin jugada 3D propia, el protagonista lo cuenta de cerca
+            # (antes salía un tiro a gol con balón de fútbol; revisión del 26 dic)
+            p = P.Personaje("cuenta", (x_jugada, 0, 0), 2.4, **P.prota())
+            if tipo in ("numero", "marcador"):
+                P.parado(p, 1, frames, fps, mira=0.0, animo=0.6)
+                return {"ancho": 2.4, "puntos": _orillas(p, 0.6)}
+            P.pensar(p, 1, frames, fps)
+            return {"ancho": 2.2, "puntos": _orillas(p)}
         domina, pelota, bota = T.dominadas(v, deporte), T.pelota_en_mano(v, deporte), T.bote(v, deporte)
         r = {"ancho": ancho_dep,
              "foco": accion_deporte(deporte, frames, fps, x0=x_jugada,
@@ -1787,7 +1795,7 @@ def accion(v: dict, deporte: str, frames: int, fps: int) -> dict:
         p = P.Personaje("piensa", (-1.2, 0, 0), 2.4, **P.prota())
         P.pensar(p, 1, frames, fps)
         _texto_pop("?", (1.5, 1.0, 5.6), 4.2, YELLOW, int(0.3 * fps), fps, "pregunta")
-        if not T.es_travelling({"tipo": "icono"}, deporte):
+        if deporte != "general" and not T.es_travelling({"tipo": "icono"}, deporte):
             rb = RADIO_BALON.get(BALON.get(deporte, ""), 0.45)
             balon(deporte, (1.0, -1.5, rb), rb)
         r = {"ancho": 2.6}

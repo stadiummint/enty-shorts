@@ -32,7 +32,7 @@
           "nombre": "piedra",
           "x": 0.55,
           "tamano": "normal",
-          "lugar": "suelo"
+          "lugar": "fondo"
         },
         {
           "nombre": "manzana",
@@ -155,7 +155,7 @@
           "nombre": "concha",
           "x": 0.62,
           "tamano": "normal",
-          "lugar": "agua"
+          "lugar": "fondo"
         },
         {
           "nombre": "manzana",

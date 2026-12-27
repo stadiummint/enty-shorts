@@ -209,8 +209,9 @@ python -m enty.calidad --cola
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 20 px de la orilla del cuadro, con la cámara puesta | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al fondo y `estudio._plan()` encuadra a todos con 46 px de aire |
 | `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
-| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina, ranas, el cangrejo, una flor marchita, media fresa, una cometa sin cola o una sombra en la pared de la cueva y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
+| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina, ranas, el cangrejo, una flor marchita, media fresa, una cometa sin cola, una manzana mordida, una flor todavía cerrada o una sombra en la pared de la cueva y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
+| `NO_SE_HUNDE` | la voz dice que algo se hunde en el estanque y está en el pasto o flotando | revisión del 26 dic, en la cola: «¿Flota o se hunde?» | lugar de objeto `fondo`: bajo el agua, azulado y con burbujas |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
 | `OBJETO_ENCIMADO` | en los cuentos de los largos, un dibujo tapa a un personaje o a otro dibujo (más de 35%) | revisión del 24 dic, «El día y la noche»: el sol en la cabeza de Lumi y una estrella detrás de Nubi | `largo.acomodar()` lo corre al hueco más cercano; en los largos en cola también se mide `OJOS_ABIERTOS` |
@@ -350,18 +351,28 @@ python -m salud.programa --tabla         # la programación del día
 | McCracken e Infante salían como jugadores cualquiera | 070 y 088 | fichas `bill-mccracken` y `ricardo-infante` |
 | Un compañero sin playera tenía el pecho de otro color que los brazos | boxeo y natación | la piel se elige antes de vestirlo; prueba en `tests/test_reales.py` |
 | Laboratorio 3D: portería chica, o Blender se caía sin `numero` | escenas de la cola con balones o medallas de cada época o `playera_XXX` (campos nuevos del 2D) | `lab3d.parecido`: mientras no tengan modelo salen con lo más parecido (la playera, en el color de su ficha); el medidor los sigue contando como pendientes. Todo campo u objeto nuevo del 2D se agrega también ahí; prueba en `tests/test_lab3d.py` |
+| Un dato de otro deporte (salto de esquí, rugby, ping-pong) con portería, balón y rayas de fútbol | revisión del 26 dic: dato 10 de «10 reglas»; en la cola, 5 datos de «10 porqués» | `general` ya no patea ni trae balón: el protagonista lo cuenta sobre pasto liso (`escena3d.jugada`); `sports.calidad --matriz` lo revisa y hay prueba en `tests/test_ilustrado.py` |
+| La unidad («METROS», «RIVALES») se encimaba con la barra más alta | «El jugador más bajito de la NBA»; en la cola, 070 | el número y su unidad van por encima de la barra |
+| Un partido de antes de 1930, de noche y con reflectores | «Un Mundial con dos balones»; en la cola, 070 | `ilustrado.planes()`: si la voz da un año de 1930 o antes, el `estadio` sale de día y sin torres (se cambia con `noche: true`) |
+| En golf, la pelota que se señala tapaba la bandera | en la cola, 069 | al señalar no se dibuja el hoyo |
+| Stories: de cerca, una nube blanca detrás de la marca de agua | «La pelota en la playa» y «Lumi prueba la manzana» | `estudio.nubes_libres()` no dibuja la nube que en esa toma tocaría la marca; prueba en `tests/test_estudio.py` |
+| Stories: de noche, los objetos del cuento irreconocibles | la fresa morada de «El sueño feo» | `estudio._objeto()`: el tono de noche entra solo al 35% |
+| Stories: un objeto que no cabe entre Enty y Tito tapaba a Tito | en la cola, 27 objetos en 14 cuentos (libro, flor, farol, manzana) | `animate.colocar_objetos()` lo pone en medio y más al frente |
 
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- Largos (revisión del 26 dic): en Stories faltan dibujos del cuerpo (cabeza, pies, rodillas y manos salen como estrella, corazón o casa);
+  en Sports los datos `general` ya no salen con fútbol, pero tampoco enseñan su deporte: faltan esquís, balón de rugby, raqueta y gallito.
+- Stories (revisión del 26 dic): la cola de la cometa es muy corta; la cima de «Yo puedo solito» se ve plana; la pelota «de colores» solo
+  lleva azul y amarillo.
 - Sports (revisión del 25 dic): la mascota salchicha sale café aunque la voz diga cabeza y cola azul claro; el guante «color piel» sale café;
   el gol olímpico se tira de frente y no desde la esquina; nadie salta con la garrocha y la de metal o fibra se ve igual que la de bambú;
   en la playa juegan con zapatos. En el laboratorio 3D falta actuar `accion: lanzar` (nueva en el 2D).
-- Largos de Sports (revisión del 25 dic): los datos `general` (Fangio, Soraya Jiménez) salen con portería y balón de fútbol; un poste del
-  arco de meta pasa por delante de los corredores.
+- Largos de Sports (revisión del 25 dic): un poste del arco de meta pasa por delante de los corredores.
 - Stories (revisión del 25 dic): no hay cara de enojo y «Enojo» se enseña con la triste; el libro queda junto a Tito cuando Enty lo
-  abraza; Nubi y Tito no se suben a la hoja-barco; en tomas cerradas una nube blanca pasa detrás de la marca de agua.
+  abraza; Nubi y Tito no se suben a la hoja-barco.
 - Sports (revisión del 24 dic): la zona de strike no se dibuja; el voleibol sostiene un balón donde la voz habla de bolsas de hule;
   en tenis nadie le pega a la pelota con la mano ni con guante; en `alberca` siempre nadan crol aunque la voz diga pecho; el disco
   de hockey sale negro aunque la voz diga de madera; en los pases de básquet nadie pasa el balón.

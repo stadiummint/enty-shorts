@@ -67,7 +67,7 @@ def check(path: str, seen: set[str]) -> list[str]:
                 errs.append(f"escena {i}: objeto «{o.get('nombre')}» no existe")
             if o.get("lugar", "suelo") not in LUGARES_OBJETO:
                 errs.append(f"escena {i}: lugar de objeto «{o.get('lugar')}» no existe")
-            if o.get("lugar") == "agua" and esc.get("lugar") != "estanque":
+            if o.get("lugar") in ("agua", "fondo") and esc.get("lugar") != "estanque":
                 errs.append(f"escena {i}: «agua» solo sirve en el estanque")
             if o.get("color") and (o["color"] not in COLORES or o.get("nombre") not in CON_COLOR):
                 errs.append(f"escena {i}: {o.get('nombre')} no se puede pintar de «{o['color']}»")

@@ -349,12 +349,13 @@ def _campo(deporte: str, bw: int, bh: int, piso: bool = False) -> Image.Image:
         for i in range(0, bh, 160):
             d.rectangle((0, i, bw, i + 80), fill=(34, 120, 60))
             d.rectangle((0, i + 80, bw, i + 160), fill=(40, 135, 68))
-        d.rectangle((80, 120, bw - 80, bh - 120), outline=white, width=lw)
-        d.line((80, cy, bw - 80, cy), fill=white, width=lw)
-        d.ellipse((cx - 190, cy - 190, cx + 190, cy + 190), outline=white, width=lw)
-        d.rectangle((cx - 330, 120, cx + 330, 420), outline=white, width=lw)
-        d.rectangle((cx - 330, bh - 420, cx + 330, bh - 120), outline=white, width=lw)
-        if deporte == "general":
+        if deporte == "futbol":      # «general» es para datos de cualquier deporte: pasto liso, sin rayas de fútbol
+            d.rectangle((80, 120, bw - 80, bh - 120), outline=white, width=lw)
+            d.line((80, cy, bw - 80, cy), fill=white, width=lw)
+            d.ellipse((cx - 190, cy - 190, cx + 190, cy + 190), outline=white, width=lw)
+            d.rectangle((cx - 330, 120, cx + 330, 420), outline=white, width=lw)
+            d.rectangle((cx - 330, bh - 420, cx + 330, bh - 120), outline=white, width=lw)
+        else:
             field = Image.blend(field, Image.new("RGB", (bw, bh), C.NAVY_2), 0.6)
     elif deporte == "basquet":
         for i in range(0, bw, 60):

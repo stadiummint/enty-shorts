@@ -17,7 +17,7 @@ TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
          "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "casita_hojas",
-         "cangrejo", "flor_marchita", "media_fresa", "cometa_sin_cola", "sombra_conejo", "sombra_mariposa",
+         "cangrejo", "flor_marchita", "flor_cerrada", "manzana_mordida", "media_fresa", "cometa_sin_cola", "sombra_conejo", "sombra_mariposa",
          "sombra_enty", "sombra_lumi", "sombra_nubi", "sombra_tito", "sombra_kiki")
 SOMBRA, LUZ = (22, 20, 52, 235), (255, 214, 130, 150)   # sombras en la pared y la luz que las recorta
 # Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
@@ -302,7 +302,7 @@ def background(place: str, time: str, seed: int, nublado: bool = False,
 
 # ---------- objetos que pueden aparecer en la historia ----------
 
-CON_COLOR = ("manzana", "hoja", "flor", "regalo", "cometa", "cometa_sin_cola", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
+CON_COLOR = ("manzana", "manzana_mordida", "hoja", "flor", "flor_cerrada", "regalo", "cometa", "cometa_sin_cola", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
 
 
 def prop_svg_inline(name, x, y, s, time="dia", color=None):
@@ -323,6 +323,23 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                 f'<path d="M{x} {y - 108 * s} q4 -24 16 -30" stroke="{INK}" stroke-width="8" fill="none"/>'
                 f'<path d="M{x + 6 * s} {y - 118 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="#7ED957" stroke="{INK}" stroke-width="6"/>'
                 f'<circle cx="{x - 22 * s}" cy="{y - 74 * s}" r="{12 * s}" fill="#fff" opacity=".5"/>')
+    if name == "manzana_mordida":    # la manzana de siempre con su mordida: tres dientes y la pulpa clara
+        a, b = math.radians(-52), math.radians(38)          # de dónde a dónde llega la mordida, a la derecha
+        cy, r = y - 55 * s, 55 * s
+        p1, p2 = (x + r * math.cos(a), cy + r * math.sin(a)), (x + r * math.cos(b), cy + r * math.sin(b))
+        dientes = f"A{16 * s:.1f} {16 * s:.1f} 0 0 0 {x + 22 * s:.1f} {cy - 14 * s:.1f} A{16 * s:.1f} {16 * s:.1f} 0 0 0 {x + 20 * s:.1f} {cy + 14 * s:.1f} A{16 * s:.1f} {16 * s:.1f} 0 0 0 {p2[0]:.1f} {p2[1]:.1f}"
+        return (f'<path d="M{p1[0]:.1f} {p1[1]:.1f} {dientes} A{r:.1f} {r:.1f} 0 1 1 {p1[0]:.1f} {p1[1]:.1f}Z" fill="{t(color or "#FF5A5F")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+                f'<path d="M{p1[0]:.1f} {p1[1]:.1f} {dientes}" transform="translate({-9 * s:.1f} 0)" fill="none" stroke="{t("#FFF3D6")}" stroke-width="{11 * s:.1f}" stroke-linejoin="round" stroke-linecap="round"/>'
+                f'<path d="M{x} {y - 108 * s} q4 -24 16 -30" stroke="{INK}" stroke-width="8" fill="none"/>'
+                f'<path d="M{x + 6 * s} {y - 118 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="{t("#7ED957")}" stroke="{INK}" stroke-width="6"/>'
+                f'<circle cx="{x - 22 * s}" cy="{y - 74 * s}" r="{12 * s}" fill="#fff" opacity=".5"/>')
+    if name == "flor_cerrada":       # el botón de la flor antes de abrirse: mismo tallo y mismo alto que `flor`
+        k, col, cy = 1.6 * s, t(color or "#FF8FA3"), y - 92 * 1.6 * s
+        tallo = f'M{x} {y} Q{x + 8 * k} {y - 45 * k} {x} {cy + 20 * k}'
+        return (f'<path d="{tallo}" stroke="{INK}" stroke-width="12" fill="none"/><path d="{tallo}" stroke="{t("#5CC93C")}" stroke-width="5" fill="none"/>'
+                f'<path d="M{x} {cy - 40 * k} Q{x + 30 * k} {cy - 8 * k} {x} {cy + 24 * k} Q{x - 30 * k} {cy - 8 * k} {x} {cy - 40 * k}Z" fill="{col}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+                f'<path d="M{x} {cy - 38 * k} Q{x + 12 * k} {cy - 10 * k} {x - 2 * k} {cy + 12 * k}" fill="none" stroke="{INK}" stroke-width="4"/>'
+                f'<path d="M{x - 17 * k} {cy} Q{x - 14 * k} {cy + 26 * k} {x} {cy + 27 * k} Q{x + 14 * k} {cy + 26 * k} {x + 17 * k} {cy} Q{x + 6 * k} {cy + 8 * k} {x} {cy + 2 * k} Q{x - 6 * k} {cy + 8 * k} {x - 17 * k} {cy}Z" fill="{t("#5CC93C")}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
     if name == "pelota":
         return (f'<circle cx="{x}" cy="{y - 60 * s}" r="{60 * s}" fill="{t(color or "#4CC9F0")}" stroke="{INK}" stroke-width="8"/>'
                 f'<path d="M{x - 60 * s} {y - 60 * s} Q{x} {y - 10 * s} {x + 60 * s} {y - 60 * s}" stroke="{t("#FFD166")}" stroke-width="{18 * s}" fill="none"/>'

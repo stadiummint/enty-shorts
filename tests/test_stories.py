@@ -155,6 +155,31 @@ class VozYDibujo(unittest.TestCase):
         bien = [{"nombre": "enty", "x": .3}, {"nombre": "tito", "x": .7}]
         self.assertEqual(largo.colocar_gente({"personajes": bien}), bien)
 
+    def test_lo_que_se_hunde_se_muerde_o_sigue_cerrado_se_ve_asi(self):
+        """26 dic: la piedra «se hundió» en el pasto, la manzana mordida entera y la flor «a punto de despertar» abierta."""
+        sc = {"narration_es": "¡Plop! La piedra se hundió.", "personajes": [], "escenario": {"lugar": "estanque"},
+              "objetos": [{"nombre": "piedra", "lugar": "suelo"}]}
+        self.assertTrue(any("NO_SE_HUNDE" in e for e in calidad.revisar_voz(sc)))
+        sc["objetos"][0]["lugar"] = "fondo"
+        self.assertEqual(calidad.revisar_voz(sc), [])
+        for voz, objeto in (("Tito mordió una manzana roja.", "manzana_mordida"), ("Una florecita está a punto de despertar.", "flor_cerrada")):
+            sc = {"narration_es": voz, "personajes": [], "escenario": {}, "objetos": []}
+            self.assertTrue(any("VOZ_SIN_DIBUJO" in e for e in calidad.revisar_voz(sc)), voz)
+            sc["objetos"] = [{"nombre": objeto}]
+            self.assertEqual(calidad.revisar_voz(sc), [])
+            self.assertIsNotNone(scene.prop(objeto).getbbox())
+        sc = {"narration_es": "Contó con los ojos bien cerrados.", "personajes": [{"nombre": "kiki", "expresion": "sorpresa"}]}
+        self.assertTrue(any("OJOS_ABIERTOS" in e for e in calidad.revisar_voz(sc)))
+
+    def test_un_objeto_sin_hueco_va_al_frente_entre_los_dos(self):
+        """26 dic: el libro, la flor y el farol tapaban la concha de Tito."""
+        from enty import animate
+        gente = animate.colocar([{"nombre": "enty", "x": .2}, {"nombre": "tito", "x": .8}])
+        o = animate.colocar_objetos([{"nombre": "libro", "x": .6, "tamano": "grande"}], gente)[0]
+        (_, fin_enty), (inicio_tito, _) = (animate.franja_suelo(c) for c in gente)
+        self.assertAlmostEqual(o["x"] * animate.BG_W, (fin_enty + inicio_tito) / 2, delta=1)
+        self.assertEqual(animate.caja_objeto(o)[3], animate.PISO_OBJETO + animate.FRENTE)
+
 
 if __name__ == "__main__":
     unittest.main()

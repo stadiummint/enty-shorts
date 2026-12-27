@@ -29,7 +29,7 @@
       ],
       "objetos": [
         {
-          "nombre": "flor",
+          "nombre": "flor_cerrada",
           "x": 0.65,
           "tamano": "pequeno",
           "lugar": "suelo"
@@ -66,7 +66,7 @@
       ],
       "objetos": [
         {
-          "nombre": "flor",
+          "nombre": "flor_cerrada",
           "x": 0.52,
           "tamano": "pequeno",
           "lugar": "suelo"
@@ -103,7 +103,7 @@
       ],
       "objetos": [
         {
-          "nombre": "flor",
+          "nombre": "flor_cerrada",
           "x": 0.52,
           "tamano": "pequeno",
           "lugar": "suelo"
@@ -148,7 +148,7 @@
       ],
       "objetos": [
         {
-          "nombre": "flor",
+          "nombre": "flor_cerrada",
           "x": 0.52,
           "tamano": "pequeno",
           "lugar": "suelo"

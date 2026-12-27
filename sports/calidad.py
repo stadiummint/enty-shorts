@@ -21,7 +21,7 @@ from . import config
 from .graficos import BLENDER_PY
 
 DEPORTES = ["futbol", "basquet", "tenis", "beisbol", "voleibol", "americano", "golf", "hockey", "atletismo",
-            "natacion", "ciclismo"]
+            "natacion", "ciclismo", "general"]
 TIPOS = [
     {"tipo": "pregunta"},
     {"tipo": "numero", "valor": "1970", "unidad": "MEX"},

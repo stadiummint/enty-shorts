@@ -14,7 +14,7 @@ VEL_REAL = {"atletismo": 4.6, "natacion": 1.7, "ciclismo": 7.5}
 TRAVELLING = tuple(VEL_REAL)
 
 # Qué se usa en cada deporte (balón o, donde no hay balón, medalla)
-BALON = {"futbol": "futbol", "general": "futbol", "basquet": "basquet", "tenis": "tenis", "beisbol": "beisbol",
+BALON = {"futbol": "futbol", "general": "medalla", "basquet": "basquet", "tenis": "tenis", "beisbol": "beisbol",
          "voleibol": "voleibol", "americano": "americano", "golf": "golf", "hockey": "hockey",
          "atletismo": "medalla", "natacion": "medalla", "ciclismo": "medalla"}
 
@@ -203,7 +203,7 @@ def k_pilar(i: int, n: int, paso: float) -> float:
 
 def _jugada(deporte: str, fps: int, dur: float = 4.5) -> list[tuple[str, float, float]]:
     tipo = BALON.get(deporte, "futbol")
-    if deporte in TRAVELLING:
+    if deporte in TRAVELLING or deporte == "general":   # un dato de otro deporte no se ilustra con una patada
         return []
     if tipo == "basquet":
         suelta = f_canasta(fps)[1] / fps

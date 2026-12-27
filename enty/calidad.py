@@ -28,14 +28,19 @@ VOZ_OBJETO = {r"\bcatarina": "catarina", r"\bcastillo": "castillo", r"\b(rana|ra
               # revisión del 25 dic: la concha que camina no tenía cangrejo y la flor «sin color» salía rosa y derecha
               r"cangrej\w+ (tímido|asom\w+|sali\w*|camin\w+)|concha[^.!?]*\b(camin\w+|se movi\w+)": "cangrejo",
               r"flor\w*[^.!?]* (se puso|está|estaba) (tristona|marchita)|agachadita y sin color": "flor_marchita",
-              r"mitad para cada": "media_fresa", r"cometa sin cola": "cometa_sin_cola"}
+              r"mitad para cada": "media_fresa", r"cometa sin cola": "cometa_sin_cola",
+              # revisión del 26 dic: Tito mordía la manzana y seguía entera; la flor «a punto de despertar» ya estaba abierta
+              r"mordi(ó|eron) (la|una|su) manzana|manzana[^.!?]*\bmordid[ao]": "manzana_mordida",
+              r"flor\w*[^.!?]* (a punto de (despertar|abrir)|todavía cerrada|sigue cerrada)|botón de (la )?flor": "flor_cerrada"}
+# Lo que la voz dice que se hundió va en el `fondo` del estanque, no en el pasto ni flotando (26 dic)
+VOZ_HUNDE = r"\b(piedra|concha|semilla|manzana|pelota)\b[^.?]*\bse (hunde|hundió)\b"
 # Una sombra que alguien ve en la pared (revisión del 25 dic, «Sombras en la cueva»): va dibujada
 VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en la pared\b"
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
 VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
 VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
 # Alguien duerme, bosteza o cierra los ojos en esta escena (no «dormido» como adjetivo de otra cosa).
-VOZ_OJOS = (r"cierra los oj|cerró los oj|ojitos cerrados|ojos cerrados|se cierran los ojitos|\bbostez(a|ó|ando)\b"
+VOZ_OJOS = (r"cierra los oj|cerró los oj|ojitos (bien )?cerrados|ojos (bien )?cerrados|se cierran los ojitos|\bbostez(a|ó|ando)\b"
             r"|quedan? dormid|quedarse dormid|quedó dormid|\bse dur(mió|mieron|men|erme)\b|\bzzz")
 
 
@@ -47,6 +52,9 @@ def revisar_voz(sc: dict) -> list[str]:
                for patron, o in VOZ_OBJETO.items() if re.search(patron, voz) and o not in objetos]
     if re.search(VOZ_SOMBRA, voz) and esc.get("lugar") == "cueva" and not any(str(o).startswith("sombra_") for o in objetos):
         errores.append("VOZ_SIN_DIBUJO la voz habla de una sombra en la pared: pon `sombra_conejo`, `sombra_mariposa` o `sombra_` y el nombre del personaje, en `aire`")
+    hunde = re.search(VOZ_HUNDE, voz)
+    if hunde and esc.get("lugar") == "estanque" and not any(o.get("lugar") == "fondo" for o in sc.get("objetos", []) if o.get("nombre") == hunde.group(1)):
+        errores.append(f"NO_SE_HUNDE la voz dice que se hunde «{hunde.group(1)}»: ponlo en `fondo`")
     if re.search(VOZ_LIBRO_CERRADO, voz) and "libro" in objetos:
         errores.append("LIBRO_ABIERTO la voz dice que el libro está cerrado y se dibuja abierto: usa `libro_cerrado`")
     if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":

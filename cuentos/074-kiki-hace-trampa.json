@@ -165,7 +165,7 @@
         {
           "nombre": "kiki",
           "x": 0.5,
-          "expresion": "sorpresa",
+          "expresion": "dormido",
           "accion": "volar",
           "mirar": "derecha",
           "tamano": "normal"
@@ -198,14 +198,6 @@
       "protagonista": "nubi",
       "personajes": [
         {
-          "nombre": "enty",
-          "x": 0.2,
-          "expresion": "risa",
-          "accion": "saltar",
-          "mirar": "derecha",
-          "tamano": "normal"
-        },
-        {
           "nombre": "nubi",
           "x": 0.5,
           "expresion": "risa",
@@ -215,7 +207,7 @@
         },
         {
           "nombre": "kiki",
-          "x": 0.8,
+          "x": 0.5,
           "expresion": "risa",
           "accion": "volar",
           "mirar": "izquierda",
