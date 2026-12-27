@@ -23,7 +23,7 @@ def main() -> None:
         for idx, (sc, dur) in enumerate(zip(g["scenes"], plan["durs"])):
             visual, deporte = sc.get("visual", {}), sc.get("deporte", g.get("deporte", "general"))
             if lab3d.ACTIVO:   # solo la prueba manual (ENTY_3D_LAB=1): la escena actúa su `dibujo`
-                dibujo = lab3d.plan_3d(sc, idx, deporte, g["slug"])
+                dibujo = lab3d.plan_3d(sc, idx, deporte, g["slug"], lab3d.elenco(g)[idx])
                 visual, deporte = {**visual, "dibujo": dibujo}, lab3d.deporte_de(dibujo, deporte)
             lista.append({"carpeta": str(G.carpeta_3d(g["slug"], idx)), "visual": visual,
                           "deporte": deporte, "idx": idx, "horizontal": False, "dur": dur})
