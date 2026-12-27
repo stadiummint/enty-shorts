@@ -142,7 +142,9 @@
     "publicar_en": "2026-12-27T19:00:00Z",
     "segundos": 523.8,
     "description_es": "Un gigante que obligó a mover las líneas de la cancha, un pitcher de dos brazos, una bici con piezas de lavadora y un nadador que casi no salía del agua. Diez reglas del deporte que cambiaron por culpa de un jugador, cada una verificada con dos fuentes o más.",
-    "largo": true
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-27T18:25:31Z"
   },
   {
     "date": "2026-12-27",
