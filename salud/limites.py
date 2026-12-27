@@ -30,12 +30,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVO = ROOT / "data" / "limites.json"     # {"sports": {"subidas_en": "2026-12-19T11:24:00Z", "facebook_en": …, "facebook_veces": 1}}
+ARCHIVO = ROOT / "data" / "limites.json"     # {"sports": {"subidas_en": "2026-12-19T11:24:00Z", "facebook_en": …, "facebook_veces": 1, "facebook_subio_en": …}}
 PAUSA_SUBIDAS_H = 3
 PAUSAS_FACEBOOK_H = (6, 12, 24)              # tras el primer rechazo, el segundo seguido y los demás
-FILA_FACEBOOK_H = 36                         # tras el último rechazo, lo que se juntó sigue saliendo poco a poco
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 CANALES = ("stories", "sports")
+
+
+def ahora() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 def es_limite_subidas(exc: BaseException | str) -> bool:
@@ -114,10 +117,14 @@ def freno_facebook(canal: str) -> int:
     return _leer_local().get(canal, {}).get("facebook_veces", 0)
 
 
-def facebook_en_fila(canal: str) -> bool:
-    """Facebook frena o frenó hace poco: que falten videos ahí es la fila saliendo, no una falla nueva."""
-    marca = _leer_local().get(canal, {}).get("facebook_en", "")
-    return bool(freno_facebook(canal)) or marca > (datetime.now(timezone.utc) - timedelta(hours=FILA_FACEBOOK_H)).strftime(ISO)
+def ultima_subida_facebook(canal: str) -> str:
+    """Cuándo entró el último video a Facebook («» si no se sabe)."""
+    return _leer_local().get(canal, {}).get("facebook_subio_en", "")
+
+
+def ultima_respuesta_facebook(canal: str) -> str:
+    """Cuándo contestó Facebook por última vez, aceptando un video o frenándolo («» si no se sabe)."""
+    return max(ultima_subida_facebook(canal), _leer_local().get(canal, {}).get("facebook_en", ""))
 
 
 def _anotar_facebook(canal: str, **datos) -> None:
@@ -127,24 +134,24 @@ def _anotar_facebook(canal: str, **datos) -> None:
 
 
 def anotar_freno_facebook(canal: str) -> None:
-    _anotar_facebook(canal, facebook_en=datetime.now(timezone.utc).strftime(ISO),
+    _anotar_facebook(canal, facebook_en=ahora().strftime(ISO),
                      facebook_veces=freno_facebook(canal) + 1)
     print(f"::warning::{texto_pausa_facebook(canal)}", flush=True)
 
 
 def facebook_acepto(canal: str) -> None:
-    if freno_facebook(canal):
-        _anotar_facebook(canal, facebook_veces=0)
+    _anotar_facebook(canal, facebook_subio_en=ahora().strftime(ISO), facebook_veces=0)
 
 
 def hasta_facebook(canal: str) -> datetime | None:
-    """Hasta cuándo no se intenta publicar en Facebook, o None si no hay pausa vigente."""
+    """Hasta cuándo no se intenta publicar en Facebook, o None si no hay pausa vigente. Acaba 10 minutos antes de las
+    6, 12 o 24 h justas: si no, terminaba segundos después de que arrancara la copia de ese horario y se lo saltaba."""
     veces, marca = freno_facebook(canal), _leer_local().get(canal, {}).get("facebook_en")
     if not veces or not marca:
         return None
     horas = PAUSAS_FACEBOOK_H[min(veces, len(PAUSAS_FACEBOOK_H)) - 1]
-    fin = datetime.strptime(marca, ISO).replace(tzinfo=timezone.utc) + timedelta(hours=horas)
-    return fin if fin > datetime.now(timezone.utc) else None
+    fin = datetime.strptime(marca, ISO).replace(tzinfo=timezone.utc) + timedelta(hours=horas, minutes=-10)
+    return fin if fin > ahora() else None
 
 
 def texto_pausa_facebook(canal: str) -> str:

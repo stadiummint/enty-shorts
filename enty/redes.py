@@ -1,14 +1,12 @@
-"""Copia a Facebook e Instagram los Shorts que ya están públicos en YouTube.
+"""Copia a Facebook e Instagram los videos que ya salieron en YouTube. Sports usa las mismas funciones (sports/redes.py).
 
-Corre en GitHub Actions varias veces al día:
-  python -m enty.redes            # revisa y publica lo pendiente
-  python -m enty.redes --slug X   # fuerza un video aunque no esté público en YouTube
+Corre en GitHub Actions a las horas de salud/programa.py:
+  python -m enty.redes            # revisa y publica lo que toca
+  python -m enty.redes --slug X   # publica ese video ya, sin esperar su hora
 
-Para cada video del historial con youtube_id:
-  1. Pregunta a YouTube si ya es público (SM lo aprobó en Studio).
-  2. Descarga el .mp4 del release "videos" del repositorio.
-  3. Lo sube como Reel a la página de Facebook y a Instagram.
-  4. Guarda en el historial que ya se publicó, para no repetirlo.
+En Facebook va un video por corrida (SM, 27 dic): el nuevo a su hora y, después del último horario del día, un atrasado
+cada 2 horas. En Instagram van los Shorts, hasta 2 por corrida. Cada video se baja del release "videos" del repositorio
+y lo que se publicó se anota en el historial para no repetirlo.
 """
 import argparse
 import json
@@ -16,11 +14,14 @@ import os
 import subprocess
 import sys
 import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import timedelta
 from pathlib import Path
 
 import requests
 
-from salud import limites
+from salud import limites, programa
 
 from . import config
 from .publish import _creds
@@ -297,127 +298,161 @@ def diagnostico() -> None:
         os.system(f"ffprobe -v error -show_format -show_streams {video} | grep -E 'codec_name|profile|width|height|r_frame_rate|sample_rate|duration=|bit_rate|has_b_frames|level|color|field_order'")
 
 
-# ---------------------------------------------------------------- atrasados
-# Si las redes se caen unos días (p. ej. Meta bloquea la cuenta), al volver no subimos todo de golpe:
-# lo de las últimas 36 h sale primero (lo más nuevo antes) y lo atrasado de uno en uno, cada 8 h, el más viejo antes.
-# A cada red van como mucho 2 videos por corrida: el 24 dic salieron 14 casi juntos y Facebook frenó (código 368).
-AL_DIA_HORAS = 36
-ATRASADO_CADA_HORAS = 8
-POR_CORRIDA = 2
+# ---------------------------------------------------------------- qué sale en cada corrida (los dos canales)
+AL_DIA_HORAS = 36         # Instagram: lo de las últimas 36 h sale primero (lo más nuevo antes)
+ATRASADO_CADA_HORAS = 8   # Instagram: lo más viejo sale de uno en uno
+POR_CORRIDA = 2           # Instagram
+FB_ENTRE_ATRASADOS_MIN = 110   # Facebook: si el chequeo relanza la copia de noche, no sale otro atrasado antes de tiempo
 LIMITE_MIN = 20  # GitHub corta la corrida a los 30 min: pasado esto no se empieza otra subida y sigue en la próxima
-ATRASADOS_DESDE = os.getenv("ENTY_ATRASADOS_DESDE") or "2026-12-17T00:00:00Z"  # lo anterior a esto ya no se sube
+# Errores de Instagram que son de la cuenta (no la encuentra o la restringe), no del video: no se insiste en la corrida.
+IG_CUENTA = ('"error_subcode": 33', '"error_subcode": 2207050', '"error_subcode": 2207051', '"code": 368')
 
 
-def _hace(now: str, horas: float) -> str:
-    from datetime import datetime, timedelta
-    return (datetime.strptime(now, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=horas)).strftime("%Y-%m-%dT%H:%M:%SZ")
+@dataclass
+class Video:
+    """Un video producido y lo que se sabe de su copia a redes."""
+    e: dict                      # su entrada en el historial
+    rec: dict                    # donde se anotan facebook_id, instagram_id… (en Stories es la misma entrada)
+    largo: bool
+    texto: Callable[[dict], str]
+    guardar: Callable[[], None]
+    hora: str = ""               # cuándo salió en YouTube
+
+    def __post_init__(self) -> None:
+        self.hora = self.e.get("publicar_en") or ""
+
+    @property
+    def titulo(self) -> str:
+        return self.e.get("title_es", self.e["slug"])
 
 
-def es_atrasado(e: dict, now: str) -> bool:
-    return bool(e.get("publicar_en")) and e["publicar_en"] < _hace(now, AL_DIA_HORAS)
+def _ya() -> str:
+    return limites.ahora().strftime(limites.ISO)
 
 
-def repartir(due: list[dict], now: str, ultimo_atrasado: str) -> list[dict]:
-    """De lo que ya llegó a su hora: lo reciente y, al final, un atrasado si ya pasaron 8 h del último."""
-    al_dia = sorted((e for e in due if not es_atrasado(e, now)), key=lambda e: e["publicar_en"], reverse=True)
-    atras = sorted((e for e in due if es_atrasado(e, now) and e["publicar_en"] >= ATRASADOS_DESDE),
-                   key=lambda e: e["publicar_en"])
-    if not atras:
-        return al_dia
-    if ultimo_atrasado and ultimo_atrasado > _hace(now, ATRASADO_CADA_HORAS):
-        print(f"{len(atras)} atrasado(s) en cola; el siguiente sale {ATRASADO_CADA_HORAS} h después del último ({ultimo_atrasado}).")
-        return al_dia
-    print(f"{len(atras)} atrasado(s) en cola; esta vez sale: {atras[0].get('title_es', atras[0]['slug'])}.")
-    return al_dia + atras[:1]
+def _hace(horas: float) -> str:
+    return (limites.ahora() - timedelta(hours=horas)).strftime(limites.ISO)
 
 
-def _ultimo_atrasado_stories() -> str:
-    marcas = []
-    for f in (config.HISTORY_FILE, config.DATA / "historial_largos.json"):
-        if f.exists():
-            marcas += [e.get("atrasado_en") or "" for e in json.loads(f.read_text(encoding="utf-8"))]
-    return max(marcas, default="")
+def _faltan(cola: list[Video], key: str) -> list[Video]:
+    return [v for v in cola if not v.rec.get(key) and programa.ATRASADOS_DESDE <= v.hora <= _ya()]
 
 
-class TurnoFacebook:
-    """Lo que Facebook acepta en una corrida: pocos videos, y ninguno más desde que frena (código 368)."""
+def _toca_en_facebook(canal: str, cola: list[Video]) -> Video | None:
+    """Uno por corrida: el que acaba de salir en YouTube; de noche, el atrasado más viejo. Lo que perdió su hora se
+    va a la fila de la noche. El que falla pasa al final de la fila para no atorarla."""
+    faltan = _faltan(cola, "facebook_id")
+    nuevos = [v for v in faltan if v.hora > _hace(programa.CADA_HORAS)]
+    if nuevos:
+        return max(nuevos, key=lambda v: v.hora)
+    if faltan:
+        print(f"{len(faltan)} atrasado(s) en fila para Facebook: salen de uno en uno a las "
+              f"{', '.join(programa.HORAS_ATRASADOS)} (Ciudad de México).")
+    if not faltan or not programa.es_hora_de_atrasados(limites.ahora()) \
+            or limites.ultima_subida_facebook(canal) > _hace(FB_ENTRE_ATRASADOS_MIN / 60):
+        return None
+    return min(faltan, key=lambda v: (v.rec.get("facebook_fallas", 0), v.hora))
 
-    def __init__(self, canal: str, forzado: bool = False):
-        self.canal = canal
-        self.quedan = POR_CORRIDA
-        if not forzado and limites.hasta_facebook(canal):
-            print(limites.texto_pausa_facebook(canal))
-            self.quedan = 0
 
-    def subir(self, funcion, *args) -> str:
-        self.quedan -= 1
+def facebook(canal: str, cola: list[Video], slug: str | None = None) -> int:
+    """Shorts como Reel y largos como video normal. Devuelve cuántos fallaron (el freno de Facebook no cuenta)."""
+    if slug:
+        todo = [v for v in cola if v.e["slug"] == slug and not v.rec.get("facebook_id")]
+    elif limites.hasta_facebook(canal):
+        print(limites.texto_pausa_facebook(canal))
+        return 0
+    else:
+        v = _toca_en_facebook(canal, cola)
+        todo = [v] if v else []
+    failed = 0
+    for v in todo:
         try:
-            fid = funcion(*args)
-        except Exception as exc:
+            mp4 = download_video(v.e["slug"], config.OUT / "redes")
+            v.rec["facebook_id"] = facebook_video(mp4, v.titulo, v.texto(v.e)) if v.largo else \
+                facebook_reel(mp4, v.texto(v.e))
+            limites.facebook_acepto(canal)
+            print(f"  ✓ Facebook: {v.titulo} ({v.rec['facebook_id']})")
+        except Exception as exc:  # noqa: BLE001 — sigue Instagram
+            print(f"  ✗ Facebook: {v.titulo}: {exc}")
             if limites.es_freno_facebook(exc):
-                limites.anotar_freno_facebook(self.canal)
-                self.quedan = 0
-            raise
-        limites.facebook_acepto(self.canal)
-        return fid
+                limites.anotar_freno_facebook(canal)   # ya quedó anotado: no es una corrida fallida
+            else:
+                v.rec["facebook_fallas"] = v.rec.get("facebook_fallas", 0) + 1
+                failed += 1
+        v.guardar()   # antes de Instagram: si la corrida se corta ahí, lo de Facebook ya quedó anotado
+    return failed
 
 
-class TurnoInstagram:
-    """Igual de pocos videos por corrida, y ninguno más si Meta no deja usar la cuenta (no la encuentra o la restringe)."""
-    CUENTA = ('"error_subcode": 33', '"error_subcode": 2207050', '"error_subcode": 2207051', '"code": 368')
-
-    def __init__(self):
-        self.quedan = POR_CORRIDA
-
-    def subir(self, *args) -> str:
-        self.quedan -= 1
-        try:
-            return instagram_reel(*args)
-        except Exception as exc:
-            if any(c in str(exc) for c in self.CUENTA):
-                self.quedan = 0
-            raise
+def _toca_en_instagram(cola: list[Video]) -> list[Video]:
+    """Dos por corrida: lo de las últimas 36 h, lo más nuevo antes, y al final un atrasado si ya pasaron 8 h del último."""
+    faltan = _faltan(cola, "instagram_id")
+    al_dia = sorted((v for v in faltan if v.hora >= _hace(AL_DIA_HORAS)), key=lambda v: v.hora, reverse=True)
+    atras = sorted((v for v in faltan if v.hora < _hace(AL_DIA_HORAS)), key=lambda v: v.hora)
+    ultimo = max((v.rec.get("atrasado_en") or "" for v in cola), default="")
+    if atras:
+        print(f"{len(atras)} atrasado(s) en fila para Instagram; sale uno cada {ATRASADO_CADA_HORAS} h.")
+    return (al_dia + (atras[:1] if ultimo <= _hace(ATRASADO_CADA_HORAS) else []))[:POR_CORRIDA]
 
 
-def largos(slug: str | None, fb: TurnoFacebook, inicio: float) -> None:
-    """Videos largos: a su hora (1:00 pm) se suben a Facebook como video normal. Instagram no, porque ahí
-    solo caben Reels cortos."""
-    from datetime import datetime, timezone
-
-    path = config.DATA / "historial_largos.json"  # (sin importar enty.largo: aquí no hay Pillow)
-    hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    todo = [e for e in hist if not e.get("facebook_id") and
-            (e.get("slug") == slug if slug else (e.get("publicar_en") and e["publicar_en"] <= now))]
-    if not slug:
-        todo = repartir(todo, now, _ultimo_atrasado_stories())
-    print(f"{len(todo)} video(s) largo(s) por publicar en Facebook.")
-    for e in todo:
-        if not fb.quedan or _sin_tiempo(inicio):
+def instagram(cola: list[Video], inicio: float, slug: str | None = None) -> int:
+    """Solo Shorts: ahí no caben los largos."""
+    cola = [v for v in cola if not v.largo]
+    todo = [v for v in cola if v.e["slug"] == slug and not v.rec.get("instagram_id")] if slug else _toca_en_instagram(cola)
+    failed = 0
+    for v in todo:
+        if _sin_tiempo(inicio):
+            print(f"Ya pasaron {LIMITE_MIN} min: lo que falta de Instagram queda para la siguiente corrida.")
             break
         try:
-            video = download_video(e["slug"], config.OUT / "redes")
-            text = (f"{e['title_es']}\n\n{e.get('description_es', '').strip()}\n\n"
-                    "🌱 Cuentos y videos educativos de Enty, Lumi, Nubi, Tito y Kiki para niños de 2 a 7 años.\n"
-                    f"▶️ Más videos en YouTube: {YT_CANAL}\n\n"
-                    + ("#CuentosInfantiles #CuentosParaDormir #Enty" if e.get("compilacion")
-                       else "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty"))
-            e["facebook_id"] = fb.subir(facebook_video, video, e["title_es"], text)
-            if not slug and es_atrasado(e, now):
-                e["atrasado_en"] = now
-            print(f"  ✓ Facebook (largo): {e['title_es']} ({e['facebook_id']})")
+            mp4 = download_video(v.e["slug"], config.OUT / "redes")
+            v.rec["instagram_id"] = instagram_reel(mp4, v.texto(v.e), v.e.get("segundos"))
+            if v.hora < _hace(AL_DIA_HORAS):
+                v.rec["atrasado_en"] = _ya()
+            print(f"  ✓ Instagram: {v.titulo} ({v.rec['instagram_id']})")
         except Exception as exc:  # noqa: BLE001
-            print(f"  ✗ Facebook (largo): {e['title_es']}: {exc}")
-        path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"  ✗ Instagram: {v.titulo}: {exc}")
+            failed += 1
+            if any(c in str(exc) for c in IG_CUENTA):
+                break
+        v.guardar()
+    return failed
 
 
 def _sin_tiempo(inicio: float) -> bool:
     return time.monotonic() - inicio > LIMITE_MIN * 60
 
 
+# ---------------------------------------------------------------- Enty Stories
+
+def caption_largo(e: dict) -> str:
+    return (f"{e['title_es']}\n\n{e.get('description_es', '').strip()}\n\n"
+            "🌱 Cuentos y videos educativos de Enty, Lumi, Nubi, Tito y Kiki para niños de 2 a 7 años.\n"
+            f"▶️ Más videos en YouTube: {YT_CANAL}\n\n"
+            + ("#CuentosInfantiles #CuentosParaDormir #Enty" if e.get("compilacion")
+               else "#VideosEducativos #AprendeConEnty #NiñosPreescolar #Enty"))
+
+
+def _historial(path: Path, largo: bool) -> list[Video]:
+    hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def guardar() -> None:
+        path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    return [Video(e, e, largo, caption_largo if largo else caption, guardar) for e in hist]
+
+
+def _hora_de_aprobados(cola: list[Video]) -> None:
+    """Con la aprobación a mano (ENTY_AUTO_SCHEDULE=0) no hay horario: su hora llega cuando ya es público en YouTube."""
+    sin_hora = [v for v in cola if not v.hora and not v.largo and v.e.get("youtube_id")
+                and not (v.rec.get("facebook_id") and v.rec.get("instagram_id"))]
+    publicos = public_on_youtube([v.e["youtube_id"] for v in sin_hora]) if sin_hora else set()
+    for v in sin_hora:
+        if v.e["youtube_id"] in publicos:
+            v.hora = _ya()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="enty.redes")
-    ap.add_argument("--slug", help="publicar este video aunque no esté público en YouTube")
+    ap.add_argument("--slug", help="publicar este video ya, sin esperar su hora")
     ap.add_argument("--diagnostico", action="store_true", help="prueba Instagram sin publicar nada")
     ap.add_argument("--borrar-facebook", help="id de un video de la página que hay que borrar (p. ej. una versión con error)")
     args = ap.parse_args()
@@ -434,70 +469,12 @@ def main() -> None:
         if motivo:  # una línea y fuera: sin esto cada corrida fallaba video por video (64 corridas rojas al día)
             print(AVISO_BLOQUEO.format(canal="Enty Stories", motivo=motivo))
             return
-    fb = TurnoFacebook("stories", forzado=bool(args.slug))
-    failed = cortos(args.slug, fb, inicio)   # primero los Shorts del día; los largos, con lo que quede del turno
-    largos(args.slug, fb, inicio)
-    if failed:
+    token_report()
+    cola = _historial(config.HISTORY_FILE, False) + _historial(config.DATA / "historial_largos.json", True)
+    if not args.slug:
+        _hora_de_aprobados(cola)
+    if facebook("stories", cola, args.slug) + instagram(cola, inicio, args.slug):
         sys.exit(1)
-
-
-def cortos(slug: str | None, fb: TurnoFacebook, inicio: float) -> int:
-    from datetime import datetime, timezone
-
-    hist = json.loads(config.HISTORY_FILE.read_text(encoding="utf-8")) if config.HISTORY_FILE.exists() else []
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    turnos = {"facebook_id": fb, "instagram_id": (ig := TurnoInstagram())}
-
-    def faltan(e: dict) -> list[tuple[str, str]]:
-        return [(net, key) for net, key in (("Facebook", "facebook_id"), ("Instagram", "instagram_id"))
-                if not e.get(key) and turnos[key].quedan]
-
-    if slug:
-        todo = [e for e in hist if e.get("slug") == slug]
-    else:
-        pend = [e for e in hist if faltan(e)]
-        # con horario: se publica cuando llega su hora; sin horario: cuando ya está público en YouTube
-        todo = repartir([e for e in pend if e.get("publicar_en") and e["publicar_en"] <= now], now,
-                        _ultimo_atrasado_stories())
-        legacy = [e for e in pend if not e.get("publicar_en") and e.get("youtube_id")]
-        if legacy:
-            public = public_on_youtube([e["youtube_id"] for e in legacy])
-            todo += [e for e in legacy if e["youtube_id"] in public]
-    print(f"{len(todo)} video(s) por publicar en Facebook e Instagram.")
-    if todo:
-        token_report()
-
-    failed = 0
-    for i, e in enumerate(todo):
-        if _sin_tiempo(inicio):
-            print(f"Ya pasaron {LIMITE_MIN} min: {len(todo) - i} video(s) quedan para la siguiente corrida.")
-            break
-        if not faltan(e):
-            continue
-        try:
-            video = download_video(e["slug"], config.OUT / "redes")
-        except (FileNotFoundError, subprocess.CalledProcessError):
-            print(f"  ✗ {e['slug']}: no encontré el .mp4 (ni en el release ni en los artefactos).")
-            failed += 1
-            continue
-        text = caption(e)
-        for net, key in faltan(e):
-            if _sin_tiempo(inicio):
-                break
-            try:
-                if key == "facebook_id":
-                    e[key] = fb.subir(facebook_reel, video, text)
-                else:
-                    e[key] = ig.subir(video, text, e.get("segundos"))
-                print(f"  ✓ {net}: {e['title_es']} ({e[key]})")
-                if not slug and es_atrasado(e, now):
-                    e["atrasado_en"] = now
-            except Exception as exc:  # seguimos con la otra red
-                print(f"  ✗ {net}: {e['title_es']}: {exc}")
-                failed += not limites.es_freno_facebook(exc)   # el freno ya quedó anotado: no es una corrida fallida
-            # tras cada red, no al final del video: si la corrida se corta en Instagram, lo de Facebook ya quedó anotado
-            config.HISTORY_FILE.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
-    return failed
 
 
 if __name__ == "__main__":
