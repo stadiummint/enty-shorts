@@ -776,5 +776,35 @@
     "youtube_id": "MZoz1R0PXys",
     "publicar_en": "2026-12-27T21:00:00Z",
     "segundos": 28.8
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-golpe-prohibido-del-golf",
+    "title_es": "¿Por qué este golpe de golf está prohibido? ⛳",
+    "deporte": "golf",
+    "tema": "reglas",
+    "youtube_id": "9CgN31_gA08",
+    "publicar_en": "2026-12-27T23:00:00Z",
+    "segundos": 30.8
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-defensa-que-cambio-el-fuera-de-lugar",
+    "title_es": "El defensa que hizo cambiar el fuera de lugar ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "BhDqM0UBq9w",
+    "publicar_en": "2026-12-28T01:00:00Z",
+    "segundos": 29.6
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "por-que-limpian-el-piso-en-el-voleibol",
+    "title_es": "¿Por qué limpian el piso en pleno partido de voleibol? 🏐",
+    "deporte": "voleibol",
+    "tema": "curiosidades",
+    "youtube_id": "NvAPBosYNNw",
+    "publicar_en": "2026-12-28T03:00:00Z",
+    "segundos": 28.9
   }
 ]
