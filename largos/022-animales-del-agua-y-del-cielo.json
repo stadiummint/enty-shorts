@@ -1,0 +1,1790 @@
+{
+ "slug": "animales-del-agua-y-del-cielo",
+ "tema": "animales del agua y del cielo",
+ "title_es": "Animales del agua y del cielo con Enty 🐸 | Pez, rana, pato, mariposa y abeja | Video para niños",
+ "miniatura": "¡Agua y cielo!",
+ "description_es": "Aprende los animales del agua y del cielo con Enty: el pez, la rana, el pato, la mariposa, la abeja y la mariquita. Con datos curiosos, un cuento, movimiento y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "animales del agua",
+  "animales del cielo",
+  "animales para niños",
+  "animales que vuelan",
+  "animales que nadan",
+  "nombres de animales en español",
+  "aprender con Enty"
+ ],
+ "hashtags": [
+  "#AnimalesParaNiños",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "estanque",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Glup, glup! ¡Bzzz! ¿Oyes? Unos animales nadan en el agua y otros vuelan en el cielo. ¡Hola! Soy Enty.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Agua y cielo!",
+    "items": [
+     "pez:naranja",
+     "abeja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Hoy vas a conocer al pez, la rana, el pato, la mariposa, la abeja y la mariquita.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "rana",
+     "pato",
+     "mariposa:rosa",
+     "abeja",
+     "mariquita"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1
+  },
+  {
+   "texto": "Cuando veamos uno del agua, haz olas con las manos. Si es del cielo, ¡mueve tus alas! ¿Listos?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Listos?",
+    "items": [
+     "gota",
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "pausa": 2.5
+  },
+  {
+   "texto": "Vamos primero al agua. ¡Splash! Aquí el agua está fresquita, y alguien se mueve. ¿Quién será?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "En el agua",
+    "items": [
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "El pez",
+   "sonido": "gota",
+   "pausa": 2
+  },
+  {
+   "texto": "¡Es un pez! El pez vive en el agua. Dilo conmigo: ¡pez!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pez",
+    "color": "naranja",
+    "item": "pez:naranja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 2.5
+  },
+  {
+   "texto": "El pez nada moviendo su cola: a un lado, al otro lado. Mueve tu cuerpo como él.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 3
+  },
+  {
+   "texto": "Tú respiras aire por la nariz. El pez respira dentro del agua, con sus branquias. ¡Qué sorprendente!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "gota"
+    ],
+    "etiquetas": [
+     "Pez",
+     "Agua"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Su cuerpo tiene escamas, que son como muchas tejitas brillantes. ¡Parece que lleva un traje de fiesta!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:azul",
+     "pez:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Hay peces de muchos colores. Mira: uno rojo, uno amarillo, uno azul y uno verde.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:rojo",
+     "pez:amarillo",
+     "pez:azul",
+     "pez:verde"
+    ],
+    "etiquetas": [
+     "Rojo",
+     "Amarillo",
+     "Azul",
+     "Verde"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "¿Contamos peces? Uno, dos, tres, ¡cuatro! Cuatro peces nadando juntos.",
+   "visual": {
+    "tipo": "contar",
+    "item": "pez:naranja",
+    "n": 4
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Muchos peces nadan juntos, en grupo. Así se cuidan unos a otros. ¡Como tú y tus amigos!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pez:naranja",
+    "n": 8
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Haz boca de pez conmigo: junta los labios y ábrelos. ¡Glup, glup, glup! ¡Te salió perfecto!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 3
+  },
+  {
+   "texto": "Ahora escucha con mucha atención. ¡Croac, croac! ¿Quién anda saltando cerca del agua?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Quién es?",
+    "items": [
+     "piedra"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "La rana",
+   "sonido": "boing",
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Es la rana! La rana nada muy bien, y también salta en la tierra. Dilo: ¡rana!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rana",
+    "color": "verde",
+    "item": "rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2.5
+  },
+  {
+   "texto": "Tiene patas de atrás muy fuertes. Por eso salta tan lejos. ¡Boing! ¿Saltas con ella?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "rana",
+     "piedra"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 3
+  },
+  {
+   "texto": "Cuando la rana era bebé, no tenía patitas. Era un renacuajo con cola, y vivía en el agua.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "rana"
+    ],
+    "etiquetas": [
+     "Bebé en el agua",
+     "Rana grande"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Te imaginas? Un bebé rana que parece un pececito. ¡La naturaleza está llena de sorpresas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:verde",
+     "rana"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Poquito a poquito le salieron patas, y su cola desapareció. ¡Creció, como estás creciendo tú!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "rana"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Su piel es suave y le gusta estar mojadita. Por eso vive cerquita del agua.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "rana",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Cómo canta la rana? ¡Croac, croac! Ahora tú, bien fuerte. ¡Croac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Croac!",
+    "color": "verde",
+    "item": "rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "boing",
+   "pausa": 3
+  },
+  {
+   "texto": "¿Y quién viene flotando por aquí? Tiene pico, tiene plumas, y dice: ¡cuac, cuac!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Quién es?",
+    "items": [
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "El pato",
+   "pausa": 2.5
+  },
+  {
+   "texto": "¡Es el pato! El pato nada en el agua. Dilo conmigo: ¡pato!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pato",
+    "color": "amarillo",
+    "item": "pato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 2.5
+  },
+  {
+   "texto": "Sus patas son como remos. Empujan el agua, y el pato avanza. ¡Rema con tus pies!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pato",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 3
+  },
+  {
+   "texto": "¿Sabes un secreto? Sus plumas tienen un aceitito, y el agua resbala. ¡El pato casi no se moja!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pato",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y hay otra sorpresa: muchos patos nadan, caminan y también vuelan. ¡Agua, tierra y cielo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "piedra",
+     "nube"
+    ],
+    "etiquetas": [
+     "Nada",
+     "Camina",
+     "Vuela"
+    ],
+    "texto": "El pato"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 2
+  },
+  {
+   "texto": "Los patitos siguen a su mamá en fila. Uno, dos, tres, cuatro, cinco. ¡No se quieren perder!",
+   "visual": {
+    "tipo": "contar",
+    "item": "pato",
+    "n": 5
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Camina como pato: agáchate un poquito y mueve la colita. ¡Cuac, cuac, cuac!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pato"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 4
+  },
+  {
+   "texto": "Muy bien. Ya conocemos tres amigos que nadan: el pez, la rana y el pato.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "rana",
+     "pato"
+    ],
+    "etiquetas": [
+     "Pez",
+     "Rana",
+     "Pato"
+    ],
+    "texto": "En el agua"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 2
+  },
+  {
+   "texto": "¡Ahora mira hacia arriba! El cielo es grande y azul. Allá vuelan otros amigos.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "En el cielo",
+    "items": [
+     "nube",
+     "sol",
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "La mariposa",
+   "sonido": "whoosh",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Mira esas alas de colores! Es la mariposa. Dilo suavecito: mariposa.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Mariposa",
+    "color": "rosa",
+    "item": "mariposa:rosa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "La mariposa no siempre tuvo alas. Primero fue una oruga que comía muchas, muchas hojas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hoja:verde",
+     "hoja:verde",
+     "hoja:verde"
+    ],
+    "texto": "Ñam, ñam, ñam"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Luego se envolvió, se quedó quietecita y esperó. Un día… ¡pop! Salió con sus alas nuevas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariposa:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Lo hacemos? Hazte bolita. Chiquito, chiquito… y ahora ¡abre tus alas grandes!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Abre tus alas!",
+    "items": [
+     "mariposa:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo",
+   "pausa": 4,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "La mariposa toma el jugo dulce de las flores. Tiene una boca larguita, como un popote.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariposa:rosa",
+     "flor:rosa"
+    ],
+    "etiquetas": [
+     "Mariposa",
+     "Flor"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Cuenta las mariposas conmigo: una, dos, tres. ¡Tres mariposas de paseo!",
+   "visual": {
+    "tipo": "contar",
+    "item": "mariposa:azul",
+    "n": 3
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Hay mariposas azules, amarillas, moradas y naranjas. ¿De qué color sería la tuya? Dilo fuerte.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariposa:azul",
+     "mariposa:amarillo",
+     "mariposa:morado",
+     "mariposa:naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Shhh… escucha. Bzzz, bzzz. Alguien trabaja mucho entre las flores. ¿Quién será?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Quién es?",
+    "items": [
+     "flor:amarillo",
+     "flor:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "La abeja y la mariquita",
+   "sonido": "zum",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Es la abeja! Vuela de flor en flor. Dilo conmigo: ¡abeja!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Abeja",
+    "color": "amarillo",
+    "item": "abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Las abejas hacen miel. Juntan el jugo de las flores y lo llevan a su casita, la colmena.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "flor:rosa",
+     "abeja",
+     "casa"
+    ],
+    "etiquetas": [
+     "Flor",
+     "Abeja",
+     "Colmena"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "También ayudan a que crezcan las frutas. ¡Gracias, abejas, por las manzanas y las fresas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "manzana",
+     "fresa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Si ves una abeja, no la toques. Quédate tranquilo, mírala de lejos y déjala trabajar.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "flor:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Vuela como abeja: mueve los brazos rapidito. ¡Bzzz, bzzz, bzzz! ¡Y aterriza en una flor!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "abeja",
+     "flor:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "zum",
+   "pausa": 4,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Y esta chiquitita? Es roja, tiene puntitos negros y camina por las hojas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "hoja:verde",
+     "hoja:verde"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Es la mariquita! También le dicen catarina. Dilo conmigo: ¡mariquita!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Mariquita",
+    "color": "rojo",
+    "item": "mariquita"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Parece que no tiene alas, pero las guarda debajo de su capa roja. ¡Clic! La abre y vuela.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita",
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Pon un dedito en tu brazo. Camina despacito, como una mariquita… ¡y sale volando! ¡Fiuuu!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "whoosh",
+   "pausa": 3.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "La mariquita también ayuda a las plantas. Se come a los bichitos que muerden las hojas. ¡Gracias, mariquita!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariquita",
+     "hoja:verde",
+     "flor:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¡Muy bien! La mariposa, la abeja y la mariquita vuelan por el cielo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariposa:rosa",
+     "abeja",
+     "mariquita"
+    ],
+    "etiquetas": [
+     "Mariposa",
+     "Abeja",
+     "Mariquita"
+    ],
+    "texto": "En el cielo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "girasoles",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Y ahora, un cuento. Se llama: El pez que quería ver el cielo. Un día, Enty oyó una vocecita en el estanque.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.65
+     }
+    ],
+    "habla": "enty"
+   },
+   "capitulo": "Cuento: el pez que quería ver el cielo",
+   "sonido": "campanita",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Glup! Yo vivo abajo, en el agua. ¿Cómo es allá arriba? —preguntó el pececito.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.65
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "gota",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Yo te cuento! —dijo Kiki—. ¡El cielo es altísimo y rapidísimo! ¡Zum! Pero habló tan rápido que nadie entendió.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.78,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.5
+     }
+    ],
+    "habla": "kiki"
+   },
+   "sonido": "zum",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "El pececito se puso triste. —Yo no tengo alas. Nunca voy a tocar una nube.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.78,
+      "expresion": "triste",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.5
+     }
+    ],
+    "habla": "enty"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Nubi lo escuchó desde arriba. —¿Tocar una nube? ¡Pero si yo soy una nube!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.75,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.48
+     }
+    ],
+    "habla": "nubi"
+   },
+   "sonido": "brillo",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Nubi bajó, bajó y bajó, despacito, hasta rozar el agua. ¡Plic! El pececito le dio un besito.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.68,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.46
+     }
+    ],
+    "habla": "nubi"
+   },
+   "sonido": "gota",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¡Toqué el cielo! —gritó el pececito—. ¡Es suavecito y hace cosquillas!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.2,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.7,
+      "expresion": "risa",
+      "accion": "bailar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.46
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "campanita",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—Y yo conocí el agua —dijo Nubi. Desde ese día, el cielo baja a saludar cada mañana. Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.14,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.4,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.68,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pez:naranja",
+      "x": 0.54
+     }
+    ],
+    "habla": "nubi"
+   },
+   "sonido": "brillo",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "estanque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Quién vive en el agua: el pez o Nubi? ¡El pez! ¿Y quién vive en el cielo? ¡Nubi!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "nube"
+    ],
+    "etiquetas": [
+     "Agua",
+     "Cielo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¡Hora de moverse! Ponte de pie. Si digo un animal del agua, nada. Si es del cielo, ¡vuela!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A movernos!",
+    "items": [
+     "pez:azul",
+     "mariposa:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "capitulo": "¡A movernos!",
+   "sonido": "tambor",
+   "pausa": 2
+  },
+  {
+   "texto": "¡Pez! ¿Nada o vuela? ¡Nada! Mueve tus brazos: glup, glup, glup.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Nada!",
+    "color": "azul",
+    "item": "pez:azul"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 4
+  },
+  {
+   "texto": "¡Abeja! ¿Nada o vuela? ¡Vuela! Bzzz, bzzz, bzzz. ¡Más rapidito!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Vuela!",
+    "color": "amarillo",
+    "item": "abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "zum",
+   "pausa": 4
+  },
+  {
+   "texto": "¡Rana! ¡Nada y salta! Tres saltos: uno, dos, ¡tres! ¡Croac!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Salta!",
+    "color": "verde",
+    "item": "rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 4
+  },
+  {
+   "texto": "¡Mariposa! Vuela muy, muy despacito… Una vuelta, y te posas en una flor.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Vuela!",
+    "color": "rosa",
+    "item": "mariposa:rosa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo",
+   "pausa": 4
+  },
+  {
+   "texto": "¡Pato! Este es un truco. ¡Nada, camina y vuela! ¡Haz las tres cosas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Todo!",
+    "color": "naranja",
+    "item": "pato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 4
+  },
+  {
+   "texto": "Uf, ¡qué ejercicio! Respira hondo, como una nube… y suelta el aire, como una ola. Otra vez.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Respira…",
+    "items": [
+     "nube",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 4.5
+  },
+  {
+   "texto": "Vamos a repasar. En el agua están el pez, que tiene escamas; la rana, que salta; y el pato, que rema.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "rana",
+     "pato"
+    ],
+    "etiquetas": [
+     "Pez",
+     "Rana",
+     "Pato"
+    ],
+    "texto": "En el agua"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "capitulo": "Repaso",
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "En el cielo están la mariposa, que fue oruga; la abeja, que hace miel; y la mariquita, que esconde sus alas.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "mariposa:rosa",
+     "abeja",
+     "mariquita"
+    ],
+    "etiquetas": [
+     "Mariposa",
+     "Abeja",
+     "Mariquita"
+    ],
+    "texto": "En el cielo"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "whoosh",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¿Cuántos amigos conocimos? Uno, dos, tres, cuatro, cinco, ¡seis! ¡Seis animales!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "rana",
+     "pato",
+     "mariposa:rosa",
+     "abeja",
+     "mariquita"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 2
+  },
+  {
+   "texto": "Di sus nombres conmigo: pez… rana… pato… mariposa… abeja… mariquita. ¡Qué bien hablas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "rana",
+     "pato",
+     "mariposa:rosa",
+     "abeja",
+     "mariquita"
+    ],
+    "etiquetas": [
+     "Pez",
+     "Rana",
+     "Pato",
+     "Mariposa",
+     "Abeja",
+     "Mariquita"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hora de las adivinanzas! Abre bien los ojos y las orejas.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivina!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Vivo en el agua, tengo escamas y digo glup, glup. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "abeja",
+     "pez:naranja",
+     "mariposa:rosa"
+    ],
+    "respuesta": "pez:naranja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El pez! Nada, nada, nada con su cola. ¡Muy bien!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pez",
+    "color": "naranja",
+    "item": "pez:naranja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1
+  },
+  {
+   "texto": "Antes fui una oruga, y ahora tengo alas de colores. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "mariposa:rosa",
+     "rana",
+     "pato"
+    ],
+    "respuesta": "mariposa:rosa"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡La mariposa! Abre tus alas otra vez. ¡Qué bonitas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Mariposa",
+    "color": "rosa",
+    "item": "mariposa:rosa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 2
+  },
+  {
+   "texto": "Vuelo de flor en flor, digo bzzz y hago miel. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pez:azul",
+     "mariquita",
+     "abeja"
+    ],
+    "respuesta": "abeja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡La abeja! Bzzz, bzzz. ¡Tú sí sabes!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Abeja",
+    "color": "amarillo",
+    "item": "abeja"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum",
+   "pausa": 1
+  },
+  {
+   "texto": "De chiquita tuve cola y de grande tengo patas. Salto y digo croac. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "rana",
+     "pato",
+     "abeja"
+    ],
+    "respuesta": "rana"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡La rana! ¡Croac, croac! Dale un aplauso a tu cerebro.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Rana",
+    "color": "verde",
+    "item": "rana"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 2
+  },
+  {
+   "texto": "Soy roja, chiquita y tengo puntitos. Mis alas están escondidas. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pato",
+     "mariquita",
+     "pez:rojo"
+    ],
+    "respuesta": "mariquita"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡La mariquita! ¡Clic! Abrió su capa y se fue volando.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Mariquita",
+    "color": "rojo",
+    "item": "mariquita"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "whoosh",
+   "pausa": 1
+  },
+  {
+   "texto": "Y la última, la más difícil: nado en el agua, y también puedo volar. ¿Quién soy?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pato",
+     "pez:verde",
+     "rana"
+    ],
+    "respuesta": "pato"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "¡El pato! ¡Cuac, cuac! Agua, tierra y cielo. ¡Las adivinaste todas!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Pato",
+    "color": "amarillo",
+    "item": "pato"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Un juego más. Uno de estos no vuela. Mira bien: abeja, mariposa y pez. ¿Cuál es?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "abeja",
+     "mariposa:azul",
+     "pez:naranja"
+    ],
+    "respuesta": "pez:naranja"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El pez! Él prefiere nadar. Cada animal tiene su lugar favorito, y todos son importantes.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pez:naranja",
+     "gota",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuidemos el agua limpia y las flores bonitas. Así todos nuestros amigos tendrán su casa.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "flor:rosa",
+     "corazon:rojo"
+    ],
+    "etiquetas": [
+     "Agua",
+     "Flores",
+     "Cariño"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando salgas a pasear, mira hacia abajo y mira hacia arriba. ¿Qué animales vas a encontrar?",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué ves tú?",
+    "items": [
+     "rana",
+     "mariposa:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!",
+   "pausa": 2.5
+  },
+  {
+   "texto": "Me encantó explorar contigo. ¡Adiós, amiguitos! ¡Glup, glup, bzzz, bzzz! ¡Nos vemos pronto!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y si hay un adulto contigo: suscríbete al canal, y mañana aprendemos algo nuevo juntos.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "feliz",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  }
+ ]
+}

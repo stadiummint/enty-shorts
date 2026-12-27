@@ -1,0 +1,200 @@
+{
+  "slug": "kiki-copia-a-enty",
+  "theme": "cuando alguien te imita",
+  "setting": "la colina",
+  "moral_es": "a veces te imitan porque te admiran",
+  "title_es": "¡Kiki copia todo lo que hace Enty! 🙃",
+  "title_en": "Kiki Copies Everything Enty Does! 🙃",
+  "description_es": "¿Tu peque se enoja cuando alguien lo imita? Enty descubre por qué Kiki copia todo lo que hace. Un cuento divertido sobre la admiración y la paciencia entre amigos y hermanos.",
+  "description_en": "Does your little one get upset when someone copies them? Enty finds out why Kiki copies everything he does. A playful story about admiration and patience between friends and siblings.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing! Enty da un salto. ¡Boing! Kiki salta igualito.",
+      "narration_en": "Boing! Enty takes a jump. Boing! Kiki jumps just the same.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Enty baila, Kiki baila. Enty dice «hola», Kiki dice «hola».",
+      "narration_en": "Enty dances, Kiki dances. Enty says \"hello,\" Kiki says \"hello.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¡Deja de copiarme! —dijo Enty, muy molesto. Y Kiki se quedó calladita.",
+      "narration_en": "\"Stop copying me!\" said Enty, very upset. And Kiki went quiet.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Es que todo lo que haces me gusta —dijo Kiki, bajito.",
+      "narration_en": "\"It's just that I like everything you do,\" said Kiki softly.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty sonrió. —¿Y si ahora yo te copio a ti? ¡Zum, zum!",
+      "narration_en": "Enty smiled. \"What if I copy you now? Zoom, zoom!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Kiki giró, Enty giró… ¡y Tito también! Oigan, ¿quién copia a quién?",
+      "narration_en": "Kiki twirled, Enty twirled... and so did Tito! Hey, who is copying who?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    }
+  ]
+}

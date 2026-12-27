@@ -1,0 +1,195 @@
+{
+  "slug": "basta-de-cosquillas",
+  "theme": "parar cuando dicen basta",
+  "setting": "el jardín",
+  "moral_es": "cuando alguien dice basta, el juego se detiene",
+  "title_es": "¡Basta de cosquillas, Kiki! 🤭",
+  "title_en": "No More Tickles, Kiki! 🤭",
+  "description_es": "¿Sabe tu peque que puede decir «basta»? Nubi se ríe con las cosquillas de Kiki, hasta que ya no quiere más. Un cuento alegre sobre el respeto y los límites.",
+  "description_en": "Does your little one know they can say \"stop\"? Nubi laughs at Kiki's tickles, until she has had enough. A cheerful story about respect and boundaries.",
+  "scenes": [
+    {
+      "narration_es": "¡Ji, ji, ji! Kiki le hace cosquillas a Nubi en la pancita.",
+      "narration_en": "Hee, hee, hee! Kiki is tickling Nubi on her tummy.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.36,
+          "expresion": "risa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Nubi ríe y ríe… ¡plic, plic! Se le escapan gotitas de risa.",
+      "narration_en": "Nubi laughs and laughs... plip, plop! Little giggle drops slip out.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia",
+        "sol": true
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.36,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Basta, basta! —dijo Nubi. Pero Kiki siguió, zum, zum, zum.",
+      "narration_en": "\"Stop, stop!\" said Nubi. But Kiki kept going, zoom, zoom, zoom.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.36,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Nubi ya no reía. —Cuando digo basta, es basta —dijo, muy firme.",
+      "narration_en": "Nubi wasn't laughing anymore. \"When I say stop, I mean stop,\" she said firmly.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.32,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "¡Fiuuu! Kiki frenó. —Perdón, Nubi. ¿Me avisas si quieres más?",
+      "narration_en": "Whew! Kiki stopped. \"Sorry, Nubi. Will you tell me if you want more?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.32,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Nubi pensó un ratito… —¡Ahora me toca a mí! ¡Ji, ji, ji!",
+      "narration_en": "Nubi thought for a moment... \"Now it's my turn! Hee, hee, hee!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.38,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "nubi"
+    }
+  ]
+}

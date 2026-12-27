@@ -1,0 +1,202 @@
+{
+  "slug": "ya-es-manana",
+  "theme": "esperar un día especial",
+  "setting": "el bosque de noche",
+  "moral_es": "la espera se hace cortita cuando descansas",
+  "title_es": "¿Ya es mañana, Enty? 🌙",
+  "title_en": "Is It Tomorrow Yet, Enty? 🌙",
+  "description_es": "¿Tu peque no puede dormir porque mañana es un día especial? Enty tampoco. Un cuento para calmar la emoción y esperar con paciencia.",
+  "description_en": "Is your little one too excited to sleep because tomorrow is a special day? So is Enty. A story to settle the excitement and wait with patience.",
+  "scenes": [
+    {
+      "narration_es": "—¿Ya es mañana? —preguntó Enty. ¡Pero si apenas salió la luna!",
+      "narration_en": "\"Is it tomorrow yet?\" asked Enty. But the moon just came out!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.45,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Mañana hay fiesta en el bosque, y Enty no puede esperar.",
+      "narration_en": "Tomorrow there is a party in the forest, and Enty can't wait.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¿Y ya? —preguntó otra vez. —Todavía no —bostezó Tito.",
+      "narration_en": "\"How about now?\" he asked again. \"Not yet,\" yawned Tito.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Lumi brilló suavecito: —Solo falta dormir una vez. ¡Una solita!",
+      "narration_en": "Lumi glowed softly. \"Just one more sleep. Only one!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty cerró los ojos. Imaginó la música, los bailes, los amigos… Shhh.",
+      "narration_en": "Enty closed his eyes. He imagined the music, the dancing, his friends... Shhh.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.68,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "¡Pop! Salió el sol. —¿Ya es mañana? —¡No, Enty! ¡Ya es hoy!",
+      "narration_en": "Pop! The sun came up. \"Is it tomorrow yet?\" \"No, Enty! It's today!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.64,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "enty"
+    }
+  ]
+}

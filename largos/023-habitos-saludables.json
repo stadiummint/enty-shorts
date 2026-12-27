@@ -1,0 +1,1771 @@
+{
+ "slug": "habitos-saludables",
+ "tema": "hábitos saludables",
+ "title_es": "Hábitos saludables para niños con Enty 🍎 | Lavarse las manos, comer frutas, dormir y más",
+ "miniatura": "¡7 hábitos saludables!",
+ "description_es": "Aprende 7 hábitos saludables con Enty: lavarse las manos, comer frutas y verduras, tomar agua, moverse, dormir bien, cepillarse los dientes y dar cariño. Con un cuento, baile y adivinanzas. Ideal para niños de 2 a 6 años.",
+ "tags": [
+  "hábitos saludables para niños",
+  "lavarse las manos",
+  "cepillarse los dientes",
+  "frutas y verduras para niños",
+  "rutina para dormir",
+  "hábitos de higiene para niños",
+  "aprender con Enty"
+ ],
+ "hashtags": [
+  "#HábitosSaludables",
+  "#AprendeConEnty",
+  "#VideosEducativos"
+ ],
+ "escenario": {
+  "lugar": "jardin",
+  "hora": "dia"
+ },
+ "partes": [
+  {
+   "texto": "¡Chuic, chuic! ¡Ñam, ñam! ¡Shhh! ¿Qué son esos sonidos? ¡Son cosas que te ayudan a crecer! Hola, soy Enty.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A crecer fuertes!",
+    "items": [
+     "gota",
+     "manzana",
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saludar"
+   },
+   "capitulo": "¡Hola!",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Hoy vas a aprender siete hábitos saludables. Un hábito es algo bueno que haces todos los días.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "7 hábitos",
+    "items": [
+     "corazon:rojo",
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1
+  },
+  {
+   "texto": "Vamos a contarlos con los dedos. Cada vez que aprendas uno, levanta un dedito. ¿Listos? ¡Vamos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Listos?",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Hábito número uno: ¡lavarse las manos! Levanta un dedito.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "1",
+    "color": "azul",
+    "item": "gota",
+    "sub": "Lavar las manos"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "1. Lavarse las manos",
+   "sonido": "gota",
+   "pausa": 2
+  },
+  {
+   "texto": "Cuando jugamos, en las manos se quedan bichitos invisibles que se llaman gérmenes. ¡No se ven, pero ahí están!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "piedra",
+     "hoja:verde"
+    ],
+    "texto": "¡A jugar!"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Por eso usamos agua y jabón. Frota conmigo: palma con palma. ¡Chuic, chuic, chuic!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 3.5
+  },
+  {
+   "texto": "Ahora por arriba. Ahora entre los dedos. ¡Y no olvides los pulgares!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "gota",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "gota",
+   "pausa": 4
+  },
+  {
+   "texto": "Contamos hasta diez mientras frotamos: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez!",
+   "visual": {
+    "tipo": "contar",
+    "item": "gota",
+    "n": 10
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "¿Cuándo nos lavamos? Antes de comer, después de ir al baño y después de jugar.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "casa",
+     "pelota"
+    ],
+    "etiquetas": [
+     "Comer",
+     "Baño",
+     "Jugar"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "¿Y si estornudas? ¡Achís! Tápate con el codo, así, como si fuera un ala. Y luego, ¡a lavarse!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Achís!",
+    "items": [
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 3
+  },
+  {
+   "texto": "¡Enséñame esas manos limpias! ¡Qué bonitas! Huelen a flores.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Limpias!",
+    "items": [
+     "flor:rosa",
+     "flor:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 2.5
+  },
+  {
+   "texto": "Hábito número dos: ¡comer frutas y verduras! Ya van dos deditos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "2",
+    "color": "rojo",
+    "item": "manzana",
+    "sub": "Frutas y verduras"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "2. Comer frutas y verduras",
+   "sonido": "pop",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Mira cuántos colores hay en el huerto: manzana, plátano, uva, naranja y zanahoria.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "platano",
+     "uva",
+     "naranja",
+     "zanahoria"
+    ],
+    "etiquetas": [
+     "Manzana",
+     "Plátano",
+     "Uva",
+     "Naranja",
+     "Zanahoria"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿De qué color es la manzana? ¡Roja! ¿Y el plátano? ¡Amarillo! Tu plato puede parecer un arcoíris.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "platano",
+     "arcoiris"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Las frutas te dan energía para correr, brincar y pensar. ¡Son como gasolina para tu cuerpo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "platano",
+     "carro:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "La zanahoria hace ¡crunch! ¿Cómo suena cuando la muerdes? ¡Crunch, crunch, crunch!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Crunch!",
+    "color": "naranja",
+    "item": "zanahoria"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 3,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Come despacito y mastica bien. Así tu pancita trabaja contenta y tú sientes todo el sabor.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "zanahoria",
+     "pera",
+     "uva"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Hay una fruta que nunca probaste? Prueba un pedacito. A lo mejor es tu nueva favorita.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pera",
+     "sandia",
+     "uva"
+    ],
+    "etiquetas": [
+     "Pera",
+     "Sandía",
+     "Uva"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 2,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Y el pastel? El pastel es para días de fiesta. Las frutas son para todos los días.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pastel",
+     "manzana"
+    ],
+    "etiquetas": [
+     "A veces",
+     "Todos los días"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "¿Cuál es tu fruta favorita? Dila en voz alta. ¡Mmm! ¡Qué rica!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "fresa",
+     "platano",
+     "sandia",
+     "naranja"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Ayuda en la cocina: lava la fruta, ponla en un plato y ofrécele a tu familia. ¡Qué buen ayudante!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "manzana",
+     "casa"
+    ],
+    "etiquetas": [
+     "Lavo",
+     "Sirvo",
+     "Comparto"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Hábito número tres: ¡tomar agua! Levanta tres deditos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "3",
+    "color": "celeste",
+    "item": "gota",
+    "sub": "Tomar agua"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "3. Tomar agua",
+   "sonido": "gota",
+   "pausa": 2
+  },
+  {
+   "texto": "Las plantas necesitan agua para crecer. Si no toman, sus hojas se caen. ¡Y tú también la necesitas!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "flor:rosa"
+    ],
+    "etiquetas": [
+     "Agua",
+     "Flor"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Cuando corres, tu cuerpo suda y pierde agua. Entonces tu boca te avisa: ¡tengo sed!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Toma agua en la mañana, cuando comes y después de jugar. ¡No esperes a tener muchísima sed!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "manzana",
+     "pelota"
+    ],
+    "etiquetas": [
+     "Mañana",
+     "Comida",
+     "Juego"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "Hagamos como que tomamos un vaso grande de agua. ¡Glup, glup, glup! ¡Aaah, qué fresca!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "gota",
+     "gota"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "gota",
+   "pausa": 3
+  },
+  {
+   "texto": "Mira esta flor. Le damos agua… ¡y se pone derechita y feliz! Haz como la flor: ¡crece, crece, crece!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "flor:rosa"
+    ],
+    "etiquetas": [
+     "Agua",
+     "¡A crecer!"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "brillo",
+   "pausa": 4
+  },
+  {
+   "texto": "Hábito número cuatro: ¡mover el cuerpo! Cuatro deditos arriba.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "4",
+    "color": "verde",
+    "item": "pelota",
+    "sub": "Moverse"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "4. Mover el cuerpo",
+   "sonido": "boing",
+   "pausa": 2
+  },
+  {
+   "texto": "Correr, bailar, brincar y jugar a la pelota pone fuertes tus piernas, tus brazos y tu corazón.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "corazon:rojo"
+    ],
+    "etiquetas": [
+     "Jugar",
+     "Corazón"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Vamos a movernos! Ponte de pie. Cinco saltos: uno, dos, tres, cuatro, ¡cinco!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "5",
+    "color": "rojo",
+    "sub": "¡Salta!"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "boing",
+   "pausa": 4.5
+  },
+  {
+   "texto": "Estira los brazos hacia arriba, como un árbol. Más alto… ¡más alto! ¡Toca las nubes!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "arbol",
+     "nube"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "whoosh",
+   "pausa": 4
+  },
+  {
+   "texto": "Toca la punta de tus pies. ¿Llegas? Arriba otra vez. ¡Y abajo! ¡Y arriba!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Abajo y arriba!",
+    "items": [
+     "estrella:azul"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "boing",
+   "pausa": 4.5
+  },
+  {
+   "texto": "Camina como oso, pesado y lento: pum, pum. Ahora brinca como conejo: ¡boing, boing, boing!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "oso",
+     "conejo"
+    ],
+    "etiquetas": [
+     "Oso",
+     "Conejo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 5
+  },
+  {
+   "texto": "Ahora, baila como tú quieras. ¡Mueve la cabeza, mueve la panza, mueve los pies!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡A bailar!",
+    "items": [
+     "estrella:rosa",
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 5
+  },
+  {
+   "texto": "Pon tu mano en el pecho. ¿Sientes? Tum, tum, tum. ¡Tu corazón está contento!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "Tum, tum",
+    "color": "rojo",
+    "item": "corazon:rojo"
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "tambor",
+   "pausa": 3.5
+  },
+  {
+   "texto": "Llevamos cuatro hábitos: manos limpias, frutas, agua y movimiento. ¡Vas muy bien!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "manzana",
+     "gota:celeste",
+     "pelota"
+    ],
+    "etiquetas": [
+     "Manos",
+     "Frutas",
+     "Agua",
+     "Moverse"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 2
+  },
+  {
+   "texto": "Y ahora, un cuento. Se llama: Kiki no se quería dormir. Una tarde, los amigos jugaban en el bosque.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.76,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota",
+      "x": 0.5
+     }
+    ],
+    "habla": "enty"
+   },
+   "capitulo": "Cuento: Kiki no se quería dormir",
+   "sonido": "campanita",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "El sol se fue a descansar. —Ya es hora de dormir —dijo Tito, y se acomodó en su caracol.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.76,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "tito"
+   },
+   "pausa": 1,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "atardecer"
+   }
+  },
+  {
+   "texto": "—¡Yo no! —dijo Kiki—. ¡Voy a jugar toda la noche! ¡Zum, zum, zum!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.3,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.76,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "kiki"
+   },
+   "sonido": "zum",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "A la mañana siguiente, Kiki quiso volar. ¡Uf! Sus alas pesaban como dos piedras.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.74,
+      "expresion": "triste",
+      "accion": "temblar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—¿Jugamos a la pelota? —preguntó Enty. Pero Kiki la buscó… ¡y chocó con un arbusto! ¡Pof!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "sorpresa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.76,
+      "expresion": "sorpresa",
+      "accion": "temblar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [
+     {
+      "item": "pelota",
+      "x": 0.5
+     }
+    ],
+    "habla": "enty"
+   },
+   "sonido": "pop",
+   "pausa": 1,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—No me salen los juegos, y todo me enoja —dijo Kiki—. ¿Qué me pasa?",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.22,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.76,
+      "expresion": "triste",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "kiki"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "—Te falta dormir —dijo Tito—. Cuando duermes, tu cuerpo descansa, crece y junta fuerzas para mañana.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "kiki",
+      "x": 0.25,
+      "expresion": "sorpresa",
+      "accion": "quieto",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.76,
+      "expresion": "feliz",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "tito"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Esa noche, Kiki se acostó tempranito. Lumi bajó su luz, y… shhh… Kiki se durmió.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "lumi",
+      "x": 0.28,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.7,
+      "expresion": "dormido",
+      "accion": "quieto",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "lumi"
+   },
+   "sonido": "campanita",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "¡Y al otro día voló más rápido que nunca! —¡Dormir es mi superpoder! —gritó Kiki. Fin.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.16,
+      "expresion": "risa",
+      "accion": "saltar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.48,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.82,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "kiki"
+   },
+   "sonido": "zum",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "bosque",
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Ese es el hábito número cinco: ¡dormir bien! Levanta toda la mano: cinco deditos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "5",
+    "color": "morado",
+    "item": "luna",
+    "sub": "Dormir bien"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "5. Dormir bien",
+   "sonido": "brillo",
+   "pausa": 2.5,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "Los niños necesitan dormir muchas horas, porque están creciendo. ¡Creces mientras duermes!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "luna",
+     "estrella:amarillo",
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "¿Te acuerdas de Kiki? Sin dormir, chocó con un arbusto. Cuando durmió bien, ¡voló rapidísimo!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "luna",
+     "estrella:amarillo",
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "zum",
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "Hasta los animales duermen. El gato se hace bolita, y el perro se acuesta en su cama. ¡Todos descansan!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gato",
+     "perro"
+    ],
+    "etiquetas": [
+     "Gato",
+     "Perro"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "Antes de dormir hacemos cosas tranquilas: un baño, los dientes, un cuento y un abrazo.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "estrella:blanco",
+     "libro",
+     "corazon:rojo"
+    ],
+    "etiquetas": [
+     "Baño",
+     "Dientes",
+     "Cuento",
+     "Abrazo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "campanita",
+   "pausa": 2,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "¿Practicamos? Pon tus manos junto a tu carita. Respira despacito… Shhh… Descansa un momento.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Shhh…",
+    "items": [
+     "luna"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 5,
+   "escenario": {
+    "lugar": "jardin",
+    "hora": "noche"
+   }
+  },
+  {
+   "texto": "¡Quiquiriquí! ¡Buenos días! Estira los brazos y saluda al sol.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Buenos días!",
+    "items": [
+     "sol"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 3
+  },
+  {
+   "texto": "Hábito número seis: ¡cepillarse los dientes! Usa un dedito de la otra mano.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "6",
+    "color": "turquesa",
+    "item": "estrella:blanco",
+    "sub": "Lavar los dientes"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "6. Cepillarse los dientes",
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "Después de comer, quedan pedacitos de comida en los dientes. El cepillo los saca a todos.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "zanahoria",
+     "pastel"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Usa tu dedo como cepillo. Los de arriba: chiqui, chiqui, chiqui. Los de abajo: chiqui, chiqui, chiqui.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "Chiqui, chiqui",
+    "items": [
+     "estrella:blanco",
+     "estrella:blanco"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "tambor",
+   "pausa": 4.5
+  },
+  {
+   "texto": "Ahora los de atrás, que son muy tímidos. Y también la lengua, ¡con cuidado, que hace cosquillas!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Los de atrás!",
+    "items": [
+     "estrella:blanco"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "Hazlo en la mañana y en la noche. A ver tu sonrisa… ¡Brilla como una estrella!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "luna"
+    ],
+    "etiquetas": [
+     "Mañana",
+     "Noche"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "brillo",
+   "pausa": 2.5
+  },
+  {
+   "texto": "Usa poquita pasta, del tamaño de una semilla, y pídele a un adulto que te ayude.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "semilla"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y el hábito número siete: ¡compartir y dar cariño! Siete deditos.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "7",
+    "color": "rosa",
+    "item": "corazon:rosa",
+    "sub": "Dar cariño"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "capitulo": "7. Compartir y dar cariño",
+   "sonido": "campanita",
+   "pausa": 2
+  },
+  {
+   "texto": "¿El cariño también es saludable? ¡Sí! Cuando compartes y abrazas, tu corazón se siente bien.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "corazon:rojo",
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Si tienes dos fresas, puedes dar una. Una para ti, una para tu amigo. ¡Saben más ricas!",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "También puedes decir lo que sientes: estoy feliz, estoy triste, necesito ayuda. ¡Hablar ayuda mucho!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "nube",
+     "corazon:rojo"
+    ],
+    "etiquetas": [
+     "Feliz",
+     "Triste",
+     "Ayuda"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "pausa": 2
+  },
+  {
+   "texto": "Guardar los juguetes también es dar cariño: cuidas tu casa y ayudas a tu familia. ¡Pelota, a su lugar!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "carro:azul",
+     "libro",
+     "casa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 2
+  },
+  {
+   "texto": "Abraza a quien esté contigo, o date un abrazo a ti. ¡Apretadito! Mmm, qué rico.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Abrazo!",
+    "color": "rosa",
+    "item": "corazon:rosa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 4
+  },
+  {
+   "texto": "Vamos a repasar los siete hábitos. ¡Prepara tus deditos y dilos conmigo!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Repaso!",
+    "items": [
+     "estrella:amarillo"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "Repaso",
+   "sonido": "tambor",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Uno: me lavo las manos. Dos: como frutas y verduras. Tres: tomo agua.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "manzana",
+     "gota:celeste"
+    ],
+    "etiquetas": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 3
+  },
+  {
+   "texto": "Cuatro: muevo mi cuerpo. Cinco: duermo bien. Seis: me cepillo los dientes.",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "pelota",
+     "luna",
+     "estrella:blanco"
+    ],
+    "etiquetas": [
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "pop",
+   "pausa": 3
+  },
+  {
+   "texto": "Y siete: ¡comparto y doy cariño! ¡Los siete! Dale un aplauso a tu cuerpo.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "7",
+    "color": "rosa",
+    "item": "corazon:rosa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 3
+  },
+  {
+   "texto": "¿Los decimos rapidito? ¡Manos, frutas, agua, moverse, dormir, dientes y cariño! ¡Uf! ¡Casi me quedo sin aire!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Los siete!",
+    "items": [
+     "estrella:amarillo",
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "bailar"
+   },
+   "sonido": "zum",
+   "pausa": 3
+  },
+  {
+   "texto": "¡Hora de las adivinanzas! Escucha bien y señala el dibujo.",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¡Adivina!",
+    "items": [
+     "estrella:morado"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "saltar"
+   },
+   "capitulo": "Adivinanzas",
+   "sonido": "campanita"
+  },
+  {
+   "texto": "Quieres comer algo que te dé energía todos los días. ¿Qué escoges?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "pastel",
+     "platano",
+     "piedra"
+    ],
+    "respuesta": "platano"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡El plátano! Dulce y rico. ¡Ahora corres como un rayo!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Plátano!",
+    "color": "amarillo",
+    "item": "platano"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "zum",
+   "pausa": 1
+  },
+  {
+   "texto": "Corriste mucho y tienes sed. ¿Qué necesita tu cuerpo?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "gota",
+     "libro",
+     "globo:rojo"
+    ],
+    "respuesta": "gota"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡Agua! Glup, glup, glup. ¡Aaah! Tu cuerpo te da las gracias.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Agua!",
+    "color": "celeste",
+    "item": "gota"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Ya salió algo redondo y brillante en el cielo, y es hora de dormir. ¿Qué salió?",
+   "visual": {
+    "tipo": "pregunta",
+    "items": [
+     "sol",
+     "flor:rosa",
+     "luna"
+    ],
+    "respuesta": "luna"
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 3.5
+  },
+  {
+   "texto": "¡La luna! Buenas noches, luna. A descansar para crecer.",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Luna!",
+    "color": "morado",
+    "item": "luna"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Tienes dos fresas y tu amigo no tiene ninguna. ¿Cuántas le das para que tengan lo mismo?",
+   "visual": {
+    "tipo": "contar",
+    "item": "fresa",
+    "n": 2
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "¡Una! Una para ti y una para tu amigo. ¡Eso es compartir!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "1",
+    "color": "rojo",
+    "item": "fresa",
+    "sub": "Una y una"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "pop",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Jugaste con tierra y vas a comer. ¿Qué haces primero? Piénsalo… ¿Comes, o te lavas las manos?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "manzana",
+     "gota"
+    ],
+    "etiquetas": [
+     "¿Comer?",
+     "¿Lavar?"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "¡Primero te lavas las manos! Chuic, chuic. ¡Y después, a comer!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Manos!",
+    "color": "azul",
+    "item": "gota"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "gota",
+   "pausa": 1.5
+  },
+  {
+   "texto": "La última: no se come ni se toma, pero hace feliz a tu corazón. ¡Se da con los brazos!",
+   "visual": {
+    "tipo": "titulo",
+    "texto": "¿Qué es?",
+    "items": [
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "pausa": 4
+  },
+  {
+   "texto": "¡Un abrazo! Ese nunca se acaba. Entre más das, ¡más tienes!",
+   "visual": {
+    "tipo": "grande",
+    "texto": "¡Abrazo!",
+    "color": "rosa",
+    "item": "corazon:rosa"
+   },
+   "enty": {
+    "expresion": "risa",
+    "accion": "saltar"
+   },
+   "sonido": "campanita",
+   "pausa": 2
+  },
+  {
+   "texto": "Tengo un reto para ti. Hoy escoge un hábito y hazlo con tu familia. ¿Cuál vas a escoger?",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "gota",
+     "manzana",
+     "pelota",
+     "luna",
+     "corazon:rosa"
+    ]
+   },
+   "enty": {
+    "expresion": "sorpresa",
+    "accion": "quieto"
+   },
+   "capitulo": "¡Adiós!",
+   "pausa": 3.5
+  },
+  {
+   "texto": "Si un día se te olvida, no pasa nada. Mañana lo intentas otra vez. ¡Poquito a poquito!",
+   "visual": {
+    "tipo": "items",
+    "items": [
+     "sol",
+     "corazon:rojo"
+    ]
+   },
+   "enty": {
+    "expresion": "feliz",
+    "accion": "quieto"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  },
+  {
+   "texto": "¡Lo hiciste muy bien! Me voy a tomar un vaso de agua. ¡Adiós, amiguitos! ¡Crezcan fuertes y felices!",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "sonido": "campanita",
+   "pausa": 1.5
+  },
+  {
+   "texto": "Y si hay un adulto contigo: suscríbete al canal, y mañana aprendemos algo nuevo juntos.",
+   "visual": {
+    "tipo": "escena",
+    "personajes": [
+     {
+      "nombre": "enty",
+      "x": 0.12,
+      "expresion": "risa",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "tito",
+      "x": 0.36,
+      "expresion": "feliz",
+      "accion": "saludar",
+      "mirar": "derecha"
+     },
+     {
+      "nombre": "kiki",
+      "x": 0.55,
+      "expresion": "risa",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "lumi",
+      "x": 0.72,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     },
+     {
+      "nombre": "nubi",
+      "x": 0.88,
+      "expresion": "feliz",
+      "accion": "volar",
+      "mirar": "izquierda"
+     }
+    ],
+    "objetos": [],
+    "habla": "enty"
+   },
+   "sonido": "brillo",
+   "pausa": 1.5
+  }
+ ]
+}

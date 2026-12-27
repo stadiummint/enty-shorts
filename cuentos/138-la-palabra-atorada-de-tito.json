@@ -1,0 +1,201 @@
+{
+  "slug": "la-palabra-atorada-de-tito",
+  "theme": "decir te quiero",
+  "setting": "los girasoles al atardecer",
+  "moral_es": "decir te quiero alegra a quien lo dice y a quien lo escucha",
+  "title_es": "¿Qué se le atoró a Tito? 💛",
+  "title_en": "What Got Stuck, Tito? 💛",
+  "description_es": "¿A quién le dice «te quiero» tu peque? Tito tiene algo atorado y no es comida: son unas palabras muy grandes. Un cuento tierno sobre decir lo que sentimos.",
+  "description_en": "Who does your little one say \"I love you\" to? Tito has something stuck, and it isn't food: it's some very big words. A tender story about saying what we feel.",
+  "scenes": [
+    {
+      "narration_es": "¡Mmm, mmm! Tito tiene algo atorado, ¡y no es comida!",
+      "narration_en": "Mmm, mmm! Tito has something stuck, and it's not food!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¿Te duele la garganta? —preguntó Enty. Tito dijo que no.",
+      "narration_en": "\"Does your throat hurt?\" asked Enty. Tito said no.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¿Es un estornudo? ¿Un hipo? ¿Un bostezo? —preguntó Kiki. ¡Tampoco!",
+      "narration_en": "\"Is it a sneeze? A hiccup? A yawn?\" asked Kiki. Nope!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Son unas palabras —susurró Tito—. Son grandes, y me dan pena.",
+      "narration_en": "\"It's some words,\" whispered Tito. \"They're big, and I feel shy.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Entonces dilas despacito —dijo Enty—, así como caminas tú.",
+      "narration_en": "\"Then say them slowly,\" said Enty, \"just the way you walk.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Los… quiero… mucho. ¡Pop! ¡Salió! ¿Y tú, a quién se lo dices hoy?",
+      "narration_en": "\"I... love... you. Pop! It came out! And you, who will you tell today?\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.46,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.63,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    }
+  ]
+}

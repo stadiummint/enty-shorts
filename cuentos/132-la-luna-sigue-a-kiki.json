@@ -1,0 +1,177 @@
+{
+  "slug": "la-luna-sigue-a-kiki",
+  "theme": "la luna nos acompaña",
+  "setting": "la colina de noche",
+  "moral_es": "hay compañías que van contigo a todas partes",
+  "title_es": "¿Por qué la luna sigue a Kiki? 🌙",
+  "title_en": "Why Is the Moon Following Kiki? 🌙",
+  "description_es": "¿Tu peque también cree que la luna lo sigue? Kiki vuela para un lado y para el otro, y la luna siempre va con ella. Un cuento de curiosidad y calma para antes de dormir.",
+  "description_en": "Does your little one think the moon follows them too? Kiki flies one way and the other, and the moon always comes along. A calm, curious story before bed.",
+  "scenes": [
+    {
+      "narration_es": "¡Zum! Kiki vuela para allá. ¡Y la luna se va con ella!",
+      "narration_en": "Zoom! Kiki flies that way. And the moon goes with her!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.62,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "¡Zum! Kiki vuela para acá. —Oye, luna, ¿me estás siguiendo?",
+      "narration_en": "Zoom! Kiki flies this way. \"Hey, Moon, are you following me?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.34,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Se escondió junto a Tito, contó hasta tres… ¡y la luna ahí seguía!",
+      "narration_en": "She hid beside Tito, counted to three... and the moon was still there!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Está muy, muy lejos —dijo Tito—. Por eso parece que nos sigue.",
+      "narration_en": "\"She is very, very far away,\" said Tito. \"That's why she seems to follow us.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Así acompaña a Lumi, y a Enty, y también a ti.",
+      "narration_en": "So she keeps Lumi company, and Enty, and you too.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Kiki bostezó. —Buenas noches, luna. Mañana te toca seguirme otra vez.",
+      "narration_en": "Kiki yawned. \"Good night, Moon. Tomorrow you can follow me again.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.32,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.7,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

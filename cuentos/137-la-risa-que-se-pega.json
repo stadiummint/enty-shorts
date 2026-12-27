@@ -1,0 +1,194 @@
+{
+  "slug": "la-risa-que-se-pega",
+  "theme": "contagiar la alegría",
+  "setting": "la cueva",
+  "moral_es": "la alegría compartida se contagia",
+  "title_es": "¡La risa de Kiki se pega! 😂",
+  "title_en": "Kiki's Giggles Are Catching! 😂",
+  "description_es": "¿Puede tu peque escuchar este cuento sin reírse? A Kiki le da un ataque de risa y Tito está muy serio. Un cuento divertido sobre compartir la alegría sin presionar a nadie.",
+  "description_en": "Can your little one hear this story without laughing? Kiki gets the giggles, and Tito is very serious. A funny story about sharing joy without pushing anyone.",
+  "scenes": [
+    {
+      "narration_es": "¡Jajajá! A Kiki le dio risa… ¡y no sabe por qué!",
+      "narration_en": "Hahaha! Kiki got the giggles... and she doesn't know why!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "La cueva contestó: ¡jajajá, jajajá! Y Lumi también empezó a reír.",
+      "narration_en": "The cave answered: hahaha, hahaha! And Lumi started laughing too.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Pero Tito estaba muy serio. —Hoy no tengo ganas de reír.",
+      "narration_en": "But Tito was very serious. \"I don't feel like laughing today.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Está bien —dijo Kiki, y se quedó a su lado. Pero… ¡jiji!",
+      "narration_en": "\"That's okay,\" said Kiki, and she stayed beside him. But... tee-hee!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.34,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito apretó la boca. Tembló, tembló… ¡y soltó un jajajá gigante!",
+      "narration_en": "Tito pressed his lips. He shook and shook... and let out a giant hahaha!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¿Y tú, ya te reíste? ¡Cuidado, que esta risa se pega!",
+      "narration_en": "And you, did you laugh yet? Careful, these giggles are catching!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.48,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    }
+  ]
+}

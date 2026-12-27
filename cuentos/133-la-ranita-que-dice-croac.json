@@ -1,0 +1,215 @@
+{
+  "slug": "la-ranita-que-dice-croac",
+  "theme": "entenderse sin palabras",
+  "setting": "el estanque",
+  "moral_es": "una sonrisa se entiende en todos los idiomas",
+  "title_es": "¡Nadie entiende a la ranita, Lumi! 🐸",
+  "title_en": "Nobody Understands the Little Frog! 🐸",
+  "description_es": "¿Cómo se hace un amigo que habla distinto? Lumi conoce a una ranita que solo dice «croac» y encuentra otra forma de platicar. Un cuento sobre amistad y empatía.",
+  "description_en": "How do you make a friend who speaks differently? Lumi meets a little frog who only says \"ribbit\" and finds another way to talk. A story about friendship and empathy.",
+  "scenes": [
+    {
+      "narration_es": "¡Croac, croac, croac! Una ranita nueva le habla a Lumi.",
+      "narration_en": "Ribbit, ribbit, ribbit! A new little frog is talking to Lumi.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¿Qué dices? —preguntó Lumi. —¡Croac! —repitió la ranita. ¡Nadie entendía nada!",
+      "narration_en": "\"What are you saying?\" asked Lumi. \"Ribbit!\" said the frog again. Nobody understood a thing!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Kiki probó gritando: —¡HOLA, RANITA! ¡Uy! La ranita se asustó.",
+      "narration_en": "Kiki tried shouting: \"HELLO, LITTLE FROG!\" Uh-oh! The frog got scared.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.48,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Lumi no gritó. Sonrió, y le acercó una pelota muy despacito.",
+      "narration_en": "Lumi didn't shout. She smiled and slowly brought over a ball.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.26,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "rana",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Boing! La ranita se la devolvió. ¡Eso decía: quería jugar!",
+      "narration_en": "Boing! The frog sent it right back. That's what she meant: she wanted to play!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "rana",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Croac! —dijo Lumi. —¡Hola! —dijo la ranita. ¿Y tú, cómo la saludarías?",
+      "narration_en": "\"Ribbit!\" said Lumi. \"Hello!\" said the frog. And you, how would you greet her?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "lumi"
+    }
+  ]
+}

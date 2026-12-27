@@ -1,0 +1,200 @@
+{
+  "slug": "nubi-quiere-un-ratito-solita",
+  "theme": "necesitar un ratito a solas",
+  "setting": "la nieve",
+  "moral_es": "querer un ratito a solas está bien",
+  "title_es": "¿Por qué Nubi quiere estar solita? ❄️",
+  "title_en": "Why Does Nubi Want to Be Alone? ❄️",
+  "description_es": "¿Tu peque a veces necesita alejarse del ruido? Nubi se aparta un ratito y Kiki aprende a darle espacio. Un cuento tranquilo sobre conocer y respetar lo que sentimos.",
+  "description_en": "Does your little one sometimes need a break from the noise? Nubi takes a quiet moment, and Kiki learns to give her space. A calm story about knowing and respecting our feelings.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum, pum! ¡Yupi! Todos gritan y brincan en la nieve.",
+      "narration_en": "Boom, boom! Yippee! Everyone is shouting and jumping in the snow.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Nubi se alejó despacito. —¿Estás enojada conmigo? —preguntó Kiki.",
+      "narration_en": "Nubi slowly drifted away. \"Are you mad at me?\" asked Kiki.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—No, Kiki. Hay mucho ruido. Solo quiero un ratito solita.",
+      "narration_en": "\"No, Kiki. It's very loud. I just want a little time alone.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Kiki dijo que sí y se fue de puntitas. Shhh, shhh, shhh.",
+      "narration_en": "Kiki nodded and tiptoed away. Shhh, shhh, shhh.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.24,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Nubi respiró hondo y miró caer los copitos. Uno… dos… tres.",
+      "narration_en": "Nubi took a deep breath and watched the snowflakes fall. One... two... three.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "¡Zum! Nubi volvió con una sonrisa. —¡Ya estoy lista! ¿Hacemos más ruido?",
+      "narration_en": "Whoosh! Nubi came back with a smile. \"I'm ready! Shall we make more noise?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "nubi"
+    }
+  ]
+}

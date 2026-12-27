@@ -1,0 +1,198 @@
+{
+  "slug": "la-hojita-de-dormir-de-lumi",
+  "theme": "dormir sin tu mantita",
+  "setting": "el huerto de noche",
+  "moral_es": "la calma que te da tu mantita también vive dentro de ti",
+  "title_es": "Lumi no encuentra su mantita 🍃",
+  "title_en": "Lumi Can't Find Her Blankie 🍃",
+  "description_es": "¿Tu peque no puede dormir sin su mantita? Esta noche la hojita de Lumi se está secando, y Enty la ayuda a encontrar la calma. Un cuento suave para la hora de dormir.",
+  "description_en": "Can't your little one sleep without their blankie? Tonight Lumi's leaf is drying, and Enty helps her find her calm. A gentle story for bedtime.",
+  "scenes": [
+    {
+      "narration_es": "¿Dónde está mi hojita de dormir? Lumi busca, y busca, y busca.",
+      "narration_en": "Where is my sleepy leaf? Lumi looks, and looks, and looks.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "¡Ay! Su hojita se mojó, y hoy se está secando al viento.",
+      "narration_en": "Oh no! Her leaf got wet, and tonight it is drying in the breeze.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.32,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "verde"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Sin ella no puedo dormir —dijo Lumi, con voz muy chiquita.",
+      "narration_en": "\"I can't sleep without it,\" said Lumi in a tiny voice.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—¿Y cómo te sientes con tu hojita? —preguntó Enty. —Calientita… y segura.",
+      "narration_en": "\"And how do you feel with your leaf?\" asked Enty. \"Warm... and safe.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi cerró los ojos y buscó adentro. ¡Ahí estaba ese calorcito!",
+      "narration_en": "Lumi closed her eyes and looked inside. There it was, that cozy warmth!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Shhh… Lumi ya duerme. Y allá arriba, su hojita también descansa.",
+      "narration_en": "Shhh... Lumi is asleep. And up there, her little leaf is resting too.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.55,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "verde"
+        }
+      ],
+      "sonido": "brillo"
+    }
+  ]
+}

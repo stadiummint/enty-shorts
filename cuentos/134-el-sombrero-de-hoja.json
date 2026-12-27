@@ -1,0 +1,227 @@
+{
+  "slug": "el-sombrero-de-hoja",
+  "theme": "cuidarse del sol",
+  "setting": "la playa",
+  "moral_es": "cuando el sol pica, se busca sombra",
+  "title_es": "¡Uf, qué calor tiene Enty! ☀️",
+  "title_en": "Whew, Enty Is So Hot! ☀️",
+  "description_es": "¿A tu peque se le olvida el sombrero? Enty juega sin parar bajo el sol y Tito le enseña a buscar sombra. Un cuento fresco sobre cuidarse en la playa.",
+  "description_en": "Does your little one forget their hat? Enty plays nonstop under the sun, and Tito shows him how to find some shade. A breezy story about staying safe at the beach.",
+  "scenes": [
+    {
+      "narration_es": "¡Uf, uf, qué calor! El sol pica, y Enty salta sin parar.",
+      "narration_en": "Whew, it's so hot! The sun is blazing, and Enty won't stop jumping.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "De pronto, sus piernitas se cansaron. Enty ya no quería jugar.",
+      "narration_en": "Suddenly, his little legs felt tired. Enty didn't want to play anymore.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Cuando el sol pica, buscamos sombra —dijo Tito—. ¡Y un sombrero!",
+      "narration_en": "\"When the sun is strong, we look for shade,\" said Tito. \"And a hat!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Pop! Una hoja grandota quedó justo en la cabeza de Enty.",
+      "narration_en": "Pop! A great big leaf landed right on Enty's head.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.26,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Nubi llegó volando y les hizo sombra a los dos. ¡Aaah, qué fresquito!",
+      "narration_en": "Nubi floated over and gave them both some shade. Aaah, so cool!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Ahora todos quieren sombrero. ¿Y el cangrejito? ¡Él ya traía el suyo puesto!",
+      "narration_en": "Now everybody wants a hat. And the little crab? He was already wearing his!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.24,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        },
+        {
+          "nombre": "cangrejo",
+          "x": 0.51,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}
