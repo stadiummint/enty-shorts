@@ -999,5 +999,89 @@
     "miniatura_puesta": true,
     "instagram_id": "17920736655583430",
     "en_lista": true
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-primer-dia-de-lumi",
+    "title_es": "¡El primer día de escuela de Lumi! 🎒",
+    "theme": "primer día de escuela",
+    "setting": "el bosque",
+    "moral_es": "lo nuevo da nervios, y con un amigo se vuelve divertido",
+    "youtube_id": "QlHhynNyZ4A",
+    "description_es": "¿Su hijo está por empezar la escuela? Lumi siente cosquillas de nervios en su primer día con el maestro Tito, y un amigo le ayuda a dar el primer paso. Un cuento sobre la confianza.",
+    "publicar_en": "2026-12-27T13:00:00Z",
+    "segundos": 34.6
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "a-que-jugamos",
+    "title_es": "¡Kiki y Enty no se ponen de acuerdo! ⚽",
+    "theme": "ponerse de acuerdo",
+    "setting": "la colina",
+    "moral_es": "cuando dos ideas se juntan, sale un juego mejor",
+    "youtube_id": "HJKaOnymEW8",
+    "description_es": "¿En casa todos quieren jugar a algo distinto? Kiki quiere pelota y Enty quiere cometa, hasta que juntan sus ideas. Un cuento sobre ponerse de acuerdo.",
+    "publicar_en": "2026-12-27T15:00:00Z",
+    "segundos": 32.4
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-camino-de-piedritas",
+    "title_es": "¡Nubi deshizo el camino de Enty! ❄️",
+    "theme": "perdonar",
+    "setting": "la nieve al atardecer",
+    "moral_es": "perdonar a un amigo abre la puerta a algo más bonito",
+    "youtube_id": "z_u6FDcv37c",
+    "description_es": "¿Cómo enseñar a perdonar? Nubi arruina sin querer el camino de piedritas de Enty, y al arreglarlo juntos aparece una sorpresa. Un cuento sobre el perdón entre amigos.",
+    "publicar_en": "2026-12-27T17:00:00Z",
+    "segundos": 36.2
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "la-flor-de-la-luna",
+    "title_es": "La flor que despierta de noche, Enty 🌙",
+    "theme": "observar en silencio",
+    "setting": "el huerto de noche",
+    "moral_es": "hay cosas hermosas que solo se ven con calma",
+    "youtube_id": "5SkiFrJatH8",
+    "description_es": "¿Buscan un cuento tranquilo para dormir? Enty y Tito esperan en silencio a que una flor se abra con la luna. Un cuento sobre observar con calma.",
+    "publicar_en": "2026-12-27T21:00:00Z",
+    "segundos": 37.4
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "kiki-hace-trampa",
+    "title_es": "¡Kiki hizo trampa en las escondidas! 🙈",
+    "theme": "jugar limpio",
+    "setting": "el huerto",
+    "moral_es": "jugar limpio hace que ganar sea divertido de verdad",
+    "youtube_id": "OgybcgwGxIo",
+    "description_es": "¿A su hijo le cuesta seguir las reglas del juego? Kiki abre un ojito en las escondidas y descubre que así no tiene chiste. Un cuento sobre jugar limpio.",
+    "publicar_en": "2026-12-27T23:00:00Z",
+    "segundos": 33.8
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "el-achis-de-enty",
+    "title_es": "¡Achís! Enty está resfriado 🤧",
+    "theme": "dejarse cuidar",
+    "setting": "los girasoles al atardecer",
+    "moral_es": "cuando te sientes mal, dejarte cuidar te ayuda a sanar",
+    "youtube_id": "G4FZAD7N7wc",
+    "description_es": "¿Su pequeño está enfermito? Enty quiere seguir jugando aunque estornuda sin parar, y sus amigos lo consienten hasta que mejora. Un cuento sobre descansar y dejarse cuidar.",
+    "publicar_en": "2026-12-28T01:00:00Z",
+    "segundos": 36.0
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "flota-o-se-hunde",
+    "title_es": "¿Flota o se hunde, Tito? 🍎",
+    "theme": "curiosidad y decir no sé",
+    "setting": "el estanque",
+    "moral_es": "decir «no sé» es el comienzo de descubrir",
+    "youtube_id": "8JKu1VP3iDk",
+    "description_es": "¿Su hijo pregunta «¿por qué?» todo el día? Enty y Tito prueban qué flota y qué se hunde en el estanque. Un cuento sobre la curiosidad y decir «no sé» sin pena.",
+    "publicar_en": "2026-12-28T03:00:00Z",
+    "segundos": 40.2
   }
 ]
