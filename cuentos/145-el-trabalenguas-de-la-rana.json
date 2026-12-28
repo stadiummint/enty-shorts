@@ -1,0 +1,207 @@
+{
+  "slug": "el-trabalenguas-de-la-rana",
+  "theme": "trabalenguas",
+  "setting": "el estanque",
+  "moral_es": "despacito, lo difícil también sale",
+  "title_es": "¡A Kiki se le hizo nudo la lengua! 🐸",
+  "title_en": "Kiki Got Tongue-Tied! 🐸",
+  "description_es": "¿Puede tu peque decir este trabalenguas sin reírse? Kiki lo intenta rapidísimo y se le enreda todo. Un cuento para jugar con las palabras e ir despacito.",
+  "description_en": "Can your little one say this tongue twister without laughing? Kiki tries it super fast and gets all tangled up. A story to play with words and take it slow.",
+  "scenes": [
+    {
+      "narration_es": "¿Puedes decirlo sin reírte? ¡La rana Rita ríe, rema y ronronea!",
+      "narration_en": "Can you say it without laughing? Fancy frog Fred flips, flops and floats!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "agua"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Facilísimo! —dijo Kiki—. ¡La rara Nita rima, rima y… rorronea!",
+      "narration_en": "\"Super easy!\" said Kiki. \"Francy fog Fed flops, flops and... flubs!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "¡Jajajá! A Kiki se le hizo un nudo en la lengua.",
+      "narration_en": "Hahaha! Kiki's tongue got tied in a knot.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.68,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Despacito —dijo Tito—. La rana… Rita… ríe… rema… y ronronea.",
+      "narration_en": "\"Slowly,\" said Tito. \"Fancy... frog... Fred... flips... flops... and floats.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "agua"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki lo dijo palabra por palabra… ¡y le salió completito!",
+      "narration_en": "Kiki said it word by word... and got it all right!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.32,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Croac! —aplaudió la rana. ¿Y tú? ¡Dilo tres veces, rapidísimo!",
+      "narration_en": "\"Ribbit!\" clapped the frog. And you? Say it three times, super fast!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.46,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.76,
+          "tamano": "normal",
+          "lugar": "agua"
+        }
+      ],
+      "sonido": "boing"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ name: Sports · Copiar a Facebook e Instagram
 
 # Un minuto después de que cada video de Enty Sports se hace público en YouTube, lo sube a la página de Facebook
 # de Enty Sports (Shorts como Reel, el largo como video normal), los Shorts también a su Instagram, y lo mete en su
-# lista de YouTube. De noche sube a Facebook un video atrasado cada 2 horas. Lo lanza el Reloj de Enty
+# lista de YouTube. A Facebook va un video cada 2 horas; de noche, los atrasados. Lo lanza el Reloj de Enty
 # (horas en salud/programa.py); no tiene horario propio.
 # Si la llave de Meta no puede publicar, termina en segundos sin intentar nada (el chequeo de salud avisa una vez).
 on:

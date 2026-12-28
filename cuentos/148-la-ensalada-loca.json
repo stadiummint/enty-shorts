@@ -1,0 +1,261 @@
+{
+  "slug": "la-ensalada-loca",
+  "theme": "cocinar juntos",
+  "setting": "el huerto al atardecer",
+  "moral_es": "todos tienen algo que aportar",
+  "title_es": "¡Nubi echó una piedra a la ensalada! 🥗",
+  "title_en": "Nubi Put a Rock in the Salad! 🥗",
+  "description_es": "¿A tu peque le gusta ayudar en la cocina? Los amigos preparan una ensalada de frutas y Nubi cree que no sirve para nada. Un cuento sobre cocinar juntos y aportar cada quien lo suyo.",
+  "description_en": "Does your little one like to help in the kitchen? The friends make a fruit salad, and Nubi thinks she is no help. A story about cooking together and everyone bringing something.",
+  "scenes": [
+    {
+      "narration_es": "¡Tan, tan, tan! ¿Quién quiere hacer una ensalada de frutas loca?",
+      "narration_en": "Ding, ding, ding! Who wants to make a crazy fruit salad?",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty puso una manzana. Kiki, una fresa. ¿Y Nubi? ¡Una piedra!",
+      "narration_en": "Enty brought an apple. Kiki, a strawberry. And Nubi? A rock!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.48,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.34,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.56,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Las piedras no se comen! —rio Kiki. Nubi se puso tristona.",
+      "narration_en": "\"We don't eat rocks!\" laughed Kiki. Nubi felt sad.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Espera, Nubi —dijo Tito—. Nos falta alguien que lave la fruta.",
+      "narration_en": "\"Wait, Nubi,\" said Tito. \"We still need someone to wash the fruit.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.42,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Plic, plic, plic! Nubi llovió suavecito y todo quedó limpiecito.",
+      "narration_en": "Plip, plip, plip! Nubi rained softly and everything was squeaky clean.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.36,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.66,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Mmm, qué rico! ¿Y la piedra? ¡De mesa quedó perfecta!",
+      "narration_en": "\"Mmm, yummy! And the rock? It made a perfect table!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "enty"
+    }
+  ]
+}

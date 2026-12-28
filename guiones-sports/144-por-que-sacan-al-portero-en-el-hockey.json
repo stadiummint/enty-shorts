@@ -1,0 +1,99 @@
+{
+  "slug": "por-que-sacan-al-portero-en-el-hockey",
+  "deporte": "hockey",
+  "tema": "reglas",
+  "title_es": "¿Por qué en el hockey sacan al portero? 🏒",
+  "title_en": "Why do hockey teams pull the goalie? 🏒",
+  "miniatura": "¡Portería vacía!",
+  "description_es": "Cuando un equipo de hockey va perdiendo y queda poco tiempo, cambia al portero por un jugador más de ataque. En los playoffs de 1931, Boston lo hizo contra Montreal cuando perdía 1-0 y faltaba un minuto; no le alcanzó.",
+  "description_en": "When a hockey team is losing late, it swaps the goalie for an extra attacker. In the 1931 playoffs, Boston did it against Montreal, down 1-0 with a minute left; it was not enough.",
+  "hashtags": [
+    "Hockey",
+    "NHL",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Tiny_Thompson",
+    "https://www.yardbarker.com/nhl/articles/92_years_ago_a_hockey_legend_popularized_a_still_common_nhl_tactic/s1_13132_38625524"
+  ],
+  "verificado": "2026-12-28: primer portero cambiado por un sexto atacante al final de un partido, playoffs de 1931, Boston contra Montreal (las dos); 26 de marzo, 1-0 y un minuto por jugar, sin éxito (Yardbarker).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué en el hockey sacan al portero a propósito? Para atacar con uno más.",
+      "narration_en": "Why do hockey teams pull their goalie on purpose? To attack with one more player.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Lo hacen cuando van perdiendo y ya casi no queda tiempo.",
+      "narration_en": "They do it when they're losing and time is almost gone.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La NHL lo vio por primera vez en los playoffs de mil novecientos treinta y uno.",
+      "narration_en": "The NHL first saw it in the nineteen thirty-one playoffs.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1931",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1931",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ese equipo perdía uno a cero, faltaba un minuto y no le funcionó.",
+      "narration_en": "That team was losing one to nothing with a minute left, and it didn't work.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1",
+        "unidad": "min"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "MINUTO",
+          "etiqueta_en": "MINUTE"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy es una jugada común, aunque la portería quede vacía. ¿Tú te arriesgarías? Comenta.",
+      "narration_en": "Today it's a common play, even with an empty net. Would you risk it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "senalar",
+        "objeto": "disco"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

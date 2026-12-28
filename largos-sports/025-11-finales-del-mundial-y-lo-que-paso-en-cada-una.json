@@ -1,0 +1,981 @@
+{
+  "slug": "11-finales-del-mundial-y-lo-que-paso-en-cada-una",
+  "title_es": "11 finales del Mundial y la historia que casi nadie cuenta ⚽",
+  "title_en": "11 World Cup finals and the stories almost nobody tells ⚽",
+  "miniatura": "11 finales del Mundial",
+  "description_es": "Una final que empezó tarde porque faltaban los banderines, un gol que nadie pudo repetir y un campeón que jugó con el hombro fuera de lugar. Once finales del Mundial, de 1934 a 2022, y lo que pasó en cada una.",
+  "description_en": "A final that started late because the corner flags were missing, a goal nobody could repeat and a champion who played with a dislocated shoulder. Eleven World Cup finals, from 1934 to 2022, and what happened in each.",
+  "tags": [
+    "finales del mundial",
+    "historia de los mundiales",
+    "México 86",
+    "Qatar 2022",
+    "Maradona",
+    "Pelé",
+    "Messi",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-28: cada final con 2 fuentes abiertas. 1934: el gol de Orsi se cuenta como lo cuentan las crónicas, porque la película no deja verlo bien. 1962: RTE dice que Pelé solo jugó un partido y Wikipedia que se lastimó en el segundo; se dice «al principio del torneo». 1970: FIFA y Wikipedia no coinciden en cuántos tocaron el balón y se dice «casi todo el equipo». 1986: la hora exacta del golpe de Brown varía y solo se dice «en el segundo tiempo».",
+  "intro": [
+    {
+      "narration_es": "¿Sabías que una final del Mundial empezó tarde porque faltaban los banderines de las esquinas?",
+      "narration_en": "Did you know a World Cup final started late because the corner flags were missing?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy recorremos once finales, de mil novecientos treinta y cuatro a dos mil veintidós, y en cada una hay una historia que casi nadie cuenta.",
+      "narration_en": "Today we go through eleven finals, from nineteen thirty-four to twenty twenty-two, and each one has a story almost nobody tells.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un gol imposible de repetir, un hombro fuera de lugar, un beso a un poste y noventa y siete segundos de locura.",
+      "narration_en": "There's a goal nobody could repeat, a dislocated shoulder, a kiss for a goalpost and ninety-seven seconds of madness.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El gol que no se pudo repetir",
+      "capitulo_en": "The goal that couldn't be repeated",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_final",
+        "https://bleacherreport.com/articles/1924518-italy-world-cup-rewind-the-first-title-1934-final-vs-czechoslovakia"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas meter el gol de tu vida y no poder repetirlo ni en un entrenamiento? Le pasó a Raimundo Orsi.",
+          "narration_en": "Imagine scoring the goal of your life and not being able to repeat it even in training. It happened to Raimundo Orsi.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era la final de mil novecientos treinta y cuatro, en Roma, con cuarenta grados de calor.",
+          "narration_en": "It was the nineteen thirty-four final, in Rome, in forty-degree heat.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "40",
+            "unidad": "°"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Checoslovaquia iba ganando uno a cero y faltaban menos de diez minutos para terminar.",
+          "narration_en": "Czechoslovakia were one up with less than ten minutes to go.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "TCH",
+            "visitante": "ITA",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "1934"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Orsi, nacido en Argentina, amagó con la izquierda y picó el balón con la derecha. Empate.",
+          "narration_en": "Orsi, born in Argentina, faked with his left foot and chipped the ball with his right. All square.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Fue la primera final que llegó a tiempo extra. Ahí, a los cinco minutos, Angelo Schiavio marcó el dos a uno.",
+          "narration_en": "It was the first final to go to extra time. Five minutes in, Angelo Schiavio made it two to one.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ITA",
+            "visitante": "TCH",
+            "goles_local": 2,
+            "goles_visitante": 1,
+            "extra": "1934"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo vieron cincuenta y cinco mil personas, y fue la primera copa de Italia.",
+          "narration_en": "Fifty-five thousand people saw it, and it was Italy's first cup.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "55000"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Después le pidieron a Orsi que repitiera su gol en un entrenamiento. Lo intentó, y ni siquiera estuvo cerca.",
+          "narration_en": "Later they asked Orsi to repeat his goal in training. He tried, and he didn't even come close.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El entrenador de las dos copas",
+      "capitulo_en": "The coach with two titles",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_final",
+        "https://inside.fifa.com/en/news/double-joy-for-pozzo-s-italy"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién ganó dos Mundiales seguidos desde la banca? El italiano Vittorio Pozzo.",
+          "narration_en": "Who won two World Cups in a row from the bench? Italy's Vittorio Pozzo.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El primero fue en casa, y el segundo en Francia, en mil novecientos treinta y ocho.",
+          "narration_en": "The first was at home, and the second in France, in nineteen thirty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1938",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La final contra Hungría se jugó en Colombes, junto a París, y arrancó a toda velocidad.",
+          "narration_en": "The final against Hungary was played in Colombes, next to Paris, and it began at full speed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Italia anotó a los seis minutos, y Hungría empató dos minutos después.",
+          "narration_en": "Italy scored after six minutes, and Hungary equalized two minutes later.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ITA",
+            "visitante": "HUN",
+            "goles_local": 1,
+            "goles_visitante": 1,
+            "extra": "1938"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero Gino Colaussi y Silvio Piola estaban imparables: cada uno metió dos goles.",
+          "narration_en": "But Gino Colaussi and Silvio Piola were unstoppable: they scored two goals each.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Terminó cuatro a dos. Italia se convirtió en la primera selección que ganaba el Mundial lejos de casa.",
+          "narration_en": "It ended four to two. Italy became the first team to win the World Cup away from home.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ITA",
+            "visitante": "HUN",
+            "goles_local": 4,
+            "goles_visitante": 2,
+            "extra": "1938"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El suplente de Pelé",
+      "capitulo_en": "Pelé's stand-in",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1962_FIFA_World_Cup_final",
+        "https://www.rte.ie/sport/soccer-worldcup/2014/0605/621754-world-cup-history-1962/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué haces si se lastima el mejor jugador del mundo y tú eres su reemplazo?",
+          "narration_en": "What do you do if the best player in the world gets hurt and you are his replacement?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Chile, en mil novecientos sesenta y dos, Pelé se lesionó al principio del torneo y ya no volvió a jugar.",
+          "narration_en": "In Chile, in nineteen sixty-two, Pelé got injured early in the tournament and didn't play again.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1962",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Su lugar lo tomó Amarildo, y con Garrincha inspirado, Brasil llegó hasta la final.",
+          "narration_en": "Amarildo took his place, and with Garrincha inspired, Brazil made it to the final.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ahí Josef Masopust adelantó a Checoslovaquia a los quince minutos. Había nervios.",
+          "narration_en": "There, Josef Masopust put Czechoslovakia ahead after fifteen minutes. Nerves all around.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "TCH",
+            "visitante": "BRA",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "1962"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Era la segunda vez que esos dos equipos se veían en el torneo. En la primera se había lastimado Pelé.",
+          "narration_en": "It was the second time those two teams met in the tournament. In the first one, Pelé had been hurt.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El empate llegó apenas dos minutos después. ¿Quién lo metió? Amarildo, el suplente.",
+          "narration_en": "The equalizer came just two minutes later. Who scored it? Amarildo, the stand-in.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "TCH",
+            "visitante": "BRA",
+            "goles_local": 1,
+            "goles_visitante": 1,
+            "extra": "1962"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "En el segundo tiempo anotaron Zito y Vavá. Tres a uno, y Brasil fue campeón por segunda vez seguida, sin Pelé.",
+          "narration_en": "In the second half Zito and Vavá scored. Three to one, and Brazil were champions twice in a row, without Pelé.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "TCH",
+            "goles_local": 3,
+            "goles_visitante": 1,
+            "extra": "1962"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Tres goles en una final",
+      "capitulo_en": "Three goals in a final",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup_final",
+        "https://inside.fifa.com/en/news/hurst-hammers-his-way-into-history-2878688"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién fue el primero en meter tres goles en una final del Mundial? El inglés Geoff Hurst.",
+          "narration_en": "Who was the first to score three goals in a World Cup final? England's Geoff Hurst.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en Wembley, en mil novecientos sesenta y seis, contra Alemania Federal.",
+          "narration_en": "It was at Wembley, in nineteen sixty-six, against West Germany.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primero lo hizo de cabeza. El partido se fue dos a dos a tiempo extra, porque los alemanes empataron casi al final.",
+          "narration_en": "The first was a header. The match went to extra time at two all, because the Germans equalized near the end.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ENG",
+            "visitante": "GER",
+            "goles_local": 2,
+            "goles_visitante": 2,
+            "extra": "1966"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El segundo pegó en el travesaño, botó y salió. El árbitro lo dio por bueno, y todavía hoy se discute.",
+          "narration_en": "The second hit the crossbar, bounced and came out. The referee gave it, and people still argue about it today.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El tercero cayó en el minuto ciento veinte, con un disparo durísimo.",
+          "narration_en": "The third came in the hundred and twentieth minute, with a thunderous shot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "120",
+            "unidad": "min"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Su secreto? Años después, Hurst confesó que ese balón le salió mal: «Le pegué mal, y entró volando».",
+          "narration_en": "His secret? Years later, Hurst confessed he got that one wrong: «I mishit it and it flew in».",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El gol de casi todo el equipo",
+      "capitulo_en": "The goal almost everyone touched",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1970_FIFA_World_Cup_final",
+        "https://inside.fifa.com/en/news/captain-s-clincher-earns-brazil-immortality-2804373",
+        "https://www.guinnessworldrecords.com/world-records/457249-first-person-to-win-the-fifa-world-cup-as-player-and-coach"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuántos jugadores hacen falta para meter un gol? En la final de México setenta participó casi todo Brasil.",
+          "narration_en": "How many players does it take to score a goal? In the Mexico seventy final, almost all of Brazil joined in.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El estadio Azteca tenía más de cien mil personas, y Brasil ya le ganaba tres a uno a Italia.",
+          "narration_en": "The Azteca stadium held over a hundred thousand people, and Brazil were already beating Italy three to one.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "ITA",
+            "goles_local": 3,
+            "goles_visitante": 1,
+            "extra": "1970"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Clodoaldo se quitó a cuatro italianos en su propia mitad, y el balón fue pasando de pie en pie.",
+          "narration_en": "Clodoaldo beat four Italians in his own half, and the ball went from foot to foot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le llegó a Pelé, que esperó un segundo y lo dejó rodar hacia la derecha.",
+          "narration_en": "It reached Pelé, who waited a second and rolled it to the right.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por ahí venía corriendo el capitán, Carlos Alberto, un defensa. Le pegó de primera: cuatro a uno.",
+          "narration_en": "Charging up that side came the captain, Carlos Alberto, a defender. He crashed it home: four to one.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "ITA",
+            "goles_local": 4,
+            "goles_visitante": 1,
+            "extra": "1970"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En la banca festejaba Mário Zagallo. Fue el primero en ganar el Mundial como jugador y también como entrenador.",
+          "narration_en": "On the bench, Mário Zagallo was celebrating. He was the first to win the World Cup both as a player and as a coach.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La final sin banderines",
+      "capitulo_en": "The final with no corner flags",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1974_FIFA_World_Cup_final",
+        "https://en.wikipedia.org/wiki/Jack_Taylor_(referee)",
+        "https://inside.fifa.com/en/news/neeskens-just-about-holds-his-nerve-2840562"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué puede retrasar una final del Mundial? En Múnich, en mil novecientos setenta y cuatro, unos banderines.",
+          "narration_en": "What can delay a World Cup final? In Munich, in nineteen seventy-four, a few corner flags.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Los habían quitado para la ceremonia de clausura, y nadie se acordó de ponerlos otra vez.",
+          "narration_en": "They had been taken away for the closing ceremony, and nobody remembered to put them back.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se dio cuenta el árbitro, Jack Taylor, un inglés que tenía una carnicería.",
+          "narration_en": "The referee noticed: Jack Taylor, an Englishman who ran a butcher's shop.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Por fin arrancó el partido. Países Bajos tocó y tocó, y en el primer minuto derribaron a Johan Cruyff.",
+          "narration_en": "At last the match began. The Netherlands passed and passed, and within a minute Johan Cruyff was brought down.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1",
+            "unidad": "min"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Fue el primer penal en la historia de las finales. Neeskens lo metió, y los alemanes aún no habían tocado el balón.",
+          "narration_en": "It was the first penalty ever in a final. Neeskens scored it, and the Germans hadn't touched the ball yet.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "NED",
+            "visitante": "GER",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "1974"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero Alemania Federal empató, también de penal, y Gerd Müller le dio la vuelta: dos a uno.",
+          "narration_en": "But West Germany equalized, also from a penalty, and Gerd Müller turned it around: two to one.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "GER",
+            "visitante": "NED",
+            "goles_local": 2,
+            "goles_visitante": 1,
+            "extra": "1974"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El campeón del hombro lastimado",
+      "capitulo_en": "The champion with the bad shoulder",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://inside.fifa.com/es/news/la-argentina-de-1986-en-cifras-2803658",
+        "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup_final",
+        "https://en.wikipedia.org/wiki/José_Luis_Brown"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Jugarías una final del Mundial con el hombro fuera de su lugar? José Luis Brown no quiso salir.",
+          "narration_en": "Would you play a World Cup final with your shoulder out of place? José Luis Brown refused to come off.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El defensa argentino casi no había jugado en los dos años antes de México ochenta y seis, por una lesión de rodilla.",
+          "narration_en": "The Argentine defender had barely played in the two years before Mexico eighty-six, because of a knee injury.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1986",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En la final, contra Alemania Federal, abrió el marcador de cabeza. Fue su único gol con la selección.",
+          "narration_en": "In the final, against West Germany, he opened the scoring with a header. It was his only goal for the national team.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "GER",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "1986"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En el segundo tiempo se lastimó el hombro. Mordió su camiseta, le hizo un agujero y metió el dedo para sostener el brazo.",
+          "narration_en": "In the second half he hurt his shoulder. He bit a hole in his shirt and stuck his finger through it to hold his arm.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Jorge Valdano ya había puesto el dos a cero, y parecía que la copa tenía dueño.",
+          "narration_en": "Jorge Valdano had already made it two to nothing, and the cup seemed to have an owner.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "GER",
+            "goles_local": 2,
+            "goles_visitante": 0,
+            "extra": "1986"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero Alemania empató dos a dos en solo siete minutos, y Brown seguía en la cancha.",
+          "narration_en": "But Germany came back to two all in just seven minutes, and Brown was still out there.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "GER",
+            "goles_local": 2,
+            "goles_visitante": 2,
+            "extra": "1986"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Faltaban seis cuando Maradona encontró a Jorge Burruchaga, que corrió solo y puso el tres a dos.",
+          "narration_en": "There were six left when Maradona found Jorge Burruchaga, who ran clear and made it three to two.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "GER",
+            "goles_local": 3,
+            "goles_visitante": 2,
+            "extra": "1986"
+          },
+          "sonido": "campana"
+        },
+        {
+          "narration_es": "Lo vieron ciento catorce mil seiscientas personas en el Azteca, el público más grande de una final.",
+          "narration_en": "A hundred and fourteen thousand six hundred people saw it at the Azteca, the biggest crowd for a final.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "114600"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El beso al poste",
+      "capitulo_en": "A kiss for the goalpost",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_final",
+        "https://www.guinnessworldrecords.com/world-records/484514-first-penalty-shoot-out-in-a-fifa-world-cup-final",
+        "https://www.fourfourtwo.com/us/person/player/our-world-cup-final-loss-didnt-sink-in-for-decades-that-was-the-opportunity-of-a-lifetime-italy-goalkeeper-gianluca-pagliuca-on-losing-the-1994-world-cup-final",
+        "https://en.wikipedia.org/wiki/Franco_Baresi"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un portero le daría un beso a un poste? Gianluca Pagliuca tenía una buena razón.",
+          "narration_en": "Why would a goalkeeper give a goalpost a kiss? Gianluca Pagliuca had a good reason.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era la final de mil novecientos noventa y cuatro, Brasil contra Italia, a mediodía, cerca de Los Ángeles.",
+          "narration_en": "It was the nineteen ninety-four final, Brazil against Italy, at midday, near Los Angeles.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1994",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un disparo de Mauro Silva se le escapó de las manos, pegó en el poste y volvió a él.",
+          "narration_en": "A shot from Mauro Silva slipped through his hands, hit the post and came back to him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pagliuca besó su guante y le dio una palmada al poste. Él dice que todos recuerdan ese beso, y nadie el error.",
+          "narration_en": "Pagliuca kissed his glove and patted the post. He says everybody remembers that kiss, and nobody the fumble.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Otro héroe era Franco Baresi: se había lesionado la rodilla y volvió veinticinco días después, justo para esa final.",
+          "narration_en": "Another hero was Franco Baresi: he had injured his knee and came back twenty-five days later, just in time for that final.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "25"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pasaron ciento veinte minutos sin un solo gol, algo que nunca había ocurrido en una final.",
+          "narration_en": "A hundred and twenty minutes went by without a goal, something that had never happened in a final.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "ITA",
+            "goles_local": 0,
+            "goles_visitante": 0,
+            "extra": "1994"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Por primera vez, el campeón se decidió en penales. Brasil ganó tres a dos y levantó su cuarta copa.",
+          "narration_en": "For the first time, the champion was decided on penalties. Brazil won three to two and lifted their fourth cup.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "ITA",
+            "goles_local": 3,
+            "goles_visitante": 2,
+            "extra": "1994"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Dos cabezazos de Zidane",
+      "capitulo_en": "Zidane's two headers",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final",
+        "https://inside.fifa.com/en/news/the-day-frances-world-cup-dream-came-true-2985189"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Con qué parte del cuerpo ganó Zidane su Mundial? El mago de los pies lo ganó con la cabeza.",
+          "narration_en": "Which part of his body did Zidane win his World Cup with? The wizard with the ball at his feet won it with his head.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en mil novecientos noventa y ocho, en el Stade de France, un estadio construido para ese torneo.",
+          "narration_en": "It was in nineteen ninety-eight, at the Stade de France, a stadium built for that tournament.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1998",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Antes de la media hora, Emmanuel Petit cobró un tiro de esquina, y Zidane saltó más que todos.",
+          "narration_en": "Before the half hour, Emmanuel Petit took a corner, and Zidane out-jumped everyone.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "FRA",
+            "visitante": "BRA",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "1998"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Justo antes del descanso, otro tiro de esquina, ahora de Djorkaeff, y otra vez Zidane de cabeza.",
+          "narration_en": "Just before the break, another corner, this time from Djorkaeff, and again Zidane with his head.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "FRA",
+            "visitante": "BRA",
+            "goles_local": 2,
+            "goles_visitante": 0,
+            "extra": "1998"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Francia jugaba en casa, ante ochenta mil personas, y se quedó con diez por la expulsión de Desailly.",
+          "narration_en": "France were at home, in front of eighty thousand people, and went down to ten men when Desailly was sent off.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "80000"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En la última jugada del partido, Petit metió el tercero. Tres a cero, contra el campeón vigente.",
+          "narration_en": "With the last kick of the match, Petit scored the third. Three to nothing, against the reigning champions.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "FRA",
+            "visitante": "BRA",
+            "goles_local": 3,
+            "goles_visitante": 0,
+            "extra": "1998"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Ese gol fue el número mil en la historia de la selección de Francia, y cerró su primer título mundial.",
+          "narration_en": "That goal was number one thousand in the history of the French team, and it sealed their first world title.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1000"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El consejo que valió un Mundial",
+      "capitulo_en": "The advice that won a World Cup",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final",
+        "https://www.thenationalnews.com/sport/football/loew-inspired-gotze-to-show-the-world-you-are-better-than-messi-1.649929",
+        "https://www.uefa.com/european-qualifiers/news/0252-0d041909b876-94c8ce6b802f-1000--gotze-goal-wins-germany-the-world-cup"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué le dirías a un suplente antes de meterlo a una final del Mundial?",
+          "narration_en": "What would you say to a substitute before sending him into a World Cup final?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era dos mil catorce, en el Maracaná. Alemania y Argentina seguían cero a cero y faltaban dos minutos.",
+          "narration_en": "It was twenty fourteen, at the Maracanã. Germany and Argentina were still goalless with two minutes left.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "GER",
+            "visitante": "ARG",
+            "goles_local": 0,
+            "goles_visitante": 0,
+            "extra": "2014"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El entrenador, Joachim Löw, llamó a Mario Götze, de veintidós años, y le dijo unas palabras.",
+          "narration_en": "The coach, Joachim Löw, called over Mario Götze, twenty-two years old, and had a word with him.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "22"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "«Demuéstrale al mundo que eres mejor que Messi». Entró por Miroslav Klose, y el partido se fue a tiempo extra.",
+          "narration_en": "«Show the world you are better than Messi». He came on for Miroslav Klose, and the match went to extra time.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En el minuto ciento trece, Schürrle centró desde la izquierda. Götze la bajó con el pecho y la mandó a la red.",
+          "narration_en": "In the hundred and thirteenth minute, Schürrle crossed from the left. Götze took it on his chest and volleyed it in.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "113",
+            "unidad": "min"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Uno a cero. Alemania fue la primera selección europea que ganó un Mundial en América.",
+          "narration_en": "One to nothing. Germany became the first European team to win a World Cup in the Americas.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "GER",
+            "visitante": "ARG",
+            "goles_local": 1,
+            "goles_visitante": 0,
+            "extra": "2014"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los noventa y siete segundos",
+      "capitulo_en": "The ninety-seven seconds",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+        "https://global.espn.com/football/story/_/id/37634916/classic-world-cup-final-crowns-messis-glorious-career",
+        "https://irishtimes.com/sport/soccer/2022/12/18/lionel-messi-gets-his-crowning-moment-as-argentina-win-epic-world-cup-final"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuánto tarda en cambiar una final del Mundial? En Qatar bastaron noventa y siete segundos.",
+          "narration_en": "How long does it take to change a World Cup final? In Qatar, ninety-seven seconds were enough.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Argentina ganaba dos a cero, con goles de Messi y Di María, y faltaban diez minutos.",
+          "narration_en": "Argentina were two up, with goals from Messi and Di María, and ten minutes to go.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "FRA",
+            "goles_local": 2,
+            "goles_visitante": 0,
+            "extra": "2022"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Kylian Mbappé metió un penal y, noventa y siete segundos después, empató con una volea.",
+          "narration_en": "Kylian Mbappé scored a penalty and, ninety-seven seconds later, equalized with a volley.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "97",
+            "unidad": "s"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En el tiempo extra, Messi puso el tres a dos. Parecía el final, pero a Mbappé le quedaba otro penal.",
+          "narration_en": "In extra time, Messi made it three to two. It looked like the end, but Mbappé had another penalty in him.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "FRA",
+            "goles_local": 3,
+            "goles_visitante": 3,
+            "extra": "2022"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Metió tres goles en la final. Hasta esa noche, el único que lo había hecho era Geoff Hurst.",
+          "narration_en": "He scored three goals in the final. Until that night, only Geoff Hurst had ever done it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En los penales, el Dibu Martínez detuvo uno, y Gonzalo Montiel metió el último: cuatro a dos.",
+          "narration_en": "In the shootout, Emiliano Martínez saved one, and Gonzalo Montiel scored the last: four to two.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "ARG",
+            "visitante": "FRA",
+            "goles_local": 4,
+            "goles_visitante": 2,
+            "extra": "2022"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Messi, que en ese torneo anotó en todas las rondas, por fin tuvo su copa.",
+          "narration_en": "Messi, who scored in every round of that tournament, finally had his cup.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un hombro lastimado, unos banderines olvidados, un consejo a tiempo. Las finales se ganan con goles, pero se recuerdan por sus historias.",
+      "narration_en": "A bad shoulder, some forgotten flags, a quiet word of advice. Finals are won with goals, but remembered for their stories.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál es la mejor final que has visto? Cuéntanos en los comentarios con quién la viste.",
+      "narration_en": "What's the best final you've ever seen? Tell us in the comments who you watched it with.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "And subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

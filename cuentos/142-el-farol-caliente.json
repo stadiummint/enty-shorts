@@ -1,0 +1,210 @@
+{
+  "slug": "el-farol-caliente",
+  "theme": "no tocar lo caliente",
+  "setting": "la cueva al atardecer",
+  "moral_es": "lo caliente se mira pero no se toca",
+  "title_es": "¡Alto, Kiki! ¡Eso no se toca! 🏮",
+  "title_en": "Stop, Kiki! Don't Touch That! 🏮",
+  "description_es": "¿Cómo le explicas a tu peque que algo quema? Kiki quiere tocar un farol encendido y Tito le enseña a mirar de lejos y preguntar. Un cuento tierno sobre seguridad en casa.",
+  "description_en": "How do you explain to your little one that something is hot? Kiki wants to touch a lit lantern, and Tito teaches her to look from afar and ask. A gentle story about staying safe.",
+  "scenes": [
+    {
+      "narration_es": "¡Alto, Kiki! ¡No toques ese farol! ¿Sabes por qué?",
+      "narration_en": "Stop, Kiki! Don't touch that lantern! Do you know why?",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.52,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Pero brilla muy bonito! —dijo Kiki, y acercó su piquito.",
+      "narration_en": "\"But it glows so nicely!\" said Kiki, and she leaned in with her little beak.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.42,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.74,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Está caliente —dijo Tito—. Lo caliente se mira, pero no se toca.",
+      "narration_en": "\"It's hot,\" said Tito. \"We look at hot things, but we don't touch them.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.62,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.88,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki voló un poquito para atrás. —¿Y cómo sé si algo quema?",
+      "narration_en": "Kiki flew back a little. \"And how do I know if something burns?\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Si no sabes, no lo toques y pregúntale a un grande.",
+      "narration_en": "\"If you don't know, don't touch it, and ask a grown-up.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "En la noche, Lumi brilló. —¿Y tú quemas? —¡No! ¡Yo doy cosquillas!",
+      "narration_en": "That night, Lumi glowed. \"And do you burn?\" \"No! I tickle!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    }
+  ]
+}

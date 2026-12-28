@@ -1,0 +1,106 @@
+{
+  "slug": "por-que-el-balon-de-voleibol-es-de-colores",
+  "deporte": "voleibol",
+  "tema": "ciencia",
+  "title_es": "¿Por qué el balón de voleibol es de colores? 🏐",
+  "title_en": "Why is the volleyball so colorful? 🏐",
+  "miniatura": "¿Por qué es de colores?",
+  "description_es": "La federación internacional estrenó los balones de colores en 1998: azul, blanco y amarillo. En 2008 los dejó en azul y amarillo para que se vieran mejor y cambió sus dieciocho paneles por ocho.",
+  "description_en": "The international federation introduced colored balls in 1998: blue, white and yellow. In 2008 it went with blue and yellow for better visibility, and swapped eighteen panels for eight.",
+  "hashtags": [
+    "Voleibol",
+    "Balon",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.kuraray.com/global-en/news/2008/0625/",
+    "https://en.wikipedia.org/wiki/Volleyball_(ball)"
+  ],
+  "verificado": "2026-12-28: balones de color desde 1998, azul y amarillo en 2008 para mayor visibilidad, de 18 a 8 paneles en forma de pétalo (Kuraray, que hace el material); 18 paneles del clásico y 8 en 2008 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el balón de voleibol es de colores? Para que lo veas mejor.",
+      "narration_en": "Why is the volleyball so colorful? So you can see it better.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Los colores llegaron en mil novecientos noventa y ocho: azul, blanco y amarillo.",
+      "narration_en": "The colors arrived in nineteen ninety-eight: blue, white and yellow.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1998",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "1998",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Diez años después quitaron el blanco, para que resaltara todavía más.",
+      "narration_en": "Ten years later they dropped the white, to make it stand out even more.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2008",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "2008",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "También cambió su piel: de dieciocho piezas pasó a ocho, con forma de pétalos.",
+      "narration_en": "Its skin changed too: from eighteen panels to eight, shaped like petals.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "8"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "8",
+          "etiqueta": "PIEZAS",
+          "etiqueta_en": "PANELS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así lo sigues mejor cuando vuela sobre la red. ¿Con qué balón jugabas tú? Comenta.",
+      "narration_en": "That makes it easier to follow over the net. What ball did you play with? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

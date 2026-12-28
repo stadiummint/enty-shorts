@@ -1,0 +1,230 @@
+{
+  "slug": "puedo-jugar",
+  "theme": "preguntar si puedes jugar",
+  "setting": "la playa",
+  "moral_es": "a veces basta con preguntar para entrar al juego",
+  "title_es": "¡Nadie invitó a Nubi a jugar! 🏐",
+  "title_en": "Nobody Asked Nubi to Play! 🏐",
+  "description_es": "¿Tu peque se queda mirando cuando otros juegan? A Nubi también le pasa. Un cuento sobre animarse a preguntar «¿puedo jugar?» y abrirle un lugar a los demás.",
+  "description_en": "Does your little one watch from the side while others play? Nubi does too. A story about daring to ask \"can I play?\" and making room for others.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing, boing! Enty y Kiki juegan con la pelota. ¿Y Nubi? Solo mira.",
+      "narration_en": "Boing, boing! Enty and Kiki are playing ball. And Nubi? She just watches.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.82,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.36,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—Nadie me invitó —susurró Nubi, y se le escapó una gotita.",
+      "narration_en": "\"Nobody invited me,\" whispered Nubi, and a little drop slipped out.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Tito llegó despacito: —A lo mejor no te vieron. ¿Y si preguntas?",
+      "narration_en": "Tito came along slowly. \"Maybe they didn't see you. What if you ask?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Nubi respiró hondo, flotó hasta ellos y dijo: —¿Puedo jugar?",
+      "narration_en": "Nubi took a deep breath, floated over and said, \"Can I play?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.48,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—¡Claro! ¡Nos faltaba alguien allá arriba! —gritó Kiki. ¡Boing!",
+      "narration_en": "\"Of course! We needed someone up there!\" shouted Kiki. Boing!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Entonces Nubi vio a un cangrejito solito y sonrió: —¿Quieres jugar?",
+      "narration_en": "Then Nubi saw a little crab all alone and smiled. \"Do you want to play?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.18,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.48,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "pelota",
+          "x": 0.36,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "nubi"
+    }
+  ]
+}

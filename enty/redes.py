@@ -4,8 +4,8 @@ Corre en GitHub Actions a las horas de salud/programa.py:
   python -m enty.redes            # revisa y publica lo que toca
   python -m enty.redes --slug X   # publica ese video ya, sin esperar su hora
 
-En Facebook va un video por corrida (SM, 27 dic): el nuevo a su hora y, después del último horario del día, un atrasado
-cada 2 horas. En Instagram van los Shorts, hasta 2 por corrida. Cada video se baja del release "videos" del repositorio
+A Facebook va un video cada 2 horas, de corrido (SM, 28 dic): el nuevo a su hora y, en los turnos que quedan libres, un
+atrasado. En Instagram van los Shorts, hasta 2 por corrida. Cada video se baja del release "videos" del repositorio
 y lo que se publicó se anota en el historial para no repetirlo.
 """
 import argparse
@@ -16,7 +16,7 @@ import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -302,7 +302,6 @@ def diagnostico() -> None:
 AL_DIA_HORAS = 36         # Instagram: lo de las últimas 36 h sale primero (lo más nuevo antes)
 ATRASADO_CADA_HORAS = 8   # Instagram: lo más viejo sale de uno en uno
 POR_CORRIDA = 2           # Instagram
-FB_ENTRE_ATRASADOS_MIN = 110   # Facebook: si el chequeo relanza la copia de noche, no sale otro atrasado antes de tiempo
 LIMITE_MIN = 20  # GitHub corta la corrida a los 30 min: pasado esto no se empieza otra subida y sigue en la próxima
 # Errores de Instagram que son de la cuenta (no la encuentra o la restringe), no del video: no se insiste en la corrida.
 IG_CUENTA = ('"error_subcode": 33', '"error_subcode": 2207050', '"error_subcode": 2207051', '"code": 368')
@@ -339,19 +338,19 @@ def _faltan(cola: list[Video], key: str) -> list[Video]:
 
 
 def _toca_en_facebook(canal: str, cola: list[Video]) -> Video | None:
-    """Uno por corrida: el que acaba de salir en YouTube; de noche, el atrasado más viejo. Lo que perdió su hora se
-    va a la fila de la noche. El que falla pasa al final de la fila para no atorarla."""
+    """Uno por turno de 2 horas: el que acaba de salir en YouTube o, si no hay, el atrasado más viejo. El que falla pasa
+    al final de la fila para no atorarla."""
     faltan = _faltan(cola, "facebook_id")
-    nuevos = [v for v in faltan if v.hora > _hace(programa.CADA_HORAS)]
-    if nuevos:
-        return max(nuevos, key=lambda v: v.hora)
     if faltan:
-        print(f"{len(faltan)} atrasado(s) en fila para Facebook: salen de uno en uno a las "
-              f"{', '.join(programa.HORAS_ATRASADOS)} (Ciudad de México).")
-    if not faltan or not programa.es_hora_de_atrasados(limites.ahora()) \
-            or limites.ultima_subida_facebook(canal) > _hace(FB_ENTRE_ATRASADOS_MIN / 60):
+        print(f"{len(faltan)} video(s) en fila para Facebook; sale uno cada {programa.CADA_HORAS} h.")
+    turno = programa.turno_facebook(limites.ahora())
+    if not faltan or not turno:
         return None
-    return min(faltan, key=lambda v: (v.rec.get("facebook_fallas", 0), v.hora))
+    desde = turno.astimezone(timezone.utc).strftime(limites.ISO)
+    if limites.ultima_subida_facebook(canal) >= desde:
+        return None
+    nuevos = [v for v in faltan if v.hora >= desde]
+    return nuevos[0] if nuevos else min(faltan, key=lambda v: (v.rec.get("facebook_fallas", 0), v.hora))
 
 
 def facebook(canal: str, cola: list[Video], slug: str | None = None) -> int:

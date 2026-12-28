@@ -82,11 +82,12 @@ SALUD = [
 # ---------------------------------------------------------------- lo que acompaña a cada publicación
 MINIATURA_ANTES_MIN = (35, 20)   # dos intentos antes de cada video (YouTube deja poner una cada 10 min por canal)
 REDES_DESPUES_MIN = 1            # copia a Facebook e Instagram un minuto después de publicarse en YouTube
-# Después del último horario del día sale a Facebook lo atrasado, un video por canal cada 2 horas (SM, 27 dic): así la
-# página recibe siempre lo mismo, un video cada 2 horas. Estas corridas también repasan Instagram.
+# A Facebook va un video por canal cada 2 horas, de corrido: 7, 9, 11 AM… 1, 3 y 5 AM (SM, 28 dic). De día lo sube la
+# corrida de cada publicación; de noche, estas, que sacan lo atrasado y también repasan Instagram.
 HORAS_ATRASADOS = ["23:05", "01:05", "03:05", "05:05"]
 ATRASADOS_DESDE = "2026-12-17T00:00:00Z"   # lo anterior a esto ya no se copia
-CADA_HORAS = 2                   # separación entre publicaciones: pasado esto, a un video ya se le fue su hora
+CADA_HORAS = 2                   # un turno de Facebook en cada hora impar
+TURNO_MIN = 30                   # lo que puede tardar la corrida de un turno: más tarde, se espera al siguiente
 ANALISIS = "21:10"               # números del día, antes de la revisión diaria de Claude
 
 
@@ -96,10 +97,12 @@ def _mas(hhmm: str, minutos: int) -> str:
     return f"{t // 60:02d}:{t % 60:02d}"
 
 
-def es_hora_de_atrasados(now: datetime) -> bool:
-    """De noche, desde la primera hora de atrasados hasta media hora después de la última (el Reloj puede ir tarde)."""
-    hhmm = now.astimezone(TZ).strftime("%H:%M")
-    return hhmm >= HORAS_ATRASADOS[0] or hhmm <= _mas(HORAS_ATRASADOS[-1], 30)
+def turno_facebook(now: datetime) -> datetime | None:
+    """La hora en que empezó el turno de Facebook que corre ahora, o None entre dos turnos: así una corrida de más
+    (la del chequeo, una a mano) no acerca dos videos."""
+    t = now.astimezone(TZ)
+    en_turno = t.hour % CADA_HORAS == 1 and t.minute <= TURNO_MIN
+    return t.replace(minute=0, second=0, microsecond=0) if en_turno else None
 
 
 def entradas() -> list[tuple[str, str, str, str]]:
@@ -127,7 +130,7 @@ def entradas() -> list[tuple[str, str, str, str]]:
     for h in HORAS_ATRASADOS:
         for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):
             out.append((h, flujo, f"Copia a Facebook e Instagram ({canal})",
-                        "Sube a Facebook un video atrasado de cada canal y repasa Instagram"))
+                        "Sube a Facebook un video atrasado de cada canal (uno cada 2 horas) y repasa Instagram"))
     out.append((ANALISIS, "analisis.yml", "Análisis de redes", "Guarda los números del día de YouTube, Facebook e Instagram"))
     return sorted(out, key=lambda e: (e[0], e[1]))
 

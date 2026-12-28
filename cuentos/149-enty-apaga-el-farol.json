@@ -1,0 +1,203 @@
+{
+  "slug": "enty-apaga-el-farol",
+  "theme": "apagar la luz",
+  "setting": "el jardín de noche",
+  "moral_es": "lo que ya no usas se apaga, y la noche también es bonita",
+  "title_es": "¿Quién dejó el farol prendido? 🌙",
+  "title_en": "Who Left the Lantern On? 🌙",
+  "description_es": "¿A tu peque se le olvida apagar la luz? Enty dejó su farol prendido y, al apagarlo, descubre una sorpresa. Un cuento tranquilo para cuidar la energía y despedir el día.",
+  "description_en": "Does your little one forget to turn off the light? Enty left his lantern on, and turning it off brings a surprise. A quiet story about saving energy and saying good night.",
+  "scenes": [
+    {
+      "narration_es": "¿Quién dejó este farol prendido toda la noche? Mmm… ¡fue Enty!",
+      "narration_en": "Who left this lantern on all night? Hmm... it was Enty!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Ups! Ya me iba a dormir y se me olvidó —dijo.",
+      "narration_en": "\"Oops! I was going to bed and I forgot,\" he said.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—El farol también quiere descansar —susurró Lumi—. ¿Lo apagamos juntos?",
+      "narration_en": "\"The lantern wants to rest too,\" whispered Lumi. \"Shall we put it out together?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.52,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "farol",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Soplaron suavecito: fuuu… Y el jardín se quedó oscurito y callado.",
+      "narration_en": "They blew softly: whooo... And the garden became dark and quiet.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Entonces, ¡mira! Salieron las estrellas que el farol no dejaba ver.",
+      "narration_en": "And then, look! Out came the stars that the lantern was hiding.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "estrella",
+          "x": 0.82,
+          "tamano": "pequeno",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Buenas noches, farol. Buenas noches, estrellas. Buenas noches… a ti. Shhh.",
+      "narration_en": "Good night, lantern. Good night, stars. Good night... to you. Shhh.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}
