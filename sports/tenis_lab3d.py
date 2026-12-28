@@ -281,7 +281,10 @@ def _lejos(telon, luz: float = LUZ_LEJOS) -> None:
 
 
 def _cielo(telon) -> None:
-    """Más cielo arriba del telón, del mismo azul de su última fila: de lejos, la cámara alcanzaba a ver dónde termina."""
+    """Más cielo arriba del telón, del mismo azul de su última fila: de lejos, la cámara alcanzaba a ver dónde termina. Lo
+    usa también el estadio (escena_lab3d.escena): una toma desde abajo veía el vacío encima del cielo pintado."""
+    if telon is None or telon.hide_render or bpy.data.objects.get("cielo_lab") is not None:
+        return
     arriba = telon.location.z + telon.scale.y / 2
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, telon.location.y + 0.3, arriba + 80 - 0.5), rotation=(math.radians(90), 0, 0))
     o = bpy.context.object

@@ -104,7 +104,10 @@ def elenco(guion: dict) -> list[dict]:
                 for campo in ("sede", "superficie"):
                     if en_sede[0].get(campo):
                         d[campo] = en_sede[0][campo]
-            if "noche" not in p and en_sede[0].get("noche") is False:
+            de_noche = en_sede[0].get("noche")        # la hora del estadio: la que dice el guion o, si no, la de su ficha
+            if de_noche is None:
+                de_noche = (sedes_lab3d.sedes().get(en_sede[0]["sede"]) or {}).get("noche")
+            if "noche" not in p and de_noche is False:
                 d["noche"] = False
     # «…y Argelia quedó fuera»: el equipo que la voz deja fuera se ve irse. Es el rival del Short que lleva ese nombre
     equipo = next((p["equipo"] for p in planes if isinstance(p.get("equipo"), str) and p["equipo"]), "")

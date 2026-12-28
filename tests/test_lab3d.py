@@ -277,7 +277,163 @@ class Laboratorio(unittest.TestCase):
         p = lab3d.plan_3d(g["scenes"][0], 0, "tenis", "x", lab3d.elenco(g)[0])
         self.assertEqual((p["sede"], p["superficie"], p["noche"]), ("roland-garros", "arcilla", False))
         g["scenes"].append({"narration_es": "Y en otro.", "visual": {}, "dibujo": {"lugar": "tenis", "accion": "senalar", "superficie": "pasto", "sede": "wimbledon"}})
-        self.assertNotIn("sede", lab3d.elenco(g)[0])           # con dos estadios, la pregunta no toma ninguno
+        # con dos estadios toma el primero: sin ninguno, la pregunta salía en un estadio de noche que no era el de la historia
+        self.assertEqual(lab3d.elenco(g)[0]["sede"], "roland-garros")
+
+    def test_la_bandera_de_futbol_va_al_aire_libre_y_de_dia(self):
+        """111: «Argelia terminó un día antes» salía en El Molinón, donde Argelia no jugó (lista del 28 dic, 251)."""
+        g = {"slug": "x", "deporte": "futbol", "scenes": [
+            {"narration_es": "Argelia terminó antes.", "visual": {}, "dibujo": {"lugar": "bandera", "pais": "ALG"}},
+            {"narration_es": "Alemania ganó.", "visual": {}, "dibujo": {"lugar": "estadio", "accion": "juntos", "equipo": "GER-1982",
+                                                                         "rival": "AUT-1982", "sede": "molinon-1982"}}]}
+        bandera = lab3d.elenco(g)[0]
+        self.assertNotIn("sede", bandera)
+        self.assertIs(bandera["noche"], False)            # el estadio del Short es de día (su ficha): la bandera no sale de noche
+        g["deporte"] = "tenis"                            # en otro deporte la bandera sí se ve en la cancha del Short
+        g["scenes"][1]["dibujo"] = {"lugar": "tenis", "accion": "senalar", "sede": "roland-garros"}
+        self.assertEqual(lab3d.elenco(g)[0]["sede"], "roland-garros")
+
+    def test_el_short_de_1982_es_corto(self):
+        """L48: todos salían con el short a la rodilla, que es el de hoy."""
+        self.assertEqual([lab3d.short_de_epoca(e) for e in ("GER-1982", "ARG-1986-azul", "GER", "ARG-1958-amarilla", "bulls-1996", None)],
+                         ["corto", "corto", None, None, None, None])
+        f = lab3d.fichas({"lugar": "estadio", "accion": "juntos", "equipo": "GER-1982", "rival": "AUT-1982"})
+        self.assertEqual([q["uniforme"]["short"] for q in (f["prota"], f["suyo"][0], f["rival"][0])], ["corto"] * 3)
+        hoy = lab3d.fichas({"lugar": "estadio", "accion": "juntos", "equipo": "ARG", "rival": "GER"})
+        self.assertEqual([q["uniforme"].get("short") for q in (hoy["prota"], hoy["rival"][0])], [None, None])
+        corto, largo = _constantes("ropa_lab3d.py", "CORTO")[0], _constantes("ropa_lab3d.py", "SHORTS")[0]["futbol"]
+        self.assertGreater(corto[0], largo[0])            # el corto acaba más arriba del muslo que el de hoy
+
+    def test_el_equipo_que_la_voz_deja_fuera_se_va(self):
+        """L53: «…y Argelia quedó fuera» y en la imagen no pasaba nada."""
+        rivales = {"AUT-1982", "ALG-1982"}
+        self.assertEqual(lab3d.se_va("El gol cayó a los diez minutos, y Argelia quedó fuera.", rivales), "ALG-1982")
+        self.assertIsNone(lab3d.se_va("Argelia ganó su partido.", rivales))
+        self.assertIsNone(lab3d.se_va("Y Chile quedó fuera.", rivales))            # no es un equipo de este Short
+        g = {"slug": "x", "deporte": "futbol", "scenes": [
+            {"narration_es": "Argelia terminó antes.", "visual": {}, "dibujo": {"lugar": "bandera", "pais": "ALG"}},
+            {"narration_es": "Alemania y Austria.", "visual": {}, "dibujo": {"lugar": "estadio", "accion": "juntos", "equipo": "GER-1982", "rival": "AUT-1982"}},
+            {"narration_es": "El gol cayó pronto, y Argelia quedó fuera.", "visual": {}, "dibujo": {"lugar": "estadio", "accion": "senalar"}}]}
+        self.assertEqual([e.get("fuera") for e in lab3d.elenco(g)], [None, None, "ALG-1982"])
+
+    def test_la_palabra_va_arriba_cuando_nombra_al_numero(self):
+        """L46 y L52: con todas abajo se leía «1982 Mundial» y «10 minuto»."""
+        arriba = [{"valor": "1982", "etiqueta": "MUNDIAL"}, {"valor": "1970", "etiqueta": "AÑO"}, {"valor": "10", "etiqueta": "MINUTO"},
+                  {"valor": "4", "etiqueta": "CARRIL"}]
+        abajo = [{"valor": "40", "etiqueta": "TONELADAS"}, {"valor": "10", "etiqueta": "MINUTOS"}, {"valor": "2", "etiqueta": "MILÍMETROS"},
+                 {"valor": "9.58", "etiqueta": "SEGUNDOS"}, {"valor": "3285", "etiqueta": "KILÓMETROS"}]
+        self.assertEqual([lab3d.palabra_arriba(c) for c in arriba + abajo], [True] * len(arriba) + [False] * len(abajo))
+        plan = lab3d.plan_3d({"narration_es": "Fue en 1982.", "dibujo": {"lugar": "bandera", "pais": "ALG", "cifra": arriba[0]}}, 1, "futbol")
+        self.assertIs(plan["palabra_arriba"], True)
+        self.assertEqual(plan["palabra"], {"es": "MUNDIAL", "en": "WORLD CUP"})
+
+    def test_un_rotulo_en_singular_es_un_error(self):
+        """L52 y 139: «10 MINUTO». Lo que cuenta más de uno va en plural; la palabra que nombra al número va arriba de él."""
+        self.assertTrue(lab3d.rotulo_en_singular({"valor": "9.58", "etiqueta": "SEGUNDO"}))
+        self.assertTrue(lab3d.rotulo_en_singular({"valor": "40", "etiqueta": "tonelada"}))
+        for bien in ({"valor": "10", "etiqueta": "MINUTO"}, {"valor": "10", "etiqueta": "MINUTOS"}, {"valor": "1", "etiqueta": "PERSONA"},
+                     {"valor": "1982", "etiqueta": "MUNDIAL"}, {"valor": "2-1", "etiqueta": "GOL"}, {"valor": "7"}, {}):
+            self.assertFalse(lab3d.rotulo_en_singular(bien), bien)
+        malo = lab3d.errores_del_rotulo({"lugar": "pista", "cifra": {"valor": "9.58", "etiqueta": "SEGUNDO"}})
+        self.assertEqual([e["regla"] for e in malo], ["PALABRA_EN_SINGULAR"])
+        self.assertEqual(lab3d.errores_del_rotulo({"lugar": "pista", "cifra": {"valor": "9.58", "etiqueta": "SEGUNDOS"}}), [])
+
+    def test_si_la_voz_dice_que_riegan_la_cancha_se_ve(self):
+        """L33, 244 y 245: «la riegan todos los días» y nadie regaba."""
+        def riego(voz, lugar="tenis"):
+            return lab3d.plan_3d({"narration_es": voz, "dibujo": {"lugar": lugar, "accion": "festejar"}}, 4, "tenis").get("riego", False)
+        self.assertTrue(riego("Por eso la riegan todos los días."))
+        self.assertTrue(riego("Un jardinero la moja con la manguera."))
+        self.assertFalse(riego("Por eso la cuidan todos los días."))
+        self.assertFalse(riego("La riegan todos los días.", "estadio"))
+
+    def test_el_peloteo_de_tenis_va_y_viene_y_lo_gana_el_protagonista(self):
+        """L24 a L31: la pelota no cruzaba la red y los golpes no sonaban en su cuadro."""
+        for dur in (3.0, 4.45, 6.0, 8.0):
+            golpes = lab3d.voleas(dur)
+            self.assertEqual([q for _, q in golpes], [1, 0] * (len(golpes) // 2))          # se la pasan: rival, protagonista…
+            self.assertEqual(golpes[-1][1], 0)                                              # y el punto es del protagonista
+            self.assertGreaterEqual(dur - golpes[-1][0], 2.0)                               # con tiempo para verlo botar y festejar
+            tiempos = [t for t, _ in golpes]
+            self.assertTrue(all(abs((b - a) - lab3d.VUELO_VOLEA) < 1e-6 for a, b in zip(tiempos, tiempos[1:])))
+        plan = {"lugar": "tenis", "accion": None, "cifra": {"valor": "2"}}
+        self.assertTrue(lab3d.es_peloteo(plan, "tenis"))
+        self.assertFalse(lab3d.es_peloteo({**plan, "accion": "senalar"}, "tenis"))
+        ev = lab3d.eventos(plan, "tenis", 4.45)
+        self.assertEqual([t for n, t, _ in ev if n == "toc"], [t for t, _ in lab3d.voleas(4.45) if t > 0.1])       # cada raquetazo suena
+        self.assertEqual(ev[-1][0], "publico")
+
+    def test_lo_que_pasa_detras_de_la_cabeza_se_mide_viendo(self):
+        """254, L19 y L59: el techo, el frente de un balcón o una raya del piso quedaban detrás de una cara porque la cámara
+        solo conocía las líneas que alguien había registrado a mano. Ahora mira el dibujo que de verdad queda detrás: el
+        público pintado no cuenta como línea, una franja clara sí, y en el piso basta una raya delgada."""
+        import random
+        from PIL import Image, ImageDraw
+        from sports import sedes_lab3d
+        umbral = _constantes("escena_lab3d.py", "SALTO_FONDO")[0]
+        self.assertEqual(sedes_lab3d.salto([10, 10, None, 50, 52]), 40)            # sin dato vale lo anterior
+        self.assertEqual(sedes_lab3d.salto([10, 20, 30, 40], 3), 30)               # y se compara a `paso` lugares
+        self.assertEqual(sedes_lab3d.salto([None, None]), 0.0)
+        azar = random.Random(7)
+        tribuna = Image.new("RGB", (800, 1200), (70, 74, 90))
+        lapiz = ImageDraw.Draw(tribuna)
+        for _ in range(9000):                                                     # el público: cabezas claras y oscuras
+            x, y, tono = azar.randrange(800), azar.randrange(1200), azar.choice((35, 60, 120, 150))
+            lapiz.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(tono, tono, tono))
+        lapiz.rectangle([0, 580, 800, 620], fill=(236, 236, 232))                 # el frente de un balcón
+        gris, u0, u1 = sedes_lab3d.suave(tribuna, True)
+        self.assertEqual((u0, u1), (0.0, 1.0))
+        columna = [float(t) for t in gris[:, gris.shape[1] // 2]]
+        self.assertLess(sedes_lab3d.salto(columna[20:120], 3), umbral)            # pura gente: detrás de la cabeza no pasa nada
+        self.assertGreaterEqual(sedes_lab3d.salto(columna[120:180], 3), umbral)   # el balcón sí es una línea
+        ancho = Image.new("RGB", (sedes_lab3d.ANCHO_MEDIDO * 2, 40), (70, 74, 90))
+        _gris, u0, u1 = sedes_lab3d.suave(ancho, True)
+        self.assertEqual((u0, u1), (0.25, 0.75))                                  # de un telón solo se mide el centro
+        piso = Image.new("RGB", (400, 400), (176, 92, 60))
+        ImageDraw.Draw(piso).rectangle([0, 200, 400, 203], fill=(240, 240, 235))  # una raya de la cancha, de 4 pixeles
+        gris, _u0, _u1 = sedes_lab3d.suave(piso, False)
+        self.assertGreaterEqual(sedes_lab3d.salto([float(t) for t in gris[:, 200]], 3), umbral)
+        estadio, _u0, _u1 = sedes_lab3d.suave(sedes_lab3d.telon("molinon-1982", False), True)
+        centro = [float(t) for t in estadio[:, estadio.shape[1] // 2]]
+        self.assertGreaterEqual(sedes_lab3d.salto(centro, 3), umbral)             # el estadio pintado tiene sus franjas
+        self.assertLess(sedes_lab3d.salto(centro[:200], 3), umbral)               # y el cielo, ninguna
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        malas = src[src.index("def _lineas_malas"):]
+        self.assertIn("_salto_detras(pos, p) >= SALTO_FONDO", malas[:malas.index("\ndef ", 10)])     # la cámara y el control lo usan
+        self.assertGreaterEqual(_constantes("escena_lab3d.py", "AIRE_CORONILLA")[0], 0.05)           # y con aire sobre el pelo
+
+    def test_el_cielo_sigue_arriba_del_telon(self):
+        """Una toma desde abajo (el cierre del Azteca, con la cabeza contra el cielo) veía dónde acaba el cielo pintado y,
+        encima, el vacío gris. El cielo se alarga en toda escena con telón, uno solo por escena, y el control avisa si por
+        la orilla de arriba del cuadro no hay nada detrás."""
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("N._cielo(_telon())", src[src.index("\ndef escena("):src.index("\ndef _escena(")])
+        revisar = src[src.index("\ndef revisar_escena("):]
+        revisar = revisar[:revisar.index("\ndef ", 10)]
+        self.assertIn("if _hueco_arriba():", revisar)
+        self.assertIn('anota("HUECO_EN_EL_CIELO"', revisar)
+        tenis = (ROOT / "sports" / "tenis_lab3d.py").read_text(encoding="utf-8")
+        cielo = tenis[tenis.index("\ndef _cielo("):]
+        self.assertIn('bpy.data.objects.get("cielo_lab") is not None', cielo[:cielo.index("\ndef ", 10)])
+
+    def test_la_cabeza_se_mide_con_la_de_quien_actua(self):
+        """Snow lleva la cabeza más arriba que Rain: con una sola medida, la de ella, un borde de la tribuna, un texto o la
+        orilla del cuadro podían quedar en la frente de un futbolista sin que ninguna regla lo midiera."""
+        cuerpo, alto = _constantes("escena_lab3d.py", "CUERPO", "ALTO_CABEZA")
+        coronilla = {quien: cuerpo[quien]["barbilla"][2] + alto[quien] for quien in cuerpo}
+        self.assertGreater(coronilla["snow"] - coronilla["rain"], 0.15)
+        self.assertLess(abs(coronilla["rain"] - coronilla[None]), 0.03)        # la del muñeco sirve para ella
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertGreaterEqual(src.count("_sube_cabeza(p)"), 4)               # textos, cara tapada, cabeza cortada y cuerpo de frente
+        self.assertIn("barbilla, coronilla = _cabeza(p)", src)                 # y las líneas del lugar
+
+    def test_el_actor_no_sale_doble_ni_los_digitos_pegados(self):
+        """247: el desenfoque de movimiento sacaba dos veces al actor que se deforma; 258: «1982» con los dígitos pegados."""
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        vestir = src[src.index("def vestir_actores"):]
+        self.assertIn("sin_barrido_doble", vestir[:vestir.index("\ndef ", 10)])
+        self.assertGreaterEqual(_constantes("escena_lab3d.py", "AIRE_CIFRAS")[0], 1.2)
+        self.assertIn("modulo.texto3d = _texto_con_aire(modulo.texto3d)", src)
 
     def test_si_la_voz_cuenta_las_capas_se_ven(self):
         sc = {"narration_es": "Debajo hay capas de piedra.", "dibujo": {"lugar": "taller", "objeto": "pelota_tenis"}}

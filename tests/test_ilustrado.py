@@ -185,6 +185,13 @@ class Reintento3D(unittest.TestCase):
         self.assertIn("CIFRA_SIN_PALABRA", reglas({**plan, "cifra": {"valor": "6,373"}}))
         self.assertNotIn("CIFRA_SIN_PALABRA", reglas({**plan, "cifra": {"valor": "6,373", "etiqueta": "GOLES"}}))
 
+    def test_quien_presenta_el_balon_no_queda_debajo_de_la_cifra(self):
+        """28 dic, cierre del 111 («1986 MUNDIAL»): quien presenta va al centro y la palabra de la cifra le caía en la cara."""
+        plan = {"lugar": "estadio", "accion": "presentar", "objeto": "balon_azteca", "cifra": {"valor": "1986", "etiqueta": "MUNDIAL"}}
+        for idioma in ("es", "en"):
+            errores = calidad2d.revisar_escena("prueba", plan, "Desde 1986 se juegan a la misma hora.", 5.6, 4, idioma)
+            self.assertEqual([e["regla"] for e in errores], [], idioma)
+
     def test_la_cortinilla_de_un_dato_general_no_trae_balon(self):
         """27 dic, «10 porqués»: ping-pong y esquí entraban con un balón de fútbol girando."""
         import inspect

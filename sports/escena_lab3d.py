@@ -444,6 +444,15 @@ def _cabeza(p) -> tuple:
     return barbilla - 0.04, barbilla + ALTO_CABEZA[quien]
 
 
+def _sube_cabeza(p) -> Vector:
+    """Lo que la coronilla de quien actúa queda más arriba que la del muñeco, en el mundo. El control medía la cabeza del
+    muñeco, que coincide con la de Rain; la de Snow queda 0.19 tamaños más arriba (0.44 unidades): un texto podía quedarle
+    en la frente, o el cuadro cortarle el pelo, sin que ninguna regla lo viera."""
+    quien = _actor(p)
+    extra = (CUERPO[quien]["barbilla"][2] + ALTO_CABEZA[quien]) - (CUERPO[None]["barbilla"][2] + ALTO_CABEZA[None])
+    return Vector((0, 0, max(0.0, extra) * p.s))
+
+
 def _apoyo(p, t: float, peso: int = 1, fase: float = 0.0, baja: float = 0.0, paso: float = 1.0, quieto: bool = False) -> dict:
     """Parado con el peso en una pierna (`peso`: 1 en su izquierda, -1 en su derecha): la cadera se recarga de ese lado, la
     otra rodilla se dobla y ese pie descansa medio paso adelante, con el talón apenas levantado. Los pies no se mueven del
@@ -728,7 +737,7 @@ def bandera_al_aire(plan: dict, deporte: str) -> bool:
 
 
 FILAS_LAB, ALTO_FILA_LAB = 13, 58                     # las filas de la tribuna sin sede y lo que mide cada una (pixeles)
-TECHO_LAB = PISO - 135 - FILAS_LAB * ALTO_FILA_LAB - 40      # la fila donde acaba su cubierta: la lee la cámara (_lineas_del_telon)
+TECHO_LAB = PISO - 135 - FILAS_LAB * ALTO_FILA_LAB - 40      # la fila donde acaba su cubierta (y de donde cuelgan los reflectores)
 
 
 def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: bool = False):
@@ -979,15 +988,22 @@ MOVIMIENTOS = (
     ("grúa alta", 30, (-0.3, 0.28, 1.0), (0.12, 0.37, 1.06)),
 )
 # líneas largas del lugar: [(punta, punta, nombre, clase)]. Las de clase «cruza» (la banda de la red, el remate del muro, el
-# travesaño, el borde del techo) no deben pasar por una persona a la altura de su cara, de su cintura ni de sus rodillas (en
-# partes de su tamaño): la partían justo en las coyunturas o parecían salirle de la cabeza (lista del 28 dic: 233, 242, L19,
-# L55 y L59). Las de clase «eje» (la raya del centro, la correa de la red, un poste) no deben quedar detrás del cuerpo a lo
-# largo: se leían como otra pierna o como una raya entre las piernas (236 y L39).
+# travesaño) no deben pasar por una persona a la altura de su cara, de su cintura ni de sus rodillas (en partes de su
+# tamaño): la partían justo en las coyunturas o parecían salirle de la cabeza (lista del 28 dic: 233, 242, L55). Las de
+# clase «eje» (la raya del centro, la correa de la red, un poste) no deben quedar detrás del cuerpo a lo largo: se leían
+# como otra pierna o como una raya entre las piernas (236 y L39).
 LINEAS: list = []
 COYUNTURAS = ((0.92, 1.02, "la cintura"), (0.46, 0.56, "las rodillas"))        # la cabeza se mide en cada quien (`_cabeza`)
-# los bordes claros de la tribuna pintada (clase «fondo»: el techo y el frente de cada balcón) quedan lejos y desenfocados:
-# solo estorban detrás de la cara, del cuello a la coronilla (254 y L59)
-HOMBROS = 0.06                       # y un poco del cuello debajo de la barbilla, en tamaños del personaje
+HOMBROS = 0.06                       # con la cabeza se mide un poco del cuello, debajo de la barbilla (en tamaños del personaje)
+# Lo que no es una línea registrada (lo pintado en el telón y en el piso, la orilla de la cancha, un muro, un tablero) se
+# mide viendo: desde la cámara y pasando por la cabeza de cada quien, del cuello a la coronilla, se mira qué hay detrás, y
+# si de una muestra a otra cambia de claro a oscuro, ahí pasa una línea. El techo blanco quedaba detrás de las caras, el
+# remate de la tribuna pasaba por la boca y la raya de saque, por la frente (lista del 28 dic: 254, L19 y L59). Registrar
+# a mano el techo y los balcones no alcanzaba: faltaban la tribuna del tenis, las rayas del piso y la barda.
+SALTO_FONDO = 30.0                   # de 0 a 255: el cambio de tono que ya se ve como una línea detrás de la cabeza
+MEDIA_CABEZA = 0.24                  # del centro de la cara al cuello y a la coronilla, en tamaños del personaje
+AIRE_CORONILLA = 0.08                # y un poco de aire encima: una orilla que roza el pelo se lee como sombrero
+MUESTRAS_CABEZA = 64                 # miradas por cabeza; sobre el piso, las que hagan falta para no saltarse una raya
 TOPE = 2.1                           # hasta dónde se mide a una persona (la coronilla más alta queda en 2.05)
 EJE_TAPADO = 0.2                     # cuánto del alto del cuerpo puede llevar detrás una línea que se aleja
 
@@ -1019,19 +1035,9 @@ def _lineas_malas(pos: Vector, mira: Vector, lente: float) -> list:
         ancho = abs(_a_cuadro(pos, mira, lente, pie + derecha * 0.17 * p.s)[0] - px)
         if not 0 <= px <= 1 or y_pie <= y_tope:
             continue
-        for a, b, nombre, clase, *alza in LINEAS:
-            if clase == "fondo":
-                # lo pintado en el telón: se mide en el punto del telón que queda justo detrás de la persona (donde la mirada
-                # que pasa por ella llega al telón), con lo que la orilla de la grada sube ahí; solo estorba del cuello a la
-                # coronilla. Con la orilla recta y a la altura del centro, el Azteca quedaba 0.3 unidades mal a los lados
-                lejos = (a.y - pos.y) / (pie.y - pos.y) if abs(pie.y - pos.y) > 1e-6 else 0.0
-                x = pos.x + (pie.x - pos.x) * lejos
-                if lejos <= 1 or not min(a.x, b.x) <= x <= max(a.x, b.x):
-                    continue
-                cruce = _a_cuadro(pos, mira, lente, Vector((x, a.y, a.z + (alza[0](x) if alza else 0.0))))[1]
-                if y_tope <= cruce <= y_pie and barbilla - HOMBROS <= TOPE * (y_pie - cruce) / (y_pie - y_tope) <= coronilla:
-                    out.append((p.raiz.name, nombre, "la cabeza"))
-                continue
+        if _salto_detras(pos, p) >= SALTO_FONDO:
+            out.append((p.raiz.name, "una línea del fondo", "la cabeza"))
+        for a, b, nombre, clase in LINEAS:
             pts = [_a_cuadro(pos, mira, lente, a.lerp(b, k / 60)) for k in range(61)]
             if clase == "eje":
                 en_columna = [q for q in pts if y_tope <= q[1] <= y_pie and abs(q[0] - px) < ancho]
@@ -1049,6 +1055,91 @@ def _lineas_malas(pos: Vector, mira: Vector, lente: float) -> list:
             # la cabeza, a la medida de quien actúa, y las coyunturas
             out += [(p.raiz.name, nombre, parte) for z0, z1, parte in ((barbilla, coronilla, "la cabeza"),) + COYUNTURAS if z0 <= alto <= z1]
     return out
+
+
+_DIBUJOS: dict = {}                   # el dibujo suavizado de cada plano pintado, por objeto
+_TONOS: dict = {}                     # el tono de cada material liso
+
+
+def _dibujo(o) -> tuple | None:
+    """(arreglo gris, u0, u1, de (x, y) del plano a (u, v) del dibujo) si `o` es un plano pintado: una sola cara con una
+    imagen (el telón, el piso, las tribunas de los lados). None si no lo es."""
+    if o.name not in _DIBUJOS:
+        _DIBUJOS[o.name] = None
+        mat = next((m for m in o.data.materials if m and m.node_tree), None) if o.type == "MESH" and len(o.data.polygons) == 1 else None
+        nodo = next((n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and n.image and n.image.filepath), None) if mat else None
+        ruta = Path(bpy.path.abspath(nodo.image.filepath)) if nodo else None
+        if ruta is not None and ruta.exists() and o.data.uv_layers.active:
+            import numpy as np
+            from PIL import Image
+            Image.MAX_IMAGE_PIXELS = None
+            gris, u0, u1 = sedes_lab3d.suave(Image.open(ruta), mat.name.startswith(("tribuna", "gradas")))
+            esquinas = np.array([[*o.data.vertices[lazo.vertex_index].co[:2], 1.0] for lazo in o.data.loops])
+            uv = np.array([o.data.uv_layers.active.data[k].uv[:] for k in range(len(o.data.loops))])
+            a_uv = np.linalg.lstsq(esquinas, uv, rcond=None)[0]          # (x, y, 1) del plano → (u, v) del dibujo
+            _DIBUJOS[o.name] = (gris, u0, u1, a_uv)
+    return _DIBUJOS[o.name]
+
+
+def _tono(o, donde: Vector) -> float | None:
+    """El tono (0 a 255) de `o` en el punto `donde` (del mundo): el de su dibujo si es un plano pintado y, si no, el de su
+    color. None cuando no tiene."""
+    d = _dibujo(o)
+    if d:
+        gris, u0, u1, a_uv = d
+        local = o.matrix_world.inverted() @ donde
+        u, v = (local.x * a_uv[0][0] + local.y * a_uv[1][0] + a_uv[2][0], local.x * a_uv[0][1] + local.y * a_uv[1][1] + a_uv[2][1])
+        alto, ancho = gris.shape
+        col = min(ancho - 1, max(0, int((min(max(u, u0), u1) - u0) / (u1 - u0) * (ancho - 1))))
+        return float(gris[min(alto - 1, max(0, int((1 - min(max(v, 0.0), 1.0)) * (alto - 1)))), col])
+    mat = next((m for m in o.data.materials if m), None) if o.type == "MESH" else None
+    if mat is None:
+        return None
+    if mat.name not in _TONOS:
+        b = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
+        c = b.inputs["Base Color"].default_value[:3] if b else mat.diffuse_color[:3]
+        _TONOS[mat.name] = 255 * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) ** (1 / 2.2)
+    return _TONOS[mat.name]
+
+
+def _se_ve_a_traves(o, gente: set) -> bool:
+    """Lo que la mirada pasa de largo: lo que no se renderiza, la gente y lo que trae, los textos, las sombras de apoyo y lo
+    calado (la malla de la red)."""
+    return (o.hide_render or o.name in gente or bool(o.get("texto")) or bool(o.get("en_mano")) or o.name.startswith("sombra")
+            or any(m.type == "WIREFRAME" for m in o.modifiers))
+
+
+def _salto_detras(pos: Vector, p) -> float:
+    """Cuánto cambia de claro a oscuro lo que se ve detrás de la cabeza de `p` desde una cámara puesta en `pos`: se mira,
+    del cuello a la coronilla, qué hay detrás (el dibujo del telón o del piso, o el color de lo que esté en medio) y se
+    toma el mayor cambio entre dos miradas cercanas (`sedes_lab3d.salto`). La cabeza es la de quien actúa."""
+    sc, dg = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
+    gente = {o.name for q in P.PERSONAJES for o in (q.raiz, *q.raiz.children_recursive)}
+    gente |= {o.name for q in P.PERSONAJES for o in (getattr(getattr(q, "actor", None), "mallas", None) or ())}
+    centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
+    abajo, alto = -MEDIA_CABEZA * p.s, (2 * MEDIA_CABEZA + AIRE_CORONILLA) * p.s
+
+    def detras(k: float):
+        """(tono, objeto, punto) de lo primero que se ve detrás de la cabeza a la altura `k` (0 = el cuello, 1 = el aire
+        de encima de la coronilla)."""
+        q = centro + Vector((0, 0, abajo + k * alto))
+        rumbo = (q - pos).normalized()
+        desde = q + rumbo * 0.45 * p.s                # ya detrás de su propia cabeza
+        for _ in range(10):
+            ok, donde, _n, _i, o, _m = sc.ray_cast(dg, desde, rumbo)
+            if not ok:
+                return None, None, None
+            o = o.original or o
+            if not _se_ve_a_traves(o, gente):
+                return _tono(o, donde), o, donde
+            desde = donde + rumbo * 0.02
+        return None, None, None
+    (_t0, o0, d0), (_t1, o1, d1) = detras(0.0), detras(1.0)
+    n = MUESTRAS_CABEZA
+    if o0 is not None and o0 is o1 and abs((o0.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z) > 0.9:
+        n = int(min(320, max(n, (d1 - d0).length / 0.05)))           # sobre el piso la mirada se alarga: una raya mide 0.1
+    tonos = [detras(k / (n - 1))[0] for k in range(n)]
+    return sedes_lab3d.salto(tonos, max(1, n // 12))
 
 
 def _oculto(p) -> bool:
@@ -1189,6 +1280,61 @@ def _tapados(pos: Vector, mira: Vector, lente: float) -> list:
     return [("el número", "lo que la escena enseña", "tapado")] if ancho > 0 and alto > 0 and area > 0 and ancho * alto > TAPADO * area else []
 
 
+def _cajas_de_textos(ver) -> dict:
+    """Las cajas del número («NUMERO») y de su palabra («PALABRA») en el cuadro, de 0 a 1 desde arriba a la izquierda y a su
+    tamaño final. `ver` es la cámara: lleva un punto del mundo a (x, y) del cuadro."""
+    n = _numero_abajo()
+    if not n:
+        return {}
+    x0, x1, z0, z1 = (g(E._caja(o)[k] for o in n[0]) for k, g in ((0, min), (1, max), (2, min), (3, max)))
+    esq = [ver(Vector((x, n[2], z))) for x in (x0, x1) for z in (z0, z1)]
+    cajas = {"NUMERO": (min(e[0] for e in esq), min(e[1] for e in esq), max(e[0] for e in esq), max(e[1] for e in esq))}
+    if ETIQUETA.get("pos") is not None:
+        p = ETIQUETA["pos"]
+        x, y = ver(p)[:2]
+        alto = abs(ver(p + Vector((0, 0, ALTO_PALABRA / 2)))[1] - ver(p - Vector((0, 0, ALTO_PALABRA / 2)))[1])
+        medio = min(0.47, 0.5 * max(cajas["NUMERO"][2] - cajas["NUMERO"][0], 6 * alto * 0.5 * 16 / 9))
+        cajas["PALABRA"] = (x - medio, y - alto / 2, x + medio, y + alto / 2)
+    return cajas
+
+
+def _texto_en_la_cabeza(caja: tuple, p, ver) -> tuple | None:
+    """(«cara», qué parte de ella tapa) si la caja de un texto cae sobre la cara de `p`; («pegado», el aire que deja) si
+    queda a menos de AIRE_CABEZA de su coronilla; None si no estorba. La cabeza es la de quien lo actúa (`_sube_cabeza`)."""
+    a, b, c, d = caja
+    centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
+    cx, cy = ver(centro)[:2]
+    rad = abs(ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
+    ancho = min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8)      # la cabeza es más angosta que alta
+    alto = min(d, cy + rad) - max(b, cy - rad)
+    if ancho > 0 and alto > 0.1 * rad:
+        return "cara", alto / (2 * rad)
+    aire = (cy - 1.75 * rad) - d
+    if ancho > 0 and -0.5 * rad < aire < AIRE_CABEZA:
+        return "pegado", aire
+    return None
+
+
+TEXTO_EN_CABEZA = {"cara": "la cara", "pegado": "encima de la cabeza"}
+
+
+def _textos_malos(pos: Vector, mira: Vector, lente: float) -> list:
+    """[(quién, «el número» o «la palabra», dónde)] si desde esa cámara un texto tapa una cara o queda pegado a una coronilla:
+    la misma cuenta del control (`revisar_textos`). La palabra «MILÍMETROS» quedaba a 3.7 % del alto del cuadro de la
+    cabeza de quien señala en una toma que el director daba por limpia."""
+    def ver(q):
+        return _a_cuadro(pos, mira, lente, Vector(q))
+    out = []
+    for nombre, caja in _cajas_de_textos(ver).items():
+        for p in P.PERSONAJES:
+            if _oculto(p) or getattr(p, "de_fondo", False):
+                continue
+            mal = _texto_en_la_cabeza(caja, p, ver)
+            if mal:
+                out.append((p.raiz.name, "el número" if nombre == "NUMERO" else "la palabra", TEXTO_EN_CABEZA[mal[0]]))
+    return out
+
+
 def _cortes_malos(pos: Vector, mira: Vector, lente: float) -> list:
     """[(quién, «la orilla de abajo», «la pierna»)] si desde esa cámara el cuadro corta a alguien fuera de donde se puede: ni
     se le ven los pies con piso debajo ni el corte cae a medio muslo (`CORTE`). Las dos puntas de una toma pueden cortar
@@ -1208,13 +1354,15 @@ def _cortes_malos(pos: Vector, mira: Vector, lente: float) -> list:
 
 def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vector, lente: float) -> list:
     """Las veces que, en cinco momentos de la toma, una línea del lugar pasa por una coyuntura o por el eje de alguien, el
-    número tapa lo que la escena enseña al fondo o el cuadro corta a alguien por donde no se debe."""
+    número tapa lo que la escena enseña al fondo, el cuadro corta a alguien por donde no se debe o un texto queda en la cara
+    de alguien o pegado a su cabeza."""
     sc, out = bpy.context.scene, []
     for k in (0.0, 0.25, 0.5, 0.75, 1.0):
         sc.frame_set(int(round(1 + k * (frames - 1))))
         bpy.context.view_layer.update()
         pos, mira = p0.lerp(p1, k), m0.lerp(m1, k)
         out += _lineas_malas(pos, mira, lente) + _tapados(pos, mira, lente) + _cortes_malos(pos, mira, lente)
+        out += _textos_malos(pos, mira, lente) if k >= 0.2 else []       # los textos entran después: el control los mide desde ahí
     return out
 
 
@@ -1238,7 +1386,7 @@ def dirigir(r: dict, frames: int) -> list:
             return []
         for i, q in orden:
             nombre, lente, a, b = MOVIMIENTOS[i]
-            for alza in ALZAS if LINEAS or any(o.get("sin_tapar") for o in bpy.data.objects) else (0.0,):
+            for alza in ALZAS:
                 puntas = []
                 for az, el, lejos in (a, b):
                     for sube in range(12):                       # la cámara nunca queda al ras del piso ni debajo de él
@@ -1254,15 +1402,20 @@ def dirigir(r: dict, frames: int) -> list:
                     print(f"   cámara, probando «{nombre}» por {'la derecha' if q > 0 else 'la izquierda'} {alza:+.2f}: "
                           f"{sorted({f'{x} por {y}' for _, x, y in lineas}) or 'limpia'}; de {[round(v, 1) for v in p0]} a "
                           f"{[round(v, 1) for v in p1]}", flush=True)
-                # el corte por la pierna no se perdona ni de paso (dura varios cuadros): cuenta como toda una toma sucia
-                peso = len(lineas) + (len(MOVIMIENTOS) if any(x == "la orilla de abajo" for _, x, _ in lineas) else 0)
+                # el corte por la pierna y el texto en la cabeza no se perdonan ni de paso (duran varios cuadros): cuentan
+                # como toda una toma sucia
+                fijo = any(x == "la orilla de abajo" or y in TEXTO_EN_CABEZA.values() for _, x, y in lineas)
+                peso = len(lineas) + (len(MOVIMIENTOS) if fijo else 0)
                 if mejor is None or peso < mejor[0]:
                     mejor = (peso, plano, [(1, frames, p0, p1, m0, m1, lente)], nombre)
-                if peso <= DE_PASO:
+                if not peso:
                     break
-            if mejor and mejor[0] <= DE_PASO:
+            if mejor and not mejor[0]:
                 break
-        if mejor and mejor[0] <= DE_PASO:           # si en plano medio no hay toma limpia, se prueba de cuerpo entero
+        # se queda con la primera toma limpia del todo. Si en plano medio no hay, se prueba de cuerpo entero; y solo cuando
+        # ninguna de las dos lo está, con la que menos veces deje pasar una línea (antes bastaba que pasara una sola vez y se
+        # dejaba de buscar: el cierre del Azteca salía con el balcón detrás de la cabeza habiendo una toma limpia más arriba)
+        if mejor and not mejor[0]:
             break
     if not mejor:
         return []
@@ -1281,7 +1434,7 @@ def _lamparas(dx: float = 0.0) -> list:
     """Las cajas de los reflectores pintados en el telón (fondo_lab), en el mundo: (x0, x1, z0, z1)."""
     if not LAMPARAS[0]:
         return []
-    techo = PISO - 135 - 13 * 58 - 40
+    techo = TECHO_LAB
     return [(4400 * k / 100 - 22 - 1.6 + dx, 4400 * k / 100 - 22 + 1.6 + dx, (PISO - techo + 220) / 100, (PISO - techo + 360) / 100)
             for k in TORRES]
 
@@ -1633,40 +1786,25 @@ def revisar_textos(frames: int) -> list[dict]:
     """Control del laboratorio: ni el número ni su palabra tapan una cara, y los dos quedan dentro del cuadro y arriba de
     la zona donde YouTube pone sus botones (80% de la altura)."""
     out = []
-    n = _numero_abajo()
-    if not n:
+    if not _numero_abajo():
         return out
-    objs, sc = n[0], bpy.context.scene
+    sc = bpy.context.scene
     pegados: dict = {}
     for f in range(max(1, int(frames * 0.2)), frames + 1, 6):
         sc.frame_set(f)
-        cajas = {}
-        x0, x1, z0, z1 = (g(E._caja(o)[k] for o in objs) for k, g in ((0, min), (1, max), (2, min), (3, max)))
-        esq = [_ver((x, n[2], z)) for x in (x0, x1) for z in (z0, z1)]
-        cajas["NUMERO"] = (min(e[0] for e in esq), min(e[1] for e in esq), max(e[0] for e in esq), max(e[1] for e in esq))
-        if ETIQUETA:
-            x, y, alto = _renglon()
-            medio = min(0.47, 0.5 * max(cajas["NUMERO"][2] - cajas["NUMERO"][0], 6 * alto * 0.5 * 16 / 9))
-            cajas["PALABRA"] = (x - medio, y - alto / 2, x + medio, y + alto / 2)
-        for nombre, (a, b, c, d) in cajas.items():
+        for nombre, (a, b, c, d) in _cajas_de_textos(_ver).items():
             fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))
             if fuera > 0.005:
                 out.append({"regla": f"{nombre}_FUERA", "cuadro": f, "a": nombre.lower(), "b": "", "hondura": round(fuera, 3)})
             for p in P.PERSONAJES:
-                centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s))
-                cx, cy = _ver(centro)
-                rad = abs(_ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
-                ancho = min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8)      # la cabeza es más angosta que alta
-                alto_ = min(d, cy + rad) - max(b, cy - rad)
-                if ancho > 0 and alto_ > 0.1 * rad:
-                    out.append({"regla": f"{nombre}_TAPA_CARA", "cuadro": f, "a": nombre.lower(), "b": p.raiz.name,
-                                "hondura": round(alto_ / (2 * rad), 3)})
+                mal = _texto_en_la_cabeza((a, b, c, d), p, _ver)
+                if mal and mal[0] == "cara":
+                    out.append({"regla": f"{nombre}_TAPA_CARA", "cuadro": f, "a": nombre.lower(), "b": p.raiz.name, "hondura": round(mal[1], 3)})
                 elif DIRIGIDA[0] and not _oculto(p) and not getattr(p, "de_fondo", False):
                     # aire entre el texto y la coronilla: «MUNDIAL» quedaba a 3 % del alto de las cabezas y el marcador,
                     # pegado a la del alemán (L45 y L51); y la yema del dedo no toca el texto (L56 y 137)
-                    aire = (cy - 1.75 * rad) - d
-                    if ancho > 0 and -0.5 * rad < aire < AIRE_CABEZA:
-                        pegados.setdefault((f"{nombre}_PEGADO_A_LA_CABEZA", nombre.lower(), p.raiz.name), []).append((f, aire))
+                    if mal:
+                        pegados.setdefault((f"{nombre}_PEGADO_A_LA_CABEZA", nombre.lower(), p.raiz.name), []).append((f, mal[1]))
                     for lado in "lr":
                         codo, mano = (p.j[f"{n}_{lado}"].matrix_world.translation for n in ("codo", "mano"))
                         mx, my = _ver(mano + (mano - codo).normalized() * 0.16 * p.s)
@@ -1693,10 +1831,31 @@ def _guante(p, lado: str) -> list:
     return [_ver(mano.lerp(punta, k / 3)) for k in range(4)]
 
 
+def _hueco_arriba() -> bool:
+    """¿Por la orilla de arriba del cuadro se ve el vacío? Desde la cámara se mira por las dos esquinas de arriba y por en
+    medio: si detrás no hay nada que se renderice (ni el telón, ni su cielo, ni una pared), ahí asoma el fondo gris."""
+    sc = bpy.context.scene
+    cam, dg = sc.camera, bpy.context.evaluated_depsgraph_get()
+    desde = cam.matrix_world.translation
+    arriba = sorted(cam.data.view_frame(scene=sc), key=lambda v: v.y)[2:]             # las dos esquinas de arriba, en la cámara
+    for k in (0.02, 0.5, 0.98):
+        rumbo = (cam.matrix_world @ arriba[0].lerp(arriba[1], k) - desde).normalized()
+        punto = desde + rumbo * 0.2
+        for _ in range(12):
+            ok, donde, _n, _i, o, _m = sc.ray_cast(dg, punto, rumbo)
+            if not ok:
+                return True
+            if not (o.original or o).hide_render:
+                break
+            punto = donde + rumbo * 0.02
+    return False
+
+
 def revisar_escena(frames: int) -> list[dict]:
     """Lo que SM vio el 24 dic, medido: PORTERIA_CHICA (la real mide 1.36 veces a una persona), BALON_GRANDE, PERSONAJES_IGUALES,
     MARCA_ENCIMADA (una lámpara detrás de la marca), BRAZO_TAPA_CARA (de un compañero) y ESCENA_QUIETA (dos segundos sin que
-    nadie mueva las manos ni la cabeza). MANO_TRASPASA se mide al renderizar, con la malla del actor (vestir_actores)."""
+    nadie mueva las manos ni la cabeza). MANO_TRASPASA se mide al renderizar, con la malla del actor (vestir_actores). Y de la
+    lista del 28 dic, HUECO_EN_EL_CIELO: una toma desde abajo que ve más arriba de donde acaba el cielo pintado."""
     out = []
     sc = bpy.context.scene
     fps = sc.render.fps
@@ -1718,16 +1877,18 @@ def revisar_escena(frames: int) -> list[dict]:
             anota("PERSONAJES_IGUALES", p.raiz.name, q)
     if _telon() is not None and E.VERTICAL and sum(_tapa_marca(None, [f]) for f in _muestras(1, frames)) >= 3:    # de paso no cuenta
         anota("MARCA_ENCIMADA", "lampara", "marca")
-    paso, rastro, tapa = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}
+    paso, rastro, tapa, huecos = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}, []
     for f in range(1, frames + 1, paso):
         sc.frame_set(f)
+        if _hueco_arriba():
+            huecos.append(f)
         cam = sc.camera.matrix_world.translation
         visibles = [p for p in P.PERSONAJES if not next(o for o in p.torso.children if o.type == "MESH").hide_render]
         for p in P.PERSONAJES:
             if p not in visibles:
                 rastro[p.raiz.name].append(None)
                 continue
-            cara = p.cabeza.matrix_world @ Vector((0, -0.12 * p.s, 0.1 * p.s))
+            cara = p.cabeza.matrix_world @ Vector((0, -0.12 * p.s, 0.1 * p.s)) + _sube_cabeza(p)
             rastro[p.raiz.name].append([p.j["mano_l"].matrix_world.translation.copy(), p.j["mano_r"].matrix_world.translation.copy(), cara])
             cx, cy = _ver(cara)
             rad = abs(_ver(cara + Vector((0, 0, 0.1 * p.s)))[1] - cy)
@@ -1757,6 +1918,8 @@ def revisar_escena(frames: int) -> list[dict]:
     for (q, p), fs in tapa.items():
         if len(fs) * paso > 0.3 * frames:
             anota("BRAZO_TAPA_CARA", q, p, len(fs) * paso / frames, fs[0])
+    if len(huecos) >= 2:                               # un cuadro suelto puede ser el corte entre dos tomas
+        anota("HUECO_EN_EL_CIELO", "la orilla de arriba", "el vacío", len(huecos) * paso / frames, huecos[0])
     n = max(2, int(2.0 * fps / paso))
     for p in P.PERSONAJES:
         r = rastro[p.raiz.name]
@@ -1795,7 +1958,7 @@ def _revisar_encuadre(anota, frames: int) -> None:
             if _oculto(p) or getattr(p, "de_fondo", False):
                 continue
             s, raiz = p.s, p.raiz.matrix_world.translation
-            coronilla = _ver(p.cabeza.matrix_world @ Vector((0, 0, 0.3 * s)))
+            coronilla = _ver(p.cabeza.matrix_world @ Vector((0, 0, 0.3 * s)) + _sube_cabeza(p))
             if not _dentro(coronilla, 0.01):
                 veces.setdefault(("CABEZA_CORTADA", p.raiz.name, ""), []).append((f, 0.0))
                 continue
@@ -1844,7 +2007,7 @@ def _tapado(punto, gente: list) -> str | None:
         cadera = p.raiz.matrix_world.translation
         if (cadera - cam).length >= (Vector(punto) - cam).length:
             continue
-        arriba = p.cabeza.matrix_world @ Vector((0, 0, 0.22 * p.s))
+        arriba = p.cabeza.matrix_world @ Vector((0, 0, 0.22 * p.s)) + _sube_cabeza(p)
         medio = abs(_ver(cadera + bpy.context.scene.camera.matrix_world.to_3x3() @ Vector((0.2 * p.s, 0, 0)))[0] - _ver(cadera)[0]) * 9 / 16
         (ax, ay), (bx, by) = _ver(cadera), _ver(arriba)
         ax, bx, qx = ax * 9 / 16, bx * 9 / 16, px * 9 / 16
@@ -1924,12 +2087,13 @@ PLANO_MEDIO = {"mira_fija": True, "cerca": 4.5, "cifra_lista": True}      # la c
 
 
 def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = None, y: float | None = None) -> float:
-    """El número grande con su palabra; todo queda arriba de `piso`. Con `y`, al fondo de la escena (el peloteo lo lleva
-    sobre la tribuna para que mande el juego). Regresa la altura de arriba (o `piso`)."""
+    """El número grande con su palabra; todo queda arriba de `piso`. Con `y`, a esa hondura de la escena (el peloteo lo lleva
+    al fondo, sobre la tribuna, para que mande el juego; quien presenta y los dos del marcador lo llevan a su altura: más
+    atrás, visto desde abajo se les venía encima de la cabeza). Regresa la altura de arriba (o `piso`)."""
     c = plan.get("cifra") or {}
     if not c.get("valor"):
         return piso
-    E._numero_con_unidad(str(c["valor"]), "", (x, 0.6, E._z(piso + 2)), 3.0, fps, maximo)
+    E._numero_con_unidad(str(c["valor"]), "", (x, Y_CIFRA, E._z(piso + 2)), 3.0, fps, maximo)
     if plan.get("marcador"):
         _tablero(plan, fps)
     objs, _, _, abajo, arriba = _numero_abajo()
@@ -1938,8 +2102,11 @@ def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = N
     for o in objs:
         o.location.z += sube
         if y is not None:
-            o.location.y = y
+            o.location.y += y - Y_CIFRA               # el tablero va 0.2 detrás de su número: se corren juntos
     return arriba + sube + (ALTO_PALABRA + AIRE if va_arriba else 0.0)
+
+
+Y_CIFRA = 0.6                         # la hondura a la que escena3d pone el número grande
 
 
 def _tablero(plan: dict, fps: int) -> None:
@@ -1989,29 +2156,11 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         N.montar(DE_DIA[0])
         LINEAS.extend(N.lineas())
     elif r is not None and r.get("cerca") and r.get("toma") == 4:
-        telon = _telon()
         if deporte == "futbol" and not habla_ante_la_porteria(plan, deporte) and plan.get("lugar") not in SIN_CANCHA | {"bandera"}:
             F.raya_atras()
-        if telon is not None and plan.get("lugar") not in SIN_CANCHA:
-            LINEAS.extend(_lineas_del_telon(plan, deporte, telon))
+    if not tenis:                                  # el cielo sigue arriba del telón (el tenis ya lo trae, en `montar`)
+        N._cielo(_telon())
     return r
-
-
-def _lineas_del_telon(plan: dict, deporte: str, telon) -> list:
-    """Los bordes claros y largos de la tribuna pintada (el techo y el frente de cada balcón), en el mundo: el techo blanco
-    quedaba detrás de las caras, a la altura de la barbilla o de los ojos (lista del 28 dic: 254, L19 y L59)."""
-    k = telon.scale.y / (22 * 1.6)                    # si la escena alejó el telón (escena3d lo cuelga de 22 × 1.6), sus alturas crecen
-    y, medio = telon.location.y, telon.scale.x / 2
-    sede = sedes_lab3d.ficha(plan)
-    al_aire = deporte in AL_AIRE or bandera_al_aire(plan, deporte)
-    # cada franja clara, por sus dos orillas. La de la tribuna sin sede es la cubierta (fondo_lab: de TECHO_LAB − 34 a TECHO_LAB)
-    filas = sedes_lab3d.bordes(sede) if sede else [] if al_aire else [(TECHO_LAB - 34, 0.0, "la cubierta del techo"), (TECHO_LAB, 0.0, "la cubierta del techo")]
-
-    def alza(curva: float):
-        """Lo que la orilla sube (en el mundo) en la `x` del mundo: el telón puede correrse de lado durante la toma."""
-        return lambda x: sedes_lab3d.sube(curva, (x - telon.location.x) / k * 100) / 100 * k
-    return [(Vector((-medio, y, (PISO - fila) / 100 * k)), Vector((medio, y, (PISO - fila) / 100 * k)), nombre, "fondo", alza(curva))
-            for fila, curva, nombre in filas]
 
 
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
@@ -2373,8 +2522,8 @@ def _juntos(plan, deporte, frames, fps):
     sueltos, un paso atrás y medio vuelto hacia él."""
     x = 1.02
     con_tablero = bool(plan.get("marcador"))
-    arriba = _cifra(plan, 0.0, 4.9 if con_tablero else 4.7, fps, maximo=3.9)
-    tablero = Vector((0.0, 0.6, (4.9 + arriba) / 2)) if con_tablero else None
+    arriba = _cifra(plan, 0.0, 4.9 if con_tablero else 4.7, fps, maximo=3.9, y=0.15)      # a la hondura de los dos
+    tablero = Vector((0.0, 0.15, (4.9 + arriba) / 2)) if con_tablero else None
     for i, (sx, quien) in enumerate(((-1, P.prota()), (1, P.otro(1)))):
         p = P.Personaje(f"juntos{i}", (sx * (x + 0.06 * i), 0.3 * i, 0), 2.1 - 0.06 * i, mira=sx * -(0.2 + 0.16 * i), **quien)
         de_pie(p, 1, frames, fps, -sx, 1.3 * i, ("senala" if con_tablero else "jarras") if i == 0 else "suelto", tablero)
@@ -2571,7 +2720,7 @@ def _marco_presenta(plan, fps):
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
     # sin palabra debajo, el número y el título bajaban hasta la frente de quien habla
     # (y con la palabra arriba del número, tampoco queda renglón entre la cabeza y la cifra)
-    arriba = _cifra(plan, 0.0, 4.75 if plan.get("palabra") and not plan.get("palabra_arriba") else 5.3, fps, maximo=3.4)
+    arriba = _cifra(plan, 0.0, 4.75 if plan.get("palabra") and not plan.get("palabra_arriba") else 5.9, fps, maximo=3.4, y=0.0)
     # de cerca: plano medio, cortado a medio muslo (de cuerpo entero el balón se perdía, y el corte de antes caía justo en
     # las rodillas: L58 y 186)
     return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4, "plano": "medio",
