@@ -1,0 +1,107 @@
+{
+  "slug": "por-que-el-penal-se-cobra-a-once-metros",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el penal se cobra a 11 metros? ⚽",
+  "title_en": "Why are penalties taken from 12 yards? ⚽",
+  "miniatura": "¿Por qué a 11 metros?",
+  "description_es": "El penal nació en 1891 con una línea a doce yardas de la portería, y se podía cobrar desde cualquier parte de ella. El punto llegó en 1902. Doce yardas son casi once metros.",
+  "description_en": "The penalty was born in 1891 with a line twelve yards from goal, and it could be taken from anywhere along it. The spot arrived in 1902. Twelve yards is almost eleven meters.",
+  "hashtags": [
+    "Futbol",
+    "Penal",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://robeastaway.com/blog/six-yard-box",
+    "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
+    "https://www.aljazeera.com/amp/sports/2022/11/17/football-penalty-kicks-explained"
+  ],
+  "verificado": "2026-12-28: 1891, línea a 12 yardas y cobro desde cualquier punto (Eastaway y Wikipedia); punto penal en 1902 (las mismas); 11 metros = 12 yardas (Al Jazeera).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el penal se cobra a once metros? Porque la regla nació en yardas: doce.",
+      "narration_en": "Why are penalties taken from eleven meters? Because the rule was born in yards: twelve.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true,
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Al principio, en mil ochocientos noventa y uno, no existía el punto penal.",
+      "narration_en": "At first, in eighteen ninety-one, there was no penalty spot.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1891",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true,
+        "noche": false,
+        "cifra": {
+          "valor": "1891",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Había una línea, y podías patear desde cualquier parte de ella.",
+      "narration_en": "There was a line, and you could shoot from anywhere along it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true,
+        "noche": false
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El punto llegó en mil novecientos dos, frente al centro de la portería.",
+      "narration_en": "The spot arrived in nineteen oh two, facing the center of the goal.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1902",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true,
+        "noche": false,
+        "cifra": {
+          "valor": "1902",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Doce yardas son casi once metros, y ahí se quedó. ¿A qué lado lo tirarías? Comenta.",
+      "narration_en": "Twelve yards is almost eleven meters, and there it stayed. Which side would you aim for? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}

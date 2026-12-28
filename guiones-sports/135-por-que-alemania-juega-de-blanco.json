@@ -1,0 +1,86 @@
+{
+  "slug": "por-que-alemania-juega-de-blanco",
+  "deporte": "futbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué Alemania juega de blanco? ⚽",
+  "title_en": "Why does Germany play in white? ⚽",
+  "miniatura": "¿Por qué Alemania va de blanco?",
+  "description_es": "La bandera alemana es negra, roja y amarilla, pero su selección juega de blanco y negro: son los colores de la vieja bandera de Prusia. El verde de visitante viene de los colores de su federación.",
+  "description_en": "Germany's flag is black, red and gold, but the team plays in white and black: the colors of the old flag of Prussia. The green away shirt comes from the colors of its federation.",
+  "hashtags": [
+    "Futbol",
+    "Alemania",
+    "Camisetas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Germany_national_football_team",
+    "https://sportbible.com/football/football-news/germany-kit-colour-white-flag-euro-2024-623636-20240619"
+  ],
+  "verificado": "2026-12-28: camiseta blanca y pantalón negro por la bandera de Prusia (las dos hablan de los colores prusianos); el verde viene de los colores de la federación (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Alemania juega de blanco si su bandera es negra, roja y amarilla?",
+      "narration_en": "Why does Germany play in white if its flag is black, red and gold?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "GER",
+        "equipo": "GER"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Por una bandera más vieja: la de Prusia, que era blanca y negra.",
+      "narration_en": "Because of an older flag: Prussia's, which was white and black.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "De ahí salió el uniforme clásico: camiseta blanca y pantalón negro.",
+      "narration_en": "That's where the classic kit came from: white shirt and black shorts.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "playera_GER"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Prusia ya no existe, pero la selección sigue vistiendo sus colores.",
+      "narration_en": "Prussia no longer exists, but the team still wears its colors.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Y el verde de visitante? Es el color de su federación. ¿Tú cuál prefieres, el verde o el blanco? Comenta.",
+      "narration_en": "And the green away shirt? That's the federation's color. Which do you prefer, green or white? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

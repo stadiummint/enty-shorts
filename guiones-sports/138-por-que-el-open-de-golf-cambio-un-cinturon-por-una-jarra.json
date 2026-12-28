@@ -1,0 +1,94 @@
+{
+  "slug": "por-que-el-open-de-golf-cambio-un-cinturon-por-una-jarra",
+  "deporte": "golf",
+  "tema": "historia",
+  "title_es": "¿Por qué el Open de golf se gana con una jarra? ⛳",
+  "title_en": "Why do Open golf champions win a jug? ⛳",
+  "miniatura": "¿Por qué una jarra?",
+  "description_es": "El primer premio del Open era un cinturón. En 1870 un golfista ganó por tercera vez seguida y se lo quedó, así que en 1871 no hubo torneo. Tres clubes pagaron entonces la Jarra de Clarete, que se entrega desde 1873.",
+  "description_en": "The Open's first prize was a belt. In 1870 a golfer won for the third year in a row and kept it, so there was no championship in 1871. Three clubs then paid for the Claret Jug, presented since 1873.",
+  "hashtags": [
+    "Golf",
+    "TheOpen",
+    "Trofeos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.theopen.com/latest/claret-jug-all-you-need-to-know",
+    "https://en.wikipedia.org/wiki/Claret_Jug"
+  ],
+  "verificado": "2026-12-28: cinturón ganado para siempre en 1870, sin torneo en 1871, tres clubes con 10 libras cada uno, copia para el campeón desde 1928 (The Open); el cinturón, las 10 libras y la copia también en Wikipedia.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el Open de golf se gana con una jarra? Porque se quedaron sin premio.",
+      "narration_en": "Why is the Open golf trophy a jug? Because they ran out of prizes.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "jarra_clarete",
+        "equipo": "golf-1860"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antes era un cinturón, y quien ganaba tres veces seguidas se lo quedaba.",
+      "narration_en": "They used to give a belt, and anyone who won three in a row kept it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cinturon"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Alguien lo logró en mil ochocientos setenta, y al año siguiente no hubo torneo.",
+      "narration_en": "Someone did it in eighteen seventy, and the next year there was no tournament.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1870",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "1870",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Tres clubes pusieron diez libras cada uno para la Jarra de Clarete.",
+      "narration_en": "Three clubs put in ten pounds each for the Claret Jug.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "sostiene",
+        "objeto": "jarra_clarete"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy el campeón se lleva una copia. ¿Tú preferirías el cinturón? Comenta.",
+      "narration_en": "Today the champion takes home a copy. Would you rather have the belt? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "jarra_clarete"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

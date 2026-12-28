@@ -1,0 +1,113 @@
+{
+  "slug": "por-que-ya-no-hay-raquetas-de-madera",
+  "deporte": "tenis",
+  "tema": "historia",
+  "title_es": "¿Por qué ya nadie juega con raquetas de madera? 🎾",
+  "title_en": "Why does nobody play with wooden rackets anymore? 🎾",
+  "miniatura": "Adiós a la madera",
+  "description_es": "El metal y el grafito dejaron atrás a la madera. El último Grand Slam ganado con una raqueta de madera fue Roland Garros de 1983, y en Wimbledon la última se vio en 1987.",
+  "description_en": "Metal and graphite left wood behind. The last Grand Slam won with a wooden racket was the 1983 French Open, and the last one seen at Wimbledon was in 1987.",
+  "hashtags": [
+    "Tenis",
+    "Raquetas",
+    "RolandGarros",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.si.com/tennis/2013/06/25/evolution-tennis-racket",
+    "https://www.tennismajors.com/our-features/march-19-1989-mecir-makes-it-one-last-title-with-a-wooden-racket-328084.html",
+    "https://en.wikipedia.org/wiki/Tennis_technology",
+    "https://www.lta.org.uk/news/2018/april/rivalries-ramped-up-outfits-embellished-and-technology-changing-the-face-of-the-game/"
+  ],
+  "verificado": "2026-12-28: último Grand Slam con madera, Roland Garros 1983 (Sports Illustrated y Tennis Majors); última en Wimbledon, 1987 (LTA y Wikipedia); los marcos de grafito daban más potencia (Tennis Majors); primer Grand Slam con acero, 1967 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué ya nadie juega con raquetas de madera? Porque el grafito pega más fuerte.",
+      "narration_en": "Why does nobody play with wooden rackets anymore? Because graphite hits harder.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "raqueta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La primera campeona de Grand Slam sin madera ganó en mil novecientos sesenta y siete, con acero.",
+      "narration_en": "The first Grand Slam champion without wood won in nineteen sixty-seven, with steel.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1967",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "1967",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El último título grande con madera fue Roland Garros, en mil novecientos ochenta y tres.",
+      "narration_en": "The last major title with wood was Roland Garros, in nineteen eighty-three.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1983",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "arcilla",
+        "sede": "roland-garros",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "1983",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En Wimbledon, la última se vio cuatro años después.",
+      "narration_en": "At Wimbledon, the last one was seen four years later.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1987",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "wimbledon",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1987",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde entonces, la madera es un recuerdo. ¿Tú jugaste con una raqueta así? Comenta.",
+      "narration_en": "Since then, wood has been a memory. Did you ever play with a racket like that? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "raqueta"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,870 @@
+{
+  "slug": "11-porques-del-golf",
+  "title_es": "11 porqués del golf que casi nadie sabe responder ⛳",
+  "title_en": "11 golf questions almost nobody can answer ⛳",
+  "miniatura": "11 porqués del golf",
+  "description_es": "¿Por qué se grita «fore»? ¿Por qué hay un campo sin banderas? ¿Quién es el hombrecito de la Copa Ryder? Once porqués del golf, contados para quien juega y para quien nunca ha tocado un palo.",
+  "description_en": "Why do golfers shout «fore»? Why does one course have no flags? Who is the little man on the Ryder Cup? Eleven golf questions, for people who play and for people who have never held a club.",
+  "tags": [
+    "golf",
+    "curiosidades del golf",
+    "por qué se dice bogey",
+    "Copa Ryder",
+    "Masters de Augusta",
+    "reglas del golf",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Golf",
+    "DatosCuriosos",
+    "Deportes"
+  ],
+  "verificado": "2026-12-28: cada porqué con 2 fuentes abiertas. Fore: hay varias teorías y se cuentan como teorías. Canastas de Merion: nadie sabe de dónde salieron y así se dice. Costo de la Copa Ryder: 250 libras según rydercup.com (Wikipedia dice casi 300), se usa el oficial. Caddie: la historia de María Estuardo está desmentida y no se cuenta como cierta.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué hay un campo de golf famoso donde los hoyos no tienen bandera, sino una canasta?",
+      "narration_en": "Why is there a famous golf course where the holes have a basket instead of a flag?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy respondemos once porqués del golf, y no necesitas haber jugado nunca para disfrutarlos.",
+      "narration_en": "Today we answer eleven golf questions, and you don't need to have ever played to enjoy them.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un fantasma, un vendedor de semillas, una isla que nació por accidente y una campeona olímpica que nunca se enteró.",
+      "narration_en": "There's a bogeyman, a seed seller, an island born by accident and an Olympic champion who never found out.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El fantasma del bogey",
+      "capitulo_en": "The bogeyman",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.scottishgolfhistory.org/origin-of-golf-terms/bogey/",
+        "https://golf.com/news/features/golf-vocabulary-brief-history-fundamental-words/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un golpe de más en un hoyo se llama bogey? Por un fantasma.",
+          "narration_en": "Why is one stroke over on a hole called a bogey? Because of a bogeyman.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa, un club de Coventry, en Inglaterra, decidió calcular cuántos golpes necesitaba un buen jugador en cada hoyo.",
+          "narration_en": "In eighteen ninety, a club in Coventry, England, worked out how many strokes a good player needed on each hole.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1890",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Así ya no competías solo contra tu rival, sino contra ese número, como si fuera un jugador invisible.",
+          "narration_en": "So you no longer played only against your rival, but against that number, like an invisible player.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En otro club, alguien se quejó: «¡Este jugador suyo es un verdadero Bogey Man!». Así se le dice en inglés al coco.",
+          "narration_en": "At another club, somebody complained: «This player of yours is a regular Bogey man!».",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El nombre gustó tanto que, en un club de militares, hasta le dieron grado: coronel Bogey.",
+          "narration_en": "The name was such a hit that a military club even gave him a rank: Colonel Bogey.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1892",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con los años, ese número pasó a llamarse par, y bogey se quedó para el golpe de más.",
+          "narration_en": "Over the years that number came to be called par, and bogey was left for the extra stroke.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los pájaros del marcador",
+      "capitulo_en": "The birds on the scorecard",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.scottishgolfhistory.org/origin-of-golf-terms/bogey/",
+        "https://golf.com/news/features/golf-vocabulary-brief-history-fundamental-words/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los mejores golpes del golf tienen nombre de ave? Todo empezó con un pajarito.",
+          "narration_en": "Why are golf's best scores named after birds? It all started with a little one.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Estados Unidos ya le decían birdie, pajarito, a hacer un hoyo con un golpe menos que el par.",
+          "narration_en": "In the United States, finishing a hole one under par was already called a birdie.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "¿Y si lo haces con dos menos? Hacía falta un ave más grande: eagle, el águila.",
+          "narration_en": "And two under? That called for a bigger bird: the eagle.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La palabra cruzó el mar, y en mil novecientos diecinueve ya se escuchaba en Gran Bretaña.",
+          "narration_en": "The word crossed the ocean, and by nineteen nineteen it was being heard in Britain.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1919",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Para tres golpes menos, algo que casi nunca se ve, eligieron un ave enorme y difícil de encontrar: el albatros.",
+          "narration_en": "For three under, something you almost never see, they picked a huge bird that's hard to find: the albatross.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El primero que contó la prensa fue en Sudáfrica, en mil novecientos treinta y uno: un hoyo en uno en un par cuatro.",
+          "narration_en": "The first one reported in the press was in South Africa, in nineteen thirty-one: a hole in one on a par four.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1931",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El cadete que carga los palos",
+      "capitulo_en": "The cadet who carries the clubs",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.scottishgolfhistory.org/origin-of-golf-terms/caddie/",
+        "https://www.etymonline.com/word/caddie"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué se llama caddie la persona que carga los palos? La palabra viene del francés.",
+          "narration_en": "Why is the person who carries the clubs called a caddie? The word comes from French.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Viene de cadet, que quería decir el más joven de la familia. Es la misma palabra que nos dio cadete.",
+          "narration_en": "It comes from cadet, which meant the youngest of the family.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En Escocia la adoptaron en el siglo diecisiete, y después cambió de trabajo.",
+          "narration_en": "Scotland picked it up in the seventeenth century, and then the word changed jobs.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1634",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En Edimburgo, los caddies eran mandaderos: llevaban paquetes, recados y hasta agua a las casas.",
+          "narration_en": "In Edinburgh, caddies were errand boys: they carried parcels, messages and even water to people's homes.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Tenían su propia sociedad desde mil setecientos once, con reglas y precios publicados.",
+          "narration_en": "They had their own society from seventeen eleven, with rules and published prices.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1711",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El primero del golf con nombre conocido fue Andrew Dickson. De niño ayudó a un duque en el campo de Leith, y de grande fabricó palos.",
+          "narration_en": "The first golf caddie we know by name was Andrew Dickson. As a boy he helped a duke at Leith, and he grew up to make clubs.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El grito de «fore»",
+      "capitulo_en": "The shout of «fore»",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.scottishgolfhistory.org/origin-of-golf-terms/fore/",
+        "https://golf.com/news/features/golf-vocabulary-brief-history-fundamental-words/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los golfistas gritan «fore» cuando la pelota va hacia la gente? Es un «¡cuidado!», pero con misterio.",
+          "narration_en": "Why do golfers shout «fore» when the ball flies toward people? It means «watch out!», but there's a mystery.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Ya aparecía en un glosario de golf de mil ochocientos cincuenta y siete.",
+          "narration_en": "It was already in a golf glossary from eighteen fifty-seven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1857",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Una teoría habla del forecaddie, un ayudante que se paraba adelante para ver dónde caía la pelota.",
+          "narration_en": "One theory points to the forecaddie, a helper who stood up ahead to see where the ball landed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le gritaban su nombre completo, y de tanto gritarlo se quedó en la primera sílaba.",
+          "narration_en": "They shouted the full name, and after enough shouting only the first syllable was left.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Otra teoría dice que viene del ejército, de un aviso para que los de adelante se agacharan.",
+          "narration_en": "Another theory says it came from the army, as a warning for those in front to duck.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los historiadores todavía no se ponen de acuerdo. Lo seguro es que, si lo escuchas, mejor te cubres la cabeza.",
+          "narration_en": "Historians still don't agree. What's certain is that, if you hear it, you'd better cover your head.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La tierra que nadie quería",
+      "capitulo_en": "The land nobody wanted",
+      "deporte": "golf",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Links_(golf)",
+        "https://www.scottishgolfhistory.org/origin-of-golf-terms/links/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué a los campos de golf junto al mar les dicen links? No tiene nada que ver con internet.",
+          "narration_en": "Why are seaside golf courses called links? It has nothing to do with the internet.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Viene de una palabra muy antigua, hlinc, que quería decir loma o borde.",
+          "narration_en": "It comes from a very old word, hlinc, which meant a ridge.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "931",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Así llamaban en Escocia al terreno de pasto y dunas que queda entre la playa y los campos de cultivo.",
+          "narration_en": "That's what Scots called the grass and dunes between the beach and the farmland.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Era tierra arenosa, mala para sembrar. Pero ahí el pasto crece corto y firme, perfecto para que ruede una pelota.",
+          "narration_en": "The soil was sandy and poor for crops. But the grass there grows short and firm, perfect for a rolling ball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Casi no hay árboles, así que el viento manda: conviene pegarle a la pelota bajito.",
+          "narration_en": "There are hardly any trees, so the wind is in charge: it pays to hit the ball low.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy, en Escocia, menos de uno de cada cinco campos es un links de verdad. Casi todos los históricos lo son.",
+          "narration_en": "Today, in Scotland, fewer than one in five courses is a true links. Most of the historic ones are.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "17",
+            "unidad": "%"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El campo de las canastas",
+      "capitulo_en": "The course with baskets",
+      "deporte": "golf",
+      "fuentes": [
+        "https://golf.com/travel/merion-wicker-baskets-unique-experience/",
+        "https://www.nationalclubgolfer.com/tour/tour/merion-golf-club-wicker-basket-flags/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué en el campo de Merion, en Estados Unidos, los hoyos tienen una canasta en lugar de bandera?",
+          "narration_en": "Why do the holes at Merion, in the United States, have a basket instead of a flag?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La respuesta honesta es que nadie lo sabe. Aparecieron hacia mil novecientos quince.",
+          "narration_en": "The honest answer is that nobody knows. They showed up around nineteen fifteen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1915",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ese año, el encargado del campo, William Flynn, registró el diseño a su nombre.",
+          "narration_en": "That year, the course superintendent, William Flynn, patented the design.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Hay quien dice que la idea salió de los pastores de ovejas.",
+          "narration_en": "Some say the idea came from shepherds.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ellos colgaban una canasta en lo alto del bastón, para que ningún animal se llevara su comida.",
+          "narration_en": "They hung a basket high on their staffs, so no animal could take their lunch.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Otra teoría es más sencilla: hace un siglo muchos campos británicos las usaban, y Merion es el último que las conserva.",
+          "narration_en": "Another theory is simpler: a century ago many British courses used them, and Merion is the last to keep them.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Son rojas en los primeros nueve hoyos y anaranjadas en los otros nueve.",
+          "narration_en": "They're red on the first nine holes and orange on the other nine.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "9"
+          },
+          "sonido": "campana"
+        },
+        {
+          "narration_es": "Y tienen su trampa: una bandera te dice hacia dónde sopla el viento. Una canasta no te dice nada.",
+          "narration_en": "And there's a catch: a flag tells you which way the wind blows. A basket tells you nothing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "silbato"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La isla que nació por accidente",
+      "capitulo_en": "The island born by accident",
+      "deporte": "golf",
+      "fuentes": [
+        "https://golfmonthly.com/news/how-pete-dyes-wife-alice-played-a-pivotal-role-in-shaping-the-iconic-17th-hole-at-tpc-sawgrass",
+        "https://www.pgatour.com/news/2020/03/08/course-preview-nine-things-to-know-tpc-sawgrass-the-players-championship.html",
+        "https://www.golfdigest.com/story/players-championship-tales-of-terror-the-17th-hole-at-tpc-sawgrass",
+        "https://www.si.com/golf/news/this-golf-hole-claimed-more-than-a-million-golf-balls-in-surrounding-water"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el hoyo diecisiete de Sawgrass, en Florida, es una isla? Porque se acabó la arena.",
+          "narration_en": "Why is the seventeenth hole at Sawgrass, in Florida, an island? Because the sand ran out.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El diseñador, Pete Dye, sacaba de ahí la mejor arena para construir el resto del campo.",
+          "narration_en": "The designer, Pete Dye, was digging the best sand there to build the rest of the course.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Sacó tanta que quedó un pozo enorme, y casi no había dónde poner el hoyo.",
+          "narration_en": "He dug so much that it left a huge pit, with hardly anywhere to put the hole.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "«Tenemos un gran problema», le dijo a su esposa, Alice, que también diseñaba campos. Ella propuso rodearlo de agua.",
+          "narration_en": "«We have a big problem», he told his wife, Alice, who also designed courses. She suggested surrounding it with water.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El tiro es corto, de unos ciento veinticinco metros. Pero o caes en la isla, o caes al lago.",
+          "narration_en": "The shot is short, about a hundred and thirty-seven yards. But you either land on the island or in the lake.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "125",
+            "unidad": "m"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hasta los profesionales sufren: en dos mil cinco, Bob Tway necesitó doce golpes para terminar ese hoyo.",
+          "narration_en": "Even the pros suffer: in two thousand five, Bob Tway needed twelve strokes to finish that hole.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Cada año terminan en el agua unas cien mil pelotas. Los buzos bajan a sacarlas.",
+          "narration_en": "Every year about a hundred thousand balls end up in the water. Divers go down to fetch them.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100000"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los hoyos con nombre de flor",
+      "capitulo_en": "The holes named after flowers",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.nbcsports.com/golf/news/masters-in-bloom-more-than-azaleas-and-dogwood-make-up-golfs-most-beautiful-garden",
+        "https://thegolfnewsnet.com/ryan_ballengee/2024/04/10/masters-augusta-national-golf-club-hole-names-why-named-plants-17937/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los dieciocho hoyos de Augusta, la casa del Masters, tienen nombre de planta?",
+          "narration_en": "Why are all eighteen holes at Augusta, home of the Masters, named after plants?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Porque antes de ser un campo de golf, ese terreno era un vivero.",
+          "narration_en": "Because before it was a golf course, that land was a plant nursery.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "18"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo abrieron en mil ochocientos cincuenta y ocho un barón belga, Louis Berckmans, y su hijo Prosper. Traían árboles de todo el mundo.",
+          "narration_en": "It was opened in eighteen fifty-eight by a Belgian baron, Louis Berckmans, and his son Prosper. They brought in trees from all over the world.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1858",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Se cree que hoy hay unas ochenta mil plantas y árboles con flor en todo el campo.",
+          "narration_en": "Today the course is believed to have about eighty thousand flowering plants and trees.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "80000"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El vivero cerró en mil novecientos dieciocho, y años después el golfista Bobby Jones encontró el lugar.",
+          "narration_en": "The nursery closed in nineteen eighteen, and years later the golfer Bobby Jones found the place.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1918",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El hoyo trece se llama Azalea, y ahí crecen unas mil seiscientas. Todas se podan a mano.",
+          "narration_en": "The thirteenth is called Azalea, and about sixteen hundred of them grow there. All are pruned by hand.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1600"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "El dieciocho se llama Holly, acebo, y el cinco, Magnolia. Es un campo de golf que también es un jardín.",
+          "narration_en": "The eighteenth is Holly, and the fifth is Magnolia. It's a golf course that is also a garden.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El hombrecito de la Copa Ryder",
+      "capitulo_en": "The little man on the Ryder Cup",
+      "deporte": "golf",
+      "fuentes": [
+        "https://rydercup.com/news-media/five-things-to-know-about-the-ryder-cup-trophy",
+        "https://en.wikipedia.org/wiki/Samuel_Ryder",
+        "https://rydercup.com/news-media/meet-samuel-ryder-the-man-behind-the-ryder-cup"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién es el hombrecito que está arriba de la Copa Ryder? No es el señor Ryder.",
+          "narration_en": "Who is the little man on top of the Ryder Cup? It isn't Mister Ryder.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Samuel Ryder era un comerciante inglés que se hizo rico vendiendo sobres de semillas a un penique.",
+          "narration_en": "Samuel Ryder was an English businessman who did well selling packets of seeds for a penny.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se enfermó, y un amigo le recomendó el golf para tomar aire. Empezó a los cincuenta años.",
+          "narration_en": "He fell ill, and a friend recommended golf for the fresh air. He took it up at fifty.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "50"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le gustó tanto que contrató a un maestro para él solo: Abe Mitchell, uno de los mejores de su época.",
+          "narration_en": "He liked it so much that he hired a private teacher: Abe Mitchell, one of the best of his day.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos veintisiete pagó doscientas cincuenta libras por una copa de oro para el duelo entre británicos y estadounidenses.",
+          "narration_en": "In nineteen twenty-seven he paid two hundred and fifty pounds for a gold cup for the match between Britain and the United States.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1927",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El trofeo mide apenas cuarenta y tres centímetros, más o menos lo que un antebrazo.",
+          "narration_en": "The trophy is just seventeen inches tall, about the length of a forearm.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "43",
+            "unidad": "cm"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Y arriba no se puso él. Puso a su maestro, que sigue ahí, listo para pegarle a la pelota.",
+          "narration_en": "And he didn't put himself on top. He put his teacher, who is still up there today.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La campeona que nunca se enteró",
+      "capitulo_en": "The champion who never knew",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.igfgolf.org/olympic-games/history",
+        "https://www.nbcolympics.com/news/golf-101-olympic-history"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Se puede ser campeona olímpica y no saberlo? A la golfista Margaret Abbott le pasó.",
+          "narration_en": "Can you be an Olympic champion and not know it? It happened to the golfer Margaret Abbott.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos estaba de visita en París y se inscribió en un torneo de nueve hoyos.",
+          "narration_en": "In nineteen hundred she was visiting Paris and entered a nine-hole tournament.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ganó con cuarenta y siete golpes, creyendo que era el campeonato femenino de la ciudad.",
+          "narration_en": "She won with forty-seven strokes, thinking it was the city's ladies' championship.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "47"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Eran los Juegos Olímpicos. Fue la primera campeona olímpica de Estados Unidos, y murió en mil novecientos cincuenta y cinco sin saberlo.",
+          "narration_en": "It was the Olympic Games. She was the first American woman to win Olympic gold, and she died in nineteen fifty-five without knowing.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El golf se jugó otra vez en mil novecientos cuatro y desapareció. En Londres, cuatro años después, solo quedó un inscrito y se canceló.",
+          "narration_en": "Golf was played again in nineteen oh four and then vanished. In London, four years later, only one player was left and it was called off.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El canadiense que ganó en mil novecientos cuatro, George Lyon, había empezado a jugar a los treinta y ocho años.",
+          "narration_en": "The Canadian who won in nineteen oh four, George Lyon, had taken up the game at thirty-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "38"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Volvió en Río, en dos mil dieciséis: ciento doce años de espera. Ganaron el británico Justin Rose y la coreana Inbee Park.",
+          "narration_en": "It came back in Rio, in twenty sixteen: a hundred and twelve years of waiting. Britain's Justin Rose and Korea's Inbee Park won.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "112"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La bandera que ya no se quita",
+      "capitulo_en": "The flag that stays in",
+      "deporte": "golf",
+      "fuentes": [
+        "https://www.usga.org/content/usga/home-page/rules-hub/rules-modernization/major-changes/ball-played-from-the-putting-green-hits-unattended-flagstick-in-hole.html",
+        "https://golf.com/instruction/2019-rules-changes-leave-flagstick-putting/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué antes todos quitaban la bandera del hoyo para el último golpe, y ahora muchos la dejan?",
+          "narration_en": "Why did everyone use to take the flag out for the last putt, and now many leave it in?",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Porque te costaba caro. Si pegabas desde el green y la pelota tocaba el asta, eran dos golpes de castigo.",
+          "narration_en": "Because it was costly. If you putted from the green and the ball hit the stick, it was a two-stroke penalty.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Alguien tenía que ir, sacarla, cuidarla y volver a ponerla. En cada hoyo, todo el día.",
+          "narration_en": "Somebody had to walk over, pull it out, hold it and put it back. On every hole, all day long.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En dos mil diecinueve cambió la regla: ahora puedes dejarla puesta, y si la tocas no pasa nada.",
+          "narration_en": "In twenty nineteen the rule changed: now you can leave it in, and if you hit it, nothing happens.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2019",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La idea era que las rondas fueran más rápidas, sobre todo para quien juega sin caddie.",
+          "narration_en": "The idea was to speed up play, especially for people without a caddie.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Y ayuda a meter la pelota? Los que hacen las reglas creen que se empareja: a veces la frena y a veces la bota hacia afuera.",
+          "narration_en": "Does it help the ball go in? The rule makers think it evens out: sometimes it stops the ball, and sometimes it knocks it away.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un coco, un sobre de semillas, una isla sin arena. El golf parece un deporte serio, pero está lleno de casualidades.",
+      "narration_en": "A bogeyman, a packet of seeds, an island with no sand. Golf looks like a serious sport, but it's full of happy accidents.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál no te sabías? Y si juegas, cuéntanos en los comentarios tu mejor golpe, aunque nadie lo haya visto.",
+      "narration_en": "Which one was new to you? And if you play, tell us about your best shot in the comments, even if nobody saw it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

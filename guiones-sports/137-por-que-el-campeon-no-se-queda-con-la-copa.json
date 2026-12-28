@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-el-campeon-no-se-queda-con-la-copa",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el campeón del mundo no se queda con la copa? ⚽",
+  "title_en": "Why don't World Cup winners keep the trophy? ⚽",
+  "miniatura": "El campeón no se la queda",
+  "description_es": "La copa original del Mundial es de la FIFA. El campeón la levanta y después recibe otra, bañada en oro. Brasil sí se quedó con la anterior, la Jules Rimet, al ganar su tercer Mundial en 1970; la robaron en 1983.",
+  "description_en": "The original World Cup trophy belongs to FIFA. The champions lift it and then receive another one, gold-plated. Brazil did keep the previous one, the Jules Rimet, after a third title in 1970; it was stolen in 1983.",
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "CopaDelMundo",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://inside.fifa.com/organisation/news/world-cup-trophy-tour-rodri-spain-jules-rimet-brazil-salmon",
+    "https://www.goal.com/en/news/do-world-cup-winners-keep-trophy/blt660b8950f995c792",
+    "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy",
+    "https://en.wikipedia.org/wiki/1970_FIFA_World_Cup_final"
+  ],
+  "verificado": "2026-12-28: el campeón recibe una copa bañada en oro y la original se queda en la FIFA (FIFA y Goal); poco más de 6 kg y 18 quilates (FIFA y Wikipedia); Brasil se quedó la Jules Rimet en 1970 y la robaron en 1983 (Goal y Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el campeón del mundo no se queda con la copa? Porque la original es de la FIFA.",
+      "narration_en": "Why don't World Cup winners keep the trophy? Because the original belongs to FIFA.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "copa_mundial"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La levanta en el festejo, y luego le dan otra, bañada en oro.",
+      "narration_en": "They lift it at the party, then get another one, gold-plated.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La verdadera pesa poco más de seis kilos.",
+      "narration_en": "The real one weighs a little over six kilos.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "6",
+        "unidad": "kg"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "copa_mundial",
+        "cifra": {
+          "valor": "6",
+          "etiqueta": "KILOS",
+          "etiqueta_en": "KILOS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Brasil sí se quedó con la anterior, por ganar tres Mundiales.",
+      "narration_en": "Brazil did keep the previous one, for winning three World Cups.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "jules_rimet",
+        "equipo": "BRA"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Se la robaron en mil novecientos ochenta y tres y nunca apareció. ¿Tú prestarías la original? Comenta.",
+      "narration_en": "It was stolen in nineteen eighty-three and never found. Would you lend out the original? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "titulo_periodico": "1983",
+        "objeto": "jules_rimet"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "por-que-los-bates-son-de-madera",
+  "deporte": "beisbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué en Grandes Ligas los bates son de madera? ⚾",
+  "title_en": "Why are Major League bats made of wood? ⚾",
+  "miniatura": "¿Por qué bates de madera?",
+  "description_es": "El reglamento de Grandes Ligas pide que el bate sea una sola pieza de madera maciza. El aluminio es hueco, funciona como un trampolín y la pelota sale más rápido, con menos tiempo para reaccionar.",
+  "description_en": "The Major League rulebook says the bat must be one piece of solid wood. Aluminum is hollow, works like a trampoline and sends the ball off faster, leaving less time to react.",
+  "hashtags": [
+    "Beisbol",
+    "GrandesLigas",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.baseball-reference.com/bullpen/Baseball_bat",
+    "https://www.health.harvard.edu/blog/play-ball-will-new-rules-for-bats-make-baseball-safer-2-201103312177",
+    "https://www.mentalfloss.com/sports/baseball/aluminum-bats-mlb"
+  ],
+  "verificado": "2026-12-28: una sola pieza de madera maciza (reglamento citado en Baseball Reference); efecto trampolín, pelota más rápida y menos tiempo para reaccionar (Harvard Health); metal prohibido en Grandes Ligas (Mental Floss).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué en Grandes Ligas los bates son de madera y no de aluminio?",
+      "narration_en": "Why are Major League bats made of wood and not aluminum?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El reglamento es claro: una sola pieza de madera maciza.",
+      "narration_en": "The rulebook is clear: one piece of solid wood.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El aluminio es hueco: funciona como un trampolín y la pelota sale más rápido.",
+      "narration_en": "Aluminum is hollow: it works like a trampoline, and the ball comes off faster.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con ese bate, el pitcher tendría menos tiempo para reaccionar.",
+      "narration_en": "With that bat, the pitcher would have less time to react.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "lanzar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "El metal sí se usa en muchas ligas de aficionados. ¿Tú con cuál bateabas, madera o aluminio? Comenta.",
+      "narration_en": "Metal is still used in many amateur leagues. Which one did you swing, wood or aluminum? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

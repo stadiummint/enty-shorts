@@ -1,0 +1,103 @@
+{
+  "slug": "los-tacos-que-ayudaron-a-ganar-un-mundial",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Cómo ayudaron unos tacos de fútbol a ganar un Mundial? ⚽",
+  "title_en": "How did a set of studs help win a World Cup? ⚽",
+  "miniatura": "Los tacos del Mundial",
+  "description_es": "En la final del Mundial de 1954 llovía fuerte en Berna. Alemania Federal llevaba zapatos con tacos que se atornillan y se cambian según la cancha. Perdía 2-0 contra Hungría, que tenía cuatro años sin perder, y ganó 3-2.",
+  "description_en": "It poured in Bern during the 1954 World Cup final. West Germany wore boots with screw-in studs that could be changed to suit the pitch. They were 2-0 down to Hungary, unbeaten for four years, and won 3-2.",
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "Alemania",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/1954_FIFA_World_Cup_final",
+    "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/screw-stud-football-shoe",
+    "https://inside.fifa.com/news/the-walter-weather-miracle-men-in-numbers-2925637"
+  ],
+  "verificado": "2026-12-28: lluvia, tacos intercambiables y ventaja en el pasto mojado (oficina alemana de patentes y Wikipedia); 2-0 y 3-2 (Wikipedia y FIFA); Hungría sin perder desde 1950 (FIFA). El número de partidos invictos no coincide y no se dice.",
+  "scenes": [
+    {
+      "narration_es": "¿Unos tacos de fútbol pueden ayudar a ganar un Mundial? Pasó en mil novecientos cincuenta y cuatro.",
+      "narration_en": "Can a set of studs help win a World Cup? It happened in nineteen fifty-four.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "senalar",
+        "equipo": "GER-1982",
+        "cifra": {
+          "valor": "1954",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Alemania jugaba la final contra Hungría, que llevaba cuatro años sin perder.",
+      "narration_en": "Germany faced Hungary in the final, a team unbeaten for four years.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "GER",
+        "visitante": "HUN",
+        "goles_local": 0,
+        "goles_visitante": 2,
+        "extra": "1954"
+      },
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "senalar",
+        "marcador": [
+          "GER",
+          "HUN",
+          "0",
+          "2"
+        ]
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Llovía fuerte, y los alemanes traían algo nuevo: tacos que se atornillan.",
+      "narration_en": "It was pouring, and the Germans had something new: screw-in studs.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Así ajustaron sus zapatos a la cancha mojada.",
+      "narration_en": "So they adjusted their boots to the wet pitch.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "sostiene",
+        "objeto": "balon_cafe"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Perdían dos a cero y ganaron tres a dos. ¿Tú juegas mejor con lluvia? Comenta.",
+      "narration_en": "They were two down and won three to two. Do you play better in the rain? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "lodo",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "campana"
+    }
+  ]
+}

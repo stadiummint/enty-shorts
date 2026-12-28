@@ -1,0 +1,100 @@
+{
+  "slug": "por-que-el-triple-de-la-esquina-es-mas-corto",
+  "deporte": "basquet",
+  "tema": "reglas",
+  "title_es": "¿Por qué el triple de la esquina es más corto? 🏀",
+  "title_en": "Why is the corner three shorter? 🏀",
+  "miniatura": "El triple más corto",
+  "description_es": "En la NBA el triple de frente se tira a 7.24 metros del aro y el de la esquina a 6.71. Si la línea siguiera redonda, casi tocaría la banda; por eso se vuelve recta en los lados.",
+  "description_en": "In the NBA the three-point line is 23 feet 9 inches from the hoop at the top and 22 feet in the corners. If the arc kept curving it would almost touch the sideline, so it straightens out.",
+  "hashtags": [
+    "Basquet",
+    "NBA",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Three-point_field_goal",
+    "https://www.cbssports.com/nba/news/what-the-shortened-nba-3-point-line-of-the-mid-1990s-says-about-the-future-of-long-range-shooting"
+  ],
+  "verificado": "2026-12-28: 7.24 m de frente y 6.71 m en la esquina (las dos, en pies); si siguiera curva quedaría a menos de 2 pies de la banda, y por eso corre recta (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el triple de la esquina es más corto en la NBA? Porque la línea no cabe.",
+      "narration_en": "Why is the corner three shorter in the NBA? Because the line doesn't fit.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "De frente, está a siete metros con veinticuatro del aro.",
+      "narration_en": "At the top, it's twenty-three feet nine inches from the hoop.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "7.24",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "7.24",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Si siguiera redonda, en la esquina casi tocaría la orilla de la cancha.",
+      "narration_en": "If it kept curving, in the corner it would almost touch the edge of the court.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Por eso ahí se vuelve recta, a seis metros con setenta y uno.",
+      "narration_en": "So there it goes straight, at twenty-two feet.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "6.71",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "6.71",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Medio metro menos, y vale los mismos tres puntos. ¿Tú desde dónde tirarías? Comenta.",
+      "narration_en": "Almost two feet closer, and it's worth the same three points. Where would you shoot from? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}
