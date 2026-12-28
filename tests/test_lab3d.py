@@ -442,6 +442,61 @@ class Laboratorio(unittest.TestCase):
         self.assertIn('"RAQUETA_DE_CANTO"', encuadre)
         self.assertTrue(0.3 <= _constantes("escena_lab3d.py", "CANTO")[0] <= 0.5)
 
+    def test_una_raya_del_piso_no_va_pegada_a_la_orilla_de_abajo(self):
+        """La pregunta del tenis salía con una raya de la cancha pegada a la orilla de abajo del cuadro: una tira blanca a lo
+        ancho, como un defecto del video. La cámara descarta esa toma y el control la mide (de paso no cuenta)."""
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        toma = src[src.index("\ndef _malas_en_la_toma("):]
+        self.assertIn("_raya_en_la_orilla(pos, mira, lente)", toma[:toma.index("\ndef ", 10)])
+        encuadre = src[src.index("\ndef _revisar_encuadre("):]
+        encuadre = encuadre[:encuadre.index("\ndef ", 10)]
+        self.assertIn('"LINEA_EN_LA_ORILLA"', encuadre)
+        self.assertIn('regla.startswith("LINEA_")', encuadre)                # se mide como las demás líneas: de paso no cuenta
+        raya = src[src.index("\ndef _raya_en_la_orilla("):]
+        raya = raya[:raya.index("\ndef ", 10)]
+        self.assertIn("orilla - encima >= SALTO_FONDO", raya)                # la orilla, más clara que el piso de encima
+        self.assertGreaterEqual(len(_constantes("escena_lab3d.py", "COLUMNAS_ORILLA")[0]), 5)
+
+    def test_el_peloteo_se_ve_desde_arriba_y_del_lado_de_la_raya(self):
+        """Desde 6.5 de alto la banda de la red pasaba detrás de la cabeza de la jugadora, y desde su izquierda la raya del
+        centro se le perdía detrás de las piernas. La cámara va más alta que 2.03 + 0.441 × 13 (la altura desde la que la
+        banda, a 13 de distancia, le queda por arriba de la coronilla) y del lado de la raya; quien espera, sostiene la
+        raqueta con las dos manos y no lleva la mano libre abierta sobre el abdomen (241)."""
+        import re
+        tenis = (ROOT / "sports" / "tenis_lab3d.py").read_text(encoding="utf-8")
+        peloteo = tenis[tenis.index("\ndef peloteo("):]
+        peloteo = peloteo[:peloteo.index("\ndef ", 10)]
+        toma = re.search(r"tomas = \[\(1, frames, Vector\(\(([-\d.]+), red - ([\d.]+), ([\d.]+)\)\), Vector\(\(([-\d.]+), red - ([\d.]+), ([\d.]+)\)\)", peloteo)
+        self.assertIsNotNone(toma)
+        x0, lejos0, alto0, x1, lejos1, alto1 = map(float, toma.groups())
+        ella = float(re.search(r"sitios = \(\(([-\d.]+), red - ([\d.]+)", peloteo).group(1))
+        de_la_red = float(re.search(r"sitios = \(\(([-\d.]+), red - ([\d.]+)", peloteo).group(2))
+        for x, lejos, alto in ((x0, lejos0, alto0), (x1, lejos1, alto1)):
+            banda = 0.914 * 2.2                                              # la red al centro, en unidades
+            sobre_ella = alto * de_la_red / lejos + banda * (1 - de_la_red / lejos)      # por dónde le pasa la banda
+            self.assertGreater(sobre_ella, 2.3 * 1.95, (x, lejos, alto))     # arriba de su coronilla, con aire
+            self.assertGreater(x, ella)                                      # del lado de la raya del centro (x = 0)
+        self.assertIn('p.dedos_actor = {"l": "agarra"}', peloteo)
+        listo = _constantes("tenis_lab3d.py", "LISTO")[0]
+        puno, libre = listo[0], listo[3]
+        self.assertLess(sum((a - b) ** 2 for a, b in zip(puno, libre)) ** 0.5, 0.2)      # la mano libre, junto a la raqueta
+
+    def test_de_espaldas_no_asoman_las_pestanas(self):
+        """Vista de espaldas, la pieza de pestañas y cejas del actor asomaba fuera del contorno de la cara (240): en los
+        cuadros en que la cara ya no se le ve a la cámara, no se dibujan; y no reaparecen cuando el actor está escondido."""
+        import math
+        act = (ROOT / "sports" / "actuacion_lab3d.py").read_text(encoding="utf-8")
+        f = act[act.index("\ndef de_espaldas("):]
+        f = f[:f.index("\ndef ", 10)]
+        self.assertIn('act.malla("eyelashes"), act.malla("eyebrows")', f)
+        self.assertIn("fuera = cabeza.hide_render or frente.dot(hacia) < ESPALDAS", f)
+        self.assertIn('o.keyframe_insert("hide_render", frame=f)', f)
+        self.assertIn("ESPALDAS = math.cos(math.radians(105))", act)
+        self.assertLess(math.cos(math.radians(105)), 0)                      # de perfil todavía se ven
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        vestir = src[src.index("\ndef vestir_actores("):]
+        self.assertIn("A.de_espaldas(act, p, cuadros)", vestir[:vestir.index("\ndef ", 10)])
+
     def test_el_techo_de_la_tribuna_no_es_blanco_de_dia(self):
         """Una camiseta blanca se perdía contra el canto casi blanco del techo, de los hombros para arriba (220 y 254): de
         día el techo y sus postes van a media luz. De noche siguen como estaban."""
