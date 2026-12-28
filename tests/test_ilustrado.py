@@ -191,6 +191,14 @@ class Reintento3D(unittest.TestCase):
         from sports import largo
         self.assertIn('else "medalla"', inspect.getsource(largo._stinger))
 
+    def test_todo_objeto_se_dibuja_desde_el_primer_cuadro(self):
+        """27 dic: el cinturón (044) y la canasta (068) tiraban el video al entrar con tamaño cero; se saltaban cada noche."""
+        for obj in sorted(calidad2d.OBJETOS):
+            for lugar in ("objeto", "taller"):
+                ilustrado.dibujar_escena({"lugar": lugar, "objeto": obj}, 0.0, 3.0, 1, 1)
+        with mock.patch.object(ilustrado, "dibujar_escena", side_effect=lambda p, t, *a, **k: 1 / t):
+            self.assertIn("ESCENA_FALLA", reglas({"lugar": "objeto", "objeto": "canasta"}))
+
 
 if __name__ == "__main__":
     unittest.main()

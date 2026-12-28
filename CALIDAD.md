@@ -52,7 +52,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `SIGLA_SUELTA` | la cifra o un equipo del marcador es una sigla de 2 a 4 letras (MEX, NBA, RUT) en vez de bandera o palabra | regla de SM (no siglas sueltas); 21 dic: marcadores «JPN-URS» y «SCO-ENG» | código de país → escena `bandera`; `marcador()` dibuja la bandera si el código está en `BANDERAS`; clubes y universidades, nombre completo. 24 dic: `--cola` también lo mide en los marcadores de los largos; el 3D pone la bandera (`assets/sports/banderas`) o el nombre completo del club en un letrero |
 | `ACCION_CONTRADICE` | la voz habla de un pitcher, un lanzamiento o un pase y el dibujo batea o patea | revisión del 25 dic: «El pase hacia adelante»; en la cola, 064 | `accion: lanzar` |
 | `ESCENA_VACIA` | el cuadro es casi de un solo color | — | — |
-| `ESCENA_FALLA` | la escena truena al dibujarse | — | — |
+| `ESCENA_FALLA` | la escena truena al dibujarse, también en su primer cuadro | revisión del 27 dic: 044 y 068 no se producían | los objetos de tamaño cero no se dibujan |
 | `OTRO_DEPORTE` | un deporte que no es fútbol dibujado con el estadio o el balón de fútbol; balón o pelota en atletismo, natación o ciclismo | revisión del 18 dic: 49 escenas de la cola (voleibol, tenis, americano, básquet) salían con balón de fútbol y todos los cierres en el estadio de fútbol | `_plan` usa el lugar y el objeto de cada deporte, también en el cierre; balones nuevos de voleibol, básquet y americano; el estadio dibuja el objeto del plan |
 | `TEXTO_TAPA_CARA` | número, etiqueta o título encima de la cara de un personaje (más de 5% de la cabeza) | revisión del 18 dic: «1966 AÑO», «3 KILOS» y «1986 WIMBLEDON» sobre la cabeza de quien señala | cuando alguien señala o sostiene algo a la izquierda, la cifra va a la derecha (x = 64% del ancho); en béisbol a 66% |
 
@@ -385,6 +385,7 @@ python -m salud.programa --tabla         # la programación del día
 | Un número sin decir qué cuenta | «El defensa… fuera de lugar» y «La NFL en el Estadio Azteca» | regla `CIFRA_SIN_PALABRA` |
 | Largos de Sports: la cortinilla de ping-pong, esquí y otros datos `general` traía un balón de fútbol | «10 porqués del deporte» | `largo._stinger()` usa una medalla; prueba en `tests/test_ilustrado.py` |
 | Las banderitas de la alberca no salían y quien nada de espalda nadaba crol | en la cola, 076 | `estilo: espalda`, `banderitas: true` y objeto `banderitas`; regla `VOZ_SIN_DIBUJO` |
+| El video no se producía y su guion se quedaba en la cola: al entrar con tamaño cero, la canasta y el cinturón fallaban | 044 y 068, varias noches; en la cola, 103 y 130 | `ilustrado.objeto()` no dibuja nada de tamaño cero; `ESCENA_FALLA` mide también el primer cuadro; prueba en `tests/test_ilustrado.py` |
 | Un pitcher salía bateando | en la cola, 072, escena 2 | `accion: lanzar` |
 | Laboratorio 3D: quien ya lanzó se quedaba quieto dos segundos (`ESCENA_QUIETA`) | en la cola, 072, escena 2 | `lanzar_lab3d.py`: respira con las manos más del doble de amplio |
 

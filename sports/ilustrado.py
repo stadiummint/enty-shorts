@@ -1207,6 +1207,8 @@ def jabalina(ctx, x, y, tam, angulo):
 
 def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     """Un objeto del guion dibujado en (x, y) con ese radio aproximado."""
+    if tam < 1:          # al entrar crece desde cero: de tamaño 0, la canasta y el cinturón tiraban el video (27 dic)
+        return
     _anota((x - tam, y - tam, x + tam, y + tam), "objeto", nombre)
     if nombre in ("balon", "balon_clasico", "futbol"):
         balon_clasico(ctx, x, y, tam, t * 0.8)

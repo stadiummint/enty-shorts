@@ -143,10 +143,15 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         err("OTRO_DEPORTE", f"{dep} con {obj}: aquí va medalla o el objeto del deporte", 0)
     habla = max(0.5, dur - config.SCENE_PAD_S)
     momentos = sorted({min(dur - 0.05, x) for x in (1.0, dur * 0.35, dur * 0.6, dur * 0.85, habla - 0.1)})
+    semilla_t = 11 + idx * 7 if semilla is None else semilla
+    try:                                   # el primer cuadro, cuando todo entra desde tamaño cero (27 dic: 044 y 068)
+        ilustrado.dibujar_escena(plan, 0.0, dur, idx, semilla_t, idioma, prota=prota)
+    except Exception:
+        err("ESCENA_FALLA", traceback.format_exc(limit=2).strip().splitlines()[-1][:160], 0)
     for t in momentos:
         ilustrado.CAJAS = []
         try:
-            img = ilustrado.dibujar_escena(plan, t, dur, idx, 11 + idx * 7 if semilla is None else semilla, idioma,
+            img = ilustrado.dibujar_escena(plan, t, dur, idx, semilla_t, idioma,
                                            prota=prota)
             ilustrado.subtitulos(img, frase, t, habla)
         except Exception:
