@@ -166,6 +166,62 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
                 b.keyframe_insert("rotation_euler", frame=f)
 
 
+def punto_de_la_cabeza(act, reposo: Vector) -> Vector:
+    """Dónde está en este cuadro un punto de la cabeza dado con el actor en reposo (metros del actor)."""
+    b = act.pb["FK-Head"]
+    return act.rig.matrix_world @ (b.matrix @ (b.bone.matrix_local.inverted() @ reposo))
+
+
+def barbilla(act) -> Vector:
+    """La punta de la barbilla del actor en reposo, leída de su malla (cada actor la tiene a otra altura)."""
+    if getattr(act, "_barbilla", None) is None:
+        from sports import reparto_lab3d
+        alto = reparto_lab3d.CABEZA[act.nombre]["barba"]
+        cara = act.malla("head") or act.malla("body")
+        frente = [v.co for v in cara.data.vertices if abs(v.co.x) < 0.012 and alto - 0.015 < v.co.z < alto + 0.03]
+        act._barbilla = min(frente, key=lambda v: v.y).copy() if frente else Vector((0.0, -0.15, alto + 0.02))
+    return act._barbilla
+
+
+def _mano_a(act, m: _Mano, lado: str, punto: Vector, dedos: Vector, palma: Vector, del_puno: Vector, polo: Vector, f: int) -> float:
+    """La mano `lado` con los dedos hacia `dedos` y la palma viendo a `palma` (ejes del mundo), de modo que el punto de
+    la mano `del_puno` (medido desde la muñeca, en reposo) quede en `punto`. Regresa lo que faltó para llegar."""
+    dedos = dedos.normalized()
+    palma = (palma - dedos * palma.dot(dedos)).normalized()
+    quiere = Matrix((dedos, palma, dedos.cross(palma))).transposed()
+    trae = Matrix((m.dir, m.abajo, m.dir.cross(m.abajo))).transposed()
+    gira = quiere @ trae.inverted()
+    inv = act.rig.matrix_world.to_3x3().normalized().inverted()
+    return _brazo(act, lado, punto - gira @ del_puno * act.s, polo, inv @ gira @ m.reposo, f)
+
+
+def pensativo(act, cuadros: list) -> list:
+    """El puño derecho debajo de la barbilla y la mano izquierda sosteniendo ese codo, medidos en este actor y en cada
+    cuadro (la cabeza se mueve mientras piensa). Con las medidas del muñeco el puño quedaba en la clavícula y la otra mano
+    en el aire (lista del 28 dic: L10, L11 y L43). Regresa a cuánto quedaron los nudillos de la barbilla en cada cuadro
+    (metros del actor)."""
+    sc = bpy.context.scene
+    md, mi = _Mano(act, "r"), _Mano(act, "l")
+    punta = barbilla(act)
+    nudillo = act.pb["FK-Middle1.R"].bone.head_local - md.muneca          # de la muñeca a lo alto del puño cerrado
+    lejos = []
+    for f in cuadros:
+        sc.frame_set(f)
+        act._upd()
+        ejes = act.rig.matrix_world.to_3x3().normalized()               # +x a su izquierda, -y al frente
+        barba = punto_de_la_cabeza(act, punta)
+        toca = barba + ejes @ Vector((0.0, -0.004, -0.028)) * act.s      # justo debajo de la barbilla
+        _mano_a(act, md, "r", toca, ejes @ Vector((0.38, -0.12, 0.92)), ejes @ Vector((-0.25, 1.0, 0.1)), nudillo,
+                ejes @ Vector((-0.5, -0.45, -0.75)), f)
+        act._upd()
+        codo = act.mundo("FK-Forearm.R")
+        _mano_a(act, mi, "l", codo + ejes @ Vector((0.012, -0.006, -0.04)) * act.s, ejes @ Vector((-1.0, -0.1, 0.12)),
+                ejes @ Vector((0.0, 0.3, 0.95)), mi.dir * mi.largo + mi.abajo * mi.grueso, ejes @ Vector((0.75, -0.2, -0.65)), f)
+        act._upd()
+        lejos.append((act.mundo("FK-Middle1.R") - barba).length / act.s)
+    return lejos
+
+
 def hondura(act, centro: Vector, r: float) -> tuple[float, int]:
     """(cuánto entra la piel del actor en el balón, cuántos vértices lo tocan) en el cuadro actual, en unidades."""
     o = act.malla("body")

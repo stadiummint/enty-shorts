@@ -24,6 +24,7 @@ PIELES = ((238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 
 PELOS = ((30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20))
 MADERA, PIEDRA = (158, 107, 64), (204, 189, 158)
 SUPERFICIE = {"roland-garros": "arcilla", "wimbledon": "pasto"}      # la cancha de cada torneo, si el guion no la dice
+RECTA = [False]                   # gradas sin curva: el telón de la cancha de tenis va lejos y se ven varias copias (hacía olas)
 
 
 @lru_cache(maxsize=1)
@@ -90,6 +91,8 @@ class Telon:
 
     def yc(self, v: float, x: float, curva: float) -> float:
         """La orilla de una grada: sube hacia los lados porque el óvalo se acerca a la cámara; ya fuera del cuadro, menos."""
+        if RECTA[0]:
+            return self.y(v)
         q = (x - W / 2) / (CW / 2)
         return self.y(v) - curva * CH * q * q / (1 + 0.22 * q * q)
 

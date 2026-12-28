@@ -105,7 +105,31 @@ def _pizarron(objeto: str | None) -> Path:
             for g in (0.45, -0.45):
                 d.line((x, y, x + s * 26 * math.cos(ang + g), y + s * 26 * math.sin(ang + g)), fill=tenue, width=6)
 
-    if objeto == "balon_americano":
+    if objeto == "capas":                                  # el corte de la cancha: de arriba abajo, como el bloque de la mesa
+        x0, x1, y = 150, 720, 150
+        rnd = random.Random(5)
+        for alto, que in ((16, "ladrillo"), (120, "caliza"), (130, "grava"), (230, "piedra")):
+            if que == "ladrillo":
+                d.rectangle((x0, y, x1, y + alto), fill=(226, 120, 84))
+            else:
+                d.rectangle((x0, y, x1, y + alto), outline=gis, width=8)
+            if que == "caliza":
+                for k in range(x0 + 40, x1 + alto, 46):                     # rayado: la capa blanca
+                    d.line((max(x0, k - alto), y + min(alto, k - x0) - 6, min(x1, k), y + max(0, k - x1) + 6), fill=tenue, width=5)
+            for _ in range({"grava": 70, "piedra": 26}.get(que, 0)):
+                r = rnd.uniform(9, 16) if que == "grava" else rnd.uniform(26, 50)
+                a, b = rnd.uniform(x0 + r + 8, x1 - r - 8), rnd.uniform(y + r + 8, y + alto - r - 8)
+                d.ellipse((a - r, b - r * 0.8, a + r, b + r * 0.8), outline=gis if que == "piedra" else tenue, width=6 if que == "piedra" else 5)
+            y += alto
+        d.line((x1 + 60, 150, x1 + 130, 150), fill=(226, 120, 84), width=7)           # la cota de la capa roja: dos flechas
+        d.line((x1 + 60, 166, x1 + 130, 166), fill=(226, 120, 84), width=7)           # que la aprietan (mide milímetros)
+        flecha(x1 + 95, 60, x1 + 95, 144)
+        flecha(x1 + 95, 172, x1 + 95, 256)
+        for k in range(3):                                                             # el agua baja entre las piedras
+            a = 250 + 180 * k
+            d.line([(a + 14 * math.sin(q / 26), 170 + q) for q in range(0, 470, 12)], fill=(120, 190, 235), width=7)
+            d.polygon([(a - 20, 640), (a + 20, 640), (a, 676)], fill=(120, 190, 235))
+    elif objeto == "balon_americano":
         d.ellipse((cx - 300, cy - 175, cx + 300, cy + 175), outline=gis, width=9)
         d.line((cx - 95, cy - 70, cx + 95, cy - 70), fill=gis, width=9)
         for k in range(-3, 4):
@@ -165,7 +189,7 @@ def _pizarron(objeto: str | None) -> Path:
             a = rnd.uniform(22, 60)
             d.line((x, y + rnd.uniform(-3, 3), x + a, y + rnd.uniform(-3, 3)), fill=tenue, width=9)
             x += a + 16
-    destino = E.TEX / "pizarron.png"
+    destino = E.TEX / ("pizarron_capas.png" if objeto == "capas" else "pizarron.png")
     im.filter(ImageFilter.GaussianBlur(1.4)).save(destino)
     return destino
 
@@ -198,8 +222,14 @@ def _lampara(x: float, y: float, z: float, color: tuple, energia: float) -> None
         p.use_smooth = True
     c.modifiers.new("grueso", "SOLIDIFY").thickness = 0.04
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.17, location=(x, y, z))
-    _pon(bpy.context.object, "foco_lampara", E.material("lab_foco", (1.0, 0.8, 0.5), 0.5, emision=9.0))
+    # el foco, cálido y sin quemarse a blanco (era un disco plano: lista del 28 dic, 238), y su luz de verdad: alumbra hacia
+    # abajo lo que hay en la mesa, que así deja sombra (L27, L30 y 66), y una más chica pinta el resplandor en la pared
+    _pon(bpy.context.object, "foco_lampara", E.material("lab_foco", (1.0, 0.62, 0.24), 0.5, emision=2.6))
     E._luz((x, y, z - 0.2), energia, (1.0, 0.82, 0.58), tam=0.9, hacia=(x, y - 0.4, 0))
+    bpy.ops.object.light_add(type="POINT", location=(x, y + 0.5, z - 0.05))
+    halo = bpy.context.object
+    halo.name = "halo_lampara"
+    halo.data.energy, halo.data.color, halo.data.shadow_soft_size = energia * 3.2, (1.0, 0.72, 0.4), 0.3
 
 
 def _herramientas(x: float, z: float) -> None:
@@ -221,6 +251,10 @@ def _herramientas(x: float, z: float) -> None:
         tubo("desarmador_p", (a, f, z - 0.3 + 0.1 * k), (a, f, z + 0.25), 0.03, acero)
     caja("serrucho", (x + 0.55, f, z - 0.62), (1.05, 0.04, 0.24), acero, 0.01, rot=(0, math.radians(5), 0))
     caja("serrucho_m", (x + 1.08, f, z - 0.66), (0.22, 0.09, 0.36), mango[1], 0.05)
+    gancho = E.material("lab_gancho", (0.07, 0.07, 0.08), 0.4, 0.8)       # cada una cuelga de su gancho (estaban pegadas a la madera: 204)
+    for a, b in ((x - 0.95, z + 0.42), (x - 0.35, z + 0.28), (x + 0.2, z + 0.2), (x + 0.56, z + 0.2), (x + 0.92, z + 0.2), (x + 0.2, z - 0.45), (x + 0.9, z - 0.47)):
+        for dx in (-0.1, 0.1):
+            tubo("gancho", (a + dx, y - 0.02, b), (a + dx, f - 0.11, b + 0.03), 0.022, gancho)
 
 
 def _repisa(x: float, z: float, ancho: float, cosas, madera) -> None:
@@ -239,15 +273,19 @@ def _bote(k: int, pos) -> None:
 
 
 def taller(objeto: str | None) -> None:
-    """Taller de inventor: pared azul petróleo, pizarrón con el plano del objeto, tablero de herramientas, repisa y lámpara."""
+    """Taller de inventor: pared azul petróleo, pizarrón con el plano de lo que se estudia, tablero de herramientas, repisa
+    y lámpara. Cada cosa tiene su lugar en la pared, por arriba de la cabeza de quien explica: el tablero se encimaba en la
+    esquina del pizarrón y parecía descansar en su cabeza, y el último frasco de la repisa se salía del cuadro (lista del 28
+    dic: L26, L29, 67, 203 y 239)."""
     madera = E.material("lab_madera", (0.36, 0.18, 0.07), 0.55)
     _cuarto(_tablas("piso_taller", (150, 100, 62), n=30), E.material("lab_pared", (0.05, 0.16, 0.2), 0.85), madera)
-    caja("marco_pizarron", (1.0, PARED - 0.08, 4.0), (4.3, 0.14, 2.86), madera)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(1.0, PARED - 0.17, 4.0), rotation=(math.radians(90), 0, 0))
-    _pon(bpy.context.object, "pizarron", E.material("lab_pizarron", rough=0.9, imagen=_pizarron(objeto))).scale = (4.0, 2.55, 1)
-    _herramientas(-1.75, 6.0)
-    _repisa(1.9, 6.2, 3.8, _bote, madera)
-    _lampara(0.9, 1.0, 6.6, (0.75, 0.1, 0.05), 160)
+    marco = caja("marco_pizarron", (-0.1, PARED - 0.08, 6.3), (4.3, 0.14, 2.86), madera)
+    marco["a_cuadro"] = "marco"
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.1, PARED - 0.17, 6.3), rotation=(math.radians(90), 0, 0))
+    _pon(bpy.context.object, "pizarron", E.material("lab_pizarron_" + str(objeto), rough=0.9, imagen=_pizarron(objeto))).scale = (4.0, 2.55, 1)
+    _herramientas(3.85, 6.35)
+    _repisa(-4.2, 5.3, 1.9, _bote, madera)
+    _lampara(1.6, 0.3, 7.3, (0.75, 0.1, 0.05), 130)
 
 
 def fabrica(nuevo) -> None:
@@ -280,33 +318,57 @@ def mesa(x: float, y: float, alto: float, ancho: float, fondo: float) -> None:
             caja("pata", (x + sx * (ancho / 2 - 0.16), y + sy * (fondo / 2 - 0.14), (alto - 0.16) / 2), (0.16, 0.16, alto - 0.16), pata)
 
 
+ESCALA_CAPAS = 0.04       # unidades del mundo por centímetro de cancha en el bloque de la mesa
+# de abajo arriba, en centímetros de verdad (ceramics.org y la página de Roland Garros, vistas el 28 dic): piedra y grava que
+# dejan pasar el agua, 30 o más; escoria, 7 a 8; piedra caliza blanca, 6 a 7; y ladrillo molido, de 1 a 2 milímetros
+CAPAS = (("piedra", 30.0), ("escoria", 7.5), ("caliza", 6.5), ("ladrillo", 0.15))
+PIEL = 0.02               # lo menos que mide una capa en el bloque: el ladrillo, a escala, no se vería (0.006)
+
+
 def capas(x: float, y: float, z: float) -> float:
-    """El corte de una cancha de arcilla sobre la mesa, de abajo hacia arriba: piedra, grava, caliza blanca y una capa delgada
-    de ladrillo molido. Regresa la altura de su cara de arriba."""
+    """El corte de una cancha de arcilla sobre la mesa, a escala: abajo las piedras grandes, luego la escoria oscura, la
+    caliza blanca y, arriba, el ladrillo molido como una piel roja. Antes la tapa roja se leía casi tan gruesa como la caliza
+    y las piedras eran bolas en fila (lista del 28 dic: L25, 61, 62 y 63). Regresa la altura de su cara de arriba."""
     r = random.Random(12)
-    ancho, fondo = 1.5, 0.95
-    gris, claro = E.material("lab_roca", (0.13, 0.135, 0.15), 0.9), E.material("lab_grava", (0.33, 0.3, 0.27), 0.9)
+    ancho, fondo = 1.5, 1.0
+    mats = {"piedra": [E.material(f"lab_roca{k}", c, 0.9) for k, c in enumerate(((0.2, 0.2, 0.22), (0.31, 0.3, 0.29), (0.12, 0.125, 0.14)))],
+            "escoria": [E.material(f"lab_escoria{k}", c, 0.95) for k, c in enumerate(((0.05, 0.045, 0.05), (0.1, 0.07, 0.06)))]}
     tierra = E.material("lab_tierra", (0.06, 0.055, 0.055), 0.95)
-    for alto, tam, mat in ((0.36, 0.115, gris), (0.22, 0.055, claro)):
-        caja("capa", (x, y, z + alto / 2), (ancho - 0.06, fondo - 0.06, alto), tierra, 0.0)
-        partes = []
-        for lado, largo in (("frente", ancho), ("izq", fondo), ("der", fondo)):       # las piedras asoman por las caras que se ven
-            for i in range(int(largo / (1.5 * tam))):
-                for j in range(max(1, int(alto / (1.6 * tam)))):
-                    a = -largo / 2 + (i + 0.5 + r.uniform(-0.2, 0.2)) * 1.5 * tam
-                    h = z + min(alto - tam * 0.8, max(tam * 0.8, (j + 0.5 + r.uniform(-0.15, 0.15)) * 1.6 * tam))
-                    pos = (x + a, y - fondo / 2 + 0.02, h) if lado == "frente" else (x + (ancho / 2 - 0.02) * (1 if lado == "der" else -1), y + a, h)
-                    bpy.ops.mesh.primitive_ico_sphere_add(radius=tam * r.uniform(0.75, 1.0), subdivisions=2, location=pos,
+    piezas = []
+    for nombre, cm in CAPAS:
+        alto = max(PIEL, cm * ESCALA_CAPAS)
+        if nombre in mats:
+            piezas.append(caja("capa", (x, y, z + alto / 2), (ancho - 0.08, fondo - 0.08, alto), tierra, 0.0))
+            chico, grande = (0.07, 0.2) if nombre == "piedra" else (0.028, 0.05)
+            for lado, largo in (("frente", ancho), ("izq", fondo), ("der", fondo), ("atras", ancho)):
+                puestas = []
+                for _ in range(int(60 * largo * alto / (chico + grande) ** 2)):       # al azar y sin encimarse: ni fila ni cuadrícula
+                    tam = r.uniform(chico, grande) * (1.0 if r.random() < 0.7 else 0.6)
+                    a, h = r.uniform(-largo / 2 + tam, largo / 2 - tam), r.uniform(tam * 0.75, alto - tam * 0.75)
+                    if any(math.hypot(a - a2, h - h2) < 0.8 * (tam + t2) for a2, h2, t2 in puestas):
+                        continue
+                    puestas.append((a, h, tam))
+                    sy = fondo / 2 - 0.04
+                    pos = {"frente": (x + a, y - sy, z + h), "atras": (x + a, y + sy, z + h),
+                           "izq": (x - ancho / 2 + 0.04, y + a, z + h), "der": (x + ancho / 2 - 0.04, y + a, z + h)}[lado]
+                    bpy.ops.mesh.primitive_ico_sphere_add(radius=tam, subdivisions=2, location=pos,
                                                           rotation=(r.random() * 3, r.random() * 3, r.random() * 3))
                     o = bpy.context.object
-                    o.scale = (1.0, r.uniform(0.7, 0.95), r.uniform(0.7, 0.95))
-                    o.data.materials.append(mat)
+                    o.scale = (r.uniform(0.75, 1.0), r.uniform(0.55, 0.9), r.uniform(0.6, 0.95))
+                    o.data.materials.append(r.choice(mats[nombre]))
                     o["sin_choque"] = 1
-                    partes.append(o)
+        elif nombre == "caliza":
+            piezas.append(caja("capa", (x, y, z + alto / 2), (ancho, fondo, alto), E.material("lab_caliza", (0.86, 0.85, 0.8), 0.95), 0.008))
+            for _ in range(46):                                    # sus granos: no es una barra lisa
+                a, h = r.uniform(-ancho / 2 + 0.05, ancho / 2 - 0.05), r.uniform(0.03, alto - 0.03)
+                bpy.ops.mesh.primitive_ico_sphere_add(radius=r.uniform(0.012, 0.024), subdivisions=1, location=(x + a, y - fondo / 2, z + h))
+                _pon(bpy.context.object, "grano", E.material("lab_caliza_g", (0.6, 0.6, 0.57), 0.95))
+        else:
+            piezas.append(caja("capa", (x, y, z + alto / 2), (ancho + 0.004, fondo + 0.004, alto), E.material("lab_ladrillo_m", (0.62, 0.13, 0.04), 0.95), 0.0))
         z += alto
-    caja("capa", (x, y, z + 0.09), (ancho, fondo, 0.18), E.material("lab_caliza", (0.82, 0.8, 0.74), 0.9), 0.015)
-    caja("capa", (x, y, z + 0.18 + 0.03), (ancho, fondo, 0.06), E.material("lab_ladrillo", (0.52, 0.12, 0.04), 0.95), 0.012)
-    return z + 0.24
+    for o in piezas:
+        o["a_cuadro"] = "objeto"
+    return z
 
 
 # ---------------------------------------------------------------- modelos
