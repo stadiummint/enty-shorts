@@ -97,8 +97,8 @@ Pon 3 a 5 pistas sin atribución de la Biblioteca de audio de YouTube en `assets
 Todo va programado: cada Short recibe un horario libre (7:00, 9:00, 11:00, 15:00, 17:00, 19:00 o 21:00, Ciudad de México), se sube a YouTube
 programado a esa hora y se guarda como `publicar_en` en `data/historial.json`. El flujo **"Copiar a Facebook e Instagram"**
 (`.github/workflows/redes.yml`) corre un minuto después y sube como Reel a la página de Facebook y a Instagram el que
-acaba de salir (`python -m enty.redes`). A Facebook va un video cada 2 horas: los nuevos a su hora y, después del último
-del día, uno atrasado a las 11:05 PM y a la 1:05, 3:05 y 5:05 AM (`HORAS_ATRASADOS` en `salud/programa.py`). Los .mp4 se guardan en el release `videos` del repositorio.
+acaba de salir (`python -m enty.redes`). A Facebook va un video por canal cada 2 horas, de corrido:
+los nuevos a su hora y, en los turnos libres (sobre todo de noche), el atrasado más viejo (`turno_facebook()` en `salud/programa.py`). Los .mp4 se guardan en el release `videos` del repositorio.
 Para volver a la aprobación manual: variable de Actions `ENTY_AUTO_SCHEDULE=0`.
 
 Necesita el secreto `META_PAGE_TOKEN` (token de página que no caduca, sacado del Explorador de la API Graph).
