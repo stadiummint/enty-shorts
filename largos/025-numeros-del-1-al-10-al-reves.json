@@ -1,0 +1,1525 @@
+{
+  "slug": "numeros-del-1-al-10-al-reves",
+  "tema": "números del 1 al 10 con animales y al revés, del 10 al 1",
+  "title_es": "Los números del 1 al 10 con Enty 🐥 | Contamos animales, hacia adelante y al revés | Video para niños",
+  "miniatura": "¡Del 1 al 10 y al revés!",
+  "description_es": "Aprende los números del 1 al 10 contando animales con Enty, y descubre cómo contar al revés, del 10 al 1, para hacer volar una cometa. Con un cuento, movimiento y adivinanzas. Ideal para niños de 3 a 6 años.",
+  "tags": [
+    "números del 1 al 10",
+    "contar del 10 al 1",
+    "contar al revés",
+    "aprender a contar",
+    "números para niños",
+    "contar animales",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#NúmerosParaNiños",
+    "#AprenderAContar",
+    "#AprendeConEnty"
+  ],
+  "escenario": {
+    "lugar": "colina",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "Cinco, cuatro, tres, dos, uno… ¡a volar! ¡Hola, amiguitos! Soy Enty, y hoy los números van y vienen.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1",
+        "items": [
+          "cometa:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "whoosh"
+    },
+    {
+      "texto": "Primero contamos animales del uno al diez. Y después, ¡contamos al revés, del diez al uno!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡1 al 10!",
+        "items": [
+          "pollito",
+          "rana",
+          "gato"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Al final vas a ayudarme a despegar una cometa. ¿Tienes listos tus deditos? ¡Muévelos! ¡Vamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Listos?",
+        "items": [
+          "cometa:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Guau! Llegó un perro. Uno solito, moviendo la cola. Levanta un dedito: ¡uno!",
+      "visual": {
+        "tipo": "contar",
+        "item": "perro",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "capitulo": "Contamos del 1 al 5",
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el número uno. Es flaquito y va muy derechito. ¡Ponte derechito como él!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "1",
+        "color": "rojo",
+        "item": "perro"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Miau, miau! Llegaron dos gatos. Uno, dos. Uno se estira, y el otro bosteza.",
+      "visual": {
+        "tipo": "contar",
+        "item": "gato",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Este es el dos. Tiene la espalda curva, como un patito en el agua. Levanta dos deditos: ¡dos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "2",
+        "color": "azul",
+        "item": "pato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Croac! Tres ranas saltan entre las piedras. Cuéntalas conmigo: una, dos, ¡tres!",
+      "visual": {
+        "tipo": "contar",
+        "item": "rana",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el tres. Tiene dos pancitas, una arriba y otra abajo. ¡Salta tres veces! Uno, dos, tres.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "3",
+        "color": "verde",
+        "item": "rana"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Hop, hop! Cuatro conejos con orejas largas. Uno, dos, tres, ¡cuatro!",
+      "visual": {
+        "tipo": "contar",
+        "item": "conejo",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el cuatro. ¿Cuántas patitas tiene un conejo? ¡Cuatro! ¿Y una silla? ¡También cuatro!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "4",
+        "color": "naranja",
+        "item": "conejo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Glup, glup! Cinco peces nadan juntos. Uno, dos, tres, cuatro, ¡cinco!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pez:azul",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el cinco. Son los dedos de una mano. Ábrela bien grande y dime hola: ¡cinco!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "5",
+        "color": "morado",
+        "item": "pez:azul"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¿Repasamos? Uno, dos, tres, cuatro, cinco. ¡Ya llenaste una mano completa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "1 2 3 4 5",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Ahora necesitamos la otra mano. Seis pollitos amarillos. Uno, dos, tres, cuatro, cinco, ¡seis!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pollito",
+        "n": 6
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "capitulo": "Contamos del 6 al 10",
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el seis: una mano completa y un dedito más. ¿Me enseñas seis deditos?",
+      "visual": {
+        "tipo": "grande",
+        "texto": "6",
+        "color": "amarillo",
+        "item": "pollito"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Cuac! Siete patos van en fila. Uno, dos, tres, cuatro, cinco, seis, ¡siete!",
+      "visual": {
+        "tipo": "contar",
+        "item": "pato",
+        "n": 7
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el siete. Una mano y dos deditos. Siete son también los días de la semana.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "7",
+        "color": "rojo",
+        "item": "pato"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Ocho mariposas moradas. Uno, dos, tres, cuatro, cinco, seis, siete, ¡ocho!",
+      "visual": {
+        "tipo": "contar",
+        "item": "mariposa:morado",
+        "n": 8
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el ocho. Son dos circulitos, uno sobre otro, ¡como un muñeco de nieve! Dibújalo en el aire.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "8",
+        "color": "morado",
+        "item": "mariposa:morado"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Bzzz! Nueve abejas buscan flores. Uno, dos, tres, cuatro, cinco, seis, siete, ocho, ¡nueve!",
+      "visual": {
+        "tipo": "contar",
+        "item": "abeja",
+        "n": 9
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "zum",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el nueve. ¡Ya casi se acaban tus deditos! Solo queda uno escondido. ¿Lo encontraste?",
+      "visual": {
+        "tipo": "grande",
+        "texto": "9",
+        "color": "naranja",
+        "item": "abeja"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Diez mariquitas con puntitos! Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez!",
+      "visual": {
+        "tipo": "contar",
+        "item": "mariquita",
+        "n": 10
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Este es el diez: un uno y un cero que van de la mano. ¡Enséñame todos tus deditos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "10",
+        "color": "azul",
+        "item": "mariquita"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Llegamos arriba! Es como subir una escalera de diez escalones. Y ahora… ¿cómo bajamos?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Hasta arriba!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Contando al revés! Cuando subes, cada número es uno más. Cuando bajas, cada número es uno menos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Al revés!",
+        "items": [
+          "estrella:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Contamos al revés",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Mira. Hay cinco estrellas en el cielo. Una ya tiene sueño y se va a dormir…",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Quedan cuatro estrellas. ¡Buenas noches, estrellita! Otra se va también…",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Quedan tres. Baja la voz conmigo, porque algunas ya están soñando. Otra más…",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Quedan dos, muy juntitas. Una se despide y se va…",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Queda una. ¡Buenas noches a ti también! ¿Y cuántas quedan ahora? ¡Ninguna! ¡Cero!",
+      "visual": {
+        "tipo": "contar",
+        "item": "estrella:amarillo",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "El cero quiere decir que ya no hay nada. Es redondito como una dona. Haz un cero con tus deditos.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "0",
+        "color": "turquesa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "Repite conmigo, bajando despacito: cinco… cuatro… tres… dos… uno… ¡cero!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1 0"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Hazlo con tu mano. Abre los cinco dedos y guarda uno cada vez: cinco, cuatro, tres, dos, uno. ¡Puño cerrado!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Ahora desde el diez! Escucha primero: diez, nueve, ocho, siete, seis… ¡Vamos a la mitad!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 9 8 7 6"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "tambor",
+      "pausa": 2
+    },
+    {
+      "texto": "Cinco, cuatro, tres, dos, uno… ¡cero! Llegamos hasta abajo sin tropezarnos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1 0"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Ahora tú conmigo, muy despacio: diez… nueve… ocho… siete… seis…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 9 8 7 6"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 5
+    },
+    {
+      "texto": "Cinco… cuatro… tres… dos… uno… ¡Lo lograste! ¡Un aplauso para ti!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "pausa": 4
+    },
+    {
+      "texto": "¿Lo hacemos con voz de gigante? ¡Cinco! ¡Cuatro! ¡Tres! ¡Dos! ¡Uno! ¡Bum, bum, bum!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1",
+        "items": [
+          "oso"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¿Y con voz de abejita, muy finita? Cinco, cuatro, tres, dos, uno… ¡Bzzz!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1",
+        "items": [
+          "abeja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "zum",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Mmm, ¡ya me dio hambre! Aquí hay seis fresas. ¿Me ayudas a comerlas, contando al revés?",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 6
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Las fresas que se acaban",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Ñam! Me comí una fresa. Había seis, y ahora quedan… ¡cinco! Una menos.",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Ñam! Esta te la comes tú. Mastícala bien. Había cinco, y quedan… ¡cuatro!",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Ñam! Esta es para Tito, que come muy despacito. Quedan… ¡tres fresas!",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Ñam! Esta se la doy a Lumi. ¿Cuántas quedan? Dilo tú primero… ¡Dos!",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Ñam! Una para Nubi, que la quiere con mucho jugo. Solo queda… ¡una fresa!",
+      "visual": {
+        "tipo": "contar",
+        "item": "fresa",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Zum! Pasó Kiki y se la llevó. ¡Ya no queda ninguna! ¿Cómo se llama ese número? ¡Cero!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "0",
+        "color": "rojo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "sonido": "zum",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Cada número tiene dos vecinos. El cinco vive en medio: de un lado está el cuatro, y del otro, el seis.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "4 5 6",
+        "items": [
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Si caminas hacia adelante, el cinco saluda al seis. Si caminas al revés, saluda al cuatro. ¡Hola, vecino!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "4 5 6",
+        "items": [
+          "casa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¿Y para qué sirve contar al revés? Para esperar algo emocionante: un salto, una sorpresa… ¡o un despegue!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Despegue!",
+        "items": [
+          "cometa:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: La cometa que esperaba el uno. Una tarde, Enty llevó su cometa a la colina.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.26,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.62
+          }
+        ],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: la cometa que esperaba el uno",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—Esta cometa es especial —dijo Enty—. Solo despega si contamos bien, del diez al uno.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.78,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.5
+          }
+        ],
+        "habla": "enty"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Yo cuento! —gritó Kiki, rapidísima—. ¡Diez, siete, dos, uno! ¡A volar! Pero la cometa no se movió.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.78,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.5
+          }
+        ],
+        "habla": "kiki"
+      },
+      "sonido": "zum",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—Te saltaste unos números —dijo Tito—. Es como bajar una escalera: escalón por escalón.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.24,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.78,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.5
+          }
+        ],
+        "habla": "tito"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Kiki respiró hondo. —Diez… nueve… ocho… siete… ¿Y luego? ¡Ayúdala tú! ¿Qué número sigue?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.78,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.5
+          }
+        ],
+        "habla": "kiki"
+      },
+      "pausa": 4,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Seis! —dijeron todos—. Cinco… cuatro… tres… La cometa empezó a temblar.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "sorpresa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.84,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "tambor",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—Dos… uno… ¡A volar! ¡Fiuuu! El viento sopló, y la cometa subió, subió y subió hasta las nubes.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.8,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "cometa:rojo",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "enty"
+      },
+      "sonido": "whoosh",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Otra vez! ¡Otra vez! —gritó Kiki—. Y ahora sin saltarme ninguno. ¡Diez! ¡Nueve! ¡Ocho! Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.84,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "sonido": "campanita",
+      "pausa": 2,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Cuéntalo tú solito, para que despegue otra vez. Diez, nueve, ocho… ¡Sigue tú, yo te escucho!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "10 9 8…",
+        "items": [
+          "cometa:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 7
+    },
+    {
+      "texto": "¡Uno! ¡A volar! ¡La cometa subió otra vez, y la hiciste volar tú! ¡Muy, muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A volar!",
+        "items": [
+          "cometa:rojo",
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "whoosh",
+      "pausa": 2
+    },
+    {
+      "texto": "¿Por qué no voló la cometa la primera vez? Porque Kiki se saltó números. ¡Con calma salen todos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Con calma!",
+        "items": [
+          "cometa:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Hora de moverse! De pie. Vamos a ser cometas. Agáchate muy abajito, como una bolita.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "cometa:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Cuenta conmigo y prepárate: cinco… cuatro… tres… dos… uno… ¡Salta! ¡A volar!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 2 1",
+        "items": [
+          "cometa:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "whoosh",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Abre los brazos y vuela por tu cuarto. El viento te lleva para un lado… y para el otro.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A volar!",
+        "items": [
+          "cometa:azul",
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 4
+    },
+    {
+      "texto": "Ahora aplaude diez veces, sin correr: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, ¡diez!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "10",
+        "color": "rojo",
+        "sub": "¡Aplaude!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "Y da pasitos de caracol, bajando la voz: cinco, cuatro, tres, dos, uno. Shhh…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "caracol"
+        ],
+        "etiquetas": [
+          "Despacito"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Respira hondo por la nariz… y suelta el aire despacito. Tu cometa ya aterrizó. ¡Muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "flor:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Vamos a repasar. Hacia adelante, como subiendo la escalera: uno, dos, tres, cuatro, cinco.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "1 2 3 4 5",
+        "items": [
+          "estrella:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "Repaso",
+      "sonido": "tambor",
+      "pausa": 2
+    },
+    {
+      "texto": "Seis, siete, ocho, nueve, ¡diez! ¡Llegamos arriba! ¿Y ahora? ¡Para abajo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "6 7 8 9 10",
+        "items": [
+          "estrella:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Diez, nueve, ocho, siete, seis, cinco, cuatro, tres, dos, uno… ¡cero! ¡Subiste y bajaste tú solito!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡10 al 0!",
+        "items": [
+          "estrella:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¿Te acuerdas? Un perro, dos gatos, tres ranas, cuatro conejos y cinco peces. ¡Cuántos amigos!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "perro",
+          "gato",
+          "rana",
+          "conejo",
+          "pez:azul"
+        ],
+        "etiquetas": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Y seis pollitos, siete patos, ocho mariposas, nueve abejas y diez mariquitas. ¡Qué fiesta!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pollito",
+          "pato",
+          "mariposa:morado",
+          "abeja",
+          "mariquita"
+        ],
+        "etiquetas": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Hora de las adivinanzas! Mira bien, piensa con calma y dilo en voz alta.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivina!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "¿Cuántas ranas ves aquí? Cuéntalas tú, con tu dedito. Yo te espero.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "rana",
+          "rana",
+          "rana",
+          "rana"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4.5
+    },
+    {
+      "texto": "¡Cuatro ranas! Una, dos, tres, cuatro. ¡Croac! ¡Muy bien contado!",
+      "visual": {
+        "tipo": "contar",
+        "item": "rana",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1
+    },
+    {
+      "texto": "Contamos al revés: cinco, cuatro, tres… ¿Qué número sigue?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "5 4 3 ¿?",
+        "items": [
+          "estrella:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡El dos! Cinco, cuatro, tres, dos. ¡Vas bajando la escalera como un experto!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "2",
+        "color": "azul",
+        "item": "estrella:azul"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Un número se escondió: seis, siete… mmm… nueve, diez. ¿Cuál falta?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "6 7 ¿? 9 10",
+        "items": [
+          "estrella:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡El ocho! El de los dos circulitos. Estaba escondido entre el siete y el nueve.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "8",
+        "color": "verde",
+        "item": "estrella:verde"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Había tres manzanas y Kiki se comió una. ¿Cuántas quedan? Piensa: tres, y uno menos…",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana:rojo",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Dos manzanas! Contar al revés también sirve para quitar. ¡Qué listo es tu cerebro!",
+      "visual": {
+        "tipo": "contar",
+        "item": "manzana:rojo",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 1
+    },
+    {
+      "texto": "Última y muy difícil. ¿Qué número va antes del diez? Nueve, ocho o siete… ¡Piénsalo bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿? 10",
+        "items": [
+          "estrella:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡El nueve! Ocho, nueve, diez. ¡Eres increíble! Ya cuentas para arriba y para abajo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "9",
+        "color": "rojo",
+        "item": "estrella:rojo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Hoy, antes de dormir o de bajar una escalera, cuenta al revés con tu familia: diez, nueve, ocho…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡En tu casa!",
+        "items": [
+          "casa",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Qué bonito fue contar contigo! Nos despedimos con un despegue: ¡tres, dos, uno… adiós!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.36,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Si hay un adulto contigo, puede suscribirse para que sigamos contando juntos. ¡Adiós, amiguitos! ¡Hasta pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.36,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "pausa": 1.5
+    }
+  ]
+}

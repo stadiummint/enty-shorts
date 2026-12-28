@@ -1,0 +1,194 @@
+{
+  "slug": "que-bonito-cantas-lumi",
+  "theme": "recibir un cumplido",
+  "setting": "la nieve",
+  "moral_es": "a un cumplido se le contesta con un gracias",
+  "title_es": "¡Qué bonito cantas, Lumi! 🎵",
+  "title_en": "You Sing So Beautifully, Lumi! 🎵",
+  "description_es": "¿Tu peque se esconde cuando le dicen algo bonito? A Lumi le da mucha pena. Un cuento sobre recibir un cumplido con una sonrisa y un «gracias».",
+  "description_en": "Does your little one hide when someone says something nice? Lumi gets very shy. A story about taking a compliment with a smile and a \"thank you\".",
+  "scenes": [
+    {
+      "narration_es": "¡La, la, la! ¿Quién canta tan bonito en la nieve?",
+      "narration_en": "La, la, la! Who is singing so beautifully in the snow?",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¡Qué bonito cantas, Lumi! —gritó Enty. Y Lumi se puso a temblar.",
+      "narration_en": "\"You sing so beautifully, Lumi!\" shouted Enty. And Lumi began to tremble.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—No, no… yo canto feíto —murmuró, y se hizo chiquita, chiquita.",
+      "narration_en": "\"No, no... I don't sing well,\" she murmured, and she made herself tiny, tiny.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Tito sonrió: —Un cumplido es un regalo. ¿Qué se dice con un regalo?",
+      "narration_en": "Tito smiled. \"A compliment is a gift. What do we say when we get a gift?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Lumi lo pensó. Su pancita empezó a brillar: —Se dice… ¡gracias!",
+      "narration_en": "Lumi thought about it. Her tummy started to glow. \"We say... thank you!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Y cantó más fuerte: ¡La, la, la! ¿Cantas con ella? ¡Qué bonito cantas!",
+      "narration_en": "And she sang louder: La, la, la! Will you sing along? You sing so beautifully!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

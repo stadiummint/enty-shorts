@@ -1,0 +1,204 @@
+{
+  "slug": "enty-es-grande-o-chiquito",
+  "theme": "grande y chiquito a la vez",
+  "setting": "el jardín",
+  "moral_es": "eres del tamaño perfecto para ser tú",
+  "title_es": "¿Enty es grande o chiquito? 🐞",
+  "title_en": "Is Enty Big or Small? 🐞",
+  "description_es": "¿Tu peque quiere ser grande para unas cosas y chiquito para otras? Enty se hace la misma pregunta. Un cuento sobre los tamaños y sentirse bien con el tuyo.",
+  "description_en": "Does your little one want to be big for some things and small for others? Enty wonders the same. A story about sizes and feeling good about your own.",
+  "scenes": [
+    {
+      "narration_es": "¿Enty es grande o chiquito? La catarina gritó: —¡Es un gigante!",
+      "narration_en": "Is Enty big or small? The ladybug shouted, \"He's a giant!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "grande"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.75,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Pero junto a la casita de hojas, Enty parecía una semillita.",
+      "narration_en": "But next to the leaf house, Enty looked like a little seed.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "casita_hojas",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¿Entonces soy grande o soy chiquito? —preguntó Enty, muy confundido.",
+      "narration_en": "\"So am I big or am I small?\" asked Enty, very confused.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito pensó despacito: —Eso depende de quién esté a tu lado.",
+      "narration_en": "Tito thought slowly. \"That depends on who is next to you.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Grande para cuidar a la catarina. Chiquito para jugar entre las flores.",
+      "narration_en": "Big enough to look after the ladybug. Small enough to play among the flowers.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.58,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "flor",
+          "x": 0.82,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¿Y para los abrazos? —preguntó Enty. —¡Del tamaño perfecto! —dijeron todos.",
+      "narration_en": "\"And for hugs?\" asked Enty. \"The perfect size!\" said everyone.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "enty"
+    }
+  ]
+}

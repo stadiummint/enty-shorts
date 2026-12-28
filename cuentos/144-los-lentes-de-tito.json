@@ -1,0 +1,215 @@
+{
+  "slug": "los-lentes-de-tito",
+  "theme": "usar lentes",
+  "setting": "la colina",
+  "moral_es": "cada quien ve a su manera, y los lentes ayudan",
+  "title_es": "¿Por qué Tito usa lentes? 🤓",
+  "title_en": "Why Does Tito Wear Glasses? 🤓",
+  "description_es": "¿Tu peque usa lentes o tiene un amigo que los usa? Kiki le pregunta a Tito para qué sirven los suyos. Un cuento divertido para hablar de lentes con naturalidad.",
+  "description_en": "Does your little one wear glasses, or have a friend who does? Kiki asks Tito what his are for. A funny story to talk about glasses in a natural way.",
+  "scenes": [
+    {
+      "narration_es": "—Tito, ¿por qué llevas ventanitas en los ojos? —preguntó Kiki.",
+      "narration_en": "\"Tito, why do you wear little windows on your eyes?\" asked Kiki.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Son mis lentes. Sin ellos, Nubi parece un malvavisco volador.",
+      "narration_en": "\"They're my glasses. Without them, Nubi looks like a flying marshmallow.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Oye! —rio Nubi—. ¿Y qué ves cuando te los pones?",
+      "narration_en": "\"Hey!\" laughed Nubi. \"And what do you see when you put them on?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Veo tu sonrisa. ¡Y hasta una catarina, allá, en esa flor!",
+      "narration_en": "\"I see your smile. And even a ladybug, way over there, by that flower!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "catarina",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki buscó y buscó. —¡Yo ni la vi! ¡Qué lentes tan geniales!",
+      "narration_en": "Kiki looked and looked. \"I didn't even see it! What awesome glasses!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.34,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "catarina",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¿Y yo qué parezco sin lentes? —preguntó Enty. —¡Una lechuguita que salta!",
+      "narration_en": "\"And what do I look like without glasses?\" asked Enty. \"A jumping little lettuce!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    }
+  ]
+}

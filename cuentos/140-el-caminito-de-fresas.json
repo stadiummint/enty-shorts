@@ -1,0 +1,232 @@
+{
+  "slug": "el-caminito-de-fresas",
+  "theme": "seguir pistas",
+  "setting": "el bosque",
+  "moral_es": "mirando con calma se resuelve un misterio",
+  "title_es": "¿Quién dejó este caminito, Enty? 🍓",
+  "title_en": "Who Left This Trail, Enty? 🍓",
+  "description_es": "¿A tu peque le encantan los misterios? Enty encuentra un caminito de fresas en el bosque y sigue las pistas. Un cuento sobre observar con calma y ayudar a un amigo.",
+  "description_en": "Does your little one love a mystery? Enty finds a trail of strawberries in the forest and follows the clues. A story about looking calmly and helping a friend.",
+  "scenes": [
+    {
+      "narration_es": "¡Pop! Una fresa en el suelo. ¡Y otra más! ¿Quién las dejó?",
+      "narration_en": "Pop! A strawberry on the ground. And another one! Who left them?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.55,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Enty siguió el caminito: una fresa, dos fresas… ¿A dónde lleva?",
+      "narration_en": "Enty followed the trail: one strawberry, two strawberries... Where does it go?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.62,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.84,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Son pistas! —dijo Kiki—. Hay que mirarlas con mucha calma.",
+      "narration_en": "\"They are clues!\" said Kiki. \"We have to look at them very calmly.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Al final del camino estaba Tito. —¡Ay! ¿Dónde están mis fresas?",
+      "narration_en": "At the end of the trail was Tito. \"Oh no! Where are my strawberries?\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.75,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Se te cayeron una por una! —dijo Enty—. ¡Aquí están!",
+      "narration_en": "\"You dropped them one by one!\" said Enty. \"Here they are!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.42,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.58,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "¿Están todas? Mmm… falta una. ¡Kiki! ¿Qué estás masticando?",
+      "narration_en": "Are they all here? Hmm... one is missing. Kiki! What are you chewing?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    }
+  ]
+}
