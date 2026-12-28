@@ -117,6 +117,14 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
 
+- **Auditoría de animación (SM, 28 dic):** SM pidió revisar como animador las hojas del 27 dic (119 y 111), enlistar cada error sin
+  corregirlo y que el laboratorio los corrija todos. El listado está en `auditorias/2026-12-28-laboratorio-3d/` (`hallazgos.md`,
+  `hallazgos.json` y dos PDF): 321 renglones y 280 errores distintos, 26 de ellos nuevos (233 a 258); los demás son las dos auditorías
+  y la lista del 27 dic que mandó SM, con una nota donde el video de prueba del 119 confirma, precisa o no confirma algo. Lo más grave
+  de lo nuevo: en el peloteo la raqueta pasa unos 0.3 s antes de que llegue la pelota y no hay ningún cuadro con contacto (243), la
+  pelota va y viene por la misma curva (244), el cierre festeja mientras la voz habla de regar la cancha (245) y arranca desde la pose
+  neutra (246), y el cambio al Azteca no se anuncia (257). El tenis se revisó con las hojas y con los 912 cuadros del video de prueba;
+  el fútbol, solo en cuadros fijos, porque el 111 no tiene video de prueba; el audio no se revisó.
 - **Personas y lugares reales (SM, 26 dic):** desde hoy el 2D dibuja a los deportistas, uniformes, trofeos y estadios de la vida real.
   El 3D tiene que mostrar lo mismo antes del 17 de enero y con las mismas fichas (`reparto.json` y `sedes.json`), no con otras. El medidor
   ya viste a las personas y los equipos (`fichas_lab3d`, 26 dic) y pone el estadio de la `sede` (`sedes_lab3d`, 27 dic: las 24 fichas; una sede
