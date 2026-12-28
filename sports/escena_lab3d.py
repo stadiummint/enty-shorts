@@ -432,6 +432,18 @@ CUERPO = {
 }
 
 
+ALTO_CABEZA = {None: 0.28, "rain": 0.34, "snow": 0.38}      # de la barbilla a la coronilla (con pelo), en tamaños del personaje
+
+
+def _cabeza(p) -> tuple:
+    """De dónde a dónde llega la cabeza de quien actúa a este muñeco, en tamaños del personaje sobre el piso: (barbilla,
+    coronilla). Snow lleva la cabeza más arriba que Rain (su barbilla queda en 1.67 y la de ella en 1.51): con una sola
+    medida, la de ella, los bordes de la tribuna pasaban por la frente de los futbolistas sin que nada lo midiera."""
+    quien = _actor(p)
+    barbilla = p.alto_cadera / p.s + CUERPO[quien]["barbilla"][2]
+    return barbilla - 0.04, barbilla + ALTO_CABEZA[quien]
+
+
 def _apoyo(p, t: float, peso: int = 1, fase: float = 0.0, baja: float = 0.0, paso: float = 1.0, quieto: bool = False) -> dict:
     """Parado con el peso en una pierna (`peso`: 1 en su izquierda, -1 en su derecha): la cadera se recarga de ese lado, la
     otra rodilla se dobla y ese pie descansa medio paso adelante, con el talón apenas levantado. Los pies no se mueven del
@@ -461,12 +473,14 @@ def _colgando(s: float, sx: int, t: float, fase: float = 0.0) -> dict:
     return {f"brazo_{lado}": 5 + 2.5 * mece, f"codo_{lado}": 17 + 3 * mece, f"abre_{lado}": 7}
 
 
-def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0, peso: int | None = None) -> None:
+def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0, peso: int | None = None,
+            abre: float = 0.47) -> None:
     """Señala `objetivo` (en el mundo) y lo explica, de corrido: ya llega con el brazo arriba, lo estira con un pequeño rebote
     (el codo no se traba), mira lo que señala y luego a la cámara; después baja a media altura con la mano abierta hacia el
     dato, como quien dice «esto», y lo remarca con dos acentos. Antes el brazo se soltaba y volvía a subir igual cada tres
     segundos: se leía como un ciclo que se reinicia (lista del 28 dic, 248). El otro brazo cuelga relajado o, con `balon`
-    (su radio), lo lleva bajo el brazo; el peso va en una pierna."""
+    (su radio), lo lleva bajo el brazo; el peso va en una pierna. `abre` dice cuánto sale hacia un lado la mano abierta: con
+    alguien parado junto, menos, para que no parezca que lo toca."""
     s = p.s
     base = p.raiz.location.copy()
     if lado is None:
@@ -496,7 +510,7 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
         acento = sum(math.exp(-((t - explica - d) / 0.16) ** 2) for d in (1.15, 2.25, 3.6))
         # la mano abierta sale hacia un lado y al frente, a la altura del pecho, con el codo despegado del cuerpo (pegada
         # al hombro, con el codo cerrado, parecía que se tocaba la oreja)
-        abierta = hombro + Vector((sx * 0.47, -0.66, -0.26 - 0.07 * acento)) * alcance * s
+        abierta = hombro + Vector((sx * abre, -0.66, -0.26 - 0.07 * acento)) * alcance * s
         polo = Vector((sx * 0.6, 0.6, -0.4)).lerp(Vector((sx * 0.3, 0.45, -1.0)), k)       # al explicar, el codo abajo
         prev, (eh, ec) = P._brazo_hacia(s, sx, punta.lerp(abierta, k), prev, polo=tuple(polo))
         # mira lo que señala, luego a la cámara; cuando abre la mano vuelve a ver el dato un momento
@@ -713,6 +727,10 @@ def bandera_al_aire(plan: dict, deporte: str) -> bool:
     return deporte == "futbol" and plan.get("lugar") == "bandera" and not plan.get("sede")
 
 
+FILAS_LAB, ALTO_FILA_LAB = 13, 58                     # las filas de la tribuna sin sede y lo que mide cada una (pixeles)
+TECHO_LAB = PISO - 135 - FILAS_LAB * ALTO_FILA_LAB - 40      # la fila donde acaba su cubierta: la lee la cámara (_lineas_del_telon)
+
+
 def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: bool = False):
     """Telón del laboratorio. Las gradas de siempre eran filas de puntos de colores (la crítica del 21 dic: «parece papel
     tapiz»); aquí hay público con cabeza, hombros y brazos, barandal, techo y reflectores. 100 px = 1 unidad del
@@ -745,8 +763,8 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: 
             (60, 66, 92)]
     piel = [(238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 210, 176)]
     pelo = [(30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20)]
-    filas, alto_fila, primera = 13, 58, PISO - 135
-    techo = primera - filas * alto_fila - 40
+    filas, alto_fila, primera = FILAS_LAB, ALTO_FILA_LAB, PISO - 135
+    techo = TECHO_LAB
     # de día la tribuna conservaba la paleta de noche (gradas azul marino y público hacia el azul) y la visera era una viga
     # gris flotando en el cielo, sin techo ni soportes (lista del 28 dic: L41 y L42): gradas de concreto, público con sus
     # colores, y el techo pegado a la tribuna, con su muro del fondo en sombra y sus postes
@@ -966,10 +984,11 @@ MOVIMIENTOS = (
 # L55 y L59). Las de clase «eje» (la raya del centro, la correa de la red, un poste) no deben quedar detrás del cuerpo a lo
 # largo: se leían como otra pierna o como una raya entre las piernas (236 y L39).
 LINEAS: list = []
-COYUNTURAS = ((1.47, 1.84, "la cabeza"), (0.92, 1.02, "la cintura"), (0.46, 0.56, "las rodillas"))
+COYUNTURAS = ((0.92, 1.02, "la cintura"), (0.46, 0.56, "las rodillas"))        # la cabeza se mide en cada quien (`_cabeza`)
 # los bordes claros de la tribuna pintada (clase «fondo»: el techo y el frente de cada balcón) quedan lejos y desenfocados:
-# solo estorban detrás de la cara, de los hombros a la coronilla (254 y L59)
-FONDO = ((1.36, 1.86, "la cabeza"),)
+# solo estorban detrás de la cara, del cuello a la coronilla (254 y L59)
+HOMBROS = 0.06                       # y un poco del cuello debajo de la barbilla, en tamaños del personaje
+TOPE = 2.1                           # hasta dónde se mide a una persona (la coronilla más alta queda en 2.05)
 EJE_TAPADO = 0.2                     # cuánto del alto del cuerpo puede llevar detrás una línea que se aleja
 
 
@@ -995,11 +1014,24 @@ def _lineas_malas(pos: Vector, mira: Vector, lente: float) -> list:
         raiz = p.raiz.matrix_world.translation
         pie = Vector((raiz.x, raiz.y, p.base.z))
         px, y_pie, hondo = _a_cuadro(pos, mira, lente, pie)
-        y_tope = _a_cuadro(pos, mira, lente, pie + Vector((0, 0, 1.8 * p.s)))[1]
+        y_tope = _a_cuadro(pos, mira, lente, pie + Vector((0, 0, TOPE * p.s)))[1]
+        barbilla, coronilla = _cabeza(p)
         ancho = abs(_a_cuadro(pos, mira, lente, pie + derecha * 0.17 * p.s)[0] - px)
         if not 0 <= px <= 1 or y_pie <= y_tope:
             continue
-        for a, b, nombre, clase in LINEAS:
+        for a, b, nombre, clase, *alza in LINEAS:
+            if clase == "fondo":
+                # lo pintado en el telón: se mide en el punto del telón que queda justo detrás de la persona (donde la mirada
+                # que pasa por ella llega al telón), con lo que la orilla de la grada sube ahí; solo estorba del cuello a la
+                # coronilla. Con la orilla recta y a la altura del centro, el Azteca quedaba 0.3 unidades mal a los lados
+                lejos = (a.y - pos.y) / (pie.y - pos.y) if abs(pie.y - pos.y) > 1e-6 else 0.0
+                x = pos.x + (pie.x - pos.x) * lejos
+                if lejos <= 1 or not min(a.x, b.x) <= x <= max(a.x, b.x):
+                    continue
+                cruce = _a_cuadro(pos, mira, lente, Vector((x, a.y, a.z + (alza[0](x) if alza else 0.0))))[1]
+                if y_tope <= cruce <= y_pie and barbilla - HOMBROS <= TOPE * (y_pie - cruce) / (y_pie - y_tope) <= coronilla:
+                    out.append((p.raiz.name, nombre, "la cabeza"))
+                continue
             pts = [_a_cuadro(pos, mira, lente, a.lerp(b, k / 60)) for k in range(61)]
             if clase == "eje":
                 en_columna = [q for q in pts if y_tope <= q[1] <= y_pie and abs(q[0] - px) < ancho]
@@ -1013,8 +1045,9 @@ def _lineas_malas(pos: Vector, mira: Vector, lente: float) -> list:
                           if (q0[0] - px) * (q1[0] - px) <= 0 and q0[0] != q1[0]), None)
             if cruce is None or not y_tope <= cruce <= y_pie:
                 continue
-            alto = 1.8 * (y_pie - cruce) / (y_pie - y_tope)
-            out += [(p.raiz.name, nombre, parte) for z0, z1, parte in (FONDO if clase == "fondo" else COYUNTURAS) if z0 <= alto <= z1]
+            alto = TOPE * (y_pie - cruce) / (y_pie - y_tope)
+            # la cabeza, a la medida de quien actúa, y las coyunturas
+            out += [(p.raiz.name, nombre, parte) for z0, z1, parte in ((barbilla, coronilla, "la cabeza"),) + COYUNTURAS if z0 <= alto <= z1]
     return out
 
 
@@ -1051,6 +1084,7 @@ def _a_la_vista(r: dict, frames: int, plano: str) -> list:
                 continue
             s, raiz = p.s, p.raiz.matrix_world.translation
             pts += [(p.cabeza.matrix_world @ Vector((x * s, 0, z * s)), "cara") for x, z in ((0, 0.3), (-0.15, 0.12), (0.15, 0.12))]
+            pts.append((Vector((raiz.x, raiz.y, p.base.z + _cabeza(p)[1] * s)), "cara"))          # la coronilla de quien lo actúa
             for lado in "lr":
                 pts += [(p.j[f"{parte}_{lado}"].matrix_world.translation.copy(), "marco") for parte in ("hombro", "codo")]
                 pts.append((p.mano(lado), "mano"))
@@ -1238,7 +1272,8 @@ def dirigir(r: dict, frames: int) -> list:
 
 
 DE_PASO = 1                          # en cuántos de los cinco momentos medidos puede cruzar una línea (la cámara va pasando)
-ALZAS = (0.0, 0.025, -0.025, 0.05, -0.05, 0.075, -0.075, 0.1, -0.1, 0.125, 0.15)      # lo que se sube o se baja un movimiento para librar las líneas
+# lo que se sube o se baja un movimiento para librar las líneas (en radianes de altura del tiro)
+ALZAS = (0.0, 0.025, -0.025, 0.05, -0.05, 0.075, -0.075, 0.1, -0.1, 0.125, -0.125, 0.15, -0.15, -0.2, 0.2, -0.25, -0.3)
 MARCA = (0.03, 0.05, 0.24, 0.115)       # dónde va la marca Enty Sports en el cuadro (de 0 a 1: izquierda, arriba, derecha, abajo)
 
 
@@ -1406,7 +1441,8 @@ def iluminar() -> None:
                 continue
             if m.name.startswith(("tribuna", "gradas")):
                 fondo.objects.link(o)         # con el color de base en negro el denoiser dejaba grano en lo desenfocado
-                m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.25
+                m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = \
+                    LUZ_TELON_DE_DIA * 2 ** -EXPOSICION_DE_DIA if DE_DIA[0] else 1.25
             elif m.name.startswith(("cancha", "pista")) and m.node_tree.nodes.get("Image Texture"):
                 _rebote_gris(m.node_tree)
     for enlace in fondo.collection_objects:
@@ -1438,6 +1474,7 @@ def _sol() -> None:
 
 
 EXPOSICION_DE_DIA = -0.9
+LUZ_TELON_DE_DIA = 0.86              # cuánto de su color pintado enseña el telón de día: un poco menos que la gente de adelante
 
 
 def _de_luz_propia(mat) -> None:
@@ -1967,8 +2004,14 @@ def _lineas_del_telon(plan: dict, deporte: str, telon) -> list:
     y, medio = telon.location.y, telon.scale.x / 2
     sede = sedes_lab3d.ficha(plan)
     al_aire = deporte in AL_AIRE or bandera_al_aire(plan, deporte)
-    filas = sedes_lab3d.bordes(sede) if sede else ([] if al_aire else [(PISO - 929 - 12, "la visera del techo")])
-    return [(Vector((-medio, y, (PISO - fila) / 100 * k)), Vector((medio, y, (PISO - fila) / 100 * k)), nombre, "fondo") for fila, nombre in filas]
+    # cada franja clara, por sus dos orillas. La de la tribuna sin sede es la cubierta (fondo_lab: de TECHO_LAB − 34 a TECHO_LAB)
+    filas = sedes_lab3d.bordes(sede) if sede else [] if al_aire else [(TECHO_LAB - 34, 0.0, "la cubierta del techo"), (TECHO_LAB, 0.0, "la cubierta del techo")]
+
+    def alza(curva: float):
+        """Lo que la orilla sube (en el mundo) en la `x` del mundo: el telón puede correrse de lado durante la toma."""
+        return lambda x: sedes_lab3d.sube(curva, (x - telon.location.x) / k * 100) / 100 * k
+    return [(Vector((-medio, y, (PISO - fila) / 100 * k)), Vector((medio, y, (PISO - fila) / 100 * k)), nombre, "fondo", alza(curva))
+            for fila, curva, nombre in filas]
 
 
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
@@ -2068,15 +2111,6 @@ PELOTAS = {"pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra", "pelota_
 # y miden lo mismo en todo el Short: la de la columna era del tamaño de la cabeza, la del taller dos tercios y la del peloteo
 # la mitad (lista del 28 dic: L12, 39, 58 y 185). La que está en juego mide 0.30 (tenis_lab3d.R_PELOTA)
 PELOTA_CHICA = 0.36
-
-
-def _latir(o, frames: int, fps: int) -> None:
-    """Ya en su lugar, el signo late despacio: sin esto se quedaba quieto como una calcomanía."""
-    final = o.scale.copy()
-    for f in range(1, frames + 1, 5):
-        o.scale = final * (1.0 + 0.035 * math.sin(2 * math.pi * 0.55 * (f - 1) / fps))
-        o.keyframe_insert("scale", frame=f)
-    o.scale = final
 
 
 def _soporte(x: float, y: float, base: float, ancho: float) -> None:
@@ -2306,7 +2340,7 @@ def de_pie(p, f0: int, f1: int, fps: int, hacia: float, fase: float = 0.0, pose:
     previo = {"l": None, "r": None}
     peso = 1 if hacia > 0 else -1                   # el peso, en la pierna de afuera: la cadera se abre hacia el otro
     if pose == "senala":
-        senalar(p, f0, f1, fps, tablero, peso=peso)
+        senalar(p, f0, f1, fps, tablero, peso=peso, abre=0.12)
         return
     p.dedos_actor = {"l": "puno", "r": "puno"} if pose == "jarras" else {"l": "relajada", "r": "relajada"}
     p.cara_actor = "amable"

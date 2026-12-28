@@ -144,7 +144,7 @@ def montar(de_dia: bool = True) -> None:
         piso.scale, piso.location = (PISO_ANCHO, PISO_LARGO, 1), (0.0, red, 0.0)
     telon = _telon()
     if telon is not None:                             # la tribuna, detrás de la línea de fondo del otro lado
-        _lejos(telon)
+        _lejos(telon, LUZ_LEJOS_DE_DIA if de_dia else LUZ_LEJOS)
         _cielo(telon)
     for o in bpy.data.objects:                        # la pared invisible que detiene lo que rueda
         if o.type == "MESH" and o.hide_render and abs(o.location.y - 9.0) < 0.01 and abs(o.scale.x - 60.0) < 0.01:
@@ -218,12 +218,14 @@ def lineas() -> list:
 TECHO = 21.0                          # hasta dónde sube la tribuna del fondo (unos 9.5 m): por arriba de la cabeza de quien
 #                                       habla y por abajo del número; antes su techo le pasaba justo detrás de la cabeza
 BRUMA = 0.4                           # cuánto se va lo lejano hacia el azul del aire: el público acompaña, no compite
-LUZ_LEJOS = 0.6
+LUZ_LEJOS = 0.6                       # de noche (el telón brilla solo: con todo su brillo salía quemado)
+LUZ_LEJOS_DE_DIA = 0.94               # de día el brillo del telón ya va medido (escena_lab3d.LUZ_TELON_DE_DIA): con 0.6 la
+#                                       tribuna del fondo quedaba en penumbra a pleno sol
 AZUL_LEJOS = (92, 126, 180)           # frío al fondo y cálido adelante: la gente de la cancha y el número dorado resaltan
 ANCHO_TELON = 4400                    # del dibujo, lo que hace falta ya de lejos (el telón llega 4 veces más ancho)
 
 
-def _lejos(telon) -> None:
+def _lejos(telon, luz: float = LUZ_LEJOS) -> None:
     """El telón, ya como la tribuna del otro lado de la cancha: a escala (su público queda del tamaño de la gente de la
     cancha y sube hasta `TECHO`), con la bruma de lo lejano para que no compita con quien habla, y con las tribunas de los
     lados, que antes no existían (a los lados de la cancha se veía el vacío)."""
@@ -250,7 +252,7 @@ def _lejos(telon) -> None:
         cielo_bajo = np.median(tira[max(0, techo - 60)], axis=0)
         color = tuple(int(a * 0.35 + b * 0.65) for a, b in zip(cielo_bajo, AZUL_LEJOS))
         lejos = Image.blend(im.filter(ImageFilter.GaussianBlur(2.2)), Image.new("RGB", im.size, color), BRUMA)
-        lejos = lejos.point(lambda v: int(v * LUZ_LEJOS))      # el telón brilla solo y además le da el cielo: salía quemado
+        lejos = lejos.point(lambda v: int(v * luz))
         desde = Image.new("L", (1, h))
         desde.putdata([255 if y >= techo else 0 for y in range(h)])
         im = Image.composite(lejos, im, desde.resize((w, h)))

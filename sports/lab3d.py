@@ -410,6 +410,30 @@ def palabra_arriba(cifra: dict) -> bool:
     return bool(re.fullmatch(r"(1[89]|20)\d\d", valor)) or palabra in NOMBRAN
 
 
+# unidades que cuentan algo: con un número distinto de uno van en plural
+SINGULARES = {"MINUTO", "SEGUNDO", "HORA", "DÍA", "MES", "METRO", "KILÓMETRO", "CENTÍMETRO", "MILÍMETRO", "KILO", "GRAMO", "TONELADA",
+              "GOL", "PUNTO", "PARTIDO", "VUELTA", "JUGADOR", "PERSONA", "VEZ", "YARDA", "GOLPE", "TÍTULO", "MEDALLA", "CAMPEONATO"}
+
+
+def rotulo_en_singular(cifra: dict) -> bool:
+    """«10 MINUTO»: el número cuenta más de uno y la palabra que lleva debajo está en singular (lista del 28 dic: L52 y
+    139). Una palabra que nombra al número («MINUTO 10», arriba de él) no cuenta."""
+    valor, palabra = str(cifra.get("valor", "")).strip().replace(",", "."), str(cifra.get("etiqueta", "")).strip().upper()
+    try:
+        cuenta = float(valor)
+    except ValueError:
+        return False
+    return cuenta != 1 and palabra in SINGULARES and not palabra_arriba(cifra)
+
+
+def errores_del_rotulo(plan: dict) -> list[dict]:
+    """Lo que el control del laboratorio mide en el rótulo sin abrir Blender, con la forma de los errores de calidad3d."""
+    c = plan.get("cifra") or {}
+    if rotulo_en_singular(c):
+        return [{"regla": "PALABRA_EN_SINGULAR", "a": str(c.get("valor")), "b": str(c.get("etiqueta")), "desde": 1, "hasta": 1, "hondura": 0.0, "peor": 1}]
+    return []
+
+
 def tela_bandera(pais: str) -> Path:
     """PNG plano de la bandera oficial, la misma del 2D (sin asta y sin onda: la onda la hace la tela 3D)."""
     from . import ilustrado
@@ -587,7 +611,11 @@ def revisar(rutas: list[Path], hilos: int) -> int:
         rep = Path(t["salida"]) / "calidad.json"
         if r.returncode or not rep.exists():
             return t["nombre"], None, (r.stderr or r.stdout)[-300:]
-        return t["nombre"], json.loads(rep.read_text(encoding="utf-8")), ""
+        informe = json.loads(rep.read_text(encoding="utf-8"))
+        del_rotulo = errores_del_rotulo(t["visual"].get("dibujo") or {})      # lo que se mide sin abrir Blender
+        informe["errores"] = del_rotulo + informe["errores"]
+        informe["total"] += len(del_rotulo)
+        return t["nombre"], informe, ""
 
     with ThreadPoolExecutor(hilos) as ex:
         res = list(ex.map(una, trabajos))

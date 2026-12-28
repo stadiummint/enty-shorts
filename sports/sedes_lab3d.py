@@ -91,10 +91,7 @@ class Telon:
 
     def yc(self, v: float, x: float, curva: float) -> float:
         """La orilla de una grada: sube hacia los lados porque el óvalo se acerca a la cámara; ya fuera del cuadro, menos."""
-        if RECTA[0]:
-            return self.y(v)
-        q = (x - W / 2) / (CW / 2)
-        return self.y(v) - curva * CH * q * q / (1 + 0.22 * q * q)
+        return self.y(v) - sube(curva, x - W / 2)
 
     def luz(self, c, k: float = 1.0) -> tuple:
         """El color a la luz de la escena: de noche, más oscuro y hacia el azul."""
@@ -687,20 +684,41 @@ TIPOS = {"dodger": (_dodger, 0.55), "yankee": (_yankee, 0.55), "campo_siglo_xix"
          "hayward": (_hayward, 0.58), "jahn": (_jahn, 0.58)}
 
 
+def sube(curva: float, x: float) -> float:
+    """Los pixeles que la orilla de una grada sube a `x` pixeles del centro del telón (la cuenta de Telon.yc)."""
+    if RECTA[0]:
+        return 0.0
+    q = x / (CW / 2)
+    return curva * CH * q * q / (1 + 0.22 * q * q)
+
+
+JUNTAS = 0.012        # dos franjas claras a menos de esto (en `v`) se miden como una sola: entre ellas no cabe nada
+
+
 def bordes(f: dict) -> list:
-    """Las filas del telón (en pixeles, desde arriba) donde un estadio tiene un borde claro y largo: el del techo y el frente
-    de cada balcón. La cámara del laboratorio evita que pasen por detrás de la cabeza de quien habla."""
+    """Las franjas claras y largas de un estadio pintado (el frente de cada balcón, con la orilla de concreto del nivel de
+    abajo, y el canto del techo), por sus dos orillas: [(fila, curva, nombre)]. La fila va en pixeles desde arriba, en el
+    centro del telón, y hacia los lados la orilla sube lo que diga `sube(curva, x)`. La cámara del laboratorio evita que
+    pasen por detrás de la cabeza de quien habla. Son las mismas cuentas con que `_estadio` las pinta: antes iba una sola
+    fila por franja, en su centro y sin la curva, y la franja mide de 0.3 a 0.5 unidades de alto y en el Azteca sube otras
+    0.3 a tres unidades del centro (lista del 28 dic: 254, L19 y L59)."""
     if f.get("tipo") or not f.get("niveles"):
         return []
-
-    def fila(v: float) -> int:                        # la misma cuenta de Telon.y, con el piso del estadio en 0.58
-        return int(PISO + (v - 0.58) * CH)
-    out = [(fila(v1 + 0.006), "el balcón de la tribuna") for _, v1 in f["niveles"][1:]]
+    curva, niveles = f.get("curva", 0.03), f["niveles"]
+    franjas = []
+    for i in range(1, len(niveles)):                  # v crece hacia abajo: v1 es el pie del nivel y `abajo`, el tope del de abajo
+        v1, abajo = niveles[i][1], niveles[i - 1][0]
+        frente, orilla = (v1 - 0.002, v1 + 0.013), (abajo - 0.008, abajo)
+        if orilla[0] - frente[1] < JUNTAS:
+            franjas.append((frente[0], orilla[1], curva, "el balcón de la tribuna"))
+        else:
+            franjas += [(*frente, curva, "el balcón de la tribuna"), (*orilla, curva, "la orilla de la grada")]
     if f.get("techo") in ("volado", "recto"):
-        out.append((fila(f["techo_y"] + 0.015), "el borde del techo"))
+        franjas.append((f["techo_y"], f["techo_y"] + 0.030, 0.0 if f["techo"] == "recto" else curva, "el borde del techo"))
     elif f.get("techo") == "anillo":
-        out.append((fila(f["niveles"][-1][0] - 0.088), "el borde del techo"))
-    return out
+        franjas.append((niveles[-1][0] - 0.096, niveles[-1][0] - 0.080, curva * 0.9, "el borde del techo"))
+    # la misma cuenta de Telon.y, con el piso del estadio en 0.58
+    return [(PISO + (v - 0.58) * CH, c, nombre) for v0, v1, c, nombre in franjas for v in (v0, v1)]
 
 
 def telon(clave: str, noche: bool | None = None):
