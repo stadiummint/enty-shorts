@@ -196,7 +196,7 @@ class Laboratorio(unittest.TestCase):
 
     def test_lo_que_solo_tiene_el_2d_no_cae_en_la_jugada_vieja(self):
         """El 26 dic, los balones de cada Mundial sacaban la portería chica o tiraban Blender (sin «numero»)."""
-        for obj in ("balon_1930", "medalla_1968"):
+        for obj in ("balon_1930", "medalla_1968", "banderitas"):
             plan = {"lugar": "objeto", "objeto": obj}
             self.assertIn(lab3d.parecido(plan)["objeto"], lab3d.OBJETOS)
             self.assertIn(f"objeto {obj}", lab3d.faltantes(plan, "futbol"))      # sigue pendiente en el medidor

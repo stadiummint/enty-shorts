@@ -15,11 +15,12 @@ import sys
 from pathlib import Path
 
 from . import config, estudio
-from .animate import BASE_HEIGHT, FLYERS, LUGARES_OBJETO, caja_objeto, colocar, colocar_objetos, en_suelo, franja_suelo
+from .animate import BASE_HEIGHT, FLYERS, LUGARES_OBJETO, caja_objeto, colocar, colocar_objetos, en_suelo, franja_suelo, tapa_cara
 from .cast import OJOS_CERRADOS
 from .render import MARCA_ANCHO, MARCA_X, MARCA_Y
 
 ORILLA = 20                         # px mínimos entre un personaje y la orilla del cuadro
+TAPA_CARA = 0.05                    # parte de una cara que puede quedar detrás de un objeto
 OBJETO_ENCIMADO = 0.35              # parte del ancho de un objeto del suelo que puede quedar sobre otro
 
 # Lo que la voz dice que se ve y el dibujo tiene que mostrar (revisión del 22 dic: el arcoíris de «El regalo de Nubi»,
@@ -36,6 +37,8 @@ VOZ_OBJETO = {r"\bcatarina": "catarina", r"\bcastillo": "castillo", r"\b(rana|ra
 VOZ_HUNDE = r"\b(piedra|concha|semilla|manzana|pelota)\b[^.?]*\bse (hunde|hundió)\b"
 # Una sombra que alguien ve en la pared (revisión del 25 dic, «Sombras en la cueva»): va dibujada
 VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en la pared\b"
+# La hojita de Enty se ve caída cuando la voz lo dice (27 dic, «El achís de Enty»)
+VOZ_HOJITA = r"hojita[^.,!?]*\bca[ií]d(a|ita)\b"
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
 VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
 VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
@@ -55,6 +58,8 @@ def revisar_voz(sc: dict) -> list[str]:
     hunde = re.search(VOZ_HUNDE, voz)
     if hunde and esc.get("lugar") == "estanque" and not any(o.get("lugar") == "fondo" for o in sc.get("objetos", []) if o.get("nombre") == hunde.group(1)):
         errores.append(f"NO_SE_HUNDE la voz dice que se hunde «{hunde.group(1)}»: ponlo en `fondo`")
+    if re.search(VOZ_HOJITA, voz) and not any(c.get("nombre") == "enty" and c.get("hojita") == "caida" for c in sc.get("personajes", [])):
+        errores.append("VOZ_SIN_DIBUJO la voz dice que la hojita de Enty está caída: pon `\"hojita\": \"caida\"` en Enty")
     if re.search(VOZ_LIBRO_CERRADO, voz) and "libro" in objetos:
         errores.append("LIBRO_ABIERTO la voz dice que el libro está cerrado y se dibuja abierto: usa `libro_cerrado`")
     if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":
@@ -99,7 +104,12 @@ def revisar_escena(sc: dict, numero: int = 0) -> list[str]:
             errores.append(f"OBJETO_SIN_LUGAR {o.get('nombre')} en «{o.get('lugar')}» (se dibujaría en el suelo)")
 
     # Los objetos del suelo van delante de los personajes; lo que no puede pasar es que uno esconda a otro.
-    puestos = [(o.get("nombre"), caja_objeto(o)) for o in colocar_objetos(sc.get("objetos", []), chars) if en_suelo(o)]
+    lugar = sc.get("escenario", {}).get("lugar", "")
+    en_su_lugar = [o for o in colocar_objetos(sc.get("objetos", []), chars, lugar) if en_suelo(o)]
+    errores += [f"OBJETO_TAPA_CARA {o.get('nombre')} tapa una cara" for o in en_su_lugar if tapa_cara(o, chars) > TAPA_CARA]
+    errores += [f"OBJETO_EN_AGUA {o.get('nombre')} está en el suelo y se dibuja dentro del estanque"
+                for o in en_su_lugar if lugar == "estanque" and o.get("_frente")]
+    puestos = [(o.get("nombre"), caja_objeto(o)) for o in en_su_lugar]
     for i, (n1, a) in enumerate(puestos):
         for n2, b in puestos[i + 1:]:
             if min(a[2], b[2]) - max(a[0], b[0]) > OBJETO_ENCIMADO * min(a[2] - a[0], b[2] - b[0]):

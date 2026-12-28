@@ -790,6 +790,8 @@ def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[floa
             "hombros": 3 * math.sin(2 * math.pi * t / 2.1 + i) + (14 if accion == "saltar" and dy < -20 else 0),
             "brillo": math.sin(2 * math.pi * t / 1.9), "gota": t / 1.1,
             "ala": (15 * math.sin(2 * math.pi * t * 6.3) if nombre == "kiki" else 9 * math.sin(2 * math.pi * t * 4.1))}
+    if c.get("hojita") == "caida":          # Enty triste o malito: la voz dice que su hojita está caída (27 dic)
+        pose["hoja"] = 58 + 0.4 * pose["hoja"]
     if accion == "saludar" and nombre == "enty":
         pose["brazo"] = (4 if expr in ("risa", "sorpresa") else 62) + 18 * math.sin(2 * math.pi * t / .55)
     if objetivo is not None and abs(objetivo - x) > 60:
@@ -855,7 +857,7 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     semilla = 1000 + len(lugar) * 31 + sum(map(ord, hora))      # el mismo lugar se ve igual en todo el cuento
     chars = sorted(colocar([c for c in spec.get("personajes", []) if c.get("nombre") in DRAW]), key=lambda c: c["nombre"] in FLYERS)
     casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
-    props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars)
+    props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars, esc.get("lugar", ""))
     bases = _aire_libre(chars, casita)
     plan = _plan(spec, chars, props + casita, bases, n)
     cam = _camara(plan, t, dur)
@@ -908,7 +910,7 @@ def cajas(spec: dict, n: int, t: float) -> tuple[list[tuple[str, tuple]], tuple 
     esc = spec.get("escenario", {})
     chars = sorted(colocar([c for c in spec.get("personajes", []) if c.get("nombre") in DRAW]), key=lambda c: c["nombre"] in FLYERS)
     casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
-    props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars)
+    props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars, esc.get("lugar", ""))
     bases = _aire_libre(chars, casita)
     cam = _camara(_plan(spec, chars, props + casita, bases, n), t, 1)
     k, ox, oy = _proyecta(cam)
