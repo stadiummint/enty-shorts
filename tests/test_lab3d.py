@@ -416,6 +416,46 @@ class Laboratorio(unittest.TestCase):
         cielo = tenis[tenis.index("\ndef _cielo("):]
         self.assertIn('bpy.data.objects.get("cielo_lab") is not None', cielo[:cielo.index("\ndef ", 10)])
 
+    def test_los_adornos_del_lugar_salen_enteros_o_no_salen(self):
+        """La orilla del cuadro partía un frasco de la repisa y el tablero de herramientas del taller (239): cada adorno
+        lleva su marca, la cámara descarta la toma que lo corta y el control lo mide."""
+        sets = (ROOT / "sports" / "sets_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('bote["adorno"] = 1', sets)
+        self.assertIn('tablero["adorno"], tablero["a_cuadro"] = 1, "marco"', sets)
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        toma = src[src.index("\ndef _malas_en_la_toma("):]
+        self.assertIn("_adornos_cortados(", toma[:toma.index("\ndef ", 10)])
+        encuadre = src[src.index("\ndef _revisar_encuadre("):]
+        self.assertIn('"ADORNO_CORTADO"', encuadre[:encuadre.index("\ndef ", 10)])
+
+    def test_la_raqueta_de_quien_habla_da_la_cara_a_la_camara(self):
+        """Colgaba con el aro hacia adelante y las cuerdas viendo de lado: de frente se veía de canto, como una línea roja
+        (47). Ahora cuelga hacia afuera con las cuerdas hacia la cámara, y el control mide cuánto le da la cara."""
+        tenis = (ROOT / "sports" / "tenis_lab3d.py").read_text(encoding="utf-8")
+        lado = tenis[tenis.index("\ndef al_lado("):]
+        lado = lado[:lado.index("\ndef ", 10)]
+        self.assertIn("Vector((0.0, -1.0, 0.12))", lado)                    # las cuerdas ven al frente, hacia la cámara
+        src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        encuadre = src[src.index("\ndef _revisar_encuadre("):]
+        encuadre = encuadre[:encuadre.index("\ndef ", 10)]
+        self.assertIn("_de_cara(q, sc.camera.matrix_world.translation)", encuadre)
+        self.assertIn('"RAQUETA_DE_CANTO"', encuadre)
+        self.assertTrue(0.3 <= _constantes("escena_lab3d.py", "CANTO")[0] <= 0.5)
+
+    def test_el_techo_de_la_tribuna_no_es_blanco_de_dia(self):
+        """Una camiseta blanca se perdía contra el canto casi blanco del techo, de los hombros para arriba (220 y 254): de
+        día el techo y sus postes van a media luz. De noche siguen como estaban."""
+        from PIL import ImageStat
+        from sports import sedes_lab3d
+        fila = int(sedes_lab3d.Telon(False).y(0.340))                       # a media altura del canto del techo de El Molinón
+        for noche, tope in ((False, 190), (True, 190)):
+            im = sedes_lab3d.telon("molinon-1982", noche).convert("L")
+            centro = im.crop((im.width // 2 - 300, fila - 6, im.width // 2 + 300, fila + 6))
+            self.assertLess(ImageStat.Stat(centro).mean[0], tope, noche)
+        self.assertLess(sedes_lab3d.CANTO_DEL_TECHO[False], 0.75)
+        self.assertEqual(sedes_lab3d.CANTO_DEL_TECHO[True], 1.0)
+        self.assertLess(max(_constantes("escena_lab3d.py", "CUBIERTA_DE_DIA")[0]), 190)
+
     def test_la_cabeza_se_mide_con_la_de_quien_actua(self):
         """Snow lleva la cabeza más arriba que Rain: con una sola medida, la de ella, un borde de la tribuna, un texto o la
         orilla del cuadro podían quedar en la frente de un futbolista sin que ninguna regla lo midiera."""

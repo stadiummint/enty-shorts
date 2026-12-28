@@ -235,7 +235,10 @@ def _lampara(x: float, y: float, z: float, color: tuple, energia: float) -> None
 def _herramientas(x: float, z: float) -> None:
     """Tablero con martillo, llave, serrucho y desarmadores: dice «taller» de un vistazo."""
     y = PARED - 0.1
-    caja("tablero", (x, y, z), (2.7, 0.08, 2.1), E.material("lab_tablero", (0.5, 0.29, 0.13), 0.7))
+    # un adorno sale entero o no sale: la orilla del cuadro lo partía a la mitad (escena_lab3d: ADORNO_CORTADO). El tablero
+    # va junto al pizarrón y la cámara lo ve entero, como a él
+    tablero = caja("tablero", (x, y, z), (2.7, 0.08, 2.1), E.material("lab_tablero", (0.5, 0.29, 0.13), 0.7))
+    tablero["adorno"], tablero["a_cuadro"] = 1, "marco"
     acero = E.material("lab_acero", (0.55, 0.57, 0.6), 0.3, 0.9)
     mango = [E.material(f"lab_mango{k}", c, 0.5) for k, c in enumerate(((0.75, 0.08, 0.05), (0.95, 0.5, 0.04), (0.02, 0.35, 0.55)))]
     f = y - 0.12
@@ -269,7 +272,9 @@ def _bote(k: int, pos) -> None:
     col = ((0.02, 0.4, 0.38), (0.8, 0.3, 0.05), (0.75, 0.68, 0.5), (0.1, 0.18, 0.4))[k % 4]
     r, h = 0.24, 0.42 + 0.12 * (k % 3)
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=(pos[0], pos[1], pos[2] + h / 2), vertices=32)
-    _pon(bpy.context.object, "bote", E.material(f"lab_bote{k % 4}", col, 0.45)).modifiers.new("bisel", "BEVEL").width = 0.03
+    bote = _pon(bpy.context.object, "bote", E.material(f"lab_bote{k % 4}", col, 0.45))
+    bote.modifiers.new("bisel", "BEVEL").width = 0.03
+    bote["adorno"] = 1
 
 
 def taller(objeto: str | None) -> None:

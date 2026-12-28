@@ -518,7 +518,8 @@ def en_mano(p, lado: str, ruta: dict, palma, dedos, polo) -> None:
 
 
 def al_lado(p, frames: int, lado: str) -> None:
-    """La raqueta colgando de la mano que no señala, con el aro hacia adelante y abajo."""
+    """La raqueta en la mano que no señala, colgando hacia afuera y con las cuerdas de cara a la cámara. Iba con el aro hacia
+    adelante y las cuerdas viendo de lado: de frente se veía de canto, reducida a una línea roja (lista del 28 dic, 47)."""
     s, sx, ruta = p.s, 1 if lado == "l" else -1, {}
     sc = bpy.context.scene
     for f in range(1, frames + 1):
@@ -526,11 +527,11 @@ def al_lado(p, frames: int, lado: str) -> None:
         bpy.context.view_layer.update()
         m = p.torso.matrix_world
         t = (f - 1) / 30
-        g = m.to_3x3().normalized() @ _ejes(Vector((sx * (0.2 + 0.05 * math.sin(1.7 * t)), -0.62, -0.62)), Vector((sx, -0.5, 0.0)))
-        ruta[f] = (m @ Vector((sx * 0.31 * s, -0.09 * s, -0.04 * s)), g)
+        g = m.to_3x3().normalized() @ _ejes(Vector((sx * (0.5 + 0.04 * math.sin(1.7 * t)), -0.12, -0.86)), Vector((0.0, -1.0, 0.12)))
+        ruta[f] = (m @ Vector((sx * 0.33 * s, -0.1 * s, -0.04 * s)), g)
     sc.frame_set(1)
-    # la palma por fuera del mango (hacia el cuerpo) y los dedos hacia abajo, un poco hacia el aro
-    en_mano(p, lado, ruta, (0.0, -1.0, 0.0), (-sx * 0.88, 0.0, 0.42), (sx * 0.8, 0.6, -0.2))
+    # la mano por detrás del mango, con la palma hacia la cámara, y los dedos hacia abajo, un poco hacia el aro
+    en_mano(p, lado, ruta, (0.0, 1.0, 0.0), (sx * 0.87, 0.0, 0.5), (sx * 0.8, 0.6, -0.2))
 
 
 def celebrar(p, frames: int) -> None:
@@ -617,7 +618,9 @@ ABRE = math.radians(50)               # la raqueta respecto al antebrazo: en la 
 # personaje: +x a su izquierda, -y al frente, z sobre la cadera]; hacia dónde ven las cuerdas; hacia dónde sube el aro; la
 # mano libre; giro de hombros en grados [negativo, hacia su derecha]; cuánto se agacha; paso de la cadera [a su derecha, al
 # frente]; paso del pie izquierdo y del derecho [a su derecha, al frente]).
-LISTO = ((-0.15, -0.36, 0.19), (-0.80, -0.55, 0.12), (0.25, -0.25, 0.93), (0.13, -0.38, 0.25), 0.0, 0.05, (0.0, 0.0), (0.0, 0.0), (0.0, 0.0))
+# En espera, la mano libre sostiene el cuello de la raqueta, como quien espera una volea: iba suelta al frente, abierta
+# sobre el abdomen y con los dedos separados (lista del 28 dic, 241)
+LISTO = ((-0.15, -0.36, 0.19), (-0.80, -0.55, 0.12), (0.25, -0.25, 0.93), (-0.03, -0.41, 0.31), 0.0, 0.05, (0.0, 0.0), (0.0, 0.0), (0.0, 0.0))
 GOLPES = {
     # volea de derecha a la cintura: giro corto de hombros, el puño sale al encuentro de la pelota y se frena en ella
     "volea": ((-0.30, (-0.47, -0.08, 0.29), (0.16, -0.95, 0.26), (-0.25, 0.25, 0.94), (0.26, -0.34, 0.30), -40.0, 0.06, (0.05, 0.0), (0.0, 0.0), (0.06, -0.04)),
@@ -800,7 +803,7 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
                 piernas.update(_pierna(p, lado, raiz, rumbo, tob))
             p.pose(f, pos=raiz, mira=rumbo, inclina=8 - 5 * ya * (1 - quien) + 8 * ya * quien, gira=gira, cabeza=cabeza, cabeza_gira=cabeza_gira,
                    eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, **piernas)
-        p.dedos_actor = {"l": "relajada"}
+        p.dedos_actor = {"l": "agarra"}                                 # la mano libre, recogida (no abierta de par en par)
         p.gestos = [] if quien else [(max(1, int((tgana + 1.0) * fps)), frames, {"l": "puno"})]
         p.cara_actor = "amable"
         p.caras = [(1, "amable")] + ([] if quien else [(int((tgana + 0.9) * fps), "risa")])
@@ -852,8 +855,12 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
     if con_cifra:                                                         # el número, chico y al fondo, sobre la tribuna: manda el juego
         cifra(1.4, 7.3, red + 12.0)
-    c = Vector((0.35, red + 1.0, 2.55))
-    tomas = [(1, frames, Vector((-3.5, red - 13.0, 6.5)), Vector((-2.6, red - 12.0, 6.1)), c, c + Vector((0.25, 0.4, 0.0)), 30)]
+    # la cámara, alta y del lado de la raya del centro: desde 6.5 de alto la banda de la red le pasaba a ella por detrás de la
+    # cabeza y el cuello, y desde su izquierda la raya del centro se le perdía detrás de las piernas (los mismos errores que
+    # la lista del 28 dic anotó en otras escenas: 233 y 236). Desde aquí la banda queda por arriba de su cabeza y por debajo
+    # de los pies del rival, y la raya corre entre los dos
+    c = Vector((-0.6, red + 1.0, 2.55))
+    tomas = [(1, frames, Vector((1.2, red - 13.0, 8.3)), Vector((0.8, red - 12.0, 7.9)), c, c + Vector((0.15, 0.4, 0.0)), 30)]
     F.cortes([], frames)
     nitido = bpy.context.scene.render
     for f, _ in golpes:                               # el golpe se ve: en esos cuadros casi no hay barrido de movimiento

@@ -298,6 +298,8 @@ def _tribuna_aguas(t: Telon) -> None:
         t.raya([(x(0.13 + 0.74 * k / 6), y + 8), (x(0.13 + 0.74 * k / 6), t.y(0.475))], (204, 204, 199), 7)
 
 
+CANTO_DEL_TECHO = {True: 1.0, False: 0.66}          # la luz del canto del techo y de sus postes: de noche y de día
+
 HITOS = {"torre_homenajes": _torre_homenajes, "torres_gemelas": _torres_gemelas, "arco_wembley": _arco_wembley, "tribuna_aguas": _tribuna_aguas}
 
 
@@ -336,17 +338,20 @@ def _estadio(t: Telon, f: dict) -> None:
         t.banda(alto - 0.096, alto - 0.080, c, (199, 194, 179), 1.15, 0.9)
     elif techo in ("volado", "recto"):
         c, v = 0 if techo == "recto" else curva, f["techo_y"]
+        # de día el canto del techo y sus postes van a media luz, como lo que queda bajo una cubierta: casi blancos, una
+        # camiseta blanca se perdía contra ellos de los hombros para arriba (lista del 28 dic: 220 y 254)
+        luz = CANTO_DEL_TECHO[t.noche]
         t.sombra(v + 0.04, v + 0.12, c, 0.5)
-        t.banda(v, v + 0.030, c, concreto, 1.12, 0.88)
+        t.banda(v, v + 0.030, c, concreto, 1.12 * luz, 0.88 * luz)
         t.banda(v + 0.030, v + 0.042, c, concreto, 0.5, 0.36)
         for k in range(-21, 36):
             x = t.x(k / 14)
-            t.raya([(x, t.yc(v + 0.002, x, c)), (x, t.yc(v + 0.028, x, c))], concreto, 4, 0.76)
+            t.raya([(x, t.yc(v + 0.002, x, c)), (x, t.yc(v + 0.028, x, c))], concreto, 4, 0.76 * luz)
         if techo == "recto":                          # los postes que lo sostienen
             for k in range(-8, 14):
                 x = t.x(0.1 + 0.2 * k)
-                t.raya([(x, t.y(v + 0.042)), (x, t.y(niveles[0][0]))], (214, 214, 209), 11)
-                t.raya([(x + 4, t.y(v + 0.042)), (x + 4, t.y(niveles[0][0]))], (214, 214, 209), 3, 0.7)
+                t.raya([(x, t.y(v + 0.042)), (x, t.y(niveles[0][0]))], (214, 214, 209), 11, luz)
+                t.raya([(x + 4, t.y(v + 0.042)), (x + 4, t.y(niveles[0][0]))], (214, 214, 209), 3, 0.7 * luz)
     if t.noche:
         v = f.get("techo_y", alto - 0.02) + (0.036 if techo else -0.02)
         t.brillos([(t.x(u), t.yc(v, t.x(u), curva)) for u in (0.06 + 0.11 * k for k in range(-14, 23))])

@@ -296,6 +296,31 @@ def parpadear(act, frames: int, fps: int, fase: float = 0.0) -> None:
                     act.pb[f"{n}.{s}"].keyframe_insert("location", frame=f + df)
 
 
+ESPALDAS = math.cos(math.radians(105))       # con la cara a más de 105° de la cámara ya no se le ve
+
+
+def de_espaldas(act, p, cuadros: list) -> int:
+    """Visto de espaldas, la pieza negra de pestañas y cejas del actor asoma fuera del contorno de la cara y se lee como un
+    broche o como la pata de unos lentes (lista del 28 dic, 240). En los cuadros en que la cara de `p` ya no se le ve a la
+    cámara (o en que el actor no sale), esas piezas no se dibujan. Regresa en cuántos cuadros se quitaron."""
+    sc = bpy.context.scene
+    piezas = [o for o in (act.malla("eyelashes"), act.malla("eyebrows")) if o is not None]
+    cabeza = act.malla("head") or act.malla("body")
+    if not piezas or sc.camera is None or cabeza is None:
+        return 0
+    quitadas = 0
+    for f in cuadros:
+        sc.frame_set(f)
+        frente = (p.cabeza.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+        hacia = (sc.camera.matrix_world.translation - p.cabeza.matrix_world.translation).normalized()
+        fuera = cabeza.hide_render or frente.dot(hacia) < ESPALDAS
+        quitadas += fuera
+        for o in piezas:
+            o.hide_render = fuera
+            o.keyframe_insert("hide_render", frame=f)
+    return quitadas
+
+
 # ---------------------------------------------------------------- con el balón en las manos
 
 # desde el centro del balón: hacia dónde queda la palma y hacia dónde van los dedos (de frente a la cámara, -y es adelante)
