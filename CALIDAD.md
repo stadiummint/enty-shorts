@@ -386,6 +386,7 @@ python -m salud.programa --tabla         # la programación del día
 | Largos de Sports: la cortinilla de ping-pong, esquí y otros datos `general` traía un balón de fútbol | «10 porqués del deporte» | `largo._stinger()` usa una medalla; prueba en `tests/test_ilustrado.py` |
 | Las banderitas de la alberca no salían y quien nada de espalda nadaba crol | en la cola, 076 | `estilo: espalda`, `banderitas: true` y objeto `banderitas`; regla `VOZ_SIN_DIBUJO` |
 | Un pitcher salía bateando | en la cola, 072, escena 2 | `accion: lanzar` |
+| Laboratorio 3D: quien ya lanzó se quedaba quieto dos segundos (`ESCENA_QUIETA`) | en la cola, 072, escena 2 | `lanzar_lab3d.py`: respira con las manos más del doble de amplio |
 
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 

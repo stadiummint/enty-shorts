@@ -95,7 +95,7 @@ def lanzar(plan: dict, deporte: str, frames: int, fps: int, cifra, objeto3d) -> 
         der, izq, gira, inc, cl, rl, cr_, rr = P._curva(_CON_JABALINA if plana else _CLAVES, t)
         vivo = _suave((-1.0 - t) / 0.3) + _suave((t - 0.9) / 0.4)          # antes y después respira y mira a la cámara
         aire = math.sin(2 * math.pi * 0.45 * t)
-        der, izq = der + Vector((0, 0, 0.012 * aire * vivo)), izq + Vector((0, 0, 0.012 * aire * vivo))
+        der, izq = der + Vector((0, 0, 0.03 * aire * vivo)), izq + Vector((0, 0, 0.03 * aire * vivo))   # con 0.012 quedaba quieto
         pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=(-0.7, 0.35, -0.5))
         pl, (hl, cdl) = P._brazo_hacia(s, 1, izq * s, pl, polo=(0.7, 0.3, -0.6))
         poses[f] = dict(mira=RUMBO, inclina=inc, gira=gira, cabeza=-0.45 * inc - 2, cabeza_gira=-0.8 * gira - 38 * vivo, eul_hombro_r=hr,
