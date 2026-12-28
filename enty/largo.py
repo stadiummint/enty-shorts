@@ -204,7 +204,8 @@ def plan(vis: dict, prev: dict | None, dur: float, speech: float) -> list[dict]:
         lines = _wrap(vis.get("texto", ""), inner[2] - inner[0], size)
         has_items = bool(vis.get("items"))
         total_h = len(lines) * size * 1.05
-        top = (y0 + y1) / 2 - total_h / 2 - (90 if has_items else 0)
+        # con dibujos el título sube y ellos llenan lo que queda: salían chiquitos en un cartel casi vacío (27 dic)
+        top = inner[1] + 10 if has_items else (y0 + y1) / 2 - total_h / 2
         t = 0.15
         for li, line in enumerate(lines):
             colors = ["#FF5A5F", "#FF9F43", "#3DD6C6", "#4C8DF6", "#A66CFF", "#5CC93C"]
@@ -218,7 +219,7 @@ def plan(vis: dict, prev: dict | None, dur: float, speech: float) -> list[dict]:
                 cx += im.width + space
                 t += 0.14
         if has_items:
-            pts, cell = _grid(len(vis["items"]), (inner[0], y1 - 260, inner[2], y1 - 40), 220)
+            pts, cell = _grid(len(vis["items"]), (inner[0], top + total_h + 30, inner[2], y1 - 40), 400)
             for (px, py), spec, t0 in zip(pts, vis["items"], _stagger(len(vis["items"]), t + 0.1, dur, 0.3)):
                 els.append({"spec": spec, "size": int(cell * 0.85), "x": px, "y": py, "t0": t0, "sfx": "pop"})
 

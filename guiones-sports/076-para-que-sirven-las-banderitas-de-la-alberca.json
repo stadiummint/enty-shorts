@@ -27,7 +27,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "cronometro"
+        "objeto": "banderitas"
       },
       "sonido": "silbato"
     },
@@ -39,7 +39,8 @@
         "objeto": "medalla"
       },
       "dibujo": {
-        "lugar": "alberca"
+        "lugar": "alberca",
+        "estilo": "espalda"
       },
       "sonido": "golpe"
     },
@@ -53,6 +54,8 @@
       },
       "dibujo": {
         "lugar": "alberca",
+        "estilo": "espalda",
+        "banderitas": true,
         "cifra": {
           "valor": "5",
           "etiqueta": "METROS"
@@ -69,7 +72,9 @@
       },
       "dibujo": {
         "lugar": "alberca",
-        "vista": "fondo"
+        "vista": "fondo",
+        "estilo": "espalda",
+        "banderitas": true
       },
       "sonido": "publico"
     },
@@ -81,7 +86,9 @@
       },
       "dibujo": {
         "lugar": "alberca",
-        "accion": "festejar"
+        "accion": "festejar",
+        "estilo": "espalda",
+        "banderitas": true
       },
       "sonido": "campana"
     }

@@ -858,6 +858,9 @@ def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: flo
 def pelota_beisbol(ctx, x, y, r, giro=0.0):
     circulo(ctx, x, y, r, (0.98, 0.97, 0.93), max(4, r * 0.07))
     ctx.save()
+    ctx.new_path()
+    ctx.arc(x, y, r * 0.96, 0, 2 * math.pi)   # las costuras no se salen de la pelota (revisión del 27 dic)
+    ctx.clip()
     ctx.translate(x, y)
     ctx.rotate(giro)
     for lado in (-1, 1):   # las dos costuras rojas con sus puntadas
@@ -1382,6 +1385,8 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
         canasta(ctx, x, y, tam, t)
     elif nombre == "home":           # el home del béisbol: cinco lados
         home(ctx, x, y, tam)
+    elif nombre == "banderitas":     # los banderines que cruzan la alberca
+        banderitas(ctx, x - tam * 1.25, x + tam * 1.25, y - tam * 0.45, tam * 0.75, t, 5)
     elif nombre == "goggles":        # goggles de natación
         goggles(ctx, x, y, tam)
     elif nombre == "draisiana":      # la primera bici (1817): dos ruedas de madera, sin pedales
@@ -2308,8 +2313,31 @@ def fondo_carril(ctx, t):
         ctx.stroke()
 
 
-def nadador_arriba(ctx, persona, x, y, s, t):
-    """Nadador de crol visto desde arriba, hacia la pared: brazos que alternan, patada y gorro."""
+def banderitas(ctx, x0, x1, y, alto, t, n=11):
+    """La cuerda de banderines que cruza la alberca a cinco metros de la pared y avisa a quien nada de espalda."""
+    def cuerda(u):
+        return y + alto * 0.55 * 4 * u * (1 - u)
+    ctx.new_path()
+    ctx.move_to(x0, y)
+    for k in range(1, 41):
+        ctx.line_to(x0 + (x1 - x0) * k / 40, cuerda(k / 40))
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(max(4, alto * 0.07))
+    ctx.stroke()
+    ancho = (x1 - x0) / n
+    for k in range(n):
+        u = (k + 0.5) / n
+        cx, cy, mece = x0 + (x1 - x0) * u, cuerda(u), math.sin(t * 3 + k * 0.7) * ancho * 0.12
+        ctx.new_path()
+        ctx.move_to(cx - ancho * 0.38, cy)
+        ctx.line_to(cx + ancho * 0.38, cy)
+        ctx.line_to(cx + mece, cy + alto)
+        ctx.close_path()
+        relleno(ctx, ((0.93, 0.26, 0.28), (1.0, 0.80, 0.20), (0.20, 0.45, 0.88))[k % 3], max(3, alto * 0.05))
+
+
+def nadador_arriba(ctx, persona, x, y, s, t, espalda: bool = False):
+    """Nadador visto desde arriba, hacia la pared: brazos que alternan, patada y gorro. De `espalda` se le ve la cara."""
     for lado in (-1, 1):
         patea = math.sin(t * 12 + (0 if lado > 0 else math.pi)) * 0.25 * s
         miembro(ctx, x + lado * 0.32 * s, y + 2.0 * s, x + lado * 0.4 * s, y + 3.9 * s + patea, 0.42 * s, persona.piel)
@@ -2320,6 +2348,14 @@ def nadador_arriba(ctx, persona, x, y, s, t):
     ctx.new_path()
     rect_r(ctx, x - 0.75 * s, y - 0.1 * s, 1.5 * s, 2.3 * s, 0.6 * s)
     relleno(ctx, persona.camiseta)
+    if espalda:                               # boca arriba: la cara al techo y el gorro hacia la pared
+        circulo(ctx, x, y - 0.65 * s, 0.78 * s, persona.piel)
+        ctx.new_path()
+        ctx.arc(x, y - 0.75 * s, 0.76 * s, math.pi, 2 * math.pi)
+        ctx.close_path()
+        relleno(ctx, (0.95, 0.25, 0.3), 5)
+        persona._cara(ctx, x, y - 0.5 * s, 0.72 * s, t, "o")
+        return
     circulo(ctx, x, y - 0.65 * s, 0.72 * s, (0.95, 0.25, 0.3))
     ctx.move_to(x, y - 1.3 * s)
     ctx.line_to(x, y - 0.05 * s)
@@ -2328,8 +2364,10 @@ def nadador_arriba(ctx, persona, x, y, s, t):
     ctx.stroke()
 
 
-def nadador(ctx, persona, x, y, s, t, con_goggles: bool = False, pecho: bool = False):
-    """Nadador de lado: cuerpo en el agua, brazo que da la vuelta (o de `pecho`, que sube y se estira) y gorro. Una
+def nadador(ctx, persona, x, y, s, t, con_goggles: bool = False, pecho: bool = False,
+            espalda: bool = False):
+    """Nadador de lado: cuerpo en el agua, brazo que da la vuelta (o de `pecho`, que sube y se estira; o de `espalda`,
+    con la cara hacia el techo) y gorro. Una
     persona real va con su pelo y sin playera."""
     real = getattr(persona, "ficha", None) or persona.uniforme
     if pecho:
@@ -2352,6 +2390,11 @@ def nadador(ctx, persona, x, y, s, t, con_goggles: bool = False, pecho: bool = F
         mano = (hom[0] + math.cos(a) * 1.6 * s, hom[1] + math.sin(a) * 1.3 * s)
         miembro(ctx, hom[0], hom[1], mano[0], mano[1], 0.34 * s, persona.piel)
     cx, cy, r = x + 1.35 * s, y - (0.4 if pecho else 0.2) * s, (0.9 if getattr(persona, "ficha", None) else 0.75) * s
+    if espalda:            # acostado: la coronilla va hacia donde nada y la cara hacia arriba
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.rotate(math.radians(62))
+        ctx.translate(-cx, -cy)
     if getattr(persona, "ficha", None):
         persona._pelo_atras(ctx, cx, cy, r)
         persona._craneo(ctx, cx, cy, r)
@@ -2363,7 +2406,9 @@ def nadador(ctx, persona, x, y, s, t, con_goggles: bool = False, pecho: bool = F
         ctx.arc(cx, cy, 0.8 * s, math.pi, 2 * math.pi)
         ctx.close_path()
         relleno(ctx, (0.95, 0.25, 0.3), 5)
-        persona._cara(ctx, x + 1.5 * s, cy + 0.1 * s, r, t, "o")
+        persona._cara(ctx, cx + (0 if espalda else 0.15 * s), cy + (0.18 if espalda else 0.1) * s, r, t, "o")
+    if espalda:
+        ctx.restore()
     if getattr(persona, "protagonista", False):
         _anota((cx - r, cy - r, cx + r, cy + r), "protagonista", persona.rasgos())
     if con_goggles:
@@ -2428,7 +2473,7 @@ def _plan(sc: dict, idx: int, deporte: str = "futbol") -> dict:
         if re.fullmatch(r"[A-Z]{3}", val):          # un país: su bandera, no la sigla
             return {"lugar": "bandera", "pais": val}
         u = str(v.get("unidad") or "")
-        return {"lugar": base, "accion": "senalar", "cifra": {"valor": val, "etiqueta": UNIDADES.get(u, u)}}
+        return {"lugar": base, "accion": "senalar", "cifra": {"valor": val, "etiqueta": UNIDADES.get(u, u) or ("AÑO" if re.fullmatch(r"(1[89]|20)\d\d", val) else "")}}
     if tipo == "marcador":
         return {"lugar": "estadio" if base == "estadio" else base, "accion": "festejar", "grupo": 2,
                 "marcador": [v.get("local", ""), v.get("visitante", ""), str(v.get("goles_local", "")),
@@ -2712,13 +2757,20 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         if accion not in ("festejar", "correr") and lugar != "alberca":   # quien señala o sostiene va a la izquierda:
             cifra_x = W * 0.64                                             # la cifra al centro le tapaba la cara (18 dic)
         if lugar == "alberca" and plan.get("vista") == "fondo":
-            nadador_arriba(ctx, gente[0], W * 0.5, H * (1.0 - 0.07 * (idx % 5) - 0.12 * ease(min(1, t / max(dur, 0.1)))), 66, t)
+            nadador_arriba(ctx, gente[0], W * 0.5, H * (1.0 - 0.07 * (idx % 5) - 0.12 * ease(min(1, t / max(dur, 0.1)))), 66, t,
+                           plan.get("estilo") == "espalda")
+            if plan.get("banderitas"):          # cruzan por encima del carril, antes de la T
+                banderitas(ctx, -20, W + 20, H * 0.63, 78, t)
         elif lugar == "alberca":
+            if plan.get("banderitas"):
+                for px in (W * 0.05, W * 0.95):
+                    miembro(ctx, px, H * 0.22, px, H * 0.47, 16, (0.78, 0.80, 0.85), 5)
+                banderitas(ctx, W * 0.05, W * 0.95, H * 0.22, 84, t)   # arriba de la cifra
             for i in range(3):
                 # la cámara va con ellos: el protagonista avanza hasta quedar adelante y nunca sale del cuadro (23 dic)
                 x = W * ((0.36, 0.52, 0.44)[i] + (0.26, 0.04, 0.08)[i] * ease(t / max(dur, 0.1))) + math.sin(t * 1.3 + i * 2) * 24
                 nadador(ctx, gente[i], x, H * (0.56 + i * 0.11) + 40, 62, t + i, plan.get("objeto") == "goggles",
-                        plan.get("estilo") == "pecho")
+                        plan.get("estilo") == "pecho", plan.get("estilo") == "espalda")
         elif lugar == "pista" and accion in ("correr", "presentar", ""):
             for y in range(6):      # la pista pasa bajo sus pies: la cámara corre con ellos
                 for j in range(-1, 5):

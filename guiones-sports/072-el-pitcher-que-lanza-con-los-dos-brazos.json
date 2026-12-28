@@ -41,6 +41,7 @@
       },
       "dibujo": {
         "lugar": "diamante",
+        "accion": "lanzar",
         "cifra": {
           "valor": "2008",
           "etiqueta": "AÑO"

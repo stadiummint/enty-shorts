@@ -180,6 +180,32 @@ class VozYDibujo(unittest.TestCase):
         self.assertAlmostEqual(o["x"] * animate.BG_W, (fin_enty + inicio_tito) / 2, delta=1)
         self.assertEqual(animate.caja_objeto(o)[3], animate.PISO_OBJETO + animate.FRENTE)
 
+    def test_nada_tapa_una_cara_ni_flota_antes_de_tiempo(self):
+        """27 dic: la flor abierta tapaba la mejilla de Tito y la manzana salía sobre el agua antes de probarla."""
+        gente = animate.colocar([{"nombre": "enty", "x": .3}, {"nombre": "tito", "x": .75, "mirar": "izquierda"}])
+        for nombre in ("flor", "libro", "manzana", "pelota"):
+            for lugar in ("pradera", "estanque"):
+                o = animate.colocar_objetos([{"nombre": nombre, "x": .55}], gente, lugar)[0]
+                self.assertLessEqual(animate.tapa_cara(o, gente), calidad.TAPA_CARA, (nombre, lugar))
+                if lugar == "estanque":
+                    self.assertEqual(animate.caja_objeto(o)[3], animate.PISO_OBJETO)
+        encima = {"nombre": "manzana", "x": gente[1]["x"] - 0.12, "tamano": "grande"}
+        self.assertGreater(animate.tapa_cara(encima, gente), calidad.TAPA_CARA)       # la medida sí ve una cara tapada
+
+    def test_la_hojita_caida_se_ve(self):
+        enty = {"nombre": "enty", "x": .5, "expresion": "triste"}
+        sc = {"narration_es": "Su hojita estaba caída.", "escenario": {"lugar": "jardin"}, "personajes": [enty]}
+        self.assertTrue(any("hojita" in e for e in calidad.revisar_voz(sc)))
+        self.assertFalse(any("hojita" in e for e in calidad.revisar_voz({**sc, "personajes": [{**enty, "hojita": "caida"}]})))
+
+    def test_los_dibujos_del_titulo_llenan_el_cartel(self):
+        """27 dic, «Los colores del arcoíris»: dibujos chiquitos en un cartel casi vacío."""
+        from enty import largo
+        for n, minimo in ((1, 300), (3, 280), (5, 150)):
+            els = largo.plan({"tipo": "titulo", "texto": "Rojo", "items": ["corazon"] * n}, None, 5, 4)
+            self.assertGreaterEqual(min(e["size"] for e in els if "spec" in e), minimo)
+            self.assertLess(max(e["y"] + e["size"] / 2 for e in els if "spec" in e), largo.CARD[3])
+
 
 if __name__ == "__main__":
     unittest.main()

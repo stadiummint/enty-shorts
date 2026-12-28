@@ -74,13 +74,16 @@ VOZ_PIDE = [
     # revisión del 24 dic: «viste de lunares» con el líder de amarillo y «raquetas» sin ninguna raqueta
     (r"raquet", "tenis", "`objeto: raqueta`", lambda p: p.get("objeto") == "raqueta"),
     (r"\blunares", "ciclismo", "`camiseta: lunares`", lambda p: "lunares" in (p.get("camiseta"), str(p.get("objeto")).split("_")[-1])),
+    # revisión del 27 dic, en la cola: las banderitas no salían en ninguna escena y todos nadaban crol
+    (r"\bbanderitas", "natacion", "`banderitas: true` en `alberca` u `objeto: banderitas`", lambda p: p.get("banderitas") or p.get("objeto") == "banderitas"),
+    (r"nad\w+ de espalda", "natacion", "`estilo: espalda`", lambda p: p.get("lugar") != "alberca" or p.get("estilo") == "espalda"),
     (r"\bmoto\b", "ciclismo", "`lugar: carretera` con `moto: true`", lambda p: bool(p.get("moto"))),
 ]
 # el dibujo hace otra cosa que la voz (revisión del 25 dic): un pitcher bateando, un pase pateado
 QUIETO = ("lanzar", "presentar", "festejar", "senalar")
 VOZ_LANZA = [("beisbol", "diamante", r"\bpitcher|\blanzador|\blanz(a|ó|an|aba|ar|ará)\b"),
              ("americano", "estadio", r"\bpases?\b|\blanz\w+")]
-LUGARES_VOZ = ("pista", "gimnasio", "objeto", "taller", "carretera", "tenis")
+LUGARES_VOZ = ("alberca", "pregunta", "pista", "gimnasio", "objeto", "taller", "carretera", "tenis")
 OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto))) | trofeos.OBJETOS   # los que se saben dibujar
 # lugares donde se ve de cerca a una persona: si la voz la nombra, tiene que ser ella
 CON_PERSONA = ("estadio", "diamante", "hielo", "carretera", "pista", "tenis", "golf", "gimnasio", "alberca", "playa",
@@ -100,6 +103,9 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     for dicho, bueno in TROFEO_DICHO.items():
         if re.search(dicho, frase, re.I) and plan.get("objeto") == "trofeo":
             err("TROFEO_CONTRADICE", f"la voz habla de otro trofeo y se dibuja la copa dorada: usa `{bueno}`", 0)
+    cifra = plan.get("cifra") or {}
+    if cifra.get("valor") and not cifra.get("etiqueta"):
+        err("CIFRA_SIN_PALABRA", f"«{cifra['valor']}» sale sin la palabra que dice qué cuenta: pon `etiqueta`", 0)
     for etq in [str((plan.get("cifra") or {}).get(k, "")) for k in ("valor", "etiqueta")]:
         if re.fullmatch(r"[A-Z]{2,4}", etq) and etq not in PALABRAS:
             err("SIGLA_SUELTA", f"«{etq}» en la cifra: usa la bandera o la palabra completa", 0)
@@ -112,6 +118,8 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
     dep = plan.get("_deporte", "")
     if plan.get("lugar") in LUGARES_VOZ:
         for patron, deporte, pide, cumple in VOZ_PIDE:
+            if plan.get("lugar") == "pregunta" and "objeto:" not in pide:
+                continue                       # en la pregunta solo se puede cambiar el objeto
             if idioma == "es" and dep == deporte and re.search(patron, frase, re.I) and not cumple(plan):
                 err("VOZ_SIN_DIBUJO", f"la voz dice «{re.search(patron, frase, re.I).group(0)}» y no se dibuja: pon {pide}", 0)
     for deporte, lugar, patron in VOZ_LANZA:

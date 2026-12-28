@@ -59,7 +59,8 @@
           "expresion": "triste",
           "accion": "quieto",
           "mirar": "derecha",
-          "tamano": "normal"
+          "tamano": "normal",
+          "hojita": "caida"
         }
       ],
       "objetos": [

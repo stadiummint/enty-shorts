@@ -170,6 +170,27 @@ class Reintento3D(unittest.TestCase):
         self.assertTrue(noche("En mil novecientos treinta y ocho."))
         self.assertTrue(noche("En mil novecientos veinticinco.", noche=True))
 
+    def test_espalda_y_banderitas(self):
+        """27 dic, en la cola: «¿Para qué sirven las banderitas?» no las enseñaba y todos nadaban crol."""
+        plan = {"lugar": "alberca"}
+        for voz, campo in (("Quien nada de espalda mira al techo.", {"estilo": "espalda"}), ("Las banderitas cruzan la alberca.", {"banderitas": True})):
+            pide = lambda p: {e["regla"] for e in calidad2d.revisar_escena("prueba", {**p, "_deporte": "natacion"}, voz, 3.0, 1, "es")}
+            self.assertIn("VOZ_SIN_DIBUJO", pide(plan))
+            self.assertNotIn("VOZ_SIN_DIBUJO", pide({**plan, **campo}))
+        for p in ({**plan, "estilo": "espalda", "banderitas": True}, {**plan, "vista": "fondo", "estilo": "espalda", "banderitas": True}):
+            self.assertNotEqual(ilustrado.dibujar_escena(p, 1.0, 3.0, 1, 1).tobytes(), ilustrado.dibujar_escena({**p, "estilo": ""}, 1.0, 3.0, 1, 1).tobytes())
+
+    def test_una_cifra_lleva_su_palabra(self):
+        plan = {"lugar": "estadio", "accion": "senalar"}
+        self.assertIn("CIFRA_SIN_PALABRA", reglas({**plan, "cifra": {"valor": "6,373"}}))
+        self.assertNotIn("CIFRA_SIN_PALABRA", reglas({**plan, "cifra": {"valor": "6,373", "etiqueta": "GOLES"}}))
+
+    def test_la_cortinilla_de_un_dato_general_no_trae_balon(self):
+        """27 dic, «10 porqués»: ping-pong y esquí entraban con un balón de fútbol girando."""
+        import inspect
+        from sports import largo
+        self.assertIn('else "medalla"', inspect.getsource(largo._stinger))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -107,6 +107,7 @@ LUGARES_OBJETO = {"suelo": "suelo", "aire": "aire", "cielo": "aire", "arriba": "
                   "fondo": "fondo"}     # se hundió: en el fondo del estanque, bajo el agua
 FONDO_AGUA = 48   # cuánto más abajo que la línea de flotación queda lo que se hundió
 FRENTE = 95       # cuánto más cerca va un objeto que no cabe entre dos personajes
+FRENTES = (FRENTE, FRENTE + 45, FRENTE + 90)   # si todavía tapa una cara, un poco más al frente
 AGUA_Y, AGUA_MEDIO = GROUND_Y + 372, 300   # línea de flotación y medio ancho útil del estanque
 CORONILLA = {"enty": 0.075, "tito": 0.30, "lumi": 0.20, "kiki": 0.27, "nubi": 0.31}   # fracción del alto del dibujo
 
@@ -163,11 +164,37 @@ def franja_suelo(c: dict) -> tuple[float, float]:
     return x - medio - izq, x + medio + der
 
 
-def colocar_objetos(props: list[dict], chars: list[dict]) -> list[dict]:
+def cara(c: dict) -> tuple[float, float, float, float]:
+    """Caja de los ojos y la boca de Enty o Tito (los del suelo), en px del fondo: nada del cuento puede taparla."""
+    n = c["nombre"]
+    h, w, x = BASE_HEIGHT[n] * SIZE.get(c.get("tamano", "normal"), 1.0) * c.get("_k", 1.0), ancho(n, c), float(c.get("x", 0.5)) * BG_W
+    a, b, y0, y1 = (0.18, 0.82, 0.66, 0.30) if n == "enty" else (0.05, 0.42, 0.62, 0.22)      # partes del ancho y del alto
+    if n == "tito" and c.get("mirar", "derecha") != "izquierda":                            # su cabeza va hacia donde mira
+        a, b = 1 - b, 1 - a
+    pies = GROUND_Y + 170
+    return x - w / 2 + a * w, pies - y0 * h, x - w / 2 + b * w, pies - y1 * h
+
+
+def tapa_cara(o: dict, chars: list[dict]) -> float:
+    """Qué parte de una cara (0 a 1) tapa un objeto del suelo ya colocado. Una flor solo tapa con sus pétalos."""
+    x0, y0, x1, y1 = caja_objeto(o)
+    if o.get("nombre") in ("flor", "flor_cerrada"):
+        y1 = y0 + (y1 - y0) * 0.55
+    peor = 0.0
+    for c in chars:
+        if c.get("nombre") in BASE_HEIGHT and c["nombre"] not in FLYERS:
+            a, b, d, e = cara(c)
+            peor = max(peor, max(0.0, min(x1, d) - max(x0, a)) * max(0.0, min(y1, e) - max(y0, b)) / ((d - a) * (e - b)))
+    return peor
+
+
+def colocar_objetos(props: list[dict], chars: list[dict], lugar: str = "") -> list[dict]:
     """Los objetos del suelo se corren al hueco libre más cercano para que ni un personaje ni otro objeto los tape
     (revisión del 21 dic: el farol quedaba detrás de Enty justo cuando la voz decía que lo abraza). Si no hay
     hueco se quedan donde menos se encimen: se dibujan delante del personaje, así que siempre se ven. Entre dos
-    personajes van en medio y más al frente: pegados a uno le tapaban el cuerpo (revisión del 26 dic)."""
+    personajes van en medio y más al frente: pegados a uno le tapaban el cuerpo (revisión del 26 dic). Si ahí tapan
+    una cara se corren y se acercan más; en el estanque se quedan en la orilla: más al frente es agua y la manzana
+    «flotaba» antes de que la probaran (revisión del 27 dic)."""
     out = [dict(p) for p in props or []]
     franjas = [(*franja_suelo(c), 1) for c in chars if c.get("nombre") in BASE_HEIGHT and c["nombre"] not in FLYERS]
     for p in out:
@@ -185,7 +212,10 @@ def colocar_objetos(props: list[dict], chars: list[dict]) -> list[dict]:
         medios = [(a[1] + b[0]) / 2 for a, b in zip(gente, gente[1:])]
         medios = [m for m in medios if not any(pe == 3 and a < m + medio and b > m - medio for a, b, pe in franjas)]
         if round(encima(x)) and medios:
-            x, p["_frente"] = min(medios, key=lambda m: abs(m - x0)), FRENTE
+            x, p["_frente"] = min(medios, key=lambda m: abs(m - x0)), 0 if lugar == "estanque" else FRENTE
+            pruebas = [(x + d, f) for f in ((0,) if lugar == "estanque" else FRENTES) for k in range(0, 121, 12) for d in (k, -k)]
+            tapa = lambda q: round(tapa_cara({**p, "x": q[0] / BG_W, "_frente": q[1]}, chars), 2)
+            x, p["_frente"] = next((q for q in pruebas if tapa(q) <= 0.02), None) or min(pruebas, key=tapa)
         p["x"] = x / BG_W
         franjas.append((x - medio, x + medio, 3))   # peor tapar otro objeto que quedar delante de un personaje
     return out
@@ -358,7 +388,7 @@ def scene_frame(spec: dict, t: float, dur: float, scene_idx: int, focus: str | N
     place, time, weather = esc.get("lugar", "jardin"), esc.get("hora", "dia"), esc.get("clima", "despejado")
     seed = 1000 + scene_idx * 17 + len(place)
     chars = sorted(colocar(spec.get("personajes", [])), key=lambda c: c.get("nombre") in FLYERS)
-    props = colocar_objetos(spec.get("objetos", []), chars)
+    props = colocar_objetos(spec.get("objetos", []), chars, spec.get("escenario", {}).get("lugar", ""))
     nublado, ocupado, cielo = sin_sol(esc), ocupado_suelo(props, chars), esc.get("cielo", "")
     if config.CINE:   # fondo con profundidad: lo lejano más suave y moviéndose menos que lo cercano
         canvas = _paralaje(_fondo_cine(place, time, seed, nublado, ocupado, cielo), *_camara_cine(spec, t, dur, scene_idx)[:3])

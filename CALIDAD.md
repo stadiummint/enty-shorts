@@ -70,6 +70,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `SEDE_CONTRADICE` | la `sede` no es del `lugar` de la escena (el Azteca en un campo de golf) y no se dibujaría | regla nueva, 26 dic | — |
 | `FICHA_DESCONOCIDA` | `persona`, `acompana`, `equipo`, `rival`, `sede` o `playera_XXX` sin ficha | regla nueva, 26 dic | `python -m sports.reales --validar` y `python -m sports.sedes --validar` |
 | `FICHA_MAL` | una ficha con un campo o valor que no se sabe dibujar | regla nueva, 26 dic | igual |
+| `CIFRA_SIN_PALABRA` | un número en pantalla sin la palabra que dice qué cuenta | revisión del 27 dic: «6,373» de McCracken y «103,467» del Azteca | `etiqueta` siempre |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -219,6 +220,8 @@ python -m enty.calidad --cola
 | `OBJETO_SIN_LUGAR` | un objeto con un `lugar` que el dibujo no conoce (se dibujaría en el suelo) | revisión del 19 dic: «La manzana más alta» decía que estaba altísima y la manzana salía en el suelo (25 objetos en 12 cuentos usaban `lugar: cielo`, que no existía) | `animate.LUGARES_OBJETO`: `cielo`, `arriba` y `arbol` flotan arriba como `aire`; la guía documenta `suelo` y `aire` |
 | `PERSONAJE_CORTADO` | un personaje queda a menos de 20 px de la orilla del cuadro, con la cámara puesta | Enty cortado en la orilla con x = 0.2 | `colocar()` mete a cada personaje al fondo y `estudio._plan()` encuadra a todos con 46 px de aire |
 | `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
+| `OBJETO_TAPA_CARA` | un objeto del suelo tapa más de 5% de los ojos o la boca de Enty o Tito | revisión del 27 dic: la flor abierta sobre la mejilla de Tito («La flor de la luna») | `colocar_objetos()` lo corre o lo acerca hasta que la cara queda libre |
+| `OBJETO_EN_AGUA` | un objeto del suelo se dibuja dentro del estanque | revisión del 27 dic: la manzana parecía flotar antes de probarla y regalaba la respuesta («¿Flota o se hunde?») | en `estanque` se queda en la orilla |
 | `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina, ranas, el cangrejo, una flor marchita, media fresa, una cometa sin cola, una manzana mordida, una flor todavía cerrada o una sombra en la pared de la cueva y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua` |
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
 | `NO_SE_HUNDE` | la voz dice que algo se hunde en el estanque y está en el pasto o flotando | revisión del 26 dic, en la cola: «¿Flota o se hunde?» | lugar de objeto `fondo`: bajo el agua, azulado y con burbujas |
@@ -370,10 +373,30 @@ python -m salud.programa --tabla         # la programación del día
 | Stories: de noche, los objetos del cuento irreconocibles | la fresa morada de «El sueño feo» | `estudio._objeto()`: el tono de noche entra solo al 35% |
 | Stories: un objeto que no cabe entre Enty y Tito tapaba a Tito | en la cola, 27 objetos en 14 cuentos (libro, flor, farol, manzana) | `animate.colocar_objetos()` lo pone en medio y más al frente |
 
+## Corregidos el 27 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Stories: la flor abierta tapaba la cara de Tito | «La flor de la luna» | `animate.tapa_cara()` y regla `OBJETO_TAPA_CARA` |
+| Stories: la manzana sobre el agua antes de probarla | «¿Flota o se hunde?», escenas 2 y 3 | regla `OBJETO_EN_AGUA` |
+| Stories: «su hojita estaba caída» con la hojita parada | «El achís de Enty»; en la cola, 087 | campo `hojita: caida`; regla `VOZ_SIN_DIBUJO` |
+| Largos de Stories: dibujos chiquitos en un cartel casi vacío | «Los colores del arcoíris», partes `titulo` | el título sube y los dibujos llenan el resto; prueba en `tests/test_stories.py` |
+| Las costuras rojas se salían de la pelota de béisbol | «El novato mexicano» | se recortan al círculo de la pelota |
+| Un número sin decir qué cuenta | «El defensa… fuera de lugar» y «La NFL en el Estadio Azteca» | regla `CIFRA_SIN_PALABRA` |
+| Largos de Sports: la cortinilla de ping-pong, esquí y otros datos `general` traía un balón de fútbol | «10 porqués del deporte» | `largo._stinger()` usa una medalla; prueba en `tests/test_ilustrado.py` |
+| Las banderitas de la alberca no salían y quien nada de espalda nadaba crol | en la cola, 076 | `estilo: espalda`, `banderitas: true` y objeto `banderitas`; regla `VOZ_SIN_DIBUJO` |
+| Un pitcher salía bateando | en la cola, 072, escena 2 | `accion: lanzar` |
+
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- Stories (revisión del 27 dic): las piedritas del camino se ven como medias lunas planas y el corazón no está hecho de piedras; Kiki
+  abre los dos ojos cuando la voz dice «con un ojito abierto»; el pico de Kiki roza a Lumi y a la cometa; en los largos, los «puentes»
+  del arcoíris salen como corazones. La compilación usa Shorts viejos con errores ya corregidos (sol detrás de la cabeza, marca abajo).
+- Sports (revisión del 27 dic): en voleibol, la voz habla de cuatro personas con toallas y se ve un balón, y el piso nunca sale mojado;
+  los guantes de boxeo se repiten en todas las escenas; en los largos, curling, esquí y patinaje siguen sin su equipo ni su pista.
+- Laboratorio 3D (27 dic): faltan `estilo: espalda` y las `banderitas` de la alberca; mientras tanto salen los goggles.
 - Largos (revisión del 26 dic): en Stories faltan dibujos del cuerpo (cabeza, pies, rodillas y manos salen como estrella, corazón o casa);
   en Sports los datos `general` ya no salen con fútbol, pero tampoco enseñan su deporte: faltan esquís, balón de rugby, raqueta y gallito.
 - Stories (revisión del 26 dic): la cola de la cometa es muy corta; la cima de «Yo puedo solito» se ve plana; la pelota «de colores» solo
@@ -385,7 +408,7 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
 - Stories (revisión del 25 dic): no hay cara de enojo y «Enojo» se enseña con la triste; el libro queda junto a Tito cuando Enty lo
   abraza; Nubi y Tito no se suben a la hoja-barco.
 - Sports (revisión del 24 dic): la zona de strike no se dibuja; el voleibol sostiene un balón donde la voz habla de bolsas de hule;
-  en tenis nadie le pega a la pelota con la mano ni con guante; en `alberca` siempre nadan crol aunque la voz diga pecho; el disco
+  en tenis nadie le pega a la pelota con la mano ni con guante; el disco
   de hockey sale negro aunque la voz diga de madera; en los pases de básquet nadie pasa el balón.
 - Largos de Sports (revisión del 24 dic): las jugadas del 3D se repiten (festejo y dominadas) y no actúan la voz (la caja de
   zapatos, los botines prestados); un número puede quedar tapado por los brazos de quien brinca.

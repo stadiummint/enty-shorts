@@ -213,12 +213,12 @@ def _rayos(color_a: tuple, color_b: tuple) -> Image.Image:
 
 
 def _stinger(k: int, total: int, deporte: str, t: float) -> Image.Image:
-    """Cortinilla antes de cada dato: rayos girando, el balón entra girando y el número rebota. Sin texto."""
+    """Cortinilla antes de cada dato: rayos girando, el objeto del deporte entra girando y el número rebota. Sin texto."""
     pal = [(C.NAVY, (18, 52, 96)), ((60, 20, 70), (98, 34, 104)), ((10, 60, 66), (16, 96, 100))][k % 3]
     rays = _rayos(*pal).rotate(t * 40 * (1 if k % 2 else -1), resample=Image.BILINEAR)
     s = rays.width
     frame = rays.crop(((s - W) // 2, (s - H) // 2, (s - W) // 2 + W, (s - H) // 2 + H)).convert("RGBA")
-    ico = deporte if deporte in G.DEPORTES else "futbol"
+    ico = deporte if deporte in G.DEPORTES and deporte != "general" else "medalla"   # ping-pong salía con balón de fútbol (27 dic)
     ki = _ease_back(t / 0.45)
     G.paste_center(frame, G.icon(ico, 520), W / 2 - 330 + (1 - ki) * -900, H / 2, ki if ki > 0 else 0.01,
                    angle=(1 - min(t / 0.45, 1)) * 360 + t * 25)

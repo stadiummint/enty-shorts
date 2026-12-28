@@ -59,7 +59,8 @@
           "expresion": "triste",
           "accion": "temblar",
           "mirar": "derecha",
-          "tamano": "normal"
+          "tamano": "normal",
+          "hojita": "caida"
         },
         {
           "nombre": "nubi",
