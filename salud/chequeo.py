@@ -11,13 +11,13 @@ Revisa:
      Si falta y hay guiones en cola, vuelve a lanzar la producción. Si no hay guiones, avisa.
      También la compilación de Stories (18:00), cuando ya hay cuentos suficientes para armarla.
   4. Que YouTube haya aceptado los videos programados (que no estén rechazados ni con error de proceso).
-  5. Que lo que ya llegó a su hora esté en Facebook e Instagram. Si no, vuelve a lanzar la copia a redes.
+  5. Que lo que ya llegó a su hora esté en Instagram (si no, vuelve a lanzar la copia a redes) y que la fila de Facebook avance.
   6. Que haya guiones en cola para los próximos días.
 
 Una alarma conocida se avisa una sola vez: si la llave de Meta no puede publicar, hay un aviso por canal (no uno
 por cada video que espera) y no se relanza la copia a redes. Si YouTube alcanzó su límite diario de subidas
-(salud/limites.py), no se relanza la producción hasta que pase la pausa. Si Facebook frena por publicar muy seguido,
-tampoco se relanza por él durante su pausa; solo se avisa si frena 3 veces seguidas.
+(salud/limites.py), no se relanza la producción hasta que pase la pausa. Por Facebook no se relanza la copia: recibe un
+video cada 2 horas y lo que falta sale solo en su turno; se avisa si frena 3 veces seguidas o si la fila no avanza.
 
 Si algo necesita a SM, abre (o actualiza) un issue "Enty necesita tu ayuda" asignado al dueño del repositorio:
 GitHub le manda un correo y un aviso en la app. Cuando todo vuelve a estar bien, el issue se cierra solo.
@@ -537,12 +537,9 @@ def _revisar_copias(rep, solo_ver, canal, nombre, flujo, cortos, largos, anotado
                             "Salen solos al guardarla.")
         return
 
-    # Facebook recibe un video cada 2 horas: solo se relanza por el que todavía está en su hora; los demás van en fila.
-    nuevos = [e for e in fila if e["publicar_en"] > hace(hours=programa.CADA_HORAS)]
-    por_lanzar = {e["slug"] for e in sin_ig + ([] if limites.hasta_facebook(canal) else nuevos)}
-    if por_lanzar:
-        lanzar(flujo, rep, f"{nombre}: {len(por_lanzar)} video(s) ya salieron en YouTube y faltan en "
-                           "Facebook/Instagram", solo_ver)
+    # Por Facebook no se relanza: recibe un video cada 2 horas y lo que perdió su turno sale solo en el siguiente hueco.
+    if sin_ig:
+        lanzar(flujo, rep, f"{nombre}: {len(sin_ig)} Short(s) ya salieron en YouTube y faltan en Instagram", solo_ver)
     actions = f"Mira el último «{nombre.split()[1]} · Copiar a Facebook e Instagram» en Actions."
     for e in sin_ig:
         if e["publicar_en"] <= hace(hours=3):
@@ -550,7 +547,7 @@ def _revisar_copias(rep, solo_ver, canal, nombre, flujo, cortos, largos, anotado
                                f"sin poder subirse a Instagram. {actions}")
     if fila:
         rep.info.append(f"{nombre}: {len(fila)} video(s) en fila para Facebook. Salen solos, uno cada "
-                        f"{programa.CADA_HORAS} horas después del último horario del día. "
+                        f"{programa.CADA_HORAS} horas. "
                         + limites.texto_pausa_facebook(canal))
         _revisar_facebook(rep, canal, nombre, fila, anotado, hace(hours=26), actions)
     if not fila and not sin_ig:

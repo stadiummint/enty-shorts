@@ -278,7 +278,7 @@ FRENO = RuntimeError('[fb publicar] Meta respondió 400: {"message": "Limitamos 
 
 class CopiaARedes(unittest.TestCase):
     """24 dic: al volver la llave salieron 14 videos por página casi juntos y Facebook dejó de aceptar (código 368).
-    27 dic, SM: en Facebook lo nuevo sale a su hora y lo atrasado sale después del último horario, cada dos horas."""
+    28 dic, SM: a Facebook va un video cada dos horas, de corrido (7, 9, 11…), nunca varios juntos."""
 
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -343,37 +343,51 @@ class CopiaARedes(unittest.TestCase):
 
     # --- Facebook: qué sale y cuándo
 
-    def test_un_dia_completo_lo_nuevo_a_su_hora_y_lo_atrasado_despues_cada_dos_horas(self):
+    def _dia(self, canal, flujo):
+        """Todas las corridas de un día, desde las 7 AM: lo que intentó subir a Facebook y a qué hora."""
+        horas = [h for h, flujos in programa.plan().items() if flujo in flujos]
+        horas = [(h, 28) for h in horas if h >= "07:00"] + [(h, 29) for h in horas if h < "07:00"]
+        return [(h, x) for h, dia in horas for x in self._fb(canal, self._t(h, dia))]
+
+    def test_un_video_cada_dos_horas_todo_el_dia_lo_nuevo_a_su_hora_y_lo_atrasado_en_los_huecos(self):
         viejos = [self._v(f"viejo{i}", "07:00", 20 + i) for i in range(6)]
         nuevos = [self._v(h, h) for h in programa.HORAS_SHORTS]
+        largos = [self._v("largo", programa.HORA_LARGO), self._v("compilación", programa.HORA_COMPILACION)]
         for canal, flujo in (("stories", "redes.yml"), ("sports", "sports-redes.yml")):
             with self.subTest(canal):
-                self._pon(viejos + nuevos, [self._v("largo", programa.HORA_LARGO)])
-                horas = [h for h, flujos in programa.plan().items() if flujo in flujos]
-                horas = [(h, 28) for h in horas if h >= "07:00"] + [(h, 29) for h in horas if h < "07:00"]
-                salio = [(h, x) for h, dia in horas for x in self._fb(canal, self._t(h, dia))]
-                self.assertEqual(salio, [
+                self._pon(viejos + nuevos, largos)   # la compilación sale entre dos turnos: espera en la fila
+                self.assertEqual(self._dia(canal, flujo), [
                     ("07:01", "07:00"), ("09:01", "09:00"), ("11:01", "11:00"), ("13:02", "largo"), ("15:01", "15:00"),
                     ("17:01", "17:00"), ("19:01", "19:00"), ("21:01", "21:00"),
                     ("23:05", "viejo0"), ("01:05", "viejo1"), ("03:05", "viejo2"), ("05:05", "viejo3")])
                 limites.ARCHIVO.unlink()
 
-    def test_lo_que_perdio_su_hora_espera_a_la_noche(self):
+    def test_sin_atrasados_solo_sale_lo_nuevo_a_su_hora(self):
+        self._pon([self._v(h, h) for h in programa.HORAS_SHORTS], [self._v("largo", programa.HORA_LARGO)])
+        self.assertEqual([x for _, x in self._dia("sports", "sports-redes.yml")],
+                         ["07:00", "09:00", "11:00", "largo", "15:00", "17:00", "19:00", "21:00"])
+
+    def test_un_turno_sin_video_nuevo_lo_aprovecha_un_atrasado_de_dia(self):
         self._pon([self._v("de-las-11", "11:00"), self._v("de-las-3", "15:00")], [self._v("largo", "13:00")])
         self.assertEqual(self._fb("sports", self._t("15:01")), ["de-las-3"])
-        self.assertEqual(self._fb("sports", self._t("17:01")), [])
-        self.assertEqual(self._fb("sports", self._t("23:05")), ["de-las-11"])
+        self.assertEqual(self._fb("sports", self._t("17:01")), ["de-las-11"])
+        self.assertEqual(self._fb("sports", self._t("19:01")), ["largo"])
 
-    def test_si_fallo_y_el_chequeo_relanza_antes_del_siguiente_horario_todavia_sale(self):
-        self._pon([self._v("a", "07:00")])
+    def test_una_corrida_de_mas_no_sube_otro_video(self):
+        """26 dic: el chequeo relanzó la copia entre dos horarios, Facebook recibió 11 videos en 2 horas y frenó."""
+        self._pon([self._v(f"viejo{i}", "07:00", 20 + i) for i in range(3)] + [self._v("a", "09:00")])
+        self.assertEqual(self._fb("sports", self._t("07:01")), ["viejo0"])
+        for h in ("07:20", "08:46", "08:59"):
+            self.assertEqual(self._fb("sports", self._t(h)), [])
+        self.assertEqual(self._fb("sports", self._t("09:01")), ["a"])
+
+    def test_lo_que_falla_entre_dos_turnos_espera_al_siguiente_hueco(self):
+        self._pon([self._v("a", "07:00"), self._v("b", "09:00")])
         self.assertEqual(self._fb("sports", self._t("07:01"), fb=RuntimeError("se cortó la conexión")), ["a"])
         self.assertTrue(self.roja)
-        self.assertEqual(self._fb("sports", self._t("08:46")), ["a"])
-
-    def test_una_corrida_de_mas_en_la_noche_no_suelta_otro_atrasado(self):
-        self._pon([self._v(f"viejo{i}", "07:00", 20 + i) for i in range(3)])
-        self.assertEqual(self._fb("sports", self._t("23:05")), ["viejo0"])
-        self.assertEqual(self._fb("sports", self._t("23:46")), [])   # el chequeo de las 11:45 PM relanzó la copia
+        self.assertEqual(self._fb("sports", self._t("08:46")), [])
+        self.assertEqual(self._fb("sports", self._t("09:01")), ["b"])
+        self.assertEqual(self._fb("sports", self._t("11:01")), ["a"])
 
     def test_un_atrasado_que_falla_no_atora_la_fila(self):
         self._pon([self._v("roto", "07:00", 20), self._v("bueno", "07:00", 21)])
@@ -407,8 +421,8 @@ class CopiaARedes(unittest.TestCase):
     def test_la_pausa_es_por_canal(self):
         self._pon([self._v("a", "07:00")])
         self._corrida("sports", self._t("07:01"), fb=FRENO)
-        self.assertEqual(self._fb("sports", self._t("08:46")), [])
-        self.assertEqual(self._fb("stories", self._t("08:46")), ["a"])
+        self.assertEqual(self._fb("sports", self._t("09:01")), [])
+        self.assertEqual(self._fb("stories", self._t("09:01")), ["a"])
 
     def test_la_pausa_termina_antes_del_horario_en_que_empezo(self):
         """25 dic: la pausa acababa a las 9:01:19 PM, la copia arrancó a las 9:01:15 y no se probó hasta las 11:30."""
@@ -487,9 +501,9 @@ class Chequeo(unittest.TestCase):
         t = (self.AHORA - timedelta(hours=horas_atras)).strftime(chequeo.ISO)
         return {"slug": f"v{horas_atras}", "title_es": "Video", "youtube_id": "y", "publicar_en": t, **extra}
 
-    def _redes(self, meta_ok, sports_redes=None):
+    def _redes(self, meta_ok, sports_redes=None):   # Sports no tiene Instagram: solo le falta Facebook
         datos = {"data/historial.json": [self._hist(5), self._hist(1)], "data/historial_largos.json": [],
-                 "data/sports/historial.json": [self._hist(5), self._hist(4)], "data/sports/historial_largos.json": [],
+                 "data/sports/historial.json": [self._hist(5), self._hist(1)], "data/sports/historial_largos.json": [],
                  "data/sports/redes.json": sports_redes or {}}
         rep = chequeo.Reporte()
         env = {"META_PAGE_TOKEN": "x", "SPORTS_META_PAGE_TOKEN": "x"}
@@ -509,8 +523,8 @@ class Chequeo(unittest.TestCase):
     def _lanzados(self, lanzar):
         return [c.args[0] for c in lanzar.call_args_list]
 
-    def test_relanza_lo_nuevo_y_lo_de_instagram_pero_no_la_fila_de_facebook(self):
-        rep, lanzar = self._redes({"stories": True, "sports": True})   # Sports solo tiene videos de hace 4 y 5 h
+    def test_relanza_por_instagram_pero_no_por_la_fila_de_facebook(self):
+        rep, lanzar = self._redes({"stories": True, "sports": True})
         self.assertEqual(self._lanzados(lanzar), ["redes.yml"])
         self.assertEqual(len(rep.alertas), 1)      # el Short de Stories de hace 5 h, por Instagram
         self.assertIn("a Instagram", rep.alertas[0])
@@ -541,7 +555,7 @@ class Chequeo(unittest.TestCase):
             self.assertEqual(sum("más de un día" in x for x in rep.alertas), avisos)
 
     def test_avisa_del_video_que_falla_una_y_otra_vez(self):
-        rep, _ = self._redes({"stories": False, "sports": True}, {"v5": {"facebook_fallas": 3}, "v4": {"facebook_fallas": 2}})
+        rep, _ = self._redes({"stories": False, "sports": True}, {"v5": {"facebook_fallas": 3}, "v1": {"facebook_fallas": 2}})
         self.assertEqual(sum("ya falló 3 veces" in x for x in rep.alertas), 1)
 
     def _horarios(self, pausa):
