@@ -1094,20 +1094,21 @@ def dirigir(r: dict, frames: int) -> list:
                           f"{sorted({f'{x} por {y}' for _, x, y in lineas}) or 'limpia'}", flush=True)
                 if mejor is None or len(lineas) < mejor[0]:
                     mejor = (len(lineas), plano, [(1, frames, p0, p1, m0, m1, lente)], nombre)
-                if not lineas:
+                if len(lineas) <= DE_PASO:
                     break
-            if mejor and not mejor[0]:
+            if mejor and mejor[0] <= DE_PASO:
                 break
         if mejor:
             break
     if not mejor:
         return []
     PLANO[0] = mejor[1]
-    print(f"   cámara: {mejor[3]}, plano {mejor[1]}" + (f", {mejor[0]} veces una línea por una coyuntura" if mejor[0] else ""), flush=True)
+    print(f"   cámara: {mejor[3]}, plano {mejor[1]}" + (f", {mejor[0]} veces una línea por una coyuntura" if mejor[0] > DE_PASO else ""), flush=True)
     return mejor[2]
 
 
-ALZAS = (0.0, 0.05, -0.05, 0.1, -0.1, 0.15)      # lo que se sube o se baja un movimiento para librar las líneas del lugar
+DE_PASO = 1                          # en cuántos de los cinco momentos medidos puede cruzar una línea (la cámara va pasando)
+ALZAS = (0.0, 0.025, -0.025, 0.05, -0.05, 0.075, -0.075, 0.1, -0.1, 0.125, 0.15)      # lo que se sube o se baja un movimiento para librar las líneas
 MARCA = (0.03, 0.05, 0.24, 0.115)       # dónde va la marca Enty Sports en el cuadro (de 0 a 1: izquierda, arriba, derecha, abajo)
 
 
