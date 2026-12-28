@@ -1,0 +1,4949 @@
+{
+  "viejos": {
+    "E1CAHNCFDX4": null,
+    "rPUkmMSDWh8": null,
+    "f72INUzWO6I": {
+      "vistas": 0,
+      "likes": 0,
+      "comentarios": 0,
+      "estado": "private",
+      "programado": null
+    }
+  },
+  "fecha": "2026-12-28",
+  "canal_youtube": {
+    "subscriberCount": "4",
+    "viewCount": "3399",
+    "videoCount": "91"
+  },
+  "cuentas": {
+    "facebook": {
+      "followers_count": 4,
+      "fan_count": 4
+    },
+    "instagram": {
+      "followers_count": 2,
+      "media_count": 44
+    }
+  },
+  "meta_error": null,
+  "analytics_error": null,
+  "profundo": {
+    "fuentes": [
+      {
+        "insightTrafficSourceType": "RELATED_VIDEO",
+        "views": 2533,
+        "estimatedMinutesWatched": 10398
+      },
+      {
+        "insightTrafficSourceType": "SHORTS",
+        "views": 201,
+        "estimatedMinutesWatched": 30
+      },
+      {
+        "insightTrafficSourceType": "YT_CHANNEL",
+        "views": 110,
+        "estimatedMinutesWatched": 78
+      },
+      {
+        "insightTrafficSourceType": "YT_SEARCH",
+        "views": 81,
+        "estimatedMinutesWatched": 6
+      },
+      {
+        "insightTrafficSourceType": "YT_OTHER_PAGE",
+        "views": 38,
+        "estimatedMinutesWatched": 55
+      },
+      {
+        "insightTrafficSourceType": "NO_LINK_OTHER",
+        "views": 28,
+        "estimatedMinutesWatched": 253
+      },
+      {
+        "insightTrafficSourceType": "SUBSCRIBER",
+        "views": 23,
+        "estimatedMinutesWatched": 30
+      },
+      {
+        "insightTrafficSourceType": "EXT_URL",
+        "views": 3,
+        "estimatedMinutesWatched": 12
+      },
+      {
+        "insightTrafficSourceType": "PLAYLIST",
+        "views": 1,
+        "estimatedMinutesWatched": 0
+      }
+    ],
+    "fuentes_por_video": {
+      "Pd4qJM0i6w0": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 7
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 7
+        },
+        {
+          "insightTrafficSourceType": "SUBSCRIBER",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "-4OWhIHKso0": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 10
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 10
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "SA6bxRRgXEs": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 11
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 7
+        },
+        {
+          "insightTrafficSourceType": "PLAYLIST",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "tPVQvaWaId0": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 6
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "_LfIake4EI4": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 5
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 4
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "bnHCZ08WJnc": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "7lptgOu2Zkw": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 5
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 5
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "eFqLyK6ggvQ": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "kBDBMR0FUwU": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "3U0piowPnrQ": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "JH5DQADv9FM": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "Ffe0-0LoCR8": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 5
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "NH0E6rBFsHk": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "OhJmBiZ2Ofc": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 10
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "OHF01jCdwhI": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 6
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 5
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "7qQNgM5CE7o": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 42
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "s8AXllEluqk": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "F_MKhUZ2nt8": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "V2nsGOVoMkY": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "XAoYXhrvsnc": [
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "PxsWrOKXJDE": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 6
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "-I0j9ORMabw": [
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "J4EUUDk6AC0": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "pd5cVzjHJu4": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 13
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 0
+        }
+      ],
+      "4p5QNL6ZFlQ": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 5
+        }
+      ],
+      "cB_zxj8tDwo": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 6
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        }
+      ],
+      "2T8_kn86Rjs": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        }
+      ],
+      "ckC_7tgr4KY": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 6
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 4
+        }
+      ],
+      "hR6AOLRYS7k": [
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 38
+        }
+      ],
+      "J8Un14DEH9I": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 2
+        }
+      ],
+      "BOVIsZqZQw4": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 0
+        }
+      ],
+      "bwKgGk-1zVE": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 33
+        },
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "cJoHe-mJfdA": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 13
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 3
+        }
+      ],
+      "yjx0Nmzsen0": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 1
+        }
+      ],
+      "5DWOxfFV5qM": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 2
+        }
+      ],
+      "-zYfChBjb7Q": [
+        {
+          "insightTrafficSourceType": "SUBSCRIBER",
+          "views": 2
+        }
+      ],
+      "74gbLBDFN4U": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 1
+        }
+      ],
+      "Kti__Ofaba0": [
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 12
+        }
+      ],
+      "IlB_S8yCFmg": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 168
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        }
+      ],
+      "VoBRcB0cQKM": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 33
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 4
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "s1690sFQo7c": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 508
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 10
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 7
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 4
+        },
+        {
+          "insightTrafficSourceType": "SUBSCRIBER",
+          "views": 4
+        },
+        {
+          "insightTrafficSourceType": "EXT_URL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        }
+      ],
+      "COnnqH-nk8c": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 1152
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 17
+        },
+        {
+          "insightTrafficSourceType": "SUBSCRIBER",
+          "views": 12
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 7
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 4
+        },
+        {
+          "insightTrafficSourceType": "YT_SEARCH",
+          "views": 1
+        }
+      ],
+      "76_JegGmy_A": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 98
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 7
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 0
+        }
+      ],
+      "RB4ft8eABhc": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 83
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 3
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "SUBSCRIBER",
+          "views": 1
+        }
+      ],
+      "hmdV-2ywAu4": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 114
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 1
+        }
+      ],
+      "ZDzD51L0oQw": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 168
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "EXT_URL",
+          "views": 1
+        }
+      ],
+      "Z8fLx9ptqHQ": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 189
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 1
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 1
+        }
+      ],
+      "WKc7Xhrcw_U": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 5
+        },
+        {
+          "insightTrafficSourceType": "NO_LINK_OTHER",
+          "views": 1
+        }
+      ],
+      "oYtTVQkWV-k": [
+        {
+          "insightTrafficSourceType": "RELATED_VIDEO",
+          "views": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 1
+        }
+      ]
+    },
+    "paises": [
+      {
+        "country": "MX",
+        "views": 592,
+        "averageViewPercentage": 35.73
+      },
+      {
+        "country": "PE",
+        "views": 307,
+        "averageViewPercentage": 27.58
+      },
+      {
+        "country": "US",
+        "views": 231,
+        "averageViewPercentage": 37.96
+      },
+      {
+        "country": "AR",
+        "views": 202,
+        "averageViewPercentage": 39.53
+      },
+      {
+        "country": "CO",
+        "views": 148,
+        "averageViewPercentage": 42.5
+      },
+      {
+        "country": "CL",
+        "views": 105,
+        "averageViewPercentage": 31.09
+      },
+      {
+        "country": "EC",
+        "views": 100,
+        "averageViewPercentage": 29.830000000000002
+      },
+      {
+        "country": "ES",
+        "views": 97,
+        "averageViewPercentage": 33.78
+      },
+      {
+        "country": "VE",
+        "views": 93,
+        "averageViewPercentage": 51.92
+      },
+      {
+        "country": "BR",
+        "views": 77,
+        "averageViewPercentage": 54.17000000000001
+      },
+      {
+        "country": "DO",
+        "views": 76,
+        "averageViewPercentage": 40.5
+      },
+      {
+        "country": "BO",
+        "views": 66,
+        "averageViewPercentage": 53.44
+      },
+      {
+        "country": "PY",
+        "views": 46,
+        "averageViewPercentage": 45.62
+      },
+      {
+        "country": "GT",
+        "views": 27,
+        "averageViewPercentage": 25.290000000000003
+      },
+      {
+        "country": "SV",
+        "views": 25,
+        "averageViewPercentage": 47.86
+      }
+    ],
+    "edad_genero": [
+      {
+        "ageGroup": "age18-24",
+        "gender": "female",
+        "viewerPercentage": 7.2
+      },
+      {
+        "ageGroup": "age18-24",
+        "gender": "male",
+        "viewerPercentage": 3.6
+      },
+      {
+        "ageGroup": "age25-34",
+        "gender": "female",
+        "viewerPercentage": 35.6
+      },
+      {
+        "ageGroup": "age25-34",
+        "gender": "male",
+        "viewerPercentage": 16.2
+      },
+      {
+        "ageGroup": "age35-44",
+        "gender": "female",
+        "viewerPercentage": 16.5
+      },
+      {
+        "ageGroup": "age35-44",
+        "gender": "male",
+        "viewerPercentage": 11.5
+      },
+      {
+        "ageGroup": "age45-54",
+        "gender": "female",
+        "viewerPercentage": 5.4
+      },
+      {
+        "ageGroup": "age45-54",
+        "gender": "male",
+        "viewerPercentage": 3.9
+      }
+    ],
+    "dias": [
+      {
+        "day": "2026-12-01",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-02",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-03",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-04",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-05",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-06",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-07",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-08",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-09",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-10",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-11",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-12",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-13",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-14",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-15",
+        "views": 0,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 0
+      },
+      {
+        "day": "2026-12-16",
+        "views": 37,
+        "subscribersGained": 1,
+        "estimatedMinutesWatched": 27
+      },
+      {
+        "day": "2026-12-17",
+        "views": 25,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 42
+      },
+      {
+        "day": "2026-12-18",
+        "views": 152,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 123
+      },
+      {
+        "day": "2026-12-19",
+        "views": 783,
+        "subscribersGained": 3,
+        "estimatedMinutesWatched": 1284
+      },
+      {
+        "day": "2026-12-20",
+        "views": 117,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 110
+      },
+      {
+        "day": "2026-12-21",
+        "views": 157,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 363
+      },
+      {
+        "day": "2026-12-22",
+        "views": 302,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 1736
+      },
+      {
+        "day": "2026-12-23",
+        "views": 626,
+        "subscribersGained": 1,
+        "estimatedMinutesWatched": 3527
+      },
+      {
+        "day": "2026-12-24",
+        "views": 631,
+        "subscribersGained": 4,
+        "estimatedMinutesWatched": 3144
+      },
+      {
+        "day": "2026-12-25",
+        "views": 188,
+        "subscribersGained": 0,
+        "estimatedMinutesWatched": 504
+      }
+    ],
+    "dispositivos": [
+      {
+        "deviceType": "TV",
+        "views": 1564
+      },
+      {
+        "deviceType": "MOBILE",
+        "views": 1063
+      },
+      {
+        "deviceType": "TABLET",
+        "views": 269
+      },
+      {
+        "deviceType": "DESKTOP",
+        "views": 117
+      }
+    ],
+    "feed": [
+      {
+        "video": "COnnqH-nk8c",
+        "engagedViews": 1026,
+        "views": 1193
+      },
+      {
+        "video": "s1690sFQo7c",
+        "engagedViews": 487,
+        "views": 536
+      },
+      {
+        "video": "Z8fLx9ptqHQ",
+        "engagedViews": 174,
+        "views": 191
+      },
+      {
+        "video": "IlB_S8yCFmg",
+        "engagedViews": 149,
+        "views": 175
+      },
+      {
+        "video": "ZDzD51L0oQw",
+        "engagedViews": 160,
+        "views": 171
+      },
+      {
+        "video": "hmdV-2ywAu4",
+        "engagedViews": 107,
+        "views": 115
+      },
+      {
+        "video": "76_JegGmy_A",
+        "engagedViews": 97,
+        "views": 105
+      },
+      {
+        "video": "RB4ft8eABhc",
+        "engagedViews": 78,
+        "views": 90
+      },
+      {
+        "video": "7qQNgM5CE7o",
+        "engagedViews": 21,
+        "views": 46
+      },
+      {
+        "video": "VoBRcB0cQKM",
+        "engagedViews": 36,
+        "views": 40
+      },
+      {
+        "video": "hR6AOLRYS7k",
+        "engagedViews": 26,
+        "views": 38
+      },
+      {
+        "video": "bwKgGk-1zVE",
+        "engagedViews": 14,
+        "views": 34
+      },
+      {
+        "video": "-4OWhIHKso0",
+        "engagedViews": 3,
+        "views": 20
+      },
+      {
+        "video": "Pd4qJM0i6w0",
+        "engagedViews": 9,
+        "views": 19
+      },
+      {
+        "video": "SA6bxRRgXEs",
+        "engagedViews": 7,
+        "views": 19
+      },
+      {
+        "video": "cJoHe-mJfdA",
+        "engagedViews": 6,
+        "views": 16
+      },
+      {
+        "video": "pd5cVzjHJu4",
+        "engagedViews": 7,
+        "views": 16
+      },
+      {
+        "video": "OHF01jCdwhI",
+        "engagedViews": 8,
+        "views": 13
+      },
+      {
+        "video": "OhJmBiZ2Ofc",
+        "engagedViews": 2,
+        "views": 13
+      },
+      {
+        "video": "7lptgOu2Zkw",
+        "engagedViews": 5,
+        "views": 12
+      },
+      {
+        "video": "Kti__Ofaba0",
+        "engagedViews": 4,
+        "views": 12
+      },
+      {
+        "video": "ckC_7tgr4KY",
+        "engagedViews": 5,
+        "views": 10
+      },
+      {
+        "video": "_LfIake4EI4",
+        "engagedViews": 2,
+        "views": 9
+      },
+      {
+        "video": "tPVQvaWaId0",
+        "engagedViews": 2,
+        "views": 9
+      },
+      {
+        "video": "PxsWrOKXJDE",
+        "engagedViews": 1,
+        "views": 8
+      },
+      {
+        "video": "Ffe0-0LoCR8",
+        "engagedViews": 2,
+        "views": 7
+      },
+      {
+        "video": "cB_zxj8tDwo",
+        "engagedViews": 1,
+        "views": 7
+      },
+      {
+        "video": "WKc7Xhrcw_U",
+        "engagedViews": 6,
+        "views": 6
+      },
+      {
+        "video": "4p5QNL6ZFlQ",
+        "engagedViews": 1,
+        "views": 5
+      },
+      {
+        "video": "F_MKhUZ2nt8",
+        "engagedViews": 4,
+        "views": 5
+      },
+      {
+        "video": "XAoYXhrvsnc",
+        "engagedViews": 3,
+        "views": 5
+      },
+      {
+        "video": "bnHCZ08WJnc",
+        "engagedViews": 1,
+        "views": 5
+      },
+      {
+        "video": "s8AXllEluqk",
+        "engagedViews": 3,
+        "views": 5
+      },
+      {
+        "video": "2T8_kn86Rjs",
+        "engagedViews": 1,
+        "views": 4
+      },
+      {
+        "video": "3U0piowPnrQ",
+        "engagedViews": 1,
+        "views": 4
+      },
+      {
+        "video": "JH5DQADv9FM",
+        "engagedViews": 1,
+        "views": 4
+      },
+      {
+        "video": "NH0E6rBFsHk",
+        "engagedViews": 1,
+        "views": 4
+      },
+      {
+        "video": "J4EUUDk6AC0",
+        "engagedViews": 2,
+        "views": 3
+      },
+      {
+        "video": "V2nsGOVoMkY",
+        "engagedViews": 2,
+        "views": 3
+      },
+      {
+        "video": "eFqLyK6ggvQ",
+        "engagedViews": 0,
+        "views": 3
+      },
+      {
+        "video": "kBDBMR0FUwU",
+        "engagedViews": 0,
+        "views": 3
+      },
+      {
+        "video": "oYtTVQkWV-k",
+        "engagedViews": 3,
+        "views": 3
+      },
+      {
+        "video": "yjx0Nmzsen0",
+        "engagedViews": 2,
+        "views": 3
+      },
+      {
+        "video": "-I0j9ORMabw",
+        "engagedViews": 1,
+        "views": 2
+      },
+      {
+        "video": "-zYfChBjb7Q",
+        "engagedViews": 1,
+        "views": 2
+      },
+      {
+        "video": "5DWOxfFV5qM",
+        "engagedViews": 1,
+        "views": 2
+      },
+      {
+        "video": "74gbLBDFN4U",
+        "engagedViews": 2,
+        "views": 2
+      },
+      {
+        "video": "BOVIsZqZQw4",
+        "engagedViews": 1,
+        "views": 2
+      },
+      {
+        "video": "J8Un14DEH9I",
+        "engagedViews": 0,
+        "views": 2
+      }
+    ],
+    "interaccion": [
+      {
+        "video": "COnnqH-nk8c",
+        "views": 1193,
+        "likes": 3,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 4
+      },
+      {
+        "video": "s1690sFQo7c",
+        "views": 536,
+        "likes": 2,
+        "shares": 3,
+        "comments": 0,
+        "subscribersGained": 1
+      },
+      {
+        "video": "Z8fLx9ptqHQ",
+        "views": 191,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "IlB_S8yCFmg",
+        "views": 175,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 1
+      },
+      {
+        "video": "ZDzD51L0oQw",
+        "views": 171,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "hmdV-2ywAu4",
+        "views": 115,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "76_JegGmy_A",
+        "views": 105,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "RB4ft8eABhc",
+        "views": 90,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "7qQNgM5CE7o",
+        "views": 46,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "VoBRcB0cQKM",
+        "views": 40,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 1
+      },
+      {
+        "video": "hR6AOLRYS7k",
+        "views": 38,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "bwKgGk-1zVE",
+        "views": 34,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "-4OWhIHKso0",
+        "views": 20,
+        "likes": 3,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "Pd4qJM0i6w0",
+        "views": 19,
+        "likes": 4,
+        "shares": 1,
+        "comments": 0,
+        "subscribersGained": 1
+      },
+      {
+        "video": "SA6bxRRgXEs",
+        "views": 19,
+        "likes": 3,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "cJoHe-mJfdA",
+        "views": 16,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "pd5cVzjHJu4",
+        "views": 16,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "OHF01jCdwhI",
+        "views": 13,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "OhJmBiZ2Ofc",
+        "views": 13,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "7lptgOu2Zkw",
+        "views": 12,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "Kti__Ofaba0",
+        "views": 12,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "ckC_7tgr4KY",
+        "views": 10,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "_LfIake4EI4",
+        "views": 9,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "tPVQvaWaId0",
+        "views": 9,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "PxsWrOKXJDE",
+        "views": 8,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "Ffe0-0LoCR8",
+        "views": 7,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "cB_zxj8tDwo",
+        "views": 7,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "WKc7Xhrcw_U",
+        "views": 6,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "4p5QNL6ZFlQ",
+        "views": 5,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "F_MKhUZ2nt8",
+        "views": 5,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "XAoYXhrvsnc",
+        "views": 5,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "bnHCZ08WJnc",
+        "views": 5,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "s8AXllEluqk",
+        "views": 5,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "2T8_kn86Rjs",
+        "views": 4,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "3U0piowPnrQ",
+        "views": 4,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "JH5DQADv9FM",
+        "views": 4,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "NH0E6rBFsHk",
+        "views": 4,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "J4EUUDk6AC0",
+        "views": 3,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "V2nsGOVoMkY",
+        "views": 3,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "eFqLyK6ggvQ",
+        "views": 3,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "kBDBMR0FUwU",
+        "views": 3,
+        "likes": 2,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "oYtTVQkWV-k",
+        "views": 3,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "yjx0Nmzsen0",
+        "views": 3,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "-I0j9ORMabw",
+        "views": 2,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "-zYfChBjb7Q",
+        "views": 2,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "5DWOxfFV5qM",
+        "views": 2,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "74gbLBDFN4U",
+        "views": 2,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "BOVIsZqZQw4",
+        "views": 2,
+        "likes": 1,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      },
+      {
+        "video": "J8Un14DEH9I",
+        "views": 2,
+        "likes": 0,
+        "shares": 0,
+        "comments": 0,
+        "subscribersGained": 0
+      }
+    ],
+    "retencion": {
+      "Pd4qJM0i6w0": [],
+      "-4OWhIHKso0": [],
+      "SA6bxRRgXEs": [],
+      "tPVQvaWaId0": [],
+      "_LfIake4EI4": [],
+      "bnHCZ08WJnc": [],
+      "7lptgOu2Zkw": [],
+      "eFqLyK6ggvQ": [],
+      "kBDBMR0FUwU": [],
+      "3U0piowPnrQ": [],
+      "JH5DQADv9FM": [],
+      "Ffe0-0LoCR8": [],
+      "NH0E6rBFsHk": [],
+      "OhJmBiZ2Ofc": [],
+      "OHF01jCdwhI": [],
+      "7qQNgM5CE7o": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 1.1905,
+          "relativeRetentionPerformance": 0.4403
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 1.1429,
+          "relativeRetentionPerformance": 0.3923
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 1.0476,
+          "relativeRetentionPerformance": 0.3825
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.8095,
+          "relativeRetentionPerformance": 0.3847
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.7143,
+          "relativeRetentionPerformance": 0.3849
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.6667000000000001,
+          "relativeRetentionPerformance": 0.3799
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.5714,
+          "relativeRetentionPerformance": 0.37935
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.47619999999999996,
+          "relativeRetentionPerformance": 0.38845
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.47619999999999996,
+          "relativeRetentionPerformance": 0.39744999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.4286,
+          "relativeRetentionPerformance": 0.39085000000000003
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.385
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.42075
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.5204
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.64345
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.72795
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.7621
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.7353000000000001
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.2857,
+          "relativeRetentionPerformance": 0.6562
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.23809999999999998,
+          "relativeRetentionPerformance": 0.59215
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.23809999999999998,
+          "relativeRetentionPerformance": 0.57005
+        }
+      ],
+      "s8AXllEluqk": [],
+      "F_MKhUZ2nt8": [],
+      "V2nsGOVoMkY": [],
+      "XAoYXhrvsnc": [],
+      "PxsWrOKXJDE": [],
+      "-I0j9ORMabw": [],
+      "J4EUUDk6AC0": [],
+      "pd5cVzjHJu4": [],
+      "4p5QNL6ZFlQ": [],
+      "cB_zxj8tDwo": [],
+      "2T8_kn86Rjs": [],
+      "ckC_7tgr4KY": [],
+      "hR6AOLRYS7k": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 1.0769,
+          "relativeRetentionPerformance": 0.25370000000000004
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 1.0769,
+          "relativeRetentionPerformance": 0.18175000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.8462000000000001,
+          "relativeRetentionPerformance": 0.13645000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.7308,
+          "relativeRetentionPerformance": 0.11015000000000003
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.5769,
+          "relativeRetentionPerformance": 0.10039999999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.5385,
+          "relativeRetentionPerformance": 0.09834999999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.3846,
+          "relativeRetentionPerformance": 0.09814999999999996
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.34619999999999995,
+          "relativeRetentionPerformance": 0.09844999999999998
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.3077,
+          "relativeRetentionPerformance": 0.10135
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.3077,
+          "relativeRetentionPerformance": 0.11385
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.2692,
+          "relativeRetentionPerformance": 0.13494999999999996
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.3077,
+          "relativeRetentionPerformance": 0.14649999999999996
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.23079999999999998,
+          "relativeRetentionPerformance": 0.13674999999999998
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.15380000000000002,
+          "relativeRetentionPerformance": 0.11969999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.15380000000000002,
+          "relativeRetentionPerformance": 0.11024999999999996
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.11539999999999999,
+          "relativeRetentionPerformance": 0.136
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.07690000000000001,
+          "relativeRetentionPerformance": 0.19865
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.07690000000000001,
+          "relativeRetentionPerformance": 0.24385
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.07690000000000001,
+          "relativeRetentionPerformance": 0.25815
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.07690000000000001,
+          "relativeRetentionPerformance": 0.26675000000000004
+        }
+      ],
+      "J8Un14DEH9I": [],
+      "BOVIsZqZQw4": [],
+      "bwKgGk-1zVE": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.6667000000000001,
+          "relativeRetentionPerformance": 0.08884999999999998
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.5832999999999999,
+          "relativeRetentionPerformance": 0.05619999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.4167,
+          "relativeRetentionPerformance": 0.05515000000000003
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.3333,
+          "relativeRetentionPerformance": 0.054400000000000004
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.25,
+          "relativeRetentionPerformance": 0.04895000000000005
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04460000000000003
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04454999999999998
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04515000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04564999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04590000000000005
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04600000000000004
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04594999999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04570000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04515000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.0833,
+          "relativeRetentionPerformance": 0.04460000000000003
+        }
+      ],
+      "cJoHe-mJfdA": [],
+      "yjx0Nmzsen0": [],
+      "5DWOxfFV5qM": [],
+      "-zYfChBjb7Q": [],
+      "74gbLBDFN4U": [],
+      "Kti__Ofaba0": [],
+      "IlB_S8yCFmg": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.6443000000000001,
+          "relativeRetentionPerformance": 0.45645
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.5638000000000001,
+          "relativeRetentionPerformance": 0.50045
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.5302,
+          "relativeRetentionPerformance": 0.50565
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.4966,
+          "relativeRetentionPerformance": 0.4775
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.4832,
+          "relativeRetentionPerformance": 0.4499
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.4765,
+          "relativeRetentionPerformance": 0.4744
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.4631,
+          "relativeRetentionPerformance": 0.44555
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.45640000000000003,
+          "relativeRetentionPerformance": 0.46835
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.44299999999999995,
+          "relativeRetentionPerformance": 0.41915
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.4362,
+          "relativeRetentionPerformance": 0.3958
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.42950000000000005,
+          "relativeRetentionPerformance": 0.3993
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.4228,
+          "relativeRetentionPerformance": 0.40485
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.41609999999999997,
+          "relativeRetentionPerformance": 0.38945
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.396,
+          "relativeRetentionPerformance": 0.3109
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.3826,
+          "relativeRetentionPerformance": 0.2758
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.3691,
+          "relativeRetentionPerformance": 0.2776
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.3557,
+          "relativeRetentionPerformance": 0.35205
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.3624,
+          "relativeRetentionPerformance": 0.4224
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.349,
+          "relativeRetentionPerformance": 0.46435
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.3557,
+          "relativeRetentionPerformance": 0.46915
+        }
+      ],
+      "VoBRcB0cQKM": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.5,
+          "relativeRetentionPerformance": 0.22905000000000003
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.3235,
+          "relativeRetentionPerformance": 0.2724
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.3235,
+          "relativeRetentionPerformance": 0.34625
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.3235,
+          "relativeRetentionPerformance": 0.5246
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.29410000000000003,
+          "relativeRetentionPerformance": 0.44485
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.3235,
+          "relativeRetentionPerformance": 0.53565
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.29410000000000003,
+          "relativeRetentionPerformance": 0.3843
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.2647,
+          "relativeRetentionPerformance": 0.33140000000000003
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.4053
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.38045
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.2647,
+          "relativeRetentionPerformance": 0.5882499999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.50555
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.5122
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.2647,
+          "relativeRetentionPerformance": 0.6379
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.511
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.5258
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.6266499999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.6008
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.64435
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.2353,
+          "relativeRetentionPerformance": 0.66215
+        }
+      ],
+      "s1690sFQo7c": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.3235,
+          "relativeRetentionPerformance": 0.14045000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.2122,
+          "relativeRetentionPerformance": 0.1794
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.1723,
+          "relativeRetentionPerformance": 0.1492
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.1471,
+          "relativeRetentionPerformance": 0.20479999999999998
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.1303,
+          "relativeRetentionPerformance": 0.24745
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.1134,
+          "relativeRetentionPerformance": 0.2612
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.105,
+          "relativeRetentionPerformance": 0.3874
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.0987,
+          "relativeRetentionPerformance": 0.27985
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.0987,
+          "relativeRetentionPerformance": 0.2975
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.09449999999999999,
+          "relativeRetentionPerformance": 0.3383
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.0882,
+          "relativeRetentionPerformance": 0.27925
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.0861,
+          "relativeRetentionPerformance": 0.22735
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.07980000000000001,
+          "relativeRetentionPerformance": 0.2092
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.0756,
+          "relativeRetentionPerformance": 0.2359
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.0735,
+          "relativeRetentionPerformance": 0.34455
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.0693,
+          "relativeRetentionPerformance": 0.34835000000000005
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.0672,
+          "relativeRetentionPerformance": 0.4749
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.0672,
+          "relativeRetentionPerformance": 0.52925
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.0672,
+          "relativeRetentionPerformance": 0.47025
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.060899999999999996,
+          "relativeRetentionPerformance": 0.52235
+        }
+      ],
+      "COnnqH-nk8c": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.589,
+          "relativeRetentionPerformance": 0.39025
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.4946,
+          "relativeRetentionPerformance": 0.41215
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.45530000000000004,
+          "relativeRetentionPerformance": 0.44635
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.4307,
+          "relativeRetentionPerformance": 0.4592
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.41200000000000003,
+          "relativeRetentionPerformance": 0.4677
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.4012,
+          "relativeRetentionPerformance": 0.46955
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.3923,
+          "relativeRetentionPerformance": 0.45794999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.3825,
+          "relativeRetentionPerformance": 0.4581
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.37270000000000003,
+          "relativeRetentionPerformance": 0.44365
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.3638,
+          "relativeRetentionPerformance": 0.43665
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.355,
+          "relativeRetentionPerformance": 0.4154
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.3461,
+          "relativeRetentionPerformance": 0.4062
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.3343,
+          "relativeRetentionPerformance": 0.38980000000000004
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.3265,
+          "relativeRetentionPerformance": 0.4011
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.3176,
+          "relativeRetentionPerformance": 0.40935
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.31170000000000003,
+          "relativeRetentionPerformance": 0.4321
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.3048,
+          "relativeRetentionPerformance": 0.487
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.2979,
+          "relativeRetentionPerformance": 0.5396
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.295,
+          "relativeRetentionPerformance": 0.5523
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.2989,
+          "relativeRetentionPerformance": 0.60475
+        }
+      ],
+      "76_JegGmy_A": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.8247,
+          "relativeRetentionPerformance": 0.56345
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.8040999999999999,
+          "relativeRetentionPerformance": 0.60465
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.7731999999999999,
+          "relativeRetentionPerformance": 0.6043499999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.7526,
+          "relativeRetentionPerformance": 0.5759
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.7423000000000001,
+          "relativeRetentionPerformance": 0.54845
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.7423000000000001,
+          "relativeRetentionPerformance": 0.5263
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.732,
+          "relativeRetentionPerformance": 0.55745
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.701,
+          "relativeRetentionPerformance": 0.5279
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.701,
+          "relativeRetentionPerformance": 0.52435
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.6907,
+          "relativeRetentionPerformance": 0.53335
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.6804000000000001,
+          "relativeRetentionPerformance": 0.50695
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.6598,
+          "relativeRetentionPerformance": 0.49655
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.6701,
+          "relativeRetentionPerformance": 0.49455
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.6598,
+          "relativeRetentionPerformance": 0.47965
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.6598,
+          "relativeRetentionPerformance": 0.48045
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.6186,
+          "relativeRetentionPerformance": 0.45525
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.6186,
+          "relativeRetentionPerformance": 0.4871
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.6186,
+          "relativeRetentionPerformance": 0.55575
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.6082,
+          "relativeRetentionPerformance": 0.57315
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.6495000000000001,
+          "relativeRetentionPerformance": 0.7464999999999999
+        }
+      ],
+      "RB4ft8eABhc": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.8462000000000001,
+          "relativeRetentionPerformance": 0.5582
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.7948999999999999,
+          "relativeRetentionPerformance": 0.5955
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.7820999999999999,
+          "relativeRetentionPerformance": 0.56225
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.7820999999999999,
+          "relativeRetentionPerformance": 0.563
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.7948999999999999,
+          "relativeRetentionPerformance": 0.5353
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.7564,
+          "relativeRetentionPerformance": 0.4746
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.7436,
+          "relativeRetentionPerformance": 0.49815
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.7179000000000001,
+          "relativeRetentionPerformance": 0.4905
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.7179000000000001,
+          "relativeRetentionPerformance": 0.4717
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.7051000000000001,
+          "relativeRetentionPerformance": 0.4449
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.6923,
+          "relativeRetentionPerformance": 0.4101
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.6667000000000001,
+          "relativeRetentionPerformance": 0.4249
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.6795,
+          "relativeRetentionPerformance": 0.48335
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.6923,
+          "relativeRetentionPerformance": 0.5051
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.6795,
+          "relativeRetentionPerformance": 0.458
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.6409999999999999,
+          "relativeRetentionPerformance": 0.44845
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.6282,
+          "relativeRetentionPerformance": 0.47285
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.6282,
+          "relativeRetentionPerformance": 0.51575
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.6409999999999999,
+          "relativeRetentionPerformance": 0.5258
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.6282,
+          "relativeRetentionPerformance": 0.5985
+        }
+      ],
+      "hmdV-2ywAu4": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.8692,
+          "relativeRetentionPerformance": 0.54195
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.8318000000000001,
+          "relativeRetentionPerformance": 0.5538
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.8318000000000001,
+          "relativeRetentionPerformance": 0.5942000000000001
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.8318000000000001,
+          "relativeRetentionPerformance": 0.56915
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.8037000000000001,
+          "relativeRetentionPerformance": 0.52355
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.7664,
+          "relativeRetentionPerformance": 0.4897
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.7757,
+          "relativeRetentionPerformance": 0.5277
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.757,
+          "relativeRetentionPerformance": 0.5281
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.7664,
+          "relativeRetentionPerformance": 0.5241
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.757,
+          "relativeRetentionPerformance": 0.5117
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.7383,
+          "relativeRetentionPerformance": 0.50245
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.7290000000000001,
+          "relativeRetentionPerformance": 0.5151
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.7290000000000001,
+          "relativeRetentionPerformance": 0.508
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.7195999999999999,
+          "relativeRetentionPerformance": 0.4815
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.7195999999999999,
+          "relativeRetentionPerformance": 0.4835
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.7103,
+          "relativeRetentionPerformance": 0.5044
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.7103,
+          "relativeRetentionPerformance": 0.47404999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.7103,
+          "relativeRetentionPerformance": 0.4782
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.6916,
+          "relativeRetentionPerformance": 0.52105
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.6729,
+          "relativeRetentionPerformance": 0.53075
+        }
+      ],
+      "ZDzD51L0oQw": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.5,
+          "relativeRetentionPerformance": 0.23059999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.3924,
+          "relativeRetentionPerformance": 0.25155000000000005
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.3165,
+          "relativeRetentionPerformance": 0.2918
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.2975,
+          "relativeRetentionPerformance": 0.33755
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.2975,
+          "relativeRetentionPerformance": 0.4272
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.2975,
+          "relativeRetentionPerformance": 0.5085
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.29109999999999997,
+          "relativeRetentionPerformance": 0.47175
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.29109999999999997,
+          "relativeRetentionPerformance": 0.48845
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.2785,
+          "relativeRetentionPerformance": 0.47985
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.2785,
+          "relativeRetentionPerformance": 0.53155
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.2722,
+          "relativeRetentionPerformance": 0.49135
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.2658,
+          "relativeRetentionPerformance": 0.55285
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.2722,
+          "relativeRetentionPerformance": 0.55675
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.2785,
+          "relativeRetentionPerformance": 0.60065
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.2722,
+          "relativeRetentionPerformance": 0.5295
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.2722,
+          "relativeRetentionPerformance": 0.5447
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.2658,
+          "relativeRetentionPerformance": 0.54605
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.2658,
+          "relativeRetentionPerformance": 0.5753
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.2595,
+          "relativeRetentionPerformance": 0.53655
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.2532,
+          "relativeRetentionPerformance": 0.59385
+        }
+      ],
+      "Z8fLx9ptqHQ": [
+        {
+          "elapsedVideoTimeRatio": 0.05,
+          "audienceWatchRatio": 0.31980000000000003,
+          "relativeRetentionPerformance": 0.12115000000000004
+        },
+        {
+          "elapsedVideoTimeRatio": 0.1,
+          "audienceWatchRatio": 0.22089999999999999,
+          "relativeRetentionPerformance": 0.15250000000000002
+        },
+        {
+          "elapsedVideoTimeRatio": 0.15,
+          "audienceWatchRatio": 0.18600000000000003,
+          "relativeRetentionPerformance": 0.2353
+        },
+        {
+          "elapsedVideoTimeRatio": 0.2,
+          "audienceWatchRatio": 0.1802,
+          "relativeRetentionPerformance": 0.41259999999999997
+        },
+        {
+          "elapsedVideoTimeRatio": 0.25,
+          "audienceWatchRatio": 0.157,
+          "relativeRetentionPerformance": 0.24764999999999998
+        },
+        {
+          "elapsedVideoTimeRatio": 0.3,
+          "audienceWatchRatio": 0.13949999999999999,
+          "relativeRetentionPerformance": 0.26070000000000004
+        },
+        {
+          "elapsedVideoTimeRatio": 0.35,
+          "audienceWatchRatio": 0.13949999999999999,
+          "relativeRetentionPerformance": 0.49415
+        },
+        {
+          "elapsedVideoTimeRatio": 0.4,
+          "audienceWatchRatio": 0.13369999999999999,
+          "relativeRetentionPerformance": 0.60095
+        },
+        {
+          "elapsedVideoTimeRatio": 0.45,
+          "audienceWatchRatio": 0.1512,
+          "relativeRetentionPerformance": 0.76795
+        },
+        {
+          "elapsedVideoTimeRatio": 0.5,
+          "audienceWatchRatio": 0.1977,
+          "relativeRetentionPerformance": 0.7636499999999999
+        },
+        {
+          "elapsedVideoTimeRatio": 0.55,
+          "audienceWatchRatio": 0.1628,
+          "relativeRetentionPerformance": 0.659
+        },
+        {
+          "elapsedVideoTimeRatio": 0.6,
+          "audienceWatchRatio": 0.12789999999999999,
+          "relativeRetentionPerformance": 0.4835
+        },
+        {
+          "elapsedVideoTimeRatio": 0.65,
+          "audienceWatchRatio": 0.12210000000000001,
+          "relativeRetentionPerformance": 0.4822
+        },
+        {
+          "elapsedVideoTimeRatio": 0.7,
+          "audienceWatchRatio": 0.1105,
+          "relativeRetentionPerformance": 0.51145
+        },
+        {
+          "elapsedVideoTimeRatio": 0.75,
+          "audienceWatchRatio": 0.11630000000000001,
+          "relativeRetentionPerformance": 0.6819
+        },
+        {
+          "elapsedVideoTimeRatio": 0.8,
+          "audienceWatchRatio": 0.13369999999999999,
+          "relativeRetentionPerformance": 0.7984
+        },
+        {
+          "elapsedVideoTimeRatio": 0.85,
+          "audienceWatchRatio": 0.1105,
+          "relativeRetentionPerformance": 0.78235
+        },
+        {
+          "elapsedVideoTimeRatio": 0.9,
+          "audienceWatchRatio": 0.13949999999999999,
+          "relativeRetentionPerformance": 0.7895
+        },
+        {
+          "elapsedVideoTimeRatio": 0.95,
+          "audienceWatchRatio": 0.09880000000000001,
+          "relativeRetentionPerformance": 0.4631
+        },
+        {
+          "elapsedVideoTimeRatio": 1,
+          "audienceWatchRatio": 0.09300000000000001,
+          "relativeRetentionPerformance": 0.3782
+        }
+      ],
+      "WKc7Xhrcw_U": [],
+      "oYtTVQkWV-k": []
+    }
+  },
+  "videos": [
+    {
+      "slug": "kiki-y-la-fresa-mas-dulce",
+      "titulo": "Kiki y la fresa más dulce",
+      "tipo": "short",
+      "publicar_en": null,
+      "segundos": null,
+      "youtube": {
+        "vistas": 19,
+        "likes": 4,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 19,
+        "estimatedMinutesWatched": 3,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 58.64,
+        "subscribersGained": 1
+      },
+      "facebook": {
+        "vistas": 234,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-estornudo-de-burbujas-de-nubi",
+      "titulo": "¡Nubi estornuda burbujas! 🫧",
+      "tipo": "short",
+      "publicar_en": "2026-12-16T17:00:00Z",
+      "segundos": 33.3,
+      "youtube": {
+        "vistas": 20,
+        "likes": 3,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 20,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 31,
+        "averageViewPercentage": 92.87,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 253,
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-y-la-pelota-de-todos",
+      "titulo": "¡Kiki no quiere prestar su pelota! ⚽",
+      "tipo": "short",
+      "publicar_en": "2026-12-16T21:00:00Z",
+      "segundos": 33.7,
+      "youtube": {
+        "vistas": 19,
+        "likes": 3,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 19,
+        "estimatedMinutesWatched": 4,
+        "averageViewDuration": 34,
+        "averageViewPercentage": 101.27,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 262,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-luz-cansada-de-lumi",
+      "titulo": "La pancita de Lumi ya no brilla 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T02:00:00Z",
+      "segundos": 36.0,
+      "youtube": {
+        "vistas": 9,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 9,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 41,
+        "averageViewPercentage": 115.11,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 217,
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 5,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-carrera-de-tito",
+      "titulo": "¿Un caracol puede ganar una carrera? 🐌",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T17:00:00Z",
+      "segundos": 34.2,
+      "youtube": {
+        "vistas": 9,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 9,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 53.71,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "enty-y-la-semilla-perdida",
+      "titulo": "Enty perdió algo muy importante 🌱",
+      "tipo": "short",
+      "publicar_en": "2026-12-17T21:00:00Z",
+      "segundos": 30.9,
+      "youtube": {
+        "vistas": 14,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 5,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 7,
+        "averageViewPercentage": 22.58,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "nubi-y-la-noche-oscura",
+      "titulo": "Nubi le tiene miedo a la noche 🌧️",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T02:00:00Z",
+      "segundos": 31.2,
+      "youtube": {
+        "vistas": 10,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 12,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 57.379999999999995,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-rompio-la-cometa",
+      "titulo": "¡Kiki rompió la cometa de Enty! 🪁",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T17:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 3,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-concha-que-canta",
+      "titulo": "¡Una concha que canta! 🐚",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T21:00:00Z",
+      "segundos": 32.5,
+      "youtube": {
+        "vistas": 4,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-estrellita-que-se-cayo",
+      "titulo": "¡Se cayó una estrella del cielo! ⭐",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T02:00:00Z",
+      "segundos": 32.2,
+      "youtube": {
+        "vistas": 4,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 4,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 7,
+        "averageViewPercentage": 21.21,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "el-libro-de-tito",
+      "titulo": "¡Kiki no puede quedarse quieta! 📖",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T17:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 4,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 4,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 11.15,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "nubi-y-los-girasoles",
+      "titulo": "Los girasoles tienen mucha sed 🌻",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T21:00:00Z",
+      "segundos": 31.9,
+      "youtube": {
+        "vistas": 8,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 7,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 7,
+        "averageViewPercentage": 22.97,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "el-eco-de-la-cueva",
+      "titulo": "¿Quién habla dentro de la cueva? 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-18T23:00:00Z",
+      "segundos": 33.2,
+      "youtube": {
+        "vistas": 4,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 4,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 13.819999999999999,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "el-regalo-secreto-para-tito",
+      "titulo": "¡Kiki casi arruina la sorpresa! 🎁",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T01:00:00Z",
+      "segundos": 33.3,
+      "youtube": {
+        "vistas": 14,
+        "likes": 3,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 13,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 37,
+        "averageViewPercentage": 109.96,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "un-abrazo-en-la-nieve",
+      "titulo": "¡Lumi tiene mucho frío! ❄️",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T03:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 13,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 13,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 31.4,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "lumi-y-el-farol",
+      "titulo": "Lumi no se atreve a pedir ayuda 🏮",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T13:00:00Z",
+      "segundos": 32.7,
+      "youtube": {
+        "vistas": 46,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 46,
+        "estimatedMinutesWatched": 6,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 53.81,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "la-cometa-sin-viento",
+      "titulo": "¡La cometa no quiere volar! 🪁",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T15:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 11,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 5,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 20,
+        "averageViewPercentage": 58.18,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "el-hongo-paraguas",
+      "titulo": "¡Un hongo para todos! 🍄",
+      "tipo": "short",
+      "publicar_en": "2026-12-19T23:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 23,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 5,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 52.98,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "contando-estrellas-con-tito",
+      "titulo": "¿Cuántas estrellas hay en el cielo? ✨",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T01:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 8,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 25,
+        "averageViewPercentage": 73.29,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "la-manzana-mas-alta",
+      "titulo": "¡La manzana está altísima! 🍎",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T03:00:00Z",
+      "segundos": 32.7,
+      "youtube": {
+        "vistas": 5,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 5,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 42,
+        "averageViewPercentage": 128.19,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "nubi-y-las-hojas-de-otono",
+      "titulo": "¿Por qué se caen las hojas? 🍂",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T13:00:00Z",
+      "segundos": 35.0,
+      "youtube": {
+        "vistas": 10,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 8,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 35,
+        "averageViewPercentage": 98.33,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "buenas-noches-a-todos",
+      "titulo": "Buenas noches, Enty 💚",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T15:00:00Z",
+      "segundos": 31.6,
+      "youtube": {
+        "vistas": 2,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 31,
+        "averageViewPercentage": 99.88,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "nubi-y-la-pelota-de-la-playa",
+      "titulo": "¡Nubi no puede atrapar la pelota! 🏖️",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T17:00:00Z",
+      "segundos": 34.2,
+      "youtube": {
+        "vistas": 17,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 53.94,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "tito-prueba-la-nieve",
+      "titulo": "¡Tito no quiere salir a la nieve! ❄️",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T21:00:00Z",
+      "segundos": 34.0,
+      "youtube": {
+        "vistas": 20,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 16,
+        "estimatedMinutesWatched": 3,
+        "averageViewDuration": 31,
+        "averageViewPercentage": 91.19,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "shhh-los-girasoles-duermen",
+      "titulo": "¡Shhh! Los girasoles están dormidos 😴",
+      "tipo": "short",
+      "publicar_en": "2026-12-20T23:00:00Z",
+      "segundos": 37.7,
+      "youtube": {
+        "vistas": 5,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 5,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 41,
+        "averageViewPercentage": 109.88,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "el-barquito-de-tito",
+      "titulo": "¡Tito no puede saltar en el estanque! 🍃",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T01:00:00Z",
+      "segundos": 32.2,
+      "youtube": {
+        "vistas": 5,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 7,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 2.73,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "kiki-respira-hondo",
+      "titulo": "¡Kiki se enoja con su torre! 🍓",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T03:00:00Z",
+      "segundos": 35.2,
+      "youtube": {
+        "vistas": 4,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 4,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 9,
+        "averageViewPercentage": 27.440000000000005,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "nubi-duerme-fuera-de-casa",
+      "titulo": "¿Dónde está la camita de Nubi? 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T13:00:00Z",
+      "segundos": 36.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "me-toca-me-toca",
+      "titulo": "¡Me toca, me toca! dice Kiki 🌼",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T15:00:00Z",
+      "segundos": 37.6,
+      "youtube": {
+        "vistas": 9,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-piedrita-que-salto-mas-lejos",
+      "titulo": "¡La piedrita de Nubi saltó más lejos! 💧",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T17:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 10,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 10,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 34,
+        "averageViewPercentage": 92.04,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "la-promesa-de-enty",
+      "titulo": "¡Enty prometió volver antes del atardecer! 🍄",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T21:00:00Z",
+      "segundos": 37.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "nubi-dice-lo-que-siente",
+      "titulo": "¿Por qué llueve solo sobre Nubi? 🌧️",
+      "tipo": "short",
+      "publicar_en": "2026-12-21T23:00:00Z",
+      "segundos": 37.2,
+      "youtube": {
+        "vistas": 38,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 38,
+        "estimatedMinutesWatched": 6,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 40.12,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "kiki-saludo-a-una-piedra",
+      "titulo": "¡Kiki le habla a una piedra! 🪨",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T01:00:00Z",
+      "segundos": 37.7,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "el-farol-prestado",
+      "titulo": "Lumi le presta su farol a Enty 🏮",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T03:00:00Z",
+      "segundos": 35.2,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "donde-se-va-el-sol",
+      "titulo": "¿A dónde se fue el sol, Nubi? 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T13:00:00Z",
+      "segundos": 36.0,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-palabra-magica-de-kiki",
+      "titulo": "¡Kiki descubre una palabra mágica! ✨",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T15:00:00Z",
+      "segundos": 38.1,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "lumi-y-los-celos",
+      "titulo": "Lumi se siente celosa 💛",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T17:00:00Z",
+      "segundos": 35.5,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "la-hoja-que-era-todo",
+      "titulo": "¡Una hoja que es barco, sombrero y cobija! 🍁",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T21:00:00Z",
+      "segundos": 39.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "nubi-riega-de-mas",
+      "titulo": "¡Nubi regó demasiado! 💦",
+      "tipo": "short",
+      "publicar_en": "2026-12-22T23:00:00Z",
+      "segundos": 39.4,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "las-semillas-regadas",
+      "titulo": "¡Se regaron todas las semillas! 🌱",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T01:00:00Z",
+      "segundos": 37.9,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "el-regalo-de-nubi",
+      "titulo": "¡Nubi no tiene regalo para Tito! 🎂",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T03:00:00Z",
+      "segundos": 39.7,
+      "youtube": {
+        "vistas": 2,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 39.5,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "la-cancion-del-estanque",
+      "titulo": "La canción secreta del estanque 🐸",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T13:00:00Z",
+      "segundos": 43.8,
+      "youtube": {
+        "vistas": 5,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 150,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "tito-dice-que-no",
+      "titulo": "¡Tito no quiere jugar carreras! 🐌",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T15:00:00Z",
+      "segundos": 42.6,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 287,
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-bichito-de-la-hoja",
+      "titulo": "¡Un bichito en la hoja de Enty! 🐞",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T17:00:00Z",
+      "segundos": 36.7,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 239,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "lumi-se-anima-a-bailar",
+      "titulo": "¡Lumi tiene vergüenza de bailar! 💃",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T21:00:00Z",
+      "segundos": 41.9,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "donde-esta-el-libro-de-tito",
+      "titulo": "¿Dónde está el libro de Tito? 📚",
+      "tipo": "short",
+      "publicar_en": "2026-12-23T23:00:00Z",
+      "segundos": 33.8,
+      "youtube": {
+        "vistas": 34,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 34,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 14.580000000000002,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 7,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-concha-mas-bonita",
+      "titulo": "Nubi encontró la concha más bonita 🐚",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T01:00:00Z",
+      "segundos": 34.1,
+      "youtube": {
+        "vistas": 15,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 16,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 9,
+        "averageViewPercentage": 27.38,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 21,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-trueno-de-nubi",
+      "titulo": "¡Nubi hizo un trueno sin querer! ⚡",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T03:00:00Z",
+      "segundos": 33.6,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-luna-escondida",
+      "titulo": "¡Se perdió la luna! 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T13:00:00Z",
+      "segundos": 32.0,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 5,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-hipo-de-enty",
+      "titulo": "¡Enty no puede parar el hipo! 🫢",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T15:00:00Z",
+      "segundos": 36.3,
+      "youtube": {
+        "vistas": 3,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 6,
+        "averageViewPercentage": 18.28,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "ningun-copo-es-igual",
+      "titulo": "¿Todos los copos son iguales, Nubi? ❄️",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T17:00:00Z",
+      "segundos": 36.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 5,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-vuela-hacia-atras",
+      "titulo": "¡Kiki quiere volar hacia atrás! 🌻",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T21:00:00Z",
+      "segundos": 42.3,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 2,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 67,
+        "averageViewPercentage": 157.67,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 3,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "nubi-se-va-con-el-viento",
+      "titulo": "¡El viento se lleva a Nubi! 🍃",
+      "tipo": "short",
+      "publicar_en": "2026-12-24T23:00:00Z",
+      "segundos": 35.8,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0.56,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 7,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-casita-de-tito",
+      "titulo": "¡No cabemos en la casita de Tito! 🐌",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T01:00:00Z",
+      "segundos": 39.7,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-bostezo-viajero",
+      "titulo": "El bostezo viajero de Kiki 😴",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T03:00:00Z",
+      "segundos": 35.9,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-concha-que-camina",
+      "titulo": "¡Una concha que camina sola! 🦀",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T13:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-lluvia-toca-musica",
+      "titulo": "¡La lluvia toca música! 🎶",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T15:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 4,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 1.35,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "nubi-se-queda-cerquita",
+      "titulo": "¿Por qué Tito está tan calladito? 🌸",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T17:00:00Z",
+      "segundos": 37.5,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 4,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "un-cuento-mas-tito",
+      "titulo": "¡Uno más, Tito! ¡Otro cuento! 📖",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T21:00:00Z",
+      "segundos": 36.3,
+      "youtube": {
+        "vistas": 21,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 12,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 3,
+        "averageViewPercentage": 9.09,
+        "subscribersGained": 0
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-y-la-flor-del-jardin",
+      "titulo": "¡Kiki quiere arrancar una flor! 🌷",
+      "tipo": "short",
+      "publicar_en": "2026-12-25T23:00:00Z",
+      "segundos": 31.5,
+      "youtube": {
+        "vistas": 3,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-eco-de-lumi",
+      "titulo": "¿Quién repite todo lo que dice Lumi? ✨",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T01:00:00Z",
+      "segundos": 37.3,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-hoja-barco-de-tito",
+      "titulo": "¡Nubi se llevó la hoja de Tito! 🍃",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T03:00:00Z",
+      "segundos": 32.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 215,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-sueno-feo-de-enty",
+      "titulo": "¡Enty tuvo un sueño feo! 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T13:00:00Z",
+      "segundos": 35.1,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 200,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "yo-puedo-solito-dice-tito",
+      "titulo": "¡Yo puedo solito! dice Tito 🐌",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T15:00:00Z",
+      "segundos": 35.6,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 218,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-pelota-perdida-en-la-playa",
+      "titulo": "¡Enty encontró una pelota en la playa! 🏝️",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T17:00:00Z",
+      "segundos": 36.1,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 221,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "lumi-prueba-la-manzana",
+      "titulo": "¡Lumi no quiere probar la manzana! 🍎",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T21:00:00Z",
+      "segundos": 36.7,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "facebook": {
+        "vistas": 268,
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-ultima-fresa",
+      "titulo": "¡Solo queda una fresa! 🍓",
+      "tipo": "short",
+      "publicar_en": "2026-12-26T23:00:00Z",
+      "segundos": 40.5,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-termina-su-cometa",
+      "titulo": "¡Kiki deja todo a la mitad! 🪁",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T01:00:00Z",
+      "segundos": 39.9,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "sombras-en-la-cueva",
+      "titulo": "¡Un conejo en la pared de la cueva! 🐰",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T03:00:00Z",
+      "segundos": 32.7,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 2,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-primer-dia-de-lumi",
+      "titulo": "¡El primer día de escuela de Lumi! 🎒",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T13:00:00Z",
+      "segundos": 34.6,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "a-que-jugamos",
+      "titulo": "¡Kiki y Enty no se ponen de acuerdo! ⚽",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T15:00:00Z",
+      "segundos": 32.4,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-camino-de-piedritas",
+      "titulo": "¡Nubi deshizo el camino de Enty! ❄️",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T17:00:00Z",
+      "segundos": 36.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 3,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "la-flor-de-la-luna",
+      "titulo": "La flor que despierta de noche, Enty 🌙",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T21:00:00Z",
+      "segundos": 37.4,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "kiki-hace-trampa",
+      "titulo": "¡Kiki hizo trampa en las escondidas! 🙈",
+      "tipo": "short",
+      "publicar_en": "2026-12-27T23:00:00Z",
+      "segundos": 33.8,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "el-achis-de-enty",
+      "titulo": "¡Achís! Enty está resfriado 🤧",
+      "tipo": "short",
+      "publicar_en": "2026-12-28T01:00:00Z",
+      "segundos": 36.0,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      },
+      "instagram": {
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {
+          "_error": "(#10) Application does not have permission for this action"
+        }
+      }
+    },
+    {
+      "slug": "flota-o-se-hunde",
+      "titulo": "¿Flota o se hunde, Tito? 🍎",
+      "tipo": "short",
+      "publicar_en": "2026-12-28T03:00:00Z",
+      "segundos": 40.2,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "contamos-del-1-al-10",
+      "titulo": "Aprende los números del 1 al 10 con Enty 🍎 | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-17T03:31:12Z",
+      "segundos": 540.9,
+      "youtube": {
+        "vistas": 215,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 175,
+        "estimatedMinutesWatched": 757,
+        "averageViewDuration": 242,
+        "averageViewPercentage": 44.85,
+        "subscribersGained": 1
+      },
+      "facebook": {
+        "vistas": 309,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      }
+    },
+    {
+      "slug": "aprendemos-los-colores",
+      "titulo": "Aprende los colores con Enty 🎈 | Rojo, azul, amarillo y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-17T18:00:00Z",
+      "segundos": 574.6,
+      "youtube": {
+        "vistas": 43,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 40,
+        "estimatedMinutesWatched": 98,
+        "averageViewDuration": 146,
+        "averageViewPercentage": 25.5,
+        "subscribersGained": 1
+      },
+      "facebook": {
+        "vistas": 187,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      }
+    },
+    {
+      "slug": "aprendemos-las-formas",
+      "titulo": "Aprende las formas con Enty ⭐ | Círculo, cuadrado, triángulo y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-18T18:00:00Z",
+      "segundos": 670.2,
+      "youtube": {
+        "vistas": 550,
+        "likes": 2,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 536,
+        "estimatedMinutesWatched": 742,
+        "averageViewDuration": 79,
+        "averageViewPercentage": 11.88,
+        "subscribersGained": 1
+      }
+    },
+    {
+      "slug": "aprendemos-las-vocales",
+      "titulo": "Las vocales A E I O U con Enty 🐝 | Aprende las vocales | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-19T19:00:00Z",
+      "segundos": 767.3,
+      "youtube": {
+        "vistas": 1220,
+        "likes": 3,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 1193,
+        "estimatedMinutesWatched": 5681,
+        "averageViewDuration": 289,
+        "averageViewPercentage": 37.71,
+        "subscribersGained": 4
+      }
+    },
+    {
+      "slug": "animales-y-sus-sonidos",
+      "titulo": "Los animales y sus sonidos con Enty 🐶 | Guau, miau, cuac y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-20T19:00:00Z",
+      "segundos": 706.6,
+      "youtube": {
+        "vistas": 106,
+        "likes": 3,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 105,
+        "estimatedMinutesWatched": 866,
+        "averageViewDuration": 490,
+        "averageViewPercentage": 69.37,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "frutas-y-verduras",
+      "titulo": "Aprende las frutas con Enty 🍓 | Manzana, plátano, fresa, sandía y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-21T19:00:00Z",
+      "segundos": 677.4,
+      "youtube": {
+        "vistas": 111,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 90,
+        "estimatedMinutesWatched": 716,
+        "averageViewDuration": 481,
+        "averageViewPercentage": 71,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "grande-y-pequeno",
+      "titulo": "Grande y pequeño con Enty 🐻 | Aprende los opuestos | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-22T19:00:00Z",
+      "segundos": 672.0,
+      "youtube": {
+        "vistas": 123,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 115,
+        "estimatedMinutesWatched": 983,
+        "averageViewDuration": 507,
+        "averageViewPercentage": 75.36,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "contamos-del-10-al-20",
+      "titulo": "Aprende a contar del 10 al 20 con Enty ⭐ | Once, doce, trece y más | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-23T19:00:00Z",
+      "segundos": 666.9,
+      "youtube": {
+        "vistas": 172,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 171,
+        "estimatedMinutesWatched": 571,
+        "averageViewDuration": 198,
+        "averageViewPercentage": 29.799999999999997,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 216,
+        "likes": 1,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      }
+    },
+    {
+      "slug": "el-dia-y-la-noche",
+      "titulo": "El día y la noche con Enty 🌙 | El sol, la luna y las estrellas | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-24T19:00:00Z",
+      "segundos": 600.1,
+      "youtube": {
+        "vistas": 197,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 191,
+        "estimatedMinutesWatched": 309,
+        "averageViewDuration": 94,
+        "averageViewPercentage": 15.71,
+        "subscribersGained": 0
+      },
+      "facebook": {
+        "vistas": 49,
+        "likes": 0,
+        "comentarios": 0,
+        "metricas": {},
+        "error": null
+      }
+    },
+    {
+      "slug": "las-emociones",
+      "titulo": "Aprende las emociones con Enty 💛 | Alegría, tristeza, miedo, enojo y calma | Video para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-25T19:00:00Z",
+      "segundos": 610.9,
+      "youtube": {
+        "vistas": 16,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 6,
+        "estimatedMinutesWatched": 53,
+        "averageViewDuration": 538,
+        "averageViewPercentage": 88.15,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "compilacion-2026-12-25",
+      "titulo": "Cuentos infantiles para dormir 🌙 | 16 cuentos cortos con Enty y sus amigos",
+      "tipo": "largo",
+      "publicar_en": "2026-12-26T00:00:00Z",
+      "segundos": 592.1,
+      "youtube": {
+        "vistas": 6,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null,
+        "views": 3,
+        "estimatedMinutesWatched": 11,
+        "averageViewDuration": 228,
+        "averageViewPercentage": 38.6,
+        "subscribersGained": 0
+      }
+    },
+    {
+      "slug": "arriba-abajo-adentro-afuera",
+      "titulo": "Arriba y abajo, adentro y afuera con Enty 🎈 | Aprende los opuestos | Video educativo para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-26T19:00:00Z",
+      "segundos": 627.8,
+      "youtube": {
+        "vistas": 172,
+        "likes": 1,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "compilacion-2026-12-26",
+      "titulo": "16 cuentos cortos para niños 🌱 | Cuentos infantiles con valores de Enty",
+      "tipo": "largo",
+      "publicar_en": "2026-12-27T00:00:00Z",
+      "segundos": 592.1,
+      "youtube": {
+        "vistas": 1,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "colores-del-arcoiris",
+      "titulo": "Aprende los colores del arcoíris con Enty 🌈 | Rojo, naranja, amarillo y más | Video para niños",
+      "tipo": "largo",
+      "publicar_en": "2026-12-27T19:00:00Z",
+      "segundos": 620.7,
+      "youtube": {
+        "vistas": 2,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    },
+    {
+      "slug": "compilacion-2026-12-27",
+      "titulo": "Cuentos para niños con valores 💛 | 18 historias cortas de Enty, Kiki y Lumi",
+      "tipo": "largo",
+      "publicar_en": "2026-12-28T00:00:00Z",
+      "segundos": 663.5,
+      "youtube": {
+        "vistas": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "estado": "public",
+        "programado": null
+      }
+    }
+  ]
+}
