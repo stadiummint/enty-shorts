@@ -820,5 +820,45 @@
     "segundos": 28.9,
     "miniatura_en": "2026-12-28T02:25:27Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "el-cinturon-del-primer-torneo-de-golf",
+    "title_es": "El premio del torneo de golf más antiguo era… ¡un cinturón! ⛳",
+    "deporte": "golf",
+    "tema": "historia",
+    "youtube_id": "zLGOhmM-pn8",
+    "publicar_en": "2026-12-28T13:00:00Z",
+    "segundos": 26.3
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "para-que-sirve-la-red-del-basquet",
+    "title_es": "¿Para qué sirve la red del básquet? 🏀",
+    "deporte": "basquet",
+    "tema": "orígenes",
+    "youtube_id": "TMFPCGcuQo0",
+    "publicar_en": "2026-12-28T15:00:00Z",
+    "segundos": 27.8
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "el-pitcher-que-lanza-con-los-dos-brazos",
+    "title_es": "La regla que nació por un pitcher de dos brazos ⚾",
+    "deporte": "beisbol",
+    "tema": "reglas",
+    "youtube_id": "5TTiK3sxifw",
+    "publicar_en": "2026-12-28T17:00:00Z",
+    "segundos": 25.8
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "por-que-el-balon-americano-tiene-agujetas",
+    "title_es": "¿Por qué el balón de fútbol americano tiene agujetas? 🏈",
+    "deporte": "americano",
+    "tema": "orígenes",
+    "youtube_id": "gEttcljAPT8",
+    "publicar_en": "2026-12-28T21:00:00Z",
+    "segundos": 26.4
   }
 ]
