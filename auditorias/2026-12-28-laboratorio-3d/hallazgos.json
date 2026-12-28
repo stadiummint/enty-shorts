@@ -1,0 +1,3160 @@
+{
+ "fecha": "2026-12-28",
+ "material": {
+  "hojas": "2026-12-27-antes.jpg y 2026-12-27-despues.jpg (80 cuadros fijos, 233 x 415 px cada uno)",
+  "video": "3d-de-que-estan-hechas-las-canchas-de-roland-garros.mp4 (release pruebas-sports; 1080 x 1920, 30 fps, 912 cuadros)",
+  "no_revisado": [
+   "audio",
+   "Short de futbol en movimiento",
+   "las otras 298 escenas 3D",
+   "codigo"
+  ]
+ },
+ "conteo": {
+  "renglones": 321,
+  "errores_distintos": 280,
+  "nuevos": 26,
+  "auditoria_1": 192,
+  "auditoria_2": 40,
+  "lista_27_dic": 63,
+  "lista_27_dic_repite_auditorias": 41
+ },
+ "nuevos": [
+  {
+   "id": 233,
+   "escena": "T1",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La cinta de la red corta a la jugadora por la cintura",
+   "descripcion": "La banda blanca de la red coincide con el borde inferior de la blusa en los cuatro cuadros, y la franja clara de la tribuna pasa a la altura del codo. Dos líneas horizontales parten la figura justo en sus articulaciones."
+  },
+  {
+   "id": 234,
+   "escena": "T1",
+   "cuadros": "0.0 a 0.5 s (video)",
+   "gravedad": "Baja",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "titulo": "El primer cuadro no tiene pelota ni signo de interrogación",
+   "descripcion": "El Short abre con el pedestal vacío y la jugadora en pose neutra, con la mano en la cintura. La pelota aparece a los 0.2 s y el signo a los 0.3 s, los dos creciendo desde un punto. El cuadro 0 es el que se ve detenido antes de que el video empiece a correr."
+  },
+  {
+   "id": 235,
+   "escena": "T2",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La raqueta no proyecta sombra",
+   "descripcion": "La cabeza de la raqueta queda a unos centímetros de la arcilla y junto a ella el piso está limpio, mientras piernas y cuerpo sí proyectan su sombra hacia la derecha. En el video a 1080 px tampoco aparece (6.7 y 10.0 s, con el contraste forzado)."
+  },
+  {
+   "id": 236,
+   "escena": "T2",
+   "cuadros": "C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La línea blanca nace detrás de la pantorrilla",
+   "descripcion": "Al final del plano la línea perpendicular sale justo de detrás de la pierna derecha y sube hasta el muro. Se lee como una prolongación de la pierna."
+  },
+  {
+   "id": 237,
+   "escena": "T3",
+   "cuadros": "C1 y C3",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "El brazo tapa la cota del pizarrón",
+   "descripcion": "El antebrazo extendido cruza por encima de la flecha de medida dibujada con gis. La única cota del diagrama queda cortada por el brazo."
+  },
+  {
+   "id": 238,
+   "escena": "T3",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "El foco es un disco blanco plano",
+   "descripcion": "Dentro de la pantalla roja el foco se ve como un óvalo blanco quemado: sin volumen, sin halo y sin mancha de luz en la pared que tiene detrás."
+  },
+  {
+   "id": 239,
+   "escena": "T3",
+   "cuadros": "C3 y C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "El frasco azul queda cortado por el borde",
+   "descripcion": "El último frasco de la repisa se sale por el borde derecho durante la segunda mitad del plano. De los cuatro frascos solo se ven tres y medio."
+  },
+  {
+   "id": 240,
+   "escena": "T4",
+   "cuadros": "C1 y C2",
+   "gravedad": "Media",
+   "tipo": "VISIBLE",
+   "titulo": "Las pestañas sobresalen del contorno de la cara",
+   "descripcion": "Vista de espaldas, la pieza negra de pestañas y ceja asoma fuera del perfil de la cara. A este tamaño se lee como un broche o como la pata de unos lentes. Se confirma en el video entre 18.9 y 19.4 s."
+  },
+  {
+   "id": 241,
+   "escena": "T4",
+   "cuadros": "C2",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La mano del rival descansa abierta sobre el abdomen",
+   "descripcion": "Mientras espera la pelota, el rival tiene la mano izquierda abierta sobre el estómago, con los dedos separados, y la raqueta baja a un costado. No es una posición de espera de tenis."
+  },
+  {
+   "id": 242,
+   "escena": "T4",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La cinta de la red tapa la cadera y las manos del rival",
+   "descripcion": "La banda blanca cruza al rival justo por la cadera en los cuatro cuadros. Cuando sostiene la raqueta al frente le oculta las manos y el mango."
+  },
+  {
+   "id": 243,
+   "escena": "T4",
+   "cuadros": "19.2 a 19.6 s y 20.7 a 21.1 s (video)",
+   "gravedad": "Alta",
+   "tipo": "MEDIDO",
+   "titulo": "La raqueta pasa antes de que llegue la pelota",
+   "descripcion": "En los dos golpes de la protagonista la raqueta cruza la zona de golpe unos 8 a 10 cuadros (0.3 s) antes de que llegue la pelota. La pelota cambia de dirección sola, en el aire, a más de 100 px del aro, cuando la raqueta ya va de salida (cuadros 585 a 587 y 634). No hay un solo cuadro con contacto."
+  },
+  {
+   "id": 244,
+   "escena": "T4",
+   "cuadros": "18.9 a 21.3 s (video)",
+   "gravedad": "Media",
+   "tipo": "MEDIDO",
+   "titulo": "La pelota va y viene por la misma curva",
+   "descripcion": "Los tres arcos del peloteo llegan a la misma altura (y ≈ 1005 px de 1920) y la vuelta repite la curva de ida: en los cuadros 579 y 593 la pelota está a la misma altura, con 11 px de diferencia. La trayectoria se lee como un péndulo y no como un intercambio."
+  },
+  {
+   "id": 245,
+   "escena": "T5",
+   "cuadros": "C1 a C4",
+   "gravedad": "Media",
+   "tipo": "SEGÚN EL GUION",
+   "titulo": "La voz habla de regar la cancha y la imagen muestra un festejo",
+   "descripcion": "El guion dice: «Las riegan después de cada partido para que no se vuele. ¿Pasto, dura o ladrillo? Comenta». En los 7.4 s del plano no aparece agua, manguera ni arcilla mojada, y la pregunta de las tres superficies tampoco tiene imagen."
+  },
+  {
+   "id": 246,
+   "escena": "T5",
+   "cuadros": "22.7 a 23.5 s (video)",
+   "gravedad": "Media",
+   "tipo": "VISIBLE EN VIDEO",
+   "titulo": "El cierre vuelve a la pose neutra antes de festejar",
+   "descripcion": "T4 termina con el puño arriba, de frente a la cámara. T5 abre con la mano en la cintura y la raqueta abajo, y en 0.2 s salta al festejo con los dos brazos arriba. El festejo se interrumpe y vuelve a empezar. Es la misma pose neutra con la que abre el Short."
+  },
+  {
+   "id": 247,
+   "escena": "T5",
+   "cuadros": "23.00 a 23.07 s (video)",
+   "gravedad": "Media",
+   "tipo": "VISIBLE EN VIDEO",
+   "titulo": "El desenfoque de movimiento sale como doble imagen",
+   "descripcion": "En el salto del arranque la cara aparece duplicada, con dos pares de ojos (cuadro 690), y el contorno del cuerpo se repite en el 692. El desenfoque no es continuo: se alcanzan a ver las copias."
+  },
+  {
+   "id": 248,
+   "escena": "Tenis, los 5 planos",
+   "cuadros": "8.4 y 10.8 s en T2; 15.2 s en T3 (video)",
+   "gravedad": "Media",
+   "tipo": "VISIBLE EN VIDEO",
+   "titulo": "El gesto de señalar se suelta y se repite igual",
+   "descripcion": "En T2 el brazo baja y vuelve a subir dos veces dentro del mismo plano. En T3 baja hasta quedar en pose A y vuelve a señalar exactamente igual. El gesto se lee como un ciclo que se reinicia, no como una acción."
+  },
+  {
+   "id": 249,
+   "escena": "Tenis, los 5 planos",
+   "cuadros": "final de T1, T2, T3 y T4 (video)",
+   "gravedad": "Baja",
+   "tipo": "MEDIDO",
+   "titulo": "Todo se detiene unos cuadros antes de cada corte",
+   "descripcion": "En los últimos 3 a 8 cuadros de cada plano la diferencia entre un cuadro y el siguiente cae casi a cero (T1: 149 a 154; T2: 355 a 362; T3: 551 a 558; T4: 680 a 682). Cámara y personaje frenan por completo justo antes de la transición."
+  },
+  {
+   "id": 250,
+   "escena": "F1",
+   "cuadros": "F1 C1 a C4, F2 C3 y C4, F3 C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "Los jugadores están parados justo sobre la raya",
+   "descripcion": "En la pregunta, en «1982» y en el marcador, los zapatos caen exactamente encima de la línea blanca. La raya pasa por debajo de las suelas y compite con el poco calzado que se alcanza a ver."
+  },
+  {
+   "id": 251,
+   "escena": "F2",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "titulo": "La sede del plano no es la del partido que nombra la voz",
+   "descripcion": "La voz dice que Argelia terminó un día antes que sus rivales. Ese partido fue Argelia contra Chile, el 24 de junio de 1982 en el Carlos Tartiere de Oviedo. El plano pone a un alemán y a un argelino juntos en El Molinón de Gijón."
+  },
+  {
+   "id": 252,
+   "escena": "F2",
+   "cuadros": "F2, F3 y F4, C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La valla perimetral se ve rosa",
+   "descripcion": "La barrera entre el campo y la tribuna sale rosa pálido en los tres planos de El Molinón. No pertenece a la paleta roja y blanca de la ficha de la sede."
+  },
+  {
+   "id": 253,
+   "escena": "F3",
+   "cuadros": "C1 a C4",
+   "gravedad": "Media",
+   "tipo": "MEDIDO",
+   "titulo": "Los colores de las banderas y del uniforme salen lavados",
+   "descripcion": "En el marcador el rojo alemán mide ≈ #DA6458 y el oro ≈ #D8BD82, con 60 % y 40 % de saturación; el negro sale gris (#4C4742). La camiseta de Austria mide ≈ #D24C3F en la zona iluminada y la ficha del proyecto pide #CF2032: se lee coral, no rojo."
+  },
+  {
+   "id": 254,
+   "escena": "F3",
+   "cuadros": "F2 y F3, C2 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "El techo blanco queda detrás de las caras",
+   "descripcion": "La cubierta y el concreto claros de la tribuna pasan a la altura de la barbilla y los hombros. El alemán, de piel clara y camiseta blanca, pierde contorno contra ese fondo."
+  },
+  {
+   "id": 255,
+   "escena": "F4",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "La portería nunca se ve completa",
+   "descripcion": "El poste izquierdo queda fuera de cuadro en los cuatro cuadros. Del arco solo se ven el travesaño y, a ratos, el poste derecho. El plano que habla del gol no enseña la portería entera."
+  },
+  {
+   "id": 256,
+   "escena": "F4",
+   "cuadros": "C1 a C4",
+   "gravedad": "Baja",
+   "tipo": "SEGÚN EL GUION",
+   "titulo": "«Argelia quedó fuera» no tiene imagen",
+   "descripcion": "El guion dice: «El gol cayó al minuto diez, y Argelia quedó fuera». En el plano solo está el alemán señalando la cifra con el balón bajo el brazo. La consecuencia para Argelia no se ve."
+  },
+  {
+   "id": 257,
+   "escena": "F5",
+   "cuadros": "C1 a C4",
+   "gravedad": "Media",
+   "tipo": "SEGÚN EL GUION",
+   "titulo": "El cambio al Estadio Azteca no se anuncia",
+   "descripcion": "El guion pasa la escena final al Azteca («Desde México ochenta y seis van al mismo tiempo»), pero no hay rótulo, año ni bandera. El espectador solo ve que el estadio cambió, y el jugador sigue con el uniforme de Alemania de 1982. Las revisiones anteriores lo leyeron como un error de continuidad (L1, 152 y 176)."
+  },
+  {
+   "id": 258,
+   "escena": "F4",
+   "cuadros": "F4 C1, T4 C1 a C4, F2 C2 y C3",
+   "gravedad": "Baja",
+   "tipo": "VISIBLE",
+   "titulo": "Los dígitos 3D se enciman",
+   "descripcion": "En «10» el cero tapa el pie del uno; en «40» el brazo del cuatro toca el cero; en «1982» el uno y el nueve se montan. Las cifras pierden el aire entre un dígito y otro."
+  }
+ ],
+ "auditoria_1": [
+  {
+   "id": 1,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Crítico",
+   "texto": "Los pies de la tenista parecen parcialmente enterrados en el suelo en varias escenas.",
+   "fuentes": [],
+   "nota_28_dic": "Video 1080 px: no se confirma en tenis; zapatos completos y apoyados."
+  },
+  {
+   "id": 2,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Crítico",
+   "texto": "Los zapatos de los futbolistas prácticamente desaparecen debajo de las medias.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 3,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Los antebrazos presentan cambios de grosor poco naturales al flexionarse.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 4,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Algunas muñecas forman ángulos excesivamente pronunciados.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 5,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Los codos tienen una deformación angular poco orgánica.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 6,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Los hombros de los futbolistas presentan una forma demasiado redondeada y elevada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 7,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Las manos parecen rígidas incluso cuando sujetan objetos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 8,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Los dedos permanecen demasiado juntos y paralelos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 9,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Los puños cerrados tienen una apariencia de bloque.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 10,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Importante",
+   "texto": "Las pantorrillas de los futbolistas presentan una curvatura excesivamente uniforme.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 11,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Detalle menor",
+   "texto": "Las rodillas carecen de definición anatómica.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 12,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Detalle menor",
+   "texto": "Las transiciones entre cuello y hombros son demasiado suaves.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 13,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Detalle menor",
+   "texto": "Los personajes masculinos comparten prácticamente la misma estructura corporal.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 14,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Detalle menor",
+   "texto": "Existe poca diferenciación facial entre los futbolistas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 15,
+   "escena": "Sistema",
+   "seccion": "Anatomía y modelado de personajes",
+   "gravedad": "Detalle menor",
+   "texto": "El cabello tiene una apariencia de pieza sólida.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 16,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Crítico",
+   "texto": "La postura de los tenistas durante el intercambio carece de una posición atlética convincente.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado en video (20.1 a 20.3 s)."
+  },
+  {
+   "id": 17,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Crítico",
+   "texto": "Los jugadores mantienen las piernas demasiado rectas durante situaciones de juego.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 18,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "La distribución del peso corporal resulta poco evidente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 19,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "La posición de la cadera cambia muy poco respecto a los movimientos de los brazos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 20,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "Los hombros y el torso muestran poca rotación en las poses de golpeo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 21,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "Los dos futbolistas adoptan posturas prácticamente idénticas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 22,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "Las poses de reflexión del tenista y del futbolista siguen el mismo patrón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 23,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "Los personajes mantienen los brazos pegados al cuerpo de manera artificial.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 24,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "La celebración de la tenista transmite poca tensión muscular.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 25,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Importante",
+   "texto": "Los personajes presentan escasa asimetría corporal.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 26,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Detalle menor",
+   "texto": "La separación entre los pies resulta demasiado uniforme entre distintas escenas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 27,
+   "escena": "Sistema",
+   "seccion": "Poses y lenguaje corporal",
+   "gravedad": "Detalle menor",
+   "texto": "Las manos libres permanecen en posiciones poco expresivas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 28,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "La sonrisa permanece presente en situaciones de concentración, incertidumbre y explicación.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 29,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "La expresión de sorpresa y la de celebración son demasiado similares.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 30,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "Las cejas presentan poca variedad expresiva.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 31,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "Los ojos permanecen excesivamente abiertos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 32,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "La dirección de la mirada no siempre coincide con el objeto señalado.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 33,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "En el intercambio de tenis resulta difícil identificar si los jugadores están siguiendo la pelota.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 34,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Importante",
+   "texto": "El futbolista sostiene el balón mientras su mirada parece desconectada de este.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 35,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Detalle menor",
+   "texto": "Las mejillas mantienen prácticamente el mismo volumen en todas las expresiones.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 36,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Detalle menor",
+   "texto": "Las sonrisas presentan una simetría excesiva.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 37,
+   "escena": "Sistema",
+   "seccion": "Expresiones faciales y mirada",
+   "gravedad": "Detalle menor",
+   "texto": "La expresión facial del jugador del fondo resulta difícil de interpretar.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 38,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Crítico",
+   "texto": "El calzado de la protagonista pierde parte de su geometría visible en el suelo.",
+   "fuentes": [],
+   "nota_28_dic": "Video 1080 px: no se confirma; zapato completo y apoyado."
+  },
+  {
+   "id": 39,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Importante",
+   "texto": "La pelota tiene un tamaño exagerado respecto a la cabeza de la protagonista, sin una referencia visual que explique la escala.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 40,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Importante",
+   "texto": "La costura blanca de la pelota apenas se distingue.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 41,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Importante",
+   "texto": "La mano de la pose pensativa parece apoyarse en el cuello en lugar de la barbilla.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 42,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Importante",
+   "texto": "El brazo inferior queda suspendido sin un apoyo corporal convincente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 43,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Importante",
+   "texto": "El signo de interrogación compite visualmente con la protagonista.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 44,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Detalle menor",
+   "texto": "El pedestal presenta una superficie excesivamente uniforme.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 45,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Detalle menor",
+   "texto": "La pelota tiene un acabado similar al plástico.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 46,
+   "escena": "T1",
+   "seccion": "Tenis — Escena de introducción",
+   "gravedad": "Detalle menor",
+   "texto": "La parte superior del encuadre contiene demasiado espacio vacío.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 47,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Crítico",
+   "texto": "En las dos últimas capturas, la raqueta queda prácticamente reducida a una línea roja por su orientación respecto a la cámara.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 48,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Importante",
+   "texto": "La protagonista mantiene una postura excesivamente rígida mientras señala.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 49,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Importante",
+   "texto": "El dedo índice presenta una silueta demasiado delgada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 50,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Importante",
+   "texto": "La mano elevada pierde definición contra el público.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 51,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Importante",
+   "texto": "Los pies quedan cortados por el encuadre en las primeras capturas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 52,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Importante",
+   "texto": "Las líneas de la cancha presentan una intersección en cruz cuya geometría no corresponde claramente al trazado reglamentario de los cuadros de servicio.",
+   "fuentes": [
+    "https://m.itftennis.com/media/7223/2025-rules-of-tennis-spanish.pdf#page=39"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 53,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Importante",
+   "texto": "Aparecen sombras aisladas en el extremo derecho de la cancha cuyo origen no se identifica visualmente.",
+   "fuentes": [],
+   "nota_28_dic": "Sigue en el video (10.0 s)."
+  },
+  {
+   "id": 54,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Detalle menor",
+   "texto": "La raqueta queda demasiado próxima al límite izquierdo del encuadre.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 55,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Detalle menor",
+   "texto": "El número 3 presenta reflejos blancos demasiado intensos en sus bordes.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 56,
+   "escena": "T2",
+   "seccion": "Tenis — Escena de los 3 milímetros",
+   "gravedad": "Detalle menor",
+   "texto": "La cifra ocupa una proporción visual considerablemente mayor que la explicación física del dato.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 57,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Crítico",
+   "texto": "Los zapatos vuelven a presentar una aparente penetración con el suelo de madera.",
+   "fuentes": [],
+   "nota_28_dic": "Video 1080 px: no se confirma; el zapato descansa sobre la duela."
+  },
+  {
+   "id": 58,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "La pelota cambia considerablemente de escala respecto a la escena inicial.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 59,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "La muñeca de la protagonista adquiere una flexión poco natural al señalar.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 60,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "La dirección del dedo resulta imprecisa respecto a la capa de la maqueta que aparentemente explica.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 61,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "La representación de las capas del terreno no conserva sus proporciones físicas. La diferencia real entre la superficie de ladrillo triturado y las capas inferiores es mucho mayor.",
+   "fuentes": [
+    "https://www.rolandgarros.com/en-us/article/roland-garros-2018-diary-day-1"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 62,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "Los distintos materiales de la maqueta presentan poca diferenciación de textura.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 63,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "Las piedras inferiores parecen esferas colocadas en una fila regular.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 64,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "El contenido escrito en el pizarrón resulta ilegible en las capturas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 65,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "El dibujo del pizarrón no comunica claramente la estructura del terreno.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 66,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Importante",
+   "texto": "La iluminación de la lámpara tiene poca influencia perceptible sobre los objetos cercanos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 67,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Detalle menor",
+   "texto": "El tablero de herramientas se superpone visualmente con el marco del pizarrón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 68,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Detalle menor",
+   "texto": "Las herramientas presentan un aspecto demasiado simplificado.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 69,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Detalle menor",
+   "texto": "Las tablas del piso tienen una textura demasiado uniforme.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 70,
+   "escena": "T3",
+   "seccion": "Tenis — Escena del taller",
+   "gravedad": "Detalle menor",
+   "texto": "La maqueta queda parcialmente recortada en algunos encuadres.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado en video (12.3 a 13.5 s)."
+  },
+  {
+   "id": 71,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "La pelota pierde considerablemente su visibilidad respecto a la versión anterior.",
+   "fuentes": [],
+   "nota_28_dic": "Video: la pelota mide ≈ 28 px de 1080 (2.6 % del ancho)."
+  },
+  {
+   "id": 72,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "En la tercera captura resulta prácticamente imposible localizar la pelota.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 73,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "En la segunda captura la pelota se confunde con los colores del público y el hombro del rival.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 74,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "Ninguna de las cuatro capturas permite identificar claramente el contacto entre pelota y raqueta.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado en video: no hay contacto; ver 243."
+  },
+  {
+   "id": 75,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "En la segunda captura, la raqueta de la protagonista queda completamente oculta.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 76,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "Las posiciones corporales no permiten identificar con claridad el tipo de golpe ejecutado.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 77,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Crítico",
+   "texto": "No se distingue una transferencia convincente del peso hacia las piernas de apoyo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 78,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "El rival mantiene una posición excesivamente vertical y frontal.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 79,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La posición del rival varía muy poco durante el intercambio.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado en video: inmóvil 1.5 s (21.2 a 22.7 s)."
+  },
+  {
+   "id": 80,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "Las raquetas del jugador del fondo se confunden con su camiseta y sus brazos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 81,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La protagonista termina mirando hacia la cámara mientras la pelota sigue siendo visible dentro del encuadre.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado en video (21.7 a 22.2 s)."
+  },
+  {
+   "id": 82,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La última posición de la raqueta presenta una aparente superposición con el pantalón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 83,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La separación visual entre la mano, la empuñadura y el marco de la raqueta es insuficiente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 84,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La red presenta una tensión excesivamente uniforme, sin una caída central claramente perceptible.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 85,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La sombra de la red apenas se distingue sobre la cancha.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 86,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La superficie no presenta huellas, desplazamientos de tierra ni marcas de juego.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 87,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Importante",
+   "texto": "La composición da más protagonismo al número 40 que al intercambio deportivo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 88,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Detalle menor",
+   "texto": "La pelota de la última captura queda demasiado cerca del borde izquierdo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 89,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Detalle menor",
+   "texto": "La malla de la red pierde contraste contra el muro verde.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 90,
+   "escena": "T4",
+   "seccion": "Tenis — Intercambio de pelota y 40 toneladas",
+   "gravedad": "Detalle menor",
+   "texto": "El color de la camiseta del rival se mezcla parcialmente con el entorno.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 91,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Crítico",
+   "texto": "El encordado de la raqueta pierde casi toda su visibilidad con la nueva iluminación diurna.",
+   "fuentes": [],
+   "nota_28_dic": "A 1080 px el encordado sí muestra malla."
+  },
+  {
+   "id": 92,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "La raqueta parece tener el interior vacío en varias capturas.",
+   "fuentes": [],
+   "nota_28_dic": "A 1080 px el encordado sí muestra malla."
+  },
+  {
+   "id": 93,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "La muñeca que sostiene la raqueta presenta una desviación pronunciada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 94,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "La mano libre se confunde con el público.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 95,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "La celebración presenta poca participación del torso y la cadera.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 96,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "Los pies quedan parcialmente recortados durante las primeras posiciones.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 97,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "El borde inferior del pantalón presenta pequeños huecos negros junto a los muslos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 98,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Importante",
+   "texto": "La red y la línea blanca central generan una superposición visual entre las piernas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 99,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Detalle menor",
+   "texto": "La expresión facial de celebración transmite poca intensidad.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 100,
+   "escena": "T5",
+   "seccion": "Tenis — Celebración",
+   "gravedad": "Detalle menor",
+   "texto": "La posición del público resulta demasiado homogénea para una celebración deportiva.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 101,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Crítico",
+   "texto": "Las dos manecillas del reloj están separadas y no comparten un eje central.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado con ampliación: ≈ 12 px de separación del centro."
+  },
+  {
+   "id": 102,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Crítico",
+   "texto": "Una de las manecillas aparece desplazada hacia la parte superior derecha de la esfera.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado con ampliación."
+  },
+  {
+   "id": 103,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Importante",
+   "texto": "El reloj carece de un mecanismo central visible.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 104,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Importante",
+   "texto": "El reloj presenta un apoyo sobre el pedestal poco convincente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 105,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Importante",
+   "texto": "Los zapatos del futbolista parecen penetrar el terreno.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 106,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Importante",
+   "texto": "La mano inferior del personaje sobresale lateralmente sin sostener el codo contrario.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 107,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Importante",
+   "texto": "La expresión facial no transmite suficiente incertidumbre.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 108,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Importante",
+   "texto": "El estadio de esta escena tiene una arquitectura considerablemente diferente a la de las siguientes.",
+   "fuentes": [],
+   "nota_28_dic": "La escena 0 del guion no trae sede."
+  },
+  {
+   "id": 109,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Detalle menor",
+   "texto": "El reflejo del reloj presenta una tonalidad verdosa excesiva.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 110,
+   "escena": "F1",
+   "seccion": "Fútbol — Escena del reloj",
+   "gravedad": "Detalle menor",
+   "texto": "La esfera blanca tiene poco contraste con sus indicadores.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 111,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Crítico",
+   "texto": "El balón presenta un diseño gráfico diferente al Tango España utilizado en el Mundial de 1982.",
+   "fuentes": [
+    "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/ball-balls-history\\"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 112,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "Los uniformes carecen de elementos históricos que permitan reconocerlos con precisión.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 113,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "Los dos futbolistas presentan una postura corporal prácticamente duplicada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 114,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "Las manos parecen incrustarse parcialmente en la zona superior del pantalón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 115,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "El balón se superpone visualmente con el pie del jugador alemán.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 116,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "Los jugadores parecen posar para una fotografía durante toda la secuencia mostrada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 117,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "La camiseta y el pantalón verde se fusionan visualmente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 118,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Importante",
+   "texto": "El estadio carece de suficientes elementos arquitectónicos identificables del Mundial de España.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 119,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Detalle menor",
+   "texto": "La cifra 1982 presenta una profundidad excesiva respecto a los demás elementos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 120,
+   "escena": "F2",
+   "seccion": "Fútbol — Mundial de 1982",
+   "gravedad": "Detalle menor",
+   "texto": "La parte inferior del número queda demasiado próxima a la palabra «MUNDIAL».",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 121,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Crítico",
+   "texto": "Las posiciones de ambos personajes repiten prácticamente la escena anterior pese al cambio de rival.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 122,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "La camiseta austriaca carece de los detalles blancos característicos de los hombros de aquella equipación.",
+   "fuentes": [
+    "https://www.picture-alliance.com/en/webseries/non-aggression-pact-of-gijn-w307907"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 123,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "El uniforme alemán carece de las franjas y elementos identificativos visibles en el partido histórico.",
+   "fuentes": [
+    "https://www.picture-alliance.com/en/webseries/non-aggression-pact-of-gijn-w307907"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 124,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "La bandera alemana pierde parte de su franja negra contra el fondo oscuro del marcador.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 125,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "El marcador aparece suspendido sin una integración física clara con el estadio.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 126,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "El marcador queda demasiado próximo a las cabezas de los jugadores.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 127,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "La representación del partido carece de otros futbolistas visibles.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 128,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Importante",
+   "texto": "La dirección de las miradas no siempre establece una interacción convincente entre los rivales.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 129,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Detalle menor",
+   "texto": "El espacio entre los números del resultado y las banderas es irregular.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 130,
+   "escena": "F3",
+   "seccion": "Fútbol — Alemania contra Austria",
+   "gravedad": "Detalle menor",
+   "texto": "Las arrugas inferiores de las camisetas presentan un patrón prácticamente idéntico.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 131,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Crítico",
+   "texto": "Existe una línea curva inmediatamente delante de la portería que no corresponde a la geometría reglamentaria de un campo de fútbol.",
+   "fuentes": [
+    "https://www.theifab.com/es/laws/latest/the-field-of-play/"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 132,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Crítico",
+   "texto": "El balón parece quedar suspendido lateralmente junto a la cadera del futbolista en algunas posiciones.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 133,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "La mano que sostiene el balón presenta poco envolvimiento y presión aparente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 134,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "La red de la portería desaparece parcialmente contra el cielo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 135,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "La estructura de la portería presenta poca sombra de contacto con el terreno.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 136,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "El brazo elevado forma un ángulo demasiado rígido.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 137,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "El dedo índice se superpone visualmente con el texto.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 138,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "El travesaño coincide con la cabeza y la mano del personaje en varios encuadres.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 139,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "La composición «10 MINUTO» presenta una lectura poco natural en español.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 140,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Importante",
+   "texto": "El personaje queda recortado a la altura de las pantorrillas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 141,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Detalle menor",
+   "texto": "Las mallas de la portería presentan un patrón excesivamente regular.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 142,
+   "escena": "F4",
+   "seccion": "Fútbol — Minuto 10 y portería",
+   "gravedad": "Detalle menor",
+   "texto": "El número 10 domina visualmente la escena.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 143,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Crítico",
+   "texto": "Las manos presentan una adaptación insuficiente a la superficie esférica del balón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 144,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "Algunos dedos parecen penetrar parcialmente la superficie, aunque la resolución impide confirmarlo geométricamente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 145,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "Los pulgares no muestran una oposición claramente definida.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 146,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "La separación entre los dedos permanece demasiado uniforme.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 147,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "Las muñecas presentan cambios angulares poco naturales entre las posiciones.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 148,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "El balón parece apoyarse contra el abdomen sin una deformación perceptible de la camiseta.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 149,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "Falta profundidad en las sombras de contacto entre los dedos y el balón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 150,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "La mirada del personaje se aleja del objeto que está manipulando.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 151,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "El grafismo del balón tiene una apariencia excesivamente geométrica y repetitiva.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 152,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Importante",
+   "texto": "El estadio vuelve a cambiar considerablemente de arquitectura.",
+   "fuentes": [],
+   "nota_28_dic": "Viene del guion (sede: azteca); ver 257."
+  },
+  {
+   "id": 153,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Detalle menor",
+   "texto": "Los codos presentan una forma demasiado redondeada al flexionarse.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 154,
+   "escena": "F5",
+   "seccion": "Fútbol — Balón sostenido con ambas manos",
+   "gravedad": "Detalle menor",
+   "texto": "La expresión facial permanece prácticamente idéntica en las cuatro capturas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 155,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "La iluminación diurna reduce el contraste de los elementos blancos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 156,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "Los personajes presentan una iluminación facial demasiado uniforme respecto a las sombras proyectadas en el suelo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 157,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "Las sombras de contacto de los zapatos son insuficientes.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 158,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "Las sombras de contacto de los objetos pequeños pierden definición.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 159,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "La piel presenta un acabado plástico.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 160,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "La ropa tiene una apariencia excesivamente rígida.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 161,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "Los pantalones carecen de pliegues asociados a la flexión de las piernas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 162,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "La tierra batida parece una superficie lisa pintada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 163,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "El césped posee poca textura y variación cromática.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 164,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Importante",
+   "texto": "Las líneas deportivas tienen una limpieza y uniformidad excesivas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 165,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Detalle menor",
+   "texto": "Los números dorados presentan reflejos similares independientemente del entorno.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 166,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Detalle menor",
+   "texto": "Las nubes tienen formas demasiado difusas y repetitivas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 167,
+   "escena": "Sistema",
+   "seccion": "Iluminación, sombras y materiales",
+   "gravedad": "Detalle menor",
+   "texto": "El cielo presenta poca profundidad atmosférica.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 168,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "El público presenta una apariencia de textura plana.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 169,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "Los espectadores tienen poca diferenciación individual.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 170,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "Se perciben patrones repetitivos de colores en las gradas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 171,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "La distribución de los espectadores es excesivamente regular.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 172,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "El público mantiene un nivel de detalle demasiado homogéneo entre distintas distancias.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 173,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "Las gradas presentan escasa profundidad entre filas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 174,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "La arquitectura de los estadios resulta demasiado limpia y simplificada.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 175,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "Los estadios carecen de suficientes elementos distintivos para reconocer inmediatamente sus ubicaciones reales.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 176,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Importante",
+   "texto": "La continuidad arquitectónica del estadio de fútbol cambia durante la misma historia.",
+   "fuentes": [],
+   "nota_28_dic": "Dos causas en el guion: escena 0 sin sede y escena 4 en el Azteca; ver 257."
+  },
+  {
+   "id": 177,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Detalle menor",
+   "texto": "Los muros perimetrales carecen de variaciones superficiales.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 178,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Detalle menor",
+   "texto": "Las estructuras superiores presentan bordes excesivamente uniformes.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 179,
+   "escena": "Sistema",
+   "seccion": "Estadios y público",
+   "gravedad": "Detalle menor",
+   "texto": "La intensidad cromática del público compite con la acción principal.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 180,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "Existe una dependencia excesiva de los planos frontales.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 181,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "La altura de cámara resulta muy similar entre escenas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 182,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "Los personajes permanecen frecuentemente centrados y en posiciones simétricas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 183,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "La composición de las escenas sigue una plantilla demasiado repetitiva.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 184,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "Los elementos informativos tridimensionales ocupan demasiado espacio durante las acciones deportivas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 185,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "La pelota de tenis tiene una escala visual insuficiente para su seguimiento en pantalla vertical.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 186,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "Los personajes pierden parte de las extremidades inferiores en varios encuadres.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 187,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "Los elementos situados cerca del borde derecho presentan riesgo de quedar cubiertos por la interfaz de Shorts.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 188,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Importante",
+   "texto": "Los objetos cercanos al borde inferior presentan riesgo de superposición con subtítulos y descripción.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 189,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Detalle menor",
+   "texto": "La separación visual entre personajes y público resulta insuficiente en las escenas diurnas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 190,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Detalle menor",
+   "texto": "La cantidad de espacio negativo superior varía considerablemente entre escenas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 191,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Detalle menor",
+   "texto": "El lenguaje visual del tenis y del fútbol resulta demasiado parecido.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 192,
+   "escena": "Sistema",
+   "seccion": "Cámara, composición y formato Shorts",
+   "gravedad": "Detalle menor",
+   "texto": "Los cambios de perspectiva de los números tridimensionales generan diferencias de alineación con los textos inferiores.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  }
+ ],
+ "auditoria_2": [
+  {
+   "id": 193,
+   "escena": "T1",
+   "tipo": "VISIBLE",
+   "texto": "La pelota parece colgar de la cinta superior de la red por la coincidencia de sus contornos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 194,
+   "escena": "T1",
+   "tipo": "VISIBLE",
+   "texto": "Un elemento negro de la tribuna genera visualmente un segundo punto debajo del signo de interrogación.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 195,
+   "escena": "T1",
+   "tipo": "INDICIO DE ESCALA",
+   "texto": "La línea central parece excesivamente ancha respecto a la altura de la red.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 196,
+   "escena": "T1",
+   "tipo": "INDICIO",
+   "texto": "No se distingue la terminación en T de la línea de servicio del campo contrario.",
+   "fuentes": [
+    "https://m.itftennis.com/media/7221/2025-rules-of-tennis-english.pdf#page=5"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 197,
+   "escena": "T2",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "Existe una discrepancia documental en el espesor anunciado. Roland-Garros indica 2 mm y otras publicaciones mencionan 3 mm.",
+   "fuentes": [
+    "https://www.rolandgarros.com/en-us/article/behold-the-clay-canvas-at-roland-garros-rg2022"
+   ],
+   "nota_28_dic": "Oficial y ceramics.org: 1 a 2 mm; Fox Sports: 3 a 5 mm."
+  },
+  {
+   "id": 198,
+   "escena": "T2",
+   "tipo": "VISIBLE",
+   "texto": "El extremo inferior de la raqueta parece descansar sobre la línea blanca de la cancha.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 199,
+   "escena": "T2",
+   "tipo": "VISIBLE",
+   "texto": "La medida anunciada carece de una referencia física visible que permita identificar qué se está midiendo.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 200,
+   "escena": "T3",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "Posible inversión del orden de las capas de grava y residuos de carbón en la maqueta.",
+   "fuentes": [
+    "https://www.rolandgarros.com/en-us/article/roland-garros-2018-diary-day-1"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 201,
+   "escena": "T3",
+   "tipo": "VISIBLE",
+   "texto": "La línea de medición del pizarrón parece indicar el diámetro de una pelota.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 202,
+   "escena": "T3",
+   "tipo": "VISIBLE",
+   "texto": "El dedo índice se fusiona visualmente con el marco inferior del pizarrón.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 203,
+   "escena": "T3",
+   "tipo": "VISIBLE",
+   "texto": "El tablero de herramientas parece descansar sobre la cabeza de la protagonista.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 204,
+   "escena": "T3",
+   "tipo": "VISIBLE",
+   "texto": "Las herramientas parecen adheridas directamente a la madera, sin mecanismos de sujeción visibles.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 205,
+   "escena": "T4",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "El rótulo de 40 toneladas resulta ambiguo respecto al material y número de canchas. Roland-Garros indica 1.1 toneladas de arcilla roja por cancha y 1.5 en la central.",
+   "fuentes": [
+    "https://www.rolandgarros.com/en-us/article/roland-garros-2018-diary-day-1"
+   ],
+   "nota_28_dic": "El guion verificó 40 t para 20 canchas (Sports Illustrated y We Are Tennis)."
+  },
+  {
+   "id": 206,
+   "escena": "T4",
+   "tipo": "VISIBLE",
+   "texto": "La pelota coincide exactamente con la cornisa superior del estadio en la primera captura.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 207,
+   "escena": "T4",
+   "tipo": "VISIBLE",
+   "texto": "La cinta superior de la red oculta parcialmente el aro de la raqueta del rival.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 208,
+   "escena": "T4",
+   "tipo": "VISIBLE",
+   "texto": "El aro de la raqueta de la protagonista parece desprendido del mango en la tercera captura.",
+   "fuentes": [],
+   "nota_28_dic": "Video: la raqueta es sólida; la mano queda tapada por el hombro."
+  },
+  {
+   "id": 209,
+   "escena": "T4",
+   "tipo": "INDICIO DE ESCALA",
+   "texto": "La banda superior de la red ocupa aproximadamente entre el 9 y el 11 % de su altura visible, frente a una proporción reglamentaria máxima cercana al 7 %. Es una estimación sobre la imagen.",
+   "fuentes": [
+    "https://m.itftennis.com/media/7221/2025-rules-of-tennis-english.pdf#page=5"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 210,
+   "escena": "T5",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "El rival deja de aparecer al comenzar la celebración, generando una posible discontinuidad espacial.",
+   "fuentes": [],
+   "nota_28_dic": "Confirmado en video: el rival no aparece en T5."
+  },
+  {
+   "id": 211,
+   "escena": "T5",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "Los pies cambian de posición respecto a la línea central entre el intercambio y la celebración, sin que las capturas permitan identificar la transición.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 212,
+   "escena": "T5",
+   "tipo": "VISIBLE",
+   "texto": "Ambas rodillas se desplazan visualmente hacia el mismo lado respecto a los tobillos.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 213,
+   "escena": "T5",
+   "tipo": "VISIBLE",
+   "texto": "El borde superior de la tribuna atraviesa visualmente el punto de agarre de la raqueta.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 214,
+   "escena": "F1",
+   "tipo": "VISIBLE",
+   "texto": "Los nudillos del futbolista se fusionan visualmente con la mandíbula y el cuello.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 215,
+   "escena": "F1",
+   "tipo": "VISIBLE",
+   "texto": "La línea curva del césped genera un segundo apoyo aparente debajo del reloj.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 216,
+   "escena": "F1",
+   "tipo": "VISIBLE",
+   "texto": "El aro metálico superior del reloj pierde parte de su contorno contra los espectadores.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 217,
+   "escena": "F2",
+   "tipo": "VISIBLE",
+   "texto": "El equipo de uniforme verde queda sin identificación visual explícita.",
+   "fuentes": [],
+   "nota_28_dic": "Ficha ALG-1982 del proyecto: verde, cuello y mangas blancos, pantalón verde, calceta roja."
+  },
+  {
+   "id": 218,
+   "escena": "F2",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "Si representa a Argelia, faltan los paneles blancos laterales presentes en las fotografías del partido.",
+   "fuentes": [
+    "https://www.independent.co.uk/sport/football/international/on-this-day-in-world-cup-history-algeria-shock-the-world-16-june-1982-2001385.html"
+   ],
+   "nota_28_dic": "No comparé con fotos del partido."
+  },
+  {
+   "id": 219,
+   "escena": "F2",
+   "tipo": "VISIBLE",
+   "texto": "Aparece una pequeña muesca clara en el cabello del jugador de verde en la segunda captura.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 220,
+   "escena": "F2",
+   "tipo": "VISIBLE",
+   "texto": "Las mangas blancas se fusionan con la cubierta del estadio, perdiendo parte de la silueta de los hombros.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 221,
+   "escena": "F3",
+   "tipo": "VISIBLE",
+   "texto": "El espacio interior del cero del marcador se reduce aproximadamente a un píxel, haciendo que parezca una pieza maciza.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 222,
+   "escena": "F3",
+   "tipo": "VISIBLE",
+   "texto": "Aparece una sombra rectangular sobre el césped detrás del jugador austriaco, aparentemente procedente del marcador flotante.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 223,
+   "escena": "F3",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "Si se representa un saque de centro, ambos rivales están demasiado cerca del balón para una reanudación reglamentaria.",
+   "fuentes": [
+    "https://downloads.theifab.com/downloads/reglas-de-juego-202627-paginas-individuales?l=de\\#page=106"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 224,
+   "escena": "F3",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "La inclinación de la línea del campo se invierte entre las primeras capturas de las dos escenas consecutivas, generando una posible discontinuidad de cámara.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 225,
+   "escena": "F4",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "Si se pretende recrear el gol histórico, ninguna captura representa el centro ni el remate de Hrubesch.",
+   "fuentes": [
+    "https://www.dfb.de/news/detail/sieg-gegen-oesterreich-kein-grund-zur-freude-185426/"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 226,
+   "escena": "F4",
+   "tipo": "SEGÚN EL CONTEXTO",
+   "texto": "La geometría rectangular de la red y sus soportes difiere de la portería documentada en las fotografías del encuentro.",
+   "fuentes": [
+    "https://www.sport1.de/news/fussball/wm/2025/06/die-schande-von-gijon-dieser-skandal-verfolgt-deutschland"
+   ],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 227,
+   "escena": "F4",
+   "tipo": "VISIBLE",
+   "texto": "La mano libre pierde su silueta al coincidir con la cuadrícula de la portería en la tercera captura.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 228,
+   "escena": "F4",
+   "tipo": "VISIBLE",
+   "texto": "El extremo inferior de la red se fusiona visualmente con la valla perimetral del estadio.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 229,
+   "escena": "F5",
+   "tipo": "VISIBLE",
+   "texto": "Una de las palmas queda completamente oculta detrás del balón, provocando una apariencia de sujeción unilateral.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 230,
+   "escena": "F5",
+   "tipo": "VISIBLE",
+   "texto": "El contorno superior del balón desaparece parcialmente contra la camiseta blanca.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 231,
+   "escena": "F5",
+   "tipo": "VISIBLE",
+   "texto": "El escorzo del brazo en la segunda captura produce un acortamiento anatómico aparente.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  },
+  {
+   "id": 232,
+   "escena": "F5",
+   "tipo": "VISIBLE",
+   "texto": "Las divisiones de la cubierta del estadio parecen salir lateralmente de la cabeza del futbolista a la altura de las orejas.",
+   "fuentes": [],
+   "nota_28_dic": ""
+  }
+ ],
+ "lista_27_dic": [
+  {
+   "id": "L1",
+   "escena": "Sistema",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": true,
+   "texto": "El estadio cambia dentro del mismo Short de futbol. La #0 sigue en el estadio anterior (muro azul, público oscuro), las #1 a #3 usan el de gradas rojiblancas y la #4 parece otro (techo gris a rayas, gradas naranjas de tres niveles).",
+   "equivale_a": "= 108, 152, 176",
+   "nota_28_dic": "Dos causas en el guion: escena 0 sin sede y escena 4 en el Azteca; ver 257."
+  },
+  {
+   "id": "L2",
+   "escena": "Sistema",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Las 10 escenas usan el mismo movimiento de cámara, una órbita lenta con ligero alejamiento.",
+   "equivale_a": "~ 180, 181, 183",
+   "nota_28_dic": "Confirmado en video en los 5 planos de tenis."
+  },
+  {
+   "id": "L3",
+   "escena": "Sistema",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "El cuerpo no cambia de pose en los 4 cuadros (4 a 5 s) en tenis #0 y #1 y en futbol #0, #1 y #2. En tenis #4 y futbol #4 queda fijo desde el segundo cuadro.",
+   "equivale_a": "~ 79, 116, 154",
+   "nota_28_dic": "Confirmado en video: T1 fija 4.2 s; T5 sostiene el festejo 6.7 s."
+  },
+  {
+   "id": "L4",
+   "escena": "Sistema",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Hay objetos clave bajo la interfaz de Shorts o pegados al borde. El pedestal con pelota llega al 92 % del ancho (tenis #0), el cronómetro al 98 % (futbol #0), y balón y pies caen entre 87 % y 97 % del alto (futbol #1 y #2).",
+   "equivale_a": "= 187, 188",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L5",
+   "escena": "Sistema",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "Los rótulos 3D flotantes parecen proyectar sombra en el piso. Hay una mancha ovalada suelta junto al muro en tenis #1 a 3.5 y 4.8 s, y posiblemente otra al fondo en futbol #1.",
+   "equivale_a": "= 53; ~ 222",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L6",
+   "escena": "Sistema",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Posturas simétricas y rígidas, con piernas abiertas iguales, rodillas bloqueadas y brazo totalmente recto al señalar (tenis #1 y #2, futbol #3).",
+   "equivale_a": "= 17, 25, 48",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L7",
+   "escena": "Sistema",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Pies y calzado muy pequeños respecto a la pierna en todos los personajes.",
+   "equivale_a": "~ 2",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L8",
+   "escena": "Sistema",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Tercio superior vacío en tenis #0 y #4; en la #4 antes lo ocupaba la torre de luces.",
+   "equivale_a": "= 46; ~ 190",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L9",
+   "escena": "T1",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "El \"?\" naranja pierde contraste porque su mitad inferior cae sobre público naranja.",
+   "equivale_a": "~ 43",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L10",
+   "escena": "T1",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "En la pose de pensar la mano no llega a la barbilla, queda en clavícula y pecho. Al futbolista sí le llega.",
+   "equivale_a": "= 41",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L11",
+   "escena": "T1",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La mano izquierda no sostiene el codo, queda extendida al costado.",
+   "equivale_a": "= 42",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L12",
+   "escena": "T1",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La pelota del pedestal es del tamaño de la cabeza y la pelota en juego de la #3 es diminuta.",
+   "equivale_a": "= 39, 58, 185",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L13",
+   "escena": "T1",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La red lleva banda blanca también abajo y la correa central se ve tan gruesa como un poste.",
+   "equivale_a": "~ 209",
+   "nota_28_dic": "Confirmado a 1080 px."
+  },
+  {
+   "id": "L14",
+   "escena": "T1",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "No se ven postes de red, silla de juez ni pasillos de dobles. El lugar se reconoce solo por la arcilla y el muro verde.",
+   "equivale_a": "~ 175",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L15",
+   "escena": "T2",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": false,
+   "texto": "Las líneas forman una cruz completa y una llega hasta el muro. En una cancha de tenis las líneas solo se unen en T o en esquina.",
+   "equivale_a": "= 52",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L16",
+   "escena": "T2",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Pies cortados por el borde inferior a 0.7 y 2.1 s.",
+   "equivale_a": "= 51",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L17",
+   "escena": "T2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Raqueta cortada por el borde izquierdo a 0.7 s.",
+   "equivale_a": "= 54",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L18",
+   "escena": "T2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Vista de canto, el encordado se lee como placa blanca opaca (0.7 y 2.1 s).",
+   "equivale_a": "~ 47, 92",
+   "nota_28_dic": "A 1080 px el encordado sí muestra malla."
+  },
+  {
+   "id": "L19",
+   "escena": "T2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": true,
+   "texto": "La línea del techo de la tribuna pasa justo detrás de la cabeza.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L20",
+   "escena": "T3",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": false,
+   "texto": "Lleva mallas grises largas; en las otras cuatro escenas trae short.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L21",
+   "escena": "T3",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": false,
+   "texto": "A 5.9 s queda en pose A, con los brazos separados del cuerpo y las muñecas colgando.",
+   "equivale_a": "",
+   "nota_28_dic": "Video: aparece a los 15.2 s, entre dos ciclos de señalar; ver 248."
+  },
+  {
+   "id": "L22",
+   "escena": "T3",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": true,
+   "texto": "El bloque de capas, que es el objeto del plano, sale cortado por el borde derecho hasta 4.2 s y arrinconado abajo a la derecha.",
+   "equivale_a": "= 70",
+   "nota_28_dic": "Confirmado en video (12.3 a 13.5 s)."
+  },
+  {
+   "id": "L23",
+   "escena": "T3",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "El pizarrón conserva el diagrama de la pelota (círculo con flecha de diámetro) y ya no corresponde al bloque.",
+   "equivale_a": "= 65, 201",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L24",
+   "escena": "T3",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Señala hacia el bloque pero la mano queda sobre el marco del pizarrón; no se sabe a qué apunta (0.8 y 4.2 s).",
+   "equivale_a": "= 60, 202",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L25",
+   "escena": "T3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": true,
+   "texto": "Vista desde arriba, la tapa roja se lee casi tan gruesa como la caliza blanca; el bloque no comunica que la capa mida milímetros.",
+   "equivale_a": "= 61",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L26",
+   "escena": "T3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "El tablero de herramientas se encima sobre la esquina del pizarrón.",
+   "equivale_a": "= 67",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L27",
+   "escena": "T3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La jugadora casi no proyecta sombra en el piso y el banco sí. La lámpara encendida no ilumina ni genera sombras.",
+   "equivale_a": "= 66; ~ 157",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L28",
+   "escena": "T3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Mano derecha con la palma al frente y los dedos abiertos, sin posar (0.8 y 2.5 s).",
+   "equivale_a": "~ 27",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L29",
+   "escena": "T3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "El borde del pizarrón queda tangente a la cabeza a 2.5 s.",
+   "equivale_a": "= 203",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L30",
+   "escena": "T3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Pelota, bloque y herramientas sin sombra de contacto.",
+   "equivale_a": "= 158",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L31",
+   "escena": "T4",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": true,
+   "texto": "La pelota en juego ocupa cerca del 2 % del ancho y se pierde contra el público; antes ocupaba el 3 %. A 2.8 s no aparece en cuadro.",
+   "equivale_a": "= 71, 72, 185",
+   "nota_28_dic": "Video: ≈ 28 px de 1080 (2.6 % del ancho)."
+  },
+  {
+   "id": "L32",
+   "escena": "T4",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "Al rival no se le ve sombra y sus pies van en punta; se lee flotando.",
+   "equivale_a": "",
+   "nota_28_dic": "Confirmado a 1080 px (20.0 s)."
+  },
+  {
+   "id": "L33",
+   "escena": "T4",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "El rival repite la misma pose a 2.8 y 3.9 s y no reacciona al punto.",
+   "equivale_a": "= 79",
+   "nota_28_dic": "Confirmado en video: 1.5 s inmóvil."
+  },
+  {
+   "id": "L34",
+   "escena": "T4",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "A 3.9 s ella festeja con el puño y la cara queda neutra.",
+   "equivale_a": "~ 99",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L35",
+   "escena": "T4",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": true,
+   "texto": "A 0.6 s la raqueta del rival queda cortada por el borde derecho.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L36",
+   "escena": "T4",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Los dos están a pocos metros, pegados a la red, haciendo golpes completos de fondo.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L37",
+   "escena": "T4",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": true,
+   "texto": "De espaldas, los tenis rojos se ven como bloques sin suela ni detalle.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L38",
+   "escena": "T5",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Pies cortados por el borde inferior a 0.8 y 2.5 s.",
+   "equivale_a": "= 96",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L39",
+   "escena": "T5",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "A 4.2 s la correa de la red y la línea central coinciden con el eje del cuerpo; una raya blanca le pasa entre las piernas.",
+   "equivale_a": "= 98",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L40",
+   "escena": "T5",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": true,
+   "texto": "El encordado blanco sobre cielo claro se lee como placa; con fondo oscuro se veía la malla.",
+   "equivale_a": "= 91, 92",
+   "nota_28_dic": "A 1080 px el encordado sí muestra malla."
+  },
+  {
+   "id": "L41",
+   "escena": "F1",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "Hay una viga gris flotando en el cielo sobre la tribuna, sin techo ni soportes. De noche no se veía.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L42",
+   "escena": "F1",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "La tribuna conserva la paleta nocturna (fondo azul marino) bajo cielo de día.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L43",
+   "escena": "F1",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La mano izquierda queda extendida en el aire en vez de sostener el codo.",
+   "equivale_a": "= 106",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L44",
+   "escena": "F2",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Los dos jugadores comparten exactamente la misma pose (manos a la cadera). A 0.7 s giran solo la cabeza, con el cuerpo de frente.",
+   "equivale_a": "= 21, 113",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L45",
+   "escena": "F2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "\"MUNDIAL\" queda a unos 11 px (3 % del alto) de las cabezas a 0.7 s.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L46",
+   "escena": "F2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "El rótulo se lee \"1982 Mundial\", al revés del orden natural.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L47",
+   "escena": "F2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Sin bandera ni rótulo, el jugador de verde con medias rojas puede leerse como México, aunque el cuerpo verde con mangas claras sí corresponde a un uniforme de Argelia de 1982.",
+   "equivale_a": "= 217; ~ 218",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L48",
+   "escena": "F2",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Shorts a la rodilla en todos los futbolistas; los de 1982 eran cortos.",
+   "equivale_a": "",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L49",
+   "escena": "F3",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "Es un plano clonado de la #1, con la misma posición, poses, cámara y balón. Solo cambian el uniforme y el rótulo.",
+   "equivale_a": "= 121",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L50",
+   "escena": "F3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La franja negra de la bandera alemana se pierde contra el tablero oscuro.",
+   "equivale_a": "= 124",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L51",
+   "escena": "F3",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "El marcador queda muy cerca de la cabeza del alemán a 0.7 s.",
+   "equivale_a": "= 126",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L52",
+   "escena": "F4",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": false,
+   "texto": "El rótulo se lee \"10 minuto\".",
+   "equivale_a": "= 139",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L53",
+   "escena": "F4",
+   "gravedad": "Alta",
+   "nuevo_el_27_dic": false,
+   "texto": "La portería está parada sobre una raya recta con un arco grande justo delante. No hay área chica, área grande ni punto penal.",
+   "equivale_a": "= 131",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L54",
+   "escena": "F4",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "El encuadre corta las piernas a media espinilla todo el plano; nunca se ven los pies.",
+   "equivale_a": "= 140",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L55",
+   "escena": "F4",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "El travesaño cruza por detrás de la cabeza en los 4 cuadros.",
+   "equivale_a": "= 138",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L56",
+   "escena": "F4",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "La yema del dedo toca el borde inferior de \"MINUTO\".",
+   "equivale_a": "= 137",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L57",
+   "escena": "F4",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": true,
+   "texto": "A la portería no se le ve sombra y al jugador sí.",
+   "equivale_a": "= 135",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L58",
+   "escena": "F5",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": false,
+   "texto": "El encuadre corta justo en las rodillas de 0.7 a 3.5 s.",
+   "equivale_a": "= 186",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L59",
+   "escena": "F5",
+   "gravedad": "Media",
+   "nuevo_el_27_dic": true,
+   "texto": "El borde del techo pasa a la altura de ojos y frente, y las rayas blancas quedan detrás de la cara.",
+   "equivale_a": "= 232",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L60",
+   "escena": "F5",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "De cerca, el dibujo del balón son cuadros concéntricos y triángulos rayados; se lee como textura pixelada y no como balón de la época.",
+   "equivale_a": "= 151; ~ 111",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L61",
+   "escena": "F5",
+   "gravedad": "Baja",
+   "nuevo_el_27_dic": false,
+   "texto": "Brazos sin codo marcado; a 2.1 s el derecho se ve como un tubo recto del hombro a la mano.",
+   "equivale_a": "= 231; ~ 5",
+   "nota_28_dic": ""
+  },
+  {
+   "id": "L62",
+   "escena": "T2",
+   "gravedad": "",
+   "nuevo_el_27_dic": false,
+   "texto": "\"3 MILÍMETROS\": la página oficial de Roland Garros da 1 a 2 mm al polvo de ladrillo y pone un 2 en su lista de cifras, mientras que Fox Sports recoge de 3 a 5 mm en boca del jefe de canchas. El rótulo contradice a la fuente oficial.",
+   "equivale_a": "= 197",
+   "nota_28_dic": "Oficial y ceramics.org: 1 a 2 mm; Fox Sports: 3 a 5 mm."
+  },
+  {
+   "id": "L63",
+   "escena": "F4",
+   "gravedad": "",
+   "nuevo_el_27_dic": false,
+   "texto": "\"MINUTO 10\": la federación alemana anota el gol de Hrubesch en el 10 y el archivo de FIFA lo fecha en el 11.",
+   "equivale_a": "",
+   "nota_28_dic": "Vuelto a comprobar: DFB 10; FIFA+ y ESPN 11."
+  }
+ ],
+ "pendientes_de_movimiento": [
+  {
+   "origen": "lista del 27 dic",
+   "pendiente": "Tenis #3, contacto",
+   "estado": "Confirmado como error: no hay contacto y el golpe va adelantado 0.3 s (243)."
+  },
+  {
+   "origen": "lista del 27 dic",
+   "pendiente": "Tenis #3, giro",
+   "estado": "No es salto de pose: giro de 180° en 13 cuadros (0.43 s), con cuadros intermedios."
+  },
+  {
+   "origen": "lista del 27 dic",
+   "pendiente": "Tenis #3, raqueta",
+   "estado": "La raqueta es sólida; lo translúcido es desenfoque y la mano queda tapada por el hombro."
+  },
+  {
+   "origen": "lista del 27 dic",
+   "pendiente": "Futbol #3",
+   "estado": "Sin video de futbol. El mismo ciclo de señalar, bajar y volver a señalar sí aparece en tenis (248)."
+  },
+  {
+   "origen": "lista del 27 dic",
+   "pendiente": "Futbol #0",
+   "estado": "Sin video de futbol. CALIDAD.md ya registra que las manecillas no avanzan en 5 s."
+  },
+  {
+   "origen": "lista del 27 dic",
+   "pendiente": "General",
+   "estado": "Pies: no medible con la cámara en órbita. Las poses fijas sí respiran un poco (cabeza en T1, rodillas en T5). Público: no lo medí. Entrada de rótulos: crecen desde un punto, con rebote de tamaño."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Deslizamiento involuntario de los pies",
+   "estado": "No medido: cámara en órbita y piso sin textura de referencia."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Saltos bruscos entre fotogramas",
+   "estado": "Uno: el arranque de T5 (246). Dentro de los demás planos no hay picos."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Vibraciones de manos y articulaciones",
+   "estado": "No las vi en las hojas del video; no las medí."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Interpolaciones mecánicas",
+   "estado": "Sí: la pelota (244) y el gesto de señalar (248)."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Aceleraciones y desaceleraciones incorrectas",
+   "estado": "Sí: frenado total antes de cada corte (249)."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Pérdida de equilibrio durante los movimientos",
+   "estado": "No la vi."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Trayectorias físicamente incorrectas de las pelotas",
+   "estado": "Sí: 243 y 244."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Rebotes y rotaciones incorrectas",
+   "estado": "El rebote ocurre en el aire (243). La rotación de la pelota no se distingue."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Desfase entre el golpe y el contacto con la raqueta",
+   "estado": "Sí: unos 8 a 10 cuadros (243)."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Objetos que atraviesan personajes durante el movimiento",
+   "estado": "No lo vi en el video de tenis."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Cambios repentinos de posición de las manos",
+   "estado": "Sí, en el arranque de T5 (246)."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Parpadeos artificiales",
+   "estado": "Hay parpadeo (27.7 s). No evalué su ritmo."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Sincronización labial",
+   "estado": "No aplica: la voz es de narrador. No la evalué."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Movimiento secundario del cabello y la ropa",
+   "estado": "La coleta sí se mueve en el giro (21.7 a 22.0 s). La ropa no."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Parpadeo de sombras y texturas",
+   "estado": "No lo vi; no lo medí."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Vibraciones de cámara",
+   "estado": "No: la órbita es suave."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Continuidad temporal entre escenas",
+   "estado": "Se rompe entre T4 y T5 (246)."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Sincronización de los efectos de sonido",
+   "estado": "No revisé el audio."
+  },
+  {
+   "origen": "auditoría 1, sección 17",
+   "pendiente": "Mecánica de los lanzamientos de béisbol, fútbol americano y jabalina",
+   "estado": "Sin material: no vienen en las hojas ni hay video."
+  }
+ ],
+ "precisiones": {
+  "T1": [
+   {
+    "sobre": "1, 38",
+    "nota": "En el video a 1080 px los zapatos se ven completos y apoyados en la arcilla. Lo que parecía hundimiento es el tamaño del zapato sumado a la resolución de la hoja. Sigue en pie que el calzado es muy chico (L7)."
+   },
+   {
+    "sobre": "L3",
+    "nota": "Confirmado en movimiento: el cuerpo queda fijo 4.2 s (0.9 a 5.1 s) y solo la cabeza alterna entre el signo y la cámara."
+   }
+  ],
+  "T2": [
+   {
+    "sobre": "197, L62",
+    "nota": "La página oficial de Roland-Garros da de 1 a 2 mm («about two millimetres»). ceramics.org, que es una de las tres fuentes del propio guion, también da de 1 a 2 mm. Fox Sports cita de 3 a 5 mm en voz del responsable de canchas. El «3» solo lo sostiene esa cita."
+   },
+   {
+    "sobre": "53, L5",
+    "nota": "En el video la mancha ovalada sigue ahí (10.0 s), separada de la sombra del cuerpo."
+   }
+  ],
+  "T3": [
+   {
+    "sobre": "57",
+    "nota": "No se confirma: a 1080 px el zapato descansa sobre la duela y se ve su reflejo (14.3 a 15.0 s)."
+   },
+   {
+    "sobre": "L21",
+    "nota": "La pose A aparece a los 15.2 s, como el paso entre dos ciclos de señalar (ver 248)."
+   },
+   {
+    "sobre": "70, L22",
+    "nota": "Confirmado en movimiento: el bloque sigue cortado por el borde derecho de 12.3 a 13.5 s."
+   }
+  ],
+  "T4": [
+   {
+    "sobre": "208",
+    "nota": "En el video la raqueta es sólida (cuadro 644). Termina sobre el hombro izquierdo, como remate del golpe, y la mano queda tapada por el propio hombro: por eso se lee suelta. Lo translúcido es desenfoque (cuadros 640 y 648)."
+   },
+   {
+    "sobre": "79, L33",
+    "nota": "Confirmado en movimiento: el rival queda inmóvil 1.5 s (21.2 a 22.7 s) mientras la última pelota se va por la izquierda."
+   },
+   {
+    "sobre": "91, L18",
+    "nota": "A 1080 px el encordado sí muestra su malla (cuadro 622). La placa blanca aparece al reducir el cuadro."
+   },
+   {
+    "sobre": "71, L31",
+    "nota": "En el video la pelota mide unos 28 px de 1080: 2.6 % del ancho."
+   },
+   {
+    "sobre": "L32",
+    "nota": "Confirmado a 1080 px (20.0 s): el rival sin sombra y de puntas."
+   }
+  ],
+  "T4v": [
+   {
+    "sobre": "74 y pendiente «contacto»",
+    "nota": "Confirmado como error; es el hallazgo 243."
+   },
+   {
+    "sobre": "Pendiente «giro»",
+    "nota": "No es un salto de pose: son 13 cuadros de giro (0.43 s) con cuadros intermedios, del 648 al 661. Sí queda de espaldas a la red con la pelota todavía en el aire (81)."
+   }
+  ],
+  "TV": [
+   {
+    "sobre": "L2",
+    "nota": "Confirmado en movimiento: los cinco planos de tenis usan la misma órbita lenta con un ligero alejamiento."
+   },
+   {
+    "sobre": "Pendiente «pies»",
+    "nota": "No lo pude medir: la cámara orbita en todos los planos y la arcilla no tiene textura de referencia."
+   },
+   {
+    "sobre": "Transiciones",
+    "nota": "Los cuatro cortes son un empuje vertical de 5 a 6 cuadros (0.2 s). No vi saltos ni cuadros negros."
+   }
+  ],
+  "T5": [
+   {
+    "sobre": "210",
+    "nota": "Confirmado en movimiento: el rival no aparece en ningún momento del plano."
+   },
+   {
+    "sobre": "L3",
+    "nota": "El festejo se sostiene 6.7 s (23.7 a 30.4 s) con un rebote leve de rodillas. Hay un parpadeo a los 27.7 s."
+   }
+  ],
+  "F1": [
+   {
+    "sobre": "101, 102",
+    "nota": "Confirmado con ampliación: el extremo de la manecilla larga queda unos 12 px arriba del centro de la carátula, en un cuadro de 233 px de ancho."
+   },
+   {
+    "sobre": "108, L1",
+    "nota": "La escena 0 del guion no trae `sede`; por eso conserva el estadio genérico de muro azul y paleta nocturna."
+   }
+  ],
+  "F2": [
+   {
+    "sobre": "217, 218, L47",
+    "nota": "La ficha ALG-1982 del proyecto pide camiseta verde con cuello y mangas blancos, pantalón verde y calceta roja, y el cuadro la respeta. No la comparé con fotos del partido."
+   }
+  ],
+  "F4": [
+   {
+    "sobre": "L63",
+    "nota": "Vuelto a comprobar: la DFB anota «Hrubesch (10.)»; FIFA+ y ESPN rotulan el gol en el 11."
+   },
+   {
+    "sobre": "131, L53",
+    "nota": "El trazo es una recta con un círculo grande casi tangente por delante. No vi área chica, área grande ni punto penal."
+   }
+  ],
+  "F5": [
+   {
+    "sobre": "152, 176, L1",
+    "nota": "El cambio de estadio viene del guion (`sede: azteca`). El error es que no se anuncia: hallazgo 257."
+   }
+  ]
+ }
+}
