@@ -860,5 +860,45 @@
     "youtube_id": "gEttcljAPT8",
     "publicar_en": "2026-12-28T21:00:00Z",
     "segundos": 26.4
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "el-gigante-que-ensancho-la-zona",
+    "title_es": "¿Por qué la zona del básquet es tan ancha? 🏀",
+    "deporte": "basquet",
+    "tema": "reglas",
+    "youtube_id": "8BAFt66rFsE",
+    "publicar_en": "2026-12-28T23:00:00Z",
+    "segundos": 28.7
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "por-que-brasil-juega-de-amarillo",
+    "title_es": "¿Por qué Brasil juega de amarillo? ⚽",
+    "deporte": "futbol",
+    "tema": "orígenes",
+    "youtube_id": "cDuj4YPkUP8",
+    "publicar_en": "2026-12-29T01:00:00Z",
+    "segundos": 31.6
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "para-que-sirven-las-banderitas-de-la-alberca",
+    "title_es": "¿Para qué sirven las banderitas sobre la alberca? 🏊",
+    "deporte": "natacion",
+    "tema": "ciencia",
+    "youtube_id": "7lVvjNJEBVA",
+    "publicar_en": "2026-12-29T03:00:00Z",
+    "segundos": 29.9
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "por-que-solo-catorce-palos-de-golf",
+    "title_es": "¿Por qué un golfista solo puede llevar 14 palos? ⛳",
+    "deporte": "golf",
+    "tema": "reglas",
+    "youtube_id": "68QIrSlFW3w",
+    "publicar_en": "2026-12-29T07:00:00Z",
+    "segundos": 29.7
   }
 ]
