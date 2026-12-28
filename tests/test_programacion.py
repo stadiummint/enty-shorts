@@ -87,7 +87,7 @@ class Programa(unittest.TestCase):
         self.assertEqual(veces["largo-diario.yml"], 1)
         self.assertEqual(veces["sports-largo.yml"], 1)
         self.assertEqual(veces["compilacion.yml"], 1)
-        self.assertEqual(veces["sports-diario.yml"], 2)   # dos tandas: 4 y 3 Shorts
+        self.assertEqual(veces["sports-diario.yml"], 2)   # dos tandas: 4 y 4 Shorts
 
     def test_se_produce_antes_de_publicar_y_despues_del_cierre_de_fusiones(self):
         horas = [h for h, *_ in programa.PRODUCCION]
@@ -101,6 +101,29 @@ class Programa(unittest.TestCase):
             for antes in programa.MINIATURA_ANTES_MIN:
                 for flujo in ("sports-miniaturas.yml", "stories-miniaturas.yml"):
                     self.assertIn(flujo, p[programa._mas(h, -antes)])
+
+    def test_el_short_de_sports_de_la_1_am_tiene_miniatura_y_copia_a_redes(self):
+        p = programa.plan()
+        for antes in programa.MINIATURA_ANTES_MIN:
+            hora = programa._mas("01:00", -antes)
+            self.assertIn("sports-miniaturas.yml", p[hora])
+            self.assertNotIn("stories-miniaturas.yml", p[hora])   # Stories no tiene Short a esa hora
+        self.assertIn("01:05", programa.HORAS_ATRASADOS)          # la corrida de la 1:05 lo copia a Facebook
+        self.assertIn("sports-redes.yml", p["01:05"])
+
+    def test_el_octavo_short_de_sports_va_a_la_1_am_del_dia_siguiente(self):
+        from unittest import mock
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from sports import config, publicar
+        tz = ZoneInfo("America/Mexico_City")
+        hoy = [datetime(2026, 12, 28, int(h[:2]), int(h[3:]), tzinfo=tz).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+               for h in programa.HORAS_SHORTS]
+        ahora = datetime(2026, 12, 28, 3, 20, tzinfo=tz)
+        with mock.patch.object(config, "SCHEDULE", programa.HORAS_SHORTS_SPORTS), \
+                mock.patch.object(publicar, "datetime", wraps=datetime) as dt:
+            dt.now.return_value = ahora
+            self.assertEqual(publicar.next_slot(set(hoy)), "2026-12-29T07:00:00Z")   # 1:00 AM del 29 dic
 
     def test_disparadores(self):
         texto = "name: x\n# on: no\non:\n  workflow_dispatch:\n    inputs:\n      a:\n  schedule:\n    - cron: '1 * * * *'\njobs:\n  push:\n"
@@ -546,7 +569,7 @@ class Chequeo(unittest.TestCase):
     def test_las_lineas_usan_las_horas_de_la_programacion(self):
         for linea in chequeo.LINEAS:
             self.assertEqual(linea["listo_desde"], programa.LISTO_DESDE)
-            self.assertIn(linea["horas"], (programa.HORAS_SHORTS, [programa.HORA_LARGO]))
+            self.assertIn(linea["horas"], (programa.HORAS_SHORTS, programa.HORAS_SHORTS_SPORTS, [programa.HORA_LARGO]))
             self.assertIn(linea["tarea"], ("Guiones de Enty Stories", "Guiones de Enty Sports"))
 
     def test_si_la_programacion_no_se_puede_leer_avisa(self):

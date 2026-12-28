@@ -2,7 +2,7 @@ name: Sports · Producir Shorts de Enty Sports
 
 # Claude escribe los guiones (guiones-sports/*.json, con sus fuentes) y los sube a main: eso solo llena la cola.
 # Este flujo convierte los guiones en cola en Shorts y los sube programados al canal de Enty Sports, en dos tandas
-# (4 y luego 3). Lo lanza el Reloj de Enty a las horas que dice salud/programa.py. No tiene horario propio ni
+# (4 y 4; el último sale a la 1 AM del día siguiente). Lo lanza el Reloj de Enty a las horas que dice salud/programa.py. No tiene horario propio ni
 # arranca al subir guiones: así cada día se produce una sola vez (ver «Programación» en CALIDAD.md).
 # Todo lo de Sports está separado de Enty Stories: carpeta sports/, guiones-sports/, data/sports/ y su propio token.
 on:
@@ -47,7 +47,7 @@ jobs:
         id: prep
         if: env.SPORTS_3D == '1'
         env:
-          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '7' }}
+          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '8' }}
         run: python -m sports.preparar
       - uses: actions/upload-artifact@v4
         if: steps.prep.outputs.hay == '1'
@@ -146,9 +146,9 @@ jobs:
         run: python -m sports.guion guiones-sports/*.json || true
       - name: Producir los guiones pendientes
         env:
-          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '7' }}
+          SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '8' }}
           SPORTS_AUTO_SCHEDULE: ${{ vars.SPORTS_AUTO_SCHEDULE || '1' }}
-          SPORTS_SCHEDULE: ${{ vars.SPORTS_SCHEDULE || '07:00,09:00,11:00,15:00,17:00,19:00,21:00' }}
+          SPORTS_SCHEDULE: ${{ vars.SPORTS_SCHEDULE || '01:00,07:00,09:00,11:00,15:00,17:00,19:00,21:00' }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SPORTS_GOOGLE_CLIENT_ID: ${{ secrets.SPORTS_GOOGLE_CLIENT_ID }}
