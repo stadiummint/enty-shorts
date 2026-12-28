@@ -92,15 +92,18 @@ def elenco(guion: dict) -> list[dict]:
     # el estadio de verdad: la regla del 2D lo pasa a las escenas del mismo lugar; la pregunta y la bandera se ven en esa
     # misma cancha (era una azul de noche en el Short de Roland Garros). Si el Short pasa por dos estadios, toman el primero:
     # sin ninguno, la pregunta del Short del Mundial de 1982 salía en un estadio de noche que no era el de la historia y el
-    # estadio «cambiaba» dos veces (lista del 28 dic: L1, 108, 152 y 176)
+    # estadio «cambiaba» dos veces (lista del 28 dic: L1, 108, 152 y 176). La bandera de un Short de futbol es la excepción:
+    # habla de un país, no del partido de ese estadio («Argelia terminó un día antes» se jugó en Oviedo y salía en El
+    # Molinón: 251), y va al aire libre, sin tribunas (escena_lab3d.bandera_al_aire), a la misma hora del día
     en_sede = [p for p in planes if p.get("sede")]
     for d, p in zip(out, planes):
         if p.get("sede"):
             d["sede"] = p["sede"]
         elif p.get("lugar") in ("pregunta", "bandera") and "sede" not in p and en_sede:
-            for campo in ("sede", "superficie"):
-                if en_sede[0].get(campo):
-                    d[campo] = en_sede[0][campo]
+            if not (p["lugar"] == "bandera" and guion.get("deporte", "futbol") == "futbol"):
+                for campo in ("sede", "superficie"):
+                    if en_sede[0].get(campo):
+                        d[campo] = en_sede[0][campo]
             if "noche" not in p and en_sede[0].get("noche") is False:
                 d["noche"] = False
     # «…y Argelia quedó fuera»: el equipo que la voz deja fuera se ve irse. Es el rival del Short que lleva ese nombre
@@ -133,6 +136,16 @@ def se_va(voz: str, rivales: set) -> str | None:
     return None
 
 
+SHORT_CORTO = (1962, 1992)          # los años en que el short de futbol se usó corto, a medio muslo o más arriba
+
+
+def short_de_epoca(equipo: str | None) -> str | None:
+    """«corto» si el uniforme es de los años del short corto (la clave del equipo acaba en su año: GER-1982). Todos salían
+    con el short a la rodilla, que es el de hoy: los de 1982 eran cortos (lista del 28 dic, L48)."""
+    m = re.search(r"-(\d{4})(?:-|$)", str(equipo or ""))
+    return "corto" if m and SHORT_CORTO[0] <= int(m.group(1)) <= SHORT_CORTO[1] else None
+
+
 def fichas(plan: dict) -> dict:
     """Quién es cada personaje de la escena, ya resuelto para Blender: `prota` y `acompana` (personas con nombre), `suyo` y
     `rival` (gente de un equipo, sin nombre). Las mismas reglas de reales.elenco."""
@@ -141,9 +154,13 @@ def fichas(plan: dict) -> dict:
     if plan.get("lugar") in SIN_ELENCO:
         return {}
 
+    def de_epoca(equipo: str | None) -> dict | None:
+        u = Q.get(equipo or "")
+        return {**u, "short": u.get("short") or short_de_epoca(equipo)} if u and short_de_epoca(equipo) else u
+
     def persona(clave: str, equipo: str | None, gorro: str | None = None) -> dict:
         f = dict(P[clave])
-        u = Q.get(equipo or f.get("equipo") or "")
+        u = de_epoca(equipo or f.get("equipo") or "")
         return _con_gorro({**f, "clave": clave, "uniforme": u}, gorro)
 
     def _con_gorro(f: dict, gorro: str | None = None) -> dict:
@@ -154,7 +171,7 @@ def fichas(plan: dict) -> dict:
         return f
 
     def jugador(equipo: str, i: int) -> dict:
-        u = Q[equipo]
+        u = de_epoca(equipo)
         pieles, pelos = u.get("pieles") or ["#dcaa82", "#8a5a3a", "#efc3a0"], u.get("pelos") or ["#1c1511", "#3c281b"]
         return _con_gorro({"clave": f"{equipo}-{i}", "uniforme": u, "piel": pieles[i % len(pieles)], "color_pelo": pelos[i % len(pelos)],
                            "pelo": ("corto", "raya", "rizado", "peinado_atras")[i % 4], "cara": (1.0, 0.94, 1.05)[i % 3],

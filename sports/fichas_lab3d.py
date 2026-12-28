@@ -365,7 +365,7 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
     zapato = lineal(u.get("zapato") or "#16161c")
     suela = (0.75, 0.75, 0.73) if sum(zapato) < 1.5 else (0.10, 0.10, 0.12)
     if not u.get("largo"):
-        R.de_corto(act, deporte if deporte in R.SHORTS else "futbol")
+        R.de_corto(act, deporte if deporte in R.SHORTS else "futbol", u.get("short") == "corto")
         if u.get("calceta"):
             media = lineal(u["calceta"])
             if sum(abs(a - b) for a, b in zip(media, zapato)) < 0.15 and sum(zapato) > 1.5:      # calceta y tenis blancos: parecían una sola bota

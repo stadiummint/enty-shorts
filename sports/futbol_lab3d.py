@@ -92,13 +92,13 @@ def texturas_triadas(carpeta: Path, azteca: bool) -> Path:
         orilla = np.clip((np.abs(lejos - 26.6) - 0.4) / 0.25, 0, 1)
         k = k * np.maximum(orilla, 0)                                                  # el filete blanco por dentro
         if azteca:
-            t = u @ n[12:].T
-            c = n[12:][t.argmax(-1)]                                                   # el centro de su triángulo
-            eje = np.cross(c, np.array((0.31, 0.52, 0.79), "float32"))
-            eje /= np.linalg.norm(eje, axis=-1, keepdims=True)
-            q = np.stack([(u * eje).sum(-1), (u * np.cross(c, eje)).sum(-1)], -1) / 0.044
-            escalon = np.abs(np.floor(q[..., 0])) + np.abs(np.floor(q[..., 1]))        # rombos escalonados, como una greca
-            k = k * np.where((escalon % 3 == 1) & (lejos > 27.4), 0.0, 1.0)
+            # el adorno, a un tamaño que se lea en el Short: un filete blanco por dentro de cada triángulo, paralelo a sus
+            # tres lados curvos, y un triángulo chico al centro. Las grecas de antes (rombos escalonados de 2.5°) medían 2
+            # px en el video: se leían como cuadros concéntricos y rayas, una textura pixelada, y no como el balón de 1986
+            # (lista del 28 dic: L60, 151 y 111)
+            filete = np.clip((np.abs(lejos - 29.4) - 1.0) / 0.3, 0, 1)
+            centro = np.clip((34.3 - lejos) / 0.3, 0, 1)
+            k = k * filete * centro
         a[y0:y0 + 128] = blanco * (1 - k[..., None]) + tinta * k[..., None]
     Image.fromarray(a).save(color)
     return color

@@ -2875,6 +2875,11 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             porteria(ctx, con_red=plan["porteria"] != "sin_red")
         if accion == "senalar":
             cifra_x = W * 0.64
+        # quien enseña el balón se hace a un lado cuando la escena lleva cifra: al centro, la palabra le caía en la cara
+        # (TEXTO_TAPA_CARA; 28 dic, el cierre «1986 MUNDIAL» del Short de los partidos a la misma hora)
+        presenta_con_cifra = accion == "presentar" and bool((plan.get("cifra") or {}).get("valor"))
+        if presenta_con_cifra:
+            cifra_x = W * 0.68
         if accion == "lanzar":
             cifra_x = W * 0.64
             _lanza(ctx, gente[0], plan, piso, t)
@@ -2897,7 +2902,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         else:
             p = gente[0]
             pose = {"brazos": "sostiene" if accion == "presentar" else "senala", "mira": 0, "boca": "sonrisa"}
-            p.dibujar(ctx, W * 0.5 if accion == "presentar" else W * 0.32, piso, 140, t, pose)
+            p.dibujar(ctx, W * 0.3 if presenta_con_cifra else W * 0.5 if accion == "presentar" else W * 0.32, piso, 140, t, pose)
             if accion == "presentar":
                 mx = sum(m[0] for m in p.manos) / 2
                 my = sum(m[1] for m in p.manos) / 2

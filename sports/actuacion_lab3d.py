@@ -308,16 +308,20 @@ def _suave(x: float) -> float:
 
 
 def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0) -> dict:
-    """De frente, con el balón entre las dos manos a la altura del pecho: lo mece como un volante (balón, manos y brazos
-    juntos: antes el balón giraba solo con las manos quietas), lo mira y luego mira a la cámara. Regresa la ruta del balón."""
+    """De frente, con el balón entre las dos manos a la altura del pecho y los codos doblados hacia afuera: lo mira, lo
+    ofrece a la cámara (lo adelanta y lo regresa, dos veces) y lo mece como un volante (balón, manos y brazos juntos: antes
+    el balón giraba solo con las manos quietas). Regresa la ruta del balón. Antes lo llevaba a la altura del cinturón, con
+    los brazos casi estirados hacia abajo y los codos hacia atrás: de frente cada brazo se veía como un tubo recto del
+    hombro a la mano, y el balón no se ofrecía (lista del 28 dic: L61, 231 y 5)."""
     import sports.personaje3d as P
     s, sc = p.s, bpy.context.scene
     inc = 4.0
 
     def centro(f: int) -> Vector:
         t = (f - f0) / fps
-        ofrece = _suave((t - 0.5) / 0.9) * 0.02 * s + 0.012 * s * math.sin(1.7 * t)
-        return Vector((0.012 * s * math.sin(1.1 * t), -(0.13 * s + radio) - ofrece, 0.19 * s + 0.012 * s * math.sin(2.2 * t)))
+        ofrece = sum(_suave((t - t0) / 0.45) * (1 - _suave((t - t0 - 0.95) / 0.55)) for t0 in (0.9, 3.3))
+        return Vector((0.012 * s * math.sin(1.1 * t), -(0.14 * s + radio) - 0.15 * s * ofrece - 0.008 * s * math.sin(1.7 * t),
+                       0.315 * s + 0.035 * s * ofrece + 0.01 * s * math.sin(2.2 * t)))
 
     def giro(f: int) -> Matrix:
         t = (f - f0) / fps
@@ -328,7 +332,7 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0
         kw = {}
         for lado, sx in (("r", -1), ("l", 1)):
             toca = c + g @ Vector((sx * (radio + 0.045 * s), 0.05 * s, -0.03 * s))
-            previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, toca, previo[lado], polo=(sx * 0.6, 0.3, -0.7))
+            previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, toca, previo[lado], polo=(sx * 1.0, 0.25, -0.45))
         t = (f - f0) / fps
         ve = 1 - _suave((t - 0.55) / 0.35)                       # primero mira el balón y luego a la cámara
         peso = math.sin(1.3 * t)

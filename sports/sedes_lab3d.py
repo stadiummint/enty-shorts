@@ -692,11 +692,14 @@ def bordes(f: dict) -> list:
     de cada balcón. La cámara del laboratorio evita que pasen por detrás de la cabeza de quien habla."""
     if f.get("tipo") or not f.get("niveles"):
         return []
-    out = [(int((v1 + 0.006) * H), "el balcón de la tribuna") for _, v1 in f["niveles"][1:]]
+
+    def fila(v: float) -> int:                        # la misma cuenta de Telon.y, con el piso del estadio en 0.58
+        return int(PISO + (v - 0.58) * CH)
+    out = [(fila(v1 + 0.006), "el balcón de la tribuna") for _, v1 in f["niveles"][1:]]
     if f.get("techo") in ("volado", "recto"):
-        out.append((int((f["techo_y"] + 0.015) * H), "el borde del techo"))
+        out.append((fila(f["techo_y"] + 0.015), "el borde del techo"))
     elif f.get("techo") == "anillo":
-        out.append((int((f["niveles"][-1][0] - 0.088) * H), "el borde del techo"))
+        out.append((fila(f["niveles"][-1][0] - 0.088), "el borde del techo"))
     return out
 
 

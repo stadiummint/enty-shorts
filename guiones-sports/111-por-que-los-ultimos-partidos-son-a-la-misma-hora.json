@@ -17,7 +17,7 @@
     "https://theanalyst.com/articles/disgrace-gijon-west-germany-austria-1982-world-cup-stats",
     "https://foxsports.com/stories/soccer/world-cups-101-most-memorable-moments-the-disgrace-of-gijon"
   ],
-  "verificado": "2026-12-25: 25 de junio de 1982, gol de Hrubesch al minuto 10, Argelia había jugado un día antes (The Analyst); el 1-0 clasificaba a los dos y desde 1986 se juegan a la misma hora (Fox Sports). No se probó ningún acuerdo: no se dice que lo hubo.",
+  "verificado": "2026-12-25: 25 de junio de 1982, gol de Hrubesch a los 10 minutos de juego (la federación alemana lo anota en el 10 y la FIFA y ESPN en el 11: se dice «a los diez minutos», que vale para las dos cuentas; revisado el 28 dic), Argelia había jugado un día antes (The Analyst); el 1-0 clasificaba a los dos y desde 1986 se juegan a la misma hora (Fox Sports). No se probó ningún acuerdo: no se dice que lo hubo.",
   "scenes": [
     {
       "narration_es": "¿Por qué los últimos partidos de cada grupo del Mundial empiezan a la misma hora?",
@@ -42,16 +42,13 @@
         "contar": false
       },
       "dibujo": {
-        "lugar": "estadio",
-        "noche": false,
-        "accion": "juntos",
+        "lugar": "bandera",
+        "pais": "ALG",
         "cifra": {
           "valor": "1982",
           "etiqueta": "MUNDIAL",
           "etiqueta_en": "WORLD CUP"
-        },
-        "sede": "molinon-1982",
-        "rival": "ALG-1982"
+        }
       },
       "sonido": "golpe"
     },
@@ -76,13 +73,14 @@
           1,
           0
         ],
+        "sede": "molinon-1982",
         "rival": "AUT-1982"
       },
       "sonido": "redoble"
     },
     {
-      "narration_es": "El gol cayó al minuto diez, y Argelia quedó fuera.",
-      "narration_en": "The goal came in the tenth minute, and Algeria were out.",
+      "narration_es": "El gol cayó a los diez minutos, y Argelia quedó fuera.",
+      "narration_en": "The goal came after ten minutes, and Algeria were out.",
       "visual": {
         "tipo": "numero",
         "valor": "10",
@@ -95,8 +93,8 @@
         "porteria": true,
         "cifra": {
           "valor": "10",
-          "etiqueta": "MINUTO",
-          "etiqueta_en": "MINUTE"
+          "etiqueta": "MINUTOS",
+          "etiqueta_en": "MINUTES"
         }
       },
       "sonido": "publico"
@@ -112,7 +110,12 @@
         "noche": false,
         "accion": "presentar",
         "objeto": "balon_azteca",
-        "sede": "azteca"
+        "sede": "azteca",
+        "cifra": {
+          "valor": "1986",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
       },
       "sonido": "campana"
     }
