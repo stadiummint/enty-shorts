@@ -356,7 +356,9 @@ def _estadio(t: Telon, f: dict) -> None:
             t.raya([(t.x(k / 27), t.y(0.543)), (t.x(k / 27), t.y(0.565))], (242, 242, 235), 6)
         t.raya([(0, t.y(0.544)), (W, t.y(0.544))], (242, 242, 235), 6)
     else:
-        t.barda(_mezcla(concreto, asientos, 0.35), 62)
+        # la barda va del color de los asientos, más oscuro (o del que diga la ficha). Era la mezcla de concreto y asientos:
+        # en El Molinón, de gradas rojas y blancas, salía rosa (lista del 28 dic, 252)
+        t.barda(_hx(f["barda"]) if f.get("barda") else _k(asientos, 0.62), 62)
 
 
 # ---------------------------------------------------------------- béisbol
@@ -683,6 +685,19 @@ TIPOS = {"dodger": (_dodger, 0.55), "yankee": (_yankee, 0.55), "campo_siglo_xix"
          "st_andrews": (_st_andrews, 0.565), "augusta": (_augusta, 0.58), "ashe": (_ashe, 0.55), "wimbledon": (_wimbledon, 0.55),
          "roland_garros": (_roland, 0.55), "springfield": (_springfield, 0.6), "alberca68": (_alberca68, 0.44), "paris": (_paris, 0.58),
          "hayward": (_hayward, 0.58), "jahn": (_jahn, 0.58)}
+
+
+def bordes(f: dict) -> list:
+    """Las filas del telón (en pixeles, desde arriba) donde un estadio tiene un borde claro y largo: el del techo y el frente
+    de cada balcón. La cámara del laboratorio evita que pasen por detrás de la cabeza de quien habla."""
+    if f.get("tipo") or not f.get("niveles"):
+        return []
+    out = [(int((v1 + 0.006) * H), "el balcón de la tribuna") for _, v1 in f["niveles"][1:]]
+    if f.get("techo") in ("volado", "recto"):
+        out.append((int((f["techo_y"] + 0.015) * H), "el borde del techo"))
+    elif f.get("techo") == "anillo":
+        out.append((int((f["niveles"][-1][0] - 0.088) * H), "el borde del techo"))
+    return out
 
 
 def telon(clave: str, noche: bool | None = None):

@@ -247,6 +247,67 @@ def porteria_de_fondo(lado: int = 1, con_red: bool = True) -> None:
     _linea((-14, y), (14, y))
 
 
+RAYA_ATRAS = 1.6               # lo que se corre la cancha pintada para que la raya de media cancha no pase bajo los pies
+Y_META = 16.5 * METRO + RAYA_ATRAS      # la línea de meta: quien habla del gol está a la entrada del área, con su raya detrás de los talones
+Y_TRIBUNA = Y_META + 7.0       # la barda y la tribuna, detrás de la portería
+
+
+def _piso():
+    return next((o for o in bpy.data.objects if o.type == "MESH" and any(m and m.name.startswith("cancha") for m in o.data.materials)), None)
+
+
+def _telon():
+    return next((o for o in bpy.data.objects if o.type == "MESH" and any(m and m.name.startswith("tribuna") for m in o.data.materials)), None)
+
+
+def raya_atras() -> None:
+    """Quien habla en la cancha pintada queda parado delante de la raya de media cancha, no encima: la raya pasaba por debajo
+    de las suelas en la pregunta, en «1982» y en el marcador (lista del 28 dic, 250). El círculo central queda al frente,
+    lejos del balón y de la columna."""
+    piso = _piso()
+    if piso is not None:
+        piso.location.y = RAYA_ATRAS
+
+
+def porteria_lejos(con_red: bool = True, centro_x: float = 2.0) -> list:
+    """La portería detrás de quien habla del gol: completa y a su medida, lejos, sobre su línea de meta, con el área grande,
+    el área chica, el punto penal y la media luna. De cerca medía más que el cuadro (se veía un poste y el travesaño le
+    pasaba por detrás de la cabeza), estaba parada sobre la raya de media cancha con el círculo central delante y no tenía
+    áreas (lista del 28 dic: L53, L55, 131, 138 y 255). El pasto se alarga y la tribuna se va detrás de la portería, a su
+    tamaño de lejos. Regresa las líneas que la cámara debe librar: (punta, punta, nombre, clase)."""
+    info = porteria(centro_x, Y_META, con_red)
+    for o in info["piezas"]:
+        o["a_cuadro"], o["sin_tapar"] = "marco", 1    # la cámara la ve entera en todo el plano, y el número no la tapa
+    _linea((-70, Y_META), (70, Y_META))               # la línea de meta
+    for hondo in (5.5 * METRO, 16.5 * METRO):         # el área chica y el área grande
+        medio = ANCHO / 2 + hondo
+        _linea((centro_x - medio, Y_META - hondo), (centro_x + medio, Y_META - hondo))
+        for sx in (-1, 1):
+            _linea((centro_x + sx * medio, Y_META - hondo), (centro_x + sx * medio, Y_META))
+    penal = (centro_x, Y_META - 11.0 * METRO)
+    bpy.ops.mesh.primitive_circle_add(radius=0.11 * METRO, vertices=24, fill_type="NGON", location=(*penal, 0.007))
+    punto = S._pon(bpy.context.object, "punto_penal", E.material("lab_cal", (0.88, 0.9, 0.88), 0.9))
+    punto["sin_choque"] = 1
+    abre = math.acos(5.5 / 9.15)                      # la media luna: lo que queda fuera del área de un círculo de 9.15 m
+    _arco(penal, 9.15 * METRO, -math.pi / 2 - abre, -math.pi / 2 + abre)
+    piso, telon = _piso(), _telon()
+    if piso is not None:                              # pasto hasta la tribuna y detrás de la cámara
+        piso.scale, piso.location = (130, 130, 1), (0.0, 20.0, 0.0)
+    if telon is not None:                             # la misma tribuna, más lejos y a su tamaño de lejos
+        k = (Y_TRIBUNA + 12.0) / (telon.location.y + 12.0)
+        telon.location = (telon.location.x * k, Y_TRIBUNA, telon.location.z * k)
+        telon.scale = (telon.scale.x * k, telon.scale.y * k, 1)
+        telon.visible_shadow = False
+    for o in bpy.data.objects:                        # la pared invisible que detiene lo que rueda
+        if o.type == "MESH" and o.hide_render and abs(o.location.y - 9.0) < 0.01 and abs(o.scale.x - 60.0) < 0.01:
+            o.location.y = Y_TRIBUNA + 0.4
+    r = 0.06 * METRO
+    lineas = [(Vector((centro_x - ANCHO / 2, Y_META, ALTO + r)), Vector((centro_x + ANCHO / 2, Y_META, ALTO + r)), "el travesaño", "cruza")]
+    lineas += [(Vector((centro_x + sx * (ANCHO / 2 + r), Y_META, 0)), Vector((centro_x + sx * (ANCHO / 2 + r), Y_META, ALTO)), "un poste", "eje")
+               for sx in (-1, 1)]
+    return lineas
+
+
 # ---------------------------------------------------------------- tomas
 
 TOMAS: list = []            # [(cosas, primer cuadro, último)]: lo que solo se ve en su toma
