@@ -24,7 +24,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import config
+from . import config, sedes_lab3d
 
 ACTIVO = os.getenv("ENTY_3D_LAB") == "1"
 
@@ -48,8 +48,17 @@ def deporte_de(plan: dict, deporte: str) -> str:
 
 # acciones que el laboratorio actúa; None (o patear/correr/patinar…) es la jugada del deporte de siempre
 ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar", "juntos"}
-DE_UN_LUGAR = {"croquet": "golf"}       # acciones que solo tienen sentido en su lugar
+DE_UN_LUGAR = {"croquet": ("golf",), "lanzar": ("diamante", "pista", "estadio")}       # acciones que solo tienen sentido en su lugar
 JUGADA = {None, "patear", "correr", "patinar"}
+
+
+PATRONES = {"", "rayas", "aros", "mitades", "franja_pecho"}      # los dibujos de playera que sabe pintar sets_lab3d._tela_camiseta
+
+
+def _playera_lista(obj: str) -> bool:
+    """¿La playera suelta de este equipo (`playera_URU`) se pinta en 3D con los colores y el dibujo de su ficha?"""
+    q = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["equipos"]
+    return obj.startswith("playera_") and obj[8:] in q and q[obj[8:]].get("tipo", "playera") == "playera" and q[obj[8:]].get("patron", "") in PATRONES
 
 
 def parecido(plan: dict) -> dict:
@@ -61,7 +70,7 @@ def parecido(plan: dict) -> dict:
     elif obj.startswith("playera_"):               # la playera de un equipo con ficha, en su color
         ficha = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["equipos"].get(obj[8:], {})
         out["objeto"] = "camiseta_amarilla"
-        out["tela_playera"] = [ficha.get("color", "#f8d62b"), ficha.get("cuello") or ficha.get("color", "#f8d62b")]
+        out["tela_playera"] = {k: ficha[k] for k in ("color", "color2", "cuello", "manga", "patron", "rayas") if ficha.get(k)}
     return out
 
 
@@ -79,7 +88,20 @@ def elenco(guion: dict) -> list[dict]:
     planes = ilustrado.planes(guion)
     balon = next((p["objeto"] for p in planes if p.get("objeto") in BALONES and BALONES[p["objeto"]] == "futbol"), None)
     out = [{k: p[k] for k in ("persona", "equipo", "camiseta", "pelo") if p.get(k)} for p in planes]
-    return [{**d, "balon": balon} if balon else d for d in out]        # en 1958 el balón es de cuero en todas las escenas
+    out = [{**d, "balon": balon} if balon else d for d in out]        # en 1958 el balón es de cuero en todas las escenas
+    # el estadio de verdad: la regla del 2D lo pasa a las escenas del mismo lugar; la pregunta se hace en esa misma cancha (era
+    # una azul de noche en el Short de Roland Garros). Si el Short pasa por dos estadios, la pregunta no toma ninguno
+    en_sede = [p for p in planes if p.get("sede")]
+    for d, p in zip(out, planes):
+        if p.get("sede"):
+            d["sede"] = p["sede"]
+        elif p.get("lugar") == "pregunta" and "sede" not in p:
+            for campo in ("sede", "superficie"):
+                if len({q.get(campo) for q in en_sede}) == 1 and en_sede[0].get(campo):
+                    d[campo] = en_sede[0][campo]
+            if en_sede and "noche" not in p and all(q.get("noche") is False for q in en_sede):
+                d["noche"] = False
+    return out
 
 
 def fichas(plan: dict) -> dict:
@@ -157,7 +179,7 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", 
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
-                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta"}     # tenis_lab3d y modelos_lab3d
+                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta", "jabalina"}     # tenis_lab3d y modelos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo",
@@ -169,7 +191,7 @@ SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
 CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador",
-          "persona", "acompana", "equipo", "rival", "gorro"}
+          "persona", "acompana", "equipo", "rival", "gorro", "sede"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -233,9 +255,9 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
     if lugar not in SETS and lugar not in CANCHAS:
         out.append(f"lugar {lugar}")
-    if lugar in CANCHAS and accion not in ACCIONES and accion not in JUGADA and DE_UN_LUGAR.get(accion) != lugar:
+    if lugar in CANCHAS and accion not in ACCIONES and accion not in JUGADA and lugar not in DE_UN_LUGAR.get(accion, ()):
         out.append(f"acción {accion}")
-    if obj and obj not in OBJETOS:
+    if obj and obj not in OBJETOS and not _playera_lista(obj):
         out.append(f"objeto {obj}")
     if plan.get("camiseta") and plan["camiseta"] not in PLAYERAS:
         out.append(f"camiseta {plan['camiseta']}")
@@ -250,6 +272,8 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"pelo {plan['pelo']}")
     if plan.get("superficie", "dura") not in {"dura", *SUPERFICIES}:
         out.append(f"superficie {plan['superficie']}")
+    if plan.get("sede") and not (sedes_lab3d.lista(plan["sede"]) and sedes_lab3d.ficha(plan)):
+        out.append(f"sede {plan['sede']}")          # sin dibujo todavía, o es de otro lugar
     out += _falta_elenco(plan, deporte)
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
         out.append(f"campo {k}")
@@ -263,6 +287,12 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     from . import ilustrado
     plan = {**(sigue or {}), **ilustrado._plan(sc, idx, deporte)}
     plan["fichas"] = fichas(plan)
+    f = sedes_lab3d.ficha(plan)
+    if f:                              # de día o de noche y la cancha, como son ahí, si el guion no lo dice
+        if plan.get("noche") is None:
+            plan["noche"] = bool(f.get("noche"))
+        if f["lugar"] == "tenis" and plan["sede"] in sedes_lab3d.SUPERFICIE:
+            plan.setdefault("superficie", sedes_lab3d.SUPERFICIE[plan["sede"]])
     if re.search(r"\bmide el viento\b|\banem[óo]metro\b", sc.get("narration_es", "").lower()) and plan.get("lugar") == "pista":
         plan["aparato"] = "anemometro"      # la voz habla del aparato que está junto a la pista: se ve y se señala
     if plan.get("lugar") == "bandera" and plan.get("pais"):
@@ -271,6 +301,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         local, visita, a, b = plan["marcador"]
         plan["cifra"] = {"valor": f"{a} - {b}"}
         plan["telas"] = [str(tela_equipo(local)), str(tela_equipo(visita))]
+    if plan.get("lugar") == "taller" and re.search(r"\bpiedra\b.*\bcapas?\b|\bcapas?\b.*\bpiedra\b", sc.get("narration_es", "").lower()):
+        plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
     c = plan.get("cifra") or {}
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),

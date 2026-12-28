@@ -219,6 +219,94 @@ def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
             "puntos": [(x, y, z) for x in (-1.15, 1.15) for y in (-0.2,) for z in (abajo, 4.75)]}
 
 
+# ---------------------------------------------------------------- el peloteo
+
+# El golpe de derecha, clave por clave: segundos respecto al golpe, mano derecha y mano izquierda vistas desde el torso (en
+# tamaños del personaje: +x a su izquierda, -y al frente, z sobre la cadera), giro del torso y cuánto se agacha.
+_DERECHA = [(-0.78, (-0.20, -0.36, 0.16), (0.10, -0.38, 0.20), 0.0, 0.02), (-0.36, (-0.50, 0.02, 0.26), (0.16, -0.46, 0.30), -52.0, 0.05),
+            (-0.14, (-0.52, -0.06, 0.10), (0.26, -0.40, 0.26), -38.0, 0.06), (0.0, (-0.44, -0.30, 0.13), (0.34, -0.20, 0.20), 6.0, 0.045),
+            (0.14, (-0.18, -0.46, 0.30), (0.32, -0.12, 0.14), 34.0, 0.03), (0.34, (0.12, -0.38, 0.46), (0.26, -0.20, 0.10), 48.0, 0.02),
+            (0.80, (-0.20, -0.36, 0.16), (0.10, -0.38, 0.20), 0.0, 0.02)]
+
+
+def _claves(golpes: list) -> list:
+    """Las claves de todos sus golpes seguidos; entre uno y otro vuelve a esperar con la raqueta al frente."""
+    out = []
+    for t in golpes:
+        out += [(t + c[0], *c[1:]) for c in _DERECHA if not out or t + c[0] > out[-1][0] + 0.1]
+    return out
+
+
+def _empunada(codo: Vector, mano: Vector, frente: Vector) -> tuple:
+    """(giro de la raqueta, hacia dónde van los dedos vistos desde ella): sigue la línea del antebrazo, un poco hacia arriba con el
+    brazo de lado y hacia el frente con el brazo colgando; así la muñeca casi no se dobla."""
+    brazo = (mano - codo).normalized()
+    ref = Vector((0, 0, 1)) * (1 - abs(brazo.z)) + frente * (0.25 + abs(brazo.z))
+    ref = (ref - brazo * ref.dot(brazo)).normalized()
+    g = _ejes(brazo * 0.72 + ref * 0.69, ref.cross(brazo))
+    return g, g.transposed() @ brazo
+
+
+def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
+    """El protagonista de este lado de la red y su rival del otro, los dos con raqueta: la pelota sale de unas cuerdas y llega a
+    las otras. El último golpe es el punto ganador y el protagonista voltea a festejarlo (antes pegaban con la mano vacía)."""
+    from sports import tiempos as T
+    sc = bpy.context.scene
+    E.red_tenis()
+    golpes = T.golpes_tenis(frames / fps, fps, 1)
+    gana = golpes[-1][0]
+    donde, red = {}, E.Y_RED_TENIS
+    for quien, (x, y, rumbo) in enumerate(((-1.0, red - 3.5, math.pi), (2.0, red + 3.3, 0.0))):
+        p = P.Personaje("rival" if quien else "jugador", (x, y, 0), 2.3, mira=rumbo, **(P.otro(1) if quien else P.prota()))
+        s, pr, pl = p.s, None, None
+        mios = [f for f, q in golpes if q == quien]
+        claves = _claves([(f - 1) / fps for f in mios])
+        tgana = (gana - 1) / fps
+        for f in range(1, frames + 1):
+            t = (f - 1) / fps
+            der, izq, gira, baja = P._curva(claves, t)
+            voltea = _suave((t - tgana - 0.45) / 0.6) if not quien else 0.0
+            puno = _suave((t - tgana - 0.7) / 0.35) if not quien else 0.0
+            bombea = 0.035 * math.sin(2 * math.pi * 2.2 * t) * puno
+            mece = math.sin(2 * math.pi * 1.1 * t + 2 * quien)
+            der = der.lerp(Vector((-0.33, -0.12, 0.02)), puno)                 # festeja con el puño izquierdo y la raqueta abajo
+            izq = izq.lerp(Vector((0.27, -0.27, 0.44 + bombea)), puno)
+            baja = baja + 0.006 * mece
+            gira *= 1 - puno
+            raiz = p.alto_cadera - baja * s
+            pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=(-0.6, 0.5, -0.6))
+            pl, (hl, cl) = P._brazo_hacia(s, 1, izq * s, pl, polo=(0.6, 0.3, -0.7))
+            p.pose(f, pos=Vector((x, y, raiz)), mira=rumbo - (math.pi - 0.15) * voltea if not quien else rumbo, inclina=9 * (1 - puno), gira=gira,
+                   cabeza=4 - 8 * puno, cabeza_gira=-0.75 * gira, eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
+                   abrep_l=-9, abrep_r=-9, **P._piernas_plantadas(p, raiz, 0.02 * s))
+        p.dedos_actor, p.cara_actor = {"l": "puno" if not quien else "relajada"}, "sonrisa"
+        ruta, dedos = {}, None
+        for f in range(1, frames + 1):
+            sc.frame_set(f)
+            bpy.context.view_layer.update()
+            codo, mano = (p.j[k].matrix_world.translation for k in ("codo_r", "mano_r"))
+            m = p.torso.matrix_world.to_3x3().normalized()
+            g, dedos = _empunada(codo, mano, m @ Vector((0, -1, 0)))
+            hombro = p.j["hombro_r"].matrix_world.translation
+            v = mano - hombro
+            ruta[f] = (hombro + v * min(1.0, 0.45 * s / v.length), g)
+            if (f, quien) in golpes:
+                donde[f] = ruta[f][0] + g @ Vector((0, -0.09, ARO * LARGO * s))
+        en_mano(p, "r", ruta, (0.0, 1.0, 0.0), tuple(dedos), (-0.6, 0.4, -0.6))
+    sc.frame_set(1)
+    radio = 0.115                                             # más grande que la de verdad: el rival está a siete metros
+    o, fo = E.balon("tenis", tuple(donde[golpes[0][0]]), radio)
+    for (fa, _), (fb, _) in zip(golpes, golpes[1:]):
+        for f in range(max(1, fa), fb + 1):
+            o.location = T.balistica(tuple(donde[fa]), tuple(donde[fb]), (f - fa) / fps, (fb - fa) / fps)
+            o.keyframe_insert("location", frame=f)
+    E.tiro(o, fo, tuple(donde[gana]), (-3.4, red + 5.0, radio + 0.2), gana, 0.7, fps, rebote=0.7)
+    con_cifra = bool((plan.get("cifra") or {}).get("valor"))
+    arriba = cifra(0.0, 5.3) if con_cifra else 4.9
+    return {"mira_fija": True, "cerca": 4.5, "cifra_lista": True, "ancho": 1.9, "toma": 4, "mira_z": (0.2 + arriba) / 2,
+            "puntos": [(-2.0, -0.7, 0.1), (0.6, -0.7, 0.1), (-1.9, -0.5, 4.4), (2.7, red + 3.3, 4.3)]}
+
+
 # ---------------------------------------------------------------- la raqueta de cerca: «cada raquetazo gasta el fieltro»
 
 def raquetazo(plan: dict, frames: int, fps: int, cifra) -> dict:

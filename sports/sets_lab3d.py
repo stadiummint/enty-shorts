@@ -280,6 +280,35 @@ def mesa(x: float, y: float, alto: float, ancho: float, fondo: float) -> None:
             caja("pata", (x + sx * (ancho / 2 - 0.16), y + sy * (fondo / 2 - 0.14), (alto - 0.16) / 2), (0.16, 0.16, alto - 0.16), pata)
 
 
+def capas(x: float, y: float, z: float) -> float:
+    """El corte de una cancha de arcilla sobre la mesa, de abajo hacia arriba: piedra, grava, caliza blanca y una capa delgada
+    de ladrillo molido. Regresa la altura de su cara de arriba."""
+    r = random.Random(12)
+    ancho, fondo = 1.5, 0.95
+    gris, claro = E.material("lab_roca", (0.13, 0.135, 0.15), 0.9), E.material("lab_grava", (0.33, 0.3, 0.27), 0.9)
+    tierra = E.material("lab_tierra", (0.06, 0.055, 0.055), 0.95)
+    for alto, tam, mat in ((0.36, 0.115, gris), (0.22, 0.055, claro)):
+        caja("capa", (x, y, z + alto / 2), (ancho - 0.06, fondo - 0.06, alto), tierra, 0.0)
+        partes = []
+        for lado, largo in (("frente", ancho), ("izq", fondo), ("der", fondo)):       # las piedras asoman por las caras que se ven
+            for i in range(int(largo / (1.5 * tam))):
+                for j in range(max(1, int(alto / (1.6 * tam)))):
+                    a = -largo / 2 + (i + 0.5 + r.uniform(-0.2, 0.2)) * 1.5 * tam
+                    h = z + min(alto - tam * 0.8, max(tam * 0.8, (j + 0.5 + r.uniform(-0.15, 0.15)) * 1.6 * tam))
+                    pos = (x + a, y - fondo / 2 + 0.02, h) if lado == "frente" else (x + (ancho / 2 - 0.02) * (1 if lado == "der" else -1), y + a, h)
+                    bpy.ops.mesh.primitive_ico_sphere_add(radius=tam * r.uniform(0.75, 1.0), subdivisions=2, location=pos,
+                                                          rotation=(r.random() * 3, r.random() * 3, r.random() * 3))
+                    o = bpy.context.object
+                    o.scale = (1.0, r.uniform(0.7, 0.95), r.uniform(0.7, 0.95))
+                    o.data.materials.append(mat)
+                    o["sin_choque"] = 1
+                    partes.append(o)
+        z += alto
+    caja("capa", (x, y, z + 0.09), (ancho, fondo, 0.18), E.material("lab_caliza", (0.82, 0.8, 0.74), 0.9), 0.015)
+    caja("capa", (x, y, z + 0.18 + 0.03), (ancho, fondo, 0.06), E.material("lab_ladrillo", (0.52, 0.12, 0.04), 0.95), 0.012)
+    return z + 0.24
+
+
 # ---------------------------------------------------------------- modelos
 
 def guantes_boxeo(pos, alto: float):
@@ -423,7 +452,7 @@ def canasta_chica(pos, alto: float):
     return _juntar(partes, "canasta", pos)
 
 
-PLAYERA = None      # [color, cuello] en hex cuando la playera es la de un equipo (lab3d.parecido); None = la del líder
+PLAYERA = None      # colores y dibujo de su ficha cuando la playera es la de un equipo (lab3d.parecido); None = la del líder
 
 
 def _tela_camiseta(lunares: bool, cierre: bool) -> Path:
@@ -431,8 +460,25 @@ def _tela_camiseta(lunares: bool, cierre: bool) -> Path:
     puños y cierre. El dibujo se proyecta sobre el modelo."""
     from PIL import Image, ImageDraw
     n = 1024
-    im = Image.new("RGB", (n, n), (246, 246, 243) if lunares else PLAYERA[0] if PLAYERA else (255, 192, 0))
+    im = Image.new("RGB", (n, n), (246, 246, 243) if lunares else PLAYERA.get("color", "#f8d62b") if PLAYERA else (255, 192, 0))
     d = ImageDraw.Draw(im)
+    if PLAYERA and not lunares:                    # el dibujo de la playera va en el tronco (del 25% al 75% del ancho)
+        patron, otro, k = PLAYERA.get("patron"), PLAYERA.get("color2", "#ffffff"), int(PLAYERA.get("rayas", 3))
+        a, b = n * 0.24, n * 0.76
+        if patron == "rayas":                      # k rayas repartidas, con una al centro
+            w = (b - a) / (2 * k + 1)
+            for i in range(k):
+                d.rectangle((a + (2 * i + 1) * w, 0, a + (2 * i + 2) * w, n), fill=otro)
+        elif patron == "aros":
+            for i in range(k):
+                d.rectangle((0, n * (0.2 + 0.7 * (2 * i + 1) / (2 * k + 1)), n, n * (0.2 + 0.7 * (2 * i + 2) / (2 * k + 1))), fill=otro)
+        elif patron == "mitades":
+            d.rectangle((n / 2, 0, n, n), fill=otro)
+        elif patron == "franja_pecho":
+            d.rectangle((a, n * 0.36, b, n * 0.48), fill=otro)
+        if PLAYERA.get("manga"):
+            d.rectangle((0, 0, n * 0.225, n), fill=PLAYERA["manga"])
+            d.rectangle((n * 0.775, 0, n, n), fill=PLAYERA["manga"])
     if lunares:
         paso = n / 8.5
         for j in range(-1, 12):
@@ -504,7 +550,8 @@ def camiseta(pos, alto: float, lunares: bool, cierre: bool = True):
     borde.thickness, borde.offset = 0.012 * h, -1.0
     bpy.ops.mesh.primitive_torus_add(major_radius=0.102 * h, minor_radius=0.017 * h, location=(0, 0.0, 0.372 * h),
                                      rotation=(math.radians(14), 0, 0), major_segments=48)
-    tono = (0.6, 0.012, 0.02) if lunares else tuple((int(PLAYERA[1][k:k + 2], 16) / 255) ** 2.2 for k in (1, 3, 5)) if PLAYERA else (0.72, 0.36, 0.0)
+    cinta = (PLAYERA or {}).get("cuello") or (PLAYERA or {}).get("color", "#f8d62b")
+    tono = (0.6, 0.012, 0.02) if lunares else tuple((int(cinta[k:k + 2], 16) / 255) ** 2.2 for k in (1, 3, 5)) if PLAYERA else (0.72, 0.36, 0.0)
     cuello = _pon(bpy.context.object, "cuello", E.material(f"lab_cuello_{int(lunares)}", tono, 0.7))
     cuello.scale = (1.0, 0.8, 1.6)
     return _juntar([cuerpo, cuello], "camiseta", pos)

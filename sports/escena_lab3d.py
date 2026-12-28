@@ -21,9 +21,11 @@ from sports import tenis_lab3d as N
 from sports import fichas_lab3d as K
 from sports import futbol_lab3d as F
 from sports import lab3d
+from sports import lanzar_lab3d as L
 from sports import modelos_lab3d as M
 from sports import reparto_lab3d as X
 from sports import ropa_lab3d as R
+from sports import sedes_lab3d
 from sports import sets_lab3d as S
 
 PLATA = (0.75, 0.76, 0.78)
@@ -294,15 +296,19 @@ def objeto3d(nombre: str, pos, alto: float):
         return S.camiseta(pos, alto, nombre.endswith("lunares"), P.ROPA == "ciclismo")
     if nombre == "raqueta":
         return N.raqueta(alto, pos)
+    if nombre == "jabalina":                   # parada en diagonal, con la punta hacia arriba
+        o = L.jabalina(alto, pos)
+        o.rotation_euler = (0, math.radians(-62), 0)
+        return o
     if nombre in M.OBJETOS:
         return M.objeto(nombre, pos, alto)
     return None
 
 
 # de canto no se reconocen (el balón de americano, de punta, parecía un barril): se mecen de frente en vez de girar
-PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", "raqueta", *M.OBJETOS}
+PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", "raqueta", "jabalina", *M.OBJETOS}
 # cuánto hay del centro a la base, en partes de `alto` (lo demás mide `alto` de arriba a abajo)
-MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48, "goggles": 0.23, "camiseta_amarilla": 0.4, "camiseta_lunares": 0.4, **M.MEDIO}
+MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48, "goggles": 0.23, "camiseta_amarilla": 0.4, "camiseta_lunares": 0.4, "jabalina": 0.45, **M.MEDIO}
 
 
 def sobre(nombre: str, x: float, y: float, base: float, alto: float):
@@ -517,6 +523,8 @@ def coser(p, f0: int, f1: int, fps: int, centro: Vector, radio: float, fase: flo
 TORRES = (0.08, 0.29, 0.5, 0.71, 0.92)       # dónde van los reflectores, en partes del ancho del telón
 PISO = 1734                                  # fila del telón donde está el piso (z = 0)
 LAMPARAS = [True]                            # si el telón de esta escena lleva reflectores (lo decide preparar)
+DE_DIA = [False]                             # si la escena es a pleno sol (lo decide preparar)
+BAJO_TECHO = {"gimnasio", "alberca", "hielo"}
 AL_AIRE = {"golf", "ciclismo"}               # sin gradas: el fondo son lomas y árboles
 
 
@@ -538,12 +546,15 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
                 P.EQUIPOS[k] = antes
         blanco = plan["camiseta"] == "blanco"         # en tenis, de blanco es de pies a cabeza (Wimbledon)
         P.EQUIPOS[mio] = (color, antes[1] if not blanco else (0.9, 0.9, 0.9) if deporte == "tenis" else (0.02, 0.05, 0.15))
+    sede = sedes_lab3d.ficha(plan)
+    dentro = sede and (sede["lugar"] in BAJO_TECHO)
+    DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "taller", "fabrica", *BAJO_TECHO}
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
-    LAMPARAS[0] = plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
+    LAMPARAS[0] = not sede and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
     en_playa = plan.get("lugar") == "playa"
     if en_playa:
         campo_png = M.arena(E.TEX / "arena.png", deporte == "voleibol")
-    fondo = M.fondo_playa(PISO) if en_playa else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0])
+    fondo = M.fondo_playa(PISO) if en_playa else sedes_lab3d.telon(plan["sede"], plan.get("noche")) if sede else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0])
     fondo.save(E.TEX / f"tribuna_{deporte}.png")
     # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
     from PIL import Image, ImageOps
@@ -674,6 +685,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                 R.tela_de_equipo(act, playera)
             if plan.get("lugar") not in ("taller", "fabrica") and not getattr(p, "de_largo", False):
                 R.de_corto(act, deporte)
+            if deporte in R.DE_TENIS or plan.get("lugar") in ("taller", "fabrica"):
+                R.tenis(E, act, playera, plan.get("lugar") in ("taller", "fabrica") or deporte not in R.SHORTS)
             if deporte == "futbol" or plan.get("lugar") == "estadio" and deporte != "americano":
                 R.uniforme_futbol(E, act, playera, getattr(p, "guantes", False))
         if deporte == "natacion":
@@ -697,6 +710,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             suyos = [f for f in cuadros if f in ag["ruta"]]
             A.agarrar(act, ag["ruta"], ag["r"], ag["manos"], suyos, ag.get("polos"))
             A.gestos(act, [(suyos[0], suyos[-1], {lado: ag["dedos"] for lado in ag["manos"]})] if suyos else [])
+        if getattr(p, "soltar", None):                       # después de lanzar, la mano se abre
+            A.gestos(act, [(*p.soltar, {"r": "relajada"})])
+        if getattr(p, "guante_puesto", False):
+            L.poner_guante(p, act, cuadros)
         ag = getattr(p, "agarre", None)
         if ag:
             suyos = [f for f in cuadros if f in ag["ruta"]]
@@ -889,6 +906,8 @@ def iluminar() -> None:
     """Luz de estudio del laboratorio. El telón solo brilla por sí mismo: ninguna luz lo toca (el contraluz, que cuelga
     pegado a él, le pintaba una cuña de luz con orilla dura en todas las escenas). La luz de frente baja un tercio: con las
     tres casi iguales, caras y ropa salían planas y lavadas."""
+    if DE_DIA[0]:
+        _sol()
     fondo = bpy.data.collections.new("sin_luces")
     for o in bpy.data.objects:
         for m in (o.data.materials if o.type == "MESH" else ()):
@@ -906,6 +925,20 @@ def iluminar() -> None:
             o.light_linking.receiver_collection = fondo
             if abs(o.location.x) < 0.01 and abs(o.location.y + 8) < 0.01:
                 o.data.energy *= 0.7
+
+
+def _sol() -> None:
+    """Escena de día: el sol pone la luz y la sombra en el piso, y el cielo rellena de azul. Las lámparas del estudio, que son
+    de noche de estadio, bajan y pierden su color: con ellas al parejo la piel salía gris y nadie tenía sombra."""
+    cielo = bpy.context.scene.world.node_tree.nodes["Background"]
+    cielo.inputs[0].default_value, cielo.inputs[1].default_value = (0.55, 0.74, 1.0, 1), 0.7
+    for o in bpy.data.objects:
+        if o.type == "LIGHT":
+            o.data.energy *= 0.3
+            o.data.color = (1.0, 0.97, 0.92)
+    bpy.ops.object.light_add(type="SUN", location=(-6, -6, 12), rotation=(math.radians(38), math.radians(-32), 0))
+    sol = bpy.context.object.data
+    sol.energy, sol.angle, sol.color = 4.2, math.radians(2), (1.0, 0.9, 0.74)
 
 
 def _rebote_gris(nt) -> None:
@@ -1186,7 +1219,7 @@ def _marco(x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> list:
 
 def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
-    E = S.E = F.E = C.E = N.E = X.E = modulo
+    E = S.E = F.E = C.E = N.E = X.E = L.E = modulo
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
     F.TOMAS.clear()
@@ -1219,6 +1252,9 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         M.playa(deporte == "voleibol")
     if obj == "garrocha" and lugar == "pista":
         M.foso_garrocha()
+    if plan.get("sede") == "st-andrews" and lugar == "golf":      # el puente Swilcan, de piedra y con volumen, detrás de quien habla
+        sedes_lab3d.puente(E, S, 0.6, 4.4, 5.2)
+        E.bandera_hoyo((-3.4, 6.8, 0))
     if lab3d.es_tiro(plan, deporte):
         return _tiro(plan, frames, fps)
     if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
@@ -1229,12 +1265,16 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         F.porteria_de_fondo(1 if accion == "senalar" else -1, plan["porteria"] != "sin_red")
     if accion == "croquet" and lugar == "golf":
         return _croquet(plan, frames, fps)
+    if accion == "lanzar":
+        return L.lanzar(plan, deporte, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8), objeto3d)
     if accion == "festejar":
         return _festejo(plan, frames, fps)
     if accion == "juntos":
         return _juntos(plan, deporte, frames, fps)
     if accion == "senalar":
         return _senala(plan, deporte, frames, fps)
+    if lugar == "tenis" and accion in lab3d.JUGADA:
+        return N.peloteo(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if lugar == "tenis" and accion in ("presentar", "sostiene") and (obj or "pelota_tenis") in N.SUYOS:
         return N.botar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4), objeto3d)
     if plan.get("titulo") and accion is None:         # sola a media cancha salía del tamaño de un dedo: mejor señala la palabra
@@ -1255,7 +1295,7 @@ def _bandera(plan, frames, fps):
 
 # cuánto mide de ancho lo que se enseña con las dos manos, en partes de `alto`: las manos van en sus orillas, no encima
 ANCHO = {"cronometro": 0.84, "camiseta_amarilla": 0.62, "camiseta_lunares": 0.62}
-ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "raqueta": 2.0, **M.CHICO}      # en la columna que comparte cuadro con una persona
+ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "raqueta": 2.0, "jabalina": 2.7, **M.CHICO}      # en la columna que comparte cuadro con una persona
 
 
 # las que caben en una mano: del tamaño de la cabeza no se creía que fueran pelotas de verdad (crítica del 25 dic, 080)
@@ -1400,15 +1440,19 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
         base, alto = (1.6, 0.62) if chica else (1.0, ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.5))
         if en_mesa:
             S.mesa(1.5, -0.35, 1.0, 2.5, 1.3)
+            if plan.get("aparato") == "capas":
+                base = S.capas(1.4, -0.4, 1.0)
+            if nombre in PELOTAS:
+                alto = 0.42
         else:
             pedestal(1.4, -0.4, base, 0.45 if chica else 0.7)
         o, _ = sobre(nombre, 1.4, -0.4, base, alto)
         E.aparecer(o, int(0.2 * fps), fps)
         girar(o, frames, plano=nombre in PLANOS)
-        objetivo = Vector((1.4, -0.4, base + 0.4 + alto / 2))
+        objetivo = Vector((1.4, -0.4, base + (0.4 if plan.get("aparato") != "capas" else -0.4) + alto / 2))
         if con_cifra:
             arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.8)
-        marco = _marco(-2.0, 2.05, 0.5, 4.4)
+        marco = _marco(-2.0, 2.05 if plan.get("aparato") != "capas" else 2.3, 0.5, 4.4)
     elif con_cifra:
         arriba = _cifra(plan, 0.15, 5.0, fps, maximo=3.8)
         objetivo = Vector((0.95, 0.2, 5.0))
@@ -1519,7 +1563,8 @@ GRANDES = {"balon": 0.3, "balon_cafe": 0.3, "balon_azteca": 0.3, "balon_tango": 
 
 def _marco_presenta(plan, fps):
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
-    arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.4)
+    # sin palabra debajo, el número y el título bajaban hasta la frente de quien habla
+    arriba = _cifra(plan, 0.0, 4.75 if plan.get("palabra") else 5.2, fps, maximo=3.4)
     return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4,
             "puntos": _marco(-1.1, 1.1, 1.9 if con_cifra else 2.0, 4.9, -0.2)}
 

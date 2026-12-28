@@ -78,6 +78,7 @@ Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para da
 `sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` y `sports/modelos_lab3d.py` (cuartos, modelos y la playa), `sports/ropa_lab3d.py` (uniformes, gorra, goggles y pelo),
 `sports/futbol_lab3d.py` (portería, balón, tomas y el tiro), `sports/ciclismo_lab3d.py` (la moto, los cascos y las tomas de carretera),
 `sports/tenis_lab3d.py` (la raqueta y la pelota a su tamaño, botarla y pegarle), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) y
+`sports/sedes_lab3d.py` (los estadios y lugares reales de `data/sports/sedes.json`; `python -m sports.sedes_lab3d hoja.jpg` los pinta todos), `sports/lanzar_lab3d.py` (el pitcher, el pase y la jabalina) y
 `sports/fichas_lab3d.py` (las personas y uniformes reales de `data/sports/reparto.json`: piel, cara, peinado, barba, lentes, gorro y ropa sobre el actor Snow) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
 protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
@@ -110,20 +111,20 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 
 | Fechas | Qué se hace | Está listo cuando |
 |---|---|---|
-| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
+| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
 | 3 al 9 ene | Que cada deporte se juegue como ya se juega el fútbol: tomas con corte, manos y objeto que se tocan, uniforme completo. Orden: básquet, béisbol, tenis, atletismo, natación y los demás según cuántos guiones tengan en la cola | cada deporte de la cola tiene su jugada, y un video de prueba completo de tres deportes que no sean fútbol pasa la crítica |
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
 
 - **Personas y lugares reales (SM, 26 dic):** desde hoy el 2D dibuja a los deportistas, uniformes, trofeos y estadios de la vida real.
   El 3D tiene que mostrar lo mismo antes del 17 de enero y con las mismas fichas (`reparto.json` y `sedes.json`), no con otras. El medidor
-  ya viste a las personas y los equipos (`fichas_lab3d`, 26 dic) y cuenta como faltante lo que todavía no sabe: la `sede` (22 escenas, lo que
-  más falta), el casco de americano, la máscara de portero y el rival en una jugada que no sea `juntos`. La estatura de la ficha no se aplica.
+  ya viste a las personas y los equipos (`fichas_lab3d`, 26 dic) y pone el estadio de la `sede` (`sedes_lab3d`, 27 dic: las 24 fichas; una sede
+  nueva sin dibujo la detecta `tests/test_lab3d.py`). Cuenta como faltante lo que todavía no sabe: el casco de americano, la máscara de portero y el rival en una jugada que no sea `juntos`. La estatura de la ficha no se aplica.
 - **Tiempo de máquina:** el Short de prueba del 24 dic (27.8 s) usó 6.7 horas de máquina repartidas en 20. Siete Shorts son unas 47
   horas: cerca de 2 horas y media con las 20 máquinas libres, y a las 3:30 AM empieza el largo. Si el ensayo no cabe, se baja el tiempo por pedazo
   o se produce un día antes; no se quita calidad ni se atrasa un video.
-- **Lo que falta en tenis (25 dic, 059):** el punto más largo del tenis sin un peloteo entre dos; las manecillas del cronómetro no se mueven en 5
-  segundos. Ya hay raqueta y pelota a escala, alguien que la bota en las cuerdas y el raquetazo de cerca. Lo mismo se busca en los demás deportes.
+- **Lo que falta en tenis (25 dic, 059):** las manecillas del cronómetro no se mueven en 5 segundos (tampoco en el 111). Ya hay peloteo entre dos
+  (27 dic, `tenis_lab3d.peloteo`), raqueta y pelota a escala, alguien que la bota en las cuerdas y el raquetazo de cerca. Lo mismo se busca en los demás deportes.
 - **Al encender el 3D** se cambian el mismo día la prueba que prohíbe el laboratorio en los flujos que publican (`tests/test_lab3d.py`), `SPORTS_ESTILO`
   en `sports-diario.yml`, «Volumen y estilo actuales» de `CLAUDE.md`, `GUIONISTA-SPORTS.md`, la tarea diaria del laboratorio y los documentos.
 - **Los largos** siguen en su 3D de siempre; pasarles la portería y el balón nuevos espera la decisión de SM.
@@ -190,6 +191,15 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | El balón antiguo era una bola café lisa, y en las demás escenas del mismo Short salía uno moderno | 115 | `modelos_lab3d.cuero` (tiras, costura hundida y agujetas) y el mismo balón en todo el Short; también los de 1978, 1982 y 1986 (`futbol_lab3d.texturas_triadas`) |
 | Corrían con las manos abiertas | 123 escenas 1 y 3 | puños cerrados en la carrera |
 | El puño de quien piensa quedaba en el pecho | 115 y 123 escena 0, con Snow | `escena_lab3d.pensar` mide el cuello de cada actor |
+| Todos los estadios eran el mismo, de noche: Roland Garros, El Molinón y el Azteca con la misma tribuna; la pregunta de Roland Garros, en una cancha azul | hoja del 27 dic, 119 y 111 | `sedes_lab3d.telon`: el lugar de la ficha, de día o de noche como es; la pregunta toma la sede y la superficie del Short si solo hay una (`lab3d.elenco`). Lo mide `faltantes` (`sede …`) |
+| Escenas de día con luz de noche: piel gris y nadie con sombra en el piso | 111 y 119 | `escena_lab3d._sol`: sol con sombra, cielo azul que rellena y las lámparas del estudio bajan |
+| El peloteo se jugaba con las manos vacías y el festejo caía a mitad de la escena | 119 escena 3 | `tenis_lab3d.peloteo`: los dos con raqueta, la pelota sale de unas cuerdas y llega a las otras, y el punto se festeja al final |
+| Sandalias en la cancha (tenis, básquet, voleibol, atletismo, béisbol, americano, golf) y en el taller | 119 | `ropa_lab3d.tenis`: calceta y zapato cerrado del color de la playera |
+| Las manos no llegaban al balón y al mecerlo se hundían en él (hasta 15% del radio) | 111 escena 4, con Snow | `actuacion_lab3d.sostener`: el balón va más cerca del pecho y gira menos |
+| La voz contaba las capas de la cancha y en la mesa había solo una pelota del tamaño de la cabeza | 119 escena 2 | `lab3d.plan_3d` lee la voz (`aparato: capas`) y `sets_lab3d.capas` pone el corte de piedra, grava, caliza y ladrillo; la pelota va chica |
+| Quien lanza salía con la jugada de siempre (bateo o patada) | 072, 073, 102, 117 y 128 | `lanzar_lab3d`: carga, paso, salida y remate; el pitcher con guante y la jabalina a escala |
+| El título sin palabra debajo tapaba la frente de quien habla | 096 escena 2 | `_marco_presenta`: sube cuando no hay palabra |
+| Calceta a manchas sobre el pantalón largo | 078 escena 3, primera vuelta del 27 dic | con Snow de pantalón largo no lleva calceta |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 
@@ -370,7 +380,7 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
   lleva azul y amarillo.
 - Sports (revisión del 25 dic): la mascota salchicha sale café aunque la voz diga cabeza y cola azul claro; el guante «color piel» sale café;
   el gol olímpico se tira de frente y no desde la esquina; nadie salta con la garrocha y la de metal o fibra se ve igual que la de bambú;
-  en la playa juegan con zapatos. En el laboratorio 3D falta actuar `accion: lanzar` (nueva en el 2D).
+  en la playa juegan con zapatos. El laboratorio 3D ya actúa `accion: lanzar` (27 dic).
 - Largos de Sports (revisión del 25 dic): un poste del arco de meta pasa por delante de los corredores.
 - Stories (revisión del 25 dic): no hay cara de enojo y «Enojo» se enseña con la triste; el libro queda junto a Tito cuando Enty lo
   abraza; Nubi y Tito no se suben a la hoja-barco.
@@ -407,11 +417,11 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 84.5% de la cola (26 dic). Falta, en
-  orden: los estadios reales (`sede`), `lanzar`, la vista de la T, la máscara de portero y el casco de americano, trapear, imprenta con su periódico, lodo, parque y trabajar (`python -m sports.lab3d --cola` da la lista al día).
-- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 25 dic: en el hockey juegan con sandalias, sin patines ni casco (084); en tenis falta el peloteo entre dos; en la playa juegan con tenis (van descalzos); la jugada genérica de béisbol con cifra (029) deja
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 94.8% de la cola (27 dic). Falta, en
+  orden: la vista de la T, el rival en la jugada y la máscara de portero y el casco de americano, trapear, imprenta con su periódico, lodo, parque y trabajar (`python -m sports.lab3d --cola` da la lista al día).
+- Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 25 dic: en el hockey juegan con sandalias, sin patines ni casco (084); en la playa juegan con tenis (van descalzos); la calceta y la lengüeta del tenis se ven recortadas de cerca y el cuello de la playera suelta sale dentado (27 dic, 107 y 075); la jugada genérica de béisbol con cifra (029) deja
   al personaje chico; en la carrera los corredores no salen de los bloques
-  cuando la voz habla de la salida; el calzado es el mismo en todos los deportes menos fútbol; sin `persona` ni `equipo`, el uniforme
+  cuando la voz habla de la salida; los estadios son un telón pintado: si la cámara gira mucho se nota que no tienen fondo (27 dic); sin `persona` ni `equipo`, el uniforme
   completo solo existe en fútbol; en las personas con ficha falta la estatura, y entre el cuello y el hombro queda una línea fina
   que se nota en un acercamiento sin playera (Broughton, 066); faltan los peinados `pico`, `largo` y `chongo`.
 - Los largos (3D de producción, `escena3d.porteria` y su balón) siguen con la portería chica y el balón de 5 pentágonos: SM los

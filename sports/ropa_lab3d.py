@@ -177,6 +177,18 @@ def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
             b.inputs["Roughness"].default_value = 0.35
 
 
+DE_TENIS = {"tenis", "basquet", "voleibol", "atletismo", "beisbol", "americano", "golf"}      # se veían las sandalias del actor
+
+
+def tenis(E, actor, color, de_largo: bool = False) -> None:
+    """Tenis del color de la playera con suela blanca y calceta corta. De blanco (Wimbledon), la calceta va más oscura: con
+    todo blanco parecían una sola bota."""
+    blanco = sum(color) > 2.2
+    if not (de_largo and actor.nombre == "snow"):         # su pantalón va pegado al tobillo: la calceta salía por la tela, a manchas
+        medias(actor, E.material(f"lab_calceta{int(blanco)}", (0.42, 0.44, 0.46) if blanco else (0.86, 0.86, 0.84), 0.8), 0.2)
+    botines(actor, (0.88, 0.88, 0.87) if blanco else tuple(c * 0.8 for c in color))
+
+
 def uniforme_futbol(E, actor, color, portero: bool = False) -> None:
     """Mangas, medias del color de la playera y botines; el portero, además, con guantes."""
     clave = "_".join(f"{c:.2f}" for c in color)
