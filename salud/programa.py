@@ -28,6 +28,9 @@ TZ = ZoneInfo("America/Mexico_City")
 
 # ---------------------------------------------------------------- horas de publicación (las ve el público)
 HORAS_SHORTS = ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"]   # 7 Shorts por canal
+# Sports suma un octavo Short a la 1 AM (SM, 28 dic: prueba de una semana, se mide el 4 ene). Se produce en la tanda
+# de las 3 AM y sale a la 1 AM del día siguiente. Lo copia a Facebook la corrida de atrasados de la 1:05 AM.
+HORAS_SHORTS_SPORTS = ["01:00"] + HORAS_SHORTS
 HORA_LARGO = "13:00"                                                             # 1 video largo por canal
 HORA_COMPILACION = "18:00"                                                       # compilación de Stories
 
@@ -44,7 +47,7 @@ PRODUCCION = [
     ("02:40", "largo-diario.yml", "Largo de Stories",
      "Produce 1 video largo y lo programa a la 1 PM del siguiente día libre"),
     ("03:00", "sports-diario.yml", "Shorts de Sports, tanda 2",
-     "Produce los 3 que faltan (5, 7 y 9 PM); también repite la tanda 1 si falló"),
+     "Produce los 4 que faltan (5, 7 y 9 PM y 1 AM del día siguiente); también repite la tanda 1 si falló"),
     ("03:30", "sports-largo.yml", "Largo de Sports",
      "Produce 1 video largo en 3D (unas 6 horas, sin acaparar las máquinas) para la 1 PM del siguiente día libre"),
     ("03:40", "compilacion.yml", "Compilación de Stories",
@@ -114,6 +117,11 @@ def entradas() -> list[tuple[str, str, str, str]]:
         for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):
             out.append((_mas(h, despues), flujo, f"Copia a Facebook e Instagram ({canal})",
                         f"Copia lo que acaba de salir ({cual} de las {h}) y lo mete en su lista de YouTube"))
+    # las horas que solo tiene Sports: solo su miniatura (la copia a redes la hace la corrida de atrasados de la 1:05)
+    for h in [h for h in HORAS_SHORTS_SPORTS if h not in HORAS_SHORTS]:
+        for antes in MINIATURA_ANTES_MIN:
+            out.append((_mas(h, -antes), "sports-miniaturas.yml", "Miniatura de Sports",
+                        f"Pone la miniatura del video que está por salir (el Short de las {h}); una por corrida"))
     out.append((_mas(HORA_COMPILACION, REDES_DESPUES_MIN + 1), "redes.yml", "Copia a Facebook e Instagram (Stories)",
                 f"Copia lo que acaba de salir (la compilación de las {HORA_COMPILACION}) y lo mete en su lista de YouTube"))
     for h in HORAS_ATRASADOS:
@@ -242,18 +250,18 @@ def errores() -> list[str]:
             err.append(f"Hay dos horarios a menos de 5 minutos ({a // 60:02d}:{a % 60:02d} y {b // 60:02d}:{b % 60:02d}): "
                        "el Reloj podría saltarse el segundo.")
     # 4. las horas de publicación son las mismas en todos los archivos que las usan
-    lista = ",".join(HORAS_SHORTS)
-    donde = {"enty/config.py": rf'"ENTY_SCHEDULE", "{lista}"', "sports/config.py": rf'"SPORTS_SCHEDULE", "{lista}"',
-             ".github/workflows/sports-diario.yml": rf"vars\.SPORTS_SCHEDULE \|\| '{lista}'",
+    lista, lista_sp = ",".join(HORAS_SHORTS), ",".join(HORAS_SHORTS_SPORTS)
+    donde = {"enty/config.py": rf'"ENTY_SCHEDULE", "{lista}"', "sports/config.py": rf'"SPORTS_SCHEDULE", "{lista_sp}"',
+             ".github/workflows/sports-diario.yml": rf"vars\.SPORTS_SCHEDULE \|\| '{lista_sp}'",
              "enty/largo.py": rf'HORA_LARGO = (os\.getenv\("[A-Z_]+", )?"{HORA_LARGO}"',
              "sports/largo.py": rf'HORA_LARGO = (os\.getenv\("[A-Z_]+", )?"{HORA_LARGO}"'}
     for rel, patron in donde.items():
         f = ROOT / rel
         if f.exists() and not re.search(patron, f.read_text(encoding="utf-8")):
             err.append(f"«{rel}» tiene horas de publicación distintas a las de salud/programa.py "
-                       f"(Shorts {lista}; largo {HORA_LARGO}).")
+                       f"(Shorts {lista}; Shorts de Sports {lista_sp}; largo {HORA_LARGO}).")
     chequeo = (ROOT / "salud" / "chequeo.py").read_text(encoding="utf-8")
-    if chequeo.count(str(HORAS_SHORTS).replace("'", '"')) != 2 or f'"horas": ["{HORA_LARGO}"]' not in chequeo:
+    if chequeo.count(str(HORAS_SHORTS).replace("'", '"')) != 1 or str(HORAS_SHORTS_SPORTS).replace("'", '"') not in chequeo or f'"horas": ["{HORA_LARGO}"]' not in chequeo:
         err.append("salud/chequeo.py revisa horas de publicación distintas a las de salud/programa.py.")
     if chequeo.count(f'"listo_desde": "{LISTO_DESDE}"') != 4:
         err.append(f"salud/chequeo.py debe exigir los videos de hoy desde las {LISTO_DESDE} en sus 4 líneas.")
