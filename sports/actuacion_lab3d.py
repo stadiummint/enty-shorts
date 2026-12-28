@@ -260,12 +260,12 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0
 
     def centro(f: int) -> Vector:
         t = (f - f0) / fps
-        ofrece = _suave((t - 0.5) / 0.9) * 0.05 * s + 0.012 * s * math.sin(1.7 * t)
-        return Vector((0.012 * s * math.sin(1.1 * t), -(0.17 * s + radio) - ofrece, 0.19 * s + 0.012 * s * math.sin(2.2 * t)))
+        ofrece = _suave((t - 0.5) / 0.9) * 0.02 * s + 0.012 * s * math.sin(1.7 * t)
+        return Vector((0.012 * s * math.sin(1.1 * t), -(0.13 * s + radio) - ofrece, 0.19 * s + 0.012 * s * math.sin(2.2 * t)))
 
     def giro(f: int) -> Matrix:
         t = (f - f0) / fps
-        return Matrix.Rotation(math.radians(17 * math.sin(2.1 * t + 0.4)), 3, "Y") @ Matrix.Rotation(math.radians(13 * math.sin(1.5 * t)), 3, "Z")
+        return Matrix.Rotation(math.radians(11 * math.sin(2.1 * t + 0.4)), 3, "Y") @ Matrix.Rotation(math.radians(8 * math.sin(1.5 * t)), 3, "Z")
     previo = {"l": None, "r": None}
     for f in range(f0, f1 + 1):
         c, g = centro(f), giro(f)

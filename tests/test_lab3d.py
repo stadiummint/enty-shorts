@@ -196,11 +196,11 @@ class Laboratorio(unittest.TestCase):
 
     def test_lo_que_solo_tiene_el_2d_no_cae_en_la_jugada_vieja(self):
         """El 26 dic, los balones de cada Mundial sacaban la portería chica o tiraban Blender (sin «numero»)."""
-        for obj in ("balon_1930", "medalla_1968", "playera_BRA", "playera_ARG-1986-azul"):
+        for obj in ("balon_1930", "medalla_1968"):
             plan = {"lugar": "objeto", "objeto": obj}
             self.assertIn(lab3d.parecido(plan)["objeto"], lab3d.OBJETOS)
             self.assertIn(f"objeto {obj}", lab3d.faltantes(plan, "futbol"))      # sigue pendiente en el medidor
-        self.assertEqual(lab3d.parecido({"objeto": "playera_ARG-1986-azul"})["tela_playera"][0], "#2450ae")
+        self.assertEqual(lab3d.parecido({"objeto": "playera_ARG-1986-azul"})["tela_playera"]["color"], "#2450ae")
 
     def test_personas_y_equipos_reales_del_26_de_diciembre(self):
         """La persona y el uniforme salen de las mismas fichas del 2D; lo que el 3D no sabe vestir sigue pendiente."""
@@ -253,6 +253,43 @@ class Laboratorio(unittest.TestCase):
             return lab3d.plan_3d({"narration_es": voz, "dibujo": {"lugar": "carretera", "moto": True}}, 3, "ciclismo")["moto"]
         self.assertEqual(moto("Cuando faltan tres vueltas, la moto se aparta."), "se aparta")
         self.assertIs(moto("La moto marca el paso."), True)
+
+    def test_cada_sede_con_ficha_tiene_su_telon(self):
+        """27 dic: el lugar que nombra la voz es el que se ve; una sede nueva en sedes.json necesita su dibujo en 3D."""
+        from sports import sedes_lab3d
+        self.assertEqual([k for k in sedes_lab3d.sedes() if not sedes_lab3d.lista(k)], [])
+        im = sedes_lab3d.telon("roland-garros")
+        self.assertEqual(im.size, (4400, 2244))              # la medida de escena_lab3d.fondo_lab
+        self.assertGreater(im.getpixel((2200, 300))[2], 150)       # de día
+
+    def test_la_sede_cuenta_en_el_medidor(self):
+        base = {"lugar": "tenis", "accion": "senalar"}
+        self.assertEqual(lab3d.faltantes({**base, "sede": "roland-garros"}, "tenis"), [])
+        self.assertEqual(lab3d.faltantes({**base, "sede": ""}, "tenis"), [])
+        self.assertEqual(lab3d.faltantes({**base, "sede": "no-existe"}, "tenis"), ["sede no-existe"])
+        self.assertEqual(lab3d.faltantes({**base, "sede": "azteca"}, "tenis"), ["sede azteca"])       # es de otro lugar
+
+    def test_la_pregunta_se_hace_en_la_cancha_del_short(self):
+        """119: la pregunta de Roland Garros salía en una cancha azul de noche."""
+        g = {"slug": "x", "deporte": "tenis", "scenes": [
+            {"narration_es": "¿De qué son?", "visual": {}, "dibujo": {"lugar": "pregunta", "accion": "pensar"}},
+            {"narration_es": "De ladrillo.", "visual": {}, "dibujo": {"lugar": "tenis", "accion": "senalar", "superficie": "arcilla", "sede": "roland-garros"}}]}
+        p = lab3d.plan_3d(g["scenes"][0], 0, "tenis", "x", lab3d.elenco(g)[0])
+        self.assertEqual((p["sede"], p["superficie"], p["noche"]), ("roland-garros", "arcilla", False))
+        g["scenes"].append({"narration_es": "Y en otro.", "visual": {}, "dibujo": {"lugar": "tenis", "accion": "senalar", "superficie": "pasto", "sede": "wimbledon"}})
+        self.assertNotIn("sede", lab3d.elenco(g)[0])           # con dos estadios, la pregunta no toma ninguno
+
+    def test_si_la_voz_cuenta_las_capas_se_ven(self):
+        sc = {"narration_es": "Debajo hay capas de piedra.", "dibujo": {"lugar": "taller", "objeto": "pelota_tenis"}}
+        self.assertEqual(lab3d.plan_3d(sc, 0, "tenis")["aparato"], "capas")
+
+    def test_lanzar_solo_donde_se_lanza_y_playeras_de_ficha(self):
+        self.assertEqual(lab3d.faltantes({"lugar": "diamante", "accion": "lanzar"}, "beisbol"), [])
+        self.assertEqual(lab3d.faltantes({"lugar": "pista", "accion": "lanzar", "objeto": "jabalina"}, "atletismo"), [])
+        self.assertIn("acción lanzar", lab3d.faltantes({"lugar": "hielo", "accion": "lanzar"}, "hockey"))
+        self.assertEqual(lab3d.faltantes({"lugar": "objeto", "objeto": "playera_ARG-1986-azul"}, "futbol"), [])
+        self.assertTrue(lab3d.faltantes({"lugar": "objeto", "objeto": "playera_XYZ"}, "futbol"))
+
 
 
 def _constantes(archivo: str, *nombres: str) -> list:
