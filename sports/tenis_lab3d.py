@@ -38,6 +38,7 @@ PISO_ANCHO, PISO_LARGO = 46.0, 84.0                   # el piso con sus salidas 
 FONDO = 6.5                                           # de la línea de fondo al muro
 PX = 40                                               # pixeles por unidad en la textura del piso
 RED_Y = [T.Y_RED_TENIS]                               # dónde cruza la red en esta escena (lo fija `sitio`)
+FONDO_PREGUNTA = 4.4                                  # en la pregunta, cuánto queda la línea de fondo detrás de quien habla
 COLORES = {"arcilla": ((203, 104, 58), (186, 92, 52)), "pasto": ((66, 140, 62), (48, 112, 50)), "dura": ((44, 96, 172), (40, 122, 92))}
 
 
@@ -45,7 +46,7 @@ def sitio(plan: dict) -> float:
     """Dónde cruza la red en la escena. En el peloteo los dos juegan pegados a ella (voleas); en las demás quien habla está
     cerca de su línea de fondo y la red queda lejos y chica: de cerca, su banda blanca lo cortaba por la cintura."""
     juegan = plan.get("lugar") == "tenis" and plan.get("accion") in lab3d.JUGADA
-    RED_Y[0] = T.Y_RED_TENIS if juegan else MEDIA - 3.4
+    RED_Y[0] = T.Y_RED_TENIS if juegan else MEDIA - (FONDO_PREGUNTA if plan.get("lugar") == "pregunta" else 3.4)
     return RED_Y[0]
 
 

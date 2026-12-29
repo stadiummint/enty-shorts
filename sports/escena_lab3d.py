@@ -10,6 +10,7 @@ import json
 import math
 import os
 import random
+import re
 from pathlib import Path
 
 import bpy
@@ -652,6 +653,10 @@ AL_AIRE = {"golf", "ciclismo"}               # sin gradas: el fondo son lomas y 
 
 
 AIRE_CIFRAS = 1.3                    # separación entre caracteres de un texto con cifras (la de escena3d.texto3d es 1.1)
+# El resultado del marcador («1 - 0») lleva el guion cerca de sus números: con el espacio de los demás textos (1.7) el letrero
+# salía tan ancho que, para caber entre las dos banderas con aire, los números quedaban de la mitad del alto de ellas
+RESULTADO = re.compile(r"\d+ - \d+")
+ESPACIO_RESULTADO = 0.5
 
 
 def _texto_con_aire(original):
@@ -675,7 +680,7 @@ def _con_espacio(original, txt, pos, a, k):
     curva = bpy.data.curves.new("cifras_con_aire", "FONT")
     curva.body, curva.font, curva.size, curva.extrude, curva.bevel_depth = str(txt), bpy.data.fonts.load(str(E.FONT)), tam, grosor, 0.04
     curva.align_x = curva.align_y = "CENTER"
-    curva.space_character, curva.space_word = AIRE_CIFRAS, 1.7
+    curva.space_character, curva.space_word = AIRE_CIFRAS, ESPACIO_RESULTADO if RESULTADO.fullmatch(str(txt)) else 1.7
     molde = bpy.data.objects.new("cifras_con_aire", curva)
     bpy.context.collection.objects.link(molde)
     bpy.context.view_layer.update()
@@ -1248,12 +1253,17 @@ def _salto_detras(pos: Vector, p) -> float:
 
 
 COLUMNAS_ORILLA = (0.1, 0.24, 0.38, 0.5, 0.62, 0.76, 0.9)        # por dónde se mira la orilla de abajo del cuadro
+PASO_ORILLA = 0.03                   # hallada la raya en una columna, se le sigue a los lados de 0.03 en 0.03 del ancho
+TRAMO_ORILLA = 0.12                  # el tramo de raya pegada a la orilla que ya se ve, en partes del ancho del cuadro
+AL_ABRIR = "la orilla de abajo al abrir el Short"       # en el cuadro en que el Short se ve detenido no se perdona ni de paso
+TRAMO_AL_ABRIR = 0.06                # y ahí la cámara es más exigente que el control: la marca del centro de la raya también cuenta
 
 
-def _raya_en_la_orilla(pos: Vector, mira: Vector, lente: float) -> list:
+def _raya_en_la_orilla(pos: Vector, mira: Vector, lente: float, tramo: float | None = None) -> list:
     """[(«el cuadro», «una raya del piso», «la orilla de abajo del cuadro»)] si una raya pintada en el piso corre pegada a la orilla de
     abajo del cuadro: se ve una tira blanca a lo ancho, como un defecto del video, y no una raya de la cancha. Se mira el
-    piso por la orilla y un poco más arriba, en varias columnas: si en la mayoría la orilla es más clara, ahí va la raya."""
+    piso por la orilla y un poco más arriba, en varias columnas: si en la mayoría la orilla es más clara, o lo es de corrido
+    en un tramo de `tramo` del ancho (`TRAMO_ORILLA` si no se dice), ahí va la raya."""
     sc, dg = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
     gente = {o.name for q in P.PERSONAJES for o in (q.raiz, *q.raiz.children_recursive)}
     gente |= {o.name for q in P.PERSONAJES for o in (getattr(getattr(q, "actor", None), "mallas", None) or ())}
@@ -1275,11 +1285,27 @@ def _raya_en_la_orilla(pos: Vector, mira: Vector, lente: float) -> list:
                 return _tono(o, donde) if acostado and _dibujo(o) else None
             desde = donde + rumbo * 0.02
         return None
-    pegada = 0
-    for x in COLUMNAS_ORILLA:
+
+    def pegada(x: float) -> bool:
         orilla, encima = piso(x, 0.994), piso(x, 0.95)
-        pegada += orilla is not None and encima is not None and orilla - encima >= SALTO_FONDO
-    return [("el cuadro", "una raya del piso", "la orilla de abajo del cuadro")] if 2 * pegada > len(COLUMNAS_ORILLA) else []
+        return orilla is not None and encima is not None and orilla - encima >= SALTO_FONDO
+    hay = [x for x in COLUMNAS_ORILLA if pegada(x)]
+    visto = 2 * len(hay) > len(COLUMNAS_ORILLA)
+    # y basta un tramo, aunque no llegue a medio cuadro: la punta de la raya de fondo asomaba por una esquina el primer
+    # segundo del Short (la pregunta del tenis, crítica de diseño del 28 dic) y, como solo tocaba dos columnas de siete, ni la
+    # cámara ni el control la contaban. A la raya que se halla en una columna se le sigue a los lados; la que cruza la orilla
+    # de frente no pasa de un paso o dos
+    pasos = max(1, int(round((tramo or TRAMO_ORILLA) / PASO_ORILLA)))
+    for x in () if visto else hay:
+        largo = 0
+        for lado in (-1, 1):
+            k = 1
+            while largo < pasos and 0.01 <= x + lado * k * PASO_ORILLA <= 0.99 and pegada(x + lado * k * PASO_ORILLA):
+                largo, k = largo + 1, k + 1
+        if largo >= pasos:
+            visto = True
+            break
+    return [("el cuadro", "una raya del piso", "la orilla de abajo del cuadro")] if visto else []
 
 
 def _oculto(p) -> bool:
@@ -1564,7 +1590,11 @@ def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vecto
         pos, mira = p0.lerp(p1, k), m0.lerp(m1, k)
         out += _se_pierde(pts or [], pos, mira, lente)
         out += _lineas_malas(pos, mira, lente) + _tapados(pos, mira, lente) + _cortes_malos(pos, mira, lente)
-        out += _adornos_cortados(lambda q: _a_cuadro(pos, mira, lente, Vector(q))) + _raya_en_la_orilla(pos, mira, lente)
+        out += _adornos_cortados(lambda q: _a_cuadro(pos, mira, lente, Vector(q)))
+        if k == 0.0 and IDX[0] == 0:                 # el cuadro en que abre el Short: se ve detenido antes de correr
+            out += [(q, x, AL_ABRIR) for q, x, _ in _raya_en_la_orilla(pos, mira, lente, TRAMO_AL_ABRIR)]
+        else:
+            out += _raya_en_la_orilla(pos, mira, lente)
         out += _textos_malos(pos, mira, lente) if k >= 0.2 else []       # los textos entran después: el control los mide desde ahí
         for q, _quien in _raquetas():
             canto[q.name] = canto.get(q.name, 0) + (_de_cara(q, pos) < CANTO)
@@ -1617,9 +1647,9 @@ def dirigir(r: dict, frames: int) -> list:
                     print(f"   cámara, probando «{nombre}» por {'la derecha' if q > 0 else 'la izquierda'} {alza:+.2f}: "
                           f"{sorted({f'{x} por {y}' for _, x, y in lineas}) or 'limpia'}; de {[round(v, 1) for v in p0]} a "
                           f"{[round(v, 1) for v in p1]}", flush=True)
-                # el corte por la pierna y el texto en la cabeza no se perdonan ni de paso (duran varios cuadros): cuentan
-                # como toda una toma sucia
-                fijo = any(x == "la orilla de abajo" or y in (*TEXTO_EN_CABEZA.values(), *FUERA.values()) for _, x, y in lineas)
+                # el corte por la pierna, el texto en la cabeza y la raya del piso en el cuadro en que abre el Short no se
+                # perdonan ni de paso (duran varios cuadros, o es el cuadro que se ve detenido): cuentan como toda una toma sucia
+                fijo = any(x == "la orilla de abajo" or y in (*TEXTO_EN_CABEZA.values(), *FUERA.values(), AL_ABRIR) for _, x, y in lineas)
                 peso = len(lineas) + (len(MOVIMIENTOS) if fijo else 0)
                 if mejor is None or peso < mejor[0]:
                     mejor = (peso, plano, [(1, frames, p0, p1, m0, m1, lente)], nombre)
@@ -2229,7 +2259,8 @@ def _revisar_encuadre(anota, frames: int) -> None:
     mano o lo que la escena enseña, como la portería o el bloque de capas, se sale del cuadro: L17, L22, L35, 239 y 255),
     CABEZA_CORTADA y PRIMER_CUADRO_VACIO (el Short abre sin el objeto o sin el signo: 234). Y lo que salió al corregirla:
     ADORNO_CORTADO (239), RAQUETA_DE_CANTO (47), LINEA_EN_LA_ORILLA (una raya del piso pegada a la orilla de abajo del
-    cuadro durante buena parte de la toma) y PELOTA_TAPA_LA_CARA (lo que bota en la raqueta pasa por delante de la cara)."""
+    cuadro durante buena parte de la toma, o en el cuadro en que abre el Short aunque sea de paso) y PELOTA_TAPA_LA_CARA
+    (lo que bota en la raqueta pasa por delante de la cara)."""
     sc = bpy.context.scene
     veces: dict = {}
     cuadros = sorted({*range(1, frames + 1, 5), frames})
@@ -2282,6 +2313,8 @@ def _revisar_encuadre(anota, frames: int) -> None:
         if regla == "RAQUETA_DE_CANTO":                     # un momento de canto al moverla no cuenta: la mitad de la toma sí
             if 2 * len(fs) >= len(cuadros):
                 anota(regla, a, b, min(h for _, h in fs), fs[0][0])
+        elif regla == "LINEA_EN_LA_ORILLA" and IDX[0] == 0 and fs[0][0] == cuadros[0]:
+            anota(regla, a, b, 0.0, fs[0][0])               # el Short abre detenido en ese cuadro: ahí sí cuenta
         elif len(fs) >= (2 if not regla.startswith("LINEA_") else max(3, int(0.4 * len(cuadros)))):      # de paso no cuenta
             anota(regla, a, b, max(h for _, h in fs), fs[0][0])
     if IDX[0] == 0:                                         # el cuadro que se ve detenido antes de que el Short empiece a correr
@@ -2410,6 +2443,9 @@ Y_CIFRA = 0.6                         # la hondura a la que escena3d pone el nú
 CIFRA_SOBRE_OBJETO = 5.5
 
 
+AIRE_RESULTADO = 0.16                # entre el resultado y el filo de cada bandera, en el tablero del marcador
+
+
 def _tablero(plan: dict, fps: int) -> None:
     """El marcador del partido: el número grande («1 - 2») se achica y queda al centro de un tablero oscuro de orilla
     dorada, con la bandera o el nombre de cada equipo a su lado (los pinta lab3d.tela_equipo)."""
@@ -2417,19 +2453,25 @@ def _tablero(plan: dict, fps: int) -> None:
     x0, x1, z0, z1 = E._caja(n)
     x, z, y = (x0 + x1) / 2, (z0 + z1) / 2, n.location.y
     ancho, alto = 4.3, 1.42
-    _a_lo_ancho(n, 1.26, 0.78, 0.5)                 # con aire a cada lado: el uno casi tocaba la bandera
+    # el resultado es el dato y va al centro con aire a cada lado (el uno casi tocaba la bandera: 129). Con ese aire había
+    # quedado de la mitad del alto de las banderas y mandaban ellas (crítica de diseño del 28 dic): una bandera se reconoce
+    # más chica que un nombre escrito, así que se achica y se orilla para dejarle el centro; el nombre de un club no
+    telas = [Path(t) for t in plan.get("telas") or ()]
+    banderas = bool(telas) and not any(t.name.startswith("equipo_") for t in telas)
+    lejos, (w, h) = (1.53, (1.02, 0.68)) if banderas else (1.42, (1.2, 0.8))
+    _a_lo_ancho(n, 2 * (lejos - w / 2 - 0.03 - AIRE_RESULTADO), 0.78, 0.5)
     o = S.caja("tablero", (x, y + 0.2, z), (ancho, 0.24, alto), E.material("lab_tablero", (0.012, 0.014, 0.035), 0.45), 0.1)
     o["texto"], o["caja"], o["sin_choque"] = 1, (-ancho / 2 - 0.07, ancho / 2 + 0.07, -alto / 2 - 0.07, alto / 2 + 0.07), 1
     piezas = [S.caja("tablero_orilla", (x, y + 0.27, z), (ancho + 0.14, 0.2, alto + 0.14), E.material("lab_oro_t", (1.0, 0.5, 0.05), 0.3, 0.6), 0.14)]
-    for lado, tela in zip((-1, 1), plan.get("telas") or ()):
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(x + lado * 1.42, y + 0.06, z), rotation=(math.radians(90), 0, 0))
+    for lado, tela in zip((-1, 1), telas):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x + lado * lejos, y + 0.06, z), rotation=(math.radians(90), 0, 0))
         q = bpy.context.object
-        q.name, q.scale = "tablero_equipo", (1.2, 0.8, 1)
+        q.name, q.scale = "tablero_equipo", (w, h, 1)
         q.data.materials.append(E.material(f"lab_equipo{lado}", (0.9, 0.9, 0.9), 0.6, imagen=Path(tela)))
         _de_luz_propia(q.data.materials[0])
         piezas.append(q)
         # un filo claro alrededor: la franja negra de la bandera alemana se perdía contra el tablero oscuro (L50 y 124)
-        filo = S.caja("tablero_filo", (x + lado * 1.42, y + 0.075, z), (1.26, 0.02, 0.86), E.material("lab_filo_bandera", (0.82, 0.82, 0.8), 0.6), 0.0)
+        filo = S.caja("tablero_filo", (x + lado * lejos, y + 0.075, z), (w + 0.06, 0.02, h + 0.06), E.material("lab_filo_bandera", (0.82, 0.82, 0.8), 0.6), 0.0)
         piezas.append(filo)
     bpy.context.view_layer.update()
     for q in piezas:

@@ -806,6 +806,55 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("_cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.8, y=0.0)", senala)       # a la hondura de quien señala
         self.assertIn("if con_cifra and en_mesa:\n            arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.8)", senala)   # la mesa del taller no cambia
 
+    def test_el_short_no_abre_con_una_raya_del_piso_en_la_orilla(self):
+        # crítica de diseño del 28 dic sobre las hojas ya corregidas: en la pregunta del tenis la punta de la raya de fondo,
+        # con su marca del centro, asomaba por una esquina de abajo el primer segundo. Tocaba dos columnas de siete, así que
+        # ni la cámara ni el control la contaban (pedían más de la mitad), y era de paso
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        raya = fuente.split("\ndef _raya_en_la_orilla(")[1].split("\ndef _oculto(")[0]
+        self.assertIn("pegada(x + lado * k * PASO_ORILLA)", raya)            # a la raya hallada se le sigue a los lados
+        self.assertIn("2 * len(hay) > len(COLUMNAS_ORILLA)", raya)           # y la de medio cuadro sigue contando
+        paso, tramo, al_abrir = _constantes("escena_lab3d.py", "PASO_ORILLA", "TRAMO_ORILLA", "TRAMO_AL_ABRIR")
+        self.assertLessEqual(paso, 0.04)
+        self.assertTrue(0.08 <= tramo <= 0.15)                               # la punta medía 0.28 del ancho
+        self.assertLessEqual(al_abrir, tramo)                                # al abrir, la cámara exige más que el control
+        # el control lo cuenta en el cuadro en que abre el Short aunque sea de paso, y la cámara no acepta esa toma
+        encuadre = fuente.split("\ndef _revisar_encuadre(")[1].split("\ndef ")[0]
+        self.assertIn('regla == "LINEA_EN_LA_ORILLA" and IDX[0] == 0 and fs[0][0] == cuadros[0]', encuadre)
+        toma = fuente.split("\ndef _malas_en_la_toma(")[1].split("\ndef ")[0]
+        self.assertIn("if k == 0.0 and IDX[0] == 0:", toma)
+        self.assertIn("_raya_en_la_orilla(pos, mira, lente, TRAMO_AL_ABRIR)", toma)
+        self.assertIn("*FUERA.values(), AL_ABRIR)", fuente.split("\ndef dirigir(")[1].split("\ndef ")[0])
+        # y en la pregunta la raya de fondo queda más atrás de quien habla: a 3.4 la veía la única toma baja con la cabeza
+        # limpia (la cámara va a unas 5.7 de quien habla y su orilla de abajo mira el piso a unas 3 de ella)
+        tenis = (ROOT / "sports" / "tenis_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('MEDIA - (FONDO_PREGUNTA if plan.get("lugar") == "pregunta" else 3.4)', tenis)
+        self.assertGreaterEqual(_constantes("tenis_lab3d.py", "FONDO_PREGUNTA")[0], 3.4 + 0.8)
+
+    def test_en_el_marcador_manda_el_resultado(self):
+        # crítica de diseño del 28 dic: al darle aire al «1 - 0» (lista, 129) había quedado de la mitad del alto de las
+        # banderas. Ahora el guion va cerca de sus números y las banderas, que se reconocen más chicas, le dejan el centro
+        import re
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('RESULTADO = re.compile(r"\\d+ - \\d+")', fuente)
+        resultado = re.compile(r"\d+ - \d+")
+        for txt, es in (("1 - 0", True), ("19 - 8", True), ("1982", False), ("40", False), ("2 mm", False), ("10", False)):
+            self.assertEqual(bool(resultado.fullmatch(txt)), es, txt)
+        self.assertLess(_constantes("escena_lab3d.py", "ESPACIO_RESULTADO")[0], 1.0)
+        self.assertIn("ESPACIO_RESULTADO if RESULTADO.fullmatch(str(txt)) else 1.7", fuente.split("\ndef _con_espacio(")[1].split("\ndef ")[0])
+        tablero = fuente.split("\ndef _tablero(")[1].split("\ndef ")[0]
+        self.assertIn('banderas = bool(telas) and not any(t.name.startswith("equipo_") for t in telas)', tablero)
+        self.assertIn("lejos, (w, h) = (1.53, (1.02, 0.68)) if banderas else (1.42, (1.2, 0.8))", tablero)
+        self.assertIn("_a_lo_ancho(n, 2 * (lejos - w / 2 - 0.03 - AIRE_RESULTADO), 0.78, 0.5)", tablero)
+        aire = _constantes("escena_lab3d.py", "AIRE_RESULTADO")[0]
+        centro = {que: 2 * (lejos - w / 2 - 0.03 - aire) for que, lejos, w in (("banderas", 1.53, 1.02), ("nombres", 1.42, 1.2))}
+        self.assertAlmostEqual(centro["nombres"], 1.26, places=2)            # el nombre de un club no se achica
+        self.assertGreaterEqual(centro["banderas"], 1.3 * centro["nombres"])
+        self.assertLessEqual(1.53 + 1.02 / 2 + 0.03, 4.3 / 2 - 0.05)         # la bandera, con su filo, cabe en el tablero
+        self.assertGreaterEqual(aire, 0.15)                                  # y el uno ya no toca la bandera
+        self.assertAlmostEqual(1.02 / 0.68, 1.2 / 0.8, places=2)             # la bandera conserva su proporción
+
+
 
 def _constantes(archivo: str, *nombres: str) -> list:
     """Constantes de un módulo que importa Blender, sin importarlo (las pruebas corren sin bpy)."""
