@@ -36,12 +36,15 @@ def _tapado(o, tapa) -> None:
         g.add(pone, 1.0, "REPLACE")
 
 
-def de_corto(actor, deporte: str) -> None:
+CORTO = (0.672, 0.014)                        # el short de futbol de los años 60 a 90: a medio muslo
+
+
+def de_corto(actor, deporte: str, corto: bool = False) -> None:
     """El pantalón del actor cortado como short, con la pierna de verdad debajo (antes todos corrían, jugaban y nadaban
-    de pantalón largo)."""
+    de pantalón largo). Con `corto`, el de futbol de su época (lab3d.short_de_epoca)."""
     if deporte not in SHORTS:
         return
-    corte, vuelo = SHORTS[deporte]
+    corte, vuelo = CORTO if corto and deporte == "futbol" else SHORTS[deporte]
     tela, cuerpo = actor.malla("pantalon"), actor.malla("body")
     import bmesh
     bm = bmesh.new()

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
+import re
 from pathlib import Path
 
 import bpy
@@ -63,7 +65,7 @@ def cronometro(pos, r: float):
     """Cronómetro de mano: caja plateada, carátula blanca con marcas, dos manecillas y el botón de arriba."""
     x, y, z = pos
     rot = (math.radians(90), 0, 0)
-    plata = E.material("lab_plata", PLATA, 0.25, 1.0)
+    plata = E.material("lab_plata_reloj", PLATA, 0.38, 0.6)       # menos espejo: reflejaba el pasto y se veía verdoso (109)
     negro = E.material("lab_negro", (0.02, 0.02, 0.02), 0.4)
     partes = []
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=r * 0.35, location=(x, y, z), rotation=rot, vertices=64)
@@ -75,16 +77,20 @@ def cronometro(pos, r: float):
         a = 2 * math.pi * k / 12
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x + math.sin(a) * r * 0.72, y - r * 0.21, z + math.cos(a) * r * 0.72))
         m = bpy.context.object
-        m.scale = (r * 0.03, r * 0.02, r * (0.12 if k % 3 == 0 else 0.07))
-        m.rotation_euler = (0, -a, 0)
+        m.scale = (r * (0.05 if k % 3 == 0 else 0.035), r * 0.02, r * (0.14 if k % 3 == 0 else 0.08))
+        m.rotation_euler = (0, a, 0)             # hacia el centro (giraban al revés y solo las de las 12, 3, 6 y 9 apuntaban bien)
         partes.append(_con_mat(m, negro))
-    for largo, ang, ancho in ((0.62, 0.9, 0.035), (0.42, -1.9, 0.05)):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(x + math.sin(ang) * r * largo / 2, y - r * 0.23,
-                                                          z + math.cos(ang) * r * largo / 2))
+    # las dos manecillas salen del mismo eje: giraban al revés de donde estaban puestas y quedaban sueltas, separadas del
+    # centro (lista del 28 dic: 101 y 102); y el eje se ve, con su tapa (103)
+    for largo, ang, ancho in ((0.62, 0.9, 0.04), (0.42, -1.9, 0.06)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x + math.sin(ang) * r * largo * 0.42, y - r * 0.23,
+                                                          z + math.cos(ang) * r * largo * 0.42))
         m = bpy.context.object
         m.scale = (r * ancho, r * 0.02, r * largo)
-        m.rotation_euler = (0, -ang, 0)
-        partes.append(_con_mat(m, E.material("lab_aguja", E.RED, 0.4)))
+        m.rotation_euler = (0, ang, 0)
+        partes.append(_con_mat(m, E.material("lab_aguja", (0.62, 0.02, 0.02), 0.4)))
+    bpy.ops.mesh.primitive_cylinder_add(radius=r * 0.075, depth=r * 0.07, location=(x, y - r * 0.25, z), rotation=rot, vertices=24)
+    partes.append(_con_mat(bpy.context.object, negro))
     bpy.ops.mesh.primitive_cylinder_add(radius=r * 0.14, depth=r * 0.3, location=(x, y, z + r * 1.1), vertices=24)
     partes.append(_con_mat(bpy.context.object, plata))
     bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.2, minor_radius=r * 0.05, location=(x, y, z + r * 1.32),
@@ -415,82 +421,186 @@ def bandera_tela(pais: str, tela: str | None, x: float, y: float, alto_asta: flo
 
 # ---------------------------------------------------------------- gestos
 
-def _sostiene_senal(t: float, dura: float) -> float:
-    """Cuánto está levantado el brazo que señala (0 a 1): señala, a los dos segundos lo recoge mientras le habla a la cámara
-    y vuelve a señalar (cinco segundos con el brazo tieso parecían una foto). Termina siempre señalando."""
-    e = _suave(t / 0.4)
-    k = 2.3
-    while k + 1.5 < dura:
-        e *= 1 - 0.62 * _suave((t - k) / 0.35) * (1 - _suave((t - k - 0.8) / 0.4))
-        k += 2.9
-    return e
-
-
-def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0) -> None:
-    """Señala `objetivo` (en el mundo) con el brazo estirado, con un pequeño rebote, mira lo que señala y luego a la cámara.
-    El otro brazo cuelga relajado o, con `balon` (su radio), lo lleva bajo el brazo."""
-    s = p.s
-    base = p.raiz.location.copy()
-    if lado is None:
-        lado = "l" if objetivo.x > base.x else "r"     # de frente a la cámara, su izquierda está a la derecha del cuadro
-    sx = 1 if lado == "l" else -1
-    p.dedos_actor = {lado: "senala", "r" if lado == "l" else "l": "relajada"}
-    p.cara_actor = "amable"
-    hombro = Vector((sx * 0.22 * s, 0, 0.47 * s))
-    reposo = Vector((sx * 0.27 * s, -0.02 * s, 0.03 * s))
-    prev = previo_b = None
-    dura = (f1 - f0) / fps
-    for f in range(f0, f1 + 1):
-        t = (f - f0) / fps
-        e = _sostiene_senal(t, dura)
-        # el objetivo en coordenadas del torso (de frente a la cámara: x igual, y igual, z desde la cadera)
-        rel = objetivo - Vector((base.x, base.y, base.z))
-        hacia = (rel - hombro).normalized()
-        punta = hombro + hacia * 0.55 * s + Vector((0, 0, 0.012 * s * math.sin(2 * math.pi * 1.2 * t)))
-        prev, (eh, ec) = P._brazo_hacia(s, sx, reposo.lerp(punta, e), prev, polo=(sx * 0.6, 0.6, -0.4))
-        mira = 1 - _suave((t - 1.0) / 0.4)                  # mira lo que señala, luego a la cámara, y otra vez
-        if t > 3.3:
-            mira = _suave((t - 3.3) / 0.35) * (1 - _suave((t - 4.4) / 0.4))
-        giro = math.degrees(math.atan2(rel.x, 1.6)) * 0.6 * mira
-        alza = -math.degrees(math.atan2(rel.z - 1.7 * s, 2.0)) * 0.4 * mira
-        respira = math.sin(2 * math.pi * 0.4 * t)
-        kw = {f"eul_hombro_{lado}": eh, f"eul_codo_{lado}": ec}
-        otro = "r" if lado == "l" else "l"
-        if balon:
-            toca = Vector((-sx * (0.165 * s + 2.05 * balon), -0.08 * s, 0.17 * s))
-            previo_b, (kw[f"eul_hombro_{otro}"], kw[f"eul_codo_{otro}"]) = P._brazo_hacia(s, -sx, toca, previo_b, polo=(-sx * 0.9, 0.9, -0.1))
-        else:
-            kw.update({f"brazo_{otro}": 6 + 2 * respira + 14 * (1 - e) * min(1.0, t), f"codo_{otro}": 14 + 30 * (1 - e) * min(1.0, t), f"abre_{otro}": 8})
-        p.pose(f, pos=Vector((base.x, base.y, p.base.z + p.alto_cadera)), mira=p.mira0, ladea=-sx * 3 * e,
-               inclina=1.5 * respira, cabeza=alza, cabeza_gira=giro, pierna_l=2, pierna_r=-2, abrep_l=-4, abrep_r=-4,
-               rodilla_l=4, rodilla_r=4, **kw)
-
-
 def _suave(x: float) -> float:
     x = max(0.0, min(1.0, x))
     return x * x * (3 - 2 * x)
 
 
-def pensar(p, f0: int, f1: int, fps: int) -> None:
-    """La pose de pensar con las medidas del actor: el puño debajo de la barbilla y la otra mano bajo el codo. La de
-    personaje3d está medida en el muñeco, que tiene el cuello más alto: al actor la mano le tapaba la boca."""
-    s, pos0 = p.s, p.raiz.location.copy()
-    bajo = (-0.10 if "prota" in FICHAS else 0.055) * s if P.CON_ACTOR else 0.0      # Snow tiene el cuello más largo que Rain
+def _actor(p) -> str | None:
+    """Quién va a actuar a este muñeco (rain o snow), o None si se queda el muñeco. Cada uno tiene el cuello y los brazos
+    de otro tamaño: una mano puesta con las medidas del muñeco no cae en el mismo lugar de su cuerpo."""
+    if not P.CON_ACTOR:
+        return None
+    if not getattr(p, "persona", None):
+        X.repartir(P.PERSONAJES, FICHAS)
+    return X.REPARTO[p.persona]["actor"]
+
+
+# dónde queda cada quien, visto desde el torso del muñeco y en tamaños del personaje (+x a su izquierda, -y al frente, z
+# sobre la cadera): la punta de la barbilla, el hombro izquierdo y lo que miden brazo, antebrazo y mano (de la muñeca a
+# los nudillos). Medido con los actores ya doblados sobre el muñeco, el 28 dic.
+CUERPO = {
+    None: {"barbilla": (0.0, -0.175, 0.64), "hombro": (0.22, 0.0, 0.47), "brazo": 0.28, "antebrazo": 0.29, "nudillo": 0.07},
+    "rain": {"barbilla": (0.004, -0.146, 0.567), "hombro": (0.126, 0.033, 0.403), "brazo": 0.229, "antebrazo": 0.238, "nudillo": 0.089},
+    "snow": {"barbilla": (0.008, -0.178, 0.726), "hombro": (0.2145, 0.0075, 0.5613), "brazo": 0.293, "antebrazo": 0.26, "nudillo": 0.1165},
+}
+
+
+ALTO_CABEZA = {None: 0.28, "rain": 0.34, "snow": 0.38}      # de la barbilla a la coronilla (con pelo), en tamaños del personaje
+
+
+def _cabeza(p) -> tuple:
+    """De dónde a dónde llega la cabeza de quien actúa a este muñeco, en tamaños del personaje sobre el piso: (barbilla,
+    coronilla). Snow lleva la cabeza más arriba que Rain (su barbilla queda en 1.67 y la de ella en 1.51): con una sola
+    medida, la de ella, los bordes de la tribuna pasaban por la frente de los futbolistas sin que nada lo midiera."""
+    quien = _actor(p)
+    barbilla = p.alto_cadera / p.s + CUERPO[quien]["barbilla"][2]
+    return barbilla - 0.04, barbilla + ALTO_CABEZA[quien]
+
+
+def _sube_cabeza(p) -> Vector:
+    """Lo que la coronilla de quien actúa queda más arriba que la del muñeco, en el mundo. El control medía la cabeza del
+    muñeco, que coincide con la de Rain; la de Snow queda 0.19 tamaños más arriba (0.44 unidades): un texto podía quedarle
+    en la frente, o el cuadro cortarle el pelo, sin que ninguna regla lo viera."""
+    quien = _actor(p)
+    extra = (CUERPO[quien]["barbilla"][2] + ALTO_CABEZA[quien]) - (CUERPO[None]["barbilla"][2] + ALTO_CABEZA[None])
+    return Vector((0, 0, max(0.0, extra) * p.s))
+
+
+def _apoyo(p, t: float, peso: int = 1, fase: float = 0.0, baja: float = 0.0, paso: float = 1.0, quieto: bool = False) -> dict:
+    """Parado con el peso en una pierna (`peso`: 1 en su izquierda, -1 en su derecha): la cadera se recarga de ese lado, la
+    otra rodilla se dobla y ese pie descansa medio paso adelante, con el talón apenas levantado. Los pies no se mueven del
+    piso. Antes todos se paraban con las piernas abiertas iguales y las rodillas trabadas (lista del 28 dic: L6, 17, 25 y
+    48). Regresa lo que `pose` necesita: `pos` y las dos piernas."""
+    s = p.s
+    al_mundo = Matrix.Rotation(p.mira0, 3, "Z")
+    base = Vector((p.base.x, p.base.y, p.base.z))
+    vaiven = 0.0 if quieto else math.sin(2 * math.pi * 0.21 * t + fase)
+    cadera = base + al_mundo @ Vector((peso * (0.042 + 0.007 * vaiven) * s, 0.004 * vaiven * s, 0.0))
+    cadera.z = p.base.z + p.alto_cadera - (0.012 + baja + 0.003 * vaiven) * s
+    libre = "r" if peso > 0 else "l"
+    pies = {"l": Vector((0.105 * s, 0.02 * s, 0.03 * s)), "r": Vector((-0.105 * s, 0.02 * s, 0.03 * s))}
+    pies[libre] = Vector((-peso * (0.125 + 0.02 * paso) * s, -0.075 * paso * s, 0.06 * s))
+    kw = {"pos": cadera}
+    for lado in "lr":
+        kw.update(N._pierna(p, lado, cadera, p.mira0, base + al_mundo @ pies[lado]))
+    kw[f"tobillo_{libre}"] -= 17.0                    # la punta de ese pie toca el piso; el talón queda arriba
+    return kw
+
+
+def _colgando(s: float, sx: int, t: float, fase: float = 0.0) -> dict:
+    """El brazo que no hace nada: cuelga junto al cuerpo con el codo apenas doblado y se mece al respirar. (En «pose A»,
+    separado del cuerpo y con la muñeca colgando, se leía como muñeco sin animar: L21.)"""
+    lado = "l" if sx > 0 else "r"
+    mece = math.sin(2 * math.pi * 0.4 * t + fase)
+    return {f"brazo_{lado}": 5 + 2.5 * mece, f"codo_{lado}": 17 + 3 * mece, f"abre_{lado}": 7}
+
+
+def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0, peso: int | None = None,
+            abre: float = 0.47) -> None:
+    """Señala `objetivo` (en el mundo) y lo explica, de corrido: ya llega con el brazo arriba, lo estira con un pequeño rebote
+    (el codo no se traba), mira lo que señala y luego a la cámara; después baja a media altura con la mano abierta hacia el
+    dato, como quien dice «esto», y lo remarca con dos acentos. Antes el brazo se soltaba y volvía a subir igual cada tres
+    segundos: se leía como un ciclo que se reinicia (lista del 28 dic, 248). El otro brazo cuelga relajado o, con `balon`
+    (su radio), lo lleva bajo el brazo; el peso va en una pierna. `abre` dice cuánto sale hacia un lado la mano abierta: con
+    alguien parado junto, menos, para que no parezca que lo toca."""
+    s = p.s
+    base = p.raiz.location.copy()
+    if lado is None:
+        lado = "l" if objetivo.x > base.x else "r"     # de frente a la cámara, su izquierda está a la derecha del cuadro
+    sx = 1 if lado == "l" else -1
+    otro = "r" if lado == "l" else "l"
+    quien = CUERPO[_actor(p)]
+    alcance = (quien["brazo"] + quien["antebrazo"]) * 0.955        # el codo queda un poco doblado
+    hombro = Vector((sx * quien["hombro"][0] * s, quien["hombro"][1] * s, quien["hombro"][2] * s))
+    dura = (f1 - f0) / fps
+    explica = min(2.7, 0.46 * dura) if dura > 3.4 else 99.0        # cuándo pasa de señalar a explicar
+    p.dedos_actor = {lado: "senala", otro: "relajada"}
+    p.gestos = list(getattr(p, "gestos", [])) + ([(f0, f0 + int(explica * fps), {lado: "senala"}),
+                                                  (f0 + int((explica + 0.4) * fps), f1, {lado: "relajada"})] if explica < 90 else [])
+    # explica con cara de explicar y sonríe al cerrar: sonreía igual de principio a fin (lista del 28 dic, 28)
+    ojos = {}
+    p.cara_actor = "explica"
+    p.caras = list(getattr(p, "caras", [])) + ([(f0, "explica"), (max(f0 + 1, f1 - int(1.0 * fps)), "amable")] if dura > 3.4 else [])
+    prev = previo_b = None
+    peso = -sx if peso is None else peso
+    for f in range(f0, f1 + 1):
+        t = (f - f0) / fps
+        rel = objetivo - Vector((base.x, base.y, p.base.z + p.alto_cadera))
+        hacia = (rel - hombro).normalized()
+        sube = 0.72 + 0.28 * _suave(t / 0.3) + 0.06 * math.sin(math.pi * min(1.0, t / 0.45)) * (1 - _suave((t - 0.3) / 0.3))
+        toca = 0.014 * s * math.sin(2 * math.pi * 1.25 * t) * (1 - _suave((t - 1.6) / 0.5))
+        punta = hombro + hacia * alcance * s * min(1.0, sube) + Vector((0, 0, toca))
+        # la mano abierta a la altura del hombro, hacia el dato; dos acentos: baja un poco y regresa
+        k = _suave((t - explica) / 0.45)
+        # los acentos siguen hasta que acaba la escena: en las de más de ocho segundos, después del tercero se quedaba
+        # quieto (ESCENA_QUIETA en el control de toda la cola del 28 dic)
+        acento = sum(math.exp(-((t - explica - d) / 0.16) ** 2) for d in (1.15, 2.25, 3.6, 4.85, 6.2, 7.45, 8.8, 10.1))
+        # la mano abierta sale hacia un lado y al frente, a la altura del pecho, con el codo despegado del cuerpo (pegada
+        # al hombro, con el codo cerrado, parecía que se tocaba la oreja)
+        abierta = hombro + Vector((sx * abre, -0.66, -0.26 - 0.1 * acento)) * alcance * s
+        polo = Vector((sx * 0.6, 0.6, -0.4)).lerp(Vector((sx * 0.3, 0.45, -1.0)), k)       # al explicar, el codo abajo
+        prev, (eh, ec) = P._brazo_hacia(s, sx, punta.lerp(abierta, k), prev, polo=tuple(polo))
+        # mira lo que señala, luego a la cámara; cuando abre la mano vuelve a ver el dato un momento
+        mira = (1 - _suave((t - 0.9) / 0.4)) + _suave((t - explica + 0.1) / 0.3) * (1 - _suave((t - explica - 0.75) / 0.4))
+        giro = math.degrees(math.atan2(rel.x, 1.6)) * 0.6 * mira
+        alza = -math.degrees(math.atan2(rel.z - 0.72 * s, 2.0)) * 0.42 * mira
+        respira = math.sin(2 * math.pi * 0.4 * t)
+        kw = {f"eul_hombro_{lado}": eh, f"eul_codo_{lado}": ec}
+        if balon:
+            pegado = Vector((-sx * (0.165 * s + 2.05 * balon), -0.08 * s, 0.17 * s))
+            previo_b, (kw[f"eul_hombro_{otro}"], kw[f"eul_codo_{otro}"]) = P._brazo_hacia(s, -sx, pegado, previo_b, polo=(-sx * 0.9, 0.9, -0.1))
+        else:
+            kw.update(_colgando(s, -sx, t, 1.3))
+        p.pose(f, mira=p.mira0, ladea=-sx * (3.2 - 1.2 * k) + 0.6 * respira, gira=sx * (5 - 3 * k), inclina=1.5 * respira + 1.5 * acento,
+               cabeza=alza + 2.5 * acento, cabeza_gira=giro, **_apoyo(p, t, peso, 0.7), **kw)
+        ojos[f] = (objetivo.copy(), mira)           # la cabeza voltea una parte; los ojos llegan a lo que señala (150)
+    p.mirada = {**getattr(p, "mirada", {}), **ojos}
+
+
+def pensar(p, f0: int, f1: int, fps: int, peso: int = -1) -> None:
+    """Pensando, desde el primer cuadro: el puño debajo de la barbilla y la otra mano bajo ese codo, con el peso en una
+    pierna. Las medidas son las de quien lo actúa (`CUERPO`): con las del muñeco, el puño de Rain quedaba en la clavícula
+    (lista del 28 dic, L10, L11 y L43). El contacto exacto con la barbilla y con el codo lo cierra el actor al vestirse
+    (actuacion_lab3d.pensativo); aquí queda la pose. Pasada la mitad se le ocurre algo: suelta la barbilla, levanta el dedo y
+    voltea a ver de qué trata la pregunta. Todo el plano en la misma pose se leía como una foto (L3, 79 y 116)."""
+    s = p.s
+    quien = CUERPO[_actor(p)]
+    bx, by, bz = quien["barbilla"]
+    hx, hy, hz = quien["hombro"]
+    n = quien["nudillo"]
+    dura = (f1 - f0) / fps
+    idea = max(2.3, 0.56 * dura) if dura > 3.3 else 99.0
+    p.pensativo = (f0, min(f1, f0 + int(idea * fps)))
+    p.cara_actor = "duda"                           # piensa con cara de duda: sonreía, y no se leía que no sabe (28 y 107)
+    if idea < 90:
+        fi = f0 + int(idea * fps)
+        p.gestos = list(getattr(p, "gestos", [])) + [(f0, fi, {"r": "puno"}), (fi + int(0.2 * fps), f1, {"r": "senala", "l": "relajada"})]
+        p.caras = list(getattr(p, "caras", [])) + [(fi + int(0.1 * fps), "asombro"), (fi + int(1.1 * fps), "sonrisa")]
     pr = pl = None
     for f in range(f0, f1 + 1):
         t = (f - f0) / fps
-        e = _suave(t / 0.45)
-        golpe = 0.008 * s * max(0.0, math.sin(2 * math.pi * 2.6 * t)) if 0.9 < t < 1.9 else 0.0
-        puno = Vector((-0.035 * s, -0.235 * s, 0.47 * s - bajo + golpe))
-        codo = Vector((-0.07 * s, -0.215 * s, 0.17 * s))
-        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector((-0.27 * s, -0.02 * s, 0.03 * s)).lerp(puno, e), pr, polo=(-0.35, -0.35, -0.9))
-        pl, (hl, cl) = P._brazo_hacia(s, 1, Vector((0.27 * s, -0.02 * s, 0.03 * s)).lerp(codo, e), pl, polo=(0.8, 0.1, -0.6))
-        busca, peso = math.sin(2 * math.pi * 0.35 * t), math.sin(2 * math.pi * 0.25 * t)
-        p.pose(f, pos=Vector((pos0.x + 0.012 * s * peso, pos0.y, p.base.z + p.alto_cadera - 0.006 * s)),
-               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
-               cabeza=(-7 - 4 * busca) * e, cabeza_gira=(12 + 10 * busca) * e, ladea=(3 + 2 * peso) * e,
-               inclina=(4 - 4.5 * math.cos(2 * math.pi * 0.28 * t)) * e,          # se acerca y se aleja mientras piensa
-               pierna_l=2, pierna_r=-2, abrep_l=-4, abrep_r=-4, rodilla_l=4 + 4 * max(0, peso), rodilla_r=4 + 4 * max(0, -peso))
+        k = _suave((t - idea) / 0.38)
+        golpe = 0.006 * s * max(0.0, math.sin(2 * math.pi * 2.4 * t)) if 1.1 < t < 1.95 else 0.0      # se da dos toquecitos
+        puno = Vector(((bx - 0.55 * n) * s, (by - 0.012) * s, (bz - 0.035 - 0.72 * n) * s + golpe))
+        codo = Vector((-0.075 * s, -0.20 * s, (bz - 0.035 - 0.72 * n - quien["antebrazo"] * 0.95) * s))
+        # ya con la idea, la sigue marcando con el dedo cada segundo y medio: en las preguntas de más de siete segundos
+        # se quedaba quieto con el dedo arriba (ESCENA_QUIETA en el control de toda la cola del 28 dic)
+        acento = sum(math.exp(-((t - idea - 0.5 - 1.5 * j) / 0.2) ** 2) for j in range(6))
+        dedo = Vector((-(hx + 0.13) * s, (hy - 0.2) * s, (hz + 0.2 + 0.05 * acento) * s))        # el dedo arriba, junto a la cara
+        suelta = Vector(((hx + 0.05) * s, (hy - 0.06) * s, (hz - 0.93 * (quien["brazo"] + quien["antebrazo"])) * s))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, puno.lerp(dedo, k), pr, polo=tuple(Vector((-0.35, -0.35, -0.9)).lerp(Vector((-0.5, 0.4, -0.8)), k)))
+        # de debajo del codo a colgar junto al muslo, la mano baja por delante y por fuera: en línea recta cruzaba la cadera
+        # (BRAZO_ATRAVIESA_CUERPO en una pregunta larga, control del 28 dic sobre toda la cola)
+        rodeo = Vector((0.05 * s, -0.09 * s, 0.0)) * math.sin(math.pi * k)
+        pl, (hl, cl) = P._brazo_hacia(s, 1, codo.lerp(suelta, k) + rodeo, pl, polo=tuple(Vector((0.8, 0.1, -0.6)).lerp(Vector((0.6, 0.6, -0.4)), k)))
+        busca, duda = math.sin(2 * math.pi * 0.33 * t), math.sin(2 * math.pi * 0.19 * t + 0.6)
+        ve = k * (1 - _suave((t - idea - 1.3) / 0.4))                  # voltea a ver el objeto y regresa a la cámara
+        p.pose(f, mira=p.mira0, eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
+               cabeza=(-5 - 2.5 * busca) * (1 - k) - 3 * k + 3.5 * acento * k, cabeza_gira=(11 + 6 * duda) * (1 - k) + 24 * ve + 3 * k,
+               ladea=(2.5 + 1.2 * duda) * (1 - k) - 1.5 * k,
+               inclina=(3.0 - 2.0 * math.cos(2 * math.pi * 0.26 * t)) * (1 - k) + 1.0 * k,          # se acerca y se aleja mientras piensa
+               **_apoyo(p, t, peso, 0.3))
 
 
 def coser(p, f0: int, f1: int, fps: int, centro: Vector, radio: float, fase: float, aguja: bool) -> None:
@@ -542,13 +652,61 @@ BAJO_TECHO = {"gimnasio", "alberca", "hielo"}
 AL_AIRE = {"golf", "ciclismo"}               # sin gradas: el fondo son lomas y árboles
 
 
+AIRE_CIFRAS = 1.3                    # separación entre caracteres de un texto con cifras (la de escena3d.texto3d es 1.1)
+# El resultado del marcador («1 - 0») lleva el guion cerca de sus números: con el espacio de los demás textos (1.7) el letrero
+# salía tan ancho que, para caber entre las dos banderas con aire, los números quedaban de la mitad del alto de ellas
+RESULTADO = re.compile(r"\d+ - \d+")
+ESPACIO_RESULTADO = 0.5
+
+
+def _texto_con_aire(original):
+    """El texto 3D de escena3d con más aire entre los caracteres cuando lleva cifras: con el grosor y la perspectiva los
+    dígitos se encimaban (en «10» el cero tapaba el pie del uno, en «40» el brazo del cuatro tocaba el cero y en «1982» el
+    uno y el nueve se montaban: lista del 28 dic, 258). El aire se da al crear la curva, antes de volverla malla."""
+    def texto3d(txt, pos, *a, **k):
+        if not any(c.isdigit() for c in str(txt)):
+            return original(txt, pos, *a, **k)
+        return _con_espacio(original, txt, pos, a, k)
+    texto3d.original = original
+    return texto3d
+
+
+def _con_espacio(original, txt, pos, a, k):
+    """Crea el texto con `original` y lo rehace con `AIRE_CIFRAS`: la función de escena3d fija el espacio en 1.1 y vuelve
+    la curva malla en el mismo paso, así que aquí se arma la curva otra vez con sus mismas medidas y se cambia la malla."""
+    o = original(txt, pos, *a, **k)
+    tam = a[0] if a else k.get("tam", 2.5)
+    grosor = a[2] if len(a) > 2 else k.get("grosor", 0.35)
+    curva = bpy.data.curves.new("cifras_con_aire", "FONT")
+    curva.body, curva.font, curva.size, curva.extrude, curva.bevel_depth = str(txt), bpy.data.fonts.load(str(E.FONT)), tam, grosor, 0.04
+    curva.align_x = curva.align_y = "CENTER"
+    curva.space_character, curva.space_word = AIRE_CIFRAS, ESPACIO_RESULTADO if RESULTADO.fullmatch(str(txt)) else 1.7
+    molde = bpy.data.objects.new("cifras_con_aire", curva)
+    bpy.context.collection.objects.link(molde)
+    bpy.context.view_layer.update()
+    malla = bpy.data.meshes.new_from_object(molde.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    for m in o.data.materials:
+        malla.materials.append(m)
+    vieja = o.data
+    o.data = malla
+    bpy.data.objects.remove(molde, do_unlink=True)
+    bpy.data.curves.remove(curva)
+    bpy.data.meshes.remove(vieja)
+    bpy.context.view_layer.update()               # quien lo pidió mide enseguida su ancho (`dimensions`)
+    return o
+
+
 def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
     E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = modulo
+    if not hasattr(modulo.texto3d, "original"):
+        modulo.texto3d = _texto_con_aire(modulo.texto3d)
     E._TEX["futbol"] = F.texturas_balon(E.TEX)[0]
     if lab3d.es_tiro(plan, deporte) and not (plan.get("cifra") or {}).get("valor") and (plan.get("porteria") or plan.get("desde")):
+        campo_png = F.pasto(campo_png)
+    if habla_ante_la_porteria(plan, deporte) or bandera_al_aire(plan, deporte):
         campo_png = F.pasto(campo_png)
     color = lab3d.PLAYERAS.get(plan.get("camiseta"))
     if color:
@@ -566,12 +724,17 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
     mojado = plan.get("lugar") == "lodo"
     LAMPARAS[0] = not sede and not mojado and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
+    LAMPARAS[0] = LAMPARAS[0] and not en_cancha_de_tenis(plan, deporte)        # la tribuna del tenis va lejos, sin torres pintadas
     en_playa = plan.get("lugar") == "playa"
     if en_playa:
         campo_png = M.arena(E.TEX / "arena.png", deporte == "voleibol")
     if mojado and campo_png:
         campo_png = Q.cancha(campo_png, E.TEX)
-    fondo = M.fondo_playa(PISO) if en_playa else Q.nublar(fondo_lab("futbol", False)) if mojado else sedes_lab3d.telon(plan["sede"], plan.get("noche")) if sede else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0])
+    sedes_lab3d.RECTA[0] = en_cancha_de_tenis(plan, deporte)
+    LAMPARAS[0] = LAMPARAS[0] and not bandera_al_aire(plan, deporte)
+    fondo = M.fondo_playa(PISO) if en_playa else Q.nublar(fondo_lab("futbol", False)) if mojado \
+        else sedes_lab3d.telon(plan["sede"], plan.get("noche")) if sede \
+        else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0], bandera_al_aire(plan, deporte))
     fondo.save(E.TEX / f"tribuna_{deporte}.png")
     # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
     from PIL import Image, ImageOps
@@ -582,29 +745,41 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     tira.paste(ImageOps.mirror(pedazo), (w, 0))
     for k in range(3):
         tira.save(E.TEX / f"gradas_{deporte}_{k}.png")
-    if campo_png and deporte == "tenis" and plan.get("superficie") in lab3d.SUPERFICIES:
-        return _repintar(campo_png, *lab3d.SUPERFICIES[plan["superficie"]])
+    if campo_png and en_cancha_de_tenis(plan, deporte):
+        # la cancha del laboratorio va a escala y sin la red pintada en el piso (sin red en 3D, las líneas se leían como una
+        # cruz que llegaba hasta el muro); la red, con su caída y su banda de verdad, la pone tenis_lab3d.montar
+        modulo.red_tenis = lambda *a, **k: None
+        return N.pintar_cancha(E.TEX / "cancha_lab.png", plan.get("superficie"))
     return campo_png
 
 
-def _repintar(campo_png, cancha: tuple, alrededor: tuple) -> Path:
-    """La cancha azul de tenis en pasto (Wimbledon) o arcilla; las líneas blancas se quedan."""
-    import numpy as np
-    from PIL import Image
-    a = np.asarray(Image.open(campo_png).convert("RGB")).astype("int16")
-    blanco = np.array((235, 240, 245))
-    out = a.copy()
-    azul = a[..., 2] > a[..., 1]
-    for zona, viejo, nuevo in ((azul, (40, 90, 170), cancha), (~azul, (40, 120, 90), alrededor)):
-        # cuánto de línea blanca tiene cada pixel (el rojo sube de 40 a 235): así las orillas siguen suaves
-        k = ((a[..., :1] - viejo[0]) / (235 - viejo[0])).clip(0, 1)
-        out[zona] = ((1 - k) * np.array(nuevo) + k * blanco)[zona]
-    destino = E.TEX / "cancha_superficie.png"
-    Image.fromarray(out.astype("uint8")).save(destino)
-    return destino
+SIN_CANCHA = {"taller", "fabrica", "playa", "sala_tv", "parque"}       # ahí el piso no es el de la cancha
+HABLAN = {"senalar", "presentar", "pensar"}                            # quien lo hace está de pie, hablándole a la cámara
 
 
-def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True):
+def habla_ante_la_porteria(plan: dict, deporte: str) -> bool:
+    """Quien habla del gol con la portería detrás: ahí la portería va lejos y completa (futbol_lab3d.porteria_lejos)."""
+    return deporte == "futbol" and bool(plan.get("porteria")) and plan.get("accion") in HABLAN and plan.get("lugar") not in SIN_CANCHA
+
+
+def en_cancha_de_tenis(plan: dict, deporte: str) -> bool:
+    return deporte == "tenis" and plan.get("lugar") not in SIN_CANCHA
+
+
+def bandera_al_aire(plan: dict, deporte: str) -> bool:
+    """La bandera de un Short de futbol que no trae estadio propio: va al aire libre, con cielo, lomas y pasto sin rayas, como
+    en el 2D. En un estadio se leía como la sede de un partido que la voz no nombra (lista del 28 dic, 251)."""
+    return deporte == "futbol" and plan.get("lugar") == "bandera" and not plan.get("sede")
+
+
+FILAS_LAB, ALTO_FILA_LAB = 13, 58                     # las filas de la tribuna sin sede y lo que mide cada una (pixeles)
+TECHO_LAB = PISO - 135 - FILAS_LAB * ALTO_FILA_LAB - 40      # la fila donde acaba su cubierta (y de donde cuelgan los reflectores)
+
+
+CUBIERTA_DE_DIA = (146, 152, 164)    # el techo de la tribuna de día
+
+
+def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: bool = False):
     """Telón del laboratorio. Las gradas de siempre eran filas de puntos de colores (la crítica del 21 dic: «parece papel
     tapiz»); aquí hay público con cabeza, hombros y brazos, barandal, techo y reflectores. 100 px = 1 unidad del
     mundo y el piso queda en la fila `PISO` (escena3d.escenario cuelga la imagen de z = -5 a z = 17)."""
@@ -618,7 +793,7 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True):
         im.putpixel((0, y), tuple(int(a + (b - a) * k) for a, b in zip(arriba, abajo)))
     im = im.resize((W, H))
     d = ImageDraw.Draw(im)
-    if deporte in AL_AIRE:
+    if deporte in AL_AIRE or al_aire:
         lomas = (((24, 50, 66), (20, 58, 52), (18, 66, 44)) if noche else ((120, 170, 160), (86, 150, 104), (62, 128, 74)))
         for n, col in enumerate(lomas):
             base, amp = PISO - 520 + n * 170, 110 - 25 * n
@@ -636,11 +811,18 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True):
             (60, 66, 92)]
     piel = [(238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 210, 176)]
     pelo = [(30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20)]
-    filas, alto_fila, primera = 13, 58, PISO - 135
+    filas, alto_fila, primera = FILAS_LAB, ALTO_FILA_LAB, PISO - 135
+    techo = TECHO_LAB
+    # de día la tribuna conservaba la paleta de noche (gradas azul marino y público hacia el azul) y la visera era una viga
+    # gris flotando en el cielo, sin techo ni soportes (lista del 28 dic: L41 y L42): gradas de concreto, público con sus
+    # colores, y el techo pegado a la tribuna, con su muro del fondo en sombra y sus postes
+    gradas = (44, 50, 84) if noche else (168, 166, 158)
+    if not noche:
+        d.rectangle((0, techo + 10, W, primera - (filas - 1) * alto_fila), fill=(84, 88, 98))
     for n in reversed(range(filas)):                # de atrás hacia adelante: cada fila tapa las piernas de la otra
         y = primera - n * alto_fila
         luz = (0.62 if noche else 0.92) - 0.03 * n
-        d.rectangle((0, y - 6, W, y + alto_fila + 20), fill=tuple(int(c * luz) for c in (44, 50, 84)))
+        d.rectangle((0, y - 6, W, y + alto_fila + 20), fill=tuple(int(c * luz) for c in gradas))
         x = -30 + (n % 2) * 27
         while x < W + 30:
             if rnd.random() < 0.93:
@@ -648,7 +830,8 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True):
                 cy = y - 44 + rnd.uniform(-5, 4)
                 gris = lambda c: sum(c) / 3                         # noqa: E731
                 # apagados y hacia el azul de la noche: el público acompaña, no compite con el protagonista
-                tono = lambda c: tuple(int((v * 0.55 + gris(c) * 0.3 + az * 0.15) * luz) for v, az in zip(c, (60, 80, 150)))  # noqa: E731
+                tono = (lambda c: tuple(int((v * 0.55 + gris(c) * 0.3 + az * 0.15) * luz) for v, az in zip(c, (60, 80, 150)))) if noche \
+                    else (lambda c: tuple(int((v * 0.8 + gris(c) * 0.2) * luz) for v in c))  # noqa: E731
                 r_, p_ = tono(rnd.choice(ropa)), tono(rnd.choice(piel))
                 if rnd.random() < 0.16:              # unos cuantos con los brazos arriba
                     for sx in (-1, 1):
@@ -658,12 +841,18 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True):
                 d.ellipse((cx - r, cy - r * 1.15, cx + r, cy + r * 1.15), fill=tono(rnd.choice(pelo)))
                 d.ellipse((cx - r * 0.82, cy - r * 0.6, cx + r * 0.82, cy + r * 1.12), fill=p_)
             x += 54
-    d.rectangle((0, PISO - 128, W, PISO + 40), fill=(20, 28, 62) if noche else (34, 52, 104))      # barda de la cancha
+    d.rectangle((0, PISO - 128, W, PISO + 40), fill=(20, 28, 62) if noche else (44, 84, 150))      # barda de la cancha
     d.rectangle((0, PISO - 128, W, PISO - 114), fill=(30, 178, 150))
     for x in range(0, W, 400):
-        d.rectangle((x, PISO - 114, x + 5, PISO + 40), fill=(12, 18, 44))
-    techo = primera - filas * alto_fila - 40
-    d.rectangle((0, techo - 34, W, techo + 10), fill=(16, 20, 44) if noche else (92, 104, 132))    # visera del techo
+        d.rectangle((x, PISO - 114, x + 5, PISO + 40), fill=(12, 18, 44) if noche else (30, 58, 110))
+    if noche:
+        d.rectangle((0, techo - 34, W, techo + 10), fill=(16, 20, 44))                              # visera del techo
+    else:
+        # la cubierta y sus postes, a media luz: casi blancos, una camiseta blanca se perdía contra ellos (220 y 254)
+        for x in range(260, W, 520):                                                                # postes que la cargan
+            d.rectangle((x - 5, techo + 10, x + 5, PISO - 128), fill=(138, 143, 152))
+        d.rectangle((0, techo - 34, W, techo + 10), fill=CUBIERTA_DE_DIA)
+        d.rectangle((0, techo, W, techo + 10), fill=(96, 100, 112))                                 # y su canto en sombra
     im = im.filter(ImageFilter.GaussianBlur(5))
     if noche and lamparas:
         brillo = Image.new("RGB", (W // 8, H // 8))                                                # halo de los reflectores
@@ -689,7 +878,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
     con_actor = [p for p in P.PERSONAJES if getattr(p, "actor", None)]
     sc = bpy.context.scene
     frames, fps = sc.frame_end, sc.render.fps
-    if plan.get("lugar") in DE_CIVIL:       # quien trabaja va de pantalón, no con el uniforme del deporte
+    # quienes trabajan en la fábrica o en la imprenta van de pantalón. En el taller explica la misma deportista del Short,
+    # con su ropa: salía de mallas grises largas en esa sola escena (lista del 28 dic, L20)
+    obreros = plan.get("lugar") in DE_CIVIL and plan.get("lugar") != "taller"
+    if obreros:
         deporte = "general"
     corriendo = bool(bpy.data.objects.get("mundo"))
     medido = []
@@ -700,10 +892,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         if not ficha:
             if not getattr(p, "traje_entero", False):
                 R.tela_de_equipo(act, playera)
-            if plan.get("lugar") not in DE_CIVIL and not getattr(p, "de_largo", False):
+            if not obreros and not getattr(p, "de_largo", False):
                 R.de_corto(act, deporte)
-            if deporte in R.DE_TENIS or plan.get("lugar") in DE_CIVIL:
-                R.tenis(E, act, playera, plan.get("lugar") in DE_CIVIL or deporte not in R.SHORTS)
+            if deporte in R.DE_TENIS or obreros:
+                R.tenis(E, act, playera, obreros or deporte not in R.SHORTS)
             if deporte == "futbol" or plan.get("lugar") == "estadio" and deporte != "americano":
                 R.uniforme_futbol(E, act, playera, getattr(p, "guantes", False))
         if deporte == "natacion":
@@ -741,9 +933,22 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                 sc.frame_set(f)
                 hondo, tocan = A.hondura(act, ag["ruta"][f][0], ag["r"])
                 medido.append({"cuadro": f, "hondura": round(hondo / ag["r"], 3), "vertices_que_tocan": tocan})
-        A.caras(act, getattr(p, "caras", []), fps)
+        if getattr(p, "pensativo", False):                   # el puño toca la barbilla y la otra mano sostiene el codo, medidos
+            lejos = A.pensativo(act, [f for f in cuadros if p.pensativo[0] <= f <= p.pensativo[1]])
+            peor = max(lejos, default=0.0)
+            print(f"   {'✗ MANO_LEJOS_DE_LA_BARBILLA' if peor > TOPE_BARBILLA else '✓ el puño toca la barbilla'}: {peor * 100:.1f} cm del actor", flush=True)
+        if getattr(p, "mirada", None):                       # los ojos van a lo que mira (el balón que sostiene, lo que señala)
+            A.ojos_a(act, p.mirada, cuadros)
+        cambios = sorted(getattr(p, "caras", []))
+        if not cambios or cambios[0][0] > 1:               # la cara con la que abre la escena también es de las de aquí
+            cambios.insert(0, (1, getattr(p, "cara_actor", "sonrisa")))
+        A.caras(act, cambios, fps)
         if deporte != "natacion":
             A.parpadear(act, frames, fps, 0.6 * i)
+        sin = A.de_espaldas(act, p, cuadros)                 # de espaldas no asoman las pestañas (240)
+        if sin:
+            print(f"   ✓ {act.nombre} sale de espaldas en {sin} de {len(cuadros)} cuadros: ahí no lleva pestañas ni cejas", flush=True)
+        sin_barrido_doble(act)
     poner_numero(plan)
     if bpy.data.objects.get("haz"):                       # la cámara va dentro del agua
         W.teñir(frames)
@@ -758,7 +963,18 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                 print(f"   ✓ la mano toca el balón sin entrar {m}", flush=True)
 
 
+def sin_barrido_doble(act) -> None:
+    """El barrido de movimiento del actor va solo por lo que se mueve su cuerpo entero. Con el barrido de deformación (el de
+    cada malla al doblarse), Cycles sacaba la cara en dos copias con una costura a media nariz: el arranque del festejo de
+    tenis se veía con dos pares de ojos (lista del 28 dic, 247; reproducido en 6 cuadros seguidos y comprobado que sin él
+    el barrido sale continuo)."""
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH" and o.find_armature() is act.rig:
+            o.cycles.use_deform_motion = False
+
+
 TOPE_MANO = 0.06                        # lo que puede hundirse la yema en el balón, en partes de su radio
+TOPE_BARBILLA = 0.05                    # de los nudillos a la barbilla al pensar, en metros del actor
 
 
 def antes_de_revisar(frames: int) -> None:
@@ -766,15 +982,696 @@ def antes_de_revisar(frames: int) -> None:
 
 
 def camaras(cam, r: dict, frames: int) -> None:
-    """Los cortes de la escena, si trae `tomas`, y el telón corrido para que ninguna lámpara quede detrás de la marca."""
+    """Los cortes de la escena, si trae `tomas`; si es una escena de quien habla o enseña algo, la cámara del laboratorio
+    (`dirigir`); y el telón corrido para que ninguna lámpara quede detrás de la marca."""
+    DIRIGIDA[0] = False
+    if not r.get("tomas") and r.get("cerca") and r.get("toma") == 4 and E.VERTICAL and not r.get("travelling") \
+            and not bpy.data.objects.get("mundo"):
+        r["tomas"] = dirigir(r, frames)
+        DIRIGIDA[0] = bool(r["tomas"])
     if r.get("tomas"):
         F.camara(cam, r["tomas"])
+    _camara_sin_freno(cam)
     F.coser_balones()
+    N.fieltro(E.TEX)
     if P.ROPA != "natacion":                     # los nadadores (gorra, goggles, sin tenis) solo están hechos con Rain
         X.repartir(P.PERSONAJES, FICHAS)
+    quitar_lo_que_no_cabe(frames)
     despejar_marca(frames, [t[:2] for t in r.get("tomas") or [(1, frames)]])
 
 
+def _camara_sin_freno(cam) -> None:
+    """La cámara va al mismo paso de principio a fin de cada toma. Con arranque y freno suaves se detenía de 3 a 8 cuadros
+    antes de cada corte y el video se sentía en pausas (lista del 28 dic, 249)."""
+    for o in (cam, bpy.data.objects.get("mira"), bpy.data.objects.get("foco")):
+        for c in (E.curvas(o) if o is not None and o.animation_data else ()):
+            for k in c.keyframe_points:
+                k.interpolation = "LINEAR"
+
+
+# ---------------------------------------------------------------- la cámara del laboratorio
+
+IDX = [0]                               # qué escena del Short es: de una a otra cambian el ángulo, la altura y el movimiento
+SLUG = [""]
+DIRIGIDA = [False]                      # si a esta escena la encuadró `dirigir` (a esas se les miden las reglas de encuadre)
+PLANO = ["entero"]
+CORTE = (0.60, 0.84)                    # por dónde puede cortar el cuadro a una persona, en partes de su tamaño: a medio
+#                                         muslo (la rodilla queda en 0.50 y la cadera en 0.94). Si no, se le ven los pies
+AIRE_PIES = 0.03                        # el piso que se ve debajo de los pies, en partes del alto del cuadro
+ZONAS = {                               # hasta dónde llega cada cosa en el cuadro (izquierda, arriba, derecha, abajo; de 0 a 1)
+    "texto": (0.06, 0.125, 0.94, 0.775),        # arriba, sin tocar la marca; abajo, lejos de los botones de YouTube
+    "cara": (0.07, 0.10, 0.93, 0.80),
+    "objeto": (0.06, 0.10, 0.885, 0.82),        # a la derecha van los botones de Shorts y abajo el título (187 y 188)
+    "mano": (0.035, 0.07, 0.965, 0.955),
+    "pie": (0.04, 0.07, 0.96, 1.0 - AIRE_PIES - 0.012),
+    "marco": (0.03, 0.06, 0.97, 0.985),
+    "corte": (-1.0, -1.0, 2.0, 1.0),            # el punto del muslo por donde pasa la orilla de abajo
+}
+# cómo se mueve la cámara: (nombre, lente, de dónde sale, a dónde llega); cada punta es (giro alrededor de quien habla, en
+# radianes y con 0 de frente; altura del tiro, positiva desde arriba; qué tanto más lejos que lo justo). Seis distintas: en
+# las diez escenas de muestra era siempre la misma órbita lenta que se aleja (lista del 28 dic: L2, 180, 181 y 183)
+MOVIMIENTOS = (
+    ("se acerca", 34, (-0.12, 0.07, 1.15), (0.06, 0.05, 1.0)),
+    ("pasa de lado", 30, (-0.36, 0.06, 1.04), (0.14, 0.04, 1.0)),
+    ("sube", 28, (0.22, -0.04, 1.03), (0.10, 0.17, 1.0)),
+    ("desde abajo", 26, (0.20, -0.12, 1.0), (-0.08, -0.08, 1.06)),
+    ("se aleja", 32, (0.08, 0.10, 1.0), (-0.14, 0.15, 1.14)),
+    ("baja de lado", 36, (0.34, 0.20, 1.05), (-0.10, 0.06, 1.0)),
+    ("desde arriba", 32, (0.18, 0.34, 1.05), (-0.06, 0.29, 1.0)),
+    ("a ras del piso", 24, (-0.22, -0.2, 1.0), (0.06, -0.17, 1.05)),
+    ("grúa alta", 30, (-0.3, 0.28, 1.0), (0.12, 0.37, 1.06)),
+)
+# líneas largas del lugar: [(punta, punta, nombre, clase)]. Las de clase «cruza» (la banda de la red, el remate del muro, el
+# travesaño) no deben pasar por una persona a la altura de su cara, de su cintura ni de sus rodillas (en partes de su
+# tamaño): la partían justo en las coyunturas o parecían salirle de la cabeza (lista del 28 dic: 233, 242, L55). Las de
+# clase «eje» (la raya del centro, la correa de la red, un poste) no deben quedar detrás del cuerpo a lo largo: se leían
+# como otra pierna o como una raya entre las piernas (236 y L39).
+LINEAS: list = []
+COYUNTURAS = ((0.92, 1.02, "la cintura"), (0.46, 0.56, "las rodillas"))        # la cabeza se mide en cada quien (`_cabeza`)
+HOMBROS = 0.06                       # con la cabeza se mide un poco del cuello, debajo de la barbilla (en tamaños del personaje)
+# Lo que no es una línea registrada (lo pintado en el telón y en el piso, la orilla de la cancha, un muro, un tablero) se
+# mide viendo: desde la cámara y pasando por la cabeza de cada quien, del cuello a la coronilla, se mira qué hay detrás, y
+# si de una muestra a otra cambia de claro a oscuro, ahí pasa una línea. El techo blanco quedaba detrás de las caras, el
+# remate de la tribuna pasaba por la boca y la raya de saque, por la frente (lista del 28 dic: 254, L19 y L59). Registrar
+# a mano el techo y los balcones no alcanzaba: faltaban la tribuna del tenis, las rayas del piso y la barda.
+SALTO_FONDO = 30.0                   # de 0 a 255: el cambio de tono que ya se ve como una línea detrás de la cabeza
+MEDIA_CABEZA = 0.24                  # del centro de la cara al cuello y a la coronilla, en tamaños del personaje
+AIRE_CORONILLA = 0.08                # y un poco de aire encima: una orilla que roza el pelo se lee como sombrero
+MUESTRAS_CABEZA = 64                 # miradas por cabeza; sobre el piso, las que hagan falta para no saltarse una raya
+TOPE = 2.1                           # hasta dónde se mide a una persona (la coronilla más alta queda en 2.05)
+EJE_TAPADO = 0.2                     # cuánto del alto del cuerpo puede llevar detrás una línea que se aleja
+
+
+def _a_cuadro(pos: Vector, mira: Vector, lente: float, q: Vector) -> tuple:
+    """Dónde cae el punto `q` en el cuadro de una cámara puesta en `pos` que mira a `mira` (de 0 a 1, desde arriba a la
+    izquierda) y a qué distancia queda."""
+    adelante = (mira - pos).normalized()
+    derecha = adelante.cross(Vector((0, 0, 1))).normalized()
+    arriba = derecha.cross(adelante)
+    v = q - pos
+    hondo = max(1e-6, v.dot(adelante))
+    return 0.5 + v.dot(derecha) / hondo / (2 * 18.0 / lente * 9 / 16), 0.5 - v.dot(arriba) / hondo / (2 * 18.0 / lente), hondo
+
+
+def _lineas_malas(pos: Vector, mira: Vector, lente: float) -> list:
+    """[(persona, línea, dónde)] de las líneas del lugar que, vistas desde esa cámara, cruzan a alguien justo a la altura de
+    una coyuntura («la cabeza», «la cintura», «las rodillas») o se alejan por detrás de su cuerpo («el eje»)."""
+    out = []
+    derecha = (mira - pos).cross(Vector((0, 0, 1))).normalized()
+    for p in P.PERSONAJES:
+        if _oculto(p) or getattr(p, "de_fondo", False):
+            continue
+        raiz = p.raiz.matrix_world.translation
+        pie = Vector((raiz.x, raiz.y, p.base.z))
+        px, y_pie, hondo = _a_cuadro(pos, mira, lente, pie)
+        y_tope = _a_cuadro(pos, mira, lente, pie + Vector((0, 0, TOPE * p.s)))[1]
+        barbilla, coronilla = _cabeza(p)
+        ancho = abs(_a_cuadro(pos, mira, lente, pie + derecha * 0.17 * p.s)[0] - px)
+        if not 0 <= px <= 1 or y_pie <= y_tope:
+            continue
+        if _salto_detras(pos, p) >= SALTO_FONDO:
+            out.append((p.raiz.name, "una línea del fondo", "la cabeza"))
+        for a, b, nombre, clase in LINEAS:
+            pts = [_a_cuadro(pos, mira, lente, a.lerp(b, k / 60)) for k in range(61)]
+            if clase == "eje":
+                en_columna = [q for q in pts if y_tope <= q[1] <= y_pie and abs(q[0] - px) < ancho]
+                detras = [q[1] for q in en_columna if q[2] > hondo]
+                if detras and max(detras) - min(detras) >= EJE_TAPADO * (y_pie - y_tope):
+                    out.append((p.raiz.name, nombre, "el eje"))
+                continue
+            # dónde cruza la línea la columna de la persona: entre las dos muestras que la dejan en medio (las líneas de la
+            # tribuna miden 176 unidades y una muestra cada 3 se saltaba el cuerpo, de menos de una de ancho)
+            cruce = next((q0[1] + (q1[1] - q0[1]) * (px - q0[0]) / (q1[0] - q0[0]) for q0, q1 in zip(pts, pts[1:])
+                          if (q0[0] - px) * (q1[0] - px) <= 0 and q0[0] != q1[0]), None)
+            if cruce is None or not y_tope <= cruce <= y_pie:
+                continue
+            alto = TOPE * (y_pie - cruce) / (y_pie - y_tope)
+            # la cabeza, a la medida de quien actúa, y las coyunturas
+            out += [(p.raiz.name, nombre, parte) for z0, z1, parte in ((barbilla, coronilla, "la cabeza"),) + COYUNTURAS if z0 <= alto <= z1]
+    return out
+
+
+_DIBUJOS: dict = {}                   # el dibujo suavizado de cada plano pintado, por objeto
+_TONOS: dict = {}                     # el tono de cada material liso
+
+
+def _dibujo(o) -> tuple | None:
+    """(arreglo gris, u0, u1, de (x, y) del plano a (u, v) del dibujo) si `o` es un plano pintado: una sola cara con una
+    imagen (el telón, el piso, las tribunas de los lados). None si no lo es."""
+    if o.name not in _DIBUJOS:
+        _DIBUJOS[o.name] = None
+        mat = next((m for m in o.data.materials if m and m.node_tree), None) if o.type == "MESH" and len(o.data.polygons) == 1 else None
+        nodo = next((n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and n.image and n.image.filepath), None) if mat else None
+        ruta = Path(bpy.path.abspath(nodo.image.filepath)) if nodo else None
+        if ruta is not None and ruta.exists() and o.data.uv_layers.active:
+            import numpy as np
+            from PIL import Image
+            Image.MAX_IMAGE_PIXELS = None
+            gris, u0, u1 = sedes_lab3d.suave(Image.open(ruta), mat.name.startswith(("tribuna", "gradas")))
+            esquinas = np.array([[*o.data.vertices[lazo.vertex_index].co[:2], 1.0] for lazo in o.data.loops])
+            uv = np.array([o.data.uv_layers.active.data[k].uv[:] for k in range(len(o.data.loops))])
+            a_uv = np.linalg.lstsq(esquinas, uv, rcond=None)[0]          # (x, y, 1) del plano → (u, v) del dibujo
+            _DIBUJOS[o.name] = (gris, u0, u1, a_uv)
+    return _DIBUJOS[o.name]
+
+
+def _tono(o, donde: Vector) -> float | None:
+    """El tono (0 a 255) de `o` en el punto `donde` (del mundo): el de su dibujo si es un plano pintado y, si no, el de su
+    color. None cuando no tiene."""
+    d = _dibujo(o)
+    if d:
+        gris, u0, u1, a_uv = d
+        local = o.matrix_world.inverted() @ donde
+        u, v = (local.x * a_uv[0][0] + local.y * a_uv[1][0] + a_uv[2][0], local.x * a_uv[0][1] + local.y * a_uv[1][1] + a_uv[2][1])
+        alto, ancho = gris.shape
+        col = min(ancho - 1, max(0, int((min(max(u, u0), u1) - u0) / (u1 - u0) * (ancho - 1))))
+        return float(gris[min(alto - 1, max(0, int((1 - min(max(v, 0.0), 1.0)) * (alto - 1)))), col])
+    mat = next((m for m in o.data.materials if m), None) if o.type == "MESH" else None
+    if mat is None:
+        return None
+    if mat.name not in _TONOS:
+        b = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
+        c = b.inputs["Base Color"].default_value[:3] if b else mat.diffuse_color[:3]
+        _TONOS[mat.name] = 255 * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) ** (1 / 2.2)
+    return _TONOS[mat.name]
+
+
+def _se_ve_a_traves(o, gente: set) -> bool:
+    """Lo que la mirada pasa de largo: lo que no se renderiza, la gente y lo que trae, los textos, las sombras de apoyo y lo
+    calado (la malla de la red)."""
+    return (o.hide_render or o.name in gente or bool(o.get("texto")) or bool(o.get("en_mano")) or o.name.startswith("sombra")
+            or any(m.type == "WIREFRAME" for m in o.modifiers))
+
+
+A_LOS_LADOS = (0.3, 0.6)             # a qué distancia del centro de la cabeza se mira si la línea sigue (partes de la talla)
+SIGUE = 0.7                          # el salto que basta a los lados, contra el del centro (allá se ve más de lado)
+
+
+def _bordes(tonos: list, paso: int, tope: float) -> list:
+    """[(lugar, salto)] de los bordes de una columna de tonos: cada tramo seguido donde el tono cambia `tope` o más entre dos
+    muestras separadas `paso` lugares, con el lugar de su mayor cambio (y medio paso más: el borde queda a la mitad) y ese
+    cambio con su signo. Una muestra sin dato vale lo que la anterior, como en `sedes_lab3d.salto`."""
+    llenos, antes = [], None
+    for t in tonos:
+        antes = t if t is not None else antes
+        llenos.append(antes)
+    out, tramo = [], []
+    for i in range(len(llenos) - paso + 1):
+        a, b = llenos[i], llenos[min(i + paso, len(llenos) - 1)]
+        d = 0.0 if a is None or b is None or i + paso >= len(llenos) else b - a
+        if abs(d) >= tope and (not tramo or (d > 0) == (tramo[-1][1] > 0)):
+            tramo.append((i, d))
+            continue
+        if tramo:
+            out.append(max(tramo, key=lambda x: abs(x[1])))
+        tramo = [(i, d)] if abs(d) >= tope else []
+    if tramo:
+        out.append(max(tramo, key=lambda x: abs(x[1])))
+    return [(i + paso / 2, d) for i, d in out]
+
+
+def _es_linea(centro: tuple, lados: dict, cerca: float) -> bool:
+    """¿El borde `centro` (lugar, salto) de la columna de la cabeza sigue derecho a los dos lados? `lados` trae los bordes de
+    las columnas de -2, -1, 1 y 2 pasos a los lados, con el lugar contado igual que en la del centro. Una línea (el
+    horizonte, la banda de una red, la orilla de una tribuna) asoma por los dos lados de la cabeza y en fila; el borde de
+    una nube, una persona del público o una palmera, no: eso es dibujo del fondo, no una línea que cruce la cabeza."""
+    k, d = centro
+    for kl, dl in lados[-1]:
+        for kr, dr in lados[1]:
+            if (dl > 0) != (d > 0) or (dr > 0) != (d > 0) or abs((kl + kr) / 2 - k) > cerca:
+                continue
+            m = (kr - kl) / 2
+            if all(any((dq > 0) == (d > 0) and abs(kq - (k + n * m)) <= 2 * cerca for kq, dq in lados[n]) for n in (-2, 2)):
+                return True
+    return False
+
+
+def _salto_detras(pos: Vector, p) -> float:
+    """Cuánto cambia de claro a oscuro, en una línea, lo que se ve detrás de la cabeza de `p` desde una cámara puesta en
+    `pos`: se mira, del cuello a la coronilla, qué hay detrás (el dibujo del telón o del piso, o el color de lo que esté en
+    medio) y, donde el tono salta, se mira a los dos lados de la cabeza si ese borde sigue derecho (`_es_linea`). Lo que no
+    sigue (una nube, el público, los ladrillos de distinto tono) no cuenta: el control de la cola del 28 dic marcaba como
+    línea las nubes de la playa y el público detrás de quien cobra el penal. Devuelve el mayor salto que sí es una línea."""
+    sc, dg = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
+    gente = {o.name for q in P.PERSONAJES for o in (q.raiz, *q.raiz.children_recursive)}
+    gente |= {o.name for q in P.PERSONAJES for o in (getattr(getattr(q, "actor", None), "mallas", None) or ())}
+    centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
+    abajo, alto = -MEDIA_CABEZA * p.s, (2 * MEDIA_CABEZA + AIRE_CORONILLA) * p.s
+    derecha = (centro - pos).cross(Vector((0, 0, 1)))
+    derecha = derecha.normalized() if derecha.length > 1e-6 else Vector((1, 0, 0))
+
+    def detras(k: float, lado: float = 0.0):
+        """(tono, objeto, punto) de lo primero que se ve detrás de la cabeza a la altura `k` (0 = el cuello, 1 = el aire
+        de encima de la coronilla), `lado` partes de la talla a su derecha."""
+        q = centro + derecha * lado * p.s + Vector((0, 0, abajo + k * alto))
+        rumbo = (q - pos).normalized()
+        desde = q + rumbo * 0.45 * p.s                # ya detrás de su propia cabeza
+        for _ in range(10):
+            ok, donde, _n, _i, o, _m = sc.ray_cast(dg, desde, rumbo)
+            if not ok:
+                return None, None, None
+            o = o.original or o
+            if not _se_ve_a_traves(o, gente):
+                return _tono(o, donde), o, donde
+            desde = donde + rumbo * 0.02
+        return None, None, None
+    (_t0, o0, d0), (_t1, o1, d1) = detras(0.0), detras(1.0)
+    n = MUESTRAS_CABEZA
+    if o0 is not None and o0 is o1 and abs((o0.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z) > 0.9:
+        n = int(min(320, max(n, (d1 - d0).length / 0.05)))           # sobre el piso la mirada se alarga: una raya mide 0.1
+    paso = max(1, n // 12)
+    bordes = _bordes([detras(k / (n - 1))[0] for k in range(n)], paso, SALTO_FONDO)
+    if not bordes:
+        return 0.0
+    lados = {}
+    for veces in (-2, -1, 1, 2):                      # la línea puede ir inclinada: a los lados se mira más arriba y más abajo
+        lado = A_LOS_LADOS[abs(veces) - 1] * (1 if veces > 0 else -1)
+        de_mas = int(abs(lado) * p.s / alto * (n - 1)) + 1
+        lados[veces] = [(i - de_mas, d) for i, d in _bordes([detras(k / (n - 1), lado)[0] for k in range(-de_mas, n + de_mas)],
+                                                           paso, SIGUE * SALTO_FONDO)]
+    return max((abs(d) for k, d in bordes if _es_linea((k, d), lados, paso / 2 + 1)), default=0.0)
+
+
+COLUMNAS_ORILLA = (0.1, 0.24, 0.38, 0.5, 0.62, 0.76, 0.9)        # por dónde se mira la orilla de abajo del cuadro
+PASO_ORILLA = 0.03                   # hallada la raya en una columna, se le sigue a los lados de 0.03 en 0.03 del ancho
+TRAMO_ORILLA = 0.12                  # el tramo de raya pegada a la orilla que ya se ve, en partes del ancho del cuadro
+AL_ABRIR = "la orilla de abajo al abrir el Short"       # en el cuadro en que el Short se ve detenido no se perdona ni de paso
+TRAMO_AL_ABRIR = 0.06                # y ahí la cámara es más exigente que el control: la marca del centro de la raya también cuenta
+
+
+def _raya_en_la_orilla(pos: Vector, mira: Vector, lente: float, tramo: float | None = None) -> list:
+    """[(«el cuadro», «una raya del piso», «la orilla de abajo del cuadro»)] si una raya pintada en el piso corre pegada a la orilla de
+    abajo del cuadro: se ve una tira blanca a lo ancho, como un defecto del video, y no una raya de la cancha. Se mira el
+    piso por la orilla y un poco más arriba, en varias columnas: si en la mayoría la orilla es más clara, o lo es de corrido
+    en un tramo de `tramo` del ancho (`TRAMO_ORILLA` si no se dice), ahí va la raya."""
+    sc, dg = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
+    gente = {o.name for q in P.PERSONAJES for o in (q.raiz, *q.raiz.children_recursive)}
+    gente |= {o.name for q in P.PERSONAJES for o in (getattr(getattr(q, "actor", None), "mallas", None) or ())}
+    adelante = (mira - pos).normalized()
+    derecha = adelante.cross(Vector((0, 0, 1))).normalized()
+    arriba = derecha.cross(adelante)
+
+    def piso(x: float, y: float) -> float | None:
+        """El tono del piso pintado que se ve por ese punto del cuadro; None si ahí no hay piso pintado."""
+        rumbo = (adelante + derecha * (x - 0.5) * 2 * 18.0 / lente * 9 / 16 + arriba * (0.5 - y) * 2 * 18.0 / lente).normalized()
+        desde = pos + rumbo * 0.2
+        for _ in range(10):
+            ok, donde, _n, _i, o, _m = sc.ray_cast(dg, desde, rumbo)
+            if not ok:
+                return None
+            o = o.original or o
+            if not _se_ve_a_traves(o, gente):
+                acostado = abs((o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z) > 0.9
+                return _tono(o, donde) if acostado and _dibujo(o) else None
+            desde = donde + rumbo * 0.02
+        return None
+
+    def pegada(x: float) -> bool:
+        orilla, encima = piso(x, 0.994), piso(x, 0.95)
+        return orilla is not None and encima is not None and orilla - encima >= SALTO_FONDO
+    hay = [x for x in COLUMNAS_ORILLA if pegada(x)]
+    visto = 2 * len(hay) > len(COLUMNAS_ORILLA)
+    # y basta un tramo, aunque no llegue a medio cuadro: la punta de la raya de fondo asomaba por una esquina el primer
+    # segundo del Short (la pregunta del tenis, crítica de diseño del 28 dic) y, como solo tocaba dos columnas de siete, ni la
+    # cámara ni el control la contaban. A la raya que se halla en una columna se le sigue a los lados; la que cruza la orilla
+    # de frente no pasa de un paso o dos
+    pasos = max(1, int(round((tramo or TRAMO_ORILLA) / PASO_ORILLA)))
+    for x in () if visto else hay:
+        largo = 0
+        for lado in (-1, 1):
+            k = 1
+            while largo < pasos and 0.01 <= x + lado * k * PASO_ORILLA <= 0.99 and pegada(x + lado * k * PASO_ORILLA):
+                largo, k = largo + 1, k + 1
+        if largo >= pasos:
+            visto = True
+            break
+    return [("el cuadro", "una raya del piso", "la orilla de abajo del cuadro")] if visto else []
+
+
+def _oculto(p) -> bool:
+    """¿No se ve en este cuadro? Ni el muñeco ni el actor que lo dobla (los cortes entre tomas esconden a quien no sale)."""
+    suyas = [o for o in p.raiz.children_recursive if o.type == "MESH"]
+    suyas += list(getattr(getattr(p, "actor", None), "mallas", None) or ())
+    return bool(suyas) and all(o.hide_render for o in suyas)
+
+
+def _esquinas(o) -> list:
+    """Las esquinas de la caja de un objeto y de sus piezas, en el mundo (sin las sombras de apoyo que cuelgan de él)."""
+    piezas = [q for q in (o, *o.children_recursive) if q.type in ("MESH", "CURVE", "FONT") and not q.name.startswith("sombra")]
+    return [q.matrix_world @ Vector(c) for q in piezas for c in q.bound_box] or [o.matrix_world.translation.copy()]
+
+
+CORTE_MEDIO = (CORTE[0] + CORTE[1]) / 2      # el plano medio corta a medio muslo
+
+
+def _a_la_vista(r: dict, frames: int, plano: str) -> list:
+    """Lo que tiene que caber en el cuadro, medido en la escena ya armada y a lo largo de toda la toma: [(punto, zona)]. De
+    cada persona, la cabeza, los hombros, los codos, las manos y los pies (de cuerpo entero) o el punto del muslo por donde
+    corta el cuadro (plano medio); su raqueta y lo que lleva en la mano; lo que la escena enseña (`a_cuadro` dice en qué zona
+    va: lo que está en el piso, «pie», no cuenta en el plano medio); los textos a su tamaño final y el renglón de la palabra;
+    y lo que la escena pide ver (`puntos`, y `ver` con su zona). Los de fondo (`de_fondo`) no cuentan."""
+    sc = bpy.context.scene
+    medio = plano != "entero"
+    pts = [(Vector(q), "marco") for q in r.get("puntos") or []] + [(Vector(q), zona) for q, zona in r.get("ver") or []]
+    for f in _muestras(1, frames):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        for p in P.PERSONAJES:
+            if _oculto(p) or getattr(p, "de_fondo", False):
+                continue
+            s, raiz = p.s, p.raiz.matrix_world.translation
+            pts += [(p.cabeza.matrix_world @ Vector((x * s, 0, z * s)), "cara") for x, z in ((0, 0.3), (-0.15, 0.12), (0.15, 0.12))]
+            pts.append((Vector((raiz.x, raiz.y, p.base.z + _cabeza(p)[1] * s)), "cara"))          # la coronilla de quien lo actúa
+            for lado in "lr":
+                pts += [(p.j[f"{parte}_{lado}"].matrix_world.translation.copy(), "marco") for parte in ("hombro", "codo")]
+                pts.append((p.mano(lado), "mano"))
+                if not medio:
+                    pie = p.pie(lado)
+                    pts.append((Vector((pie.x, pie.y, p.base.z)), "pie"))
+            if medio:
+                pts.append((Vector((raiz.x, raiz.y, p.base.z + CORTE_MEDIO * s)), "corte"))
+            q = bpy.data.objects.get(getattr(p, "raqueta", "") or "")
+            if q is not None and not q.hide_render:
+                pts += [(c, "mano") for c in _esquinas(q)]
+        for o in bpy.data.objects:
+            zona = o.get("a_cuadro") or ("mano" if o.get("en_mano") and o.type == "MESH" else None)
+            if zona and not o.hide_render and not (medio and zona == "pie"):
+                pts += [(c, zona if zona in ZONAS else "objeto") for c in _esquinas(o)]
+    sc.frame_set(frames)
+    bpy.context.view_layer.update()
+    pts += [(q, "texto") for q in E._caja_textos()]
+    if ETIQUETA.get("pos") is not None:
+        c, m = ETIQUETA["pos"], ETIQUETA.get("medio", 1.0)
+        pts += [(c + Vector((sx * m, 0, sz * ALTO_PALABRA / 2)), "texto") for sx in (-1, 1) for sz in (-1, 1)]
+    sc.frame_set(1)
+    return pts
+
+
+def _encuadrar(pts: list, az: float, el: float, lente: float, lejos: float = 1.0, abajo: float = 0.65, centro: float = 0.5):
+    """Dónde va la cámara para que cada punto quede dentro de su zona del cuadro, viendo desde el giro `az` (0 = de frente,
+    en radianes) y la altura `el` (positiva desde arriba) con ese lente: lo más cerca que se puede, por `lejos`. Con el
+    rumbo fijo, cada punto deja libre un tramo exacto de corrimiento a lo ancho y a lo alto, que crece con la distancia: se
+    busca la menor distancia en que todos los tramos se tocan. `abajo` dice dónde queda lo de abajo dentro de su holgura
+    (1 = pegado a su límite: el corte del plano medio) y `centro`, lo mismo a lo ancho. Regresa (cámara, a dónde mira)."""
+    if not pts:
+        return None
+    hacia = Vector((-math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), -math.sin(el)))
+    derecha = hacia.cross(Vector((0, 0, 1))).normalized()
+    arriba = derecha.cross(hacia)
+    tv = 18.0 / lente
+    th = tv * 9 / 16
+    c0 = sum((q for q, _ in pts), Vector()) / len(pts)
+    suyos = [((q - c0).dot(derecha), (q - c0).dot(arriba), (q - c0).dot(hacia), ZONAS[zona]) for q, zona in pts]
+    cerca = -min(z for _, _, z, _ in suyos) + 0.6
+
+    def tramos(d: float):
+        a0, a1, b0, b1 = -1e9, 1e9, -1e9, 1e9
+        for x, y, z, (izq, alto, der, bajo) in suyos:
+            w = z + d
+            a0, a1 = max(a0, x - (der - 0.5) * 2 * th * w), min(a1, x - (izq - 0.5) * 2 * th * w)
+            b0, b1 = max(b0, y - (0.5 - alto) * 2 * tv * w), min(b1, y - (0.5 - bajo) * 2 * tv * w)
+        return a0, a1, b0, b1
+
+    def cabe(d: float) -> bool:
+        a0, a1, b0, b1 = tramos(d)
+        return a0 <= a1 and b0 <= b1
+    lo, hi = cerca, max(cerca * 2, 4.0)
+    while not cabe(hi):
+        hi *= 1.6
+        if hi > 400:
+            return None
+    if cabe(lo):
+        hi = lo
+    for _ in range(40):
+        if hi - lo < 1e-3:
+            break
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if cabe(mid) else (mid, hi)
+    if os.getenv("ENTY_LAB_CAMARA") == "2":           # qué aprieta el encuadre: lo que fija cada orilla a la distancia justa
+        orillas = {}
+        for (q, zona), (x, y, z, (izq, alto, der, bajo)) in zip(pts, suyos):
+            w = z + hi
+            for nombre, v, mayor in (("derecha", x - (der - 0.5) * 2 * th * w, True), ("izquierda", x - (izq - 0.5) * 2 * th * w, False),
+                                     ("arriba", y - (0.5 - alto) * 2 * tv * w, True), ("abajo", y - (0.5 - bajo) * 2 * tv * w, False)):
+                if nombre not in orillas or (v > orillas[nombre][0]) == mayor:
+                    orillas[nombre] = (v, zona, [round(c, 1) for c in q])
+        print(f"   encuadre a {hi:.1f}: " + "; ".join(f"{k}: {z} {q}" for k, (_, z, q) in orillas.items()), flush=True)
+    d = hi + (lejos - 1) * (hi - cerca + 0.6)         # «más lejos» se cuenta desde lo más cercano, no desde el centro de todo
+    a0, a1, b0, b1 = tramos(d)
+    a, b = a0 + (1 - centro) * (a1 - a0), b0 + abajo * (b1 - b0)
+    pos = c0 - hacia * d + derecha * a + arriba * b
+    return pos, pos + hacia * d
+
+
+TAPADO = 0.08                        # cuánto de lo que la escena enseña puede quedar detrás del número
+
+
+def _tapados(pos: Vector, mira: Vector, lente: float) -> list:
+    """[(«el número», qué, «tapado»)] si el número o su palabra quedan encima de lo que la escena enseña al fondo y no debe
+    taparse (`sin_tapar`: la portería del plano que habla del gol), vistos desde esa cámara."""
+    cosas = [o for o in bpy.data.objects if o.get("sin_tapar") and not o.hide_render]
+    textos = E._caja_textos()
+    if ETIQUETA.get("pos") is not None:
+        c, m = ETIQUETA["pos"], ETIQUETA.get("medio", 1.0)
+        textos += [c + Vector((sx * m, 0, sz * ALTO_PALABRA / 2)) for sx in (-1, 1) for sz in (-1, 1)]
+    if not cosas or not textos:
+        return []
+
+    def caja(puntos):
+        vistos = [_a_cuadro(pos, mira, lente, q) for q in puntos]
+        return min(v[0] for v in vistos), min(v[1] for v in vistos), max(v[0] for v in vistos), max(v[1] for v in vistos)
+    a, b = caja(textos), caja([q for o in cosas for q in _esquinas(o)])
+    ancho, alto = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+    area = (b[2] - b[0]) * (b[3] - b[1])
+    return [("el número", "lo que la escena enseña", "tapado")] if ancho > 0 and alto > 0 and area > 0 and ancho * alto > TAPADO * area else []
+
+
+def _cajas_de_textos(ver) -> dict:
+    """Las cajas del número («NUMERO») y de su palabra («PALABRA») en el cuadro, de 0 a 1 desde arriba a la izquierda y a su
+    tamaño final. `ver` es la cámara: lleva un punto del mundo a (x, y) del cuadro."""
+    n = _numero_abajo()
+    if not n:
+        return {}
+    x0, x1, z0, z1 = (g(E._caja(o)[k] for o in n[0]) for k, g in ((0, min), (1, max), (2, min), (3, max)))
+    esq = [ver(Vector((x, n[2], z))) for x in (x0, x1) for z in (z0, z1)]
+    cajas = {"NUMERO": (min(e[0] for e in esq), min(e[1] for e in esq), max(e[0] for e in esq), max(e[1] for e in esq))}
+    if ETIQUETA.get("pos") is not None:
+        p = ETIQUETA["pos"]
+        x, y = ver(p)[:2]
+        alto = abs(ver(p + Vector((0, 0, ALTO_PALABRA / 2)))[1] - ver(p - Vector((0, 0, ALTO_PALABRA / 2)))[1])
+        medio = min(0.47, 0.5 * max(cajas["NUMERO"][2] - cajas["NUMERO"][0], 6 * alto * 0.5 * 16 / 9))
+        cajas["PALABRA"] = (x - medio, y - alto / 2, x + medio, y + alto / 2)
+    return cajas
+
+
+def _texto_en_la_cabeza(caja: tuple, p, ver) -> tuple | None:
+    """(«cara», qué parte de ella tapa) si la caja de un texto cae sobre la cara de `p`; («pegado», el aire que deja) si
+    queda a menos de AIRE_CABEZA de su coronilla; None si no estorba. La cabeza es la de quien lo actúa (`_sube_cabeza`)."""
+    a, b, c, d = caja
+    centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
+    cx, cy = ver(centro)[:2]
+    rad = abs(ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
+    ancho = min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8)      # la cabeza es más angosta que alta
+    alto = min(d, cy + rad) - max(b, cy - rad)
+    if ancho > 0 and alto > 0.1 * rad:
+        return "cara", alto / (2 * rad)
+    aire = (cy - 1.75 * rad) - d
+    if ancho > 0 and -0.5 * rad < aire < AIRE_CABEZA:
+        return "pegado", aire
+    return None
+
+
+TEXTO_EN_CABEZA = {"cara": "la cara", "pegado": "encima de la cabeza"}
+
+
+def _textos_malos(pos: Vector, mira: Vector, lente: float) -> list:
+    """[(quién, «el número» o «la palabra», dónde)] si desde esa cámara un texto tapa una cara o queda pegado a una coronilla:
+    la misma cuenta del control (`revisar_textos`). La palabra «MILÍMETROS» quedaba a 3.7 % del alto del cuadro de la
+    cabeza de quien señala en una toma que el director daba por limpia."""
+    def ver(q):
+        return _a_cuadro(pos, mira, lente, Vector(q))
+    out = []
+    for nombre, caja in _cajas_de_textos(ver).items():
+        for p in P.PERSONAJES:
+            if _oculto(p) or getattr(p, "de_fondo", False):
+                continue
+            mal = _texto_en_la_cabeza(caja, p, ver)
+            if mal:
+                out.append((p.raiz.name, "el número" if nombre == "NUMERO" else "la palabra", TEXTO_EN_CABEZA[mal[0]]))
+    return out
+
+
+def _cortes_malos(pos: Vector, mira: Vector, lente: float) -> list:
+    """[(quién, «la orilla de abajo», «la pierna»)] si desde esa cámara el cuadro corta a alguien fuera de donde se puede: ni
+    se le ven los pies con piso debajo ni el corte cae a medio muslo (`CORTE`). Las dos puntas de una toma pueden cortar
+    bien y el camino entre ellas no: la que se aleja en plano medio pasaba por la rodilla a media toma."""
+    out = []
+    for p in P.PERSONAJES:
+        if _oculto(p) or getattr(p, "de_fondo", False):
+            continue
+        s, raiz = p.s, p.raiz.matrix_world.translation
+        if max(_a_cuadro(pos, mira, lente, Vector((p.pie(lado).x, p.pie(lado).y, p.base.z)))[1] for lado in "lr") <= 1 - AIRE_PIES:
+            continue
+        corte = next((k / 50 for k in range(0, 60) if _a_cuadro(pos, mira, lente, Vector((raiz.x, raiz.y, p.base.z + k / 50 * s)))[1] <= 1.0), 1.2)
+        if corte < 0.92 and not CORTE[0] - 0.02 <= corte <= CORTE[1] + 0.02:
+            out.append((p.raiz.name, "la orilla de abajo", "la pierna"))
+    return out
+
+
+def _adornos_cortados(ver, sueltos: bool = False) -> list:
+    """[(qué, «la orilla del cuadro», «un adorno»)] por cada adorno del lugar (el tablero de herramientas, un frasco de la
+    repisa) que la orilla del cuadro parte: sale entero o no sale. `ver` lleva un punto del mundo al cuadro (de 0 a 1). El
+    último frasco de la repisa se veía a la mitad, y al mudar la repisa le pasó lo mismo al tablero (lista del 28 dic, 239).
+    Con `sueltos` cuenta también lo que puede faltar en el lugar (`se_quita`: la silla del juez), que no obliga a cambiar
+    de toma porque `quitar_lo_que_no_cabe` lo saca de la que lo parte."""
+    out = []
+    for o in bpy.data.objects:
+        if o.hide_render or not (o.get("adorno") or sueltos and o.get("se_quita")):
+            continue
+        vistas = [ver(c)[:2] for c in _esquinas(o)]
+        if any(_dentro(q) for q in vistas) and any(max(-x, x - 1, -y, y - 1) > 0.004 for x, y in vistas):
+            out.append((o.name, "la orilla del cuadro", "un adorno"))
+    return out
+
+
+def quitar_lo_que_no_cabe(frames: int) -> None:
+    """Lo que adorna el lugar y puede faltar (`se_quita`) no sale en la toma cuya orilla lo parte: entero o nada. Se mide
+    con la cámara ya puesta, en los mismos cuadros que el control."""
+    sc = bpy.context.scene
+    for f in sorted({*range(1, frames + 1, 5), frames}):
+        if not any(o.get("se_quita") and not o.hide_render for o in bpy.data.objects):
+            break
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        for nombre, _orilla, _que in _adornos_cortados(_ver, True):
+            o = bpy.data.objects[nombre]
+            if o.get("se_quita"):
+                o.hide_render = o.hide_viewport = True
+                print(f"   la orilla del cuadro parte «{nombre}» en el cuadro {f}: no sale en esta toma", flush=True)
+    sc.frame_set(1)
+
+
+TALLA = 0.2                          # lo menos que mide en el cuadro quien habla, de la coronilla a los pies (partes del alto)
+FUERA = {"sale": "lo que debe verse", "chico": "muy chico"}
+
+
+def _se_pierde(pts: list, pos: Vector, mira: Vector, lente: float) -> list:
+    """[(«el cuadro», «la orilla», «lo que debe verse»)] si desde esa cámara algo de lo que tiene que caber (`_a_la_vista`)
+    queda fuera de su zona, y [(quién, «el cuadro», «muy chico»)] si quien habla mide menos de `TALLA`. La cámara se
+    encuadra en las dos puntas de la toma, pero entre una y otra va en línea recta: con las puntas lejos (la portería
+    completa y quien habla frente a ella, vistos de lado), a media toma la persona se salía por la orilla o quedaba del
+    tamaño de un dedo, con el número cortado (control del 28 dic sobre toda la cola: ocho escenas ante la portería)."""
+    out = []
+    for q, zona in pts:
+        x, y, _ = _a_cuadro(pos, mira, lente, q)
+        izq, alto, der, bajo = ZONAS[zona]
+        if max(izq - x, x - der, alto - y, y - bajo) > 0.02:
+            out.append(("el cuadro", "la orilla", FUERA["sale"]))
+            break
+    p = next((p for p in P.PERSONAJES if not _oculto(p) and not getattr(p, "de_fondo", False)), None)
+    if p is not None:
+        raiz = p.raiz.matrix_world.translation
+        arriba = _a_cuadro(pos, mira, lente, Vector((raiz.x, raiz.y, p.base.z + _cabeza(p)[1] * p.s)))[1]
+        if _a_cuadro(pos, mira, lente, Vector((raiz.x, raiz.y, p.base.z)))[1] - arriba < TALLA:
+            out.append((p.raiz.name, "el cuadro", FUERA["chico"]))
+    return out
+
+
+def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vector, lente: float, pts: list | None = None) -> list:
+    """Las veces que, en cinco momentos de la toma, una línea del lugar pasa por una coyuntura o por el eje de alguien, el
+    número tapa lo que la escena enseña al fondo, el cuadro corta a alguien por donde no se debe o un texto queda en la cara
+    de alguien o pegado a su cabeza, la orilla del cuadro parte un adorno, o algo de lo que debe verse (`pts`) se sale del
+    cuadro o quien habla queda muy chico."""
+    sc, out, canto = bpy.context.scene, [], {}
+    momentos = (0.0, 0.25, 0.5, 0.75, 1.0)
+    for k in momentos:
+        sc.frame_set(int(round(1 + k * (frames - 1))))
+        bpy.context.view_layer.update()
+        pos, mira = p0.lerp(p1, k), m0.lerp(m1, k)
+        out += _se_pierde(pts or [], pos, mira, lente)
+        out += _lineas_malas(pos, mira, lente) + _tapados(pos, mira, lente) + _cortes_malos(pos, mira, lente)
+        out += _adornos_cortados(lambda q: _a_cuadro(pos, mira, lente, Vector(q)))
+        if k == 0.0 and IDX[0] == 0:                 # el cuadro en que abre el Short: se ve detenido antes de correr
+            out += [(q, x, AL_ABRIR) for q, x, _ in _raya_en_la_orilla(pos, mira, lente, TRAMO_AL_ABRIR)]
+        else:
+            out += _raya_en_la_orilla(pos, mira, lente)
+        out += _textos_malos(pos, mira, lente) if k >= 0.2 else []       # los textos entran después: el control los mide desde ahí
+        for q, _quien in _raquetas():
+            canto[q.name] = canto.get(q.name, 0) + (_de_cara(q, pos) < CANTO)
+        out += _pelota_en_la_cara(pos, mira, lente, sc.frame_current, 12, 12)       # un bote entero alrededor de ese momento
+    # entre un momento y otro la cámara sigue en línea recta, y lo que no pide mover la escena (dónde corta el cuadro y si
+    # algo se sale) se mide también ahí: una toma que bajaba de lado dejaba los pies en la orilla solo a media bajada
+    for k in (i / 24 for i in range(1, 24) if i % 6):
+        pos, mira = p0.lerp(p1, k), m0.lerp(m1, k)
+        out += _cortes_malos(pos, mira, lente) + _se_pierde(pts or [], pos, mira, lente)
+    # la raqueta de canto más de media toma (quien bota la pelota la lleva acostada: desde abajo era una raya y la pelota
+    # botaba en el aire; control del 28 dic sobre toda la cola): la cámara busca desde dónde se le ven las cuerdas
+    for nombre, veces in canto.items():
+        out += [(nombre, "la raqueta", DE_CANTO)] * (veces if 2 * veces > len(momentos) else 0)
+    return out
+
+
+def dirigir(r: dict, frames: int) -> list:
+    """La toma de una escena de quien habla o enseña algo: [(f0, f1, cámara al empezar y al acabar, mira al empezar y al
+    acabar, lente)]. El movimiento cambia con la escena del Short (o lo pide ella con `movimiento`); el encuadre sale de
+    medir la escena: de cuerpo entero, con piso debajo de los pies, o plano medio cortado a medio muslo (`plano`), nunca
+    por el tobillo, la espinilla o la rodilla (L16, L38, L54, L58 y 186), con la raqueta, la portería o el bloque completos
+    (L17, L22 y 255) y nada importante debajo de los botones de Shorts (L4, 187 y 188)."""
+    nombres = [m[0] for m in MOVIMIENTOS]
+    salto = sum(map(ord, SLUG[0])) % 6
+    cual = nombres.index(r["movimiento"]) if r.get("movimiento") in nombres else (IDX[0] * 5 + salto) % 6
+    lado = r.get("lado") or (1 if (IDX[0] + salto) % 2 else -1)
+    # el movimiento que le toca a la escena; si desde ahí una línea del lugar pasa por una coyuntura o por el eje de alguien,
+    # el mismo movimiento un poco más arriba o más abajo o por el otro lado, y solo si ninguno queda limpio, el siguiente
+    orden = [(cual, lado), (cual, -lado)] + [((cual + k) % len(MOVIMIENTOS), q) for k in range(1, len(MOVIMIENTOS)) for q in (lado, -lado)]
+    mejor = None
+    for plano in dict.fromkeys((r.get("plano", "entero"), "entero")):
+        pts = _a_la_vista(r, frames, plano)
+        if not pts:
+            return []
+        for i, q in orden:
+            nombre, lente, a, b = MOVIMIENTOS[i]
+            for alza in ALZAS:
+                puntas = []
+                for az, el, lejos in (a, b):
+                    for sube in range(12):                       # la cámara nunca queda al ras del piso ni debajo de él
+                        c = _encuadrar(pts, az * q, el + alza + 0.03 * sube, lente, lejos, 1.0 if plano != "entero" else 0.65, r.get("centro", 0.5))
+                        if c is None or c[0].z >= 0.55:
+                            break
+                    puntas.append(c)
+                if not all(puntas):
+                    continue
+                (p0, m0), (p1, m1) = puntas
+                lineas = _malas_en_la_toma(frames, p0, p1, m0, m1, lente, pts)
+                if os.getenv("ENTY_LAB_CAMARA"):
+                    print(f"   cámara, probando «{nombre}» por {'la derecha' if q > 0 else 'la izquierda'} {alza:+.2f}: "
+                          f"{sorted({f'{x} por {y}' for _, x, y in lineas}) or 'limpia'}; de {[round(v, 1) for v in p0]} a "
+                          f"{[round(v, 1) for v in p1]}", flush=True)
+                # el corte por la pierna, el texto en la cabeza y la raya del piso en el cuadro en que abre el Short no se
+                # perdonan ni de paso (duran varios cuadros, o es el cuadro que se ve detenido): cuentan como toda una toma sucia
+                fijo = any(x == "la orilla de abajo" or y in (*TEXTO_EN_CABEZA.values(), *FUERA.values(), AL_ABRIR) for _, x, y in lineas)
+                peso = len(lineas) + (len(MOVIMIENTOS) if fijo else 0)
+                if mejor is None or peso < mejor[0]:
+                    mejor = (peso, plano, [(1, frames, p0, p1, m0, m1, lente)], nombre)
+                if not peso:
+                    break
+            if mejor and not mejor[0]:
+                break
+        # se queda con la primera toma limpia del todo. Si en plano medio no hay, se prueba de cuerpo entero; y solo cuando
+        # ninguna de las dos lo está, con la que menos veces deje pasar una línea (antes bastaba que pasara una sola vez y se
+        # dejaba de buscar: el cierre del Azteca salía con el balcón detrás de la cabeza habiendo una toma limpia más arriba)
+        if mejor and not mejor[0]:
+            break
+    if not mejor:
+        return []
+    PLANO[0] = mejor[1]
+    print(f"   cámara: {mejor[3]}, plano {mejor[1]}" + (f", {mejor[0]} veces una línea por una coyuntura" if mejor[0] > DE_PASO else ""), flush=True)
+    return mejor[2]
+
+
+DE_PASO = 1                          # en cuántos de los cinco momentos medidos puede cruzar una línea (la cámara va pasando)
+# lo que se sube o se baja un movimiento para librar las líneas (en radianes de altura del tiro)
+ALZAS = (0.0, 0.025, -0.025, 0.05, -0.05, 0.075, -0.075, 0.1, -0.1, 0.125, -0.125, 0.15, -0.15, -0.2, 0.2, -0.25, -0.3)
 MARCA = (0.03, 0.05, 0.24, 0.115)       # dónde va la marca Enty Sports en el cuadro (de 0 a 1: izquierda, arriba, derecha, abajo)
 
 
@@ -782,7 +1679,7 @@ def _lamparas(dx: float = 0.0) -> list:
     """Las cajas de los reflectores pintados en el telón (fondo_lab), en el mundo: (x0, x1, z0, z1)."""
     if not LAMPARAS[0]:
         return []
-    techo = PISO - 135 - 13 * 58 - 40
+    techo = TECHO_LAB
     return [(4400 * k / 100 - 22 - 1.6 + dx, 4400 * k / 100 - 22 + 1.6 + dx, (PISO - techo + 220) / 100, (PISO - techo + 360) / 100)
             for k in TORRES]
 
@@ -917,10 +1814,16 @@ def _numero_abajo() -> tuple | None:
 
 
 def _dorar(o) -> None:
-    """Dorado de verdad: el amarillo de siempre salía beige con las luces del estadio."""
+    """Dorado de verdad: el amarillo de siempre salía beige con las luces del estadio. Mate: con brillo de metal, los cantos
+    del número sacaban reflejos blancos iguales en cualquier escena (lista del 28 dic: 55 y 165); así toma la luz del lugar."""
     b = o.data.materials[0].node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (1.0, 0.4, 0.0, 1)
-    b.inputs["Metallic"].default_value = 0.35
+    b.inputs["Metallic"].default_value = 0.12
+    b.inputs["Roughness"].default_value = 0.55
+    for nombre in ("Specular IOR Level", "Specular"):          # se llama distinto en Blender 4 y en el 5
+        if nombre in b.inputs:
+            b.inputs[nombre].default_value = 0.22
+            break
 
 
 def iluminar() -> None:
@@ -936,7 +1839,8 @@ def iluminar() -> None:
                 continue
             if m.name.startswith(("tribuna", "gradas")):
                 fondo.objects.link(o)         # con el color de base en negro el denoiser dejaba grano en lo desenfocado
-                m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.25
+                m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = \
+                    LUZ_TELON_DE_DIA * 2 ** -EXPOSICION_DE_DIA if DE_DIA[0] else 1.25
             elif m.name.startswith(("cancha", "pista")) and m.node_tree.nodes.get("Image Texture"):
                 _rebote_gris(m.node_tree)
     for enlace in fondo.collection_objects:
@@ -957,9 +1861,36 @@ def _sol() -> None:
         if o.type == "LIGHT":
             o.data.energy *= 0.3
             o.data.color = (1.0, 0.97, 0.92)
-    bpy.ops.object.light_add(type="SUN", location=(-6, -6, 12), rotation=(math.radians(38), math.radians(-32), 0))
+    bpy.ops.object.light_add(type="SUN", location=(-6, -6, 12), rotation=(math.radians(lab3d.SOL[0]), math.radians(lab3d.SOL[1]), 0))
     sol = bpy.context.object.data
     sol.energy, sol.angle, sol.color = 4.2, math.radians(2), (1.0, 0.9, 0.74)
+    # de día los colores salen como en las fichas. Con la curva de cine (AgX) y la exposición de las escenas de noche, el
+    # rojo de Austria medía #D44A3B (coral) y la bandera alemana salía salmón, beige y gris; así la playera mide #C92928 y
+    # la ficha pide #CF2032 (lista del 28 dic, 253; medido en el mismo cuadro guardado de las dos maneras)
+    vista = bpy.context.scene.view_settings
+    vista.view_transform, vista.look, vista.exposure = "Standard", "None", EXPOSICION_DE_DIA
+
+
+EXPOSICION_DE_DIA = -0.9
+LUZ_TELON_DE_DIA = 0.86              # cuánto de su color pintado enseña el telón de día: un poco menos que la gente de adelante
+
+
+def _de_luz_propia(mat) -> None:
+    """Un material con imagen que se ve con sus colores tal cual, sin que la luz de la escena lo lave ni le ponga brillo: las
+    banderas del marcador (el negro salía gris y el rojo, salmón: lista del 28 dic, 253 y L50)."""
+    nt = mat.node_tree
+    bsdf, imagen = nt.nodes["Principled BSDF"], nt.nodes.get("Image Texture")
+    if imagen is None:
+        return
+    for enlace in list(bsdf.inputs["Base Color"].links):
+        nt.links.remove(enlace)
+    bsdf.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    bsdf.inputs["Roughness"].default_value = 1.0
+    for nombre in ("Specular IOR Level", "Specular"):
+        if nombre in bsdf.inputs:
+            bsdf.inputs[nombre].default_value = 0.0
+    nt.links.new(imagen.outputs["Color"], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = 2 ** -EXPOSICION_DE_DIA if DE_DIA[0] else 0.9
 
 
 def _rebote_gris(nt) -> None:
@@ -998,6 +1929,7 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
     if P.ROPA == "atletismo" and r.get("travelling"):
         _seguir_carrera(r, bool(n))
     if not n:
+        _sin_sombra_los_textos()
         return
     objs, x, y, abajo, arriba = n
     for o in objs:
@@ -1011,14 +1943,44 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
             _dorar(o)
     if r.get("palabra_en"):                    # en la comparación la palabra (METROS) va arriba de las dos barras
         ETIQUETA["pos"] = r["palabra_en"]
+    elif plan.get("palabra") and plan.get("palabra_arriba"):      # la palabra nombra al número: «MUNDIAL» arriba de «1982»
+        ETIQUETA["pos"] = Vector((x, y, arriba + AIRE + ALTO_PALABRA / 2))
+        arriba += AIRE + ALTO_PALABRA
     elif plan.get("palabra"):
         if not r.get("cifra_lista"):
             for o in objs:
                 o.location.z += ALTO_PALABRA + AIRE
             abajo, arriba = abajo + ALTO_PALABRA + AIRE, arriba + ALTO_PALABRA + AIRE
         ETIQUETA["pos"] = Vector((x, y, abajo - AIRE - ALTO_PALABRA / 2))
+    if ETIQUETA and plan.get("palabra"):       # medio ancho de la palabra más larga (ES o EN), para que la cámara la vea entera
+        ETIQUETA["medio"] = 0.27 * ALTO_PALABRA * max(len(str(v)) for v in plan["palabra"].values()) + 0.12
+    # el número mira siempre a la cámara: de lado se desalineaba de su palabra (192). El marcador no: es un tablero con sus
+    # banderas, y al girar cada pieza por su lado quedaba chueco y con los equipos al revés
+    if r.get("cerca") and r.get("toma") == 4 and not bpy.data.objects.get("tablero"):
+        for o in objs:
+            if o.type == "MESH" and abs(o.rotation_euler.x - math.radians(90)) < 0.02:
+                _de_frente(o)
+    _sin_sombra_los_textos()
     # aire arriba del número: que no quede pegado a la orilla ni debajo de la marca de agua
     r["puntos"] = list(r.get("puntos") or []) + [(x, y, arriba + 0.45)]
+
+
+def _sin_sombra_los_textos() -> None:
+    """Los rótulos flotan en el aire y no son cosas de la cancha: no dejan sombra en el piso. La del número caía a un lado,
+    lejos de él, como una mancha sin dueño, y la del marcador, detrás del rival (lista del 28 dic: L5, 53 y 222)."""
+    for o in bpy.data.objects:
+        if o.get("texto"):
+            for q in (o, *o.children_recursive):
+                q.visible_shadow = False
+
+
+def _de_frente(o) -> None:
+    """El texto gira sobre su eje para dar siempre la cara a la cámara."""
+    cam = bpy.context.scene.camera
+    if cam is None or any(c.type == "LOCKED_TRACK" for c in o.constraints):
+        return
+    c = o.constraints.new("LOCKED_TRACK")
+    c.target, c.track_axis, c.lock_axis = cam, "TRACK_Z", "LOCK_Y"
 
 
 GIRO_CARRERA = 0.37                   # el ángulo medio de la toma cerrada en una carrera (movimiento_camara, toma 4)
@@ -1073,35 +2035,38 @@ def revisar_textos(frames: int) -> list[dict]:
     """Control del laboratorio: ni el número ni su palabra tapan una cara, y los dos quedan dentro del cuadro y arriba de
     la zona donde YouTube pone sus botones (80% de la altura)."""
     out = []
-    n = _numero_abajo()
-    if not n:
+    if not _numero_abajo():
         return out
-    objs, sc = n[0], bpy.context.scene
+    sc = bpy.context.scene
+    pegados: dict = {}
     for f in range(max(1, int(frames * 0.2)), frames + 1, 6):
         sc.frame_set(f)
-        cajas = {}
-        x0, x1, z0, z1 = (g(E._caja(o)[k] for o in objs) for k, g in ((0, min), (1, max), (2, min), (3, max)))
-        esq = [_ver((x, n[2], z)) for x in (x0, x1) for z in (z0, z1)]
-        cajas["NUMERO"] = (min(e[0] for e in esq), min(e[1] for e in esq), max(e[0] for e in esq), max(e[1] for e in esq))
-        if ETIQUETA:
-            x, y, alto = _renglon()
-            medio = min(0.47, 0.5 * max(cajas["NUMERO"][2] - cajas["NUMERO"][0], 6 * alto * 0.5 * 16 / 9))
-            cajas["PALABRA"] = (x - medio, y - alto / 2, x + medio, y + alto / 2)
-        for nombre, (a, b, c, d) in cajas.items():
+        for nombre, (a, b, c, d) in _cajas_de_textos(_ver).items():
             fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))
             if fuera > 0.005:
                 out.append({"regla": f"{nombre}_FUERA", "cuadro": f, "a": nombre.lower(), "b": "", "hondura": round(fuera, 3)})
             for p in P.PERSONAJES:
-                centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s))
-                cx, cy = _ver(centro)
-                rad = abs(_ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
-                ancho = min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8)      # la cabeza es más angosta que alta
-                alto_ = min(d, cy + rad) - max(b, cy - rad)
-                if ancho > 0 and alto_ > 0.1 * rad:
-                    out.append({"regla": f"{nombre}_TAPA_CARA", "cuadro": f, "a": nombre.lower(), "b": p.raiz.name,
-                                "hondura": round(alto_ / (2 * rad), 3)})
+                mal = _texto_en_la_cabeza((a, b, c, d), p, _ver)
+                if mal and mal[0] == "cara":
+                    out.append({"regla": f"{nombre}_TAPA_CARA", "cuadro": f, "a": nombre.lower(), "b": p.raiz.name, "hondura": round(mal[1], 3)})
+                elif DIRIGIDA[0] and not _oculto(p) and not getattr(p, "de_fondo", False):
+                    # aire entre el texto y la coronilla: «MUNDIAL» quedaba a 3 % del alto de las cabezas y el marcador,
+                    # pegado a la del alemán (L45 y L51); y la yema del dedo no toca el texto (L56 y 137)
+                    if mal:
+                        pegados.setdefault((f"{nombre}_PEGADO_A_LA_CABEZA", nombre.lower(), p.raiz.name), []).append((f, mal[1]))
+                    for lado in "lr":
+                        codo, mano = (p.j[f"{n}_{lado}"].matrix_world.translation for n in ("codo", "mano"))
+                        mx, my = _ver(mano + (mano - codo).normalized() * 0.16 * p.s)
+                        if a - 0.012 < mx < c + 0.012 and b - 0.012 < my < d + 0.012:
+                            pegados.setdefault((f"MANO_TOCA_{nombre}", nombre.lower(), p.raiz.name), []).append((f, 0.0))
+    for (regla, a, b), fs in pegados.items():
+        if len(fs) >= 2:
+            out.append({"regla": regla, "cuadro": fs[0][0], "a": a, "b": b, "hondura": round(min(h for _, h in fs), 3)})
     sc.frame_set(1)
     return out
+
+
+AIRE_CABEZA = 0.04                    # lo menos que se separa un texto de la coronilla de alguien, en partes del alto del cuadro
 
 
 DEPORTE = ""
@@ -1115,10 +2080,31 @@ def _guante(p, lado: str) -> list:
     return [_ver(mano.lerp(punta, k / 3)) for k in range(4)]
 
 
+def _hueco_arriba() -> bool:
+    """¿Por la orilla de arriba del cuadro se ve el vacío? Desde la cámara se mira por las dos esquinas de arriba y por en
+    medio: si detrás no hay nada que se renderice (ni el telón, ni su cielo, ni una pared), ahí asoma el fondo gris."""
+    sc = bpy.context.scene
+    cam, dg = sc.camera, bpy.context.evaluated_depsgraph_get()
+    desde = cam.matrix_world.translation
+    arriba = sorted(cam.data.view_frame(scene=sc), key=lambda v: v.y)[2:]             # las dos esquinas de arriba, en la cámara
+    for k in (0.02, 0.5, 0.98):
+        rumbo = (cam.matrix_world @ arriba[0].lerp(arriba[1], k) - desde).normalized()
+        punto = desde + rumbo * 0.2
+        for _ in range(12):
+            ok, donde, _n, _i, o, _m = sc.ray_cast(dg, punto, rumbo)
+            if not ok:
+                return True
+            if not (o.original or o).hide_render:
+                break
+            punto = donde + rumbo * 0.02
+    return False
+
+
 def revisar_escena(frames: int) -> list[dict]:
     """Lo que SM vio el 24 dic, medido: PORTERIA_CHICA (la real mide 1.36 veces a una persona), BALON_GRANDE, PERSONAJES_IGUALES,
     MARCA_ENCIMADA (una lámpara detrás de la marca), BRAZO_TAPA_CARA (de un compañero) y ESCENA_QUIETA (dos segundos sin que
-    nadie mueva las manos ni la cabeza). MANO_TRASPASA se mide al renderizar, con la malla del actor (vestir_actores)."""
+    nadie mueva las manos ni la cabeza). MANO_TRASPASA se mide al renderizar, con la malla del actor (vestir_actores). Y de la
+    lista del 28 dic, HUECO_EN_EL_CIELO: una toma desde abajo que ve más arriba de donde acaba el cielo pintado."""
     out = []
     sc = bpy.context.scene
     fps = sc.render.fps
@@ -1140,16 +2126,18 @@ def revisar_escena(frames: int) -> list[dict]:
             anota("PERSONAJES_IGUALES", p.raiz.name, q)
     if _telon() is not None and E.VERTICAL and sum(_tapa_marca(None, [f]) for f in _muestras(1, frames)) >= 3:    # de paso no cuenta
         anota("MARCA_ENCIMADA", "lampara", "marca")
-    paso, rastro, tapa = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}
+    paso, rastro, tapa, huecos = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}, []
     for f in range(1, frames + 1, paso):
         sc.frame_set(f)
+        if _hueco_arriba():
+            huecos.append(f)
         cam = sc.camera.matrix_world.translation
         visibles = [p for p in P.PERSONAJES if not next(o for o in p.torso.children if o.type == "MESH").hide_render]
         for p in P.PERSONAJES:
             if p not in visibles:
                 rastro[p.raiz.name].append(None)
                 continue
-            cara = p.cabeza.matrix_world @ Vector((0, -0.12 * p.s, 0.1 * p.s))
+            cara = p.cabeza.matrix_world @ Vector((0, -0.12 * p.s, 0.1 * p.s)) + _sube_cabeza(p)
             rastro[p.raiz.name].append([p.j["mano_l"].matrix_world.translation.copy(), p.j["mano_r"].matrix_world.translation.copy(), cara])
             cx, cy = _ver(cara)
             rad = abs(_ver(cara + Vector((0, 0, 0.1 * p.s)))[1] - cy)
@@ -1179,6 +2167,8 @@ def revisar_escena(frames: int) -> list[dict]:
     for (q, p), fs in tapa.items():
         if len(fs) * paso > 0.3 * frames:
             anota("BRAZO_TAPA_CARA", q, p, len(fs) * paso / frames, fs[0])
+    if len(huecos) >= 2:                               # un cuadro suelto puede ser el corte entre dos tomas
+        anota("HUECO_EN_EL_CIELO", "la orilla de arriba", "el vacío", len(huecos) * paso / frames, huecos[0])
     n = max(2, int(2.0 * fps / paso))
     for p in P.PERSONAJES:
         r = rastro[p.raiz.name]
@@ -1190,8 +2180,233 @@ def revisar_escena(frames: int) -> list[dict]:
             if mueve < 0.03 * p.s:
                 anota("ESCENA_QUIETA", p.raiz.name, hondo=mueve, f=1 + i * paso)
                 break
+    _revisar_peloteo(anota)
+    if DIRIGIDA[0]:
+        _revisar_encuadre(anota, frames)
     sc.frame_set(1)
     return out
+
+
+def _dentro(q: tuple, aire: float = 0.0) -> bool:
+    return aire <= q[0] <= 1 - aire and aire <= q[1] <= 1 - aire
+
+
+CANTO = 0.4                           # con las cuerdas a más de unos 66° de la cámara, la raqueta ya es una línea
+DE_CANTO = "de canto"
+
+
+MEDIA_CARA = 0.13                     # del centro de la cara a su orilla, en tamaños del personaje
+EN_LA_CARA = "la cara"
+
+
+def _encima(cx: float, cy: float, cr: float, bx: float, by: float, br: float) -> bool:
+    """¿El círculo de centro (bx, by) y radio br tapa parte del círculo de centro (cx, cy) y radio cr? Todo en partes del
+    alto del cuadro. Rozar la orilla no cuenta: tiene que meterse la mitad de su radio."""
+    return math.hypot(bx - cx, by - cy) < cr + 0.5 * br
+
+
+def _pelota_en_la_cara(pos: Vector, mira: Vector, lente: float, f: int, antes: int, despues: int) -> list:
+    """[(pelota, «la pelota», «la cara»)] si lo que alguien bota en la raqueta (`tenis_lab3d.BOTES`) pasa por delante de su
+    cara, visto desde esa cámara, en alguno de los cuadros de `f - antes` a `f + despues`. Con la cámara baja y del lado de
+    la raqueta, la pelota subía justo a la barbilla y le tapaba la boca en cada bote (visto el 28 dic en un cuadro de «por
+    qué los tenistas cambian de lado»)."""
+    out = []
+    caras = []
+    for p in P.PERSONAJES:
+        if _oculto(p) or getattr(p, "de_fondo", False):
+            continue
+        centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
+        cx, cy, hondo = _a_cuadro(pos, mira, lente, centro)
+        cr = abs(_a_cuadro(pos, mira, lente, centro + Vector((0, 0, MEDIA_CARA * p.s)))[1] - cy)
+        caras.append((cx * 9 / 16, cy, cr, hondo))
+    for nombre, camino in N.BOTES.items():
+        o = bpy.data.objects.get(nombre)
+        if o is None or o.hide_render:
+            continue
+        for g in range(f - antes, f + despues + 1):
+            if g not in camino:
+                continue
+            donde, r = Vector(camino[g][0]), camino[g][1]
+            bx, by, lejos = _a_cuadro(pos, mira, lente, donde)
+            br = abs(_a_cuadro(pos, mira, lente, donde + Vector((0, 0, r)))[1] - by)
+            if any(lejos < hondo and _encima(cx, cy, cr, bx * 9 / 16, by, br) for cx, cy, cr, hondo in caras):
+                out.append((nombre, "la pelota", EN_LA_CARA))
+                break
+    return out
+
+
+def _raquetas() -> list:
+    """[(raqueta, de quién)] de las raquetas que se ven: la de cada quien que no esté escondido."""
+    out = []
+    for p in P.PERSONAJES:
+        q = bpy.data.objects.get(getattr(p, "raqueta", "") or "")
+        if q is not None and not q.hide_render and not _oculto(p):
+            out.append((q, p))
+    return out
+
+
+def _de_cara(q, desde: Vector) -> float:
+    """Cuánto le da la cara la raqueta `q` a quien la mira `desde` ahí: 1 de frente, 0 de canto. Las cuerdas ven por su eje y."""
+    m = q.matrix_world
+    centro = sum((m @ Vector(c) for c in q.bound_box), Vector()) / 8
+    return abs((m.to_3x3().normalized() @ Vector((0.0, 1.0, 0.0))).dot((centro - desde).normalized()))
+
+
+def _revisar_encuadre(anota, frames: int) -> None:
+    """Lo que la lista del 28 dic encontró en los encuadres, medido en cada escena que encuadra `dirigir`:
+    PIES_AL_BORDE (los pies tocan la orilla de abajo o quedan cortados: L16 y L38), CORTE_EN_LA_PIERNA (el cuadro corta por el
+    tobillo, la espinilla o la rodilla y no a medio muslo: L54, L58 y 186), OBJETO_CORTADO (la raqueta, lo que lleva en la
+    mano o lo que la escena enseña, como la portería o el bloque de capas, se sale del cuadro: L17, L22, L35, 239 y 255),
+    CABEZA_CORTADA y PRIMER_CUADRO_VACIO (el Short abre sin el objeto o sin el signo: 234). Y lo que salió al corregirla:
+    ADORNO_CORTADO (239), RAQUETA_DE_CANTO (47), LINEA_EN_LA_ORILLA (una raya del piso pegada a la orilla de abajo del
+    cuadro durante buena parte de la toma, o en el cuadro en que abre el Short aunque sea de paso) y PELOTA_TAPA_LA_CARA
+    (lo que bota en la raqueta pasa por delante de la cara)."""
+    sc = bpy.context.scene
+    veces: dict = {}
+    cuadros = sorted({*range(1, frames + 1, 5), frames})
+    for f in cuadros:
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        for p in P.PERSONAJES:
+            if _oculto(p) or getattr(p, "de_fondo", False):
+                continue
+            s, raiz = p.s, p.raiz.matrix_world.translation
+            coronilla = _ver(p.cabeza.matrix_world @ Vector((0, 0, 0.3 * s)) + _sube_cabeza(p))
+            if not _dentro(coronilla, 0.01):
+                veces.setdefault(("CABEZA_CORTADA", p.raiz.name, ""), []).append((f, 0.0))
+                continue
+            pies = max(_ver((p.pie(lado).x, p.pie(lado).y, p.base.z))[1] for lado in "lr")
+            if pies <= 1 - AIRE_PIES:
+                continue                                    # de cuerpo entero, con piso debajo
+            corte = next((k / 50 for k in range(0, 60) if _ver((raiz.x, raiz.y, p.base.z + k / 50 * s))[1] <= 1.0), 1.2)
+            if corte < 0.16:
+                veces.setdefault(("PIES_AL_BORDE", p.raiz.name, ""), []).append((f, pies))
+            elif not CORTE[0] - 0.03 <= corte <= CORTE[1] + 0.03 and corte < 0.92:
+                veces.setdefault(("CORTE_EN_LA_PIERNA", p.raiz.name, ""), []).append((f, corte))
+        cosas = [o for o in bpy.data.objects if not o.hide_render and (o.get("a_cuadro") or o.get("en_mano") and o.type == "MESH")]
+        cosas += [q for q in (bpy.data.objects.get(getattr(p, "raqueta", "") or "") for p in P.PERSONAJES) if q is not None and not q.hide_render]
+        for o in cosas:
+            if PLANO[0] != "entero" and o.get("a_cuadro") == "pie":
+                continue
+            vistas = [_ver(c) for c in _esquinas(o)]
+            fuera = max(max(-x, x - 1, -y, y - 1) for x, y in vistas)
+            if fuera > 0.004 and (o.get("a_cuadro") or any(_dentro(q) for q in vistas)):
+                veces.setdefault(("OBJETO_CORTADO", o.name, ""), []).append((f, fuera))
+        for nombre, _orilla, _que in _adornos_cortados(_ver, True):
+            veces.setdefault(("ADORNO_CORTADO", nombre, ""), []).append((f, 0.0))
+        for q, quien in _raquetas():                        # la raqueta de quien habla da la cara a la cámara (47)
+            de_frente = _de_cara(q, sc.camera.matrix_world.translation)
+            if de_frente < CANTO:
+                veces.setdefault(("RAQUETA_DE_CANTO", q.name, quien.raiz.name), []).append((f, de_frente))
+        mira = bpy.data.objects.get("mira")
+        if mira is not None:
+            cam = sc.camera
+            for quien, linea, parte in _lineas_malas(cam.matrix_world.translation, mira.matrix_world.translation, cam.data.lens):
+                veces.setdefault(("LINEA_EN_EL_EJE" if parte == "el eje" else "LINEA_EN_COYUNTURA", f"{linea} por {parte}", quien), []).append((f, 0.0))
+            if _tapados(cam.matrix_world.translation, mira.matrix_world.translation, cam.data.lens):
+                veces.setdefault(("LINEA_NUMERO_TAPA_OBJETO", "numero", "porteria"), []).append((f, 0.0))
+            if _raya_en_la_orilla(cam.matrix_world.translation, mira.matrix_world.translation, cam.data.lens):
+                veces.setdefault(("LINEA_EN_LA_ORILLA", "una raya del piso", "la orilla de abajo"), []).append((f, 0.0))
+            for nombre, _que, _donde in _pelota_en_la_cara(cam.matrix_world.translation, mira.matrix_world.translation, cam.data.lens, f, 2, 2):
+                veces.setdefault(("PELOTA_TAPA_LA_CARA", nombre, ""), []).append((f, 0.0))
+    for (regla, a, b), fs in veces.items():
+        if regla == "RAQUETA_DE_CANTO":                     # un momento de canto al moverla no cuenta: la mitad de la toma sí
+            if 2 * len(fs) >= len(cuadros):
+                anota(regla, a, b, min(h for _, h in fs), fs[0][0])
+        elif regla == "LINEA_EN_LA_ORILLA" and IDX[0] == 0 and fs[0][0] == cuadros[0]:
+            anota(regla, a, b, 0.0, fs[0][0])               # el Short abre detenido en ese cuadro: ahí sí cuenta
+        elif len(fs) >= (2 if not regla.startswith("LINEA_") else max(3, int(0.4 * len(cuadros)))):      # de paso no cuenta
+            anota(regla, a, b, max(h for _, h in fs), fs[0][0])
+    if IDX[0] == 0:                                         # el cuadro que se ve detenido antes de que el Short empiece a correr
+        sc.frame_set(frames)
+        final = {o.name: max(o.scale) for o in bpy.data.objects if o.get("texto") or o.get("a_cuadro")}
+        sc.frame_set(1)
+        for o in bpy.data.objects:
+            if o.name in final and final[o.name] > 1e-6 and max(o.scale) < 0.9 * final[o.name]:
+                anota("PRIMER_CUADRO_VACIO", o.name, hondo=max(o.scale) / final[o.name])
+
+
+def _tapado(punto, gente: list) -> str | None:
+    """¿Quién tapa ese punto? Alguien que esté más cerca de la cámara y cuyo cuerpo (de la cadera a la coronilla) pase por
+    delante de él en el cuadro."""
+    cam = bpy.context.scene.camera.matrix_world.translation
+    px, py = _ver(punto)
+    for p in gente:
+        cadera = p.raiz.matrix_world.translation
+        if (cadera - cam).length >= (Vector(punto) - cam).length:
+            continue
+        arriba = p.cabeza.matrix_world @ Vector((0, 0, 0.22 * p.s)) + _sube_cabeza(p)
+        medio = abs(_ver(cadera + bpy.context.scene.camera.matrix_world.to_3x3() @ Vector((0.2 * p.s, 0, 0)))[0] - _ver(cadera)[0]) * 9 / 16
+        (ax, ay), (bx, by) = _ver(cadera), _ver(arriba)
+        ax, bx, qx = ax * 9 / 16, bx * 9 / 16, px * 9 / 16
+        largo2 = (bx - ax) ** 2 + (by - ay) ** 2
+        k = max(0.0, min(1.0, ((qx - ax) * (bx - ax) + (py - ay) * (by - ay)) / largo2)) if largo2 else 0.0
+        if math.hypot(qx - ax - k * (bx - ax), py - ay - k * (by - ay)) < medio:
+            return p.raiz.name
+    return None
+
+
+def _revisar_peloteo(anota) -> None:
+    """El peloteo de tenis, medido (lista del 28 dic, 243, 244 y 72 a 88): en cada golpe la pelota está en las cuerdas
+    (GOLPE_SIN_CONTACTO) y el golpe no queda detrás de un cuerpo (GOLPE_TAPADO); la pelota en juego no se pega a la orilla
+    del cuadro (PELOTA_EN_LA_ORILLA) y se alcanza a ver (PELOTA_CHICA); nadie le quita la vista mientras está en juego
+    (NO_SIGUE_LA_PELOTA) y la pelota no va y viene por la misma curva (PELOTEO_EN_PENDULO)."""
+    d = N.PELOTEO
+    if not d:
+        return
+    sc = bpy.context.scene
+    fps = sc.render.fps
+    pelota = bpy.data.objects.get(d["pelota"])
+    gente = [p for p in P.PERSONAJES if p.raiz.name in d["gente"]]
+    if pelota is None or len(gente) != len(d["gente"]):
+        return
+    cimas = []
+    for (f, quien), (f2, _) in zip(d["golpes"], d["golpes"][1:] + [(d["gana"], 0)]):
+        if f < 1:
+            continue
+        sc.frame_set(f)
+        p, q = gente[quien], bpy.data.objects.get(d["raquetas"][quien])
+        b = pelota.matrix_world.translation.copy()
+        centro = q.matrix_world @ Vector((0, 0, N.ARO * N.LARGO * p.s))
+        n = (q.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+        v = b - centro
+        de_lado, de_frente = (v - n * v.dot(n)).length, abs(v.dot(n))
+        if de_lado > 0.75 * 0.178 * N.LARGO * p.s or de_frente > N.R_PELOTA + 0.12:
+            anota("GOLPE_SIN_CONTACTO", q.name, pelota.name, max(de_lado, de_frente), f)
+        tapa = _tapado(b, gente) or _tapado(centro, gente)
+        if tapa:
+            anota("GOLPE_TAPADO", tapa, pelota.name, f=f)
+        der = sc.camera.matrix_world.to_3x3() @ Vector((1, 0, 0))
+        ancho = abs(_ver(b + der * N.R_PELOTA)[0] - _ver(b - der * N.R_PELOTA)[0])
+        if ancho < 0.014:
+            anota("PELOTA_CHICA", pelota.name, hondo=ancho, f=f)
+        if f2 > f:                                   # la cima de ese vuelo
+            alto = 0.0
+            for g in range(f, f2 + 1):
+                sc.frame_set(g)
+                alto = max(alto, pelota.matrix_world.translation.z)
+            cimas.append(alto)
+    if len(cimas) >= 3 and max(cimas) - min(cimas) < 0.25:
+        anota("PELOTEO_EN_PENDULO", pelota.name, hondo=max(cimas) - min(cimas))
+    fin = min(sc.frame_end, d["gana"] + int(0.3 * fps))
+    orilla, sin_ver = None, {p.raiz.name: [] for p in gente}
+    for f in range(1, fin + 1, 2):
+        sc.frame_set(f)
+        b = pelota.matrix_world.translation
+        x, y = _ver(b)
+        fuera = max(0.05 - x, x - 0.95, 0.06 - y, y - 0.88)
+        if fuera > 0 and orilla is None:
+            orilla = (fuera, f)
+        for p in gente:
+            frente = (p.cabeza.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+            hacia = (b - p.cabeza.matrix_world.translation).normalized()
+            if frente.dot(hacia) < math.cos(math.radians(75)):
+                sin_ver[p.raiz.name].append(f)
+    if orilla:
+        anota("PELOTA_EN_LA_ORILLA", pelota.name, hondo=orilla[0], f=orilla[1])
+    for nombre, fs in sin_ver.items():
+        if len(fs) * 2 / fps > 0.4:
+            anota("NO_SIGUE_LA_PELOTA", nombre, pelota.name, len(fs) * 2 / fps, fs[0])
 
 
 # ---------------------------------------------------------------- la escena
@@ -1199,19 +2414,36 @@ def revisar_escena(frames: int) -> list[dict]:
 PLANO_MEDIO = {"mira_fija": True, "cerca": 4.5, "cifra_lista": True}      # la cámara tan cerca como quepan los puntos
 
 
-def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = None) -> float:
-    """El número grande con su palabra debajo; todo queda arriba de `piso`. Regresa la altura de arriba (o `piso`)."""
+def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = None, y: float | None = None) -> float:
+    """El número grande con su palabra; todo queda arriba de `piso`. Con `y`, a esa hondura de la escena (el peloteo lo lleva
+    al fondo, sobre la tribuna, para que mande el juego; quien presenta y los dos del marcador lo llevan a su altura: más
+    atrás, visto desde abajo se les venía encima de la cabeza). Regresa la altura de arriba (o `piso`)."""
     c = plan.get("cifra") or {}
     if not c.get("valor"):
         return piso
-    E._numero_con_unidad(str(c["valor"]), "", (x, 0.6, E._z(piso + 2)), 3.0, fps, maximo)
+    E._numero_con_unidad(str(c["valor"]), "", (x, Y_CIFRA, E._z(piso + 2)), 3.0, fps, maximo)
     if plan.get("marcador"):
         _tablero(plan, fps)
     objs, _, _, abajo, arriba = _numero_abajo()
-    sube = piso + (ALTO_PALABRA + AIRE if plan.get("palabra") else 0.0) - abajo
+    va_arriba = bool(plan.get("palabra")) and bool(plan.get("palabra_arriba"))      # la palabra nombra al número (lab3d.palabra_arriba)
+    sube = piso + (ALTO_PALABRA + AIRE if plan.get("palabra") and not va_arriba else 0.0) - abajo
     for o in objs:
         o.location.z += sube
-    return arriba + sube
+        if y is not None:
+            o.location.y += y - Y_CIFRA               # el tablero va 0.2 detrás de su número: se corren juntos
+    return arriba + sube + (ALTO_PALABRA + AIRE if va_arriba else 0.0)
+
+
+Y_CIFRA = 0.6                         # la hondura a la que escena3d pone el número grande
+# El piso del número de quien señala un objeto en su pedestal. Iba en 4.75 y 0.6 más atrás que la persona: visto desde abajo
+# se le venía encima de la cabeza (a 0.17 de la coronilla del muñeco y sobre la cara de Snow, que la lleva 0.44 más arriba),
+# así que la cámara no podía usar sus tomas bajas. En el Bernabéu son las únicas con la cabeza limpia, contra el cielo: de
+# frente la cruzan los anillos de la tribuna y desde arriba el círculo central (control de toda la cola del 28 dic, la
+# Bota de Oro de Hugo Sánchez). Ahora va a la hondura de quien señala y deja 0.8 sobre la coronilla de Snow (4.66).
+CIFRA_SOBRE_OBJETO = 5.5
+
+
+AIRE_RESULTADO = 0.16                # entre el resultado y el filo de cada bandera, en el tablero del marcador
 
 
 def _tablero(plan: dict, fps: int) -> None:
@@ -1221,16 +2453,26 @@ def _tablero(plan: dict, fps: int) -> None:
     x0, x1, z0, z1 = E._caja(n)
     x, z, y = (x0 + x1) / 2, (z0 + z1) / 2, n.location.y
     ancho, alto = 4.3, 1.42
-    _a_lo_ancho(n, 1.42, 0.78, 0.5)
+    # el resultado es el dato y va al centro con aire a cada lado (el uno casi tocaba la bandera: 129). Con ese aire había
+    # quedado de la mitad del alto de las banderas y mandaban ellas (crítica de diseño del 28 dic): una bandera se reconoce
+    # más chica que un nombre escrito, así que se achica y se orilla para dejarle el centro; el nombre de un club no
+    telas = [Path(t) for t in plan.get("telas") or ()]
+    banderas = bool(telas) and not any(t.name.startswith("equipo_") for t in telas)
+    lejos, (w, h) = (1.53, (1.02, 0.68)) if banderas else (1.42, (1.2, 0.8))
+    _a_lo_ancho(n, 2 * (lejos - w / 2 - 0.03 - AIRE_RESULTADO), 0.78, 0.5)
     o = S.caja("tablero", (x, y + 0.2, z), (ancho, 0.24, alto), E.material("lab_tablero", (0.012, 0.014, 0.035), 0.45), 0.1)
     o["texto"], o["caja"], o["sin_choque"] = 1, (-ancho / 2 - 0.07, ancho / 2 + 0.07, -alto / 2 - 0.07, alto / 2 + 0.07), 1
     piezas = [S.caja("tablero_orilla", (x, y + 0.27, z), (ancho + 0.14, 0.2, alto + 0.14), E.material("lab_oro_t", (1.0, 0.5, 0.05), 0.3, 0.6), 0.14)]
-    for lado, tela in zip((-1, 1), plan.get("telas") or ()):
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(x + lado * 1.42, y + 0.06, z), rotation=(math.radians(90), 0, 0))
+    for lado, tela in zip((-1, 1), telas):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x + lado * lejos, y + 0.06, z), rotation=(math.radians(90), 0, 0))
         q = bpy.context.object
-        q.name, q.scale = "tablero_equipo", (1.2, 0.8, 1)
+        q.name, q.scale = "tablero_equipo", (w, h, 1)
         q.data.materials.append(E.material(f"lab_equipo{lado}", (0.9, 0.9, 0.9), 0.6, imagen=Path(tela)))
+        _de_luz_propia(q.data.materials[0])
         piezas.append(q)
+        # un filo claro alrededor: la franja negra de la bandera alemana se perdía contra el tablero oscuro (L50 y 124)
+        filo = S.caja("tablero_filo", (x + lado * lejos, y + 0.075, z), (w + 0.06, 0.02, h + 0.06), E.material("lab_filo_bandera", (0.82, 0.82, 0.8), 0.6), 0.0)
+        piezas.append(filo)
     bpy.context.view_layer.update()
     for q in piezas:
         q["sin_choque"] = 1
@@ -1243,10 +2485,60 @@ def _marco(x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> list:
 
 
 def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
+    """La escena del laboratorio (o None: la jugada de siempre) y, alrededor, lo que es igual en todas: la cancha de tenis a
+    escala con su red."""
+    tenis = en_cancha_de_tenis(plan, deporte)
+    N.PELOTEO.clear()
+    LINEAS.clear()
+    if tenis:
+        N.sitio(plan)
+    r = _escena(plan, deporte, frames, fps, modulo)
+    if r is not None:
+        abrir_completo(fps)
+    if tenis:
+        if r is None:                              # la jugada de siempre juega pegada a la red
+            N.RED_Y[0] = N.T.Y_RED_TENIS
+        N.montar(DE_DIA[0])
+        LINEAS.extend(N.lineas())
+    elif r is not None and r.get("cerca") and r.get("toma") == 4:
+        if deporte == "futbol" and not habla_ante_la_porteria(plan, deporte) and plan.get("lugar") not in SIN_CANCHA | {"bandera"}:
+            F.raya_atras()
+    if not tenis:                                  # el cielo sigue arriba del telón (el tenis ya lo trae, en `montar`)
+        N._cielo(_telon())
+    return r
+
+
+def abrir_completo(fps: int) -> None:
+    """La primera escena del Short abre con lo que enseña ya en su lugar. En las demás, el objeto, el signo y el número
+    surgen del piso al quinto de segundo; pero el primer cuadro del Short es el que se ve detenido antes de que el video
+    corra (lista del 28 dic, 234). La escena de la pregunta ya lo hacía; quien señala un objeto y la pregunta que trae su
+    número abrían sin él (PRIMER_CUADRO_VACIO en tres Shorts, control del 28 dic sobre toda la cola). Aquí se adelantan los
+    cuadros clave de esa entrada para que acabe antes del primero."""
+    if IDX[0] != 0:
+        return
+    for o in bpy.data.objects:
+        if not (o.get("texto") or o.get("a_cuadro")):
+            continue
+        curvas = [c for c in E.curvas(o) if c.data_path in ("scale", "rotation_euler")]
+        entrada = [k.co.x for c in curvas if c.data_path == "scale" for k in c.keyframe_points]
+        if not entrada or max(entrada) <= 1 or max(entrada) > 2.5 * fps:      # ya está, o su tamaño cambia toda la escena
+            continue
+        fin = max(entrada)
+        for c in curvas:
+            for k in c.keyframe_points:
+                if k.co.x <= fin:
+                    k.co.x -= fin
+                    k.handle_left.x -= fin
+                    k.handle_right.x -= fin
+            c.update()
+
+
+def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
     E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = modulo
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
+    IDX[0], SLUG[0] = int(plan.get("idx") or 0), str(plan.get("slug") or "")
     F.TOMAS.clear()
     plan = lab3d.parecido(plan)
     S.PLAYERA = plan.get("tela_playera")
@@ -1270,7 +2562,8 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     if lugar == "comparacion":
         return _comparacion(plan, frames, fps)
     if lugar == "taller":
-        S.taller(obj)
+        # en el pizarrón, lo que se explica (L23, 65 y 201), con la medida que el Short dio con su número (64)
+        S.taller("capas" if plan.get("aparato") == "capas" else obj, plan.get("medida"))
         return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
     if lugar == "fabrica":
         return _fabrica(plan, deporte, frames, fps)
@@ -1289,7 +2582,9 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         return None
     if lugar == "carretera" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
         return C.carrera(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8))
-    if plan.get("porteria") and deporte == "futbol":
+    if habla_ante_la_porteria(plan, deporte):
+        LINEAS.extend(F.porteria_lejos(plan["porteria"] != "sin_red"))
+    elif plan.get("porteria") and deporte == "futbol":
         F.porteria_de_fondo(1 if accion == "senalar" else -1, plan["porteria"] != "sin_red")
     if accion == "croquet" and lugar == "golf":
         return _croquet(plan, frames, fps)
@@ -1310,7 +2605,7 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     if lugar == "alberca" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
         return W.nado(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4))
     if lugar == "tenis" and accion in lab3d.JUGADA:
-        return N.peloteo(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
+        return N.peloteo(plan, frames, fps, lambda x, piso, y=None: _cifra(plan, x, piso, fps, maximo=4.2, y=y))
     if lugar == "tenis" and accion in ("presentar", "sostiene") and (obj or "pelota_tenis") in N.SUYOS:
         return N.botar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4), objeto3d)
     if plan.get("titulo") and accion is None:         # sola a media cancha salía del tamaño de un dedo: mejor señala la palabra
@@ -1321,12 +2616,20 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
 
 
 def _bandera(plan, frames, fps):
-    bandera_tela(plan.get("pais", ""), plan.get("tela"), -1.0, 1.2, 6.5, 3.1)
-    p = P.Personaje("prota", (-1.55, -0.9, 0), 2.1, **P.prota())
-    senalar(p, 1, frames, fps, Vector((0.4, -0.5, 5.0)))
-    arriba = _cifra(plan, 0.0, 7.0, fps)
-    return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "mira_z": (0.8 + max(6.9, arriba)) / 2,
-            "puntos": _marco(-2.2, -0.9, 0.8, 4.0, -0.9) + _marco(-1.1, 2.15, 4.2, 6.9, 1.2)}
+    """Quien cuenta la historia señala la bandera del país del que habla la voz, con el número y su palabra debajo de la
+    tela. Antes el número iba arriba del asta: la columna persona, bandera y número medía tres veces el alto de la persona
+    y esta salía chica; con el número junto a ella, debajo de la bandera, todo cabe en el cuadro vertical."""
+    con_cifra = bool((plan.get("cifra") or {}).get("valor"))
+    tela = bandera_tela(plan.get("pais", ""), plan.get("tela"), -0.68, 1.2, 6.9 if con_cifra else 6.3, 3.1)
+    for nombre in ("asta", "asta_punta"):
+        bpy.data.objects[nombre]["a_cuadro"] = "marco"
+    tela["a_cuadro"] = "objeto"
+    p = P.Personaje("prota", (-1.62, -0.9, 0), 2.1, **P.prota())
+    abajo_tela = (6.9 if con_cifra else 6.3) - 0.1 - 3.1 * 0.66
+    senalar(p, 1, frames, fps, Vector((0.9, -0.4, abajo_tela + 1.0)))
+    if con_cifra:
+        _cifra(plan, 1.0, 1.75, fps, maximo=2.55)
+    return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "mira_z": 3.4, "puntos": _marco(-2.2, -1.0, 0.05, 3.9, -0.9)}
 
 
 # cuánto mide de ancho lo que se enseña con las dos manos, en partes de `alto`: las manos van en sus orillas, no encima
@@ -1336,22 +2639,45 @@ ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "
 
 # las que caben en una mano: del tamaño de la cabeza no se creía que fueran pelotas de verdad (crítica del 25 dic, 080)
 PELOTAS = {"pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra", "pelota_golf", "pelota_beisbol"}
+# y miden lo mismo en todo el Short: la de la columna era del tamaño de la cabeza, la del taller dos tercios y la del peloteo
+# la mitad (lista del 28 dic: L12, 39, 58 y 185). La que está en juego mide 0.30 (tenis_lab3d.R_PELOTA)
+PELOTA_CHICA = 0.36
+
+
+def _soporte(x: float, y: float, base: float, ancho: float) -> None:
+    """La cuna donde descansa lo que no se sostiene solo de canto (el cronómetro, una medalla): sobre la columna, a secas,
+    su apoyo no convencía (lista del 28 dic, 104)."""
+    mat = E.material("lab_soporte", (0.03, 0.035, 0.05), 0.5)
+    for sx in (-1, 1):
+        o = S.caja("soporte", (x + sx * ancho * 0.3, y, base + 0.07), (ancho * 0.16, ancho * 0.5, 0.14), mat, 0.02)
+        o.rotation_euler.y = sx * math.radians(24)
 
 
 def _pregunta(plan, deporte, frames, fps):
-    p = P.Personaje("piensa", (-0.95, 0, 0), 2.4, **P.prota())
+    """Quien piensa, el signo y de qué trata el Short, los tres desde el primer cuadro: es el que se ve detenido antes de
+    que el video corra, y abría con la columna vacía (lista del 28 dic, 234)."""
+    p = P.Personaje("piensa", (-1.0, 0, 0), 2.4, **P.prota())
     p.dedos_actor = {"r": "puno", "l": "relajada"}
     pensar(p, 1, frames, fps)
-    _dorar(E._texto_pop("?", (1.25, 0.8, 5.2), 4.2, E.YELLOW, int(0.3 * fps), fps, "pregunta"))
+    antes = 1 - int(0.8 * fps) if IDX[0] == 0 else int(0.3 * fps)
+    signo = E._texto_pop("?", (1.25, 0.8, 5.2), 4.2, E.YELLOW, antes, fps, "pregunta")
+    _dorar(signo)
     nombre = plan.get("objeto")
+    puntos = []
     if nombre:
-        base, alto = (1.5, 0.62) if nombre in PELOTAS else (0.9, ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.4))
-        pedestal(1.2, -1.0, base, 0.42 if nombre in PELOTAS else 0.62)
+        chica = nombre in PELOTAS
+        base, alto = (1.55, PELOTA_CHICA) if chica else (0.9, ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.4))
+        radio = 0.3 if chica else 0.62
+        pedestal(1.2, -1.0, base, radio)
+        puntos = [(1.2 - radio, -1.0, 0.0), (1.2 + radio, -1.0, 0.0)]
+        if nombre in PLANOS and nombre not in lab3d.BALONES:
+            _soporte(1.2, -1.0, base, min(1.0, alto))
         o, _ = sobre(nombre, 1.2, -1.0, base, alto)
         if o:
-            E.aparecer(o, int(0.2 * fps), fps)
+            E.aparecer(o, antes - 3 if IDX[0] == 0 else int(0.2 * fps), fps)
             girar(o, frames, plano=nombre in PLANOS)
-    return {**PLANO_MEDIO, "ancho": 2.2, "toma": 4, "mira_z": 2.9, "puntos": _marco(-1.8, 1.9, 0.3, 4.7) + _marco(0.55, 1.85, 0.3, 2.4, -1.0)}
+            o["a_cuadro"] = "objeto"
+    return {**PLANO_MEDIO, "ancho": 2.2, "toma": 4, "mira_z": 2.9, "ver": [(q, "pie") for q in puntos]}
 
 
 def _objeto(plan, deporte, frames, fps):
@@ -1380,11 +2706,16 @@ DE_EQUIPO = {"futbol", "general", "basquet", "voleibol", "beisbol", "hockey", "a
 def _festejo(plan, frames, fps):
     """Uno, dos o tres festejando. En grupo, el protagonista va adelante y los demás un paso atrás: así caben juntos y
     grandes en el cuadro vertical (en fila la cámara tenía que irse hasta que se veían del tamaño de un dedo)."""
+    if plan.get("riego") and plan.get("lugar") == "tenis":
+        return _riego(plan, frames, fps)
     n = max(1, min(3, int(plan.get("grupo") or 1)))
     sitios = {1: ((0.0, 0.0),), 2: ((-0.95, -0.4), (1.0, 0.9)), 3: ((0.0, -0.7), (-1.5, 0.9), (1.5, 0.9))}[n]
     puntos = []
     nombre = plan.get("objeto")
     piso = 5.0
+    # ya viene festejando: el plano abría con la pose de parado y saltaba al festejo en 0.2 s, con la cara doble por el
+    # barrido (lista del 28 dic: 246 y 247)
+    desde = 1 - int(0.75 * fps)
     for i, (x, y) in enumerate(sitios):
         prota = i == 0
         quien = P.prota() if prota else P.otro(i)
@@ -1393,7 +2724,7 @@ def _festejo(plan, frames, fps):
         p = P.Personaje(f"fest{i}", (x, y, 0), 2.1, **quien)
         p.cara_actor = "risa"
         if prota and nombre in ("trofeo", "antorcha"):
-            P.festejar(p, 1, frames, fps, 0.0, 0.8, estilo="trofeo")
+            P.festejar(p, desde, frames, fps, 0.0, 0.8, estilo="trofeo")
             p.dedos_actor = {"r": "puno", "l": "puno"}
             o = objeto3d(nombre, (x, y, 0), 1.8)
             o["en_mano"] = p.raiz.name.removesuffix("_raiz")
@@ -1404,7 +2735,7 @@ def _festejo(plan, frames, fps):
             # el de adelante no levanta los brazos: le tapaba la cara a los de atrás (BRAZO_TAPA_CARA)
             estilo = ("punos", "brinco", "puno")[i] if n > 1 else "puno"
             p.dedos_actor = {"r": "relajada", "l": "relajada"} if estilo == "brinco" else {"r": "puno", "l": "puno"}
-            P.festejar(p, 1, frames, fps, 0.0, 1.0, estilo=estilo)
+            P.festejar(p, desde, frames, fps, 0.0, 1.0, estilo=estilo)
             if n == 1 and plan.get("lugar") == "tenis":
                 N.celebrar(p, frames)
                 puntos.append((x - 1.2, y, 5.9))
@@ -1419,35 +2750,169 @@ def _festejo(plan, frames, fps):
             "mira_z": (0.25 + max(arriba, 4.9)) / 2}
 
 
-def de_pie(p, f0: int, f1: int, fps: int, hacia: float, fase: float = 0.0) -> None:
-    """Parado con las manos en la cintura: se voltea a ver al de junto (`hacia`: 1 a la derecha del cuadro, -1 a la
-    izquierda), mira a la cámara y otra vez; pasa el peso de una pierna a la otra."""
-    s, pos0 = p.s, p.raiz.location.copy()
+def _riego(plan, frames, fps):
+    """«Las riegan después de cada partido para que no se vuele»: la protagonista riega la arcilla con la manguera; el chorro
+    sale en arco, cae y deja la arcilla mojada, más oscura. Cuando la voz pregunta «¿pasto, dura o ladrillo?» aparecen las
+    tres canchas en chico y ella voltea a verlas. Aquí había un festejo que no tenía que ver con la voz, y la pregunta de las
+    tres superficies no tenía imagen (lista del 28 dic, 245)."""
+    s = 2.3
+    p = P.Personaje("riega", (-1.35, 0.1, 0), s, mira=0.5, **P.prota())
+    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "sonrisa"
+    quien = CUERPO[_actor(p)]
+    k = (quien["brazo"] + quien["antebrazo"]) / 0.57
+    sc = bpy.context.scene
+    al_mundo = Matrix.Rotation(p.mira0, 3, "Z")
+    pregunta = 0.58 * frames / fps                         # cuando la voz pasa a «¿pasto, dura o ladrillo?»
+    pr = pl = None
+    for f in range(1, frames + 1):
+        t = (f - 1) / fps
+        vaiven = math.sin(2 * math.pi * 0.3 * t)
+        ve = _suave((t - pregunta - 0.15) / 0.35) * (1 - _suave((t - pregunta - 1.5) / 0.4))      # voltea a ver las tres canchas
+        mano_r = Vector((-0.07 * s + 0.03 * s * vaiven, -0.33 * s * k, 0.21 * s))
+        mano_l = Vector((0.13 * s + 0.02 * s * vaiven, -0.2 * s * k, 0.15 * s))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, mano_r, pr, polo=(-0.6, 0.5, -0.8))
+        pl, (hl, cl) = P._brazo_hacia(s, 1, mano_l, pl, polo=(0.7, 0.5, -0.7))
+        p.pose(f, mira=p.mira0, eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, gira=7 * vaiven,
+               inclina=4 + 1.5 * math.sin(2 * math.pi * 0.4 * t), ladea=1.5 * vaiven,
+               cabeza=(13 - 4 * vaiven) * (1 - ve) - 16 * ve, cabeza_gira=(12 * vaiven - 6) * (1 - ve) - 34 * ve,
+               **_apoyo(p, t, 1, 0.4, paso=1.4))
+    # la boquilla va en la mano derecha y apunta a donde riega; la manguera baja al piso y se va por detrás
+    laton = E.material("lab_laton", (0.72, 0.5, 0.16), 0.3, 0.8)
+    goma = E.material("lab_manguera", (0.05, 0.3, 0.12), 0.55)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.05, radius2=0.032, depth=0.42, vertices=20)
+    boquilla = S._pon(bpy.context.object, "boquilla", laton)
+    boquilla.rotation_mode = "QUATERNION"
+    G = N.T.G
+    rapidez, salidas = 6.1, {}
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        t = (f - 1) / fps
+        mano = p.j["mano_r"].matrix_world.translation.copy()
+        rumbo = (al_mundo @ Matrix.Rotation(0.3 * math.sin(2 * math.pi * 0.3 * t) - 0.1, 3, "Z") @ Vector((0.15, -0.88, 0.45))).normalized()
+        boquilla.location = mano + rumbo * 0.2
+        boquilla.rotation_quaternion = rumbo.to_track_quat("Z", "Y")
+        boquilla.keyframe_insert("location", frame=f)
+        boquilla.keyframe_insert("rotation_quaternion", frame=f)
+        salidas[f] = (mano + rumbo * 0.42, rumbo)
+    sc.frame_set(1)
+    mano0 = salidas[1][0] - salidas[1][1] * 0.45
+    atras = al_mundo @ Vector((0.0, 1.0, 0.0))
+    ruta = [mano0, mano0 + atras * 0.35 + Vector((0, 0, -0.5)), mano0 + atras * 0.75 + Vector((0, 0, -1.5)),
+            Vector((mano0.x + atras.x * 1.0, mano0.y + atras.y * 1.0, 0.07))]
+    ruta += [Vector((ruta[-1].x - 0.9 * q, ruta[-1].y + 0.5 * q + 0.45 * math.sin(1.3 * q), 0.07)) for q in range(1, 12)]
+    suave = [ruta[0]] + [(ruta[i - 1] + ruta[i] * 2 + ruta[i + 1]) / 4 for i in range(1, len(ruta) - 1)] + [ruta[-1]]
+    M._cuerda(suave, 0.055, goma)["sin_choque"] = 1
+    # el agua: gotas que salen de la boquilla y caen con la gravedad del mundo; donde caen, la arcilla se oscurece
+    agua = E.material("lab_agua", (0.72, 0.9, 1.0), 0.12, emision=0.5)
+    vida, por_cuadro, caen = 22, 2, []
+    gotas = []
+    for _ in range(vida * por_cuadro):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1.0)
+        gotas.append(S._pon(bpy.context.object, "gota", agua))
+    rnd = random.Random(4)
+    for sale in range(1 - vida, frames + 1):
+        boca, rumbo = salidas[max(1, sale)]
+        for j in range(por_cuadro):
+            g = gotas[(sale % vida) * por_cuadro + j]
+            v = rumbo * rapidez * rnd.uniform(0.93, 1.06) + Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25), rnd.uniform(-0.2, 0.2)))
+            tam = rnd.uniform(0.035, 0.06)
+            for q in range(vida):
+                f = sale + q
+                if not 1 <= f <= frames:
+                    continue
+                u = (q + j / por_cuadro) / fps
+                pos = boca + v * u + Vector((0, 0, -G / 2 * u * u))
+                cayo = pos.z <= 0.03
+                if cayo and not any(c[0] == sale and c[2] == j for c in caen):
+                    caen.append((sale, Vector((pos.x, pos.y, 0.0)), j, f))
+                g.location = pos if not cayo else Vector((pos.x, pos.y, 0.03))
+                g.scale = (0.0, 0.0, 0.0) if q in (0, vida - 1) or cayo else (tam, tam, tam * (1.0 + 0.9 * min(1.0, u * 3)))
+                g.keyframe_insert("location", frame=f)
+                g.keyframe_insert("scale", frame=f)
+    mojado = N._translucido("lab_mojado", (0.2, 0.045, 0.02), 0.42)
+    puestos = []
+    for sale, punto, j, f in caen:
+        if j or any((punto - q).length < 0.42 for q in puestos):
+            continue
+        puestos.append(punto)
+        bpy.ops.mesh.primitive_circle_add(radius=1.0, vertices=20, fill_type="NGON", location=(punto.x, punto.y, 0.012 + 0.0004 * len(puestos)))
+        o = S._pon(bpy.context.object, "mojado", mojado)
+        o.visible_shadow = False
+        o.rotation_euler.z = rnd.uniform(0, 3)
+        for cuadro, tam in ((max(1, f), 0.02), (max(1, f) + int(0.5 * fps), rnd.uniform(0.5, 0.72))):
+            o.scale = (tam, tam * rnd.uniform(0.7, 0.95), 1)
+            o.keyframe_insert("scale", frame=cuadro)
+    if puestos:
+        r_ver = [(tuple(q), "pie") for q in puestos]
+    else:
+        r_ver = []
+    # «¿pasto, dura o ladrillo?»: las tres canchas en chico, arriba, del color de cada una
+    antes = N.SUPERFICIE[0]
+    f0 = int(pregunta * fps)
+    for i, sup in enumerate(("pasto", "dura", "arcilla")):
+        img = N.pintar_cancha(E.TEX / f"cancha_chica_{sup}.png", sup)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(-1.55 + 1.55 * i + 0.3, 0.6, 5.75), rotation=(math.radians(90), 0, 0))
+        o = S._pon(bpy.context.object, "muestra_cancha", E.material(f"lab_muestra_{sup}", (0.9, 0.9, 0.9), 0.7, imagen=img))
+        o.scale = (1.25, 1.25 * N.PISO_LARGO / N.PISO_ANCHO, 1)
+        o["texto"], o["caja"] = 1, (-0.63, 0.63, -1.15, 1.15)
+        E.aparecer(o, f0 + 5 * i, fps, giro=False)
+    N.SUPERFICIE[0] = antes
+    return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "mira_z": 3.0, "ver": r_ver, "cifra_lista": True}
+
+
+def de_pie(p, f0: int, f1: int, fps: int, hacia: float, fase: float = 0.0, pose: str = "jarras", tablero: Vector | None = None) -> None:
+    """Parado junto a otro, con el peso en una pierna. `pose` dice qué hacen los brazos: «jarras» (las manos en la cintura),
+    «suelto» (cuelgan relajados) o «senala» (señala el `tablero` y luego lo explica). Con `tablero`, los dos empiezan
+    mirándolo; después se voltea a ver al de junto (`hacia`: 1 a la derecha del cuadro, -1 a la izquierda) con todo el
+    cuerpo, no solo con la cabeza, y al final mira a la cámara. Antes los dos compartían la misma pose, de frente y con las
+    manos en la cintura, y solo giraban la cabeza (lista del 28 dic: L44, L49, 21, 113 y 121)."""
+    s = p.s
     previo = {"l": None, "r": None}
-    p.dedos_actor, p.cara_actor = {"l": "puno", "r": "puno"}, "amable"
+    peso = 1 if hacia > 0 else -1                   # el peso, en la pierna de afuera: la cadera se abre hacia el otro
+    if pose == "senala":
+        senalar(p, f0, f1, fps, tablero, peso=peso, abre=0.12)
+        return
+    p.dedos_actor = {"l": "puno", "r": "puno"} if pose == "jarras" else {"l": "relajada", "r": "relajada"}
+    p.cara_actor = "amable"
     for f in range(f0, f1 + 1):
         t = (f - f0) / fps
         e = _suave((t - 0.15 - 0.2 * fase) / 0.5)
-        ve = (1 - _suave((t - 1.5 - 0.3 * fase) / 0.4)) + _suave((t - 3.4 - 0.3 * fase) / 0.4) * (1 - _suave((t - 4.8) / 0.4))
-        peso = math.sin(2 * math.pi * 0.3 * t + fase)
+        sube = (1 - _suave((t - 1.15 - 0.2 * fase) / 0.4)) if tablero is not None else 0.0          # mira el marcador
+        # mira al de junto, asiente y regresa a la cámara; en las escenas largas lo repite cada tres segundos y medio (con
+        # una sola vez, del segundo cuatro en adelante se quedaba quieto: ESCENA_QUIETA en el control de toda la cola)
+        vueltas = [t - 0.3 * fase - 3.6 * j for j in range(4)]
+        ve = max(_suave((v - 1.5) / 0.45) * (1 - _suave((v - 3.3) / 0.45)) for v in vueltas)
+        asiente = sum(math.exp(-((v - 2.5) / 0.22) ** 2) for v in vueltas)
+        respira = math.sin(2 * math.pi * 0.4 * t + fase)
         kw = {}
         for lado, sx in (("l", 1), ("r", -1)):
-            cintura = Vector((sx * 0.225 * s, -0.045 * s, 0.05 * s))
-            previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(
-                s, sx, Vector((sx * 0.30 * s, -0.02 * s, -0.03 * s)).lerp(cintura, e), previo[lado], polo=(sx, 0.35, -0.1))
-        p.pose(f, pos=Vector((pos0.x + 0.022 * s * peso, pos0.y, p.base.z + p.alto_cadera - 0.004 * s)), mira=p.mira0,
-               cabeza=2 - 3 * ve + 2 * math.sin(2 * math.pi * 0.45 * t + fase), cabeza_gira=hacia * (34 * ve - 8 * (1 - ve)),
-               ladea=1.8 * peso, inclina=1.5 * math.sin(2 * math.pi * 0.4 * t + fase), gira=hacia * 5 * ve, pierna_l=2, pierna_r=-2,
-               abrep_l=-7, abrep_r=-7, rodilla_l=4 + 5 * max(0, peso), rodilla_r=4 + 5 * max(0, -peso), **kw)
+            if pose == "jarras":
+                cintura = Vector((sx * 0.225 * s, -0.045 * s, 0.05 * s))
+                previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(
+                    s, sx, Vector((sx * 0.30 * s, -0.02 * s, -0.03 * s)).lerp(cintura, e), previo[lado], polo=(sx, 0.35, -0.1))
+            else:               # los brazos cuelgan a los lados, un poco abiertos: al frente parecía taparse con las manos
+                kw.update(_colgando(s, sx, t, fase + (0.0 if sx > 0 else 1.1)))
+                kw[f"brazo_{lado}"] -= 6.0
+                kw[f"abre_{lado}"] = 12.0
+        arriba = -math.degrees(math.atan2(tablero.z - 0.9 * 1.8 * s, 2.4)) * 0.5 if tablero is not None else 0.0
+        p.pose(f, mira=p.mira0, cabeza=arriba * sube + (2 - 3 * ve) * (1 - sube) + 5 * asiente + 1.2 * respira,
+               cabeza_gira=hacia * (10 * sube + 22 * ve - 4 * (1 - ve) * (1 - sube)), ladea=peso * 2.2 + 0.6 * respira,
+               inclina=1.5 * respira + 1.5 * asiente, gira=hacia * (4 + 13 * ve + 4 * sube), **_apoyo(p, t, peso, fase), **kw)
 
 
 def _juntos(plan, deporte, frames, fps):
-    """El protagonista y su rival (o `acompana`) de pie, de cuerpo entero, con el balón entre los dos."""
+    """El protagonista y su rival (o `acompana`) de pie, de cuerpo entero, con el balón entre los dos. Cada uno con su pose:
+    el protagonista con las manos en la cintura (o señalando el marcador, si la escena lo trae) y el otro con los brazos
+    sueltos, un paso atrás y medio vuelto hacia él."""
     x = 1.02
+    con_tablero = bool(plan.get("marcador"))
+    arriba = _cifra(plan, 0.0, 4.9 if con_tablero else 4.7, fps, maximo=3.9, y=0.15)      # a la hondura de los dos
+    tablero = Vector((0.0, 0.15, (4.9 + arriba) / 2)) if con_tablero else None
     for i, (sx, quien) in enumerate(((-1, P.prota()), (1, P.otro(1)))):
-        p = P.Personaje(f"juntos{i}", (sx * x, 0.0, 0), 2.1, mira=sx * -0.22, **quien)
-        de_pie(p, 1, frames, fps, -sx, 1.3 * i)
-    puntos = _marco(-1.95, 1.95, 0.05, 4.1)
+        p = P.Personaje(f"juntos{i}", (sx * (x + 0.06 * i), 0.3 * i, 0), 2.1 - 0.06 * i, mira=sx * -(0.2 + 0.16 * i), **quien)
+        de_pie(p, 1, frames, fps, -sx, 1.3 * i, ("senala" if con_tablero else "jarras") if i == 0 else "suelto", tablero)
+    puntos = _marco(-1.95, 2.0, 0.05, 4.1)
     nombre = plan.get("objeto") or plan.get("balon") or {"futbol": "balon", "basquet": "balon_basquet", "americano": "balon_americano", "voleibol": "balon_voleibol"}.get(deporte)
     if nombre in GRANDES or nombre == "balon_americano":
         r = GRANDES.get(nombre, 0.3)
@@ -1460,7 +2925,6 @@ def _juntos(plan, deporte, frames, fps):
         if o:
             E.aparecer(o, int(0.2 * fps), fps)
             girar(o, frames, plano=nombre in PLANOS)
-    arriba = _cifra(plan, 0.0, 4.7, fps, maximo=3.9)
     return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "puntos": puntos, "mira_z": (0.05 + arriba) / 2}
 
 
@@ -1469,29 +2933,45 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
     arriba y la persona debajo, de la rodilla para arriba: al lado, cada uno ocupaba la mitad del ancho y salía chico."""
     nombre = plan.get("objeto")
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
-    p = P.Personaje("senala", (-1.3 if nombre else -0.7, 0.0, 0), 2.3, **P.prota())
+    capas = en_mesa and plan.get("aparato") == "capas"
+    p = P.Personaje("senala", (-0.55 if capas else -1.3 if nombre else -0.7, 0.0, 0), 2.3, **P.prota())
     arriba = 4.4
     if nombre:
         chica = nombre in PELOTAS and not en_mesa
-        base, alto = (1.6, 0.62) if chica else (1.0, ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.5))
+        base, alto = (1.6, PELOTA_CHICA) if chica else (1.0, ALTO_CHICO.get(nombre, 1.0 if nombre in lab3d.BALONES else 1.5))
         if en_mesa:
-            S.mesa(1.5, -0.35, 1.0, 2.5, 1.3)
-            if plan.get("aparato") == "capas":
-                base = S.capas(1.4, -0.4, 1.0)
+            # el bloque de capas es lo que se explica: va a la altura de la mano, en una mesa más alta, y completo en el
+            # cuadro (salía cortado por la orilla y arrinconado abajo: L22 y 70)
+            base = 1.55 if capas else 1.0
+            S.mesa(1.55, -0.35, base, 2.5, 1.3)
+            for q in bpy.data.objects:
+                if q.name.split(".")[0] == "mesa":
+                    q["a_cuadro"] = "pie"
+            if capas:
+                base = S.capas(1.5, -0.4, base)
             if nombre in PELOTAS:
-                alto = 0.42
+                alto = PELOTA_CHICA
         else:
-            pedestal(1.4, -0.4, base, 0.45 if chica else 0.7)
-        o, _ = sobre(nombre, 1.4, -0.4, base, alto)
+            pedestal(1.4, -0.4, base, 0.3 if chica else 0.7)
+        o, _ = sobre(nombre, 1.5 if capas else 1.4, -0.4, base, alto)
         E.aparecer(o, int(0.2 * fps), fps)
         girar(o, frames, plano=nombre in PLANOS)
-        objetivo = Vector((1.4, -0.4, base + (0.4 if plan.get("aparato") != "capas" else -0.4) + alto / 2))
-        if con_cifra:
+        o["a_cuadro"] = "objeto"
+        # a qué apunta: a la capa blanca del bloque, por su cara de enfrente (la mano quedaba sobre el marco del pizarrón y
+        # no se sabía qué señalaba: L24, 60 y 202); o al objeto de la columna
+        objetivo = Vector((0.72, -0.95, base - 0.2)) if capas else Vector((1.4, -0.4, base + 0.4 + alto / 2))
+        if con_cifra and en_mesa:
             arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.8)
-        marco = _marco(-2.0, 2.05 if plan.get("aparato") != "capas" else 2.3, 0.5, 4.4)
+        elif con_cifra:                # junto al pedestal: a la hondura de quien señala y con aire sobre su coronilla
+            arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.8, y=0.0)
+        marco = [] if en_mesa else _marco(-2.0, 2.05, 0.5, 4.4)
     elif con_cifra:
-        arriba = _cifra(plan, 0.15, 5.0, fps, maximo=3.8)
-        objetivo = Vector((0.95, 0.2, 5.0))
+        # con la portería al fondo la cámara se aleja para verla entera: el número sube para no quedar pegado a la cabeza
+        piso = 5.7 if habla_ante_la_porteria(plan, deporte) else 5.0
+        if plan.get("marcador"):                   # el tablero cuelga más abajo que su número: al alejarse la cámara le
+            piso += 0.35                           # quedaba pegado al pelo (NUMERO_PEGADO_A_LA_CABEZA, control del 28 dic)
+        arriba = _cifra(plan, 0.15, piso, fps, maximo=3.8)
+        objetivo = Vector((0.95, 0.2, piso))
         marco = _marco(-1.6, 1.3, 1.0, 4.4)
     elif plan.get("aparato") == "anemometro":      # la voz habla del aparato que mide el viento: ahí está
         p.raiz.location.x = p.base.x = -1.2
@@ -1504,8 +2984,9 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
     radio = GRANDES.get({"futbol": "balon", "basquet": "balon_basquet", "voleibol": "balon_voleibol"}.get(deporte), 0.0) if not nombre and not en_mesa else 0.0
     senalar(p, 1, frames, fps, objetivo, balon=radio)
     if plan.get("lugar") == "tenis" and nombre != "raqueta":      # y quien habla de tenis, su raqueta
-        N.al_lado(p, frames, "r" if objetivo.x > p.raiz.location.x else "l")
-        marco.append((p.raiz.location.x - 1.35, -0.6, 1.6))
+        con = "r" if objetivo.x > p.raiz.location.x else "l"
+        N.al_lado(p, frames, con)
+        marco.append((p.raiz.location.x + (1.45 if con == "l" else -1.45), -0.3, 1.1))      # hasta la punta del aro
     if radio:                       # quien habla de fútbol lleva su balón bajo el brazo que no señala
         otro = "r" if objetivo.x > p.raiz.location.x else "l"
         p.dedos_actor = {k: v for k, v in p.dedos_actor.items() if k != otro}
@@ -1513,7 +2994,35 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
         o = objeto3d(plan["balon"], tuple(ruta[1][0]), radio * 2) if plan.get("balon") in GRANDES else E.balon(deporte, tuple(ruta[1][0]), radio)[0]
         o["en_mano"] = p.raiz.name.removesuffix("_raiz")
         A.llevar(o, ruta)
-    return {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": marco, "mira_z": (marco[0][2] + arriba) / 2}
+    r = {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": marco, "mira_z": ((marco[0][2] if marco else 0.5) + arriba) / 2}
+    if plan.get("fuera") and not en_mesa:
+        lejos = habla_ante_la_porteria(plan, deporte)
+        r["ver"] = se_va(frames, fps, (3.4, 5.5) if lejos else (3.3, 2.6), (5.6, 13.5) if lejos else (5.4, 6.6))
+    return r
+
+
+def se_va(frames: int, fps: int, desde: tuple, hasta: tuple) -> list:
+    """«…y Argelia quedó fuera»: al fondo, un jugador del equipo que la voz deja fuera se va caminando despacio, de espaldas,
+    con la cabeza baja y los hombros caídos. La consecuencia no tenía imagen: solo se veía a quien señalaba la cifra (lista
+    del 28 dic, 256). Su uniforme es el del equipo eliminado (lab3d.fichas lo pone de rival). Regresa lo que la cámara debe
+    ver de él."""
+    a, b = Vector((*desde, 0)), Vector((*hasta, 0))
+    d = b - a
+    p = P.Personaje("eliminado", tuple(a), 2.1, mira=math.atan2(d.y, d.x) + math.pi / 2, **P.otro(1))
+    p.de_fondo = True
+    p.dedos_actor, p.cara_actor = {"l": "relajada", "r": "relajada"}, "triste"       # se va eliminado: no sonríe (28)
+    rapidez, fase = d.length / max(0.1, frames / fps), 0.0
+    cadencia, zancada, _ = N.T.zancada(max(rapidez, 0.05), p.s)
+    for f in range(1, frames + 1):
+        fase += 2 * math.pi * cadencia / fps
+        P.paso(p, f, a.lerp(b, (f - 1) / max(1, frames - 1)), p.mira0, fase, zancada, False)
+        p.cabeza.rotation_euler.x, p.torso.rotation_euler.x = math.radians(27), math.radians(9)
+        for lado in "lr":                            # los brazos cuelgan casi quietos: no va braceando
+            p.j[f"hombro_{lado}"].rotation_euler.x *= 0.35
+        for o in (p.cabeza, p.torso, p.j["hombro_l"], p.j["hombro_r"]):
+            o.keyframe_insert("rotation_euler", frame=f)
+    p.base = b
+    return [((q.x, q.y, z), "marco") for q in (a, b) for z in (0.3, 3.6)]
 
 
 def _tacos(plan, deporte, frames, fps):
@@ -1679,8 +3188,11 @@ GRANDES = {"balon": 0.3, "balon_cafe": 0.3, "balon_azteca": 0.3, "balon_tango": 
 def _marco_presenta(plan, fps):
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
     # sin palabra debajo, el número y el título bajaban hasta la frente de quien habla
-    arriba = _cifra(plan, 0.0, 4.75 if plan.get("palabra") else 5.2, fps, maximo=3.4)
-    return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4,
+    # (y con la palabra arriba del número, tampoco queda renglón entre la cabeza y la cifra)
+    arriba = _cifra(plan, 0.0, 4.75 if plan.get("palabra") and not plan.get("palabra_arriba") else 5.9, fps, maximo=3.4, y=0.0)
+    # de cerca: plano medio, cortado a medio muslo (de cuerpo entero el balón se perdía, y el corte de antes caía justo en
+    # las rodillas: L58 y 186)
+    return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4, "plano": "medio",
             "puntos": _marco(-1.1, 1.1, 1.9 if con_cifra else 2.0, 4.9, -0.2)}
 
 

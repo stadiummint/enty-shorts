@@ -15,9 +15,10 @@
   "fuentes": [
     "https://www.si.com/tennis/2014/05/21/how-roland-garros-prepares-clay-courts-french-open",
     "https://wearetennis.bnpparibas/en/news-tennis/portrait-interview/2618-clay-model-the-courts-of-roland-garros",
-    "https://ceramics.org/ceramic-tech-today/clay-courts-tennis/"
+    "https://ceramics.org/ceramic-tech-today/clay-courts-tennis/",
+    "https://www.rolandgarros.com/en-us/page/roland-garros-tournament-clay-the-hallowed-red-dirt"
   ],
-  "verificado": "2026-12-26: ladrillo molido, capa de 1 a 3 mm y piedra caliza debajo (las tres); 40 toneladas para 20 canchas (Sports Illustrated y We Are Tennis); riego después de cada partido (Sports Illustrated).",
+  "verificado": "2026-12-26: ladrillo molido y piedra caliza debajo (las tres); capa de 1 a 2 mm (la página oficial de Roland Garros y ceramics.org; antes decía 3, corregido el 28 dic); 40 toneladas para 20 canchas (Sports Illustrated y We Are Tennis); riego después de cada partido (Sports Illustrated).",
   "scenes": [
     {
       "narration_es": "¿Sabías que las canchas de arcilla de Roland Garros no son de arcilla?",
@@ -33,11 +34,11 @@
       "sonido": "silbato"
     },
     {
-      "narration_es": "Lo rojo es ladrillo molido, y la capa mide apenas unos tres milímetros.",
-      "narration_en": "The red part is crushed brick, and the layer is only about three millimeters thick.",
+      "narration_es": "Lo rojo es ladrillo molido, y la capa mide apenas unos dos milímetros.",
+      "narration_en": "The red part is crushed brick, and the layer is only about two millimeters thick.",
       "visual": {
         "tipo": "numero",
-        "valor": "3",
+        "valor": "2",
         "unidad": "mm"
       },
       "dibujo": {
@@ -46,7 +47,7 @@
         "sede": "roland-garros",
         "accion": "senalar",
         "cifra": {
-          "valor": "3",
+          "valor": "2",
           "etiqueta": "MILÍMETROS",
           "etiqueta_en": "MILLIMETERS"
         }

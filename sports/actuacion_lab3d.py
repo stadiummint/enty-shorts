@@ -166,6 +166,62 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
                 b.keyframe_insert("rotation_euler", frame=f)
 
 
+def punto_de_la_cabeza(act, reposo: Vector) -> Vector:
+    """Dónde está en este cuadro un punto de la cabeza dado con el actor en reposo (metros del actor)."""
+    b = act.pb["FK-Head"]
+    return act.rig.matrix_world @ (b.matrix @ (b.bone.matrix_local.inverted() @ reposo))
+
+
+def barbilla(act) -> Vector:
+    """La punta de la barbilla del actor en reposo, leída de su malla (cada actor la tiene a otra altura)."""
+    if getattr(act, "_barbilla", None) is None:
+        from sports import reparto_lab3d
+        alto = reparto_lab3d.CABEZA[act.nombre]["barba"]
+        cara = act.malla("head") or act.malla("body")
+        frente = [v.co for v in cara.data.vertices if abs(v.co.x) < 0.012 and alto - 0.015 < v.co.z < alto + 0.03]
+        act._barbilla = min(frente, key=lambda v: v.y).copy() if frente else Vector((0.0, -0.15, alto + 0.02))
+    return act._barbilla
+
+
+def _mano_a(act, m: _Mano, lado: str, punto: Vector, dedos: Vector, palma: Vector, del_puno: Vector, polo: Vector, f: int) -> float:
+    """La mano `lado` con los dedos hacia `dedos` y la palma viendo a `palma` (ejes del mundo), de modo que el punto de
+    la mano `del_puno` (medido desde la muñeca, en reposo) quede en `punto`. Regresa lo que faltó para llegar."""
+    dedos = dedos.normalized()
+    palma = (palma - dedos * palma.dot(dedos)).normalized()
+    quiere = Matrix((dedos, palma, dedos.cross(palma))).transposed()
+    trae = Matrix((m.dir, m.abajo, m.dir.cross(m.abajo))).transposed()
+    gira = quiere @ trae.inverted()
+    inv = act.rig.matrix_world.to_3x3().normalized().inverted()
+    return _brazo(act, lado, punto - gira @ del_puno * act.s, polo, inv @ gira @ m.reposo, f)
+
+
+def pensativo(act, cuadros: list) -> list:
+    """El puño derecho debajo de la barbilla y la mano izquierda sosteniendo ese codo, medidos en este actor y en cada
+    cuadro (la cabeza se mueve mientras piensa). Con las medidas del muñeco el puño quedaba en la clavícula y la otra mano
+    en el aire (lista del 28 dic: L10, L11 y L43). Regresa a cuánto quedaron los nudillos de la barbilla en cada cuadro
+    (metros del actor)."""
+    sc = bpy.context.scene
+    md, mi = _Mano(act, "r"), _Mano(act, "l")
+    punta = barbilla(act)
+    nudillo = act.pb["FK-Middle1.R"].bone.head_local - md.muneca          # de la muñeca a lo alto del puño cerrado
+    lejos = []
+    for f in cuadros:
+        sc.frame_set(f)
+        act._upd()
+        ejes = act.rig.matrix_world.to_3x3().normalized()               # +x a su izquierda, -y al frente
+        barba = punto_de_la_cabeza(act, punta)
+        toca = barba + ejes @ Vector((0.0, -0.004, -0.028)) * act.s      # justo debajo de la barbilla
+        _mano_a(act, md, "r", toca, ejes @ Vector((0.38, -0.12, 0.92)), ejes @ Vector((-0.25, 1.0, 0.1)), nudillo,
+                ejes @ Vector((-0.5, -0.45, -0.75)), f)
+        act._upd()
+        codo = act.mundo("FK-Forearm.R")
+        _mano_a(act, mi, "l", codo + ejes @ Vector((0.012, -0.006, -0.04)) * act.s, ejes @ Vector((-1.0, -0.1, 0.12)),
+                ejes @ Vector((0.0, 0.3, 0.95)), mi.dir * mi.largo + mi.abajo * mi.grueso, ejes @ Vector((0.75, -0.2, -0.65)), f)
+        act._upd()
+        lejos.append((act.mundo("FK-Middle1.R") - barba).length / act.s)
+    return lejos
+
+
 def hondura(act, centro: Vector, r: float) -> tuple[float, int]:
     """(cuánto entra la piel del actor en el balón, cuántos vértices lo tocan) en el cuadro actual, en unidades."""
     o = act.malla("body")
@@ -199,31 +255,88 @@ def gestos(act, cambios: list) -> None:
                             b.keyframe_insert("rotation_euler", frame=f)
 
 
-CARA = ("MSTR-Jaw", "MSTR-Lip_Bottom", "MSTR-Lip_Top", "ACT-Lips_Corner.L", "ACT-Lips_Corner.R", "MSTR-Eyebrow.L", "MSTR-Eyebrow.R")
+# cuánto baja el párpado de arriba y cuánto sube el de abajo para cerrar el ojo (metros del actor)
+PARPADO = {"snow": ("MSTR-Eyelid_Upper", "MSTR-Eyelid_Lower", 0.030, 0.005), "rain": ("ACT-Eyelid_Upper", "ACT-Eyelid_Lower", 0.030, 0.004)}
+# Las caras del laboratorio parten de una de actor3d y mueven lo que esa deja quieto: cada ceja por su lado (sube y se
+# frunce), los párpados, la boca hacia un lado y las mejillas. Con las cinco de actor3d el personaje sonreía igual al
+# pensar, al explicar y al concentrarse; la sorpresa y el festejo se parecían; las cejas casi no cambiaban, los ojos iban
+# abiertos del todo y las sonrisas eran iguales de los dos lados (lista del 28 dic: 28, 29, 30, 31, 35, 36 y 107).
+# nombre: (cara de actor3d de la que parte; cejas: sube la izquierda, sube la derecha (metros del actor), ceño de cada una
+# (grados: positivo baja la punta de adentro, negativo la sube); párpados: el de arriba de cada ojo (negativo lo baja) y
+# el de abajo (positivo lo sube); boca: se corre a su izquierda, sube la comisura izquierda, sube la derecha; mejillas)
+CARAS = {
+    "duda": ("", (0.012, -0.005, -8, 10), (-0.003, -0.005, 0.0, 0.002), (0.007, 0.004, 0.0), 0.0),
+    "explica": ("sonrisa", (0.006, 0.003, 0, 0), (-0.003, -0.003, 0.0, 0.0), (0.0, -0.004, -0.005), 0.0),
+    "atento": ("", (-0.005, -0.005, 9, 9), (-0.004, -0.004, 0.002, 0.002), (0.0, 0.0, 0.0), 0.0),
+    "triste": ("", (0.0, 0.0, -12, -12), (-0.005, -0.005, 0.0, 0.0), (0.0, -0.005, -0.005), 0.0),
+    "amable": ("amable", (0.003, 0.0, 0, 0), (-0.003, -0.003, 0.003, 0.003), (0.003, 0.004, 0.0), 0.004),
+    "sonrisa": ("sonrisa", (0.0, 0.002, 0, 0), (-0.003, -0.003, 0.002, 0.002), (0.0, 0.0, 0.002), 0.003),
+    "feliz": ("feliz", (0.002, 0.002, 0, 0), (-0.003, -0.003, 0.003, 0.003), (0.0, 0.0, 0.0), 0.005),
+    "risa": ("risa", (0.004, 0.004, 0, 0), (-0.004, -0.004, 0.005, 0.005), (0.0, 0.0, 0.0), 0.006),
+    "asombro": ("asombro", (0.008, 0.008, 0, 0), (0.003, 0.003, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0),
+}
+SIN_GESTO = ((0.0, 0.0, 0, 0), (-0.003, -0.003, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0)
+MEJILLA = {"rain": "ACT-Cheek_Outer", "snow": "ACT-CheekPuff"}
+CENO = {"rain": 1, "snow": -1}          # hacia dónde gira el control de la ceja de cada actor para fruncirla
+CARA = ("MSTR-Jaw", "MSTR-Lip_Bottom", "MSTR-Lip_Top", "ACT-Lips_Corner.L", "ACT-Lips_Corner.R", "MSTR-Eyebrow.L", "MSTR-Eyebrow.R",
+        "MSTR-Mouth", *(f"{n}.{s}" for n in ("ACT-Eyelid_Upper", "ACT-Eyelid_Lower", "MSTR-Eyelid_Upper", "MSTR-Eyelid_Lower",
+                                             "ACT-Cheek_Outer", "ACT-CheekPuff") for s in "LR"))
+
+
+def _mas(hueso, x: float, y: float, z: float) -> None:
+    """Corre un control esos metros del actor en reposo (x a su izquierda, y hacia atrás, z arriba) desde donde está."""
+    hueso.location = hueso.location + hueso.bone.matrix_local.to_3x3().inverted() @ Vector((x, y, z))
+
+
+def cara(act, gesto: str) -> None:
+    """Pone la cara `gesto`: una del laboratorio (`CARAS`) o, si no es de esas, la de actor3d con los párpados en reposo."""
+    base, cejas, parpados, boca, mejillas = CARAS.get(gesto, (gesto, *SIN_GESTO))
+    act.cara(base)
+    arriba, abajo = PARPADO[act.nombre][:2]
+    for k, lado in enumerate("LR"):
+        ceja = act.pb[f"MSTR-Eyebrow.{lado}"]
+        _mas(ceja, 0, 0, cejas[k])
+        eje = ceja.bone.matrix_local.to_3x3()
+        ceja.rotation_mode = "QUATERNION"
+        ceja.rotation_quaternion = (eje.inverted() @ Matrix.Rotation(math.radians(cejas[2 + k] * (1 if lado == "L" else -1) * CENO[act.nombre]), 3, "Y") @ eje).to_quaternion()
+        act.mover(f"{arriba}.{lado}", 0, 0, parpados[k])
+        act.mover(f"{abajo}.{lado}", 0, 0, max(parpados[2 + k], getattr(act, "entrecierra", 0.0)))
+        _mas(act.pb[f"ACT-Lips_Corner.{lado}"], 0, 0, boca[1 + k])
+        if act.pb.get(f"{MEJILLA[act.nombre]}.{lado}") is not None:
+            act.mover(f"{MEJILLA[act.nombre]}.{lado}", 0, 0, mejillas)
+    if act.pb.get("MSTR-Mouth") is not None:
+        act.mover("MSTR-Mouth", boca[0], 0, 0)
+    act._upd()
 
 
 def caras(act, cambios: list, fps: int) -> None:
     """`cambios` = [(cuadro, gesto)]: la cara pasa de uno a otro en un cuarto de segundo."""
     dura = max(2, int(0.25 * fps))
     previo = None
-    for f, gesto in cambios:
+    act.caras_puestas = sorted(cambios)
+    for f, gesto in act.caras_puestas:
         for g, cuando in ((previo, f), (gesto, f + dura if previo else f)):
             if g is None:
                 continue
-            act.cara(g)
+            cara(act, g)
             for n in CARA:
                 b = act.pb.get(n)
                 if b is not None:
                     b.keyframe_insert("rotation_euler" if n == "MSTR-Jaw" else "location", frame=cuando)
+                    if n.startswith("MSTR-Eyebrow"):
+                        b.keyframe_insert("rotation_quaternion", frame=cuando)
         previo = gesto
 
 
-# cuánto baja el párpado de arriba y cuánto sube el de abajo para cerrar el ojo (metros del actor)
-PARPADO = {"snow": ("MSTR-Eyelid_Upper", "MSTR-Eyelid_Lower", 0.030, 0.005), "rain": ("ACT-Eyelid_Upper", "ACT-Eyelid_Lower", 0.030, 0.004)}
+def _parpados_de(act, f: int) -> tuple:
+    """Cómo lleva los párpados la cara que tiene en ese cuadro (arriba izquierdo y derecho, abajo izquierdo y derecho)."""
+    gesto = next((g for f0, g in reversed(getattr(act, "caras_puestas", [])) if f0 <= f), None)
+    return CARAS.get(gesto, (gesto, *SIN_GESTO))[2] if gesto is not None else (0.0, 0.0, 0.0, 0.0)
 
 
 def parpadear(act, frames: int, fps: int, fase: float = 0.0) -> None:
-    """Un parpadeo cada 2 a 3 segundos (con los ojos siempre abiertos parecían maniquíes)."""
+    """Un parpadeo cada 2 a 3 segundos (con los ojos siempre abiertos parecían maniquíes). Cierra desde donde la cara de
+    ese momento lleva los párpados y regresa ahí."""
     arriba, abajo, baja, sube = PARPADO[act.nombre]
     t, k = 0.9 + fase, 0
     pasos = []
@@ -233,11 +346,37 @@ def parpadear(act, frames: int, fps: int, fase: float = 0.0) -> None:
         k += 1
     for f in pasos:
         for df, cierra in ((0, 0.0), (2, 1.0), (3, 1.0), (7, 0.0)):
-            for s in ("L", "R"):
-                act.mover(f"{arriba}.{s}", 0, 0, -baja * cierra)
-                act.mover(f"{abajo}.{s}", 0, 0, max(sube * cierra, getattr(act, "entrecierra", 0.0)))
+            reposo = _parpados_de(act, f + df)
+            for i, s in enumerate(("L", "R")):
+                act.mover(f"{arriba}.{s}", 0, 0, reposo[i] * (1 - cierra) - baja * cierra)
+                act.mover(f"{abajo}.{s}", 0, 0, max(reposo[2 + i] * (1 - cierra) + sube * cierra, getattr(act, "entrecierra", 0.0)))
                 for n in (arriba, abajo):
                     act.pb[f"{n}.{s}"].keyframe_insert("location", frame=f + df)
+
+
+ESPALDAS = math.cos(math.radians(105))       # con la cara a más de 105° de la cámara ya no se le ve
+
+
+def de_espaldas(act, p, cuadros: list) -> int:
+    """Visto de espaldas, la pieza negra de pestañas y cejas del actor asoma fuera del contorno de la cara y se lee como un
+    broche o como la pata de unos lentes (lista del 28 dic, 240). En los cuadros en que la cara de `p` ya no se le ve a la
+    cámara (o en que el actor no sale), esas piezas no se dibujan. Regresa en cuántos cuadros se quitaron."""
+    sc = bpy.context.scene
+    piezas = [o for o in (act.malla("eyelashes"), act.malla("eyebrows")) if o is not None]
+    cabeza = act.malla("head") or act.malla("body")
+    if not piezas or sc.camera is None or cabeza is None:
+        return 0
+    quitadas = 0
+    for f in cuadros:
+        sc.frame_set(f)
+        frente = (p.cabeza.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+        hacia = (sc.camera.matrix_world.translation - p.cabeza.matrix_world.translation).normalized()
+        fuera = cabeza.hide_render or frente.dot(hacia) < ESPALDAS
+        quitadas += fuera
+        for o in piezas:
+            o.hide_render = fuera
+            o.keyframe_insert("hide_render", frame=f)
+    return quitadas
 
 
 # ---------------------------------------------------------------- con el balón en las manos
@@ -251,17 +390,59 @@ def _suave(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+def _ve_el_balon(t: float, dura: float) -> float:
+    """Cuánto mira el balón que sostiene (de 0 a 1): al empezar, y otra vez a media escena, justo antes de volver a
+    ofrecerlo. Después de la primera mirada ya no lo volvía a ver (lista del 28 dic: 34 y 150)."""
+    otra = _suave((t - 2.55) / 0.3) * (1 - _suave((t - 3.15) / 0.35)) if dura > 4.2 else 0.0
+    return max(1 - _suave((t - 0.55) / 0.35), otra)
+
+
+# lo más que el blanco de los ojos se aparta del frente de la cara: el resto lo hace la cabeza. Estos actores giran los
+# ojos de más: con el blanco a 14° la pupila ya toca el párpado y a 20° el ojo queda en blanco
+OJOS = math.radians(8)
+
+
+def ojos_a(act, blancos: dict, cuadros: list) -> None:
+    """Los ojos van a lo que el personaje mira: `blancos` = {cuadro: (punto del mundo, cuánto lo mira de 0 a 1)}. El doblaje
+    deja el blanco de los ojos siempre frente a la cara, así que al bajar la cabeza hacia el balón o voltear hacia el
+    número los ojos seguían viendo al frente y la mirada no llegaba a lo que tenía en las manos (lista del 28 dic: 34 y
+    150)."""
+    mira = act.pb.get("TGT-Eyes")
+    if mira is None:
+        return
+    sc, cab = bpy.context.scene, act.pb["FK-Head"]
+    for f in cuadros:
+        punto, peso = blancos.get(f, (None, 0.0))
+        if punto is None or peso <= 0.01:
+            continue
+        sc.frame_set(f)
+        act._upd()
+        ojos = cab.head + (cab.tail - cab.head).normalized() * 0.075
+        frente = mira.matrix.translation - ojos                          # donde lo dejó el doblaje: frente a la cara
+        hacia = act.rig.matrix_world.inverted() @ Vector(punto) - ojos
+        giro = frente.rotation_difference(hacia)
+        if giro.angle > OJOS:
+            giro = Quaternion(giro.axis, OJOS)
+        # a la misma distancia de siempre: con el blanco cerca, bizquea
+        mira.matrix = Matrix.Translation(ojos + Quaternion().slerp(giro, peso) @ frente)
+        mira.keyframe_insert("location", frame=f)
+
+
 def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0) -> dict:
-    """De frente, con el balón entre las dos manos a la altura del pecho: lo mece como un volante (balón, manos y brazos
-    juntos: antes el balón giraba solo con las manos quietas), lo mira y luego mira a la cámara. Regresa la ruta del balón."""
+    """De frente, con el balón entre las dos manos a la altura del pecho y los codos doblados hacia afuera: lo mira, lo
+    ofrece a la cámara (lo adelanta y lo regresa, dos veces) y lo mece como un volante (balón, manos y brazos juntos: antes
+    el balón giraba solo con las manos quietas). Regresa la ruta del balón. Antes lo llevaba a la altura del cinturón, con
+    los brazos casi estirados hacia abajo y los codos hacia atrás: de frente cada brazo se veía como un tubo recto del
+    hombro a la mano, y el balón no se ofrecía (lista del 28 dic: L61, 231 y 5)."""
     import sports.personaje3d as P
     s, sc = p.s, bpy.context.scene
     inc = 4.0
 
     def centro(f: int) -> Vector:
         t = (f - f0) / fps
-        ofrece = _suave((t - 0.5) / 0.9) * 0.02 * s + 0.012 * s * math.sin(1.7 * t)
-        return Vector((0.012 * s * math.sin(1.1 * t), -(0.13 * s + radio) - ofrece, 0.19 * s + 0.012 * s * math.sin(2.2 * t)))
+        ofrece = sum(_suave((t - t0) / 0.45) * (1 - _suave((t - t0 - 0.95) / 0.55)) for t0 in (0.9, 3.3))
+        return Vector((0.012 * s * math.sin(1.1 * t), -(0.14 * s + radio) - 0.15 * s * ofrece - 0.008 * s * math.sin(1.7 * t),
+                       0.315 * s + 0.035 * s * ofrece + 0.01 * s * math.sin(2.2 * t)))
 
     def giro(f: int) -> Matrix:
         t = (f - f0) / fps
@@ -272,9 +453,9 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0
         kw = {}
         for lado, sx in (("r", -1), ("l", 1)):
             toca = c + g @ Vector((sx * (radio + 0.045 * s), 0.05 * s, -0.03 * s))
-            previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, toca, previo[lado], polo=(sx * 0.6, 0.3, -0.7))
+            previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, toca, previo[lado], polo=(sx * 1.0, 0.25, -0.45))
         t = (f - f0) / fps
-        ve = 1 - _suave((t - 0.55) / 0.35)                       # primero mira el balón y luego a la cámara
+        ve = _ve_el_balon(t, (f1 - f0) / fps)                    # primero mira el balón y luego a la cámara
         peso = math.sin(1.3 * t)
         p.pose(f, pos=Vector((pos[0] + 0.012 * s * peso, pos[1], p.alto_cadera)), mira=mira, inclina=inc, cabeza=16 * ve - 3 * (1 - ve),
                cabeza_gira=7 * ve + 3 * peso, pierna_l=2, pierna_r=2, rodilla_l=5, rodilla_r=5, abrep_l=-5, abrep_r=-5, tobillo_l=3, tobillo_r=3, **kw)
@@ -286,6 +467,7 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, mira: float = 0.0
         ruta[f] = (m @ centro(f), m.to_3x3().normalized() @ giro(f))
     sc.frame_set(1)
     p.agarre = {"ruta": ruta, "r": radio, "manos": DOS_MANOS}
+    p.mirada = {f: (ruta[f][0], _ve_el_balon((f - f0) / fps, (f1 - f0) / fps)) for f in ruta}
     return ruta
 
 

@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -82,6 +83,14 @@ VESTIDOS = {"playera", "beisbol", "saco", "sueter", "tirantes", "torso"}
 SIN_ELENCO = {"fabrica", "alberca"}             # ahí no va el deportista: los que cosen van de civil y los nadadores son otros
 
 
+def _sin_acentos(txt: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", txt.upper()) if unicodedata.category(c) != "Mn")
+
+
+UNIDADES = {"MILIMETROS": "mm", "MILIMETRO": "mm", "CENTIMETROS": "cm", "CENTIMETRO": "cm", "METROS": "m", "METRO": "m",
+            "KILOMETROS": "km", "KILOMETRO": "km"}
+
+
 def elenco(guion: dict) -> list[dict]:
     """El protagonista de cada escena con la misma regla del 2D (ilustrado.planes): la persona, el uniforme, la playera y el
     peinado siguen de principio a fin aunque solo una escena los traiga."""
@@ -90,19 +99,71 @@ def elenco(guion: dict) -> list[dict]:
     balon = next((p["objeto"] for p in planes if p.get("objeto") in BALONES and BALONES[p["objeto"]] == "futbol"), None)
     out = [{k: p[k] for k in ("persona", "equipo", "camiseta", "pelo") if p.get(k)} for p in planes]
     out = [{**d, "balon": balon} if balon else d for d in out]        # en 1958 el balón es de cuero en todas las escenas
-    # el estadio de verdad: la regla del 2D lo pasa a las escenas del mismo lugar; la pregunta se hace en esa misma cancha (era
-    # una azul de noche en el Short de Roland Garros). Si el Short pasa por dos estadios, la pregunta no toma ninguno
+    # el estadio de verdad: la regla del 2D lo pasa a las escenas del mismo lugar; la pregunta y la bandera se ven en esa
+    # misma cancha (era una azul de noche en el Short de Roland Garros). Si el Short pasa por dos estadios, toman el primero:
+    # sin ninguno, la pregunta del Short del Mundial de 1982 salía en un estadio de noche que no era el de la historia y el
+    # estadio «cambiaba» dos veces (lista del 28 dic: L1, 108, 152 y 176). La bandera de un Short de futbol es la excepción:
+    # habla de un país, no del partido de ese estadio («Argelia terminó un día antes» se jugó en Oviedo y salía en El
+    # Molinón: 251), y va al aire libre, sin tribunas (escena_lab3d.bandera_al_aire), a la misma hora del día
     en_sede = [p for p in planes if p.get("sede")]
     for d, p in zip(out, planes):
         if p.get("sede"):
             d["sede"] = p["sede"]
-        elif p.get("lugar") == "pregunta" and "sede" not in p:
-            for campo in ("sede", "superficie"):
-                if len({q.get(campo) for q in en_sede}) == 1 and en_sede[0].get(campo):
-                    d[campo] = en_sede[0][campo]
-            if en_sede and "noche" not in p and all(q.get("noche") is False for q in en_sede):
+        elif p.get("lugar") in ("pregunta", "bandera") and "sede" not in p and en_sede:
+            if not (p["lugar"] == "bandera" and guion.get("deporte", "futbol") == "futbol"):
+                for campo in ("sede", "superficie"):
+                    if en_sede[0].get(campo):
+                        d[campo] = en_sede[0][campo]
+            de_noche = en_sede[0].get("noche")        # la hora del estadio: la que dice el guion o, si no, la de su ficha
+            if de_noche is None:
+                de_noche = (sedes_lab3d.sedes().get(en_sede[0]["sede"]) or {}).get("noche")
+            if "noche" not in p and de_noche is False:
                 d["noche"] = False
+    # la medida que el Short dio con su número («2 MILÍMETROS») se lee en el pizarrón del taller, junto a la cota de lo que
+    # mide: lo escrito ahí eran rayitas que no decían nada (lista del 28 dic, 64). La unidad abreviada vale en los dos idiomas
+    medida = next((f"{c['valor']} {UNIDADES[u]}" for c in (p.get("cifra") or {} for p in planes)
+                   for u in (_sin_acentos(str(c.get("etiqueta", ""))),) if u in UNIDADES and c.get("valor")), None)
+    for d, p in zip(out, planes):
+        if medida and p.get("lugar") == "taller":
+            d["medida"] = medida
+    # «…y Argelia quedó fuera»: el equipo que la voz deja fuera se ve irse. Es el rival del Short que lleva ese nombre
+    equipo = next((p["equipo"] for p in planes if isinstance(p.get("equipo"), str) and p["equipo"]), "")
+    rivales = {p["rival"] for p in planes if isinstance(p.get("rival"), str) and p["rival"]}
+    if "-" in equipo:        # el país de una escena de bandera, con el uniforme de ese mismo torneo (ALG y GER-1982: ALG-1982)
+        rivales |= {f"{p['pais']}-{equipo.rsplit('-', 1)[1]}" for p in planes if p.get("lugar") == "bandera" and p.get("pais")}
+    for d, sc in zip(out, guion["scenes"]):
+        quien = se_va(sc.get("narration_es", ""), rivales)
+        if quien:
+            d["fuera"] = quien
     return out
+
+
+FUERA = r"qued[óo] fuera|quedaron fuera|qued[óo] eliminad|fue eliminad|se qued[óo] sin"
+
+
+def se_va(voz: str, rivales: set) -> str | None:
+    """El equipo rival que la voz deja fuera en esta escena («…y Argelia quedó fuera»), si es uno de los del Short."""
+    if not re.search(FUERA, voz.lower()):
+        return None
+    try:
+        equipos = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["equipos"]
+    except (OSError, ValueError, KeyError):
+        return None
+    for clave in sorted(rivales):
+        nombre = str((equipos.get(clave) or {}).get("nombre", "")).split(",")[0].strip().lower()
+        if nombre and re.search(rf"\b{re.escape(nombre)}\b", voz.lower()):
+            return clave
+    return None
+
+
+SHORT_CORTO = (1962, 1992)          # los años en que el short de futbol se usó corto, a medio muslo o más arriba
+
+
+def short_de_epoca(equipo: str | None) -> str | None:
+    """«corto» si el uniforme es de los años del short corto (la clave del equipo acaba en su año: GER-1982). Todos salían
+    con el short a la rodilla, que es el de hoy: los de 1982 eran cortos (lista del 28 dic, L48)."""
+    m = re.search(r"-(\d{4})(?:-|$)", str(equipo or ""))
+    return "corto" if m and SHORT_CORTO[0] <= int(m.group(1)) <= SHORT_CORTO[1] else None
 
 
 def fichas(plan: dict) -> dict:
@@ -113,9 +174,13 @@ def fichas(plan: dict) -> dict:
     if plan.get("lugar") in SIN_ELENCO:
         return {}
 
+    def de_epoca(equipo: str | None) -> dict | None:
+        u = Q.get(equipo or "")
+        return {**u, "short": u.get("short") or short_de_epoca(equipo)} if u and short_de_epoca(equipo) else u
+
     def persona(clave: str, equipo: str | None, gorro: str | None = None) -> dict:
         f = dict(P[clave])
-        u = Q.get(equipo or f.get("equipo") or "")
+        u = de_epoca(equipo or f.get("equipo") or "")
         return _con_gorro({**f, "clave": clave, "uniforme": u}, gorro)
 
     def _con_gorro(f: dict, gorro: str | None = None) -> dict:
@@ -126,7 +191,7 @@ def fichas(plan: dict) -> dict:
         return f
 
     def jugador(equipo: str, i: int) -> dict:
-        u = Q[equipo]
+        u = de_epoca(equipo)
         pieles, pelos = u.get("pieles") or ["#dcaa82", "#8a5a3a", "#efc3a0"], u.get("pelos") or ["#1c1511", "#3c281b"]
         return _con_gorro({"clave": f"{equipo}-{i}", "uniforme": u, "piel": pieles[i % len(pieles)], "color_pelo": pelos[i % len(pelos)],
                            "pelo": ("corto", "raya", "rizado", "peinado_atras")[i % 4], "cara": (1.0, 0.94, 1.05)[i % 3],
@@ -144,6 +209,8 @@ def fichas(plan: dict) -> dict:
         out["suyo"] = [jugador(eq, i) for i in (1, 2, 3)]
     if rival in Q:
         out["rival"] = [jugador(rival, i) for i in (1, 2, 3)]
+    elif plan.get("fuera") in Q:           # el equipo que la voz deja fuera, aunque esta escena no traiga `rival`
+        out["rival"] = [jugador(plan["fuera"], i) for i in (1, 2, 3)]
     if otro in P:
         out["acompana"] = persona(otro, rival)
     return out
@@ -224,6 +291,28 @@ def momentos(plan: dict, dur: float) -> dict:
     return {k: round(v, 3) for k, v in m.items()}
 
 
+SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
+VUELO_VOLEA = 0.65       # lo que tarda la pelota de una raqueta a la otra en el peloteo de voleas (los dos junto a la red)
+
+
+def voleas(dur: float) -> list[tuple[float, int]]:
+    """El peloteo de tenis del laboratorio: (segundo del golpe, quién), con 0 = el protagonista y 1 = el rival. Lo leen
+    Blender (sports/tenis_lab3d.py) y los efectos de sonido, así cada raquetazo suena en su cuadro. La escena abre con la
+    pelota ya en el aire (el rival le pegó justo antes) y el último golpe, del protagonista, es el punto: le quedan más de
+    dos segundos para verlo botar, festejar y que el rival reaccione."""
+    primero = 0.42 if dur >= 3.4 else 0.55
+    pares = max(0, int((dur - 2.3 - primero) / (2 * VUELO_VOLEA)))
+    out = [(primero - VUELO_VOLEA, 1), (primero, 0)]
+    for k in range(pares):
+        t = primero + 2 * VUELO_VOLEA * (k + 1)
+        out += [(t - VUELO_VOLEA, 1), (t, 0)]
+    return [(round(t, 3), q) for t, q in out]
+
+
+def es_peloteo(plan: dict, deporte: str) -> bool:
+    return deporte == "tenis" and plan.get("lugar") == "tenis" and plan.get("accion") in JUGADA
+
+
 def es_tiro(plan: dict, deporte: str) -> bool:
     """El tiro nuevo. También cuando el lugar todavía no tiene set (imprenta, parque…): la jugada vieja traía la portería chica."""
     return deporte == "futbol" and plan.get("accion") in (None, "patear") and \
@@ -239,6 +328,12 @@ def eventos(plan: dict, deporte: str, dur: float) -> list | None:
             ev += [("red", m["red"], 0.3)] if plan.get("porteria") != "sin_red" else []
             ev += [("publico", m["red"] + 0.05, 0.25)]
         return ev
+    if es_peloteo(plan, deporte):      # cada raquetazo (el del rival suena más lejos), el bote del punto y el público
+        golpes = voleas(dur)
+        gana = golpes[-1][0]
+        ev = [("toc", t, 0.55 if quien == 0 else 0.3) for t, quien in golpes if t > 0.1]
+        ev += [("pop", 0.48, 0.3)] if (plan.get("cifra") or {}).get("valor") else []
+        return ev + [("publico", gana + 0.55, 0.22)]
     if plan.get("lugar") in CANCHAS and plan.get("accion") in ACCIONES:
         return [("pop", 0.48, 0.3)] if (plan.get("cifra") or {}).get("valor") else [("publico", 0.25, 0.22)] if plan["accion"] == "festejar" else []
     return None
@@ -324,6 +419,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["telas"] = [str(tela_equipo(local)), str(tela_equipo(visita))]
     if plan.get("lugar") == "taller" and re.search(r"\bpiedra\b.*\bcapas?\b|\bcapas?\b.*\bpiedra\b", sc.get("narration_es", "").lower()):
         plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
+    if plan.get("lugar") == "tenis" and re.search(RIEGO, sc.get("narration_es", "").lower()):
+        plan["riego"] = True                # la voz dice que riegan la cancha: se ve la manguera, el agua y la arcilla mojada
     if plan.get("lugar") == "lodo" and not plan.get("cifra"):
         voz = sc.get("narration_es", "").lower()
         if re.search(r"\btacos\b", voz):
@@ -336,6 +433,7 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),
                            "en": ilustrado._etq(c["etiqueta"], "en", c.get("etiqueta_en")).upper()}
+        plan["palabra_arriba"] = palabra_arriba(c)
     elif plan.get("lugar") == "comparacion" and plan.get("unidad"):
         plan["palabra"] = {i: ilustrado._etq(plan["unidad"], i, plan.get("unidad_en")).upper() for i in ("es", "en")}
     if plan.get("objeto") and bandera_suelta(plan["objeto"]):
@@ -351,6 +449,43 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     if plan.get("lugar") == "carretera" and re.search(r"\bse aparta\b", sc.get("narration_es", "").lower()):
         plan["moto"] = "se aparta"         # la voz dice que la moto deja de guiar: se ve cómo sale de la fila
     return plan
+
+
+RIEGO = r"\brieg(a|an|o|ue|uen)\b|\bregar\b|\bregad[ao]s?\b|\bmanguera\b"
+# palabras que nombran al número y se leen antes que él («MINUTO 10», «CARRIL 4»); las que lo cuentan van después («10 MINUTOS»)
+NOMBRAN = {"AÑO", "NÚMERO", "MINUTO", "CARRIL", "DORSAL", "RONDA", "JORNADA", "ETAPA", "HOYO", "EMPATE", "LÍMITE"}
+
+
+def palabra_arriba(cifra: dict) -> bool:
+    """¿La palabra de la cifra va arriba del número? Sí cuando lo nombra: un año («MUNDIAL» arriba de «1982» se lee
+    «Mundial 1982») o un número de orden («MINUTO 10»). Cuando lo cuenta, va abajo, como siempre («40 TONELADAS»). Con todas
+    abajo se leía «1982 Mundial» y «10 minuto» (lista del 28 dic: L46 y L52). Solo cambia el 3D del laboratorio."""
+    valor, palabra = str(cifra.get("valor", "")).strip(), str(cifra.get("etiqueta", "")).strip().upper()
+    return bool(re.fullmatch(r"(1[89]|20)\d\d", valor)) or palabra in NOMBRAN
+
+
+# unidades que cuentan algo: con un número distinto de uno van en plural
+SINGULARES = {"MINUTO", "SEGUNDO", "HORA", "DÍA", "MES", "METRO", "KILÓMETRO", "CENTÍMETRO", "MILÍMETRO", "KILO", "GRAMO", "TONELADA",
+              "GOL", "PUNTO", "PARTIDO", "VUELTA", "JUGADOR", "PERSONA", "VEZ", "YARDA", "GOLPE", "TÍTULO", "MEDALLA", "CAMPEONATO"}
+
+
+def rotulo_en_singular(cifra: dict) -> bool:
+    """«10 MINUTO»: el número cuenta más de uno y la palabra que lleva debajo está en singular (lista del 28 dic: L52 y
+    139). Una palabra que nombra al número («MINUTO 10», arriba de él) no cuenta."""
+    valor, palabra = str(cifra.get("valor", "")).strip().replace(",", "."), str(cifra.get("etiqueta", "")).strip().upper()
+    try:
+        cuenta = float(valor)
+    except ValueError:
+        return False
+    return cuenta != 1 and palabra in SINGULARES and not palabra_arriba(cifra)
+
+
+def errores_del_rotulo(plan: dict) -> list[dict]:
+    """Lo que el control del laboratorio mide en el rótulo sin abrir Blender, con la forma de los errores de calidad3d."""
+    c = plan.get("cifra") or {}
+    if rotulo_en_singular(c):
+        return [{"regla": "PALABRA_EN_SINGULAR", "a": str(c.get("valor")), "b": str(c.get("etiqueta")), "desde": 1, "hasta": 1, "hondura": 0.0, "peor": 1}]
+    return []
 
 
 def tela_bandera(pais: str) -> Path:
@@ -601,7 +736,11 @@ def revisar(rutas: list[Path], hilos: int) -> int:
         rep = Path(t["salida"]) / "calidad.json"
         if r.returncode or not rep.exists():
             return t["nombre"], None, (r.stderr or r.stdout)[-300:]
-        return t["nombre"], json.loads(rep.read_text(encoding="utf-8")), ""
+        informe = json.loads(rep.read_text(encoding="utf-8"))
+        del_rotulo = errores_del_rotulo(t["visual"].get("dibujo") or {})      # lo que se mide sin abrir Blender
+        informe["errores"] = del_rotulo + informe["errores"]
+        informe["total"] += len(del_rotulo)
+        return t["nombre"], informe, ""
 
     with ThreadPoolExecutor(hilos) as ex:
         res = list(ex.map(una, trabajos))

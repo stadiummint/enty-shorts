@@ -217,6 +217,42 @@ def _alberca(hondo: float, abajo: bool, avance: float, frames: int, fps: int, x_
     if x_pared is not None:
         o.parent, o.location.x = mundo, cx
     o.visible_shadow = False
+    _cabeceras()
+
+
+ALTO_ARRIBA = 80.0                   # lo que sigue la pared de la nave arriba de la tribuna
+
+
+def _cabeceras() -> None:
+    """La tribuna de la carrera es una tira de un solo lado (escena3d._mundo_movil) y encima de ella no hay nada: la toma que
+    mira a lo largo de la alberca («discos») veía el vacío donde la tira se acaba y, al subir, arriba de ella (control de
+    toda la cola del 28 dic: HUECO_EN_EL_CIELO en las dos escenas de los carriles que flotan). La misma tribuna da la vuelta
+    por las dos cabeceras, como en una alberca de verdad, y las tres siguen hacia arriba con el color de su última fila
+    (igual que el cielo del estadio: tenis_lab3d._cielo). Todo cuelga del mundo: la esquina no se despega al avanzar."""
+    tira = bpy.data.objects.get("gradas")
+    if tira is None or tira.hide_render or not tira.data.materials or bpy.data.objects.get("gradas_cabecera") is not None:
+        return
+    largo, alto = tira.scale.x, tira.scale.y
+    lados = [tira]
+    for lado in (-1, 1):
+        o = tira.copy()                                          # la misma malla con el mismo dibujo
+        for c in tira.users_collection:
+            c.objects.link(o)
+        o.name = "gradas_cabecera"
+        o.location = (tira.location.x + lado * largo / 2, tira.location.y - largo / 2, tira.location.z)
+        o.rotation_euler = (tira.rotation_euler.x, 0.0, math.radians(90))
+        lados.append(o)
+    mat = tira.data.materials[0].copy()
+    mat.name = "gradas_cielo"                                    # `teñir` e `iluminar` lo tratan como a la tribuna
+    for base in lados:
+        bpy.ops.mesh.primitive_plane_add(size=1, location=tuple(base.location), rotation=tuple(base.rotation_euler))
+        o = bpy.context.object
+        o.name, o.scale, o.parent, o.visible_shadow = "gradas_arriba", (largo, ALTO_ARRIBA, 1), tira.parent, False
+        o.location.z = tira.location.z + alto / 2 + ALTO_ARRIBA / 2 - 0.05
+        o.data.materials.append(mat)
+        for lazo in o.data.uv_layers.active.data:                # toda la hoja toma el color de arriba del dibujo
+            lazo.uv = (0.5, 0.998)
+        o["sin_choque"] = 1
 
 
 def _luz_de_abajo(desde: int) -> None:

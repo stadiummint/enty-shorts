@@ -24,6 +24,7 @@ PIELES = ((238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 
 PELOS = ((30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20))
 MADERA, PIEDRA = (158, 107, 64), (204, 189, 158)
 SUPERFICIE = {"roland-garros": "arcilla", "wimbledon": "pasto"}      # la cancha de cada torneo, si el guion no la dice
+RECTA = [False]                   # gradas sin curva: el telón de la cancha de tenis va lejos y se ven varias copias (hacía olas)
 
 
 @lru_cache(maxsize=1)
@@ -90,6 +91,8 @@ class Telon:
 
     def yc(self, v: float, x: float, curva: float) -> float:
         """La orilla de una grada: sube hacia los lados porque el óvalo se acerca a la cámara; ya fuera del cuadro, menos."""
+        if RECTA[0]:
+            return self.y(v)
         q = (x - W / 2) / (CW / 2)
         return self.y(v) - curva * CH * q * q / (1 + 0.22 * q * q)
 
@@ -295,6 +298,8 @@ def _tribuna_aguas(t: Telon) -> None:
         t.raya([(x(0.13 + 0.74 * k / 6), y + 8), (x(0.13 + 0.74 * k / 6), t.y(0.475))], (204, 204, 199), 7)
 
 
+CANTO_DEL_TECHO = {True: 1.0, False: 0.66}          # la luz del canto del techo y de sus postes: de noche y de día
+
 HITOS = {"torre_homenajes": _torre_homenajes, "torres_gemelas": _torres_gemelas, "arco_wembley": _arco_wembley, "tribuna_aguas": _tribuna_aguas}
 
 
@@ -333,17 +338,20 @@ def _estadio(t: Telon, f: dict) -> None:
         t.banda(alto - 0.096, alto - 0.080, c, (199, 194, 179), 1.15, 0.9)
     elif techo in ("volado", "recto"):
         c, v = 0 if techo == "recto" else curva, f["techo_y"]
+        # de día el canto del techo y sus postes van a media luz, como lo que queda bajo una cubierta: casi blancos, una
+        # camiseta blanca se perdía contra ellos de los hombros para arriba (lista del 28 dic: 220 y 254)
+        luz = CANTO_DEL_TECHO[t.noche]
         t.sombra(v + 0.04, v + 0.12, c, 0.5)
-        t.banda(v, v + 0.030, c, concreto, 1.12, 0.88)
+        t.banda(v, v + 0.030, c, concreto, 1.12 * luz, 0.88 * luz)
         t.banda(v + 0.030, v + 0.042, c, concreto, 0.5, 0.36)
         for k in range(-21, 36):
             x = t.x(k / 14)
-            t.raya([(x, t.yc(v + 0.002, x, c)), (x, t.yc(v + 0.028, x, c))], concreto, 4, 0.76)
+            t.raya([(x, t.yc(v + 0.002, x, c)), (x, t.yc(v + 0.028, x, c))], concreto, 4, 0.76 * luz)
         if techo == "recto":                          # los postes que lo sostienen
             for k in range(-8, 14):
                 x = t.x(0.1 + 0.2 * k)
-                t.raya([(x, t.y(v + 0.042)), (x, t.y(niveles[0][0]))], (214, 214, 209), 11)
-                t.raya([(x + 4, t.y(v + 0.042)), (x + 4, t.y(niveles[0][0]))], (214, 214, 209), 3, 0.7)
+                t.raya([(x, t.y(v + 0.042)), (x, t.y(niveles[0][0]))], (214, 214, 209), 11, luz)
+                t.raya([(x + 4, t.y(v + 0.042)), (x + 4, t.y(niveles[0][0]))], (214, 214, 209), 3, 0.7 * luz)
     if t.noche:
         v = f.get("techo_y", alto - 0.02) + (0.036 if techo else -0.02)
         t.brillos([(t.x(u), t.yc(v, t.x(u), curva)) for u in (0.06 + 0.11 * k for k in range(-14, 23))])
@@ -353,7 +361,9 @@ def _estadio(t: Telon, f: dict) -> None:
             t.raya([(t.x(k / 27), t.y(0.543)), (t.x(k / 27), t.y(0.565))], (242, 242, 235), 6)
         t.raya([(0, t.y(0.544)), (W, t.y(0.544))], (242, 242, 235), 6)
     else:
-        t.barda(_mezcla(concreto, asientos, 0.35), 62)
+        # la barda va del color de los asientos, más oscuro (o del que diga la ficha). Era la mezcla de concreto y asientos:
+        # en El Molinón, de gradas rojas y blancas, salía rosa (lista del 28 dic, 252)
+        t.barda(_hx(f["barda"]) if f.get("barda") else _k(asientos, 0.62), 62)
 
 
 # ---------------------------------------------------------------- béisbol
@@ -680,6 +690,39 @@ TIPOS = {"dodger": (_dodger, 0.55), "yankee": (_yankee, 0.55), "campo_siglo_xix"
          "st_andrews": (_st_andrews, 0.565), "augusta": (_augusta, 0.58), "ashe": (_ashe, 0.55), "wimbledon": (_wimbledon, 0.55),
          "roland_garros": (_roland, 0.55), "springfield": (_springfield, 0.6), "alberca68": (_alberca68, 0.44), "paris": (_paris, 0.58),
          "hayward": (_hayward, 0.58), "jahn": (_jahn, 0.58)}
+
+
+def suave(im, publico: bool):
+    """El dibujo de un fondo en gris (0 a 255), como arreglo y ya suavizado, para medir si lo que queda detrás de una cabeza
+    cambia de claro a oscuro: (arreglo, de qué fracción a qué fracción del ancho del dibujo cubre). Un dibujo con público
+    (la tribuna) se reduce y se desenfoca hasta que la gente pintada deja de contar y quedan sus franjas (el frente de un
+    balcón, el canto de un techo); el de un piso se deja casi como está: sus rayas son delgadas."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    w, h = im.size
+    u0, u1 = 0.0, 1.0
+    if publico and w > ANCHO_MEDIDO:                  # el telón llega cuatro veces más ancho que lo que alcanza a verse
+        u0, u1 = (w - ANCHO_MEDIDO) / 2 / w, (w + ANCHO_MEDIDO) / 2 / w
+        im = im.crop((int(u0 * w), 0, int(u1 * w), h))
+    g = im.convert("L")
+    if publico:
+        g = g.resize((max(1, g.size[0] // 4), max(1, g.size[1] // 4)), Image.BOX)
+    return np.asarray(g.filter(ImageFilter.GaussianBlur(SUAVE if publico else 1)), dtype=np.float32), u0, u1
+
+
+ANCHO_MEDIDO = 6400       # pixeles del centro de un telón que se miden (64 unidades: más allá no llega ninguna toma)
+SUAVE = 3                 # desenfoque del dibujo de una tribuna ya reducido a la cuarta parte (12 pixeles del original)
+
+
+def salto(tonos: list, paso: int = 1) -> float:
+    """El mayor cambio de tono entre dos muestras de una fila de ellas, separadas `paso` lugares. Una muestra sin dato (None:
+    la mirada no llegó a nada) vale lo que la anterior."""
+    llenos, antes = [], None
+    for t in tonos:
+        antes = t if t is not None else antes
+        llenos.append(antes)
+    llenos = [t for t in llenos if t is not None]
+    return max((abs(b - a) for a, b in zip(llenos, llenos[paso:])), default=0.0)
 
 
 def telon(clave: str, noche: bool | None = None):
