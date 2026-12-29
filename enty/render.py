@@ -1,5 +1,6 @@
 """Paso 4: video vertical 1080x1920 con movimiento suave, voz ES dentro del MP4 y pista EN aparte."""
 import random
+import re
 import subprocess
 from pathlib import Path
 
@@ -14,6 +15,46 @@ MARCA_X, MARCA_Y = 40, 170
 
 def _run(args: list[str]) -> None:
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args], check=True)
+
+
+PICO_MAX = -1.0      # dBTP que puede tener el audio ya comprimido; la mezcla sale a -2.5
+
+
+def pico(archivo: Path) -> float:
+    """El pico real (dBTP) del audio de un archivo terminado."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(archivo), "-map", "0:a:0", "-af",
+                        "ebur128=peak=true:framelog=quiet", "-f", "null", "-"], capture_output=True, text=True)
+    vistos = re.findall(r"Peak:\s*(-?[\d.]+|-inf) dBFS", r.stderr)
+    if not vistos:
+        raise ValueError("no se pudo medir el pico")
+    return float(vistos[-1])
+
+
+def cuida_pico(video: Path, mezcla: Path, total: float) -> float | None:
+    """Al comprimir a AAC un golpe corto puede pasarse aunque la mezcla vaya limitada: un largo salió con un pico de +3.2 dBTP
+    (28 dic). Si pasa, se comprime otra vez solo el audio, con un tope más bajo; la imagen no se toca. Nunca detiene el
+    video: si algo falla, se queda como estaba. Devuelve el pico final."""
+    try:
+        antes = mejor = pico(video)
+        for tope in (-4, -6, -8):
+            if mejor <= PICO_MAX:
+                break
+            nuevo = video.with_name(video.stem + "_pico.mp4")
+            _run(["-i", str(video), "-i", str(mezcla), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af",
+                  f"aresample=192000,alimiter=limit={10 ** (tope / 20):.4f}:attack=2:release=60:level=disabled,aresample=44100",
+                  "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(nuevo)])
+            p = pico(nuevo)
+            if p < mejor:
+                nuevo.replace(video)
+                mejor = p
+            else:
+                nuevo.unlink()
+        if antes > PICO_MAX:
+            print(f"   pico de volumen: de {antes:+.1f} a {mejor:+.1f} dBTP", flush=True)
+        return mejor
+    except Exception as e:      # noqa: BLE001 — el control nunca detiene una publicación
+        print(f"   no se revisó el pico de volumen: {str(e)[:120]}", flush=True)
+        return None
 
 
 def scene_durations(voices: dict[str, list[Path]]) -> list[float]:
@@ -171,6 +212,7 @@ def _finish(silent: Path, voices: dict[str, list[Path]], durs: list[float], tota
           "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(config.FPS),
           "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)])
+    cuida_pico(video, mixes["es"], total)
 
     # Pista en inglés para "Studio → Idiomas → Doblaje". Mismo largo que el video.
     audio_en = final_dir / f"{slug}_audio_en.mp3"

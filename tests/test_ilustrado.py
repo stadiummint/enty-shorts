@@ -207,5 +207,39 @@ class Reintento3D(unittest.TestCase):
             self.assertIn("ESCENA_FALLA", reglas({"lugar": "objeto", "objeto": "canasta"}))
 
 
+    def test_cada_quien_con_la_ropa_de_su_deporte(self):
+        """28 dic: el de las agujetas y el de la alberca salían con short y medias de fútbol."""
+        def viste(deporte, jugando=False, nina=False):
+            p = ilustrado.Persona(3, nina=nina)
+            antes = p.rasgos()
+            ilustrado.ropa_del_deporte(p, deporte, jugando)
+            self.assertEqual(antes, p.rasgos(), deporte)      # la cara no cambia: es el mismo protagonista
+            return p
+        self.assertTrue(viste("americano").pantalon_largo)
+        self.assertIsNone(viste("americano").casco)
+        self.assertIsNotNone(viste("americano", jugando=True).casco)
+        self.assertTrue(viste("natacion").descalzo and viste("natacion", nina=True).uniforme["tipo"] == "tirantes")
+        self.assertTrue(viste("basquet").sin_mangas and viste("golf").pantalon_largo)
+        self.assertFalse(viste("futbol").pantalon_largo or viste("futbol").uniforme)
+
+    def test_la_voz_y_la_canasta(self):
+        """28 dic: «sin red…» con el aro con red; en la cola, las canastas de duraznos y lo negro bajo los ojos."""
+        sin_red = {"lugar": "objeto", "objeto": "canasta", "_deporte": "basquet"}
+        self.assertIn("VOZ_SIN_DIBUJO", reglas(sin_red, "Sin red, el balón confunde a cualquiera."))
+        self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**sin_red, "objeto": "canasta_sin_red"}, "Sin red, el balón confunde."))
+        self.assertIn("VOZ_SIN_DIBUJO", reglas(sin_red, "Colgó dos canastas de duraznos."))
+        ojos = {"lugar": "estadio", "accion": "senalar", "_deporte": "americano"}
+        self.assertIn("VOZ_SIN_DIBUJO", reglas(ojos, "Lo negro bajo los ojos algo ayuda."))
+        self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**ojos, "pintura_ojos": True}, "Lo negro bajo los ojos algo ayuda."))
+
+    def test_la_palabra_no_cae_en_el_pelo_ni_la_torre_en_la_marca(self):
+        """28 dic: «SEGUNDOS» sobre los rizos de Mikan y el poste de luz detrás de la marca de agua."""
+        for prota in range(1, 9):
+            for plan in ({"lugar": "gimnasio", "_deporte": "basquet"}, {"lugar": "estadio", "accion": "senalar", "noche": True}):
+                malas = {e["regla"] for e in calidad2d.revisar_escena(
+                    "x", {**plan, "cifra": {"valor": "24", "etiqueta": "SEGUNDOS"}}, "Tiró en segundos.", 3.0, 1, "es", 11, prota)}
+                self.assertFalse(malas & {"TEXTO_TAPA_PELO", "MARCA_SOBRE_TORRE"}, (prota, plan))
+
+
 if __name__ == "__main__":
     unittest.main()

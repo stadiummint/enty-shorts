@@ -522,6 +522,8 @@ def errores(ep: dict) -> list[str]:
                 errs.append(f"parte {i}: máximo 12 items")
         elif tipo == "grande":
             specs = [v["item"]] if v.get("item") else []
+            if specs and str(v.get("texto", "")).strip() == "0":     # la lección es que no queda nada (28 dic)
+                errs.append(f"parte {i}: el cero va sin `item`: con un dibujo al lado se ve uno, no ninguno")
             if not v.get("texto"):
                 errs.append(f"parte {i}: grande necesita texto")
             if v.get("color") and v["color"] not in dibujos.COLORES:
@@ -720,6 +722,7 @@ def montar(ep: dict, limit: int | None = None) -> dict:
                     "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)],
                    check=True)
+    render.cuida_pico(video, mix, total)
     thumb = miniatura(ep, final / f"{ep['slug']}_miniatura.jpg")
     return {"video": video, "thumb": thumb, "seconds": round(total, 1), "timeline": tl}
 

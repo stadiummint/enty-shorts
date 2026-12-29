@@ -790,6 +790,8 @@ def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[floa
             "hombros": 3 * math.sin(2 * math.pi * t / 2.1 + i) + (14 if accion == "saltar" and dy < -20 else 0),
             "brillo": math.sin(2 * math.pi * t / 1.9), "gota": t / 1.1,
             "ala": (15 * math.sin(2 * math.pi * t * 6.3) if nombre == "kiki" else 9 * math.sin(2 * math.pi * t * 4.1))}
+    if expr == "dormido":                   # dormida, las alas solo respiran: seguían aleteando a toda velocidad (28 dic)
+        pose["ala"] = 2 * math.sin(2 * math.pi * t / 2.6)
     if c.get("hojita") == "caida":          # Enty triste o malito: la voz dice que su hojita está caída (27 dic)
         pose["hoja"] = 58 + 0.4 * pose["hoja"]
     if accion == "saludar" and nombre == "enty":

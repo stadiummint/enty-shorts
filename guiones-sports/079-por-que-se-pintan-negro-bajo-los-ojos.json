@@ -27,7 +27,8 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "balon_americano"
+        "objeto": "balon_americano",
+        "pintura_ojos": true
       },
       "sonido": "silbato"
     },

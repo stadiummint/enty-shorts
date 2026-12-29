@@ -207,5 +207,57 @@ class VozYDibujo(unittest.TestCase):
             self.assertLess(max(e["y"] + e["size"] / 2 for e in els if "spec" in e), largo.CARD[3])
 
 
+    def test_quien_duerme_no_aletea(self):
+        """28 dic, «Kiki no puede dormir»: dormida seguía aleteando a toda velocidad."""
+        from unittest import mock
+        from enty import estudio
+        if not CAIRO:
+            self.skipTest("sin cairosvg")
+        real = estudio.dibujo
+        def mayor(expresion):
+            alas = []
+            with mock.patch.object(estudio, "dibujo", side_effect=lambda n, e, p: alas.append(abs(p["ala"])) or real(n, e, p)):
+                for t in (0.24, 0.44, 0.6, 0.77):
+                    estudio.scene_frame({"lugar": "bosque", "hora": "noche", "personajes": [
+                        {"nombre": "kiki", "x": .5, "expresion": expresion, "accion": "quieto"}], "objetos": []}, t, 3, 1)
+            return max(alas)
+        self.assertLessEqual(mayor("dormido"), 2)
+        self.assertGreater(mayor("feliz"), 4)
+
+    def test_los_lunares_caben_en_el_hongo(self):
+        """28 dic, «El gigante de lunares»: solo se veían dos, cortados."""
+        self.assertGreaterEqual(len(scene.LUNARES_HONGO), 5)
+        for dx, dy, r in scene.LUNARES_HONGO:
+            u = (dx + 80) / 160                       # el borde del sombrero, una curva de Bézier
+            borde = -60 * (1 - u) ** 2 - 170 * 2 * u * (1 - u) - 60 * u ** 2
+            self.assertGreater(dy - r, borde)
+            self.assertLess(dy + r, -60)
+
+    def test_el_cero_no_lleva_dibujo(self):
+        """28 dic, «Más y menos»: el cero salía junto a un corazón, o sea, uno."""
+        from enty import largo
+        for ruta in sorted(largo.LARGOS.glob("*.json")):
+            self.assertFalse([e for e in largo.errores(largo.load(ruta)) if "cero" in e], ruta.name)
+
+
+class Volumen(unittest.TestCase):
+    def test_un_pico_se_corrige_y_nada_detiene_el_video(self):
+        """28 dic: un largo de Sports salió con un pico de +3.2 dBTP al comprimir el audio."""
+        import shutil
+        import tempfile
+        from pathlib import Path
+        from enty import render
+        self.assertIsNone(render.cuida_pico(Path("/no/existe.mp4"), Path("/no/existe.wav"), 1))
+        if not shutil.which("ffmpeg"):
+            self.skipTest("sin ffmpeg")
+        with tempfile.TemporaryDirectory() as d:
+            v, m = Path(d) / "v.mp4", Path(d) / "m.wav"
+            render._run(["-f", "lavfi", "-i", "sine=f=900:d=2,volume=18dB", "-c:a", "pcm_f32le", str(m)])
+            render._run(["-f", "lavfi", "-i", "color=c=red:s=64x64:d=2", "-i", str(m), "-c:v", "libx264", "-c:a", "aac", str(v)])
+            self.assertGreater(render.pico(v), render.PICO_MAX)
+            self.assertLessEqual(render.cuida_pico(v, m, 2), render.PICO_MAX)
+            self.assertLessEqual(render.pico(v), render.PICO_MAX)
+
+
 if __name__ == "__main__":
     unittest.main()
