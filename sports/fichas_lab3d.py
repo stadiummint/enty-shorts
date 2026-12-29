@@ -365,12 +365,12 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
     zapato = lineal(u.get("zapato") or "#16161c")
     suela = (0.75, 0.75, 0.73) if sum(zapato) < 1.5 else (0.10, 0.10, 0.12)
     if not u.get("largo"):
-        R.de_corto(act, deporte if deporte in R.SHORTS else "futbol", u.get("short") == "corto")
+        R.de_corto(act, deporte if deporte in R.SHORTS else "basquet" if deporte == "hockey" else "futbol", u.get("short") == "corto")
         if u.get("calceta"):
             media = lineal(u["calceta"])
             if sum(abs(a - b) for a, b in zip(media, zapato)) < 0.15 and sum(zapato) > 1.5:      # calceta y tenis blancos: parecían una sola bota
                 media = _oscuro(media, 0.55)
-            alto = 0.2 if tipo == "tirantes" else 0.45
+            alto = 0.2 if tipo == "tirantes" else 0.54 if deporte == "hockey" else 0.45          # en hockey la media sube hasta el pantalón
             R.medias(act, _liso(E, "media", media, 0.8), alto)
     for o in act.mallas:
         if "shoes" in o.name and "deformer" not in o.name:
@@ -661,6 +661,76 @@ def lentes(E, act, forma: str) -> None:
     _a_la_cabeza(act, R._objeto("lentes", [(v, f, _liso(E, "armazon", (0.03, 0.025, 0.02), 0.3)), *[(p, c, cristal) for p, c in vidrio]]))
 
 
+def mascara_portero(E, act) -> None:
+    """La máscara de portero de 1959: fibra de vidrio pegada a la cara, con los ojos y la boca recortados y sus correas. Es una
+    sola cáscara, un poco por fuera de la cara y sin la forma exacta de la nariz (era un molde grueso hecho en casa)."""
+    cabeza, ojos = act.malla("head"), [v.co for v in act.malla("eyes").data.vertices]
+    arbol = BVHTree.FromPolygons([v.co for v in cabeza.data.vertices], [p.vertices for p in cabeza.data.polygons])
+    der = [p for p in ojos if p.x > 0]
+    cx, cz = (min(p.x for p in der) + max(p.x for p in der)) / 2, (min(p.z for p in der) + max(p.z for p in der)) / 2
+    alto, bajo = cz + 0.072, min(z for _, z in PERILLA) - 0.012
+    n, m, rumbo = 120, 130, []
+    radios = [[0.0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
+        z = bajo + (alto - bajo) * i / m
+        for k in range(n + 1):
+            g = math.radians(-84 + 168 * k / n)
+            d = Vector((math.sin(g), -math.cos(g), 0))
+            q = arbol.ray_cast(Vector((0, 0.02, z)) + d * 0.3, -d)[0]
+            radios[i][k] = (q - Vector((0, 0.02, z))).xy.length if q and (q - Vector((0, 0.02, z))).xy.dot(d.xy) > 0 else 0.07
+            if abs(math.sin(g) * 0.1 - math.copysign(cx, g)) < 0.045 and abs(z - cz) < 0.035:       # el ojo sale más que el párpado
+                radios[i][k] = max(radios[i][k], 0.098)
+    lisos = [f[:] for f in radios]
+    for _ in range(26):                                          # el molde no copia cada arruga
+        lisos = [[(lisos[max(0, i - 1)][k] + lisos[min(m, i + 1)][k] + lisos[i][max(0, k - 1)] + lisos[i][min(n, k + 1)]) / 4 for k in range(n + 1)] for i in range(m + 1)]
+    verts, planos = [], []
+    for i in range(m + 1):
+        z = bajo + (alto - bajo) * i / m
+        for k in range(n + 1):
+            g = math.radians(-84 + 168 * k / n)
+            r = max(radios[i][k], lisos[i][k]) + 0.009
+            verts.append(Vector((r * math.sin(g), 0.02 - r * math.cos(g), z)))
+            planos.append((g * 0.105, z))
+    medio, al, an = (alto + bajo) / 2, (alto - bajo) / 2, 0.126
+
+    def fuera(x, z):                                             # positivo adentro de la máscara
+        t = (z - medio) / al
+        lado = an * (1.0 - 0.10 * max(0.0, t) ** 3 - 0.44 * max(0.0, -t) ** 2.2)
+        return min(lado - abs(x), al * 0.985 - abs(z - medio) - 0.030 * (abs(x) / lado) ** 4)
+
+    def hoyo(x, z):                                              # negativo adentro de un hoyo
+        ox = (abs(x) - cx * 1.06) / 0.0285
+        ojo = (math.sqrt(ox * ox + ((z - cz) / 0.0205) ** 2) - 1) * 0.021
+        bz = sum(q for _, q in BOCA) / len(BOCA)
+        boca = max(abs(x) - 0.026, abs(z - bz) - 0.0055)
+        aire = min(math.hypot(abs(x) - 0.010, z - (cz - 0.058)) - 0.0034, *(math.hypot(abs(x) - a, z - (cz + 0.048)) - 0.003 for a in (0.0, 0.02, 0.04)))
+        return min(ojo, boca, aire)
+    vale = [min(fuera(*p), hoyo(*p)) for p in planos]
+    caras = [(a, a + 1, a + n + 2, a + n + 1) for i in range(m) for k in range(n) for a in (i * (n + 1) + k,) if min(vale[a], vale[a + 1], vale[a + n + 2], vale[a + n + 1]) > -0.0009]
+    usados = sorted({q for c in caras for q in c})
+    cual = {q: i for i, q in enumerate(usados)}
+    fibra = _liso(E, "mascara", (0.80, 0.70, 0.52), 0.42)
+    o = R._objeto("mascara", [([verts[q] for q in usados], [tuple(cual[q] for q in c) for c in caras], fibra)])
+    su = o.modifiers.new("lisa", "CORRECTIVE_SMOOTH")            # la orilla de los recortes, sin escalones
+    su.iterations, su.use_only_smooth, su.use_pin_boundary = 8, True, False
+    gr = o.modifiers.new("grueso", "SOLIDIFY")
+    gr.thickness, gr.offset = 0.006, 1.0
+    _a_la_cabeza(act, o)
+    correa = _liso(E, "correa", (0.10, 0.05, 0.025), 0.7)
+    craneo = _craneo(act)
+    for z0, z1 in ((cz + 0.030, cz + 0.045), (cz - 0.045, cz - 0.030)):
+        v, f, pts, sale = [], [], [], []
+        for k in range(41):
+            g = math.radians(74 + 212 * k / 40)
+            d = Vector((math.sin(g), -math.cos(g), 0))
+            z = z0 + (z1 - z0) * math.sin(math.pi * k / 40)
+            q = craneo.ray_cast(Vector((0, 0.02, z)), d)[0] or Vector((0, 0.02, z)) + d * 0.1
+            pts.append(q + d * 0.021)
+            sale.append(d)
+        R._tubo_cerrado(v, f, pts, sale, 0.0025, 0.007, [Vector((0, 0, 1))] * 41, cerrado=False)
+        _a_la_cabeza(act, R._objeto("correa", [(v, f, correa)]))
+
+
 BAJO_GORRA = {"gorra": 1.70, "boina": 1.695, "sombrero_paja": 1.71}
 
 
@@ -760,5 +830,7 @@ def caracterizar(E, act, f: dict) -> None:
     barba(E, act, f.get("barba", ""), lineal(f.get("color_barba") or f.get("color_pelo", "#1a1412")), tono)
     if f.get("lentes"):
         lentes(E, act, f["lentes"])
+    if cual == "mascara_portero":
+        mascara_portero(E, act)
     if cual in BAJO_GORRA:
         gorro(E, act, cual, lineal(f["color_gorro"]), lineal(f["color_visera"]) if f.get("color_visera") else None)

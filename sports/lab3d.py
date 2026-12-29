@@ -31,12 +31,13 @@ ACTIVO = os.getenv("ENTY_3D_LAB") == "1"
 
 # lugares donde ya hay escenario 3D: la cancha de su deporte (escena3d.escenario) o un set propio del laboratorio
 CANCHAS = {"estadio": "futbol", "diamante": "beisbol", "hielo": "hockey", "carretera": "ciclismo", "pista": "atletismo",
-           "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis", "playa": "voleibol"}
-SETS = {"pregunta", "objeto", "bandera", "taller", "fabrica", "comparacion"}
+           "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis", "playa": "voleibol", "lodo": "futbol"}
+SETS = {"pregunta", "objeto", "bandera", "taller", "fabrica", "comparacion", "imprenta"}
 # deportes que comparten lugar: en el resto, el lugar manda (natación «en el mar» de un Short de deporte general
 # sale en la alberca, no en el estadio de fútbol que tocaría al deporte general)
 COMPARTEN = {"estadio": {"futbol", "americano", "general"}, "gimnasio": {"basquet", "voleibol"},
-             "pista": {"atletismo", "general"}}
+             "pista": {"atletismo", "general"},
+             "lodo": {"futbol", "basquet", "americano", "voleibol", "general"}}
 
 
 def deporte_de(plan: dict, deporte: str) -> str:
@@ -77,7 +78,7 @@ def parecido(plan: dict) -> dict:
 
 # lo que las fichas de data/sports/reparto.json ya tienen en 3D (sports/fichas_lab3d.py); lo demás cuenta como pendiente
 PEINADOS = {"corto", "raya", "peinado_atras", "rizado", "rizado_largo", "melena", "afro", "rapado", "rasurado", "entradas", "calvo", "cresta"}
-GORROS = {"", "gorra", "boina", "sombrero_paja"}
+GORROS = {"", "gorra", "boina", "sombrero_paja", "mascara_portero"}
 VESTIDOS = {"playera", "beisbol", "saco", "sueter", "tirantes", "torso"}
 SIN_ELENCO = {"fabrica", "alberca"}             # ahí no va el deportista: los que cosen van de civil y los nadadores son otros
 
@@ -215,6 +216,11 @@ def fichas(plan: dict) -> dict:
     return out
 
 
+def de_portero(plan: dict) -> bool:
+    """La jugada de hockey contada desde la portería: el protagonista es el portero y el rival le tira (sports/hockey_lab3d.py)."""
+    return plan.get("lugar") == "hielo" and plan.get("accion") in JUGADA and isinstance(plan.get("rival"), str) and bool(plan.get("persona") or plan.get("equipo"))
+
+
 def _falta_elenco(plan: dict, deporte: str) -> list[str]:
     """Lo que las personas y uniformes de la escena piden y el 3D todavía no sabe vestir."""
     out = []
@@ -223,7 +229,7 @@ def _falta_elenco(plan: dict, deporte: str) -> list[str]:
     for campo, cual in papel.items():
         if plan.get(campo) and cual not in f:
             out.append(f"campo {campo}")
-    if plan.get("rival") and plan.get("accion") not in ("juntos", "festejar"):       # solo ahí se ve a los de enfrente
+    if plan.get("rival") and plan.get("accion") not in ("juntos", "festejar") and not de_portero(plan):       # solo ahí se ve a los de enfrente
         out.append("campo rival")
     if plan.get("gorro") and plan["gorro"] not in GORROS | {"ninguno"}:
         out.append(f"gorro {plan['gorro']}")
@@ -246,7 +252,8 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", 
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
-                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta", "jabalina"}     # tenis_lab3d y modelos_lab3d
+                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta", "jabalina",     # tenis_lab3d y modelos_lab3d
+                          "copa_mundial", "jules_rimet", "jarra_clarete", "bota_oro", "periodico"}      # trofeos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo",
@@ -259,7 +266,7 @@ SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
 CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador",
-          "persona", "acompana", "equipo", "rival", "gorro", "sede"}
+          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -309,7 +316,7 @@ def es_peloteo(plan: dict, deporte: str) -> bool:
 def es_tiro(plan: dict, deporte: str) -> bool:
     """El tiro nuevo. También cuando el lugar todavía no tiene set (imprenta, parque…): la jugada vieja traía la portería chica."""
     return deporte == "futbol" and plan.get("accion") in (None, "patear") and \
-        (plan.get("lugar") == "estadio" or plan.get("lugar") not in SETS | set(CANCHAS) | {None})
+        (plan.get("lugar") in ("estadio", "lodo") or plan.get("lugar") not in SETS | set(CANCHAS) | {None})
 
 
 def eventos(plan: dict, deporte: str, dur: float) -> list | None:
@@ -353,7 +360,7 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"lugar {lugar}")
     if lugar in CANCHAS and accion not in ACCIONES and accion not in JUGADA and lugar not in DE_UN_LUGAR.get(accion, ()):
         out.append(f"acción {accion}")
-    if obj and obj not in OBJETOS and not _playera_lista(obj):
+    if obj and obj not in OBJETOS and not _playera_lista(obj) and not bandera_suelta(obj):
         out.append(f"objeto {obj}")
     if plan.get("camiseta") and plan["camiseta"] not in PLAYERAS:
         out.append(f"camiseta {plan['camiseta']}")
@@ -374,6 +381,19 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
         out.append(f"campo {k}")
     return out
+
+
+def alberca(voz: str, cifra: dict) -> dict:
+    """De qué habla la voz en la alberca y cuánto mide de hondo (sports/alberca_lab3d.py): si nombra el fondo, la cámara baja
+    al agua; si nombra los discos, se acerca a la corchera."""
+    metros = re.sub(r"[^\d.]", "", str(cifra.get("valor", ""))) if cifra.get("etiqueta", "").upper() == "METROS" else ""
+    es_hondo = bool(metros) and 1 <= float(metros) <= 5
+    r = {"hondo": float(metros)} if es_hondo else {}
+    for ap, dice in (("gigante", r"\bpararse\b|\bgigante\b"), ("revuelve", r"\brevuelve\b|\bturbulencia\b.*\bbrazada"),
+                     ("discos", r"\blos discos\b"), ("hondo", r"\bhond[ao]s?\b|\bel fondo\b|\bde fondo\b|\bprofund")):
+        if re.search(dice, voz):
+            return {**r, "aparato": ap}
+    return {**r, "aparato": "hondo"} if es_hondo else r
 
 
 def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None = None) -> dict:
@@ -401,6 +421,14 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
     if plan.get("lugar") == "tenis" and re.search(RIEGO, sc.get("narration_es", "").lower()):
         plan["riego"] = True                # la voz dice que riegan la cancha: se ve la manguera, el agua y la arcilla mojada
+    if plan.get("lugar") == "lodo" and not plan.get("cifra"):
+        voz = sc.get("narration_es", "").lower()
+        if re.search(r"\btacos\b", voz):
+            plan["aparato"] = "tacos"       # la voz habla de los tacos: se ve el zapato de cerca y cómo entran
+        elif re.search(r"\bzapatos\b|\bbotines\b", voz):
+            plan["aparato"] = "zapatos"     # o de los zapatos en la cancha mojada: primero los pies, pisando el charco
+    if plan.get("lugar") == "alberca" and plan.get("accion") in JUGADA:
+        plan.update(alberca(sc.get("narration_es", "").lower(), plan.get("cifra") or {}))
     c = plan.get("cifra") or {}
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),
@@ -408,6 +436,13 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["palabra_arriba"] = palabra_arriba(c)
     elif plan.get("lugar") == "comparacion" and plan.get("unidad"):
         plan["palabra"] = {i: ilustrado._etq(plan["unidad"], i, plan.get("unidad_en")).upper() for i in ("es", "en")}
+    if plan.get("objeto") and bandera_suelta(plan["objeto"]):
+        plan["tela_objeto"] = str(tela_bandera(bandera_suelta(plan["objeto"])))
+    if plan.get("lugar") == "imprenta" or plan.get("objeto") == "periodico":
+        voz, obj = sc.get("narration_es", "").lower(), plan.get("objeto")
+        foto = obj if obj not in (None, "periodico") else "persona" if re.search(r"\bretrat|\bperiodista\b", voz) else "medalla" if "ORO" in str(plan.get("titulo_periodico")) \
+            else {v: k for k, v in BALONES.items()}.get(deporte, "balon")
+        plan["portada"] = str(portada(str(plan.get("titulo_periodico") or "L'AUTO"), foto))
     plan["slug"], plan["idx"] = slug, idx
     if re.search(r"\besquina\b|c[óo]rner", sc.get("narration_es", "").lower()) and plan.get("accion") == "patear":
         plan["desde"] = "esquina"          # la voz dice de dónde se cobra: la escena lo muestra
@@ -463,6 +498,74 @@ def tela_bandera(pais: str) -> Path:
         origen = ilustrado.DIR_BANDERAS / f"{pais}.png"
         img = Image.open(origen).convert("RGB") if origen.exists() else Image.new("RGB", (900, 600), "white")
         img.resize((1024, 680), Image.LANCZOS).save(destino)
+    return destino
+
+
+def bandera_suelta(obj: str | None) -> str | None:
+    """El país de un objeto `bandera_USA`, si tiene bandera."""
+    pais = (obj or "").removeprefix("bandera_")
+    return pais if (obj or "").startswith("bandera_") and (config.ROOT / "assets/sports/banderas_2d" / f"{pais}.png").exists() else None
+
+
+def portada(titulo: str, foto: str) -> Path:
+    """La primera plana del periódico: titular grande, la foto (el mismo dibujo del 2D, en tinta café) y sus columnas. `foto` es
+    un objeto del guion o «persona»."""
+    from PIL import Image, ImageOps
+    from . import ilustrado as il
+    destino = config.OUT / "lab3d" / "telas" / (re.sub(r"\W+", "_", f"portada_{titulo}_{foto}") + ".png")
+    if destino.exists():
+        return destino
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    w, h = 1000, 1300
+    papel, tinta = (0.93, 0.89, 0.78), (0.10, 0.08, 0.07)
+    fx, fy, fw, fh = 70, 330, 860, 600                      # la foto
+
+    def lienzo(ancho, alto, fondo):
+        sup = il.cairo.ImageSurface(il.cairo.FORMAT_RGB24, ancho, alto)
+        ctx = il.cairo.Context(sup)
+        ctx.set_source_rgb(*fondo)
+        ctx.paint()
+        return sup, ctx
+
+    def imagen(sup, ancho, alto):
+        return Image.frombuffer("RGB", (ancho, alto), bytes(sup.get_data()), "raw", "BGRX", sup.get_stride(), 1).copy()
+    sup, ctx = lienzo(fw, fh, (0.62, 0.72, 0.80))
+    for k in range(9):                                       # las gradas, detrás
+        ctx.set_source_rgba(0.2, 0.3, 0.4, 0.10 + 0.03 * k)
+        ctx.rectangle(0, 40 + k * 44, fw, 20)
+        ctx.fill()
+    ctx.set_source_rgb(0.45, 0.60, 0.42)
+    ctx.rectangle(0, fh * 0.76, fw, fh)
+    ctx.fill()
+    if foto == "persona":
+        quien = il.Persona(11, il.CAMISETAS["blanco"], "", pelo="corto")
+        quien.piel = il.PIELES[1]
+        quien.dibujar(ctx, fw / 2, fh * 1.42, 150, 0.6, {"brazos": "abajo", "mira": 1})
+    else:
+        il.objeto(ctx, foto, fw / 2, fh * 0.5, fh * 0.40, 0.0)
+    gris = ImageOps.autocontrast(imagen(sup, fw, fh).convert("L"), cutoff=1)
+    sepia = ImageOps.colorize(gris, (38, 26, 20), (238, 226, 196), mid=(150, 116, 86))
+    sup, ctx = lienzo(w, h, papel)
+    ctx.set_source_rgb(*tinta)
+    for y, g in ((58, 5), (72, 2), (290, 5)):
+        ctx.rectangle(60, y, w - 120, g)
+        ctx.fill()
+    for x in (300, 500, 700):                                # el renglón de la fecha, sin letras que leer
+        ctx.rectangle(x - 70, 40, 140, 7)
+        ctx.fill()
+    il._texto_cairo(ctx, titulo, w / 2, 185, min(190, il.alto_titular(ctx, titulo, w * 0.92) * 1.15), tinta)
+    for c in range(3):
+        for k in range(12):
+            largo = 0.55 if k == 11 else 1.0 - 0.10 * ((k * 5 + c * 3) % 3) / 2
+            ctx.set_source_rgba(*tinta, 0.62)
+            ctx.rectangle(70 + c * 297, 975 + k * 23, 266 * largo, 9)
+            ctx.fill()
+    ctx.set_source_rgb(*tinta)
+    ctx.rectangle(fx - 6, fy - 6, fw + 12, fh + 12)
+    ctx.fill()
+    img = imagen(sup, w, h)
+    img.paste(sepia, (fx, fy))
+    img.save(destino)
     return destino
 
 
@@ -532,10 +635,13 @@ def _escenas(rutas: list[Path]):
 def medir(rutas: list[Path]) -> dict:
     total, listas = 0, 0
     pendientes: Counter = Counter()
-    por_guion = []
+    por_guion, sigue = [], {}
     for g, i, sc, dep, plan in _escenas(rutas):
         total += 1
-        f = faltantes(plan, dep)
+        if g["slug"] not in sigue:
+            sigue[g["slug"]] = elenco(g)
+        quien = {k: v for k, v in sigue[g["slug"]][i].items() if k in ("persona", "equipo")}      # el protagonista sigue de principio a fin
+        f = faltantes({**quien, **plan}, dep)
         listas += not f
         pendientes.update(f)
         por_guion.append({"escena": f"{g['slug']}#{i}", "deporte": dep, "lugar": plan.get("lugar"), "falta": f})

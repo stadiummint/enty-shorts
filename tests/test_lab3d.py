@@ -142,8 +142,8 @@ class Laboratorio(unittest.TestCase):
         self.assertIsNone(lab3d.eventos({"lugar": "hielo", "accion": "patinar"}, "hockey", 5.0))
 
     def test_un_lugar_sin_set_no_saca_la_jugada_vieja_de_futbol(self):
-        self.assertTrue(lab3d.es_tiro({"lugar": "imprenta"}, "futbol"))
-        for plan, dep in (({"lugar": "imprenta"}, "beisbol"), ({"lugar": "pregunta"}, "futbol"), ({}, "futbol"),
+        self.assertTrue(lab3d.es_tiro({"lugar": "parque"}, "futbol"))
+        for plan, dep in (({"lugar": "parque"}, "beisbol"), ({"lugar": "imprenta"}, "futbol"), ({"lugar": "pregunta"}, "futbol"), ({}, "futbol"),
                           ({"lugar": "estadio", "accion": "senalar"}, "futbol")):
             self.assertFalse(lab3d.es_tiro(plan, dep), plan)
 
@@ -211,7 +211,6 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.faltantes(juntos, "futbol"), [])
         self.assertEqual(lab3d.fichas(juntos)["rival"][0]["uniforme"]["nombre"], "Alemania Federal, 1982")
         for plan, falta in (({"accion": "juntos", "rival": "49ers-2005"}, "gorro casco_americano"),
-                            ({"accion": "senalar", "gorro": "mascara_portero"}, "gorro mascara_portero"),
                             ({"accion": "patear", "rival": "GER-1982"}, "campo rival"), ({"persona": "nadie"}, "campo persona")):
             self.assertIn(falta, lab3d.faltantes({"lugar": "estadio", **plan}, "futbol"))
 
@@ -637,6 +636,39 @@ class Laboratorio(unittest.TestCase):
     def test_si_la_voz_cuenta_las_capas_se_ven(self):
         sc = {"narration_es": "Debajo hay capas de piedra.", "dibujo": {"lugar": "taller", "objeto": "pelota_tenis"}}
         self.assertEqual(lab3d.plan_3d(sc, 0, "tenis")["aparato"], "capas")
+
+    def test_la_alberca_muestra_de_que_habla_la_voz(self):
+        """122: la voz hablaba de tres metros de fondo y los nadadores iban encima de un piso pintado."""
+        def plan(voz, **dibujo):
+            return lab3d.plan_3d({"narration_es": voz, "dibujo": {"lugar": "alberca", **dibujo}}, 1, "natacion")
+        tres = plan("Muchas miden tres metros de fondo: ahí no alcanza a pararse ni un gigante.", cifra={"valor": "3", "etiqueta": "METROS"})
+        self.assertEqual((tres["aparato"], tres["hondo"]), ("gigante", 3.0))
+        self.assertEqual(plan("La de París medía dos metros con quince.", cifra={"valor": "2.15", "etiqueta": "METROS"})["hondo"], 2.15)
+        self.assertEqual(plan("Cada brazada la revuelve, también hacia abajo.", vista="fondo")["aparato"], "revuelve")
+        self.assertEqual(plan("Los discos giran con el agua.", vista="fondo")["aparato"], "discos")
+        self.assertNotIn("aparato", plan("El centro es un premio."))
+        self.assertNotIn("hondo", plan("Nadó cien metros.", cifra={"valor": "100", "etiqueta": "METROS"}))     # la distancia no es el fondo
+        self.assertEqual(lab3d.faltantes({"lugar": "alberca", "vista": "fondo"}, "natacion"), [])
+
+    def test_en_el_lodo_se_ven_los_zapatos_de_los_que_habla_la_voz(self):
+        def ap(voz, **d):
+            return lab3d.plan_3d({"narration_es": voz, "dibujo": {"lugar": "lodo", **d}}, 1, "futbol").get("aparato")
+        self.assertEqual(ap("Llevaban tacos que se atornillan."), "tacos")
+        self.assertEqual(ap("Con los zapatos mojados."), "zapatos")
+        self.assertIsNone(ap("Los tacos ganaron.", cifra={"valor": "3"}))        # con cifra manda el número
+        self.assertEqual(lab3d.faltantes({"lugar": "lodo"}, "futbol"), [])
+
+    def test_copas_imprenta_y_portero_del_28_de_diciembre(self):
+        for obj in ("copa_mundial", "jules_rimet", "jarra_clarete", "bota_oro", "bandera_USA"):
+            self.assertEqual(lab3d.faltantes({"lugar": "pregunta", "accion": "pensar", "objeto": obj}, "futbol"), [], obj)
+        self.assertEqual(lab3d.faltantes({"lugar": "objeto", "objeto": "bandera_XYZ"}, "futbol"), ["objeto bandera_XYZ"])
+        plan = lab3d.plan_3d({"narration_es": "Se la robaron.", "dibujo": {"lugar": "imprenta", "titulo_periodico": "1983", "objeto": "jules_rimet"}}, 4, "futbol")
+        self.assertTrue(Path(plan["portada"]).exists())
+        self.assertEqual(lab3d.faltantes({"lugar": "imprenta", "titulo_periodico": "1983", "objeto": "jules_rimet"}, "futbol"), [])
+        portero = {"lugar": "hielo", "accion": "patinar", "gorro": "mascara_portero", "rival": "rangers-1959"}
+        self.assertTrue(lab3d.de_portero({**portero, "persona": "jacques-plante"}))
+        self.assertEqual(lab3d.faltantes({**portero, "persona": "jacques-plante"}, "hockey"), [])
+        self.assertIn("campo rival", lab3d.faltantes(portero, "hockey"))        # sin saber quién es el portero no hay a quién ponerle la máscara
 
     def test_lanzar_solo_donde_se_lanza_y_playeras_de_ficha(self):
         self.assertEqual(lab3d.faltantes({"lugar": "diamante", "accion": "lanzar"}, "beisbol"), [])

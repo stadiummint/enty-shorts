@@ -23,6 +23,10 @@ from sports import fichas_lab3d as K
 from sports import futbol_lab3d as F
 from sports import lab3d
 from sports import lanzar_lab3d as L
+from sports import lluvia_lab3d as Q
+from sports import alberca_lab3d as W
+from sports import trofeos_lab3d as T
+from sports import hockey_lab3d as H
 from sports import modelos_lab3d as M
 from sports import reparto_lab3d as X
 from sports import ropa_lab3d as R
@@ -253,6 +257,9 @@ def _agujetas(balon, r: float) -> None:
         q.matrix_parent_inverse = balon.matrix_world.inverted()
 
 
+PINTADO: dict = {}                      # lo que ya trae pintado el plan: la portada del periódico y la tela de la bandera suelta
+
+
 def objeto3d(nombre: str, pos, alto: float):
     """El objeto del dibujo, de `alto` unidades, centrado en `pos`. None si todavía no tiene modelo."""
     if nombre in lab3d.BALONES:
@@ -307,11 +314,17 @@ def objeto3d(nombre: str, pos, alto: float):
         return o
     if nombre in M.OBJETOS:
         return M.objeto(nombre, pos, alto)
+    if nombre in T.OBJETOS:
+        return T.objeto(nombre, pos, alto)
+    if nombre == "periodico":
+        return T.periodico(pos, alto, PINTADO.get("portada"))
+    if nombre.startswith("bandera_"):
+        return T.bandera_mesa(pos, alto, PINTADO.get("tela_objeto"))
     return None
 
 
 # de canto no se reconocen (el balón de americano, de punta, parecía un barril): se mecen de frente en vez de girar
-PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", "raqueta", "jabalina", *M.OBJETOS}
+PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", "raqueta", "jabalina", "periodico", "bota_oro", "jarra_clarete", *M.OBJETOS}
 # cuánto hay del centro a la base, en partes de `alto` (lo demás mide `alto` de arriba a abajo)
 MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48, "goggles": 0.23, "camiseta_amarilla": 0.4, "camiseta_lunares": 0.4, "jabalina": 0.45, **M.MEDIO}
 
@@ -626,6 +639,7 @@ TORRES = (0.08, 0.29, 0.5, 0.71, 0.92)       # dónde van los reflectores, en pa
 PISO = 1734                                  # fila del telón donde está el piso (z = 0)
 LAMPARAS = [True]                            # si el telón de esta escena lleva reflectores (lo decide preparar)
 DE_DIA = [False]                             # si la escena es a pleno sol (lo decide preparar)
+DE_CIVIL = ("taller", "fabrica", "imprenta")      # cuartos donde la gente va vestida de calle
 BAJO_TECHO = {"gimnasio", "alberca", "hielo"}
 AL_AIRE = {"golf", "ciclismo"}               # sin gradas: el fondo son lomas y árboles
 
@@ -674,7 +688,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
-    E = S.E = F.E = C.E = N.E = modulo
+    E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = modulo
     if not hasattr(modulo.texto3d, "original"):
         modulo.texto3d = _texto_con_aire(modulo.texto3d)
     E._TEX["futbol"] = F.texturas_balon(E.TEX)[0]
@@ -694,16 +708,20 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
         P.EQUIPOS[mio] = (color, antes[1] if not blanco else (0.9, 0.9, 0.9) if deporte == "tenis" else (0.02, 0.05, 0.15))
     sede = sedes_lab3d.ficha(plan)
     dentro = sede and (sede["lugar"] in BAJO_TECHO)
-    DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "taller", "fabrica", *BAJO_TECHO}
+    DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "lodo", *DE_CIVIL, *BAJO_TECHO}
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
-    LAMPARAS[0] = not sede and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
+    mojado = plan.get("lugar") == "lodo"
+    LAMPARAS[0] = not sede and not mojado and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
     LAMPARAS[0] = LAMPARAS[0] and not en_cancha_de_tenis(plan, deporte)        # la tribuna del tenis va lejos, sin torres pintadas
     en_playa = plan.get("lugar") == "playa"
     if en_playa:
         campo_png = M.arena(E.TEX / "arena.png", deporte == "voleibol")
+    if mojado and campo_png:
+        campo_png = Q.cancha(campo_png, E.TEX)
     sedes_lab3d.RECTA[0] = en_cancha_de_tenis(plan, deporte)
     LAMPARAS[0] = LAMPARAS[0] and not bandera_al_aire(plan, deporte)
-    fondo = M.fondo_playa(PISO) if en_playa else sedes_lab3d.telon(plan["sede"], plan.get("noche")) if sede \
+    fondo = M.fondo_playa(PISO) if en_playa else Q.nublar(fondo_lab("futbol", False)) if mojado \
+        else sedes_lab3d.telon(plan["sede"], plan.get("noche")) if sede \
         else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0], bandera_al_aire(plan, deporte))
     fondo.save(E.TEX / f"tribuna_{deporte}.png")
     # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
@@ -848,9 +866,9 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
     con_actor = [p for p in P.PERSONAJES if getattr(p, "actor", None)]
     sc = bpy.context.scene
     frames, fps = sc.frame_end, sc.render.fps
-    # quienes cosen en la fábrica van de pantalón. En el taller explica la misma deportista del Short, con su ropa: salía de
-    # mallas grises largas en esa sola escena (lista del 28 dic, L20)
-    obreros = plan.get("lugar") == "fabrica"
+    # quienes trabajan en la fábrica o en la imprenta van de pantalón. En el taller explica la misma deportista del Short,
+    # con su ropa: salía de mallas grises largas en esa sola escena (lista del 28 dic, L20)
+    obreros = plan.get("lugar") in DE_CIVIL and plan.get("lugar") != "taller"
     if obreros:
         deporte = "general"
     corriendo = bool(bpy.data.objects.get("mundo"))
@@ -884,6 +902,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             act.colgar_cola(cuadros)
         if corriendo and plan.get("accion") in lab3d.JUGADA and deporte in ("atletismo", "general") and not getattr(p, "gestos", None):
             A.gestos(act, [(1, frames, {"l": "puno", "r": "puno"})])        # corría con las manos abiertas, como quien pide algo
+        if plan.get("lugar") == "lodo":
+            Q.embarrar(act)
         A.gestos(act, getattr(p, "gestos", []))
         for ag in getattr(p, "agarres", []):                 # algo delgado (manubrio, raqueta): la mano se cierra sobre él
             suyos = [f for f in cuadros if f in ag["ruta"]]
@@ -918,6 +938,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             print(f"   ✓ {act.nombre} sale de espaldas en {sin} de {len(cuadros)} cuadros: ahí no lleva pestañas ni cejas", flush=True)
         sin_barrido_doble(act)
     poner_numero(plan)
+    if bpy.data.objects.get("haz"):                       # la cámara va dentro del agua
+        W.teñir(frames)
     F.aplicar_tomas(frames, True)
     if medido:                                            # la mano toca el balón y no entra (MANO_TRASPASA en CALIDAD.md)
         salida.mkdir(parents=True, exist_ok=True)
@@ -1757,6 +1779,10 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
     iluminar()
     if plan.get("niebla"):
         S.niebla(bpy.context.scene.frame_end)
+    if plan.get("lugar") == "lodo":
+        Q.llover(bpy.context.scene.frame_end, bpy.context.scene.render.fps)
+    if plan.get("gorro") == "mascara_portero" and P.PERSONAJES:
+        H.equipar(P.PERSONAJES[0])
     if plan.get("arco") and plan.get("lugar") == "carretera":
         S.arco_triunfo(-2.6, 8.4, 6.6, bpy.context.scene.frame_end)
     for p in P.PERSONAJES:                     # en la alberca el actor nadaba con pantalón y tenis
@@ -2280,16 +2306,17 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
 
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
-    E = S.E = F.E = C.E = N.E = X.E = L.E = modulo
+    E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = modulo
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
     IDX[0], SLUG[0] = int(plan.get("idx") or 0), str(plan.get("slug") or "")
     F.TOMAS.clear()
     plan = lab3d.parecido(plan)
     S.PLAYERA = plan.get("tela_playera")
+    PINTADO.update({k: plan.get(k) for k in ("portada", "tela_objeto")})
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
     E.SUBE_TEXTO, E.FONDO_TEXTO = 0.0, 0.6
-    if obj and obj not in lab3d.OBJETOS:         # sin modelo todavía: se actúa lo demás; la jugada vieja no viene al caso
+    if obj and obj not in lab3d.OBJETOS and not lab3d.bandera_suelta(obj):         # sin modelo todavía: se actúa lo demás; la jugada vieja no viene al caso
         if lugar == "objeto" or lugar != "pregunta" and not accion:
             return None
         plan, obj = {**plan, "objeto": None}, None
@@ -2311,6 +2338,8 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
     if lugar == "fabrica":
         return _fabrica(plan, deporte, frames, fps)
+    if lugar == "imprenta":
+        return _imprenta(plan, frames, fps)
     if lugar == "playa":
         M.playa(deporte == "voleibol")
     if obj == "garrocha" and lugar == "pista":
@@ -2332,12 +2361,20 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _croquet(plan, frames, fps)
     if accion == "lanzar":
         return L.lanzar(plan, deporte, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8), objeto3d)
+    if plan.get("aparato") == "tacos":
+        return _tacos(plan, deporte, frames, fps)
+    if plan.get("aparato") == "zapatos":
+        return _pies_y_balon(plan, deporte, frames, fps)
     if accion == "festejar":
         return _festejo(plan, frames, fps)
     if accion == "juntos":
         return _juntos(plan, deporte, frames, fps)
     if accion == "senalar":
         return _senala(plan, deporte, frames, fps)
+    if lab3d.de_portero(plan):
+        return H.portero(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
+    if lugar == "alberca" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
+        return W.nado(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4))
     if lugar == "tenis" and accion in lab3d.JUGADA:
         return N.peloteo(plan, frames, fps, lambda x, piso, y=None: _cifra(plan, x, piso, fps, maximo=4.2, y=y))
     if lugar == "tenis" and accion in ("presentar", "sostiene") and (obj or "pelota_tenis") in N.SUYOS:
@@ -2367,8 +2404,8 @@ def _bandera(plan, frames, fps):
 
 
 # cuánto mide de ancho lo que se enseña con las dos manos, en partes de `alto`: las manos van en sus orillas, no encima
-ANCHO = {"cronometro": 0.84, "camiseta_amarilla": 0.62, "camiseta_lunares": 0.62}
-ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "raqueta": 2.0, "jabalina": 2.7, **M.CHICO}      # en la columna que comparte cuadro con una persona
+ANCHO = {"cronometro": 0.84, "periodico": 0.77, "camiseta_amarilla": 0.62, "camiseta_lunares": 0.62}
+ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "raqueta": 2.0, "jabalina": 2.7, **M.CHICO, **T.CHICO, "periodico": 1.5}      # en la columna que comparte cuadro con una persona
 
 
 # las que caben en una mano: del tamaño de la cabeza no se creía que fueran pelotas de verdad (crítica del 25 dic, 080)
@@ -2422,7 +2459,7 @@ def _objeto(plan, deporte, frames, fps):
     pedestal(0.0, 0.0, base, 1.05)
     if nombre in ("balon_americano", "guantes_boxeo"):
         alto = 2.3 if nombre == "guantes_boxeo" else 2.4
-    alto = M.GRANDE.get(nombre, alto)
+    alto = {**M.GRANDE, **T.GRANDE}.get(nombre, alto)
     o, centro = sobre(nombre or "medalla", 0.0, 0.0, base, alto)
     if o is None:
         return None
@@ -2752,6 +2789,47 @@ def se_va(frames: int, fps: int, desde: tuple, hasta: tuple) -> list:
     return [((q.x, q.y, z), "marco") for q in (a, b) for z in (0.3, 3.6)]
 
 
+def _tacos(plan, deporte, frames, fps):
+    """«Traían algo nuevo: tacos que se atornillan»: quien lo cuenta bajo la lluvia y, con corte, el zapato de cerca con sus
+    tacos entrando."""
+    corte = max(2, int(frames * 0.36))
+    r = _senala({**plan, "aparato": None}, deporte, corte, fps)
+    antes = set(bpy.data.objects)
+    centro = Q.atornillar(frames, fps, corte)["centro"]
+    F.solo_en(P.PERSONAJES + [o for o in antes if o.get("en_mano")], 1, corte)
+    F.solo_en([o for o in set(bpy.data.objects) - antes if o.type in ("MESH", "CURVE")], corte + 1, frames)
+    c = Vector((-0.1, 0.0, 2.75))
+    r["tomas"] = [(1, corte, c + Vector((0.6, -7.2, 0.1)), c + Vector((0.2, -6.3, 0.2)), c, c, 30),
+                  (corte + 1, frames, centro + Vector((-0.7, -6.6, -0.5)), centro + Vector((0.5, -5.9, -0.7)), centro, centro + Vector((0, 0, 0.05)), 32)]
+    return r
+
+
+def _pies_y_balon(plan, deporte, frames, fps):
+    """«Así ajustaron sus zapatos a la cancha mojada»: primero los pies de cerca, que prueban el charco, y luego quién es."""
+    corte = max(2, int(frames * 0.5))
+    p = P.Personaje("presenta", (0.0, -0.2, 0), 2.3, mira=0.0, **P.prota())
+    pos0 = p.raiz.location.copy()
+    for f in range(1, corte + 1):
+        t = (f - 1) / fps
+        u = 2 * math.pi * 0.95 * t
+        l, r_ = max(0.0, math.sin(u)), max(0.0, -math.sin(u))
+        p.pose(f, pos=Vector((pos0.x + 0.03 * p.s * math.sin(u), pos0.y, p.base.z + p.alto_cadera - 0.004 * p.s)), mira=0.0, cabeza=20,
+               pierna_l=30 * l, pierna_r=30 * r_, rodilla_l=48 * l + 4, rodilla_r=48 * r_ + 4, abrep_l=-6, abrep_r=-6,
+               brazo_l=8 - 10 * r_, brazo_r=8 - 10 * l, abre_l=10, abre_r=10, codo_l=20, codo_r=20)
+    nombre = plan.get("objeto") if plan.get("objeto") in GRANDES else "balon"
+    radio = GRANDES[nombre]
+    p.cara_actor = "amable"
+    ruta = A.sostener(p, corte + 1, frames, fps, (0.0, -0.2), radio)
+    o = objeto3d(nombre, tuple(ruta[corte + 1][0]), radio * 2)
+    o["en_mano"] = "presenta"
+    A.llevar(o, ruta)
+    F.solo_en([o], corte + 1, frames)
+    pies, c = Vector((0.0, -0.45, 0.5)), Vector((0.0, -0.2, 3.0))
+    return {**_marco_presenta(plan, fps), "tomas": [
+        (1, corte, pies + Vector((1.5, -3.6, 0.0)), pies + Vector((0.7, -3.3, -0.15)), pies, pies + Vector((0, 0, 0.05)), 62),
+        (corte + 1, frames, c + Vector((0.5, -6.0, -0.2)), c + Vector((-0.2, -5.3, 0.0)), c, c, 32)]}
+
+
 def _tiro(plan, frames, fps):
     """El tiro de fútbol: con portería, contado en varias tomas (futbol_lab3d.tiro); con una cifra, el puro golpe y el
     número arriba."""
@@ -2787,6 +2865,8 @@ def _presenta(plan, deporte, frames, fps):
     radio = 0.42 if nombre in lab3d.BALONES and nombre not in chicos else 0.36 if nombre in ANCHO else 0.3 if nombre == "medalla" else 0.22
     sitio = (0.0, -0.2)
     p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
+    if nombre in T.MANO:                       # una copa se agarra de su base o de la panza, no del centro
+        return _con_copa(p, plan, nombre, sitio, frames, fps)
     if nombre in GRANDES:
         radio = GRANDES[nombre]
         p.cara_actor = "amable"
@@ -2812,6 +2892,42 @@ def _presenta(plan, deporte, frames, fps):
         if gira:
             o.keyframe_insert("rotation_euler", frame=f)
     return _marco_presenta(plan, fps)
+
+
+def _con_copa(p, plan, nombre: str, sitio, frames: int, fps: int) -> dict:
+    """La copa de verdad en las dos manos, a la altura del pecho y sin tapar la cara: se mece un poco para que el metal brille."""
+    radio, alto, sube = T.MANO[nombre]
+    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "sonrisa"
+    ruta = mecer(p, P.presentar(p, 1, frames, fps, sitio, radio, mira=0.0), fps)
+    o = objeto3d(nombre, tuple(ruta[1][0]), alto)
+    o["en_mano"] = "presenta"
+    for f in range(1, frames + 1):
+        t = (f - 1) / fps
+        o.location = Vector(ruta[f][0]) + Vector((0, 0, sube * alto))
+        o.rotation_euler = (0, 0, 0.30 * math.sin(1.3 * t))
+        o.keyframe_insert("location", frame=f)
+        o.keyframe_insert("rotation_euler", frame=f)
+    return _marco_presenta(plan, fps)
+
+
+def _imprenta(plan, frames, fps):
+    """En la imprenta, con la rotativa andando, el protagonista enseña la primera plana: el titular se lee y la foto dice de
+    qué se trata."""
+    T.imprenta(frames, fps, plan.get("portada"))
+    sitio, alto = (0.0, -0.5), 1.9
+    p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
+    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "amable"
+    ruta = mecer(p, P.presentar(p, 1, frames, fps, sitio, alto / 1.3 / 2 - 0.02, mira=0.0), fps)
+    o = objeto3d("periodico", tuple(ruta[1][0]), alto)
+    o["en_mano"] = "presenta"
+    lejos = Vector((0, 0.42, -0.30))                 # pegado al cuerpo y abajo de la barba
+    for f in range(1, frames + 1):
+        o.location, o.rotation_euler = Vector(ruta[f][0]) + lejos, (math.radians(-9), 0, 0.03 * math.sin(1.1 * (f - 1) / fps))
+        o.keyframe_insert("location", frame=f)
+        o.keyframe_insert("rotation_euler", frame=f)
+    enfocar((0.0, -1.2, 2.8))
+    arriba = _cifra(plan, 0.0, 5.1, fps, maximo=3.2)
+    return {**PLANO_MEDIO, "ancho": 1.4, "toma": 4, "mira_z": max(3.0, (1.35 + arriba) / 2), "puntos": _marco(-1.25, 1.25, 1.35, 4.75, -0.9)}
 
 
 def mecer(p, ruta: dict, fps: int) -> dict:

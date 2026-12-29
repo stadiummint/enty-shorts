@@ -1,0 +1,222 @@
+"""El portero de hockey del laboratorio 3D (ver sports/lab3d.py): la jugada contada desde la portería. El protagonista va en
+cuclillas con sus protecciones, su guante y su palo ancho, y el rival le tira de verdad: sin máscara el disco le pega en la
+cara; con ella, lo atrapa."""
+from __future__ import annotations
+
+import math
+
+import bpy
+from mathutils import Matrix, Vector
+
+import sports.personaje3d as P
+from sports import sets_lab3d as S
+
+E = None                                 # el módulo escena3d que corre (lo pone escena_lab3d)
+RADIO = 0.13
+CUCHILLA = 0.034                         # lo que miden las cuchillas de los patines, en partes de la escala del personaje
+
+
+def _suave(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def calzar(p) -> None:
+    """Sube a la persona lo que miden las cuchillas de sus patines (las pone `equipar`, al final)."""
+    p.con_patines = True
+    p.alto_cadera += CUCHILLA * p.s
+    p.raiz.location.z += CUCHILLA * p.s
+
+
+def _seguir(cosas: list) -> None:
+    """Cada cosa va con su articulación, cuadro por cuadro: (objeto, vacío, dónde va en sus coordenadas). No cuelga del muñeco
+    porque lo que cuelga de él se esconde cuando entra el actor."""
+    sc = bpy.context.scene
+    for f in range(1, sc.frame_end + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        for o, j, lugar in cosas:
+            m = j.matrix_world @ Matrix.Translation(lugar)
+            o.rotation_mode = "QUATERNION"
+            o.location, giro = m.translation, m.to_quaternion()
+            o.rotation_quaternion = giro if giro.dot(o.rotation_quaternion) >= 0 else -giro
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_quaternion", frame=f)
+    sc.frame_set(1)
+
+
+def equipar(p, portero: bool = True) -> None:
+    """Las cuchillas de los patines y, al portero, las protecciones de las piernas (cuero acolchado, con sus costuras) y el
+    guante de atrapar. Va cuando la persona ya se mueve."""
+    if getattr(p, "equipado", False):
+        return
+    p.equipado = True
+    s, cosas = p.s, []
+    cuero, costura = E.material("lab_proteccion", (0.42, 0.22, 0.09), 0.6), E.material("lab_proteccion_c", (0.20, 0.095, 0.035), 0.65)
+    for lado in "lr":
+        if getattr(p, "con_patines", False):
+            acero, poste = E.material("lab_cuchilla", (0.75, 0.78, 0.82), 0.2, 1.0), E.material("lab_patin", (0.03, 0.03, 0.035), 0.4)
+            o = S._juntar([S.caja("cuchilla", (0, 0, -0.020 * s), (0.010 * s, 0.25 * s, 0.026 * s), acero, 0.003 * s),
+                           *[S.caja("poste", (0, y * s, -0.001 * s), (0.026 * s, 0.045 * s, 0.022 * s), poste, 0.004 * s) for y in (-0.075, 0.075)]], "patin", (0, 0, 0))
+            cosas.append((o, p.j[f"tobillo_{lado}"], (0, -0.055 * s, -0.034 * s)))
+        if not portero:
+            continue
+        largo = 1.10 * p.pierna_l
+        partes = [S.caja("proteccion", (0, 0, 0), (0.20 * s, 0.055 * s, largo), cuero, 0.026 * s)]
+        for k in range(-2, 3):
+            partes.append(S.caja("acolchado", (k * 0.037 * s, -0.030 * s, -0.01 * s), (0.030 * s, 0.030 * s, largo * 0.93), cuero, 0.014 * s))
+        for z in (-0.30, 0.0, 0.30):
+            partes.append(S.caja("correa", (0, -0.002 * s, z * largo), (0.206 * s, 0.060 * s, 0.022 * s), costura, 0.006 * s))
+        cosas.append((S._juntar(partes, "proteccion", (0, 0, 0)), p.j[f"rodilla_{lado}"], (0, -0.092 * s, -0.42 * p.pierna_l)))
+    if portero:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=20, location=(0, 0, 0))
+        g = S._pon(bpy.context.object, "guante", cuero)
+        for v in g.data.vertices:                                # una manopla honda: la palma se hunde
+            x, y, z = v.co
+            v.co = Vector((x * 0.115, y * 0.050 + (0.040 * (1 - x * x - z * z) if y < 0 else 0.0), z * 0.135)) * s
+        for q in g.data.polygons:
+            q.use_smooth = True
+        cosas.append((g, p.j["mano_l"], (0, -0.02 * s, -0.075 * s)))
+    for o, _, _ in cosas:
+        o["sin_choque"], o["en_mano"] = 1, p.raiz.name.removesuffix("_raiz")
+    _seguir(cosas)
+
+
+def _palo(s: float):
+    """El palo del portero: mango, la parte ancha de abajo y la hoja sobre el hielo. Su origen es el talón de la hoja, el mango va
+    hacia +z."""
+    madera, cinta = E.material("lab_palo", (0.62, 0.38, 0.16), 0.5), E.material("lab_palo_c", (0.02, 0.02, 0.022), 0.8)
+    o = S._juntar([S.caja("mango", (0, 0, 0.52 * s), (0.030 * s, 0.020 * s, 0.62 * s), madera, 0.005 * s),
+                   S.caja("ancho", (0, 0, 0.13 * s), (0.075 * s, 0.022 * s, 0.30 * s), madera, 0.006 * s),
+                   S.caja("hoja", (0.085 * s, 0, 0.0), (0.24 * s, 0.022 * s, 0.075 * s), cinta, 0.008 * s, rot=(0, math.radians(18), 0)),
+                   S.caja("puno", (0, 0, 0.83 * s), (0.034 * s, 0.024 * s, 0.05 * s), cinta, 0.006 * s)], "palo", (0, 0, 0))
+    o["sin_choque"] = 1
+    return o
+
+
+def _baja(p, f: int, pos, hondo: float, **a) -> None:
+    """En cuclillas de portero, con los pies planos en el hielo; `hondo` de 0 (de pie) a 1."""
+    m, k, ab = 8 + 34 * hondo, 14 + 52 * hondo, 7 + 11 * hondo
+    r = math.radians
+    z = (p.muslo_l * math.cos(r(m)) + p.pierna_l * math.cos(r(k - m))) * math.cos(r(ab)) + (0.07 + CUCHILLA) * p.s
+    p.pose(f, pos=Vector((pos[0], pos[1], z)), pierna_l=m, pierna_r=m, rodilla_l=k, rodilla_r=k, abrep_l=-ab, abrep_r=-ab, tobillo_l=k - m, tobillo_r=k - m, **a)
+
+
+def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
+    idx, con_mascara = plan.get("idx", 0), plan.get("gorro") == "mascara_portero"
+    con_cifra = bool((plan.get("cifra") or {}).get("valor"))
+    sitio, s = Vector((0.0, 0.5, 0.0)), 2.3
+    # la toma de cerca de la máscara va antes del tiro, cuando no hay cifra que leer
+    corte = int(0.46 * frames) if con_mascara and not con_cifra else 0
+    golpe = max(int(0.62 * fps), corte + int(0.20 * (frames - corte)) if corte else int(0.34 * frames))
+    llega = golpe + max(5, int(0.34 * fps))
+    E.porteria((0.0, 1.75, 0), ancho=4.4, alto=2.9)
+    p = P.Personaje("portero", tuple(sitio), s, mira=0.0, **P.prota())
+    p.dedos_actor, p.cara_actor = {"r": "puno", "l": "relajada"}, "amable"
+    calzar(p)
+    palo = _palo(s)
+    palo["en_mano"] = "portero"
+    # el que tira, de espaldas a la cámara
+    va = Vector((1.9, -3.1, 0))
+    q = P.Personaje("rival", tuple(va), s, mira=math.radians(112), **P.otro(1))
+    q.dedos_actor = {"r": "puno", "l": "puno"}
+    calzar(q)
+    dulce = P.bate(q, golf=True, hockey=True)
+    suyo = _palo(s)
+    suyo.data.transform(Matrix.Translation((0, 0, -0.79 * s)))           # en las coordenadas de la mano: la hoja, hasta abajo
+    ini = max(1, golpe - int(0.55 * fps))
+    P.parado(q, 1, ini, fps, mira=math.radians(112))
+    P.batear(q, ini, fps, tuple(va)[:2], math.radians(112), golf=True)
+    if ini + int(1.4 * fps) < frames:
+        P.parado(q, ini + int(1.4 * fps), frames, fps, mira=math.radians(180))
+    sc = bpy.context.scene
+    sc.frame_set(golpe)
+    bpy.context.view_layer.update()
+    sale = dulce.matrix_world.translation.copy()
+    sale += Vector((-0.05, 0.28, 0))
+    sale.z = 0.05
+    pr = pl = None
+    for f in range(1, frames + 1):
+        t, u = (f - 1) / fps, (f - llega) / fps
+        vaiven = math.sin(2 * math.pi * 0.55 * t)
+        alerta = _suave((f - golpe + 0.5 * fps) / (0.4 * fps))
+        tras = _suave(u / 0.10) if f >= llega else 0.0                    # el golpe, o la atrapada
+        hondo = 0.62 + 0.30 * alerta - (0.45 * _suave((u - 0.5) / 0.6) if u > 0 else 0.0)
+        pide = Vector((0.40, -0.34, 0.16)) * s                            # el guante listo, abierto al frente
+        cab, gira, ladea = -20 - 6 * alerta, 10 * math.sin(0.9 * t) * (1 - alerta), 2.5 * vaiven * (1 - alerta)
+        inclina = 24 + 8 * alerta
+        if con_mascara:
+            pide = pide.lerp(Vector((0.46, -0.30, 0.50)) * s, _suave((f - llega + 7) / 7))
+            if u > 0.55:                                                  # la enseña: ahí está
+                pide = pide.lerp(Vector((0.42, -0.26, 0.66)) * s, _suave((u - 0.55) / 0.4))
+                inclina -= 16 * _suave((u - 0.55) / 0.5)
+                cab += 12 * _suave((u - 0.55) / 0.5)
+        elif tras:                                                        # se echa hacia atrás y se lleva la mano a la cara
+            inclina -= 26 * tras - 16 * _suave((u - 0.35) / 0.5)
+            cab -= 16 * tras * (1 - _suave((u - 0.3) / 0.4)) - 26 * _suave((u - 0.3) / 0.5)
+            gira += 24 * tras
+            pide = pide.lerp(Vector((0.10, -0.24, 0.62)) * s, _suave((u - 0.12) / 0.30))
+        if u > 0.5:                                                       # respira: ni un momento congelado
+            pide = pide + Vector((0.012 * vaiven, 0, 0.035 * math.sin(2 * math.pi * 0.7 * t))) * s
+        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector((-0.30, -0.36, 0.02 + 0.035 * vaiven)) * s, pr, polo=(-0.7, 0.3, -0.4))
+        pl, (hl, cl) = P._brazo_hacia(s, 1, pide, pl, polo=(0.7, 0.3, -0.5))
+        _baja(p, f, sitio + Vector((0.05 * vaiven, 0, 0)), hondo, inclina=inclina, ladea=ladea, cabeza=cab, cabeza_gira=gira,
+              eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl)
+    disco, _ = E.balon("hockey", tuple(sale), RADIO)
+    disco["en_mano"] = "portero"
+    disco.rotation_mode = "XYZ"
+    donde = None
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        mano = p.j["mano_r"].matrix_world.translation
+        pie = Vector((mano.x + 0.34, min(mano.y - 0.25, sitio.y - 0.62), 0.09))
+        palo.location = pie
+        palo.rotation_euler = (mano + Vector((0, 0, 0.0)) - pie).to_track_quat("Z", "Y").to_euler()
+        palo.keyframe_insert("location", frame=f)
+        palo.keyframe_insert("rotation_euler", frame=f)
+        if con_mascara:                                                   # la palma del guante
+            meta = p.j["mano_l"].matrix_world @ Vector((0, -0.075 * s, -0.08 * s))
+        else:
+            meta = p.cabeza.matrix_world @ Vector((0.03 * s, -0.17 * s, 0.09 * s))
+        if f == llega:
+            donde = meta.copy()
+        giro = (0.3 + 0.9 * f, 0.4 * f, 0) if golpe < f < llega else (0.0, 0.0, 0.0)
+        if f <= golpe:
+            lugar = sale
+        elif f >= llega and con_mascara:
+            lugar, giro = meta, (math.radians(75), 0, 0)
+        elif f >= llega:                                                  # rebota y cae al hielo
+            t = (f - llega) / fps
+            lugar = donde + Vector((-1.5 * t, -1.6 * t, 1.3 * t - 4.9 * t * t))
+            if lugar.z < 0.05:
+                lugar.z = 0.05
+            else:
+                giro = (7 * t, 5 * t, 0)
+        elif f == (golpe + llega) // 2:                                   # sale raso y se levanta al final
+            lugar = sale.lerp(meta, 0.5) - Vector((0, 0, 0.16 * meta.z))
+        else:
+            lugar = None
+        if lugar is not None:
+            disco.location, disco.rotation_euler = lugar, giro
+            disco.keyframe_insert("location", frame=f)
+            disco.keyframe_insert("rotation_euler", frame=f)
+    for c in E.curvas(disco):
+        for k in c.keyframe_points:
+            k.interpolation = "LINEAR"
+    equipar(p)
+    equipar(q, portero=False)
+    suyo["en_mano"] = "rival"
+    _seguir([(suyo, q.j["mano_r"], (0, 0, 0))])
+    piso = 4.8
+    if con_cifra:
+        cifra(0.0, piso)
+    c = Vector((0.12, sitio.y, 3.2 if con_cifra else 1.95))
+    lejos = 9.7 if con_cifra else 9.2
+    juego = (corte + 1 if corte else 1, frames, c + Vector((-0.9, -lejos, 0.5)), c + Vector((-0.5, -lejos * 0.90, 0.3)), c, c + Vector((0.05, 0, 0)), 31)
+    r = {"ancho": 2.7, "mira_z": 2.4, "mira_fija": True, "cifra_lista": True, "tomas": [juego]}
+    if corte:
+        m = Vector((0.03, sitio.y - 0.55, 2.62))
+        lado = -1 if idx % 2 else 1
+        r["tomas"] = [(1, corte, m + Vector((1.5 * lado, -4.3, -0.15)), m + Vector((0.8 * lado, -3.7, -0.10)), m, m + Vector((0, 0, 0.03)), 46), juego]
+    return r
