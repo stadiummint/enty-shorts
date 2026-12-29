@@ -2402,6 +2402,12 @@ def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = N
 
 
 Y_CIFRA = 0.6                         # la hondura a la que escena3d pone el número grande
+# El piso del número de quien señala un objeto en su pedestal. Iba en 4.75 y 0.6 más atrás que la persona: visto desde abajo
+# se le venía encima de la cabeza (a 0.17 de la coronilla del muñeco y sobre la cara de Snow, que la lleva 0.44 más arriba),
+# así que la cámara no podía usar sus tomas bajas. En el Bernabéu son las únicas con la cabeza limpia, contra el cielo: de
+# frente la cruzan los anillos de la tribuna y desde arriba el círculo central (control de toda la cola del 28 dic, la
+# Bota de Oro de Hugo Sánchez). Ahora va a la hondura de quien señala y deja 0.8 sobre la coronilla de Snow (4.66).
+CIFRA_SOBRE_OBJETO = 5.5
 
 
 def _tablero(plan: dict, fps: int) -> None:
@@ -2912,8 +2918,10 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
         # a qué apunta: a la capa blanca del bloque, por su cara de enfrente (la mano quedaba sobre el marco del pizarrón y
         # no se sabía qué señalaba: L24, 60 y 202); o al objeto de la columna
         objetivo = Vector((0.72, -0.95, base - 0.2)) if capas else Vector((1.4, -0.4, base + 0.4 + alto / 2))
-        if con_cifra:
+        if con_cifra and en_mesa:
             arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.8)
+        elif con_cifra:                # junto al pedestal: a la hondura de quien señala y con aire sobre su coronilla
+            arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.8, y=0.0)
         marco = [] if en_mesa else _marco(-2.0, 2.05, 0.5, 4.4)
     elif con_cifra:
         # con la portería al fondo la cámara se aleja para verla entera: el número sube para no quedar pegado a la cabeza

@@ -3,6 +3,7 @@
   python -m unittest tests.test_lab3d -v
 """
 import ast
+import math
 import os
 import re
 import tempfile
@@ -774,6 +775,36 @@ class Laboratorio(unittest.TestCase):
         self.assertIn('o.get("texto") or o.get("a_cuadro")', abre)
         # y el tablero del marcador, que cuelga más abajo que su número, sube para no pegarse al pelo de quien lo señala
         self.assertIn('if plan.get("marcador"):', fuente.split("def _senala(")[1].split("\ndef ")[0])
+
+    def test_la_alberca_tiene_tribuna_en_las_cabeceras(self):
+        # control de toda la cola del 28 dic: la toma a lo largo de la alberca («discos», 133) veía el vacío donde se acaba
+        # la tribuna, que corre de un solo lado, y arriba de ella (HUECO_EN_EL_CIELO)
+        fuente = (ROOT / "sports" / "alberca_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("    _cabeceras()\n", fuente.split("def _alberca(")[1].split("\ndef ")[0])
+        cabeceras = fuente.split("def _cabeceras(")[1].split("\ndef ")[0]
+        self.assertIn("tira.copy()", cabeceras)                                   # la misma tribuna, con el mismo dibujo
+        self.assertIn("for lado in (-1, 1):", cabeceras)                          # en las dos puntas
+        self.assertIn("math.radians(90))", cabeceras)                             # de frente a quien mira a lo largo
+        self.assertIn("lazo.uv = (0.5, 0.998)", cabeceras)                        # arriba, el color de su última fila
+        self.assertIn("tira.parent", cabeceras)                                   # se mueve con el mundo: la esquina no se despega
+        (arriba,) = _constantes("alberca_lab3d.py", "ALTO_ARRIBA")
+        # desde 1.3 de alto y a 120 de la cabecera, la orilla de arriba del cuadro sube unos 14° sobre el horizonte: 31 de
+        # alto. La tribuna mide 25.6
+        self.assertGreaterEqual(25.6 + arriba, 2 * (1.3 + 120 * math.tan(math.radians(14))))
+
+    def test_el_numero_de_quien_senala_un_objeto_deja_usar_la_toma_baja(self):
+        # control de toda la cola del 28 dic (082, la Bota de Oro en el Bernabéu): de frente los anillos de la tribuna pasan
+        # por la cabeza y desde arriba, el círculo central; la toma baja la deja contra el cielo, pero el número iba 0.6 más
+        # atrás que la persona y en 4.75: visto desde abajo se le venía encima de la cabeza y la cámara no podía usarla
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        piso, cuerpo, altos = _constantes("escena_lab3d.py", "CIFRA_SOBRE_OBJETO", "CUERPO", "ALTO_CABEZA")
+        senala = fuente.split("def _senala(")[1].split("\ndef ")[0]
+        self.assertIn('P.Personaje("senala", (-0.55 if capas else -1.3 if nombre else -0.7, 0.0, 0), 2.3,', senala)
+        # la coronilla del muñeco de 2.3 queda en 4.22 (1.836 tamaños); la de Snow, 0.19 tamaños más arriba (`_sube_cabeza`)
+        extra = (cuerpo["snow"]["barbilla"][2] + altos["snow"]) - (cuerpo[None]["barbilla"][2] + altos[None])
+        self.assertGreaterEqual(piso - (1.836 + extra) * 2.3, 0.75)
+        self.assertIn("_cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.8, y=0.0)", senala)       # a la hondura de quien señala
+        self.assertIn("if con_cifra and en_mesa:\n            arriba = _cifra(plan, 0.0, 4.75, fps, maximo=3.8)", senala)   # la mesa del taller no cambia
 
 
 def _constantes(archivo: str, *nombres: str) -> list:
