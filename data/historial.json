@@ -1235,5 +1235,89 @@
     "facebook_id": "1560646919260900",
     "instagram_id": "17933318070443971",
     "en_lista": true
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "lumi-se-perdio-en-la-nieve",
+    "title_es": "¡Lumi se perdió en la nieve! ❄️",
+    "theme": "qué hacer si te pierdes",
+    "setting": "la nieve al atardecer",
+    "moral_es": "si te pierdes, quédate en un lugar y pide ayuda",
+    "youtube_id": "JUqJk_GDTAk",
+    "description_es": "¿Ya le enseñaste a tu peque qué hacer si se pierde? Lumi recuerda quedarse en un solo lugar y llamar. Un cuento tierno sobre la seguridad.",
+    "publicar_en": "2026-12-29T13:00:00Z",
+    "segundos": 35.0
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "quien-prende-el-farol",
+    "title_es": "¿Quién prende el farol, Enty? 🏮",
+    "theme": "ayudar sin presumir",
+    "setting": "la colina de noche",
+    "moral_es": "ayudar en secreto también se siente bonito",
+    "youtube_id": "YAahy390KIg",
+    "description_es": "¿Se puede ayudar sin que nadie se entere? Enty investiga quién prende el farol del camino cada noche. Un cuento con misterio suave sobre la bondad.",
+    "publicar_en": "2026-12-29T15:00:00Z",
+    "segundos": 38.9
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "la-piedra-que-parecia-tortuga",
+    "title_es": "¿Tortuga o sombrero, Tito? 🐢",
+    "theme": "cada quien ve distinto",
+    "setting": "la colina",
+    "moral_es": "dos amigos pueden ver lo mismo de forma distinta",
+    "youtube_id": "Box6_Ku0tOQ",
+    "description_es": "¿Y si los dos tienen razón? Los amigos encuentran una piedra y cada uno ve algo diferente. Un cuento sobre respetar otros puntos de vista.",
+    "publicar_en": "2026-12-29T17:00:00Z",
+    "segundos": 32.6
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "el-picnic-se-muda",
+    "title_es": "¡La lluvia mojó el picnic de Enty! 🧺",
+    "theme": "cambiar de plan",
+    "setting": "la cueva",
+    "moral_es": "cuando un plan cambia, puede salir otro igual de bonito",
+    "youtube_id": "krMI96vAeeY",
+    "description_es": "¿A tu peque le cuesta cuando cambian los planes? La lluvia moja el picnic y los amigos lo mudan de lugar. Un cuento sobre ser flexible.",
+    "publicar_en": "2026-12-29T21:00:00Z",
+    "segundos": 38.9
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "el-saludo-que-dio-la-vuelta",
+    "title_es": "¡El saludo de Nubi dio la vuelta! 👋",
+    "theme": "saludar",
+    "setting": "la playa",
+    "moral_es": "un saludo bonito puede cambiarle el día a alguien",
+    "youtube_id": "AkbDokMdt6c",
+    "description_es": "¿Cómo animar a tu peque a saludar? El buenos días de Nubi pasa de amigo en amigo hasta regresar. Un cuento alegre sobre la amabilidad.",
+    "publicar_en": "2026-12-29T23:00:00Z",
+    "segundos": 34.4
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "la-fresa-de-un-bocado",
+    "title_es": "¡Kiki se la comió de un bocado! 🍓",
+    "theme": "comer despacio",
+    "setting": "el estanque al atardecer",
+    "moral_es": "comer despacito deja disfrutar cada sabor",
+    "youtube_id": "3JTsUwZr-l8",
+    "description_es": "¿Tu peque come a toda prisa? Tito le enseña a Kiki a oler, morder y saborear. Un cuento tranquilo sobre comer despacio y disfrutar.",
+    "publicar_en": "2026-12-30T01:00:00Z",
+    "segundos": 38.3
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "kiki-camina-como-tito",
+    "title_es": "¡Kiki camina como Tito! 🐌",
+    "theme": "bromas que hacen reír a todos",
+    "setting": "la colina",
+    "moral_es": "una broma es buena cuando todos se ríen",
+    "youtube_id": "aQ56JhDOSWY",
+    "description_es": "¿Tu peque ya sabe cuándo una broma deja de ser divertida? Kiki imita a Tito y descubre que las mejores bromas hacen reír a todos. Un cuento sobre el respeto.",
+    "publicar_en": "2026-12-30T03:00:00Z",
+    "segundos": 36.4
   }
 ]
