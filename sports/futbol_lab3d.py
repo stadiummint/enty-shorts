@@ -17,6 +17,7 @@ from mathutils.geometry import convex_hull_2d
 
 import sports.personaje3d as P
 from sports import lab3d
+from sports import piernas_lab3d
 from sports import sets_lab3d as S
 from sports import tiempos as T
 
@@ -402,6 +403,12 @@ def solo_en(cosas, f0: int, f1: int) -> None:
     TOMAS.append((list(cosas), f0, f1))
 
 
+def tomas_de(cosa) -> list | None:
+    """[(primer cuadro, último)] de las tomas en que `cosa` (un objeto o un personaje) se ve, como las anotó `solo_en`; None
+    si no tiene ninguna: sale siempre."""
+    return [(f0, f1) for cosas, f0, f1 in TOMAS if any(c is cosa for c in cosas)] or None
+
+
 def aplicar_tomas(frames: int, con_actores: bool) -> None:
     """Prende y apaga cada cosa en su toma, y en el cambio de toma no hay barrido (el corte es limpio)."""
     ventanas: dict = {}
@@ -478,18 +485,30 @@ def _esquina(frames: int) -> list:
     return cosas + banderin(c, frames)
 
 
-def _espera(p, f0: int, f1: int, fps: int, mira: float) -> None:
-    """Detrás del balón, con el brazo en alto (la seña de quien va a cobrar) y luego lo baja para arrancar."""
-    x, y = p.raiz.location.x, p.raiz.location.y
-    n = max(1, f1 - f0)
+_SIN_DECIR = {"abre_l": 8.0, "abre_r": 8.0, "codo_l": 10.0, "codo_r": 10.0}      # lo que personaje3d pone si la pose no lo dice
+
+
+def _espera(p, f0: int, f1: int, fps: int, mira: float, lugar: tuple, arranca: dict | None = None) -> None:
+    """Detrás del balón (`lugar`), de pie. Si la espera da tiempo, levanta el brazo (la seña de quien va a cobrar) y lo
+    baja sin prisa (`lab3d.sena`). Al final va pasando de estar de pie a la primera pose de su carrera (`arranca`: los
+    ángulos de esa pose y dónde va la cadera, "pos"; `lab3d.arranque`): la carrera de producción empieza ya en plena
+    zancada. Los brazos van sueltos: cuelgan del hombro de quien lo actúa, como en la carrera que sigue."""
+    x, y = lugar
+    espera = (f1 + 1 - f0) / fps
     for f in range(f0, f1 + 1):
-        k = (f - f0) / n
         t = (f - f0) / fps
-        alto = min(1.0, k / 0.22) * (1 - max(0.0, (k - 0.72) / 0.28))
-        alto = alto * alto * (3 - 2 * alto)
+        alto = lab3d.sena(t, espera)
         b = math.sin(2 * math.pi * 0.7 * t)
-        p.pose(f, pos=Vector((x, y, p.alto_cadera - 0.01 * p.s)), mira=mira, inclina=2 + 2 * b * 0.5, cabeza=4 - 8 * alto, cabeza_gira=-18 * alto,
-               brazo_l=6 + 162 * alto, abre_l=10, codo_l=12, brazo_r=5 - 3 * b, codo_r=16, pierna_l=3, pierna_r=-3, rodilla_l=5, rodilla_r=5)
+        pos = Vector((x, y, p.alto_cadera - 0.01 * p.s))
+        pose = dict(inclina=2 + 2 * b * 0.5, cabeza=4 - 8 * alto, cabeza_gira=-18 * alto, brazo_l=6 + 162 * alto, abre_l=10, codo_l=12,
+                    brazo_r=5 - 3 * b, codo_r=16, pierna_l=3, pierna_r=-3, rodilla_l=5, rodilla_r=5)
+        k = lab3d.arranque(t, espera) if arranca else 0.0
+        if k > 0:
+            hacia = {n: v for n, v in arranca.items() if n != "pos"}
+            pose = {n: pose.get(n, _SIN_DECIR.get(n, 0.0)) + (hacia.get(n, _SIN_DECIR.get(n, 0.0)) - pose.get(n, _SIN_DECIR.get(n, 0.0))) * k
+                    for n in {*pose, *hacia}}
+            pos = pos.lerp(arranca["pos"], k)
+        p.pose(f, pos=pos, mira=mira, suelto_l=True, suelto_r=True, **pose)
 
 
 def _portero(p, f0: int, f1: int, vuela: int, fps: int) -> None:
@@ -497,7 +516,7 @@ def _portero(p, f0: int, f1: int, vuela: int, fps: int) -> None:
     s = p.s
     x0, y0 = p.raiz.location.x, p.raiz.location.y
     t_v = (vuela - f0) / fps
-    aire = 0.62                                       # segundos en el aire
+    aire = piernas_lab3d.AIRE                         # segundos en el aire
     claves = [(0.0, dict(brazo_l=26, brazo_r=26, abre_l=-48, abre_r=-48, codo_l=62, codo_r=62, inclina=14, cabeza=-8, ladea=0, gira=-14, cabeza_gira=-26)),
               (t_v - 0.34, dict(brazo_l=28, brazo_r=28, abre_l=-52, abre_r=-52, codo_l=55, codo_r=55, inclina=16, cabeza=-14, ladea=0, gira=-8, cabeza_gira=-20)),
               (t_v - 0.08, dict(brazo_l=-20, brazo_r=-20, abre_l=-30, abre_r=-30, codo_l=30, codo_r=30, inclina=22, cabeza=-22, ladea=4, gira=0, cabeza_gira=-8)),
@@ -507,23 +526,13 @@ def _portero(p, f0: int, f1: int, vuela: int, fps: int) -> None:
               (t_v + 1.5, dict(brazo_l=10, brazo_r=8, abre_l=-26, abre_r=-26, codo_l=26, codo_r=26, inclina=10, cabeza=12, ladea=0, gira=30, cabeza_gira=46))]
     for f in range(f0, f1 + 1):
         t = (f - f0) / fps - t_v
-        corre = max(0.0, min(1.0, (t + 0.34) / 0.96))                       # se va hacia el balón y con ese vuelo cae
-        corre = corre * corre * (3 - 2 * corre)
-        x = x0 + 0.8 * corre
+        ataja = piernas_lab3d.atajada(t, t_v, s, p.muslo_l, p.pierna_l, T.G, aire)      # la cadera y las piernas: sin cortes y con los pies en el piso
         a = dict(P._entre(claves, t + t_v))
-        paso = math.sin(2 * math.pi * 2.4 * (t + t_v)) if t < -0.34 else 0.0
-        if 0 <= t <= aire:
-            z = p.alto_cadera + 0.5 * T.G * aire * t - 0.5 * T.G * t * t
-            k = math.sin(math.pi * t / aire)
-            a.update(pierna_l=-6 * k, pierna_r=22 * k, rodilla_l=22 * k, rodilla_r=55 * k, tobillo_l=-26 * k, tobillo_r=-24 * k,
-                     abrep_l=-5 - 8 * k, abrep_r=-5)
-        else:
-            baja = 0.09 + 0.02 * paso if t < -0.2 else 0.09 + 0.07 * (1 - abs(t + 0.1) / 0.1) if t < 0 \
-                else 0.02 + 0.13 * math.exp(-((t - aire - 0.12) / 0.16) ** 2)
-            z = p.alto_cadera - baja * s
-            a.update(P._piernas_plantadas(p, z, 0.02 * s))
-            a.update(abrep_l=-10, abrep_r=-10)
-        p.pose(f, pos=Vector((x, y0, z)), mira=0.0, **a)
+        for lado in "lr":
+            a.update({f"pierna_{lado}": ataja[lado]["pierna"], f"rodilla_{lado}": ataja[lado]["rodilla"],
+                      f"tobillo_{lado}": ataja[lado]["tobillo"], f"abrep_{lado}": -ataja[lado]["abre"]})
+        pos = Vector((x0 + ataja["corre"], y0, p.base.z + p.alto_cadera + ataja["alto"]))
+        p.pose(f, pos=pos, mira=0.0, suelto_l=True, suelto_r=True, **a)     # sus brazos no van a ningún punto
 
 
 def _vuelo_a_gol(o, info: dict, f0: int, linea: int, fin, fps: int, frames: int) -> None:
@@ -594,9 +603,12 @@ def tiro(plan: dict, frames: int, fps: int, presenta) -> dict:
         cortes_.append(saque)
     p.raiz.location = Vector((salida.x, salida.y, p.alto_cadera))
     arranca = m["contacto"] - int(1.0 * fps)          # personaje3d.patear: el pie llega al balón un segundo después
-    if arranca > saque + 2:
-        _espera(p, saque, arranca - 1, fps, math.atan2(d.x, -d.y))
     toca = P.patear(p, arranca, fps, (salida.x, salida.y, 0), tuple(BALON_A), 0.0, R_BALON)
+    if arranca > saque + 2:                           # la espera, ya con la carrera puesta: termina en su primera pose
+        bpy.context.scene.frame_set(arranca)
+        primera = {**P._pose_actual(p), "pos": p.raiz.location.copy()}
+        hacia = p.raiz.rotation_euler.z               # y espera viendo hacia donde corre (a donde planta el pie), no al balón
+        _espera(p, saque, arranca - 1, fps, hacia, (salida.x, salida.y), primera)
     bola, _ = E.balon("futbol", tuple(BALON_A), R_BALON)
     bola.rotation_euler = (0.3, 0.2, 0.5)
     v0 = d * (13.0 if esquina else 15.0) + Vector((0, 0, 7.5 if esquina else 5.0))

@@ -80,6 +80,8 @@ Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para da
 `sports/futbol_lab3d.py` (portería, balón, tomas y el tiro), `sports/ciclismo_lab3d.py` (la moto, los cascos y las tomas de carretera),
 `sports/tenis_lab3d.py` (la raqueta y la pelota a su tamaño, botarla y pegarle), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) y
 `sports/sedes_lab3d.py` (los estadios y lugares reales de `data/sports/sedes.json`; `python -m sports.sedes_lab3d hoja.jpg` los pinta todos), `sports/lanzar_lab3d.py` (el pitcher, el pase y la jabalina),
+`sports/manos_lab3d.py` (la forma de cada mano y lo que dan una muñeca, un antebrazo y un codo: sin Blender, lo leen las pruebas y el control),
+`sports/pliegues_lab3d.py` (dónde se pliega la tela de cada prenda, cuánto según la pose y cómo cuelga: sin Blender, lo leen las pruebas y el vestuario),
 `sports/lluvia_lab3d.py` (la cancha con lodo, la lluvia y el zapato de tacos), `sports/alberca_lab3d.py` (la alberca con fondo), `sports/trofeos_lab3d.py` (las copas
 de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (el portero), `sports/publico_lab3d.py` (el público de las tribunas: a quién sienta, cómo lo viste y
 las reglas que lo miden), `sports/suelo_lab3d.py` (el grano de la arcilla y del pasto y las rayas gastadas) y
@@ -134,6 +136,87 @@ y su relieve (`suelo_lab3d.vestir`; el grano fino se apaga de 14 a 40 unidades d
 gastada deja ver el suelo que tiene junto). En la portería de futbol: `RED_DE_CUADRICULA` (el techo de la red cuelga menos de 4 cm),
 `RED_SIN_BASE` (sin el marco que la sujeta al piso) y `PORTERIA_SIN_SOMBRA`. `tests/test_lab3d.py` pinta el público de las 20 sedes que lo
 tienen (de 24) y de la tribuna sin sede y le pasa las mismas reglas, y repite sobre una grada llena la medida de la línea detrás de la cabeza.
+
+Tercera tanda de la lista (29 dic): las manos y las muñecas. `manos_lab3d.py` dice cada gesto dedo por dedo (cuánto dobla el
+nudillo, la falange media y la punta, cuánto se abre cada dedo y cuánto se opone el pulgar) y lo mide: `MANO_TIESA` (las tres falanges
+de un dedo doblado con el mismo ángulo), `DEDOS_PARALELOS`, `DEDOS_A_LA_MISMA_DISTANCIA`, `PUNO_DE_BLOQUE`, `PULGAR_SIN_OPOSICION` y
+`MANO_SIN_FORMA` (un gesto que solo existe en producción). La muñeca se mide contra el brazo que la lleva, en grados: `MUNECA_DOBLADA`
+y `MUNECA_DESVIADA` (más de 55 hacia la palma o hacia el dorso, 20 hacia el pulgar o 32 hacia el meñique; doblarse y desviarse cuenta
+junto), `ANTEBRAZO_TORCIDO` (gira más de 80 con la palma hacia abajo u 85 hacia arriba) y `MUNECA_A_SALTOS` (de un cuadro al siguiente
+cambia más de 28 grados la muñeca o 55 el giro). Se mide dos veces: en el control, y al vestir al actor con su propia malla
+(`actuacion_lab3d.medir_munecas`: lo imprime la muestra y lo deja en `munecas.json`). El muñeco no tiene muñeca y su brazo mide
+distinto que el de quien lo actúa (`escena_lab3d.CUERPO`: el hombro, el brazo y la mano del muñeco, de Rain y de Snow), así que hay
+dos casos. Lo que la mano **lleva** (la raqueta, la pelota de quien lanza): el actor copia los rumbos del brazo con que se diseñó la
+jugada y la mano sale de su antebrazo con el giro y el doblez que se le dan, dentro de lo que caben; lo que lleva se pone desde el
+principio donde va a caer su puño (`PUNO_FUERA_DE_SU_LUGAR` si al vestirlo queda a más de 0.035 tamaños). Lo que la mano **va a
+buscar** (el balón a dos manos, el manubrio): el agarre se escoge con las medidas de quien actúa y el control mide lo que ese agarre le
+pide a él (`manos_lab3d.al_sostener`). `sostener_balon` escoge dónde va cada palma, cuánto suben los dedos, hacia dónde va el codo y
+cuánto se aleja el balón del pecho para que la muñeca quepa en `SOSTIENE` (20 de flexión, 45 de extensión, 15 y 25 de desvío) mientras
+lo mece y lo ofrece, con el codo abajo del hombro y sin que el antebrazo entre al tronco; `en_la_barra` hace lo mismo con el manubrio
+(la palma encima y el codo donde ni la muñeca pasa de `EMPUNA` ni el antebrazo de su giro). Quien lanza: `CODO_CERRADO` (el camino de
+la mano no puede cerrar el codo a menos de 35 grados ni pasar por donde el codo da la vuelta) y la mano con la curva de
+`mano_al_lanzar`. En tenis, `MANO_LEJOS_DE_LA_RAQUETA` (en la espera la mano libre sostiene el cuello de la raqueta) y la raqueta de
+quien bota la pelota inclinada 14 grados hacia la cámara (`CUERDAS_A_CAMARA`). Y del encuadre: `PERSONA_LEJOS` (quien más se ve mide
+menos del 12% del alto del cuadro en la mitad de la toma; medido en las 335 escenas de la cola, el pitcher perdido medía del 4 al 5% y
+la escena buena más abierta, el 21%). Lo que ya se lanzó deja de contar para la cámara (`en_mano_hasta`).
+
+La tela de los actores (lista de SM, 97, 130, 160 y 161). Su ropa era la malla de reposo doblada con el esqueleto: lisa aunque la
+pierna subiera o el codo se doblara, e igual en todos. Cada prenda suelta lleva ahora pliegues donde el cuerpo se dobla
+(`pliegues_lab3d.ZONAS`: la corva, la ingle, el codo, la axila, el hombro y la cintura), con una fuerza que sale de la pose de cada
+cuadro (`ropa_lab3d.plegar`), y la caída de la tela en reposo (`pliegues_lab3d.caida`: pliegues largos que cuelgan, enteros en la
+orilla y casi nada en el pecho; el short cuelga más que el pantalón largo), corrida distinto en cada personaje para que dos
+camisetas no salgan iguales. Los pliegues levantan la malla y van pegados a la tela en reposo, para que no resbalen al moverse el
+cuerpo; solo la malla, sin relieve pintado encima: los dos a la vez dejaban manchas oscuras en la tela clara con la luz de lado.
+Al vestir se mide `TELA_SIN_PLIEGUES`: una coyuntura que en la toma se dobla más de la mitad de lo que da y su prenda sin pliegues
+ahí (otro paso le cambió el material o la fuerza no llegó). El short (97) tenía dos causas para la franja negra junto al muslo. Una:
+la pierna del short se abre y entre su orilla y el muslo se veía lo de adentro, sin luz; de la orilla sale ahora una vuelta de tela
+que sube y cierra contra la piel (`ropa_lab3d._fondo`): de 8 a 32 mm, más donde la orilla queda más abierta, y la orilla lleva filo
+(`FILO`). Bajita y pareja se veía como un tapón, y con la orilla redonda, como un rollo acolchonado; así, por abajo se ve hacia
+adentro de la pierna del short, en sombra. Otra: la máscara del actor esconde la piel de debajo de la ropa por vértices y una cara
+solo se dibuja con todos los suyos a la vista, así que en el actor alto (un anillo de malla cada 4 o 5 cm en el muslo) la piel
+dejaba de dibujarse 8 mm antes de la orilla del short de época y justo en la orilla del de voleibol; la piel de la pierna se
+dibuja ahora entera hasta 8 mm arriba de donde esa vuelta la toca (`ropa_lab3d._a_la_vista`). `HUECO_BAJO_EL_SHORT` mide, al
+vestir, lo que queda abierto entre la orilla libre del short y la piel que sí se dibuja (más de 5 mm). Medido el 29 dic en los dos
+actores y los 9 tipos de short: de 1 a 22 mm antes (22 con el short de época, 13 con el de voleibol y 9 con el de básquet en el
+actor alto) y 1 mm después. La regla medía al principio contra toda la piel, también la escondida, y daba 1 mm con el hueco a la
+vista: una regla se compara siempre con la imagen antes de darla por buena.
+
+La mano que cuelga y el pantalón (lista de SM, 114). Producción pone la muñeca del actor donde la tiene el muñeco, que es más
+angosto, de torso más corto y sin short con vuelo. En la escena de Alemania y Austria (111) las manos que colgaban entraban de 37
+a 72 mm en el short y un dedo salía por debajo de la orilla; el actor alto, con el torso 8 cm más largo que el muñeco, llevaba
+además el brazo estirado del todo, con el codo trabado, hacia una muñeca que no alcanzaba. `actuacion_lab3d.despegar` lo arregla
+cuadro por cuadro en la mano que no lleva nada: el brazo que el muñeco posó por ángulos (cuelga, se mece) y no alcanza su muñeca
+cuelga del hombro del actor con los rumbos del muñeco (`_a_su_alcance`), y se abre desde el hombro lo justo para que la mano libre
+la tela por 5 mm (`manos_lab3d.abrir`), igual que el muñeco abre el suyo para no chocar con su cadera; el brazo que iba a un punto
+corre la muñeca hacia afuera. Empujada derecho hacia afuera del muslo, la mano salía del short pero quedaba flotando 8 cm enfrente
+de él: de frente no se notaba y de lado sí, así que esta corrección se mira siempre de frente y de lado. Cada cuadro se resuelve
+solo: el video se arma en pedazos de 45 cuadros (`graficos.TROZO_3D`) que no se ven entre sí, y una corrección suavizada con los
+cuadros de junto habría brincado donde se unen dos pedazos (medido: la misma escena armada entera y en dos pedazos da lo mismo
+cuadro por cuadro). Para que tampoco brinque dentro de un pedazo, al medir la tela no se acaba de golpe en su orilla: sigue 5 cm
+más allá, cerrándose (`manos_lab3d.faldon`). Al vestir se miden `MANO_EN_LA_ROPA` (una mano metida más de 4 mm en el pantalón o en
+la pierna) y `MANO_A_BRINCOS` (lo que se corrió la muñeca cambia más de 1 cm de un cuadro al siguiente sin que la mano viaje).
+Como las demás reglas del vestir, solo salen al renderizar: se buscan en lo que imprime cada parte de un video de prueba.
+
+El brazo del muñeco se abre sin escalones (29 dic). Para no meter el brazo en su tronco o en su cadera, el muñeco de producción lo
+abre de 3 en 3 grados (`Personaje._abre_sin_choque`). Un brazo que cuelga y se mece al respirar cruzaba la orilla de ese choque y
+saltaba de un escalón a otro: 3 grados de golpe, 2.5 cm en la muñeca, en el muñeco y en quien lo actúa. En el laboratorio el brazo
+queda justo donde deja de chocar (`manos_lab3d.sin_escalon`, que `escena_lab3d` pone en lugar de la búsqueda de producción solo
+cuando corre el laboratorio; `personaje3d.py` no cambia, y cuando el laboratorio entre a los videos la corrección se pasa ahí). La
+regla `BRAZO_A_BRINCOS` lo mide en el control: el rumbo de un brazo que cambia más de 1.5 grados en un cuadro, y más de cuatro
+veces lo de los cuadros de junto, sin que sea un corte de cámara. En la escena del marcador (111) marcaba 2.9 grados y da 0.
+
+Cada escena empieza con su carpeta de texturas vacía (`escena3d.main`, 29 dic). La carpeta lleva el número del proceso
+(`/tmp/enty3d_tex_<número>`) y nadie la borraba al terminar; en una máquina que hace miles de escenas seguidas los números se
+repiten, y la escena nueva heredaba las texturas que se reutilizan si su archivo ya existe (el telón ampliado, el atardecer, los
+mosaicos): salía con el telón de otro estadio y, como la cámara lee esa imagen para no cortar una raya detrás de la cabeza, elegía
+otra toma. Se vio en 3 de unas 29 pasadas de la misma escena en la máquina de trabajo (3,637 carpetas viejas); en las máquinas de
+GitHub cada trabajo empieza limpio y no pasaba. Es el único cambio de esta tanda en un módulo que también usa producción.
+
+El control mide con las medidas de quien actúa. `ENTY_ACTOR_JUGADAS` dice quién: sin ella (así corre el control del pull request,
+con Blender 4.2) las personas son muñecos; con `ENTY_ACTOR_JUGADAS=todos` y Blender 5.2 o más nuevo son Rain y Snow, como en los
+videos de prueba, y la cámara puede elegir otra toma (la Bota de Oro y los partidos a la misma hora: desde arriba con muñecos, a
+ras del piso con actores). `ENTY_BLENDER_PYTHON` solo cambia de Blender, no de medidas: el 29 dic se vio que las pasadas «con el
+5.2» seguían midiendo muñecos. El control tiene que dar 0 de las dos formas.
 
 La tarea diaria «Laboratorio 3D de Enty Sports» (5:43 PM) hace la hoja de muestra con los actores (una por guion, 4 cuadros por
 escena para ver cómo se mueve), la critica con la skill `design-critique` (pedido de SM del 21 dic: «hasta llegar a un nivel
@@ -454,6 +537,25 @@ python -m salud.programa --tabla         # la programación del día
 | Stories: el hongo con dos lunares cortados, la fresa con forma de escudo y el farol como un rectángulo | «El gigante de lunares», «¿Qué quieres soñar hoy?» y «El recado que cambió» | dibujos nuevos en `enty/scene.py` |
 | Largos de Stories: el cero junto a un dibujo (se ve uno, no ninguno) | «Más y menos» | `largo.errores` pide el cero sin `item`; prueba en `tests/test_stories.py` |
 | Laboratorio 3D, segunda tanda de la lista de SM: el público era el mismo muñeco en cuadrícula, con los cinco colores de la ficha, igual de grande en todas las filas, sin sombra entre fila y fila, tan vivo como quien habla y sentado igual en el festejo; la tierra batida y el pasto, lisos como pintados y con las rayas recién pintadas; el cielo, un degradado con una sola franja de nubes; la red de la portería, una cuadrícula tiesa que se perdía contra la barda, y la portería sin sombra | lista del 28 dic (100, 135, 141, 162 a 164, 167, 169 a 173, 179, 189, 228 y L57): 119 y 111, y las 20 sedes con público | `publico_lab3d.py` (complexión, peinado, prenda y postura de cada quien, tonos apagados, filas más chicas al fondo, asientos vacíos y pasillos; con `festejar`, de pie y con los brazos arriba) y sus siete reglas; `suelo_lab3d.py` (grano, manchas y relieve en el material de la arcilla y del pasto, y rayas gastadas) con `PISO_LISO`; `sedes_lab3d.cielo` (bruma al horizonte y nubes por capas); `futbol_lab3d.porteria` (la red cuelga, cuadro de 12 cm, marco al piso y sombra tendida) con `RED_DE_CUADRICULA`, `RED_SIN_BASE` y `PORTERIA_SIN_SOMBRA`; pruebas en `tests/test_lab3d.py` |
+
+## Corregidos el 29 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Laboratorio 3D, tercera tanda de la lista de SM (7, 8, 9, 133, 145 y 146): manos tiesas, con los dedos juntos, paralelos y a la misma distancia, el puño como un bloque y el pulgar sin oponerse | Hojas del 27 dic y video de Roland Garros | `manos_lab3d.FORMAS`: cada falange con su ángulo, los dedos en abanico y el pulgar opuesto; reglas `MANO_TIESA`, `DEDOS_PARALELOS`, `DEDOS_A_LA_MISMA_DISTANCIA`, `PUNO_DE_BLOQUE` y `PULGAR_SIN_OPOSICION`; pruebas en `tests/test_lab3d.py` |
+| Laboratorio 3D (4 y 93): la muñeca que lleva la raqueta desviada, y la raqueta pegada a la mano con los dedos del lado contrario | Video de Roland Garros (119) | la raqueta va fija en el puño y se pone donde cae el puño de quien actúa (`tenis_lab3d._con_el_brazo`); reglas `MUNECA_DOBLADA`, `MUNECA_DESVIADA`, `ANTEBRAZO_TORCIDO`, `MUNECA_A_SALTOS`, `PUNO_FUERA_DE_SU_LUGAR` y `MANO_LEJOS_DE_LA_RAQUETA` |
+| Laboratorio 3D (147): al sostener el balón con las dos manos la muñeca cambiaba de ángulo de forma poco natural | Video de los partidos a la misma hora (111); con la regla, 22 escenas de 19 guiones de la cola | el agarre era uno solo para todos, con las manos planas en los costados y los codos abiertos: con la actriz la muñeca quedaba de 42 a 85 grados hacia el dorso. `manos_lab3d.sostener_balon` lo escoge para quien actúa |
+| Laboratorio 3D (4): las manos de los ciclistas y de quien guía la moto, con la muñeca de 41 a 67 grados hacia el dorso según quién actuara | Control del 29 dic (081, 090, 099, 116 y 125) | `manos_lab3d.en_la_barra`: la palma encima del manubrio y el codo donde la muñeca y el antebrazo caben |
+| Laboratorio 3D (4 y 5): al llevar la pelota atrás, la mano del pitcher pasaba pegada al hombro, el codo se cerraba a 16 grados y el brazo daba la vuelta en un cuadro; en la espera el antebrazo iba 56 grados más girado de lo que da, y con la actriz la muñeca se iba 100 grados de más | Control del 29 dic (117, 128 y 136) | la mano sube por delante del hombro hasta junto a la cabeza (`lanzar_lab3d._QUE_LANZA`), la pelota va en la mano (`manos_lab3d.mano_al_lanzar`) y la regla `CODO_CERRADO` vigila el camino |
+| Laboratorio 3D: la cámara de quien lanza se iba a 70 pasos para que cupiera el vuelo entero de la pelota, y la persona medía el 4% del alto del cuadro. Venía de la primera tanda (28 dic), que encuadra lo que alguien lleva en la mano; no llegó a ningún video | Hoja del pitcher (117), 29 dic | lo lanzado cuenta hasta que sale (`escena_lab3d._en_la_mano`); regla `PERSONA_LEJOS` |
+| Laboratorio 3D (130, 160 y 161): la ropa de los actores era rígida, sin pliegues al doblar la pierna o el brazo, y las arrugas de abajo de las camisetas eran iguales en todos | Hojas del 27 dic y videos de Roland Garros (119) y de los partidos a la misma hora (111) | `pliegues_lab3d` y `ropa_lab3d.arrugar` y `plegar`: pliegues donde el cuerpo se dobla, con la fuerza de la pose de cada cuadro, y la caída de la tela distinta en cada personaje; regla `TELA_SIN_PLIEGUES` |
+| Laboratorio 3D: con los pliegues pintados encima de la malla ya levantada, la luz de lado dejaba manchas oscuras en la camiseta blanca. Error de esta misma tanda; no llegó a ningún video | Vista de cerca de los partidos a la misma hora (111), 29 dic | los pliegues solo levantan la malla (`_relieve`, desplazamiento de verdad); prueba en `tests/test_lab3d.py` |
+| Laboratorio 3D (97): franja negra entre la orilla del short y el muslo. Se había dado por corregida el 28 dic y volvió con el short de época | Vista de cerca de los partidos a la misma hora (111) y banco de pruebas, 29 dic | dos causas: la pierna del short abierta (ahora cierra con una vuelta de tela, `_fondo`) y la piel del actor alto, que dejaba de dibujarse antes de la orilla (`_a_la_vista`); regla `HUECO_BAJO_EL_SHORT`, que mide contra la piel que sí se dibuja |
+| Laboratorio 3D (114): las manos que cuelgan, metidas de 37 a 72 mm en el short, con un dedo por debajo de la orilla; el actor alto, con el brazo estirado del todo hacia una muñeca que no alcanza | Vistas de cerca de los partidos a la misma hora (111), de frente y de lado, 29 dic | `actuacion_lab3d.despegar`: el brazo cuelga del hombro de quien actúa y se abre lo justo para librar la tela, cada cuadro por separado; reglas `MANO_EN_LA_ROPA` y `MANO_A_BRINCOS` |
+| Laboratorio 3D: la primera corrección de la fila 114 sacaba la mano del short y la dejaba flotando 8 cm enfrente del muslo; de frente no se notaba. Error de esta misma tanda; no llegó a ningún video | Vista de lado de esa escena, 29 dic | el brazo se abre desde el hombro (`manos_lab3d.abrir`) en vez de empujar la mano derecho hacia afuera del muslo; se mira de frente y de lado |
+| El brazo que cuelga brincaba 3 grados de un cuadro al siguiente (2.5 cm en la muñeca): el muñeco abre el brazo de 3 en 3 grados para no chocar con su cadera | Medición cuadro por cuadro de los partidos a la misma hora (111), 29 dic | en el laboratorio se abre justo hasta donde deja de chocar (`manos_lab3d.sin_escalon`); regla `BRAZO_A_BRINCOS` en el control |
+| La misma escena del laboratorio elegía a veces otra cámara y salía con el telón de otro estadio: heredaba la carpeta de texturas de un proceso anterior con el mismo número | 3 de unas 29 pasadas de la escena del marcador (111), 29 dic, en la máquina de trabajo; en las de GitHub no pasaba | `escena3d.main` vacía su carpeta de texturas al empezar; prueba `test_cada_escena_empieza_con_su_carpeta_de_texturas_vacia` |
+| El control «con el 5.2» seguía midiendo con las medidas del muñeco: las de los actores piden `ENTY_ACTOR_JUGADAS=todos`, y con ellas la cámara puede elegir otra toma que nadie había medido | Búsqueda del error de la carpeta de texturas, 29 dic | se pasa la cola completa con las medidas de los actores; queda escrito arriba cómo se corre cada forma |
 
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 

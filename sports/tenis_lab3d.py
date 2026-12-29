@@ -17,6 +17,7 @@ from mathutils import Matrix, Vector
 import sports.personaje3d as P
 from sports import futbol_lab3d as F
 from sports import lab3d
+from sports import manos_lab3d
 from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
 from sports import tiempos as T
@@ -565,45 +566,127 @@ def _ejes(mango: Vector, cara: Vector) -> Matrix:
     return Matrix((y.cross(z), y, z)).transposed()
 
 
-def en_mano(p, lado: str, ruta: dict, palma, dedos, polo) -> None:
-    """La raqueta sigue la `ruta` (centro del mango y giro, en el mundo) y la mano se cierra sobre el mango. `palma` y
-    `dedos`: hacia dónde queda la mano y hacia dónde van los dedos, vistos desde el mango en los ejes de la raqueta."""
+cuerpo = None                         # las medidas de quien actúa a cada muñeco (lo pone escena_lab3d: `cuerpo(p)`)
+R_MANGO = 0.0235 * LARGO              # el radio del mango, en tamaños del personaje
+
+
+def en_mano(p, lado: str, ruta: dict, brazos: dict) -> None:
+    """La raqueta sigue la `ruta` (centro del mango y giro, en el mundo) en el puño `lado`, cerrado sobre el mango siempre
+    igual: la raqueta no se mueve dentro de la mano (`manos_lab3d.dedos_en_raqueta`). `brazos`: los rumbos del brazo con
+    los que se puso en cada cuadro (`_con_el_brazo`); el actor pone así el suyo y la raqueta se va con su mano."""
     q = raqueta(LARGO * p.s, centrada=False)
     llevar(q, ruta)
-    p.agarres = [{"ruta": ruta, "r": 0.0235 * LARGO * p.s, "manos": {lado: (palma, dedos)}, "polos": {lado: polo}, "dedos": "manubrio"}]
+    p.agarres = [{"ruta": ruta, "r": R_MANGO * p.s, "manos": {lado: ((0.0, 1.0, 0.0), manos_lab3d.dedos_en_raqueta(lado))}, "dedos": "manubrio",
+                  "brazos": {lado: brazos}, "lleva": q.name}]
     p.dedos_actor = {k: v for k, v in getattr(p, "dedos_actor", {}).items() if k != lado}
     p.raqueta = q.name
 
 
-def al_lado(p, frames: int, lado: str) -> None:
-    """La raqueta en la mano que no señala, colgando hacia afuera y con las cuerdas de cara a la cámara. Iba con el aro hacia
-    adelante y las cuerdas viendo de lado: de frente se veía de canto, reducida a una línea roja (lista del 28 dic, 47)."""
-    s, sx, ruta = p.s, 1 if lado == "l" else -1, {}
-    sc = bpy.context.scene
+def _en_el_puno(quien: dict, lado: str, hombro, alto, ante, de_mano, s: float = 1.0) -> tuple:
+    """(centro del mango, hacia dónde va el aro, hacia dónde ven las cuerdas) de la raqueta fija en el puño `lado` de quien
+    actúa (`quien`: sus medidas), con su brazo saliendo de su `hombro` con los rumbos `alto` y `ante`, el antebrazo girado y
+    la muñeca doblada lo que dice `de_mano` = (giro, flexión, desvío), dentro de lo que dan (`manos_lab3d.GIRO` y `EMPUNA`).
+    Todo en el mismo marco (el mundo o el torso)."""
+    gira, flexion, desvio = de_mano
+    gira = max(-manos_lab3d.GIRO["pronacion"], min(manos_lab3d.GIRO["supinacion"], gira))
+    flexion, desvio = manos_lab3d.limitar(flexion, desvio, manos_lab3d.EMPUNA)
+    dedos, palma = manos_lab3d.mano_con(tuple(alto), tuple(ante), lado, gira, flexion, desvio)
+    aro, cuerdas = manos_lab3d.raqueta_de(dedos, palma, lado)
+    muneca = manos_lab3d.brazo_con(tuple(hombro), tuple(alto), tuple(ante), quien["brazo"] * s, quien["antebrazo"] * s)
+    puno = manos_lab3d.llevado(muneca, dedos, palma, manos_lab3d.PALMA * quien["nudillo"] * s, quien["palma"] * s, R_MANGO * s)
+    return Vector(puno), Vector(aro), Vector(cuerdas)
+
+
+def _su_brazo(p, lado: str) -> tuple:
+    """(su hombro, rumbo de su brazo alto, rumbo de su antebrazo) de quien actúa a `p`, en el mundo y en este cuadro. Su brazo
+    sale de su hombro (`cuerpo(p)`) con los rumbos del brazo del muñeco y, cuando la mano va abajo, abierto hacia afuera lo
+    que piden sus hombros y colgando a plomo (`manos_lab3d.con_sus_hombros`; el muñeco solo se queda con su brazo como
+    va, y la raqueta, en su mano): con los rumbos tal cual, a la tenista, de hombros 8 cm más
+    angostos que los del muñeco, el puño con la raqueta le quedaba delante de la cadera, enterrado en el short y con el
+    mango atravesando la tela (lista de SM, 114; MANO_EN_LA_ROPA de 97 mm, visto de frente y de lado el 29 dic)."""
+    s, sx = p.s, 1 if lado == "l" else -1
+    quien = cuerpo(p)
+    hx, hy, hz = quien["hombro"]
+    giro = p.torso.matrix_world.to_3x3().normalized()
+    hombro, codo, mano = (p.j[f"{k}_{lado}"].matrix_world.translation.copy() for k in ("hombro", "codo", "mano"))
+    suyo = hombro + giro @ (Vector((sx * (hx + HOMBRO_D[0]), hy - HOMBRO_D[1], hz - HOMBRO_D[2])) * s)     # del hombro del muñeco al suyo
+    arriba = p.raiz.matrix_world.to_3x3().normalized() @ Vector((0, 0, 1))             # el de la cadera, no el del torso
+    alto, ante = manos_lab3d.con_sus_hombros(tuple(suyo), tuple(hombro), tuple(mano), tuple(codo - hombro), tuple(mano - codo),
+                                             (quien["brazo"] + quien["antebrazo"]) * s, lado, tuple(arriba),
+                                             tuple(giro @ Vector((1, 0, 0))), a_plomo=quien["a_plomo"])
+    return suyo, Vector(alto), Vector(ante)
+
+
+def _con_el_brazo(p, lado: str, frames: int, de_mano) -> tuple:
+    """La raqueta, fija en el puño `lado` de principio a fin (lista del 28 dic, 4, 93 y 147): en cada cuadro va donde la deja
+    el brazo como ya está puesto, con el antebrazo girado y la muñeca doblada lo que diga `de_mano(cuadro)` = (giro, flexión,
+    desvío). Regresa (ruta, brazos): dónde va la raqueta y los rumbos del brazo alto y del antebrazo con los que se puso.
+
+    El brazo de quien actúa mide distinto que el del muñeco y sale de otro hombro (`cuerpo`): el actor copia los rumbos, no
+    dónde queda la mano, y su muñeca queda doblada igual que aquí. Por eso la raqueta se pone desde ahora donde va a caer
+    su puño. Antes se dejaba donde el muñeco tenía la mano (acortada a ojo) y el actor llevaba la suya hasta ahí: con otro
+    brazo, su antebrazo apuntaba a otro lado y la muñeca se doblaba hasta 22 grados de más (medido el 29 dic)."""
+    sc, s = bpy.context.scene, p.s
+    quien = cuerpo(p)
+    ruta, brazos = {}, {}
     for f in range(1, frames + 1):
         sc.frame_set(f)
         bpy.context.view_layer.update()
-        m = p.torso.matrix_world
-        t = (f - 1) / 30
-        g = m.to_3x3().normalized() @ _ejes(Vector((sx * (0.5 + 0.04 * math.sin(1.7 * t)), -0.12, -0.86)), Vector((0.0, -1.0, 0.12)))
-        ruta[f] = (m @ Vector((sx * 0.33 * s, -0.1 * s, -0.04 * s)), g)
+        suyo, alto, ante = _su_brazo(p, lado)
+        puno, aro, cuerdas = _en_el_puno(quien, lado, suyo, alto, ante, de_mano(f), s)
+        ruta[f] = (puno, _ejes(aro, cuerdas))
+        brazos[f] = (alto, ante)
     sc.frame_set(1)
-    # la mano por detrás del mango, con la palma hacia la cámara, y los dedos hacia abajo, un poco hacia el aro
-    en_mano(p, lado, ruta, (0.0, 1.0, 0.0), (sx * 0.87, 0.0, 0.5), (sx * 0.8, 0.6, -0.2))
+    return ruta, brazos
+
+
+def _mano_fija(p, lado: str, frames: int, cara, alza) -> tuple:
+    """(giro, flexión, desvío) con los que la mano `lado` lleva la raqueta toda la escena, con el brazo como ya está puesto:
+    los que, sin que la raqueta se mueva dentro del puño ni pasar de lo que dan la muñeca y el antebrazo, dejan lo más cerca
+    las cuerdas viendo hacia `cara` y el aro hacia `alza` (rumbos vistos desde el torso; las cuerdas se ven igual por sus
+    dos caras). De un cuadro a otro la raqueta se mece con el brazo, como una de verdad."""
+    sc = bpy.context.scene
+    brazos = []
+    for f in range(1, frames + 1, 3):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        _, alto, ante = _su_brazo(p, lado)
+        giro = p.torso.matrix_world.to_3x3().normalized()
+        brazos.append((tuple(alto), tuple(ante), giro @ Vector(cara).normalized(), giro @ Vector(alza).normalized()))
+    mejor = None
+    for alto, ante, c, a in brazos:
+        for de_cara in (1, -1):
+            e = manos_lab3d.empunar(alto, ante, tuple(de_cara * c), tuple(a), lado)
+            asi = (e["giro"] or 0.0, e["flexion"], e["desvio"])
+            lejos = 0.0
+            for alto2, ante2, c2, a2 in brazos:
+                aro, cuerdas = manos_lab3d.raqueta_de(*manos_lab3d.mano_con(alto2, ante2, lado, *asi), lado)
+                lejos += Vector(aro).angle(a2) + min(Vector(cuerdas).angle(c2), Vector(cuerdas).angle(-c2))
+            if mejor is None or lejos < mejor[0] - 1e-9:
+                mejor = (lejos, asi)
+    sc.frame_set(1)
+    return mejor[1]
+
+
+def al_lado(p, frames: int, lado: str) -> None:
+    """La raqueta en la mano que no señala, colgando hacia afuera y con las cuerdas de cara a la cámara. Iba con el aro hacia
+    adelante y las cuerdas viendo de lado: de frente se veía de canto, reducida a una línea roja (lista del 28 dic, 47). Va
+    en el puño del brazo que cuelga y se mece con él: antes se dejaba en un punto junto a la cadera, con la mano pegada con
+    los dedos escritos a mano, y la muñeca salía torcida (4)."""
+    sx = 1 if lado == "l" else -1
+    asi = _mano_fija(p, lado, frames, (0.0, -1.0, 0.12), (sx * 0.5, -0.12, -0.86))
+    ruta, brazos = _con_el_brazo(p, lado, frames, lambda f: asi)
+    en_mano(p, lado, ruta, brazos)
 
 
 def celebrar(p, frames: int) -> None:
-    """La raqueta en alto en la mano derecha mientras festeja, con las cuerdas hacia la cámara."""
-    ruta, sc = {}, bpy.context.scene
-    g = _ejes(Vector((-0.42, -0.12, 1)), Vector((-0.12, -1, 0)))
-    for f in range(1, frames + 1):
-        sc.frame_set(f)
-        bpy.context.view_layer.update()
-        hombro, mano = (p.j[k].matrix_world.translation for k in ("hombro_r", "mano_r"))
-        v = mano - hombro                                          # con el brazo estirado del todo, la mano del actor no llegaba
-        ruta[f] = (hombro + v * min(1.0, 0.37 * p.s / v.length), g)
-    sc.frame_set(1)
-    en_mano(p, "r", ruta, (0.0, 1.0, 0.0), (0.9, 0.0, 0.35), (-0.8, 0.3, -0.4))
+    """La raqueta en la mano derecha mientras festeja: en alto y con las cuerdas hacia la cámara cuando sube el puño, y
+    meciéndose con el brazo. Iba con un solo giro en el mundo para toda la escena y la mano pegada a ella con los dedos del
+    lado contrario (el aro le salía por el meñique): al subir y bajar el puño la muñeca quedaba desviada (lista del 28
+    dic, 93)."""
+    asi = _mano_fija(p, "r", frames, (-0.12, -1.0, 0.0), (-0.42, -0.12, 1.0))
+    ruta, brazos = _con_el_brazo(p, "r", frames, lambda f: asi)
+    en_mano(p, "r", ruta, brazos)
 
 
 SUYOS = {"raqueta", "pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra"}      # lo que se enseña botándolo en la raqueta
@@ -612,6 +695,7 @@ SUYOS = {"raqueta", "pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra"}
 # ---------------------------------------------------------------- botar la pelota en la raqueta
 
 BOTES: dict = {}                      # lo que bota en la raqueta: {nombre del objeto: {cuadro: dónde va}}, para la cámara y el control
+CUERDAS_A_CAMARA = 14.0               # grados que la raqueta de quien bota la pelota se inclina hacia la cámara: se le ven las cuerdas
 
 
 def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
@@ -624,35 +708,42 @@ def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
     p.cara_actor = "amable"
     p.dedos_actor = {"l": "relajada"}
     r = RADIO * s
-    alto = 0.21 * s                                                 # hasta dónde sube la pelota: al pecho, no a la cara
+    alto = 0.20 * s                                                 # hasta dónde sube la pelota: al pecho, no a la cara
     vuelo = 2 * math.sqrt(2 * alto / T.G)
     toque = 0.4
     raiz_z = p.alto_cadera
-    rumbo = Vector((0.80, -0.56, 0.06))
-    ruta, cuerdas = {}, {}
+    # la raqueta va fija en el puño: con la muñeca donde va, el aro al frente y a su izquierda y las cuerdas hacia arriba,
+    # `_empunar_clave` dice dónde va el codo y cómo quedan el antebrazo y la muñeca (la mano iba pegada con el aro saliendo
+    # por el meñique: lista del 28 dic, 4). Las cuerdas van un poco hacia la cámara (`CUERDAS_A_CAMARA`): acostada del todo
+    # y con el brazo casi estirado hacia abajo, la mano tenía que doblarse 46 grados hacia atrás, y de frente la raqueta
+    # era una raya (RAQUETA_DE_CANTO: la cámara no hallaba desde dónde verle las cuerdas sin que una línea del lugar le
+    # pasara por la cabeza; control del 29 dic en la cancha del US Open). Así la muñeca se dobla 25
+    donde = (-0.28, -0.25, 0.03)
+    inclina = math.radians(CUERDAS_A_CAMARA)
+    cara = Vector((0.0, -math.sin(inclina), math.cos(inclina)))
+    aro = Vector((0.80, -0.56, 0.06))
+    asi = _empunar_clave(donde, tuple(cara), tuple((aro - cara * aro.dot(cara)).normalized()))
     pr = pl = None
     for f in range(1, frames + 1):
         t = (f - 1) / fps
         k = ((t - toque) / vuelo) % 1.0                             # 0 = la pelota toca las cuerdas
         golpe = math.exp(-((min(k, 1 - k) * vuelo) / 0.075) ** 2)  # el empujón hacia arriba en cada toque
         mece = math.sin(1.1 * t)
-        c = Vector((-0.235 * s + 0.01 * s * mece, -0.27 * s, -0.005 * s + 0.03 * s * golpe))
-        cara = Vector((0.05 * math.sin(2.3 * t), 0.06 * math.sin(1.7 * t), 1))
-        g = _ejes(rumbo, cara)
+        muneca = Vector(donde) * s + Vector((0.01 * s * mece, 0.0, 0.03 * s * golpe))
         inc = 5.0 + 1.0 * mece
-        al = Matrix.Rotation(math.radians(inc), 3, "X")
         raiz = Vector((0.0, -0.2, raiz_z - 0.012 * s * golpe))
-        ruta[f] = (raiz + al @ c, al @ g)
-        cuerdas[f] = ruta[f][0] + ruta[f][1] @ Vector((0, 0, ARO * LARGO * s))
-        muneca = c + Vector((-0.045 * s, 0.045 * s, 0.0))
-        pr, (hr, cr) = P._brazo_hacia(s, -1, muneca, pr, polo=(-0.75, 0.45, -0.5))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, muneca, pr, polo=asi["polo"])
         libre = Vector((0.45 * s, -0.08 * s + 0.045 * s * math.sin(2.2 * t), 0.17 * s + 0.03 * s * math.sin(2.2 * t + 0.8)))       # el otro brazo hace equilibrio
         pl, (hl, cl) = P._brazo_hacia(s, 1, libre, pl, polo=(0.8, 0.4, -0.4))
         mira = _suave((t - 1.5) / 0.35) * (1 - _suave((t - 3.0) / 0.4)) if t < 4 else _suave((t - 4.4) / 0.35)      # ve la pelota y a ratos a la cámara
         p.pose(f, pos=raiz, mira=0.0, inclina=inc, cabeza=(17 - 5 * math.sin(math.pi * k)) * (1 - mira) - 4 * mira, cabeza_gira=4 * mece,
                eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, pierna_l=8 + 3 * golpe, pierna_r=8 + 3 * golpe,
                rodilla_l=16 + 6 * golpe, rodilla_r=16 + 6 * golpe, tobillo_l=8 + 3 * golpe, tobillo_r=8 + 3 * golpe, abrep_l=-7, abrep_r=-7)
-    en_mano(p, "r", ruta, (-0.25, 0.97, 0), (0.75, 0.2, 0.62), (-0.75, 0.45, -0.5))
+    # las cuerdas se mecen un poco, como en una mano de verdad: lo hace la muñeca, no la raqueta dentro del puño
+    ruta, brazos = _con_el_brazo(p, "r", frames, lambda f: (asi["giro"] + 2.5 * math.sin(2.3 * (f - 1) / fps),
+                                                            asi["flexion"] + 2.0 * math.sin(1.7 * (f - 1) / fps), asi["desvio"]))
+    cuerdas = {f: ruta[f][0] + ruta[f][1] @ Vector((0, 0, ARO * LARGO * s)) for f in ruta}
+    en_mano(p, "r", ruta, brazos)
     o = objeto3d(plan["objeto"], (0, 0, 0), 2 * r) if (plan.get("objeto") or "raqueta") != "raqueta" else pelota(r)
     o["sin_choque"], o.rotation_mode = 1, "XYZ"
     for f in range(1, frames + 1):
@@ -675,9 +766,7 @@ def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
 
 # ---------------------------------------------------------------- el peloteo: voleas junto a la red
 
-ALCANCE = 0.39                        # del hombro al puño, en tamaños del personaje: el brazo del actor es más corto que el del muñeco
 R_PELOTA = 0.15                       # la pelota en juego, al doble de la de verdad: a su tamaño era el 2% del ancho y se perdía
-ABRE = math.radians(50)               # la raqueta respecto al antebrazo: en la volea el aro va arriba de la muñeca
 
 # Cada golpe, clave por clave: (segundos respecto al contacto; el puño de la raqueta visto desde el torso [en tamaños del
 # personaje: +x a su izquierda, -y al frente, z sobre la cadera]; hacia dónde ven las cuerdas; hacia dónde sube el aro; la
@@ -692,13 +781,13 @@ GOLPES = {
               (-0.08, (-0.48, -0.29, 0.25), (0.10, -0.97, 0.21), (-0.30, 0.08, 0.95), (0.30, -0.26, 0.27), -17.0, 0.095, (0.15, 0.14), (0.14, 0.38), (0.06, -0.04)),
               (0.0, (-0.47, -0.36, 0.24), (0.08, -0.98, 0.19), (-0.30, 0.02, 0.95), (0.31, -0.23, 0.26), -9.0, 0.10, (0.16, 0.17), (0.16, 0.44), (0.06, -0.04)),
               (0.10, (-0.43, -0.44, 0.23), (0.12, -0.97, 0.17), (-0.30, -0.04, 0.95), (0.31, -0.21, 0.25), 1.0, 0.095, (0.16, 0.19), (0.16, 0.44), (0.06, -0.04)),
-              (0.36, (-0.24, -0.42, 0.21), (-0.50, -0.82, 0.15), (0.08, -0.22, 0.97), (0.20, -0.32, 0.25), 8.0, 0.055, (0.06, 0.08), (0.10, 0.20), (0.04, 0.0))),
+              (0.36, (-0.24, -0.42, 0.21), (-0.80, -0.55, 0.12), (0.25, -0.25, 0.93), (0.20, -0.32, 0.25), 8.0, 0.055, (0.06, 0.08), (0.10, 0.20), (0.04, 0.0))),
     # volea baja, de defensa: rodillas dobladas, la cara de la raqueta abierta: la pelota sale bombeada
     "baja": ((-0.30, (-0.48, -0.06, 0.12), (0.12, -0.88, 0.45), (-0.55, 0.20, 0.80), (0.28, -0.32, 0.26), -34.0, 0.13, (0.08, 0.0), (0.0, 0.0), (0.10, -0.05)),
              (-0.08, (-0.52, -0.27, 0.02), (0.06, -0.84, 0.54), (-0.68, 0.06, 0.72), (0.32, -0.24, 0.22), -14.0, 0.21, (0.20, 0.13), (0.18, 0.40), (0.10, -0.05)),
              (0.0, (-0.52, -0.34, 0.0), (0.05, -0.82, 0.57), (-0.70, 0.0, 0.70), (0.33, -0.22, 0.21), -8.0, 0.23, (0.21, 0.16), (0.20, 0.46), (0.10, -0.05)),
              (0.10, (-0.49, -0.42, 0.03), (0.08, -0.80, 0.58), (-0.66, -0.06, 0.74), (0.33, -0.20, 0.20), 0.0, 0.21, (0.21, 0.18), (0.20, 0.46), (0.10, -0.05)),
-             (0.38, (-0.25, -0.42, 0.20), (-0.50, -0.82, 0.15), (0.08, -0.22, 0.97), (0.20, -0.32, 0.25), 6.0, 0.06, (0.08, 0.08), (0.12, 0.22), (0.06, 0.0))),
+             (0.38, (-0.25, -0.42, 0.20), (-0.80, -0.55, 0.12), (0.25, -0.25, 0.93), (0.20, -0.32, 0.25), 6.0, 0.06, (0.08, 0.08), (0.12, 0.22), (0.06, 0.0))),
     # volea alta, la del punto: la raqueta sube atrás de la cabeza, la mano libre señala la pelota y el golpe va hacia abajo
     "alta": ((-0.34, (-0.40, 0.10, 0.60), (0.20, -0.55, 0.80), (-0.10, 0.50, 0.86), (0.20, -0.30, 0.66), -46.0, 0.03, (0.04, -0.04), (0.0, 0.0), (0.05, -0.10)),
              (-0.09, (-0.36, -0.12, 0.84), (0.10, -0.90, 0.38), (-0.08, 0.20, 0.97), (0.24, -0.30, 0.52), -20.0, -0.02, (0.08, 0.10), (0.08, 0.30), (0.05, -0.10)),
@@ -707,10 +796,10 @@ GOLPES = {
              (0.30, (-0.02, -0.46, 0.20), (-0.30, -0.55, -0.75), (0.30, -0.70, 0.30), (0.24, -0.24, 0.18), 36.0, 0.09, (0.07, 0.22), (0.10, 0.40), (0.07, 0.12)),
              (0.62, (-0.20, -0.36, 0.16), (-0.70, -0.60, -0.10), (0.25, -0.40, 0.85), (0.18, -0.32, 0.22), 10.0, 0.05, (0.05, 0.16), (0.10, 0.36), (0.07, 0.12))),
     # se estira de revés hacia la pelota que ya pasó: no llega
-    "estira": ((-0.26, (-0.14, -0.36, 0.16), (0.60, -0.78, 0.15), (-0.25, -0.20, 0.94), (0.16, -0.36, 0.24), 14.0, 0.08, (-0.10, 0.0), (0.0, 0.0), (0.0, 0.0)),
-               (-0.04, (-0.10, -0.52, 0.06), (0.35, -0.85, 0.40), (0.55, -0.30, 0.75), (0.30, -0.10, 0.20), 50.0, 0.20, (-0.36, 0.06), (-0.62, 0.14), (0.0, 0.0)),
-               (0.12, (-0.06, -0.54, 0.0), (0.30, -0.85, 0.42), (0.62, -0.32, 0.70), (0.32, -0.06, 0.18), 58.0, 0.23, (-0.42, 0.07), (-0.66, 0.15), (0.0, 0.0)),
-               (0.55, (-0.16, -0.38, 0.06), (0.30, -0.90, 0.25), (0.20, -0.20, 0.95), (0.20, -0.24, 0.16), 22.0, 0.10, (-0.26, 0.04), (-0.50, 0.10), (-0.10, 0.02))),
+    "estira": ((-0.26, (-0.14, -0.36, 0.16), (-0.20, -0.90, 0.40), (0.80, -0.53, 0.27), (0.16, -0.36, 0.24), 14.0, 0.08, (-0.10, 0.0), (0.0, 0.0), (0.0, 0.0)),
+               (-0.04, (-0.10, -0.52, 0.06), (-0.20, -0.90, 0.40), (0.91, -0.37, -0.18), (0.30, -0.10, 0.20), 50.0, 0.20, (-0.36, 0.06), (-0.62, 0.14), (0.0, 0.0)),
+               (0.12, (-0.06, -0.54, 0.0), (-0.20, -0.90, 0.40), (0.91, -0.37, -0.18), (0.32, -0.06, 0.18), 58.0, 0.23, (-0.42, 0.07), (-0.66, 0.15), (0.0, 0.0)),
+               (0.55, (-0.16, -0.38, 0.06), (-0.20, -0.90, 0.40), (0.81, -0.32, -0.49), (0.20, -0.24, 0.16), 22.0, 0.10, (-0.26, 0.04), (-0.50, 0.10), (-0.10, 0.02))),
 }
 # después del punto: quien lo perdió baja la raqueta y la cabeza; quien lo ganó aprieta el puño
 PIERDE = ((-0.26, -0.10, 0.0), (-0.60, -0.75, 0.25), (0.20, -0.75, -0.60), (0.24, -0.10, 0.06), 6.0, 0.02, (-0.20, 0.02), (-0.40, 0.06), (-0.10, 0.02))
@@ -734,23 +823,73 @@ def _claves(golpes: list, final: tuple | None, t_final: float) -> list:
     return out
 
 
-def _empunada(codo: Vector, mano: Vector, cara: Vector, alza: Vector) -> tuple:
-    """(giro de la raqueta, hacia dónde van los dedos vistos desde ella). Las cuerdas ven hacia `cara`; el mango sigue la
-    línea del antebrazo acostada sobre el plano de las cuerdas y el aro se levanta de ahí hacia `alza`: la muñeca se dobla
-    hacia atrás, como en una volea, y no hacia los lados."""
-    brazo = (mano - codo).normalized()
-    n = cara.normalized()
-    plano = brazo - n * brazo.dot(n)
-    if plano.length < 0.15:
-        plano = alza - n * alza.dot(n)
-    plano.normalize()
-    sube = alza - n * alza.dot(n)
-    sube -= plano * sube.dot(plano)
-    if sube.length < 1e-3:
-        sube = n.cross(plano)
-    sube.normalize()
-    g = _ejes(plano * math.cos(ABRE) + sube * math.sin(ABRE), n)
-    return g, g.transposed() @ brazo
+HOMBRO_D = (-0.22, 0.0, 0.47)         # el hombro derecho del muñeco en su torso, en tamaños del personaje (personaje3d._brazo_hacia)
+L_ALTO = 0.28                         # del hombro al codo
+L_ANTE = 0.29                         # y del codo a la mano
+POLO = (-0.6, 0.5, -0.6)              # hacia donde va el codo de la raqueta si nada pide otra cosa: afuera, atrás y abajo
+PESO_CODO = 0.15                      # lo que cuesta mover el codo de ahí, en grados de raqueta por grado de codo
+TOPE_CODO_ADENTRO = 0.5               # cuánto puede apuntar el codo hacia el otro lado del cuerpo (calidad3d avisa desde 0.7)
+CUELLO = 0.22                         # dónde sostiene la raqueta la mano libre mientras espera: a esta parte de su largo, desde el puño
+POLO_LIBRE = (0.6, 0.3, -0.7)         # hacia donde va el codo de la mano libre: afuera, atrás y abajo
+
+
+def _brazo_muneco(mano: Vector, polo: Vector, sx: int = -1) -> tuple:
+    """(codo, mano) del brazo del muñeco (`sx`: -1 el derecho, 1 el izquierdo), en su torso y en tamaños del personaje, cuando
+    la mano va a `mano` con el codo hacia `polo`: la misma cuenta de `personaje3d._brazo_hacia`."""
+    h = Vector((-sx * HOMBRO_D[0], HOMBRO_D[1], HOMBRO_D[2]))
+    linea = Vector(mano) - h
+    largo = max(abs(L_ALTO - L_ANTE) + 1e-4, min(linea.length, (L_ALTO + L_ANTE) * 0.985))
+    n = linea.normalized()
+    polo = Vector(polo)
+    m = polo - n * polo.dot(n)
+    m = m.normalized() if m.length > 1e-4 else Vector((sx, 0, 0))
+    ca = (L_ALTO ** 2 + largo ** 2 - L_ANTE ** 2) / (2 * L_ALTO * largo)
+    return h + n * (L_ALTO * ca) + m * (L_ALTO * math.sqrt(max(0.0, 1 - ca * ca))), h + n * largo
+
+
+def _al_cuello(quien: dict, cuello: Vector) -> Vector:
+    """Dónde va la muñeca izquierda (en el torso, en tamaños del personaje) para que la palma de quien actúa quede en el
+    `cuello` de la raqueta. La mano libre sigue a su antebrazo, y el antebrazo cambia con dónde va la muñeca: se busca en
+    tres vueltas (cambia poco de una a otra)."""
+    largo = manos_lab3d.PALMA * quien["nudillo"]
+    muneca = cuello + Vector((0.7, 0.7, -0.15)).normalized() * largo
+    for _ in range(3):
+        codo, llega = _brazo_muneco(muneca, POLO_LIBRE, 1)
+        muneca = cuello - (llega - codo).normalized() * largo
+    return muneca
+
+
+def _empunar_clave(der, cara, alza) -> dict:
+    """Cómo se lleva la raqueta en una clave del peloteo (lista del 28 dic, 93 y 147). La jugada dice dónde va el puño, hacia
+    dónde ven las cuerdas y hacia dónde sube el aro; aquí se elige lo que la jugada no dice y un tenista sí decide: con qué
+    cara de las cuerdas (la palma queda detrás de una o de la otra) y dónde pone el codo, para que la raqueta quede así sin
+    torcer la muñeca ni el antebrazo más de lo que dan (`manos_lab3d.empunar`). Regresa el codo (`polo`), la mano (`giro`
+    del antebrazo, `flexion` y `desvio` de la muñeca), `cede` (grados que la raqueta quedó de lo pedido) y `lado` (1: la
+    palma detrás de la cara que pide la jugada; -1: detrás de la otra)."""
+    h, mano = Vector(HOMBRO_D), Vector(der)
+    n = (mano - h).normalized()
+    e1 = Vector(POLO) - n * Vector(POLO).dot(n)
+    e1.normalize()
+    e2 = n.cross(e1)
+    mejor = None
+    for paso in range(-9, 10):
+        fi = math.radians(10 * paso)
+        polo = e1 * math.cos(fi) + e2 * math.sin(fi)
+        codo, llega = _brazo_muneco(mano, polo)
+        # el codo no va dentro del cuerpo, ni tras la espalda, ni en alto; no apunta hacia el otro lado del cuerpo ni, con el
+        # brazo abajo, hacia arriba (CODO_AL_REVES), y el antebrazo no entra al tronco (BRAZO_ATRAVIESA_CUERPO): se mide con
+        # la forma del tronco y del codo a la muñeca. Se medía con una caja y desde un quinto del antebrazo: con una clave
+        # que la muñeca no podía dar, el codo quedó dentro del cuerpo (control del 29 dic, cuadro 56 del peloteo)
+        feo = max(0.0, codo.x + 0.13) + max(0.0, codo.y - 0.10) + max(0.0, codo.z - 0.52) + max(0.0, polo.x - TOPE_CODO_ADENTRO)
+        feo += max(0.0, polo.z - 0.3) if n.z < -0.5 else 0.0
+        feo += sum(max(0.0, manos_lab3d.hondo_en_tronco(tuple(codo + (llega - codo) * (k / 5)), manos_lab3d.TRONCO) + manos_lab3d.LIBRE) for k in range(6))
+        feo *= 300
+        for lado in (1, -1):
+            e = manos_lab3d.empunar(tuple(codo - h), tuple(llega - codo), tuple(lado * Vector(cara)), tuple(alza), "r")
+            costo = e["cede"] + feo + PESO_CODO * abs(10 * paso)
+            if mejor is None or costo < mejor["costo"] - 1e-6:
+                mejor = {"costo": costo, "polo": tuple(polo), "lado": lado, "giro": e["giro"], "flexion": e["flexion"], "desvio": e["desvio"], "cede": e["cede"]}
+    return mejor
 
 
 def _pierna(p, lado: str, raiz: Vector, mira: float, tobillo: Vector) -> dict:
@@ -840,7 +979,13 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
         else:                                                        # ella: a la cintura, y la última, alta y hacia abajo
             lista = [(t, "alta" if k == len(mios) - 1 else "volea") for k, t in enumerate(mios)]
             claves = _claves(lista, GANA, tgana + 1.25)
+        # la raqueta, clave por clave: con qué cara, dónde va el codo y cómo quedan la muñeca y el antebrazo
+        llevar_asi = [_empunar_clave(c[1], c[2], c[3]) for c in claves]
+        codos = [(c[0], k["polo"]) for c, k in zip(claves, llevar_asi)]
+        de_mano = [(c[0], k["giro"], k["flexion"], k["desvio"]) for c, k in zip(claves, llevar_asi)]
         al_mundo = Matrix.Rotation(rumbo, 3, "Z")
+        mide = cuerpo(p)
+        en_el_cuello = []                                            # los cuadros en que la mano libre sostiene la raqueta
         pr = pl = None
         pies0 = {lado: Vector((x, y, 0)) + al_mundo @ Vector((sx * 0.2 * s, 0, 0.03 * s)) for lado, sx in (("l", 1), ("r", -1))}
         for f in range(1, frames + 1):
@@ -860,8 +1005,19 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
             brinco = max(0.0, math.cos(2 * math.pi * fase)) ** 8 if t < tgana - 0.3 else 0.0
             raiz = Vector((x, y, 0)) + al_mundo @ Vector((-paso[0] * s, -paso[1] * s, 0))
             raiz.z = p.alto_cadera - (baja + 0.006 * mece) * s + 0.03 * s * brinco
-            pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=(-0.6, 0.5, -0.6))
-            pl, (hl, cl) = P._brazo_hacia(s, 1, izq * s, pl, polo=(0.6, 0.3, -0.7))
+            codo_r = P._curva(codos, t)[0]
+            pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=tuple(codo_r))
+            # en espera, la mano libre sostiene el cuello de la raqueta, donde de verdad queda (lista del 28 dic, 241): la
+            # raqueta va en el puño de quien actúa, que no cae donde el del muñeco, y la mano se quedaba a un palmo de ella
+            en_espera = 1 - _suave(((izq - Vector(LISTO[3])).length - 0.02) / 0.10)
+            if en_espera > 0:
+                codo_m, mano_m = _brazo_muneco(der, codo_r)
+                suyo = Vector((-mide["hombro"][0], mide["hombro"][1], mide["hombro"][2]))
+                puno, aro, _ = _en_el_puno(mide, "r", suyo, codo_m - Vector(HOMBRO_D), mano_m - codo_m, P._curva(de_mano, t)[:3])
+                izq = izq.lerp(_al_cuello(mide, puno + aro * (CUELLO * LARGO)), en_espera)
+                if en_espera > 0.999:
+                    en_el_cuello.append(f)
+            pl, (hl, cl) = P._brazo_hacia(s, 1, izq * s, pl, polo=POLO_LIBRE)
             piernas = {}
             for lado, pie in (("l", pie_l), ("r", pie_r)):
                 tob = pies0[lado] + al_mundo @ Vector((-pie[0] * s, -pie[1] * s, 0.03 * s * brinco))
@@ -874,24 +1030,25 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
         # de principio a fin: lista del 28 dic, 28)
         p.cara_actor = "atento"
         p.caras = [(1, "atento"), (int((tgana + 0.9) * fps), "triste" if quien else "risa")]
-        ruta, dedos = {}, None
-        for f in range(1, frames + 1):
+        # La raqueta se acomoda al brazo, no al revés (lista del 28 dic, 93 y 147): va fija en el puño, y de una clave a
+        # otra lo que cambia es lo que cambia en un brazo de verdad (el giro del antebrazo y el doblez de la muñeca), cada
+        # cosa poco a poco. Antes la mano iba pegada a la raqueta con el giro del último golpe para toda la escena: fuera de
+        # ese cuadro la muñeca quedaba doblada 95 grados o más, y de un cuadro a otro saltaba hasta 150
+        ruta, brazos = _con_el_brazo(p, "r", frames, lambda f: P._curva(de_mano, (f - 1) / fps))
+        for f, de_quien in golpes:
+            if de_quien != quien or f not in ruta:
+                continue
             sc.frame_set(f)
             bpy.context.view_layer.update()
-            t = (f - 1) / fps
-            _, cara, alza, *_ = P._curva(claves, t)
-            codo, mano = (p.j[k].matrix_world.translation for k in ("codo_r", "mano_r"))
-            m = p.torso.matrix_world.to_3x3().normalized()
-            g, d = _empunada(codo, mano, m @ cara, m @ alza)
-            hombro = p.j["hombro_r"].matrix_world.translation
-            v = mano - hombro
-            ruta[f] = (hombro + v * min(1.0, ALCANCE * s / v.length), g)       # hasta donde llega la mano del actor
-            if (f, quien) in golpes:
-                dedos = d
-                normal[f] = g @ Vector((0, -1, 0))
-                donde[f] = ruta[f][0] + g @ Vector((0, -(R_PELOTA + 0.02), ARO * LARGO * s))
-        en_mano(p, "r", ruta, (0.0, 1.0, 0.0), tuple(dedos), (-0.6, 0.4, -0.6))
+            g = ruta[f][1]
+            pide = p.torso.matrix_world.to_3x3().normalized() @ P._curva(claves, (f - 1) / fps)[1]     # hacia donde pide la jugada las cuerdas
+            pega = 1 if pide.dot(g @ Vector((0, -1, 0))) > 0 else -1                                  # la cara que recibe la pelota
+            normal[f] = g @ Vector((0, -pega, 0))
+            donde[f] = ruta[f][0] + g @ Vector((0, -pega * (R_PELOTA + 0.02), ARO * LARGO * s))
+            p.empuna = getattr(p, "empuna", []) + [(f, round(math.degrees(pide.angle(normal[f])), 1), pega)]
+        en_mano(p, "r", ruta, brazos)
         p.raqueta_ruta = ruta
+        p.en_el_cuello = en_el_cuello
     sc.frame_set(1)
     o, _ = E.balon("tenis", tuple(donde[golpes[1][0]]), R_PELOTA, nombre="pelota_tenis")
     o["sin_choque"] = 1

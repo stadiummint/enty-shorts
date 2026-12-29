@@ -9,9 +9,11 @@ import bpy
 from mathutils import Matrix, Vector
 
 import sports.personaje3d as P
+from sports import manos_lab3d
 from sports import sets_lab3d as S
 
 E = None                                 # el módulo escena3d que corre (lo pone escena_lab3d)
+cuerpo = None                            # las medidas de quien actúa a cada muñeco (lo pone escena_lab3d)
 RADIO = 0.13
 CUCHILLA = 0.034                         # lo que miden las cuchillas de los patines, en partes de la escala del personaje
 
@@ -30,8 +32,13 @@ def calzar(p) -> None:
 
 def _seguir(cosas: list) -> None:
     """Cada cosa va con su articulación, cuadro por cuadro: (objeto, vacío, dónde va en sus coordenadas). No cuelga del muñeco
-    porque lo que cuelga de él se esconde cuando entra el actor."""
+    porque lo que cuelga de él se esconde cuando entra el actor. Lo que va con una mano queda anotado en `lleva`: quien
+    actúa al muñeco deja esa mano donde va la del muñeco (actuacion_lab3d.con_sus_rumbos), o el palo se quedaría flotando."""
     sc = bpy.context.scene
+    for q in P.PERSONAJES:
+        for lado in "lr":
+            if any(j is q.j[f"mano_{lado}"] for _, j, _ in cosas):
+                q.__dict__.setdefault("lleva", {"l": set(), "r": set()})[lado].update(range(1, sc.frame_end + 1))
     for f in range(1, sc.frame_end + 1):
         sc.frame_set(f)
         bpy.context.view_layer.update()
@@ -122,6 +129,9 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
     q.dedos_actor = {"r": "puno", "l": "puno"}
     calzar(q)
     dulce = P.bate(q, golf=True, hockey=True)
+    for o in [o for o in q.j["mano_r"].children if o.get("utileria")]:      # del palo de producción solo hace falta dónde pega
+        o.pop("utileria", None)                                              # (`dulce`): el que se ve es el de aquí (`suyo`),
+        o.hide_render = True                                                 # con el muñeco y con quien lo actúa
     suyo = _palo(s)
     suyo.data.transform(Matrix.Translation((0, 0, -0.79 * s)))           # en las coordenadas de la mano: la hoja, hasta abajo
     ini = max(1, golpe - int(0.55 * fps))
@@ -136,6 +146,10 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
     sale += Vector((-0.05, 0.28, 0))
     sale.z = 0.05
     pr = pl = None
+    quien = cuerpo(p) if cuerpo else {"hombro": (0.22, 0.0, 0.47), "brazo": 0.28, "antebrazo": 0.29}
+    hombros = {sx: Vector((sx * quien["hombro"][0], quien["hombro"][1], quien["hombro"][2])) * s for sx in (1, -1)}     # en su torso
+    brazo = (quien["brazo"] + quien["antebrazo"]) * s
+    p.lleva = {"l": set(), "r": set(range(1, frames + 1))}                # la mano del palo no va suelta nunca: lo lleva
     for f in range(1, frames + 1):
         t, u = (f - 1) / fps, (f - llega) / fps
         vaiven = math.sin(2 * math.pi * 0.55 * t)
@@ -158,7 +172,11 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
             pide = pide.lerp(Vector((0.10, -0.24, 0.62)) * s, _suave((u - 0.12) / 0.30))
         if u > 0.5:                                                       # respira: ni un momento congelado
             pide = pide + Vector((0.012 * vaiven, 0, 0.035 * math.sin(2 * math.pi * 0.7 * t))) * s
-        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector((-0.30, -0.36, 0.02 + 0.035 * vaiven)) * s, pr, polo=(-0.7, 0.3, -0.4))
+        # las dos manos, a donde alcanza quien lo actúa: el actor alto tiene los hombros más arriba y no llegaba al punto del
+        # palo, junto a la rodilla (le faltaban 7 cm): el palo se quedaba donde va la mano del muñeco, a 36 mm de la suya
+        palo_en = manos_lab3d.al_alcance(tuple(Vector((-0.30, -0.36, 0.02 + 0.035 * vaiven)) * s), tuple(hombros[-1]), brazo)
+        pide = Vector(manos_lab3d.al_alcance(tuple(pide), tuple(hombros[1]), brazo))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector(palo_en), pr, polo=(-0.7, 0.3, -0.4))
         pl, (hl, cl) = P._brazo_hacia(s, 1, pide, pl, polo=(0.7, 0.3, -0.5))
         _baja(p, f, sitio + Vector((0.05 * vaiven, 0, 0)), hondo, inclina=inclina, ladea=ladea, cabeza=cab, cabeza_gira=gira,
               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl)

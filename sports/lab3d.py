@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -289,6 +290,97 @@ def momentos(plan: dict, dur: float) -> dict:
         if dur >= m["red"] + 0.85 + 1.0:
             m["festejo"] = m["red"] + 0.85
     return {k: round(v, 3) for k, v in m.items()}
+
+
+
+SENA_SUBE, SENA_ARRIBA, SENA_BAJA = 0.45, 0.25, 0.5      # segundos: quien va a cobrar levanta el brazo, lo deja arriba y lo baja
+ARRANQUE = 0.33                                          # y en este último tramo de la espera pasa a la primera pose de la carrera
+
+
+def _poco_a_poco(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def sena(t: float, espera: float) -> float:
+    """Cuánto lleva levantado el brazo (0 a 1) quien espera para cobrar, a los `t` segundos de una espera de `espera`: lo
+    sube en `SENA_SUBE`, lo deja arriba y lo baja en `SENA_BAJA`, para terminar antes de arrancar (`ARRANQUE`). Si la
+    espera no da para eso, no hace la seña (0): subía y bajaba en fracciones de la espera, y con una de 20 cuadros el
+    brazo recorría 162 grados en 4 cuadros (082, 29 dic)."""
+    baja = espera - ARRANQUE - SENA_BAJA
+    if baja < SENA_SUBE + SENA_ARRIBA - 1e-9:
+        return 0.0
+    return _poco_a_poco(t / SENA_SUBE) * (1 - _poco_a_poco((t - baja) / SENA_BAJA))
+
+
+def arranque(t: float, espera: float) -> float:
+    """Cuánto ha pasado (0 a 1) quien espera de estar de pie a la primera pose de su carrera, a los `t` segundos de una
+    espera de `espera`: lo hace en el último tramo (`ARRANQUE`), o en toda la espera si dura menos. La carrera de
+    producción empieza ya en plena zancada y la espera terminaba de pie: de un cuadro al siguiente las piernas se abrían
+    18 grados y los brazos cambiaban 12 y 13 (082, 29 dic)."""
+    tramo = min(ARRANQUE, espera)
+    return _poco_a_poco((t - (espera - tramo)) / tramo) if tramo > 1e-9 else 1.0
+
+
+def sin_claves_dobles(claves: list, junto: float = 1e-9) -> list:
+    """Las claves [(segundo, pose)] de un movimiento, sin dos en el mismo instante: de las que coinciden queda la
+    última. `personaje3d._entre` pasa suave de una clave a la siguiente, pero con dos en el mismo segundo salta de una
+    a otra de un cuadro al siguiente. El festejo de producción deja así la altura de la cadera al terminar de caer de su
+    brinco (la última clave de la caída y la primera del vaivén que sigue): quien festejaba bajaba 4.3 cm reales de
+    golpe, con las rodillas de 20 a 43 grados (113, 29 dic). Las dos se suman en distinto orden, así que pueden diferir
+    en el último decimal: cuentan como el mismo instante las que distan menos de `junto` segundos."""
+    limpias: list = []
+    for clave in claves:
+        if limpias and abs(clave[0] - limpias[-1][0]) <= junto:
+            limpias[-1] = clave
+        else:
+            limpias.append(clave)
+    return limpias
+
+
+EMPALME = 0.4                         # segundos en que la jugada que entra suelta la pose en que quedó la anterior
+
+
+def empalme(k: int, cuadros: int) -> float:
+    """Cuánto queda de la pose anterior (1 a 0) en el cuadro `k` del empalme entre dos jugadas: el 0 es el último cuadro
+    de la que acaba y del 1 al `cuadros` van los primeros de la que entra. Baja poco a poco, despacio al salir y al
+    llegar. Las jugadas de producción se pegan una tras otra sin paso entre ellas y cada una arranca en su propia pose:
+    al acabar el tiro de básquetbol los brazos bajaban 154 grados de un cuadro al siguiente (120), y al acabar la patada
+    las piernas se juntaban en un cuadro (088; medidos el 29 dic)."""
+    return 1.0 - _poco_a_poco(k / (cuadros + 1))
+
+
+def empalmar(quedo: tuple, primera: tuple, entra: tuple, queda: float) -> tuple:
+    """Los giros (radianes) de una articulación en un cuadro del empalme: los que pide la jugada que entra (`entra`) más
+    lo que `queda` (`empalme`) de la diferencia entre la pose en que quedó la anterior (`quedo`) y la `primera` de la que
+    entra, por el camino corto. Si ya estaba en esa primera pose, no cambia nada."""
+    return tuple(e + ((a - b + math.pi) % (2 * math.pi) - math.pi) * queda for a, b, e in zip(quedo, primera, entra))
+
+
+def desde_quieto(t: float, tramo: float) -> float:
+    """La hora con que se lee la curva de un movimiento que arranca desde quieto, a los `t` segundos de empezar: en su
+    primer `tramo` sale sin velocidad y entrega el tramo siguiente a la velocidad de siempre, sin atrasar nada de lo que
+    viene después. `personaje3d._curva` sale de su primera clave con la velocidad de todo el tramo: quien esperaba con
+    los brazos quietos los ponía a girar 4.7 grados por cuadro desde el primer cuadro del tiro (120, 29 dic)."""
+    if tramo <= 1e-9 or t >= tramo:
+        return max(0.0, t)
+    u = max(0.0, t) / tramo
+    return tramo * u * u * (2 - u)
+
+
+ESPERA_CORTA = 0.5                    # segundos: hasta aquí, la espera con que abre quien va a disparar se hace ya en su postura de tiro
+
+
+def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
+    """Los cuadros de la espera con que abre el muñeco antes de la jugada que arranca en `f0`, del último al primero:
+    los que posó `parado` seguidos hasta `f0`, si son lo primero que hace y no duran más de `ESPERA_CORTA`. Si no,
+    ninguno. `de_jugada` dice qué jugada posó cada cuadro. Quien dispara en hockey esperaba 12 cuadros de pie y en el 13
+    aparecía agachado 40 grados en la postura del disparo, con las manos 46 cm más allá (114, 29 dic)."""
+    espera: list = []
+    while de_jugada.get(f0 - 1 - len(espera)) == "parado":
+        espera.append(f0 - 1 - len(espera))
+    corta = espera and len(espera) <= round(ESPERA_CORTA * fps) and min(de_jugada) == espera[-1]
+    return espera if corta else []
 
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
