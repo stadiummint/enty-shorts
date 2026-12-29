@@ -1,0 +1,200 @@
+{
+  "slug": "la-lagrimita-de-enty",
+  "theme": "está bien llorar",
+  "setting": "los girasoles",
+  "moral_es": "llorar un poquito también ayuda a sentirse mejor",
+  "title_es": "¿Por qué llora Enty? 💧🌈",
+  "title_en": "Why Is Enty Crying? 💧🌈",
+  "description_es": "¿A veces tu peque llora y no sabe por qué? Enty tiene ganas de llorar y Nubi le cuenta un secreto de nubes. Un cuento sobre dejar salir las emociones con cariño.",
+  "description_en": "Does your little one sometimes cry without knowing why? Enty feels like crying, and Nubi shares a cloud secret. A story about letting feelings out with love.",
+  "scenes": [
+    {
+      "narration_es": "¡Snif, snif! A Enty se le salió una lagrimita. ¿Qué pasó?",
+      "narration_en": "Sniff, sniff! A little tear rolled down Enty's cheek. What happened?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—No sé —dijo Enty—. Solo tengo ganas de llorar un poquito.",
+      "narration_en": "\"I don't know,\" said Enty. \"I just feel like crying a little.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Kiki le trajo una flor. Enty sonrió chiquito, pero siguió llorando.",
+      "narration_en": "Kiki brought him a flower. Enty smiled a tiny smile, but kept crying.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Déjalas salir —dijo Nubi—. Yo lluevo y luego me siento ligerita.",
+      "narration_en": "\"Let the tears out,\" said Nubi. \"I rain, and then I feel so light.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Lloraron juntitos. ¡Plic, plic, plic! ¡Qué ricas gotitas para los girasoles!",
+      "narration_en": "They cried together. Plip, plip, plip! What yummy drops for the sunflowers!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Y mira: ¡salió el arcoíris! —Ahora tengo ganas de brincar —rio Enty.",
+      "narration_en": "And look: a rainbow! \"Now I feel like jumping,\" laughed Enty.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "enty"
+    }
+  ]
+}

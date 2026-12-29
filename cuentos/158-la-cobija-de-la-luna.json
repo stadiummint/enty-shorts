@@ -1,0 +1,172 @@
+{
+  "slug": "la-cobija-de-la-luna",
+  "theme": "preguntar antes de ayudar",
+  "setting": "la playa de noche",
+  "moral_es": "antes de ayudar, pregunta qué necesita el otro",
+  "title_es": "¿La luna tiene frío, Nubi? 🌙",
+  "title_en": "Is the Moon Cold, Nubi? 🌙",
+  "description_es": "¿Cómo ayudamos de verdad a alguien? Nubi tapa a la luna para que no tenga frío y todo se queda oscuro. Un cuento tranquilo para dormir sobre preguntar antes de ayudar.",
+  "description_en": "How do we really help someone? Nubi covers the moon so it won't be cold, and everything goes dark. A calm bedtime story about asking before helping.",
+  "scenes": [
+    {
+      "narration_es": "—¡Pobrecita luna! Tan solita… seguro tiene frío —dijo Nubi.",
+      "narration_en": "\"Poor moon! All alone up there… it must be cold,\" said Nubi.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "¡Fiuuu! Nubi subió muy alto y la tapó como una cobijita.",
+      "narration_en": "Whoosh! Nubi flew way up and covered it like a little blanket.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado",
+        "cielo": "sin_luna"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "¡Ups! Todo quedó oscurito. Enty no encontraba ni sus pies.",
+      "narration_en": "Oops! Everything went dark. Enty couldn't even find his own feet.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado",
+        "cielo": "sin_luna"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¿Le preguntaste a la luna si quería cobija? —dijo Lumi bajito.",
+      "narration_en": "\"Did you ask the moon if it wanted a blanket?\" said Lumi softly.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado",
+        "cielo": "sin_luna"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi se hizo a un ladito, y la luna brilló contenta.",
+      "narration_en": "Nubi moved a little to the side, and the moon shone happily.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—No tenía frío, ¡quería vernos! Buenas noches, luna. Buenas noches, Enty.",
+      "narration_en": "\"It wasn't cold, it wanted to see us! Good night, moon. Good night, Enty.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "nubi"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "slug": "la-piedra-que-tapa-el-paso",
+  "theme": "buscar otro camino",
+  "setting": "la cueva",
+  "moral_es": "cuando algo no sale, prueba a mirarlo desde otro lado",
+  "title_es": "¡Una piedra gigante tapa el paso! ⚽",
+  "title_en": "A Giant Rock Is in the Way! ⚽",
+  "description_es": "¿Qué hace tu peque cuando algo no le sale? Enty y Kiki empujan una piedra que no se mueve, y Tito la mira con calma. Un cuento sobre pensar y buscar otra solución.",
+  "description_en": "What does your child do when something won't work? Enty and Kiki push a rock that won't budge, and Tito takes a calm look. A story about finding another way.",
+  "scenes": [
+    {
+      "narration_es": "¡Uf, uf, uf! Enty empuja y empuja, y la piedra no se mueve.",
+      "narration_en": "Oof, oof, oof! Enty pushes and pushes, and the rock won't move.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¡Nuestra pelota se quedó del otro lado! —gritó Kiki.",
+      "narration_en": "\"Our ball is stuck on the other side!\" cried Kiki.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.52,
+          "tamano": "grande",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "pelota",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Empujaron los dos. ¡Uno, dos, tres! La piedra ni cosquillas sintió.",
+      "narration_en": "They both pushed. One, two, three! The rock didn't even feel a tickle.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.76,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Tito miró la piedra por arriba, por abajo y por un ladito.",
+      "narration_en": "Tito looked at the rock from above, from below, and from the side.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—No hay que moverla —dijo Tito—. ¡Hay que darle la vuelta!",
+      "narration_en": "\"We don't have to move it,\" said Tito. \"We just go around it!\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Ahí estaba la pelota! Y la piedra gigante… ¡fue la mejor portería!",
+      "narration_en": "There was the ball! And the giant rock… made the very best goal!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "pelota",
+          "x": 0.42,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.8,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

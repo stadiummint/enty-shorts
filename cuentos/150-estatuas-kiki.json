@@ -1,0 +1,215 @@
+{
+  "slug": "estatuas-kiki",
+  "theme": "quedarse quieto",
+  "setting": "el jardín",
+  "moral_es": "quedarse quieto también puede ser un juego",
+  "title_es": "¡Estatuas! ¡Kiki no puede parar! 🌼",
+  "title_en": "Freeze! Kiki Can't Stop Moving! 🌼",
+  "description_es": "¿A tu peque le cuesta quedarse quieto? Kiki juega a las estatuas y sus alitas no paran, hasta que Tito le enseña un truco. Un cuento sobre la calma y el control del cuerpo.",
+  "description_en": "Does your little one find it hard to stay still? Kiki plays freeze and her wings just won't stop, until Tito shows her a trick. A story about calm and body control.",
+  "scenes": [
+    {
+      "narration_es": "—¡Uno, dos, tres, estatuas! ¡Que nadie se mueva!",
+      "narration_en": "\"One, two, three, freeze! Nobody move!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito quieto. Lumi quieta. ¿Y Kiki? ¡Zum, zum, zum!",
+      "narration_en": "Tito, still. Lumi, still. And Kiki? Zoom, zoom, zoom!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—¡No puedo! Mis alitas quieren moverse solitas —dijo Kiki, tristona.",
+      "narration_en": "\"I can't! My wings want to move all by themselves,\" said Kiki sadly.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Prueba así: mira la flor y respira como ella, despacito.",
+      "narration_en": "\"Try this: look at the flower and breathe like it does, nice and slow.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki miró la flor. Una alita quieta… la otra también… ¡Estatua!",
+      "narration_en": "Kiki looked at the flower. One wing still… then the other… Frozen!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Una catarina se posó en su cabeza. —¡Jijiji, cosquillas! ¡Otra vez!",
+      "narration_en": "A ladybug landed on her head. \"Hee hee, that tickles! Let's play again!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    }
+  ]
+}

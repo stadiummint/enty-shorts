@@ -1,0 +1,1551 @@
+{
+  "slug": "las-letras-h-j-v-z",
+  "tema": "las letras H, J, V y Z con palabras",
+  "title_es": "Las letras H, J, V y Z con Enty 🥕 | Hoja, jugo, verde y zanahoria | Aprende a leer | Para niños",
+  "miniatura": "¡H, J, V y Z!",
+  "description_es": "Aprende las letras H, J, V y Z con Enty: cómo suenan, cómo se dibujan y qué palabras empiezan con ellas, como hoja, jugo, verde y zanahoria. Con un cuento, movimiento y adivinanzas. Ideal para niños de 3 a 6 años.",
+  "tags": [
+    "letras para niños",
+    "letra H",
+    "letra J",
+    "letra V",
+    "letra Z",
+    "aprender a leer",
+    "abecedario para niños",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#LetrasParaNiños",
+    "#AprenderALeer",
+    "#AprendeConEnty"
+  ],
+  "escenario": {
+    "lugar": "huerto",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "Shhh… Hoy hay una letra que nunca hace ruido. ¿Me ayudas a encontrarla? ¡Hola, amiguitos! Soy Enty.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "H J V Z",
+        "items": [
+          "hoja:verde",
+          "zanahoria"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Vamos a conocer la hache, la jota, la ve y la zeta. ¡Cuatro letras con cuatro secretos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡4 letras!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Y en el cuento, los amigos hacen una banda de música, pero algo le falta a la canción. ¿Qué será?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡La banda!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "tambor",
+      "pausa": 1
+    },
+    {
+      "texto": "Esta es la hache, la letra calladita. Acércate y escucha bien… ¿Oíste algo? ¡Nada! La hache no suena.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "La letra H",
+      "sonido": "brillo",
+      "pausa": 2.5
+    },
+    {
+      "texto": "La hache son dos palitos parados que se dan la mano en medio. ¡Como dos amigos! Dibújala en el aire.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "H de hoja. Se escribe con hache, pero decimos: ¡oja! La hache va al principio, muy calladita.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "item": "hoja:verde",
+        "sub": "Hoja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "H de hongo. Tiene un sombrerito redondo. Pon tus manos en la cabeza y haz un sombrero: ¡hongo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "item": "hongo",
+        "sub": "Hongo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "H de hexágono. ¡Qué palabra tan larga! Tiene seis lados, como las casitas de las abejas. Dilo conmigo: ¡hexágono!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "item": "hexagono:amarillo",
+        "sub": "Hexágono"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "H de hormiga. Es chiquita, chiquita, y muy fuerte. Camina con tus deditos por tu brazo, como una hormiguita.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "sub": "Hormiga"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¿Y sabes qué palabra dices todos los días con hache? ¡Hola! Saluda con la mano: ¡hola, hola!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "sub": "¡Hola!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Juntamos la hache con las vocales. Como no suena, solo se oye la vocal: ha, he, hi, ho, hu.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "ha he hi ho hu"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Hagamos el juego del silencio. Cuando veas la hache, pon un dedito en tu boca: shhh… ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Contamos hojas con hache. Una, dos, tres, cuatro, ¡cinco! Cinco hojas calladitas.",
+      "visual": {
+        "tipo": "contar",
+        "item": "hoja:verde",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Ja, ja, ja! ¿Quién se ríe? ¡Es la jota! La jota es la letra más risueña de todas.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "La letra J",
+      "sonido": "boing",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Para decir la jota, suelta el aire desde la garganta: ¡jjj! Como cuando empañas una ventana. ¡Jjj!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "La jota es como un gancho: baja derechita, da una vuelta y lleva un puntito arriba cuando es chiquita. ¡Dibújala!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "J de jugo. ¡Jjj, jugo! Jugo de naranja, dulce y fresquito. Haz como que te lo tomas: ¡glu, glu, glu!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja",
+        "item": "naranja",
+        "sub": "Jugo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 2.5
+    },
+    {
+      "texto": "J de jardín. ¡Jjj, jardín! Ahí crecen las flores y los brotecitos como yo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja",
+        "item": "flor:rosa",
+        "sub": "Jardín"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "J de jirafa. Tiene un cuello larguísimo. ¡Estira el tuyo hasta el techo! Más alto, más alto… ¡Jirafa!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja",
+        "sub": "Jirafa"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "J de jugar. ¡Jjj, jugar! ¿A ti a qué te gusta jugar? A mí, a la pelota. ¡Boing, boing!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja",
+        "item": "pelota:azul",
+        "sub": "Jugar"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 3
+    },
+    {
+      "texto": "Juntamos la jota con las vocales. Repite conmigo: ja, je, ji, jo, ju.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "ja je ji jo ju"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Suenan como risas! Ríete como ratoncito: ¡ji, ji, ji! Ahora como un señor grandote: ¡jo, jo, jo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡ji, ji, ji!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Si digo una palabra con jota, ríete: ¡ja, ja! ¿Listo? Jugo… ¡Ja, ja! Jardín… ¡Ja, ja!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "naranja",
+          "flor:rosa"
+        ],
+        "etiquetas": [
+          "Jugo",
+          "Jardín"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Pastel… ¿Tiene jota al principio? ¡No! Pastel empieza con pe. ¡Casi te hago reír!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pastel"
+        ],
+        "etiquetas": [
+          "Pastel"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Fiuuu! Llegó el viento, y trae volando la siguiente letra: ¡la ve!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "item": "cometa:verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "La letra V",
+      "sonido": "whoosh",
+      "pausa": 1.5
+    },
+    {
+      "texto": "La ve es muy fácil de dibujar: baja y sube, como una resbaladilla. Hazla en el aire: ¡baja… y sube!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "También la puedes hacer con dos dedos. Levanta dos deditos, sepáralos y… ¡mira! ¡Tienes una ve en la mano!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 3
+    },
+    {
+      "texto": "Un secreto: la ve suena igual que la be. Son primas. Junta los labios y di: ¡va, va, va!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "V de verde, como esta manzana, y como las hojas de los árboles. ¿Ves algo verde cerca de ti?",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "item": "manzana:verde",
+        "sub": "Verde"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "V de volar. ¡Va, volar! La mariposa abre sus alas y vuela. Mueve tus brazos: ¡a volar!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "item": "mariposa:morado",
+        "sub": "Volar"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 3
+    },
+    {
+      "texto": "V de vaca. ¡Muuu! ¿Cómo hace la vaca? ¡Muuu! Otra vez, más fuerte: ¡muuuu!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "sub": "Vaca"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "V de viento. Sopla conmigo para que suba la cometa: ¡fuuu! ¡Otro soplido! ¡Fuuu!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "item": "cometa:rojo",
+        "sub": "Viento"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 3
+    },
+    {
+      "texto": "Juntamos la ve con las vocales. Repite conmigo: va, ve, vi, vo, vu.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "va ve vi vo vu"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Contamos mariposas que vuelan. Una, dos, tres, ¡cuatro! Cuatro mariposas verdes. ¡Verdes, con ve!",
+      "visual": {
+        "tipo": "contar",
+        "item": "mariposa:verde",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Zum! ¿Viste eso? Algo pasó rapidísimo haciendo zigzag. ¡Es la zeta, la última letra del abecedario!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "La letra Z",
+      "sonido": "zum",
+      "pausa": 1.5
+    },
+    {
+      "texto": "La zeta suena suavecito, como un globo que se desinfla: ¡zzz! Junta tus dientes y sopla: ¡zzz!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo",
+        "item": "globo:rojo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Para dibujarla: camina derecho, baja de ladito y camina derecho otra vez. ¡Zig, zag, zug! Hazla con tu dedito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Z de zanahoria. ¡Zzz, zanahoria! Crece escondida bajo la tierra. Jálala conmigo: ¡uno, dos, tres, pop!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo",
+        "item": "zanahoria",
+        "sub": "Zanahoria"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "Z de zapato. ¿Dónde están tus zapatos? ¿En tus pies? Dales dos golpecitos en el piso: ¡tac, tac!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo",
+        "sub": "Zapato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "tambor",
+      "pausa": 3
+    },
+    {
+      "texto": "Z de zorro. Tiene orejas de punta y una cola muy esponjada. Pon tus manos como orejitas: ¡zorro!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo",
+        "sub": "Zorro"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Repite conmigo tres sonidos con zeta: za, zo, zu. Otra vez, como abejita: za, zo, zu.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "za zo zu",
+        "items": [
+          "abeja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "zum",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Contamos zanahorias. Una, dos, tres, cuatro, cinco, ¡seis! El conejo ya se está saboreando.",
+      "visual": {
+        "tipo": "contar",
+        "item": "zanahoria",
+        "n": 6
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "¿Y qué se junta cuando las letras se dan la mano? ¡Palabras! Mira: ho… ja… ¡Hoja! Con hache y con jota.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "ho + ja",
+        "items": [
+          "hoja:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Formamos palabras",
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "¿Lo notaste? En hoja viven dos letras de hoy: una calladita y una risueña. ¡Hoja!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "hoja:verde"
+        ],
+        "etiquetas": [
+          "Hoja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Otra: u… va… ¡Uva! La ve está en medio, bien acompañada. Dilo conmigo: ¡u-va!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "u + va",
+        "items": [
+          "uva"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Y ahora: a… zul… ¡Azul! ¿Dónde se escondió la zeta? ¡En medio de la palabra azul!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "a + zul",
+        "items": [
+          "circulo:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Aplaude una vez por cada pedacito: ¡ho-ja! ¡U-va! ¡A-zul! Dos aplausos cada una. ¡Ya estás leyendo!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "hoja:verde",
+          "uva",
+          "circulo:azul"
+        ],
+        "etiquetas": [
+          "Hoja",
+          "Uva",
+          "Azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: La letra que no sonaba. Un día, los amigos hicieron una banda de letras en el bosque.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.82,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: la letra que no sonaba",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Yo toco la jota! —dijo Kiki—. ¡Ja, ja, ja! —Y yo, la zeta —dijo Lumi—: za, za, za.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.3,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "sonido": "tambor",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—Yo soplo con la ve, de viento —dijo Nubi—. ¡Fuuu! ¡Qué bonito sonaba todo!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "nubi"
+      },
+      "sonido": "whoosh",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Llegó Tito con una hoja. —Yo traje la hache —dijo. Todos esperaron… y no se oyó nada.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.78,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja:verde",
+            "x": 0.5,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "tito"
+      },
+      "pausa": 2.5,
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Pero no suena! —dijo Kiki—. ¿Entonces para qué sirve? Tito bajó la mirada, un poquito triste.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.3,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.76,
+            "expresion": "triste",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "hoja:verde",
+            "x": 0.52,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "kiki"
+      },
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Tocaron otra vez: ¡ja, ja, fuuu, za, za, za! Todo sonaba al mismo tiempo. ¡Qué ruidajal!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.8,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "tambor",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Ya sé! —dijo Enty—. A la canción le falta un silencio. ¡Tito, toca tu hache aquí, en medio!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.24,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.76,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¡Ja, ja, ja! ¡Fuuu! Y entonces… la hache. Shhh… ¡Za, za, za! ¡Ahora sí era una canción!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.82,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Hasta calladita es importante! —dijo Kiki, y le dio un abrazo a Tito. ¿La tocamos otra vez? Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.4,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "sonido": "campanita",
+      "pausa": 2,
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¿Te acuerdas qué letra no sonaba? ¡La hache! Los silencios también son parte de la música.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "item": "hoja:verde",
+        "sub": "Shhh…"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "Toca la canción conmigo. Ríe con la jota: ¡ja, ja! Sopla con la ve: ¡fuuu! Y ahora la hache… Shhh.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "J V H"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Hora de moverse! De pie. Cada letra tiene su movimiento. ¿Listos? ¡Vamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "estrella:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Hache! Quédate quieto como estatua, sin hacer ni un ruidito… ¡Qué bien te sale!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "sub": "¡Quieto!"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Jota! Salta y ríete al mismo tiempo: ¡ja, ja, ja! ¡Más alto! ¡Jo, jo, jo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja",
+        "sub": "¡Salta!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Ve! Abre tus brazos hacia arriba, como una ve gigante, y vuela por tu cuarto.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "item": "mariposa:morado",
+        "sub": "¡Vuela!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Zeta! Corre en zigzag, para un lado y para el otro, como Kiki. ¡Zig, zag, zig, zag!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo",
+        "sub": "¡Zigzag!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "zum",
+      "pausa": 4
+    },
+    {
+      "texto": "Ahora respira hondo por la nariz… y suelta el aire muy despacito. Tu cuerpo ya está tranquilo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "flor:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Vamos a repasar. Hache de hoja, de hongo y de hexágono. Shhh, es la calladita.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "hoja:verde",
+          "hongo",
+          "hexagono:amarillo"
+        ],
+        "etiquetas": [
+          "Hoja",
+          "Hongo",
+          "Hexágono"
+        ],
+        "texto": "H"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso",
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Jota de jugo, de jardín y de jugar. ¡Ja, je, ji, jo, ju!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "naranja",
+          "flor:rosa",
+          "pelota:azul"
+        ],
+        "etiquetas": [
+          "Jugo",
+          "Jardín",
+          "Jugar"
+        ],
+        "texto": "J"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Ve de verde, de volar y de viento. ¡Va, ve, vi, vo, vu!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "manzana:verde",
+          "mariposa:morado",
+          "cometa:rojo"
+        ],
+        "etiquetas": [
+          "Verde",
+          "Volar",
+          "Viento"
+        ],
+        "texto": "V"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Zeta de zanahoria, de zapato y de zorro. ¡Za, zo, zu!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "zanahoria"
+        ],
+        "etiquetas": [
+          "Zanahoria"
+        ],
+        "texto": "Z"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Ahora las cuatro juntas: hache, jota, ve, zeta. Otra vez, más rápido: ¡hache, jota, ve, zeta!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "H J V Z",
+        "items": [
+          "estrella:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3
+    },
+    {
+      "texto": "¡Hora de las adivinanzas! Escucha con atención, piensa y dilo en voz alta.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivina!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Es larga, es anaranjada, le encanta al conejo y empieza con zeta. ¿Cuál es?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "platano",
+          "zanahoria",
+          "fresa"
+        ],
+        "respuesta": "zanahoria"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡La zanahoria! ¡Zzz, zanahoria! ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Z",
+        "color": "rojo",
+        "item": "zanahoria",
+        "sub": "Zanahoria"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Vive en el árbol, es verde, y su primera letra no suena. ¿Qué es?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "hoja:verde",
+          "manzana:rojo",
+          "pera"
+        ],
+        "respuesta": "hoja:verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡La hoja! Empieza con hache, la calladita. ¡Qué buen oído tienes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "item": "hoja:verde",
+        "sub": "Hoja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "¿Qué letra se ríe todo el tiempo y hace ja, ja, ja? Dila fuerte…",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Ja, ja, ja?"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡La jota! Jota de jugo, jota de jardín y jota de jugar.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "J",
+        "color": "naranja",
+        "item": "naranja",
+        "sub": "Jugo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1
+    },
+    {
+      "texto": "Mira estos tres colores. ¿Cuál empieza con ve: el rojo, el verde o el azul?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "circulo:rojo",
+          "circulo:verde",
+          "circulo:azul"
+        ],
+        "respuesta": "circulo:verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡El verde! Ve de verde. ¡Lo encontraste!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "V",
+        "color": "verde",
+        "item": "circulo:verde",
+        "sub": "Verde"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Última y muy difícil. ¿Cuál tiene seis lados y empieza con hache? Mira bien las formas…",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "triangulo:rojo",
+          "hexagono:amarillo",
+          "cuadrado:azul"
+        ],
+        "respuesta": "hexagono:amarillo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4.5
+    },
+    {
+      "texto": "¡El hexágono! Uno, dos, tres, cuatro, cinco, seis lados. ¡Eres increíble!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "H",
+        "color": "morado",
+        "item": "hexagono:amarillo",
+        "sub": "Hexágono"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Hoy busca estas letras en tu casa. Una pista: en la cocina hay un jugo, y en tus pies, dos zapatos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Busca letras!",
+        "items": [
+          "casa",
+          "libro"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Y antes de irnos, un aplauso por cada letra: ¡hache! ¡Jota! ¡Ve! ¡Zeta! ¡Bravo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡H J V Z!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Qué divertido fue aprender contigo! Todos mis amigos te dicen hola… ¡digo, adiós! ¡Ja, ja, ja!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.36,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Si hay un adulto contigo, puede suscribirse para que sigamos aprendiendo letras juntos. ¡Adiós, amiguitos! ¡Hasta pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.36,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "pausa": 1.5
+    }
+  ]
+}
