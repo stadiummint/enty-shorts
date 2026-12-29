@@ -679,6 +679,103 @@ class Laboratorio(unittest.TestCase):
 
 
 
+    def test_una_nube_o_el_publico_no_son_una_linea_detras_de_la_cabeza(self):
+        # el control de toda la cola (28 dic) marcaba «una línea del fondo por la cabeza» en la playa (las nubes), ante el
+        # público de quien cobra el penal y en la fábrica (cada hilada de ladrillo): una línea es lo que sigue derecho a
+        # los dos lados de la cabeza; lo demás es dibujo del fondo
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        mundo: dict = {}
+        for nombre in ("_bordes", "_es_linea"):
+            nodo = next(n for n in ast.parse(fuente).body if isinstance(n, ast.FunctionDef) and n.name == nombre)
+            exec(compile(ast.Module([nodo], []), "escena_lab3d", "exec"), mundo)
+        bordes, es_linea = mundo["_bordes"], mundo["_es_linea"]
+        (lugar, salto), = bordes([100.0] * 10 + [160.0] * 10, 3, 30.0)
+        self.assertEqual(salto, 60.0)
+        self.assertAlmostEqual(lugar, 9.5, delta=1.6)                               # el borde, a media subida
+        self.assertEqual(bordes([None, None, 100.0, None, 104.0], 2, 30.0), [])    # sin dato vale lo anterior
+        self.assertEqual(bordes([100.0 + 2 * k for k in range(30)], 3, 30.0), [])  # un degradado no es un borde
+        self.assertEqual(len(bordes([100.0] * 8 + [160.0] * 8 + [100.0] * 8, 3, 30.0)), 2)      # una franja: sube y baja
+        centro = (20.0, 60.0)
+        recta = {-2: [(20.0, 50.0)], -1: [(20.5, 55.0)], 1: [(19.5, 52.0)], 2: [(20.0, 48.0)]}
+        inclinada = {-2: [(14.0, 50.0)], -1: [(17.0, 55.0)], 1: [(23.0, 52.0)], 2: [(26.0, 48.0)]}
+        nube = {-2: [], -1: [(20.0, 55.0)], 1: [(20.0, 52.0)], 2: []}                # acaba a los lados de la cabeza
+        publico = {-2: [(3.0, 50.0)], -1: [(11.0, 55.0)], 1: [(36.0, 52.0)], 2: [(8.0, -48.0)]}
+        al_reves = {n: [(k, -d) for k, d in v] for n, v in recta.items()}           # una franja que sube aquí y baja allá
+        self.assertTrue(es_linea(centro, recta, 3.5))
+        self.assertTrue(es_linea(centro, inclinada, 3.5))
+        for no in (nube, publico, al_reves):
+            self.assertFalse(es_linea(centro, no, 3.5))
+        mide = fuente.split("def _salto_detras(")[1].split("\ndef ")[0]
+        self.assertIn("_es_linea((k, d), lados", mide)
+        self.assertIn("if not bordes:", mide)                                       # a los lados solo se mira si hay borde
+        junta, *ladrillo = map(float, re.search(r"JUNTA, LADRILLO = ([0-9.]+), \(([0-9.]+), ([0-9.]+)\)",
+                                                (ROOT / "sports" / "sets_lab3d.py").read_text(encoding="utf-8")).groups())
+        umbral, = _constantes("escena_lab3d.py", "SALTO_FONDO")
+        tono = 0.299 * 206 + 0.587 * 160 + 0.114 * 130                              # el ladrillo de la fábrica
+        self.assertLess((max(ladrillo) - junta) * tono, umbral)                     # la junta ya no es una raya
+
+    def test_la_camara_no_pierde_a_quien_habla_ni_lo_corta_a_media_toma(self):
+        # ocho escenas de quien habla frente a la portería salían con la persona fuera del cuadro o diminuta a media toma,
+        # y otras dos con los pies en la orilla solo a media bajada: la cámara medía las dos puntas y cinco momentos
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        toma = fuente.split("def _malas_en_la_toma(")[1].split("\ndef ")[0]
+        self.assertIn("_se_pierde(pts or [], pos, mira, lente)", toma)
+        self.assertIn("for k in (i / 24 for i in range(1, 24) if i % 6):", toma)   # el corte, a lo largo de toda la toma
+        self.assertIn("_cortes_malos(pos, mira, lente) + _se_pierde(", toma.split("for k in (i / 24")[1])
+        talla, fuera = _constantes("escena_lab3d.py", "TALLA", "FUERA")
+        self.assertGreaterEqual(talla, 0.18)                                        # quien habla mide un quinto del alto o más
+        self.assertIn("*FUERA.values()", fuente.split("def dirigir(")[1].split("\ndef ")[0])       # y no se perdona ni de paso
+        self.assertEqual(set(fuera), {"sale", "chico"})
+
+    def test_quien_habla_mucho_no_se_queda_quieto(self):
+        # en las escenas de más de siete segundos, quien señala, piensa o espera de pie se quedaba dos segundos sin moverse
+        # (ESCENA_QUIETA en seis escenas de la cola, 28 dic): sus acentos siguen hasta el final
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        senalar = fuente.split("def senalar(")[1].split("\ndef ")[0]
+        acentos = [float(x) for x in re.search(r"for d in \(([0-9., ]+)\)", senalar).group(1).split(",")]
+        self.assertGreaterEqual(max(acentos), 10.0)
+        self.assertLess(max(b - a for a, b in zip(acentos, acentos[1:])), 1.6)
+        pensar = fuente.split("def pensar(")[1].split("\ndef ")[0]
+        self.assertIn("1.5 * j) / 0.2) ** 2) for j in range(6))", pensar)
+        self.assertIn("for j in range(4)]", fuente.split("def de_pie(")[1].split("\ndef ")[0])
+        # y al soltar el codo, la mano baja rodeando la cadera, no a través de ella (BRAZO_ATRAVIESA_CUERPO en una pregunta larga)
+        self.assertIn("codo.lerp(suelta, k) + rodeo", pensar)
+
+    def test_botar_la_pelota_se_ve_y_no_tapa_la_cara(self):
+        # quien bota la pelota en la raqueta la llevaba al pecho: desde enfrente la raqueta era una raya y, desde abajo, la
+        # pelota le subía a la boca en cada bote (control de la cola y un cuadro del 28 dic)
+        tenis, escena = ((ROOT / "sports" / f"{n}_lab3d.py").read_text(encoding="utf-8") for n in ("tenis", "escena"))
+        botar = tenis.split("def botar(")[1].split("\ndef ")[0]
+        alto = float(re.search(r"alto = ([0-9.]+) \* s", botar).group(1))
+        self.assertLessEqual(alto, 0.22)                                            # el bote llega al pecho
+        self.assertIn("-0.005 * s + 0.03 * s * golpe", botar)                       # la raqueta, a la cintura
+        self.assertIn("BOTES.setdefault(o.name, {})[f]", botar)
+        nodo = next(n for n in ast.parse(escena).body if isinstance(n, ast.FunctionDef) and n.name == "_encima")
+        import math
+        mundo = {"math": math}
+        exec(compile(ast.Module([nodo], []), "escena_lab3d", "exec"), mundo)
+        encima = mundo["_encima"]
+        self.assertTrue(encima(0.5, 0.3, 0.05, 0.5, 0.31, 0.02))                    # la pelota, en plena cara
+        self.assertFalse(encima(0.5, 0.3, 0.05, 0.5, 0.3 + 0.05 + 0.018, 0.02))     # rozar la orilla no cuenta
+        self.assertFalse(encima(0.5, 0.3, 0.05, 0.7, 0.3, 0.02))
+        toma = escena.split("def _malas_en_la_toma(")[1].split("\ndef ")[0]
+        self.assertIn("_pelota_en_la_cara(pos, mira, lente, sc.frame_current, 12, 12)", toma)
+        self.assertIn('(nombre, "la raqueta", DE_CANTO)', toma)                     # la cámara busca desde dónde se le ven las cuerdas
+        self.assertIn('"PELOTA_TAPA_LA_CARA"', escena.split("def _revisar_encuadre(")[1].split("\ndef ")[0])
+
+    def test_la_primera_escena_abre_con_el_objeto_y_el_numero(self):
+        # 234: el primer cuadro del Short es el que se ve detenido. Quien señala un objeto y la pregunta con su número
+        # abrían sin él (PRIMER_CUADRO_VACIO en tres Shorts de la cola, 28 dic)
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("abrir_completo(fps)", fuente.split("def escena(")[1].split("\ndef ")[0])
+        abre = fuente.split("def abrir_completo(")[1].split("\ndef ")[0]
+        self.assertIn("if IDX[0] != 0:", abre)
+        self.assertIn("k.co.x -= fin", abre)
+        self.assertIn('o.get("texto") or o.get("a_cuadro")', abre)
+        # y el tablero del marcador, que cuelga más abajo que su número, sube para no pegarse al pelo de quien lo señala
+        self.assertIn('if plan.get("marcador"):', fuente.split("def _senala(")[1].split("\ndef ")[0])
+
+
 def _constantes(archivo: str, *nombres: str) -> list:
     """Constantes de un módulo que importa Blender, sin importarlo (las pruebas corren sin bpy)."""
     arbol = ast.parse((ROOT / "sports" / archivo).read_text(encoding="utf-8"))
