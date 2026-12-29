@@ -11,13 +11,13 @@ Revisa:
      Si falta y hay guiones en cola, vuelve a lanzar la producción. Si no hay guiones, avisa.
      También la compilación de Stories (18:00), cuando ya hay cuentos suficientes para armarla.
   4. Que YouTube haya aceptado los videos programados (que no estén rechazados ni con error de proceso).
-  5. Que lo que ya llegó a su hora esté en Instagram (si no, vuelve a lanzar la copia a redes) y que la fila de Facebook avance.
+  5. Que lo que ya llegó a su hora esté en Instagram (si no, vuelve a lanzar la copia a redes) y que Facebook siga recibiendo.
   6. Que haya guiones en cola para los próximos días.
 
 Una alarma conocida se avisa una sola vez: si la llave de Meta no puede publicar, hay un aviso por canal (no uno
 por cada video que espera) y no se relanza la copia a redes. Si YouTube alcanzó su límite diario de subidas
-(salud/limites.py), no se relanza la producción hasta que pase la pausa. Por Facebook no se relanza la copia: recibe un
-video cada 2 horas y lo que falta sale solo en su turno; se avisa si frena 3 veces seguidas o si la fila no avanza.
+(salud/limites.py), no se relanza la producción hasta que pase la pausa. Por Facebook no se relanza la copia: van 4
+videos nuevos al día y el que no entró ya no se sube; se avisa si frena 3 veces seguidas o si pasa un día sin recibir.
 
 Si algo necesita a SM, abre (o actualiza) un issue "Enty necesita tu ayuda" asignado al dueño del repositorio:
 GitHub le manda un correo y un aviso en la app. Cuando todo vuelve a estar bien, el issue se cierra solo.
@@ -528,16 +528,18 @@ def _revisar_copias(rep, solo_ver, canal, nombre, flujo, cortos, largos, anotado
         return [e for e in entradas if desde <= (e.get("publicar_en") or "") <= hace(minutes=20)
                 and not anotado(e).get(red)]
 
-    fila = faltan(cortos + largos, "facebook_id", programa.ATRASADOS_DESDE)
+    # a Facebook solo van los nuevos de HORAS_FACEBOOK; el resto no falta, se queda en YouTube
+    sin_fb = [e for e in faltan(cortos + largos, "facebook_id", hace(hours=26))
+              if f"{datetime.strptime(e['publicar_en'], ISO).replace(tzinfo=UTC).astimezone(TZ):%H:%M}" in programa.HORAS_FACEBOOK]
     sin_ig = faltan(cortos, "instagram_id", hace(hours=30)) if con_ig else []
     if not llave_ok:
-        n = len({e["slug"] for e in fila + sin_ig})
+        n = len({e["slug"] for e in sin_fb + sin_ig})
         if n:
             rep.info.append(f"{nombre}: {n} video(s) esperan la llave nueva de Meta para copiarse a Facebook/Instagram. "
                             "Salen solos al guardarla.")
         return
 
-    # Por Facebook no se relanza: recibe un video cada 2 horas y lo que perdió su turno sale solo en el siguiente hueco.
+    # Por Facebook no se relanza: lo que no entró a su hora ya no se sube, para no juntarlo con el siguiente.
     if sin_ig:
         lanzar(flujo, rep, f"{nombre}: {len(sin_ig)} Short(s) ya salieron en YouTube y faltan en Instagram", solo_ver)
     actions = f"Mira el último «{nombre.split()[1]} · Copiar a Facebook e Instagram» en Actions."
@@ -545,28 +547,24 @@ def _revisar_copias(rep, solo_ver, canal, nombre, flujo, cortos, largos, anotado
         if e["publicar_en"] <= hace(hours=3):
             rep.alertas.append(f"{nombre}: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) lleva más de 3 h "
                                f"sin poder subirse a Instagram. {actions}")
-    if fila:
-        rep.info.append(f"{nombre}: {len(fila)} video(s) en fila para Facebook. Salen solos, uno cada "
-                        f"{programa.CADA_HORAS} horas. "
+    if sin_fb:
+        rep.info.append(f"{nombre}: {len(sin_fb)} video(s) del último día no entraron a Facebook. "
                         + limites.texto_pausa_facebook(canal))
-        _revisar_facebook(rep, canal, nombre, fila, anotado, hace(hours=26), actions)
-    if not fila and not sin_ig:
-        rep.ok.append(f"{nombre}: todo lo que ya salió está en Facebook{' e Instagram' if con_ig else ''}.")
+        _revisar_facebook(rep, canal, nombre, hace(hours=26), actions)
+    if not sin_fb and not sin_ig:
+        rep.ok.append(f"{nombre}: todo lo que le toca está en Facebook{' e Instagram' if con_ig else ''}.")
 
 
-def _revisar_facebook(rep, canal, nombre, fila, anotado, hace_un_dia, actions) -> None:
-    """La fila es normal. Se avisa, una vez por canal, si no avanza; y de un video que falla él solo una y otra vez."""
+def _revisar_facebook(rep, canal, nombre, hace_un_dia, actions) -> None:
+    """Que falte uno es normal. Se avisa, una vez por canal, si Facebook deja de recibir."""
     veces = limites.freno_facebook(canal)
     ultima = limites.ultima_respuesta_facebook(canal)
     if veces >= 3:
         rep.alertas.append(f"{nombre}: Facebook lleva {veces} intentos seguidos sin dejar publicar en la página. Mira "
-                           "en Meta Business Suite si la página tiene una restricción.")
+                           "si tiene una restricción: en Facebook, cambia a la página y entra a Configuración → "
+                           "Estado de la página.")
     elif ultima and ultima < hace_un_dia:
         rep.alertas.append(f"{nombre}: Facebook lleva más de un día sin recibir ningún video. {actions}")
-    for e in fila:
-        if anotado(e).get("facebook_fallas", 0) >= 3:
-            rep.alertas.append(f"{nombre}: «{e.get('title_es', e['slug'])}» ({local(e['publicar_en'])}) ya falló 3 veces "
-                               f"al subirse a Facebook. {actions}")
 
 
 # ---------------------------------------------------------------- avisos

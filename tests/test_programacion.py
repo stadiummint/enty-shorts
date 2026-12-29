@@ -63,8 +63,8 @@ class Programa(unittest.TestCase):
         marca = datetime(2026, 12, 20, 1, 0, tzinfo=TZ)
         for desde in (None, marca):
             secs, flujos, hora, _ = programa.siguiente(justo_despues, desde=desde)
-            self.assertEqual((hora, flujos), ("01:05", ["redes.yml", "sports-redes.yml"]))
-            self.assertEqual(secs, 4 * 60 + 57)
+            self.assertEqual((hora, flujos), ("01:10", ["sports-diario.yml"]))
+            self.assertEqual(secs, 9 * 60 + 57)
 
     def test_lo_muy_atrasado_no_se_lanza_tarde(self):
         # el Reloj estuvo parado 3 horas: lo viejo lo repara el chequeo de salud, no se lanza todo de golpe
@@ -102,14 +102,12 @@ class Programa(unittest.TestCase):
                 for flujo in ("sports-miniaturas.yml", "stories-miniaturas.yml"):
                     self.assertIn(flujo, p[programa._mas(h, -antes)])
 
-    def test_el_short_de_sports_de_la_1_am_tiene_miniatura_y_copia_a_redes(self):
+    def test_el_short_de_sports_de_la_1_am_tiene_miniatura(self):
         p = programa.plan()
         for antes in programa.MINIATURA_ANTES_MIN:
             hora = programa._mas("01:00", -antes)
             self.assertIn("sports-miniaturas.yml", p[hora])
             self.assertNotIn("stories-miniaturas.yml", p[hora])   # Stories no tiene Short a esa hora
-        self.assertIn("01:05", programa.HORAS_ATRASADOS)          # la corrida de la 1:05 lo copia a Facebook
-        self.assertIn("sports-redes.yml", p["01:05"])
 
     def test_el_octavo_short_de_sports_va_a_la_1_am_del_dia_siguiente(self):
         from unittest import mock
@@ -278,7 +276,8 @@ FRENO = RuntimeError('[fb publicar] Meta respondió 400: {"message": "Limitamos 
 
 class CopiaARedes(unittest.TestCase):
     """24 dic: al volver la llave salieron 14 videos por página casi juntos y Facebook dejó de aceptar (código 368).
-    28 dic, SM: a Facebook va un video cada dos horas, de corrido (7, 9, 11…), nunca varios juntos."""
+    28 dic: uno cada dos horas tampoco bastó; frenó a Stories tras el quinto del día.
+    29 dic, SM: 4 al día por canal (9 AM, 1, 5 y 9 PM), solo videos nuevos."""
 
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -349,62 +348,52 @@ class CopiaARedes(unittest.TestCase):
         horas = [(h, 28) for h in horas if h >= "07:00"] + [(h, 29) for h in horas if h < "07:00"]
         return [(h, x) for h, dia in horas for x in self._fb(canal, self._t(h, dia))]
 
-    def test_un_video_cada_dos_horas_todo_el_dia_lo_nuevo_a_su_hora_y_lo_atrasado_en_los_huecos(self):
-        viejos = [self._v(f"viejo{i}", "07:00", 20 + i) for i in range(6)]
+    def test_a_facebook_van_cuatro_videos_nuevos_al_dia_y_ningun_atrasado(self):
+        viejos = [self._v(f"viejo{i}", h, 20 + i) for i in range(6) for h in ("09:00", "11:00")]
         nuevos = [self._v(h, h) for h in programa.HORAS_SHORTS]
         largos = [self._v("largo", programa.HORA_LARGO), self._v("compilación", programa.HORA_COMPILACION)]
         for canal, flujo in (("stories", "redes.yml"), ("sports", "sports-redes.yml")):
             with self.subTest(canal):
-                self._pon(viejos + nuevos, largos)   # la compilación sale entre dos turnos: espera en la fila
-                self.assertEqual(self._dia(canal, flujo), [
-                    ("07:01", "07:00"), ("09:01", "09:00"), ("11:01", "11:00"), ("13:02", "largo"), ("15:01", "15:00"),
-                    ("17:01", "17:00"), ("19:01", "19:00"), ("21:01", "21:00"),
-                    ("23:05", "viejo0"), ("01:05", "viejo1"), ("03:05", "viejo2"), ("05:05", "viejo3")])
+                self._pon(viejos + nuevos + [self._v("de-la-1-am", "01:00", 29)], largos)
+                self.assertEqual(self._dia(canal, flujo),
+                                 [("09:01", "09:00"), ("13:02", "largo"), ("17:01", "17:00"), ("21:01", "21:00")])
                 limites.ARCHIVO.unlink()
-
-    def test_sin_atrasados_solo_sale_lo_nuevo_a_su_hora(self):
-        self._pon([self._v(h, h) for h in programa.HORAS_SHORTS], [self._v("largo", programa.HORA_LARGO)])
-        self.assertEqual([x for _, x in self._dia("sports", "sports-redes.yml")],
-                         ["07:00", "09:00", "11:00", "largo", "15:00", "17:00", "19:00", "21:00"])
-
-    def test_un_turno_sin_video_nuevo_lo_aprovecha_un_atrasado_de_dia(self):
-        self._pon([self._v("de-las-11", "11:00"), self._v("de-las-3", "15:00")], [self._v("largo", "13:00")])
-        self.assertEqual(self._fb("sports", self._t("15:01")), ["de-las-3"])
-        self.assertEqual(self._fb("sports", self._t("17:01")), ["de-las-11"])
-        self.assertEqual(self._fb("sports", self._t("19:01")), ["largo"])
 
     def test_una_corrida_de_mas_no_sube_otro_video(self):
         """26 dic: el chequeo relanzó la copia entre dos horarios, Facebook recibió 11 videos en 2 horas y frenó."""
-        self._pon([self._v(f"viejo{i}", "07:00", 20 + i) for i in range(3)] + [self._v("a", "09:00")])
-        self.assertEqual(self._fb("sports", self._t("07:01")), ["viejo0"])
-        for h in ("07:20", "08:46", "08:59"):
-            self.assertEqual(self._fb("sports", self._t(h)), [])
-        self.assertEqual(self._fb("sports", self._t("09:01")), ["a"])
+        self._pon([self._v("viejo", "09:00", 27), self._v("7", "07:00"), self._v("9", "09:00"), self._v("11", "11:00")])
+        self.assertEqual([self._fb("sports", self._t(h)) for h in ("07:01", "08:46", "09:01", "09:20", "11:01", "12:15")],
+                         [[], [], ["9"], [], [], []])
 
-    def test_lo_que_falla_entre_dos_turnos_espera_al_siguiente_hueco(self):
-        self._pon([self._v("a", "07:00"), self._v("b", "09:00")])
-        self.assertEqual(self._fb("sports", self._t("07:01"), fb=RuntimeError("se cortó la conexión")), ["a"])
+    def test_lo_que_falla_a_su_hora_se_reintenta_en_las_tres_horas_siguientes_y_ya(self):
+        """Más tarde quedaría pegado al siguiente video."""
+        self._pon([self._v("a", "09:00"), self._v("b", "21:00")])
+        corte = RuntimeError("se cortó la conexión")
+        self.assertEqual(self._fb("sports", self._t("09:01"), fb=corte), ["a"])
         self.assertTrue(self.roja)
-        self.assertEqual(self._fb("sports", self._t("08:46")), [])
-        self.assertEqual(self._fb("sports", self._t("09:01")), ["b"])
         self.assertEqual(self._fb("sports", self._t("11:01")), ["a"])
-
-    def test_un_atrasado_que_falla_no_atora_la_fila(self):
-        self._pon([self._v("roto", "07:00", 20), self._v("bueno", "07:00", 21)])
-        self.assertEqual(self._fb("sports", self._t("23:05"), roto=RuntimeError("no hay .mp4")), ["roto"])
-        self.assertEqual(self._fb("sports", self._t("01:05", 29), roto=RuntimeError("no hay .mp4")), ["bueno"])
+        self.assertEqual(self._fb("sports", self._t("21:01"), fb=corte), ["b"])
+        self.assertEqual(self._fb("sports", self._t("07:01", 29)), [])
 
     def test_si_se_corta_en_instagram_lo_de_facebook_queda_anotado(self):
-        self._pon([self._v("a", "07:00")])
-        self._corrida("stories", self._t("07:01"), ig=KeyboardInterrupt())   # GitHub cancela a media subida
-        self.assertEqual(self._corrida("stories", self._t("07:20")), ["ig:a"])   # si no, se repetiría en Facebook
+        self._pon([self._v("a", "09:00")])
+        self._corrida("stories", self._t("09:01"), ig=KeyboardInterrupt())   # GitHub cancela a media subida
+        self.assertEqual(self._corrida("stories", self._t("09:20")), ["ig:a"])   # si no, se repetiría en Facebook
 
     def test_sin_horario_se_copia_cuando_ya_es_publico_en_youtube(self):
         """Con la aprobación a mano (ENTY_AUTO_SCHEDULE=0) los videos no llevan «publicar_en»."""
         from enty import redes
         self._pon([{"slug": x, "title_es": x, "youtube_id": f"yt-{x}"} for x in ("aprobado", "por-aprobar")])
         with mock.patch.object(redes, "public_on_youtube", return_value={"yt-aprobado"}):
-            self.assertEqual(self._corrida("stories", self._t("09:01")), ["fb:aprobado", "ig:aprobado"])
+            self.assertEqual(self._corrida("stories", self._t("07:01")), ["ig:aprobado"])
+            self.assertEqual(self._corrida("stories", self._t("09:01")), ["fb:aprobado"])
+
+    def test_sin_horario_tambien_va_uno_por_turno(self):
+        from enty import redes
+        self._pon([{"slug": x, "title_es": x, "youtube_id": x, "instagram_id": "i"} for x in "abc"])
+        with mock.patch.object(redes, "public_on_youtube", side_effect=set):
+            self.assertEqual([self._fb("stories", self._t(h)) for h in ("09:01", "09:20", "11:01", "13:02")],
+                             [["a"], [], [], ["b"]])
 
     # --- Facebook frena
 
@@ -413,20 +402,20 @@ class CopiaARedes(unittest.TestCase):
         self.assertFalse(limites.es_freno_facebook('[fb subir] Meta respondió 413: {"code": 1}'))
 
     def test_si_facebook_frena_espera_sin_marcar_error_e_instagram_sigue(self):
-        self._pon([self._v("a", "07:00"), self._v("b", "09:00")])
-        self.assertEqual(self._corrida("stories", self._t("07:01"), fb=FRENO), ["fb:a", "ig:a"])
+        self._pon([self._v("a", "09:00"), self._v("b", "13:00")])
+        self.assertEqual(self._corrida("stories", self._t("09:01"), fb=FRENO), ["fb:a", "ig:a"])
         self.assertFalse(self.roja)
-        self.assertEqual(self._corrida("stories", self._t("09:01")), ["ig:b"])
+        self.assertEqual(self._corrida("stories", self._t("13:02")), ["ig:b"])
 
     def test_la_pausa_es_por_canal(self):
-        self._pon([self._v("a", "07:00")])
-        self._corrida("sports", self._t("07:01"), fb=FRENO)
-        self.assertEqual(self._fb("sports", self._t("09:01")), [])
-        self.assertEqual(self._fb("stories", self._t("09:01")), ["a"])
+        self._pon([self._v("a", "09:00")])
+        self._corrida("sports", self._t("09:01"), fb=FRENO)
+        self.assertEqual(self._fb("sports", self._t("11:01")), [])
+        self.assertEqual(self._fb("stories", self._t("11:01")), ["a"])
 
     def test_la_pausa_termina_antes_del_horario_en_que_empezo(self):
         """25 dic: la pausa acababa a las 9:01:19 PM, la copia arrancó a las 9:01:15 y no se probó hasta las 11:30."""
-        self._pon([self._v("a", "15:00"), self._v("b", "21:00")])
+        self._pon([self._v("a", "13:00"), self._v("b", "21:00")])
         self._corrida("sports", self._t("15:01:19"), fb=FRENO)
         self.assertEqual(self._fb("sports", self._t("21:01:01")), ["b"])
 
@@ -457,10 +446,10 @@ class CopiaARedes(unittest.TestCase):
         self.assertEqual(self._ig("stories", self._t("11:01")), ["11:00", "09:00"])
         self.assertEqual(self._ig("stories", self._t("13:02")), ["07:00", "viejo"])
 
-    def test_los_atrasados_de_instagram_salen_cada_ocho_horas(self):
-        self._pon([self._v(f"viejo{i}", "07:00", 20 + i) for i in range(3)])
-        self.assertEqual([self._ig("stories", self._t(h)) for h in ("07:01", "13:02", "15:02")],
-                         [["viejo0"], [], ["viejo1"]])
+    def test_salen_tres_atrasados_de_instagram_al_dia(self):
+        self._pon([self._v(f"viejo{i}", "07:00", 20 + i) for i in range(5)])
+        horas = [h for h, flujos in programa.plan().items() if "redes.yml" in flujos]
+        self.assertEqual([x for h in horas for x in self._ig("stories", self._t(h))], ["viejo0", "viejo1", "viejo2"])
 
     def test_si_la_cuenta_de_instagram_no_responde_se_intenta_una_vez_por_corrida(self):
         """25 dic, 9:06 AM: Meta dejó de encontrar la cuenta y cada corrida lo intentaba con cada Short."""
@@ -487,6 +476,20 @@ class CopiaARedes(unittest.TestCase):
             self.assertRegex(t, r"checkout@v4\n\s+with:\n\s+ref: main")   # en fila de espera, sin esto lee datos viejos
 
 
+class Analisis(unittest.TestCase):
+    def test_un_video_con_comentarios_no_pierde_sus_vistas(self):
+        """27 dic: a dos Reels de Sports los comentaron, la llave no puede leer comentarios y Meta negó todo el dato."""
+        from enty import analisis
+
+        def meta(url, **q):
+            if "comments" in q.get("fields", ""):
+                return {"error": {"message": "(#200) Missing Permissions"}}
+            return {"data": []} if "insights" in url else {"views": 7441, "likes": {"summary": {"total_count": 9}}}
+        with mock.patch.object(analisis, "_get", side_effect=meta):
+            r = analisis.facebook("1")
+        self.assertEqual((r["vistas"], r["likes"], r["comentarios"], r["error"]), (7441, 9, None, None))
+
+
 class Chequeo(unittest.TestCase):
     AHORA = datetime(2026, 12, 20, 16, 0, tzinfo=UTC)   # 10:00 AM de Ciudad de México
 
@@ -501,9 +504,10 @@ class Chequeo(unittest.TestCase):
         t = (self.AHORA - timedelta(hours=horas_atras)).strftime(chequeo.ISO)
         return {"slug": f"v{horas_atras}", "title_es": "Video", "youtube_id": "y", "publicar_en": t, **extra}
 
-    def _redes(self, meta_ok, sports_redes=None):   # Sports no tiene Instagram: solo le falta Facebook
-        datos = {"data/historial.json": [self._hist(5), self._hist(1)], "data/historial_largos.json": [],
-                 "data/sports/historial.json": [self._hist(5), self._hist(1)], "data/sports/historial_largos.json": [],
+    def _redes(self, meta_ok, sports_redes=None, horas=(5, 1)):   # Sports no tiene Instagram: solo le falta Facebook
+        cortos = [self._hist(h) for h in horas]
+        datos = {"data/historial.json": cortos, "data/historial_largos.json": [],
+                 "data/sports/historial.json": cortos, "data/sports/historial_largos.json": [],
                  "data/sports/redes.json": sports_redes or {}}
         rep = chequeo.Reporte()
         env = {"META_PAGE_TOKEN": "x", "SPORTS_META_PAGE_TOKEN": "x"}
@@ -528,8 +532,14 @@ class Chequeo(unittest.TestCase):
         self.assertEqual(self._lanzados(lanzar), ["redes.yml"])
         self.assertEqual(len(rep.alertas), 1)      # el Short de Stories de hace 5 h, por Instagram
         self.assertIn("a Instagram", rep.alertas[0])
-        self.assertTrue(any("Enty Sports: 2 video(s)" in x and "cada 2 horas" in x for x in rep.info))
-        self.assertFalse(any("todo lo que ya salió" in x for x in rep.ok))
+        self.assertTrue(any("Enty Sports: 1 video(s)" in x and "no entraron a Facebook" in x for x in rep.info))
+        self.assertFalse(any("todo lo que le toca" in x for x in rep.ok))
+
+    def test_lo_que_no_va_a_facebook_no_cuenta_como_faltante(self):
+        """Desde el 29 dic solo van los de las 9 AM, 1, 5 y 9 PM; el de las 9 PM de ayer entró."""
+        self.AHORA = datetime(2026, 12, 20, 14, 0, tzinfo=UTC)   # 8:00 AM
+        rep, _ = self._redes({"stories": False, "sports": True}, {"v11": {"facebook_id": "f"}}, horas=(11, 1, 35))
+        self.assertTrue(any("Enty Sports: todo lo que le toca" in x for x in rep.ok))
 
     def _facebook(self, **datos):
         limites.ARCHIVO.write_text(json.dumps({"stories": datos, "sports": datos}), "utf-8")
@@ -553,10 +563,6 @@ class Chequeo(unittest.TestCase):
         for horas, avisos in ((20, 0), (27, 2)):
             rep, _ = self._facebook(facebook_subio_en=self._hace(horas), facebook_veces=0)
             self.assertEqual(sum("más de un día" in x for x in rep.alertas), avisos)
-
-    def test_avisa_del_video_que_falla_una_y_otra_vez(self):
-        rep, _ = self._redes({"stories": False, "sports": True}, {"v5": {"facebook_fallas": 3}, "v1": {"facebook_fallas": 2}})
-        self.assertEqual(sum("ya falló 3 veces" in x for x in rep.alertas), 1)
 
     def _horarios(self, pausa):
         linea = chequeo.LINEAS[2]                  # Shorts de Sports
