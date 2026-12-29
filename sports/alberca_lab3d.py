@@ -201,7 +201,7 @@ def _alberca(hondo: float, abajo: bool, avance: float, frames: int, fps: int, x_
     nt, ruido = _olas(m, mundo, 0.35 if abajo else 0.28)
     b = nt.nodes["Principled BSDF"]
     if abajo:                                                    # desde abajo es un techo de luz que tiembla
-        b.inputs["Alpha"].default_value = 0.96
+        b.inputs["Alpha"].default_value = 1.0
         ram = nt.nodes.new("ShaderNodeMapRange")
         ram.interpolation_type = "SMOOTHSTEP"
         for n, v in (("From Min", 0.47), ("From Max", 0.64), ("To Min", 0.12), ("To Max", 1.5)):
@@ -226,7 +226,6 @@ def _luz_de_abajo(desde: int) -> None:
         _entra(q, "default_value", tuple(q.default_value) if q.type == "RGBA" else q.default_value, v, desde)
     for o in bpy.data.objects:
         if o.type == "LIGHT":
-            _entra(o.data, "energy", o.data.energy, o.data.energy * 0.5, desde)
             _entra(o.data, "color", tuple(o.data.color), (0.75, 0.95, 1.0), desde)
     bpy.ops.object.light_add(type="SUN", location=(0, 0, 20), rotation=(math.radians(24), math.radians(18), 0))
     sol = bpy.context.object.data
