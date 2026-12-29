@@ -89,9 +89,11 @@ def _ladrillos(nombre: str, base: tuple, w: int = 2304, h: int = 1536) -> Path:
     return destino
 
 
-def _pizarron(objeto: str | None) -> Path:
-    """El plano del objeto en gis: su silueta, medidas con flechas y unos renglones (sin letras: vale en los dos idiomas)."""
-    from PIL import Image, ImageDraw, ImageFilter
+def _pizarron(objeto: str | None, medida: str | None = None) -> Path:
+    """El plano del objeto en gis: su silueta y sus medidas con flechas. Sin palabras, para que valga en los dos idiomas: lo
+    único escrito es la `medida` que el Short dio con su número («2 mm»), junto a la cota de la capa que mide. Los renglones
+    de rayitas que imitaban apuntes se leían como letra que no se entiende (lista del 28 dic, 64): ahora es una regla."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
     w, h = 1200, 760
     im = Image.new("RGB", (w, h), (30, 70, 60))
     d = ImageDraw.Draw(im)
@@ -125,6 +127,8 @@ def _pizarron(objeto: str | None) -> Path:
         d.line((x1 + 60, 166, x1 + 130, 166), fill=(226, 120, 84), width=7)           # que la aprietan (mide milímetros)
         flecha(x1 + 95, 60, x1 + 95, 144)
         flecha(x1 + 95, 172, x1 + 95, 256)
+        if medida:
+            d.text((x1 + 150, 158), medida, fill=gis, font=ImageFont.truetype(str(E.FONT), 124), anchor="lm")
         for k in range(3):                                                             # el agua baja entre las piedras
             a = 250 + 180 * k
             d.line([(a + 14 * math.sin(q / 26), 170 + q) for q in range(0, 470, 12)], fill=(120, 190, 235), width=7)
@@ -181,14 +185,10 @@ def _pizarron(objeto: str | None) -> Path:
             d.arc((cx - 60, cy - r, cx + 60, cy + r), -90, 90, fill=gis, width=7)
             d.line((cx - r, cy, cx + r, cy), fill=gis, width=7)
         flecha(cx - r, cy + 285, cx + r, cy + 285)
-    rnd = random.Random(2)
-    for k in range(6):                                      # apuntes: renglones de gis
-        y = 170 + k * 78
-        x = 850
-        while x < 850 + (270 if k % 3 else 190):
-            a = rnd.uniform(22, 60)
-            d.line((x, y + rnd.uniform(-3, 3), x + a, y + rnd.uniform(-3, 3)), fill=tenue, width=9)
-            x += a + 16
+    if objeto != "capas":                                   # una regla graduada al lado del plano
+        d.line((960, 150, 960, 610), fill=tenue, width=8)
+        for k in range(21):
+            d.line((960, 150 + 23 * k, 960 + (70 if k % 5 == 0 else 34), 150 + 23 * k), fill=tenue, width=7)
     destino = E.TEX / ("pizarron_capas.png" if objeto == "capas" else "pizarron.png")
     im.filter(ImageFilter.GaussianBlur(1.4)).save(destino)
     return destino
@@ -277,7 +277,7 @@ def _bote(k: int, pos) -> None:
     bote["adorno"] = 1
 
 
-def taller(objeto: str | None) -> None:
+def taller(objeto: str | None, medida: str | None = None) -> None:
     """Taller de inventor: pared azul petróleo, pizarrón con el plano de lo que se estudia, tablero de herramientas, repisa
     y lámpara. Cada cosa tiene su lugar en la pared, por arriba de la cabeza de quien explica: el tablero se encimaba en la
     esquina del pizarrón y parecía descansar en su cabeza, y el último frasco de la repisa se salía del cuadro (lista del 28
@@ -287,7 +287,7 @@ def taller(objeto: str | None) -> None:
     marco = caja("marco_pizarron", (-0.1, PARED - 0.08, 6.3), (4.3, 0.14, 2.86), madera)
     marco["a_cuadro"] = "marco"
     bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.1, PARED - 0.17, 6.3), rotation=(math.radians(90), 0, 0))
-    _pon(bpy.context.object, "pizarron", E.material("lab_pizarron_" + str(objeto), rough=0.9, imagen=_pizarron(objeto))).scale = (4.0, 2.55, 1)
+    _pon(bpy.context.object, "pizarron", E.material("lab_pizarron_" + str(objeto), rough=0.9, imagen=_pizarron(objeto, medida))).scale = (4.0, 2.55, 1)
     _herramientas(3.85, 6.35)
     _repisa(-4.2, 5.3, 1.9, _bote, madera)
     _lampara(1.6, 0.3, 7.3, (0.75, 0.1, 0.05), 130)

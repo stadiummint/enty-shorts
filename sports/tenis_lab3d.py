@@ -374,8 +374,11 @@ def silla_juez(y: float) -> None:
     piezas.append(S.caja("silla_respaldo", (x, y + 0.5, alto + 0.6), (1.15, 0.1, 1.1), verde, 0.03))
     for sx in (-1, 1):
         piezas.append(S.caja("silla_brazo", (x + sx * 0.55, y, alto + 0.42), (0.08, 0.95, 0.08), verde, 0.02))
-    for o in piezas:
-        o["sin_choque"] = 1
+    # una sola pieza que sale entera o no sale: la orilla del cuadro la partía cuando la jugadora señala el número (el
+    # mismo error que la lista del 28 dic anotó con el frasco del taller, 239). Como puede faltar, no obliga a cambiar de
+    # toma: se quita de la toma que la parte (escena_lab3d.quitar_lo_que_no_cabe)
+    silla = S._juntar(piezas, "silla_juez", (0, 0, 0), suave=False)
+    silla["sin_choque"], silla["se_quita"] = 1, 1
 
 
 def _suave(x: float) -> float:
@@ -461,6 +464,60 @@ def pelota(r: float, pos=(0, 0, 0)):
     o["sin_choque"] = 1
     o.rotation_mode = "XYZ"
     return o
+
+
+MEDIA_COSTURA = 0.06                  # medio ancho de la costura, en radianes sobre la pelota (la de verdad mide unos 3.5 mm)
+
+
+def _dibujo_de_fieltro(destino: Path) -> Path:
+    """El dibujo de la pelota con la costura a su ancho de verdad y pareja por todos lados: la de escena3d es una raya de
+    22 px sobre el dibujo desenrollado, que hacia los polos se adelgaza hasta casi perderse."""
+    import numpy as np
+    from PIL import Image
+    ancho, alto = 1024, 512
+    lon = (np.arange(ancho) + 0.5) / ancho * 2 * np.pi - np.pi           # la misma proyección que escena3d._texturas
+    lat = (0.5 - (np.arange(alto) + 0.5) / alto) * np.pi
+    t = np.linspace(0, 2 * np.pi, 240, endpoint=False)
+    costura = np.stack([0.8 * np.cos(t), 0.8 * np.sin(t), 0.6 * np.sin(2 * t)], 1)
+    costura = (costura / np.linalg.norm(costura, axis=1)[:, None]).astype("float32")
+    im = np.zeros((alto, ancho, 3), "float32")
+    for y0 in range(0, alto, 64):                                         # por franjas: de una vez son 500 MB
+        la = lat[y0:y0 + 64, None]
+        p = np.stack([np.cos(la) * np.cos(lon)[None, :], np.cos(la) * np.sin(lon)[None, :], np.sin(la) * np.ones(ancho)[None, :]], -1)
+        lejos = np.arccos(np.clip((p.reshape(-1, 3).astype("float32") @ costura.T).max(1), -1, 1)).reshape(la.shape[0], ancho)
+        blanco = np.clip((MEDIA_COSTURA - lejos) / 0.012, 0, 1)[..., None]
+        orilla = np.exp(-((lejos - MEDIA_COSTURA - 0.012) / 0.016) ** 2)[..., None]     # el fieltro se hunde junto a la costura
+        im[y0:y0 + 64] = np.array((205, 230, 40), "float32") * (1 - 0.2 * orilla) * (1 - blanco) + np.array((246, 246, 238), "float32") * blanco
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(im.astype("uint8")).save(destino)
+    return destino
+
+
+def fieltro(carpeta: Path) -> None:
+    """Las pelotas de tenis de la escena, de fieltro y con la costura que se distingue: tenían acabado de plástico y la
+    costura blanca apenas se veía (lista del 28 dic, 40 y 45). El color y la forma los pone escena3d.balon; el dibujo
+    nuevo se guarda en `carpeta`."""
+    ruta = carpeta / "tenis_lab.png"
+    for m in bpy.data.materials:
+        if not m.name.startswith("m_tenis") or not m.node_tree or m.get("fieltro"):
+            continue
+        tex = next((n for n in m.node_tree.nodes if n.type == "TEX_IMAGE"), None)
+        b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if tex is None or b is None:
+            continue
+        tex.image = bpy.data.images.load(str(ruta if ruta.exists() else _dibujo_de_fieltro(ruta)), check_existing=True)
+        b.inputs["Roughness"].default_value = 0.9
+        brillo = b.inputs.get("Specular IOR Level") or b.inputs.get("Specular")
+        if brillo is not None:
+            brillo.default_value = 0.15
+        if not b.inputs["Normal"].is_linked:               # el pelo del fieltro: un grano fino en relieve
+            nodos, une = m.node_tree.nodes, m.node_tree.links.new
+            grano, relieve = nodos.new("ShaderNodeTexNoise"), nodos.new("ShaderNodeBump")
+            grano.inputs["Scale"].default_value, grano.inputs["Detail"].default_value = 70.0, 3.0
+            relieve.inputs["Strength"].default_value, relieve.inputs["Distance"].default_value = 0.6, 0.02
+            une(grano.outputs[0], relieve.inputs["Height"])
+            une(relieve.outputs["Normal"], b.inputs["Normal"])
+        m["fieltro"] = 1
 
 
 def pelusa(o, r: float, cuantos: int = 900) -> None:
@@ -805,8 +862,10 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
                    eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, **piernas)
         p.dedos_actor = {"l": "agarra"}                                 # la mano libre, recogida (no abierta de par en par)
         p.gestos = [] if quien else [(max(1, int((tgana + 1.0) * fps)), frames, {"l": "puno"})]
-        p.cara_actor = "amable"
-        p.caras = [(1, "amable")] + ([] if quien else [(int((tgana + 0.9) * fps), "risa")])
+        # juegan concentrados; al acabar el punto, quien lo gana ríe y quien lo pierde se queda serio (sonreían los dos
+        # de principio a fin: lista del 28 dic, 28)
+        p.cara_actor = "atento"
+        p.caras = [(1, "atento"), (int((tgana + 0.9) * fps), "triste" if quien else "risa")]
         ruta, dedos = {}, None
         for f in range(1, frames + 1):
             sc.frame_set(f)

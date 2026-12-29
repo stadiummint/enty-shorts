@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -81,6 +82,14 @@ VESTIDOS = {"playera", "beisbol", "saco", "sueter", "tirantes", "torso"}
 SIN_ELENCO = {"fabrica", "alberca"}             # ahí no va el deportista: los que cosen van de civil y los nadadores son otros
 
 
+def _sin_acentos(txt: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", txt.upper()) if unicodedata.category(c) != "Mn")
+
+
+UNIDADES = {"MILIMETROS": "mm", "MILIMETRO": "mm", "CENTIMETROS": "cm", "CENTIMETRO": "cm", "METROS": "m", "METRO": "m",
+            "KILOMETROS": "km", "KILOMETRO": "km"}
+
+
 def elenco(guion: dict) -> list[dict]:
     """El protagonista de cada escena con la misma regla del 2D (ilustrado.planes): la persona, el uniforme, la playera y el
     peinado siguen de principio a fin aunque solo una escena los traiga."""
@@ -109,6 +118,13 @@ def elenco(guion: dict) -> list[dict]:
                 de_noche = (sedes_lab3d.sedes().get(en_sede[0]["sede"]) or {}).get("noche")
             if "noche" not in p and de_noche is False:
                 d["noche"] = False
+    # la medida que el Short dio con su número («2 MILÍMETROS») se lee en el pizarrón del taller, junto a la cota de lo que
+    # mide: lo escrito ahí eran rayitas que no decían nada (lista del 28 dic, 64). La unidad abreviada vale en los dos idiomas
+    medida = next((f"{c['valor']} {UNIDADES[u]}" for c in (p.get("cifra") or {} for p in planes)
+                   for u in (_sin_acentos(str(c.get("etiqueta", ""))),) if u in UNIDADES and c.get("valor")), None)
+    for d, p in zip(out, planes):
+        if medida and p.get("lugar") == "taller":
+            d["medida"] = medida
     # «…y Argelia quedó fuera»: el equipo que la voz deja fuera se ve irse. Es el rival del Short que lleva ese nombre
     equipo = next((p["equipo"] for p in planes if isinstance(p.get("equipo"), str) and p["equipo"]), "")
     rivales = {p["rival"] for p in planes if isinstance(p.get("rival"), str) and p["rival"]}

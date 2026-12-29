@@ -511,6 +511,110 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(sedes_lab3d.CANTO_DEL_TECHO[True], 1.0)
         self.assertLess(max(_constantes("escena_lab3d.py", "CUBIERTA_DE_DIA")[0]), 190)
 
+    def test_la_silla_del_juez_sale_entera_o_no_sale(self):
+        # la orilla del cuadro partía la silla del juez cuando la jugadora señala el número (lista del 28 dic, 239): es una
+        # sola pieza que puede faltar, y se quita de la toma que la parte en vez de obligar a cambiar de toma
+        tenis, escena = ((ROOT / "sports" / f"{n}_lab3d.py").read_text(encoding="utf-8") for n in ("tenis", "escena"))
+        self.assertIn('S._juntar(piezas, "silla_juez"', tenis)
+        self.assertIn('silla["se_quita"]', tenis)
+        camaras = escena.split("def camaras(")[1].split("\ndef ")[0]
+        self.assertIn("quitar_lo_que_no_cabe(frames)", camaras)
+        self.assertIn("o.hide_render = o.hide_viewport = True", escena.split("def quitar_lo_que_no_cabe(")[1].split("\ndef ")[0])
+        self.assertIn("_adornos_cortados(_ver, True)", escena.split("def _revisar_encuadre(")[1])     # el control sí la cuenta
+        self.assertNotIn("True", escena.split("def _malas_en_la_toma(")[1].split("\ndef ")[0].split("_adornos_cortados(")[1].split("\n")[0])
+
+    def test_la_pelota_de_tenis_es_de_fieltro_y_se_le_ve_la_costura(self):
+        # la costura blanca apenas se distinguía y la pelota brillaba como plástico (lista del 28 dic, 40 y 45)
+        from PIL import Image
+        fuente = (ROOT / "sports" / "tenis_lab3d.py").read_text(encoding="utf-8")
+        medio, = _constantes("tenis_lab3d.py", "MEDIA_COSTURA")
+        self.assertGreaterEqual(2 * medio * 33, 3.5)              # en una pelota de 33 mm de radio, 3.5 mm o más de costura
+        pinta = next(n for n in ast.parse(fuente).body if isinstance(n, ast.FunctionDef) and n.name == "_dibujo_de_fieltro")
+        mundo = {"Path": Path, "MEDIA_COSTURA": medio}
+        exec(compile(ast.Module([pinta], []), "tenis_lab3d", "exec"), mundo)
+        with tempfile.TemporaryDirectory() as tmp:
+            im = Image.open(mundo["_dibujo_de_fieltro"](Path(tmp) / "pelota.png")).convert("RGB")
+        ancho, alto = im.size
+        blanca = lambda x, y: min(im.getpixel((x, y))) > 225      # noqa: E731
+        vueltas = [sum(blanca(x, y) for y in range(alto)) for x in range(0, ancho, 16)]
+        self.assertTrue(all(vueltas), "la costura da toda la vuelta: se ve desde cualquier lado")
+        self.assertGreater(sum(blanca(x, y) for x in range(0, ancho, 4) for y in range(0, alto, 4)) / (ancho * alto / 16), 0.03)
+        ya = fuente.split("def fieltro(")[1].split("\ndef ")[0]
+        self.assertIn('b.inputs["Roughness"].default_value = 0.9', ya)
+        self.assertIn("ShaderNodeBump", ya)
+        self.assertIn("N.fieltro(E.TEX)", (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8").split("def camaras(")[1].split("\ndef ")[0])
+
+    def test_el_pizarron_dice_la_medida_del_guion(self):
+        # lo escrito en el pizarrón eran rayitas que no decían nada (lista del 28 dic, 64): ahora lleva la medida que el
+        # Short dio con su número, junto a la cota de la capa que mide
+        g = {"slug": "x", "deporte": "tenis", "scenes": [
+            {"narration_es": "La capa mide apenas unos dos milímetros.", "visual": {"tipo": "numero", "valor": "2"},
+             "dibujo": {"lugar": "tenis", "accion": "senalar", "cifra": {"valor": "2", "etiqueta": "MILÍMETROS", "etiqueta_en": "MILLIMETERS"}}},
+            {"narration_es": "Debajo hay piedra caliza blanca, y más abajo, capas de piedra.", "visual": {"tipo": "icono", "objeto": "balon"},
+             "dibujo": {"lugar": "taller", "objeto": "pelota_tenis"}},
+            {"narration_es": "Usan cuarenta toneladas.", "visual": {"tipo": "numero", "valor": "40"},
+             "dibujo": {"lugar": "tenis", "cifra": {"valor": "40", "etiqueta": "TONELADAS", "etiqueta_en": "TONS"}}}]}
+        self.assertEqual([d.get("medida") for d in lab3d.elenco(g)], [None, "2 mm", None])
+        self.assertEqual(lab3d.plan_3d(g["scenes"][1], 1, "tenis", "x", lab3d.elenco(g)[1]).get("medida"), "2 mm")
+        sin = {**g, "scenes": g["scenes"][1:]}                       # sin una medida en el Short, el pizarrón no inventa una
+        self.assertEqual([d.get("medida") for d in lab3d.elenco(sin)], [None, None])
+        sets = (ROOT / "sports" / "sets_lab3d.py").read_text(encoding="utf-8")
+        pizarron = sets.split("def _pizarron(")[1].split("\ndef ")[0]
+        self.assertIn("d.text(", pizarron)
+        self.assertNotIn("renglones de gis", pizarron)
+        self.assertIn('plan.get("medida")', (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8").split("S.taller(")[1].split("\n")[0])
+
+    def test_cada_accion_lleva_su_cara(self):
+        # sonreía igual al pensar, al explicar y al concentrarse; la sorpresa y el festejo se parecían; las cejas casi no
+        # cambiaban, los ojos iban abiertos del todo y las sonrisas eran iguales de los dos lados (lista del 28 dic: 28,
+        # 29, 30, 31, 36 y 107)
+        caras, = _constantes("actuacion_lab3d.py", "CARAS")
+        for gesto in ("duda", "explica", "atento", "triste", "amable", "sonrisa", "feliz", "risa", "asombro"):
+            self.assertIn(gesto, caras)
+        for gesto in ("duda", "atento", "triste"):                   # sin sonrisa: no parten de una cara que sonríe
+            self.assertEqual(caras[gesto][0], "", gesto)
+        sube_i, sube_d, ceno_i, ceno_d = caras["duda"][1]
+        self.assertGreater(sube_i - sube_d, 0.01)                    # una ceja arriba y la otra abajo
+        self.assertLess(ceno_i * ceno_d, 0)
+        self.assertGreaterEqual(len({c[1] for c in caras.values()}), 7)       # las cejas cambian de una cara a otra
+        for gesto, (_, _, parpados, _, _) in caras.items():          # solo el asombro abre los ojos del todo
+            (self.assertGreater if gesto == "asombro" else self.assertLess)(parpados[0], 0, gesto)
+        self.assertGreater(caras["risa"][2][2], 0)                   # al reír sube el párpado de abajo; en el asombro, no
+        self.assertEqual(caras["asombro"][2][2], 0)
+        self.assertNotEqual(caras["amable"][3][1], caras["amable"][3][2])     # la sonrisa no es igual de los dos lados
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        for funcion, cara in (("pensar", "duda"), ("senalar", "explica"), ("se_va", "triste")):
+            self.assertIn(f'p.cara_actor = "{cara}"', escena.split(f"def {funcion}(")[1].split("\ndef ")[0].replace(
+                'p.dedos_actor, p.cara_actor = {"l": "relajada", "r": "relajada"}, "triste"', 'p.cara_actor = "triste"'), funcion)
+        peloteo = (ROOT / "sports" / "tenis_lab3d.py").read_text(encoding="utf-8").split("def peloteo(")[1].split("\ndef ")[0]
+        self.assertIn('p.caras = [(1, "atento"), (int((tgana + 0.9) * fps), "triste" if quien else "risa")]', peloteo)
+        vestir = escena.split("def vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn('cambios.insert(0, (1, getattr(p, "cara_actor", "sonrisa")))', vestir)      # la cara de arranque también
+        actuacion = (ROOT / "sports" / "actuacion_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("reposo = _parpados_de(act, f + df)", actuacion.split("def parpadear(")[1].split("\ndef ")[0])
+
+    def test_los_ojos_van_a_lo_que_mira(self):
+        # sostenía el balón con la mirada en otra parte (lista del 28 dic: 34 y 150): lo mira al empezar y otra vez antes de
+        # volver a ofrecerlo, y los ojos acompañan a la cabeza sin girar de más (a 20° el ojo de estos actores queda en blanco)
+        import math
+        fuente = (ROOT / "sports" / "actuacion_lab3d.py").read_text(encoding="utf-8")
+        arbol = ast.parse(fuente)
+        funciones = [n for n in arbol.body if isinstance(n, ast.FunctionDef) and n.name in ("_suave", "_ve_el_balon")]
+        mundo: dict = {}
+        exec(compile(ast.Module(funciones, []), "actuacion_lab3d", "exec"), mundo)
+        ve = mundo["_ve_el_balon"]
+        self.assertEqual(ve(0.0, 5.6), 1.0)
+        self.assertEqual(ve(1.5, 5.6), 0.0)                          # a la cámara
+        self.assertGreater(ve(3.0, 5.6), 0.9)                        # lo vuelve a ver antes de ofrecerlo otra vez (3.3 s)
+        self.assertEqual(ve(4.0, 5.6), 0.0)
+        self.assertEqual(ve(3.0, 3.5), 0.0)                          # en una escena corta no alcanza
+        tope = next(n.value for n in arbol.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "OJOS")
+        self.assertLessEqual(eval(compile(ast.Expression(tope), "OJOS", "eval"), {"math": math}), math.radians(10))
+        self.assertIn("p.mirada = ", fuente.split("def sostener(")[1].split("\ndef ")[0])
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("p.mirada = ", escena.split("def senalar(")[1].split("\ndef ")[0])
+        self.assertIn("A.ojos_a(act, p.mirada, cuadros)", escena.split("def vestir_actores(")[1].split("\ndef ")[0])
+
     def test_la_cabeza_se_mide_con_la_de_quien_actua(self):
         """Snow lleva la cabeza más arriba que Rain: con una sola medida, la de ella, un borde de la tribuna, un texto o la
         orilla del cuadro podían quedar en la frente de un futbolista sin que ninguna regla lo midiera."""

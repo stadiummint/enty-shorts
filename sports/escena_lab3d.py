@@ -504,7 +504,10 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
     p.dedos_actor = {lado: "senala", otro: "relajada"}
     p.gestos = list(getattr(p, "gestos", [])) + ([(f0, f0 + int(explica * fps), {lado: "senala"}),
                                                   (f0 + int((explica + 0.4) * fps), f1, {lado: "relajada"})] if explica < 90 else [])
-    p.cara_actor = "amable"
+    # explica con cara de explicar y sonríe al cerrar: sonreía igual de principio a fin (lista del 28 dic, 28)
+    ojos = {}
+    p.cara_actor = "explica"
+    p.caras = list(getattr(p, "caras", [])) + ([(f0, "explica"), (max(f0 + 1, f1 - int(1.0 * fps)), "amable")] if dura > 3.4 else [])
     prev = previo_b = None
     peso = -sx if peso is None else peso
     for f in range(f0, f1 + 1):
@@ -535,6 +538,8 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
             kw.update(_colgando(s, -sx, t, 1.3))
         p.pose(f, mira=p.mira0, ladea=-sx * (3.2 - 1.2 * k) + 0.6 * respira, gira=sx * (5 - 3 * k), inclina=1.5 * respira + 1.5 * acento,
                cabeza=alza + 2.5 * acento, cabeza_gira=giro, **_apoyo(p, t, peso, 0.7), **kw)
+        ojos[f] = (objetivo.copy(), mira)           # la cabeza voltea una parte; los ojos llegan a lo que señala (150)
+    p.mirada = {**getattr(p, "mirada", {}), **ojos}
 
 
 def pensar(p, f0: int, f1: int, fps: int, peso: int = -1) -> None:
@@ -551,6 +556,7 @@ def pensar(p, f0: int, f1: int, fps: int, peso: int = -1) -> None:
     dura = (f1 - f0) / fps
     idea = max(2.3, 0.56 * dura) if dura > 3.3 else 99.0
     p.pensativo = (f0, min(f1, f0 + int(idea * fps)))
+    p.cara_actor = "duda"                           # piensa con cara de duda: sonreía, y no se leía que no sabe (28 y 107)
     if idea < 90:
         fi = f0 + int(idea * fps)
         p.gestos = list(getattr(p, "gestos", [])) + [(f0, fi, {"r": "puno"}), (fi + int(0.2 * fps), f1, {"r": "senala", "l": "relajada"})]
@@ -899,7 +905,12 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             lejos = A.pensativo(act, [f for f in cuadros if p.pensativo[0] <= f <= p.pensativo[1]])
             peor = max(lejos, default=0.0)
             print(f"   {'✗ MANO_LEJOS_DE_LA_BARBILLA' if peor > TOPE_BARBILLA else '✓ el puño toca la barbilla'}: {peor * 100:.1f} cm del actor", flush=True)
-        A.caras(act, getattr(p, "caras", []), fps)
+        if getattr(p, "mirada", None):                       # los ojos van a lo que mira (el balón que sostiene, lo que señala)
+            A.ojos_a(act, p.mirada, cuadros)
+        cambios = sorted(getattr(p, "caras", []))
+        if not cambios or cambios[0][0] > 1:               # la cara con la que abre la escena también es de las de aquí
+            cambios.insert(0, (1, getattr(p, "cara_actor", "sonrisa")))
+        A.caras(act, cambios, fps)
         if deporte != "natacion":
             A.parpadear(act, frames, fps, 0.6 * i)
         sin = A.de_espaldas(act, p, cuadros)                 # de espaldas no asoman las pestañas (240)
@@ -948,8 +959,10 @@ def camaras(cam, r: dict, frames: int) -> None:
         F.camara(cam, r["tomas"])
     _camara_sin_freno(cam)
     F.coser_balones()
+    N.fieltro(E.TEX)
     if P.ROPA != "natacion":                     # los nadadores (gorra, goggles, sin tenis) solo están hechos con Rain
         X.repartir(P.PERSONAJES, FICHAS)
+    quitar_lo_que_no_cabe(frames)
     despejar_marca(frames, [t[:2] for t in r.get("tomas") or [(1, frames)]])
 
 
@@ -1394,18 +1407,37 @@ def _cortes_malos(pos: Vector, mira: Vector, lente: float) -> list:
     return out
 
 
-def _adornos_cortados(ver) -> list:
+def _adornos_cortados(ver, sueltos: bool = False) -> list:
     """[(qué, «la orilla del cuadro», «un adorno»)] por cada adorno del lugar (el tablero de herramientas, un frasco de la
     repisa) que la orilla del cuadro parte: sale entero o no sale. `ver` lleva un punto del mundo al cuadro (de 0 a 1). El
-    último frasco de la repisa se veía a la mitad, y al mudar la repisa le pasó lo mismo al tablero (lista del 28 dic, 239)."""
+    último frasco de la repisa se veía a la mitad, y al mudar la repisa le pasó lo mismo al tablero (lista del 28 dic, 239).
+    Con `sueltos` cuenta también lo que puede faltar en el lugar (`se_quita`: la silla del juez), que no obliga a cambiar
+    de toma porque `quitar_lo_que_no_cabe` lo saca de la que lo parte."""
     out = []
     for o in bpy.data.objects:
-        if not o.get("adorno") or o.hide_render:
+        if o.hide_render or not (o.get("adorno") or sueltos and o.get("se_quita")):
             continue
         vistas = [ver(c)[:2] for c in _esquinas(o)]
         if any(_dentro(q) for q in vistas) and any(max(-x, x - 1, -y, y - 1) > 0.004 for x, y in vistas):
             out.append((o.name, "la orilla del cuadro", "un adorno"))
     return out
+
+
+def quitar_lo_que_no_cabe(frames: int) -> None:
+    """Lo que adorna el lugar y puede faltar (`se_quita`) no sale en la toma cuya orilla lo parte: entero o nada. Se mide
+    con la cámara ya puesta, en los mismos cuadros que el control."""
+    sc = bpy.context.scene
+    for f in sorted({*range(1, frames + 1, 5), frames}):
+        if not any(o.get("se_quita") and not o.hide_render for o in bpy.data.objects):
+            break
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        for nombre, _orilla, _que in _adornos_cortados(_ver, True):
+            o = bpy.data.objects[nombre]
+            if o.get("se_quita"):
+                o.hide_render = o.hide_viewport = True
+                print(f"   la orilla del cuadro parte «{nombre}» en el cuadro {f}: no sale en esta toma", flush=True)
+    sc.frame_set(1)
 
 
 def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vector, lente: float) -> list:
@@ -2048,7 +2080,7 @@ def _revisar_encuadre(anota, frames: int) -> None:
             fuera = max(max(-x, x - 1, -y, y - 1) for x, y in vistas)
             if fuera > 0.004 and (o.get("a_cuadro") or any(_dentro(q) for q in vistas)):
                 veces.setdefault(("OBJETO_CORTADO", o.name, ""), []).append((f, fuera))
-        for nombre, _orilla, _que in _adornos_cortados(_ver):
+        for nombre, _orilla, _que in _adornos_cortados(_ver, True):
             veces.setdefault(("ADORNO_CORTADO", nombre, ""), []).append((f, 0.0))
         for p in P.PERSONAJES:                              # la raqueta de quien habla da la cara a la cámara (47)
             q = bpy.data.objects.get(getattr(p, "raqueta", "") or "")
@@ -2274,7 +2306,8 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
     if lugar == "comparacion":
         return _comparacion(plan, frames, fps)
     if lugar == "taller":
-        S.taller("capas" if plan.get("aparato") == "capas" else obj)       # en el pizarrón, lo que se explica (L23, 65 y 201)
+        # en el pizarrón, lo que se explica (L23, 65 y 201), con la medida que el Short dio con su número (64)
+        S.taller("capas" if plan.get("aparato") == "capas" else obj, plan.get("medida"))
         return _senala({**plan, "objeto": obj or "balon"}, deporte, frames, fps, en_mesa=True)
     if lugar == "fabrica":
         return _fabrica(plan, deporte, frames, fps)
@@ -2704,7 +2737,7 @@ def se_va(frames: int, fps: int, desde: tuple, hasta: tuple) -> list:
     d = b - a
     p = P.Personaje("eliminado", tuple(a), 2.1, mira=math.atan2(d.y, d.x) + math.pi / 2, **P.otro(1))
     p.de_fondo = True
-    p.dedos_actor, p.cara_actor = {"l": "relajada", "r": "relajada"}, "amable"
+    p.dedos_actor, p.cara_actor = {"l": "relajada", "r": "relajada"}, "triste"       # se va eliminado: no sonríe (28)
     rapidez, fase = d.length / max(0.1, frames / fps), 0.0
     cadencia, zancada, _ = N.T.zancada(max(rapidez, 0.05), p.s)
     for f in range(1, frames + 1):
