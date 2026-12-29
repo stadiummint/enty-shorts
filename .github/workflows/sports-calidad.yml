@@ -93,10 +93,12 @@ jobs:
   # Laboratorio 3D (sports/lab3d.py): el 3D que actúa el `dibujo` de cada escena, sin entrar a los videos (pedido de
   # SM del 21 dic). Dice qué porcentaje de la cola ya muestra igual que el 2D y revisa sus escenas con el mismo
   # control 3D. No toca la producción; en un pull request sale en rojo si una escena del laboratorio tiene errores.
+  # El límite da para la cola de hoy con margen: con las reglas del 28 dic el control de 335 escenas tardó 37 minutos y
+  # con 40 un día lento lo cortaba antes de terminar (el pull request quedaba en rojo sin que hubiera un error).
   lab3d:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - id: py311

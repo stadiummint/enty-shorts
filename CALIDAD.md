@@ -118,6 +118,8 @@ el dibujo que de verdad se ve desde la cámara (`_salto_detras`) y solo cuenta c
 una nube, el público o los ladrillos no. La cámara de quien habla (`dirigir`) mide cada toma con estas mismas reglas antes de elegirla
 (`_malas_en_la_toma`, en cinco momentos, y el corte del cuadro a lo largo de toda la toma) y se queda con la primera limpia.
 `python -m sports.lab3d --revisar --cola` tiene que dar 0 con el Blender del pull request (4.2): con el 5.2 algunas tomas cambian.
+En el pull request ese control tardó 37 minutos con las 335 escenas de la cola del 28 dic (antes de las reglas del encuadre, de 26 a
+29): el límite del trabajo `lab3d` pasó de 40 a 60 minutos. Si la cola crece, hay que partirlo en varios trabajos.
 
 La tarea diaria «Laboratorio 3D de Enty Sports» (5:43 PM) hace la hoja de muestra con los actores (una por guion, 4 cuadros por
 escena para ver cómo se mueve), la critica con la skill `design-critique` (pedido de SM del 21 dic: «hasta llegar a un nivel

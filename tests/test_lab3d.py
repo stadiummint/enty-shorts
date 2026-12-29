@@ -25,6 +25,14 @@ class Laboratorio(unittest.TestCase):
                 continue
             self.assertNotIn("ENTY_3D_LAB", f.read_text(encoding="utf-8"), f"{f.name} enciende el laboratorio 3D")
 
+    def test_el_control_de_la_cola_tiene_tiempo_para_terminar(self):
+        # 28 dic: con las reglas nuevas del encuadre el control de las 335 escenas de la cola tardó 37 minutos en el pull
+        # request y el límite del trabajo era de 40: un día lento lo cortaba y el pull request quedaba en rojo sin error
+        txt = (FLUJOS / "sports-calidad.yml").read_text(encoding="utf-8")
+        trabajo = txt.split("\n  lab3d:\n")[1].split("\n  portadas:")[0]
+        self.assertGreaterEqual(int(re.search(r"timeout-minutes: (\d+)", trabajo)[1]), 60)
+        self.assertIn("python -m sports.lab3d --revisar --cola", trabajo)
+
     def test_la_prueba_3d_no_publica(self):
         txt = (FLUJOS / "sports-prueba-3d.yml").read_text(encoding="utf-8")
         self.assertNotRegex(txt, r"sports\.publicar|sports\.redes|youtube_upload")
