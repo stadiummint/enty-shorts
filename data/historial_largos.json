@@ -260,7 +260,8 @@
     "description_es": "Aprende el clima con Enty: el sol, las nubes, la lluvia, el viento y la nieve, y qué hacemos en cada uno. Incluye un cuento en la colina, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
     "largo": true,
     "miniatura_puesta": true,
-    "miniatura_en": "2026-12-29T09:32:27Z"
+    "miniatura_en": "2026-12-29T09:32:27Z",
+    "en_lista": true
   },
   {
     "date": "2026-12-29",
