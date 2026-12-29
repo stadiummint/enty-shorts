@@ -956,5 +956,45 @@
     "youtube_id": "5SauYYYh1ek",
     "publicar_en": "2026-12-29T21:00:00Z",
     "segundos": 29.5
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "los-38-goles-de-primera-de-hugo-sanchez",
+    "title_es": "¿Quién metió 38 goles en una liga, todos de primera? ⚽",
+    "deporte": "futbol",
+    "tema": "récords",
+    "youtube_id": "fm1G7DhDV3Q",
+    "publicar_en": "2026-12-29T23:00:00Z",
+    "segundos": 27.3
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "por-que-hay-agua-en-la-pista",
+    "title_es": "¿Por qué hay un charco en la pista de atletismo? 🏃",
+    "deporte": "atletismo",
+    "tema": "orígenes",
+    "youtube_id": "V57ZEmSHo30",
+    "publicar_en": "2026-12-30T01:00:00Z",
+    "segundos": 28.8
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "por-que-los-porteros-de-hockey-usan-mascara",
+    "title_es": "¿Por qué los porteros de hockey usan máscara? 🏒",
+    "deporte": "hockey",
+    "tema": "historia",
+    "youtube_id": "TcB101HXEGA",
+    "publicar_en": "2026-12-30T03:00:00Z",
+    "segundos": 26.0
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "para-que-sirve-la-media-luna-del-area",
+    "title_es": "¿Para qué sirve la media luna del área? ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "QTccZHN_IuI",
+    "publicar_en": "2026-12-30T07:00:00Z",
+    "segundos": 30.5
   }
 ]
