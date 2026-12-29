@@ -627,7 +627,7 @@ class Chequeo(unittest.TestCase):
 
     def _compilacion(self, cuentos=12, hecha=False, pausa=None, ahora=None):
         ahora = ahora or self.AHORA
-        shorts = [self._hist(30 + i, facebook_id="f") for i in range(cuentos)]
+        shorts = [self._hist(30 + i) for i in range(cuentos)]
         largos = [{"compilacion": True, "date": "2026-12-20", "youtube_id": "y",
                    "publicar_en": "2026-12-21T00:00:00Z"}] if hecha else []
         datos = {"data/historial.json": shorts, "data/historial_largos.json": largos}
@@ -666,10 +666,11 @@ class Chequeo(unittest.TestCase):
             rep, lanzar = self._compilacion(ahora=cuando)
             lanzar.assert_not_called()
 
-    def test_cuentos_para_compilar_ya_publicados_y_copiados_a_facebook(self):
-        hist = [self._hist(5, facebook_id="f"), self._hist(4), self._hist(-3, facebook_id="f"),
-                {"slug": "sin-subir", "publicar_en": "2026-12-01T00:00:00Z", "facebook_id": "f"}]
-        self.assertEqual([e["slug"] for e in programa.cuentos_para_compilar(hist, self.AHORA)], ["v5"])
+    def test_se_compilan_todos_los_cuentos_publicados_en_youtube_esten_o_no_en_facebook(self):
+        """29 dic, SM: a Facebook van solo 4 al día; si contaran solo esos, a la compilación no le entrarían cuentos."""
+        hist = [self._hist(5, facebook_id="f"), self._hist(4), self._hist(-3),
+                {"slug": "sin-subir", "publicar_en": "2026-12-01T00:00:00Z"}]
+        self.assertEqual([e["slug"] for e in programa.cuentos_para_compilar(hist, self.AHORA)], ["v5", "v4"])
 
     def test_cada_flujo_de_produccion_tiene_quien_lo_retome(self):
         """Un flujo que la pausa de YouTube (o un fallo) deja sin hacer lo vuelve a lanzar el chequeo de salud."""
