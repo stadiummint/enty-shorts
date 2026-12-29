@@ -862,6 +862,213 @@ class Laboratorio(unittest.TestCase):
         self.assertGreaterEqual(aire, 0.15)                                  # y el uno ya no toca la bandera
         self.assertAlmostEqual(1.02 / 0.68, 1.2 / 0.8, places=2)             # la bandera conserva su proporción
 
+    def test_el_publico_de_cada_sede_no_es_una_cuadricula_de_munecos_iguales(self):
+        """169 a 173 y 179 de la lista del 28 dic: el público era el mismo muñeco en cuadrícula, con los cinco colores de la
+        ficha repartidos al azar, del mismo tamaño en todas las filas, sin sombra entre fila y fila y tan vivo como quien
+        habla. Cada sede con público pasa las reglas que lo miden sobre la gente que de verdad se pintó."""
+        from sports import publico_lab3d, sedes_lab3d
+        medidas = 0
+        for clave in sedes_lab3d.sedes():
+            gente = sedes_lab3d.publico(clave)
+            if len(gente) < publico_lab3d.MIN_GENTE:
+                continue
+            medidas += 1
+            self.assertEqual(publico_lab3d.revisar(gente), [], clave)
+        self.assertGreaterEqual(medidas, 15)
+        m = publico_lab3d.medir(sedes_lab3d.publico("molinon-1982"))
+        self.assertGreaterEqual(m["siluetas"], 60)                 # complexión, peinado, prenda y postura
+        self.assertGreaterEqual(m["tonos"], 20)                    # cada quien su tono de los colores de la sede
+        self.assertLess(m["fondo"], 0.85)                          # la fila del fondo, más chica
+        self.assertLess(m["luz_abajo"], 0.7)                       # y cada cuerpo se oscurece hacia la fila de adelante
+        self.assertEqual(sedes_lab3d.publico("molinon-1982"), sedes_lab3d.publico("molinon-1982"))     # el mismo en cada escena
+
+    def test_la_tribuna_sin_sede_lleva_el_mismo_publico(self):
+        """La tribuna de cuando no hay sede pintaba su propia cuadrícula: ahora sienta y pinta a su gente con el mismo
+        módulo, de día y de noche, y la mide con las mismas reglas."""
+        from sports import publico_lab3d
+        for noche in (False, True):
+            gente = publico_lab3d.sin_sede(noche)
+            self.assertGreater(len(gente), 600)
+            self.assertEqual(publico_lab3d.revisar(gente), [], noche)
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        fondo = fuente.split("\ndef fondo_lab(")[1].split("\ndef ")[0]
+        self.assertIn("U.sin_sede(noche, festejo, primera, filas * alto_fila)", fondo)
+        self.assertIn("U.pintar(d, p)", fondo)
+        self.assertNotIn("rnd.choice(ropa)", fondo)                 # ya no pinta su propio muñeco
+
+    def test_en_el_festejo_el_publico_festeja(self):
+        """100: en el festejo el público seguía sentado igual que en las demás escenas. Con `festejar` casi todos alzan los
+        brazos o se ponen de pie; es la misma gente, en su mismo asiento y con su misma ropa. Fuera del festejo no se
+        alborota: distraería de quien habla."""
+        from sports import publico_lab3d, sedes_lab3d
+        quieto, fiesta = sedes_lab3d.publico("roland-garros"), sedes_lab3d.publico("roland-garros", festejo=True)
+        self.assertEqual(publico_lab3d.revisar(fiesta, True), [])
+        self.assertIn("PUBLICO_SIN_FESTEJO", [r for r, _m in publico_lab3d.revisar(quieto, True)])
+        self.assertIn("PUBLICO_ALBOROTADO", [r for r, _m in publico_lab3d.revisar(fiesta, False)])
+        self.assertEqual([(p.x, p.ropa, p.peinado) for p in quieto], [(p.x, p.ropa, p.peinado) for p in fiesta])
+        self.assertGreaterEqual(publico_lab3d.medir(fiesta)["festejan"], 0.6)
+        self.assertEqual(publico_lab3d.revisar(publico_lab3d.sin_sede(True, festejo=True), True), [])
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        preparar = fuente.split("\ndef preparar(")[1].split("\ndef ")[0]
+        self.assertIn('FESTEJO[0] = plan.get("accion") == "festejar"', preparar)
+        self.assertIn('sedes_lab3d.telon(plan["sede"], plan.get("noche"), FESTEJO[0])', preparar)
+        control = fuente.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertIn("for regla, medida in U.revisar(U.ULTIMO, FESTEJO[0]):", control)     # el control mide lo que se pintó
+
+    def test_las_filas_del_publico_no_son_lineas_detras_de_una_cabeza(self):
+        """La sombra entre fila y fila da fondo a la grada, pero no puede volverse una raya detrás de quien habla. Se mide
+        como lo mide la cámara: sobre el dibujo suavizado (`suave`), con sus mismas funciones (`_bordes` y `_es_linea`), se
+        pone una cabeza de tres tamaños por toda una grada llena de gente. El público anterior daba línea hasta en 5 de cada
+        100 lugares (por eso el control marcaba al público detrás de quien cobra el penal); el de ahora, apagado, casi nunca."""
+        from PIL import ImageFilter
+        from sports import publico_lab3d, sedes_lab3d
+        fuente = ast.parse((ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8"))
+        ns = {}
+        for n in fuente.body:
+            if isinstance(n, ast.FunctionDef) and n.name in ("_bordes", "_es_linea"):
+                exec(compile(ast.Module([n], []), "escena_lab3d", "exec"), ns)       # no tocan Blender
+        salto, sigue, lados_en, cuantas = _constantes("escena_lab3d.py", "SALTO_FONDO", "SIGUE", "A_LOS_LADOS", "MUESTRAS_CABEZA")
+        paso = max(1, cuantas // 12)
+
+        def lineas(gris, y0, y1, cabeza, talla):
+            alto, ancho = gris.shape
+
+            def columna(x, a, b, ks):
+                return [float(gris[int(min(alto - 1, max(0, a + (b - a) * k / (cuantas - 1)))), int(min(ancho - 1, max(0, x)))]) for k in ks]
+            malas = lugares = 0
+            for arriba in range(int(y0), int(y1 - cabeza), max(3, cabeza // 4)):
+                for x in range(60, ancho - 60, 23):
+                    lugares += 1
+                    a, b = arriba + cabeza, arriba                                   # del cuello a la coronilla
+                    bordes = ns["_bordes"](columna(x, a, b, range(cuantas)), paso, salto)
+                    lados = {}
+                    for veces in (-2, -1, 1, 2) if bordes else ():
+                        lado = lados_en[abs(veces) - 1] * (1 if veces > 0 else -1) * talla
+                        mas = int(abs(lado) / cabeza * (cuantas - 1)) + 1
+                        lados[veces] = [(i - mas, d) for i, d in ns["_bordes"](columna(x + lado, a, b, range(-mas, cuantas + mas)), paso, sigue * salto)]
+                    malas += any(ns["_es_linea"]((k, d), lados, paso / 2 + 1) for k, d in bordes)
+            return malas, lugares
+        total = [0, 0]
+        for noche in (False, True):
+            for tam in (13.0, 17.0, 21.0):
+                t = sedes_lab3d.Telon(noche)
+                t.banda(0.30, 0.56, 0.0, (168, 30, 40), 0.8, 0.8)
+                t.gente(0.31, 0.55, 0.0, [(200, 32, 47), (245, 245, 240), (44, 79, 158), (242, 194, 48)], 5, tam)
+                gris, _u0, _u1 = sedes_lab3d.suave(t.im.filter(ImageFilter.GaussianBlur(2.5)), True)
+                for cabeza, talla in ((22, 40), (35, 62), (50, 90)):
+                    malas, lugares = lineas(gris, t.y(0.335) / 4, t.y(0.525) / 4, cabeza, talla)
+                    self.assertGreater(lugares, 100)
+                    self.assertLessEqual(malas / lugares, 0.01, (noche, tam, cabeza))
+                    total[0], total[1] = total[0] + malas, total[1] + lugares
+        self.assertLessEqual(total[0] / total[1], 0.002)
+        self.assertGreater(len(publico_lab3d.ULTIMO), 0)             # y lo pintado queda a la vista del control
+
+    def test_el_cielo_de_dia_tiene_fondo(self):
+        """167: el cielo era un degradado parejo con una sola franja de nubes del mismo tamaño. Ahora se aclara sobre todo
+        cerca del horizonte (la bruma del aire) y las nubes van por capas: grandes las de arriba, chicas y tenues las del
+        horizonte. La fila de arriba queda limpia: de ahí toma su color el cielo que sigue encima del telón."""
+        from PIL import ImageStat
+        from sports import sedes_lab3d
+        im, nubes = sedes_lab3d.cielo(False)
+        self.assertEqual(im.size, (4400, 2244))
+        piso = sedes_lab3d.PISO
+
+        def luz(y):                                   # la mediana de la fila: una nube no cuenta
+            return ImageStat.Stat(im.crop((0, int(y), im.size[0], int(y) + 1)).convert("L")).median[0]
+        arriba, medio, abajo = luz(0), luz(piso * 0.5), luz(piso - 1)
+        self.assertGreater(abajo - medio, 1.8 * (medio - arriba))            # la bruma se junta en el horizonte
+        self.assertGreaterEqual(abajo - arriba, 80)
+        self.assertEqual(ImageStat.Stat(im.crop((0, 0, im.size[0], 8))).stddev, [0.0, 0.0, 0.0])
+        self.assertGreaterEqual(len(nubes), 18)
+        altas = [n for n in nubes if n[1] < piso * 0.4]
+        bajas = [n for n in nubes if n[1] > piso * 0.6]
+        self.assertGreaterEqual(len(altas), 3)
+        self.assertGreaterEqual(len(bajas), 8)
+        self.assertLess(sum(n[2] for n in bajas) / len(bajas), 0.55 * sum(n[2] for n in altas) / len(altas))     # más chicas
+        self.assertLess(max(n[3] for n in bajas), min(n[3] for n in altas))                                      # y más tenues
+        self.assertLessEqual(max(n[3] for n in nubes), 150)          # ninguna más marcada que las de antes: no son líneas
+        self.assertEqual(sedes_lab3d.cielo(True)[1], [])             # de noche, sin nubes
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("im, _nubes = sedes_lab3d.cielo(noche)", fuente.split("\ndef fondo_lab(")[1].split("\ndef ")[0])
+        self.assertIn("self.im, self.nubes = cielo(noche)", (ROOT / "sports" / "sedes_lab3d.py").read_text(encoding="utf-8"))
+
+
+    def test_la_arcilla_y_el_pasto_llevan_grano_y_sus_rayas_se_gastan(self):
+        """162 a 164 de la lista del 28 dic: «la tierra batida parece una superficie lisa pintada», «el césped posee poca
+        textura y variación cromática» y «las líneas deportivas tienen una limpieza y uniformidad excesivas». El material
+        del piso lleva grano, manchas y relieve, y sus rayas blancas se gastan; la duela, el cemento, el hielo y la alberca
+        se quedan como están. Que el material de cada escena lo lleve de verdad lo mide `PISO_LISO` con Blender."""
+        from PIL import Image, ImageDraw
+        from sports import graficos, suelo_lab3d
+        (colores,) = _constantes("tenis_lab3d.py", "COLORES")
+        with tempfile.TemporaryDirectory() as tmp:
+            def clase(nombre, im):
+                im.save(Path(tmp) / f"{nombre}.png")
+                return suelo_lab3d.clase(Path(tmp) / f"{nombre}.png")
+            for dep, espera in (("futbol", "pasto"), ("americano", "pasto"), ("beisbol", "pasto"), ("golf", "pasto"),
+                                ("atletismo", "arcilla"),                   # el tartán de la pista también es de grano
+                                ("tenis", None), ("basquet", None), ("voleibol", None), ("hockey", None), ("ciclismo", None)):
+                self.assertEqual(clase(dep, graficos._campo(dep, 610, 960, piso=True)), espera, dep)
+            for superficie, espera in (("arcilla", "arcilla"), ("pasto", "pasto"), ("dura", None)):
+                im = Image.new("RGB", (400, 400), colores[superficie][0])
+                d = ImageDraw.Draw(im)
+                for x in (60, 200, 340):
+                    d.line((x, 0, x, 400), fill=(240, 240, 236), width=6)
+                self.assertEqual(clase(superficie, im), espera, superficie)
+            blanca = Image.new("RGB", (400, 400), (240, 240, 236))                  # casi toda de rayas: cuenta el suelo que queda
+            ImageDraw.Draw(blanca).rectangle((0, 0, 400, 60), fill=colores["arcilla"][0])
+            self.assertEqual(clase("rayas", blanca), "arcilla")
+            self.assertIsNone(suelo_lab3d.clase(Path(tmp) / "no-hay.png"))          # sin dibujo, el piso se queda como está
+        (metro,) = _constantes("futbol_lab3d.py", "METRO")
+        self.assertEqual(set(suelo_lab3d.GRANO), {"arcilla", "pasto"})
+        for que, g in suelo_lab3d.GRANO.items():
+            self.assertGreaterEqual(g["fino"][0], 1 / (0.05 * metro), que)          # el grano mide menos de 5 cm
+            self.assertLessEqual(g["manchas"][0], 1 / (0.5 * metro), que)           # y una mancha, más de medio metro
+            self.assertTrue(0.08 <= g["fino"][1] + g["manchas"][1] <= 0.25, que)    # se nota sin volverse ruido
+            self.assertTrue(0.2 <= g["relieve"] <= 0.6, que)
+            self.assertTrue(0.3 <= g["gasta"] <= 0.55, que)                         # la raya se gasta, no se borra
+        self.assertGreater(suelo_lab3d.GRANO["pasto"]["matiz"], 0)                  # el pasto, además, cambia de matiz
+        self.assertLess(suelo_lab3d.CERCA, suelo_lab3d.LEJOS)                       # el grano fino, solo de cerca: de lejos titila
+        piso = (ROOT / "sports" / "suelo_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('"CameraData").outputs["View Distance"]', piso)
+        self.assertIn('blend_type="DARKEN"', piso)                                  # bajo la raya gastada, el suelo que tiene junto
+        self.assertNotIn("getdata", piso)                                           # Pillow la retira en 2027
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        luz = fuente.split("\ndef iluminar(")[1].split("\ndef ")[0]
+        self.assertIn('Z.vestir(m.node_tree) if m.name.startswith("cancha") else None', luz)
+        self.assertIn('elif m.name.startswith("lab_cal"):', luz)
+        self.assertIn("Z.cal(m)", luz)
+        self.assertIn('anota("PISO_LISO", m.name)', fuente.split("\ndef revisar_escena(")[1].split("\ndef ")[0])
+
+    def test_la_red_de_la_porteria_cuelga_y_la_porteria_pisa_el_pasto(self):
+        """141, 228, L57 y 135 de la lista del 28 dic: las mallas eran una cuadrícula tiesa, la orilla de abajo de la red se
+        perdía contra la barda y a la portería no se le veía sombra. La red cuelga de sus orillas con el cuadro
+        reglamentario, lleva su marco al piso y la portería tiene su sombra tendida en el pasto. Con Blender lo miden
+        `RED_DE_CUADRICULA`, `RED_SIN_BASE` y `PORTERIA_SIN_SOMBRA`."""
+        metro, minimo, cuadro, cuelga, sombra_red, sombra_poste = _cuentas(
+            "futbol_lab3d.py", "METRO", "CUELGA_MINIMO", "CUADRO_RED", "CUELGA", "SOMBRA_RED", "SOMBRA_POSTE")
+        self.assertTrue(0.10 <= cuadro / metro <= 0.12)                             # el cuadro reglamentario: de 10 a 12 cm
+        self.assertGreaterEqual(cuelga["red_techo"] * metro, 2 * minimo)            # el techo cuelga más de lo que pide la regla
+        self.assertLessEqual(cuelga["red_fondo"], 0.05)                             # el balón del gol se detiene en ese plano
+        self.assertTrue(0 < cuelga["red_fondo"] < cuelga["red_lado"] < cuelga["red_techo"])
+        self.assertTrue(0.1 <= sombra_red < sombra_poste <= 0.45)                   # la red da menos sombra que un poste
+        fuente = (ROOT / "sports" / "futbol_lab3d.py").read_text(encoding="utf-8")
+        porteria = fuente.split("\ndef porteria(")[1].split("\ndef ")[0]
+        self.assertEqual(porteria.count('S.tubo("base_red"'), 2)                    # por los dos lados y por detrás
+        self.assertLess(porteria.index("_sombra_porteria(centro_x, y, con_red, r)"), porteria.index("if not con_red:"))   # también sin red
+        self.assertIn('CUELGA[nombre.rstrip("01")] * METRO', porteria)
+        sombra = fuente.split("\ndef _sombra(")[1].split("\ndef ")[0]
+        self.assertIn("o.visible_shadow = False", sombra)                           # la hoja de la sombra no da sombra
+        self.assertIn('o["sin_choque"] = 1', sombra)
+        al_piso = fuente.split("\ndef _sombra_porteria(")[1].split("\ndef ")[0]
+        self.assertIn('_sombra("sombra_porteria"', al_piso)
+        self.assertIn("lab.DE_DIA[0]", al_piso)                                     # de día se tiende hacia donde va el sol
+        control = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        revisa = control.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        for regla in ("RED_DE_CUADRICULA", "RED_SIN_BASE", "PORTERIA_SIN_SOMBRA"):
+            self.assertIn(f'anota("{regla}"', revisa)
+        self.assertIn('o.name.startswith("sombra")', control.split("\ndef _se_ve_a_traves(")[1].split("\ndef ")[0])   # no tapa a nadie
+
 
 
 def _constantes(archivo: str, *nombres: str) -> list:
@@ -869,6 +1076,26 @@ def _constantes(archivo: str, *nombres: str) -> list:
     arbol = ast.parse((ROOT / "sports" / archivo).read_text(encoding="utf-8"))
     d = {n.targets[0].id: n.value for n in arbol.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
     return [ast.literal_eval(d[n]) for n in nombres]
+
+
+def _cuentas(archivo: str, *nombres: str) -> list:
+    """Como `_constantes`, para las que se escriben como una cuenta con otras (`0.04 * METRO`)."""
+    arbol = ast.parse((ROOT / "sports" / archivo).read_text(encoding="utf-8"))
+    d = {}
+    for n in arbol.body:
+        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name):
+            d[n.targets[0].id] = n.value
+        elif isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Tuple) and isinstance(n.value, ast.Tuple):     # A, B = 1, 2
+            d.update({t.id: v for t, v in zip(n.targets[0].elts, n.value.elts) if isinstance(t, ast.Name)})
+    cuenta = {ast.Mult: lambda a, b: a * b, ast.Div: lambda a, b: a / b, ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b}
+
+    def vale(n):
+        if isinstance(n, ast.Name):
+            return vale(d[n.id])
+        if isinstance(n, ast.BinOp):
+            return cuenta[type(n.op)](vale(n.left), vale(n.right))
+        return ast.literal_eval(n)
+    return [vale(d[n]) for n in nombres]
 
 
 if __name__ == "__main__":
