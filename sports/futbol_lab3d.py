@@ -264,7 +264,7 @@ def aplicar_tomas(frames: int, con_actores: bool) -> None:
         for c in cosas:
             if isinstance(c, P.Personaje):
                 act = getattr(c, "actor", None) if con_actores else None
-                objs = act.mallas if act else [o for o in c.raiz.children_recursive if o.type == "MESH"]
+                objs = act.mallas + getattr(act, "puesto", []) if act else [o for o in c.raiz.children_recursive if o.type == "MESH"]
             else:
                 objs = [c, *c.children_recursive]
             for o in objs:
