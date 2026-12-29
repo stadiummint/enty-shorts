@@ -1,0 +1,101 @@
+{
+  "slug": "por-que-argentina-no-pudo-retirar-la-10",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Argentina no pudo retirar la 10 de Maradona? ⚽",
+  "title_en": "Why couldn't Argentina retire Maradona's number 10? ⚽",
+  "miniatura": "La 10 que no se pudo retirar",
+  "description_es": "Para el Mundial de 2002, Argentina hizo una lista sin el número 10, en homenaje a Diego Maradona, y puso un 24. La FIFA no lo aceptó días antes del torneo y la 10 se usó.",
+  "description_en": "For the 2002 World Cup, Argentina drew up a squad with no number 10, to honor Diego Maradona, and added a 24. FIFA turned it down days before the tournament and the 10 was worn.",
+  "hashtags": [
+    "Futbol",
+    "Argentina",
+    "Maradona",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.perfil.com/noticias/deportes/maradona-y-la-10-el-dia-que-la-afa-intento-retirar-la-camiseta-y-la-fifa-se-lo-impidio.phtml",
+    "https://www.irishtimes.com/news/argentina-confirm-squad-with-no-number-10-1.424207",
+    "https://www.skysports.com/football/news/2237806/ortega-handed-maradona-s-10"
+  ],
+  "verificado": "2026-12-29: decisión de la AFA, lista del 1 al 24 sin el 10 y el 24 para el tercer portero (Perfil e Irish Times); la FIFA lo rechazó el 26 de mayo de 2002, cinco días antes del torneo (Perfil), y la 10 se asignó (Sky Sports).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Argentina no pudo retirar la camiseta diez de Maradona? Porque la FIFA dijo que no.",
+      "narration_en": "Why couldn't Argentina retire Maradona's number ten shirt? Because FIFA said no.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "persona": "diego-maradona"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Para el Mundial de dos mil dos, Argentina presentó una lista sin el diez.",
+      "narration_en": "For the two thousand two World Cup, Argentina presented a squad without a number ten.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2002",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "imprenta",
+        "titulo_periodico": "2002",
+        "objeto": "playera_ARG"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En su lugar apareció un veinticuatro, para el tercer portero.",
+      "narration_en": "Instead there was a twenty-four, for the third goalkeeper.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "24"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_ARG",
+        "cifra": {
+          "valor": "24",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Cinco días antes del torneo, la FIFA no lo aceptó.",
+      "narration_en": "Five days before the tournament, FIFA turned it down.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ARG",
+        "cifra": {
+          "valor": "5",
+          "etiqueta": "DÍAS",
+          "etiqueta_en": "DAYS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así que la diez volvió a la cancha. ¿Tú la habrías retirado? Comenta.",
+      "narration_en": "So the number ten went back on the pitch. Would you have retired it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

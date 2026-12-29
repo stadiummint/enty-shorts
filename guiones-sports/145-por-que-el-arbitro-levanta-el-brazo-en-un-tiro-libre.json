@@ -1,0 +1,88 @@
+{
+  "slug": "por-que-el-arbitro-levanta-el-brazo-en-un-tiro-libre",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el árbitro levanta el brazo en un tiro libre? ⚽",
+  "title_en": "Why does the referee raise an arm on a free kick? ⚽",
+  "miniatura": "¿Por qué levanta el brazo?",
+  "description_es": "El brazo en alto marca un tiro libre indirecto: no se puede meter gol directo, otro jugador tiene que tocar el balón antes. Si entra sin que nadie más lo toque, es saque de meta.",
+  "description_en": "A raised arm means an indirect free kick: you can't score directly, another player has to touch the ball first. If it goes in untouched, it's a goal kick.",
+  "hashtags": [
+    "Futbol",
+    "Arbitro",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://theifab.com/laws/latest/free-kicks",
+    "https://en.wikipedia.org/wiki/Free_kick_(association_football)"
+  ],
+  "verificado": "2026-12-29: señal del brazo, hasta cuándo se mantiene y saque de meta si entra directo (IFAB, regla 13, y Wikipedia); el fuera de lugar se castiga con tiro indirecto (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el árbitro deja un brazo en alto en algunos tiros libres? Porque el gol directo no vale.",
+      "narration_en": "Why does the referee keep one arm up on some free kicks? Because you can't score directly.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Se llama tiro libre indirecto: otro jugador tiene que tocar el balón antes.",
+      "narration_en": "It's called an indirect free kick: another player has to touch the ball first.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El brazo sigue arriba hasta que alguien más lo toque.",
+      "narration_en": "The arm stays up until somebody else touches it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "¿Y si entra directo a la portería? No es gol: es saque de meta.",
+      "narration_en": "And if it goes straight into the goal? No goal: it's a goal kick.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así se cobra el fuera de lugar. ¿Ya habías notado ese brazo? Comenta.",
+      "narration_en": "That's how an offside is restarted, for example. Had you noticed that arm before? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "campana"
+    }
+  ]
+}

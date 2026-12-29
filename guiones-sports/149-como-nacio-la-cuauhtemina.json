@@ -1,0 +1,107 @@
+{
+  "slug": "como-nacio-la-cuauhtemina",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Cómo nació la Cuauhtemiña? ⚽",
+  "title_en": "How was the Cuauhteminha born? ⚽",
+  "miniatura": "El salto que nadie esperaba",
+  "description_es": "El 13 de junio de 1998, en el debut de México en el Mundial de Francia, Cuauhtémoc Blanco atrapó el balón con los dos pies y saltó entre dos defensas de Corea del Sur. México ganó 3 a 1.",
+  "description_en": "On June 13, 1998, in Mexico's first match at the World Cup in France, Cuauhtémoc Blanco gripped the ball with both feet and hopped between two South Korean defenders. Mexico won 3-1.",
+  "hashtags": [
+    "Futbol",
+    "Mexico",
+    "CuauhtemocBlanco",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.90min.com/es/posts/cuauhteminha-la-jugada-que-nacio-contra-corea-del-sur",
+    "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_squads",
+    "https://www.sopitas.com/deportes/el-dia-que-cuauhtemoc-blanco-invento-cuauhtemina-corea-del-sur-mundial-francia-98/"
+  ],
+  "verificado": "2026-12-29: 13 de junio de 1998 contra Corea del Sur y descripción de la jugada (90min y Sopitas); 3 a 1 y repetición contra Alemania (90min); llevaba el 11 (Wikipedia, planteles de 1998).",
+  "scenes": [
+    {
+      "narration_es": "¿Cómo nació la Cuauhtemiña? Con Cuauhtémoc Blanco encerrado entre dos defensas, en pleno Mundial.",
+      "narration_en": "How was the Cuauhteminha born? With Cuauhtémoc Blanco trapped between two defenders, right in the middle of a World Cup.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "persona": "cuauhtemoc-blanco",
+        "numero": "11"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en Francia, en mil novecientos noventa y ocho, contra Corea del Sur.",
+      "narration_en": "It was in France, in nineteen ninety-eight, against South Korea.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1998",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "juntos",
+        "rival": "KOR",
+        "numero": "11",
+        "cifra": {
+          "valor": "1998",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Atrapó el balón con los dos pies y saltó entre los dos rivales.",
+      "narration_en": "He gripped the ball with both feet and hopped between the two of them.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "numero": "11"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "México ganó tres a uno, y él la repitió contra Alemania.",
+      "narration_en": "Mexico won three to one, and he did it again against Germany.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "MEX",
+        "visitante": "KOR",
+        "goles_local": "3",
+        "goles_visitante": "1",
+        "extra": "1998"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 3,
+        "numero": "11"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde entonces, la jugada lleva su nombre. ¿A ti te sale? Comenta.",
+      "narration_en": "Ever since, the move has carried his name. Can you do it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "numero": "11"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

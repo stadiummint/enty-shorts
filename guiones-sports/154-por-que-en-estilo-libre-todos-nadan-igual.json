@@ -1,0 +1,87 @@
+{
+  "slug": "por-que-en-estilo-libre-todos-nadan-igual",
+  "deporte": "natacion",
+  "tema": "reglas",
+  "title_es": "¿Por qué en estilo libre todos nadan igual? 🏊",
+  "title_en": "Why does everyone swim the same way in freestyle? 🏊",
+  "miniatura": "Libre… pero todos igual",
+  "description_es": "En las pruebas de estilo libre se puede nadar como uno quiera. Casi todos eligen crol porque es lo más rápido. Solo en las pruebas combinadas el libre no puede ser espalda, pecho ni mariposa.",
+  "description_en": "In freestyle events you can swim any way you like. Almost everyone picks front crawl because it's the fastest. Only in medley events can freestyle not be backstroke, breaststroke or butterfly.",
+  "hashtags": [
+    "Natacion",
+    "EstiloLibre",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Freestyle_swimming",
+    "https://en.wikipedia.org/wiki/Medley_swimming"
+  ],
+  "verificado": "2026-12-29: en libre vale cualquier estilo y el crol es el más rápido (Wikipedia, Freestyle swimming); en combinado no puede ser espalda, pecho ni mariposa (las dos).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué en el estilo libre todos nadan igual, si es libre? Porque el crol es lo más rápido.",
+      "narration_en": "Why does everyone swim the same way in freestyle, if it's free? Because front crawl is the fastest.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La regla no pide crol: puedes nadar como quieras.",
+      "narration_en": "The rule doesn't ask for front crawl: you can swim any way you like.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Podrías nadar de pecho toda la carrera, y sería legal.",
+      "narration_en": "You could swim breaststroke the whole race, and it would be legal.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "pecho"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Solo en las pruebas combinadas cambia: ahí el libre no puede repetir los otros tres estilos.",
+      "narration_en": "Only medley events are different: there, freestyle can't repeat the other three strokes.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "ESTILOS",
+          "etiqueta_en": "STROKES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "O sea, libre sí es libre, pero nadie quiere perder. ¿Tú cómo nadarías? Comenta.",
+      "narration_en": "So free really is free, but nobody wants to lose. How would you swim it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

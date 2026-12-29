@@ -1,0 +1,100 @@
+{
+  "slug": "por-que-los-jugadores-de-voleibol-rotan",
+  "deporte": "voleibol",
+  "tema": "reglas",
+  "title_es": "¿Por qué los jugadores de voleibol cambian de lugar? 🏐",
+  "title_en": "Why do volleyball players keep switching places? 🏐",
+  "miniatura": "¿Por qué rotan?",
+  "description_es": "Cada vez que un equipo recupera el saque, sus seis jugadores avanzan un lugar en el sentido del reloj. Quien está atrás solo puede atacar si salta desde detrás de la línea de tres metros.",
+  "description_en": "Each time a team wins back the serve, its six players move one spot clockwise. Back-row players may only attack if they jump from behind the three-meter line.",
+  "hashtags": [
+    "Voleibol",
+    "Volleyball",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Volleyball",
+    "https://www.activesgcircle.gov.sg/learn/volleyball/volleyball-rotation-rules",
+    "https://usavolleyball.org/play/rules-of-volleyball/"
+  ],
+  "verificado": "2026-12-29: rotación en el sentido del reloj al recuperar el saque y línea de ataque a 3 m (Wikipedia y USA Volleyball); seis lugares y punto para el rival si alguien está fuera de posición (ActiveSG).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los jugadores de voleibol cambian de lugar? Porque la regla los obliga a rotar.",
+      "narration_en": "Why do volleyball players keep switching places? Because the rules make them rotate.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "objeto": "balon_voleibol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Al recuperar el saque, los seis avanzan un lugar, como las manecillas del reloj.",
+      "narration_en": "When they win back the serve, all six move one spot, like the hands of a clock.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "6"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "6",
+          "etiqueta": "JUGADORES",
+          "etiqueta_en": "PLAYERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Así, casi todos pasan por adelante y por atrás.",
+      "narration_en": "That way, almost everyone plays at the front and at the back.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 3
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Si te toca atrás, solo rematas saltando desde tres metros de la red.",
+      "narration_en": "If you're at the back, you can only spike by jumping from three meters off the net.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_voleibol",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Y si alguien está mal parado al sacar, punto para el rival. ¿Tú qué posición juegas? Comenta.",
+      "narration_en": "And if someone is out of place on the serve, the other team gets the point. What position do you play? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

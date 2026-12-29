@@ -1,0 +1,902 @@
+{
+  "slug": "12-balones-del-mundial-y-su-historia",
+  "title_es": "12 balones del Mundial y la historia detrás de cada uno ⚽",
+  "title_en": "12 World Cup balls and the story behind each one ⚽",
+  "miniatura": "12 balones del Mundial",
+  "description_es": "El balón que un árbitro rechazó, el que estudió la NASA, el que tenía sesenta leones escondidos y el que bautizó la gente. Doce balones del Mundial, de 1950 a 2026, y la historia de cada uno.",
+  "description_en": "The ball a referee turned down, the one NASA studied, the one with sixty hidden lions and the one the people named. Twelve World Cup balls, from 1950 to 2026, and the story behind each.",
+  "tags": [
+    "balones del mundial",
+    "historia de los balones",
+    "Jabulani",
+    "Brazuca",
+    "Trionda",
+    "balón Tango",
+    "curiosidades del fútbol",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-29: cada balón con 2 o más fuentes abiertas. Se dejaron fuera los números en que las fuentes no coinciden (piezas del Top Star). El nombre del balón de 1958 y los 102 candidatos: Wikipedia, Goal y Máquina do Esporte; 111 balones de 1966: Máquina do Esporte. No se repiten el Tiento y el T-Model, el Telstar ni el Azteca, que ya tienen Short.",
+  "intro": [
+    {
+      "narration_es": "¿Qué balón de un Mundial tuvo que estudiar la NASA, y cuál fue rechazado por un árbitro a medio partido?",
+      "narration_en": "Which World Cup ball did NASA have to study, and which one was turned down by a referee mid-match?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy abrimos la bodega: doce balones de los Mundiales, desde mil novecientos cincuenta hasta dos mil veintiséis.",
+      "narration_en": "Today we open the storeroom: twelve World Cup balls, from nineteen fifty to twenty twenty-six.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay leones escondidos, un concurso a ciegas y un nombre con un signo que nadie pronuncia. Vamos en orden.",
+      "narration_en": "There are hidden lions, a blind contest and a name with a sign nobody pronounces. Let's go in order.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El balón que perdió las agujetas",
+      "capitulo_en": "The ball that lost its laces",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_match_balls",
+        "https://www.goal.com/en/news/fifa-world-cup-balls-tango-jabulani-telstar-azteca-brazuca/4mbzo7cssvp21x4djfllk2cpx",
+        "https://maquinadoesporte.com.br/copa-mundo-2026/de-1950-a-1966-as-bolas-das-copas-do-mundo-na-era-pre-adidas/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas cabecear un balón con agujetas? Hasta los años treinta, así eran los de los Mundiales.",
+          "narration_en": "Can you imagine heading a ball with laces? Until the nineteen thirties, that's what World Cup balls were like.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El cuero se cerraba con un cordón, y ese bulto quedaba justo donde a veces pegaba la frente.",
+          "narration_en": "The leather was tied shut with a cord, and that lump sometimes landed right on your forehead.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Para Brasil mil novecientos cincuenta llegó la solución, y venía de una idea argentina: el balón Superball.",
+          "narration_en": "For Brazil nineteen fifty the solution arrived, and it came from an Argentine idea: the Superball.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1950",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En lugar de agujetas tenía una válvula escondida. Se inflaba con una aguja, como los balones de hoy.",
+          "narration_en": "Instead of laces it had a hidden valve. You inflated it with a needle, just like today's balls.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Tenía doce piezas de cuero cosidas, y por fuera ya no se veía ningún cordón.",
+          "narration_en": "It had twelve stitched leather panels, and there was no cord to be seen on the outside.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "También fue el primero que se usó como balón único en todo un Mundial. Antes, cada partido podía traer el suyo.",
+          "narration_en": "It was also the first to be the one ball for a whole World Cup. Before that, each match could have its own.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón número cincuenta y cinco",
+      "capitulo_en": "Ball number fifty-five",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_match_balls",
+        "https://www.goal.com/en/news/fifa-world-cup-balls-tango-jabulani-telstar-azteca-brazuca/4mbzo7cssvp21x4djfllk2cpx",
+        "https://maquinadoesporte.com.br/copa-mundo-2026/de-1950-a-1966-as-bolas-das-copas-do-mundo-na-era-pre-adidas/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cómo escoges el balón de un Mundial sin que nadie haga trampa? En Suecia lo hicieron a ciegas.",
+          "narration_en": "How do you choose a World Cup ball with nobody cheating? In Sweden they did it blind.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Para mil novecientos cincuenta y ocho, los fabricantes mandaron ciento dos balones a un concurso.",
+          "narration_en": "For nineteen fifty-eight, manufacturers sent a hundred and two balls to a contest.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "102"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Todos llegaron sin marca. Los directivos de la FIFA solo veían balones con un número.",
+          "narration_en": "They all came unbranded. The FIFA officials saw nothing but balls with a number on them.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Después de probarlos, ganó el cincuenta y cinco. Entonces supieron quién lo había hecho.",
+          "narration_en": "After testing them, number fifty-five won. Only then did they find out who had made it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "55"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Era de una fábrica de cuero sueca. O sea, ganó un balón del país anfitrión, y nadie lo sabía al votar.",
+          "narration_en": "It came from a Swedish leather factory. So a ball from the host country won, and nobody knew it when they voted.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo llamaron Top Star, y con ese balón un muchacho de diecisiete años llamado Pelé ganó su primer Mundial.",
+          "narration_en": "They called it Top Star, and with that ball a seventeen-year-old named Pelé won his first World Cup.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1958",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón que el árbitro no quiso",
+      "capitulo_en": "The ball the referee didn't want",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Crack_(ball)",
+        "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_match_balls",
+        "https://maquinadoesporte.com.br/copa-mundo-2026/de-1950-a-1966-as-bolas-das-copas-do-mundo-na-era-pre-adidas/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Puede un árbitro rechazar el balón de un Mundial? En Chile pasó, y en el partido inaugural.",
+          "narration_en": "Can a referee turn down the World Cup ball? It happened in Chile, and in the opening match.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era mil novecientos sesenta y dos. El balón se llamaba Crack y lo hacía una fábrica chilena.",
+          "narration_en": "It was nineteen sixty-two. The ball was called the Crack and it was made by a Chilean factory.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1962",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Tenía dieciocho piezas curvas, unas de seis lados y otras rectangulares, todas cosidas a mano.",
+          "narration_en": "It had eighteen curved panels, some six-sided and some rectangular, all stitched by hand.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "18"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al árbitro inglés Ken Aston no lo convenció. Pidió un balón europeo, y llegó para el segundo tiempo.",
+          "narration_en": "English referee Ken Aston wasn't convinced. He asked for a European ball, and it arrived for the second half.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Los jugadores se quejaban de que se llenaba de agua y de que se le caía la pintura.",
+          "narration_en": "Players complained that it soaked up water and that its paint came off.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Al final, el torneo se jugó con balones distintos según el partido. Pero el Crack dejó algo bueno: su válvula de látex guardaba mejor el aire.",
+          "narration_en": "In the end, different matches used different balls. But the Crack left something good: its latex valve held air better.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón de una marca de raquetas",
+      "capitulo_en": "The ball from a racket brand",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Slazenger_Challenge_4-Star",
+        "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_match_balls",
+        "https://maquinadoesporte.com.br/copa-mundo-2026/de-1950-a-1966-as-bolas-das-copas-do-mundo-na-era-pre-adidas/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué hace una marca famosa por sus raquetas de tenis en una final del Mundial? Ganó otra prueba a ciegas.",
+          "narration_en": "What was a brand known for tennis rackets doing in a World Cup final? It won another blind test.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Inglaterra organizó el Mundial de mil novecientos sesenta y seis y pidió balones a fabricantes de todos lados.",
+          "narration_en": "England hosted the nineteen sixty-six World Cup and asked makers from all over for balls.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1966",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Llegaron ciento once a las oficinas de la federación, en Londres. Cuarenta y ocho ni siquiera cumplían las medidas.",
+          "narration_en": "A hundred and eleven reached the association's offices in London. Forty-eight didn't even meet the specifications.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "111"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Quedaron ocho finalistas, y ganó el de Slazenger, una casa inglesa de deportes de raqueta.",
+          "narration_en": "Eight finalists were left, and the winner was Slazenger, an English racket sports company.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Su balón tenía veinticinco piezas de cuero y venía en varios colores, para que se viera bien.",
+          "narration_en": "Its ball had twenty-five leather panels and came in several colors, so it could be seen well.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "25"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Para la final eligieron uno naranja. Con ese balón, Inglaterra le ganó a Alemania y levantó la copa en su propia casa.",
+          "narration_en": "For the final they picked an orange one. With that ball, England beat Germany and lifted the cup at home.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón que bailaba tango",
+      "capitulo_en": "The ball that danced the tango",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Tango",
+        "https://www.foxsports.com/stories/soccer/history-world-cup-match-balls-from-1930-unveiling-2026-trionda",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un balón de fútbol se llama como un baile? Porque el Mundial era en Argentina.",
+          "narration_en": "Why is a football named after a dance? Because the World Cup was in Argentina.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos setenta y ocho apareció el Tango, blanco, con unos triángulos negros de lados curvos.",
+          "narration_en": "In nineteen seventy-eight came the Tango: white, with black triangles with curved sides.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1978",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El truco estaba en cómo se juntaban. Los veinte triángulos formaban doce círculos alrededor del balón.",
+          "narration_en": "The trick was how they fit together. The twenty triangles made twelve circles around the ball.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Por construcción seguía siendo como el de mil novecientos setenta, con treinta y dos piezas. Lo que cambió fue el dibujo.",
+          "narration_en": "It was still built like the nineteen seventy ball, with thirty-two panels. What changed was the design.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Argentina ganó ese Mundial en su casa, y el diseño gustó tanto que nadie quiso quitarlo.",
+          "narration_en": "Argentina won that World Cup at home, and people liked the design so much that nobody wanted to drop it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los cinco balones siguientes usaron la misma idea. El dibujo del Tango duró veinte años, hasta mil novecientos noventa y ocho.",
+          "narration_en": "The next five balls used the same idea. The Tango pattern lasted twenty years, until nineteen ninety-eight.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los leones escondidos",
+      "capitulo_en": "The hidden lions",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Etrusco_Unico",
+        "https://www.foxsports.com/stories/soccer/history-world-cup-match-balls-from-1930-unveiling-2026-trionda",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que el balón de Italia noventa tenía leones? Hay que mirarlo muy de cerca.",
+          "narration_en": "Did you know the ball from Italia ninety had lions on it? You have to look very closely.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Etrusco, por los etruscos, un pueblo que vivió en Italia antes que los romanos.",
+          "narration_en": "It was called the Etrusco, after the Etruscans, a people who lived in Italy before the Romans.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1990",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "De lejos parecía el Tango de siempre. De cerca, cada triángulo tenía tres cabezas de león.",
+          "narration_en": "From afar it looked like the usual Tango. Up close, each triangle had three lion heads.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Son veinte triángulos, así que en un solo balón había sesenta leones.",
+          "narration_en": "There are twenty triangles, so a single ball carried sixty lions.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "60"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por dentro también traía una novedad: una capa de espuma negra que ningún balón de Mundial había tenido.",
+          "narration_en": "Inside there was something new too: a layer of black foam that no World Cup ball had ever had.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y viajó mucho. Un año después se usó en China, en el primer Mundial femenino, y luego en los Olímpicos de Barcelona.",
+          "narration_en": "And it traveled a lot. A year later it was used in China, at the first Women's World Cup, and then at the Barcelona Olympics.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón que miraba a la Luna",
+      "capitulo_en": "The ball that looked to the Moon",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Questra",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls",
+        "https://www.goal.com/en/news/fifa-world-cup-balls-tango-jabulani-telstar-azteca-brazuca/4mbzo7cssvp21x4djfllk2cpx",
+        "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_final"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué tienen que ver un balón de fútbol y la llegada a la Luna? En mil novecientos noventa y cuatro, todo.",
+          "narration_en": "What do a football and the Moon landing have in common? In nineteen ninety-four, everything.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El Mundial era en Estados Unidos, justo cuando se cumplían veinticinco años del Apolo once.",
+          "narration_en": "The World Cup was in the United States, right on the twenty-fifth anniversary of Apollo eleven.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "25"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El balón se llamó Questra, un nombre que habla de la búsqueda de las estrellas.",
+          "narration_en": "The ball was called the Questra, a name that speaks of the quest for the stars.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Llevaba dibujos del espacio, y por fuera una espuma que lo hacía más suave al tocarlo.",
+          "narration_en": "It was covered in space drawings, and had a foam layer that made it softer to the touch.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "También salía más rápido. A algunos porteros no les hizo gracia: decían que con humedad era impredecible.",
+          "narration_en": "It also flew off the foot faster. Some goalkeepers weren't amused: they said it was unpredictable in humid weather.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1994",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Curiosamente, la final de ese Mundial terminó cero a cero, y Brasil ganó en penales.",
+          "narration_en": "Funnily enough, that World Cup final ended nil-nil, and Brazil won on penalties.",
+          "visual": {
+            "tipo": "marcador",
+            "local": "BRA",
+            "visitante": "ITA",
+            "goles_local": "0",
+            "goles_visitante": "0",
+            "extra": "1994"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El primer balón a color",
+      "capitulo_en": "The first ball in color",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Tricolore",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls",
+        "https://www.foxsports.com/stories/soccer/history-world-cup-match-balls-from-1930-unveiling-2026-trionda",
+        "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cuándo dejaron de ser de blanco y negro los balones del Mundial? Hace menos de lo que parece.",
+          "narration_en": "When did World Cup balls stop being black and white? More recently than you'd think.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Fue en Francia, en mil novecientos noventa y ocho. Se llamó Tricolore, que quiere decir de tres colores.",
+          "narration_en": "It was in France, in nineteen ninety-eight. It was called the Tricolore, which means three-colored.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1998",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Azul, blanco y rojo, como la bandera francesa. Antes de quedarse con ese dibujo hicieron más de veinte bocetos.",
+          "narration_en": "Blue, white and red, like the French flag. They made more than twenty sketches before settling on that design.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Entre las figuras había un gallo, símbolo de Francia, y hasta una idea tomada de su tren rápido.",
+          "narration_en": "Among the shapes was a rooster, a symbol of France, and even an idea taken from its high-speed train.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Fue la despedida de los triángulos del Tango, que llevaban veinte años en los Mundiales.",
+          "narration_en": "It was the farewell for the Tango triangles, which had been at World Cups for twenty years.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y le trajo suerte al dueño de los colores: Francia ganó en su casa la primera copa de su historia.",
+          "narration_en": "And it brought luck to the owner of those colors: France won the first cup in its history, at home.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El signo que no se pronuncia",
+      "capitulo_en": "The sign you don't pronounce",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Teamgeist",
+        "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_match_balls",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el balón de Alemania dos mil seis tenía un signo de más en el nombre? Por un trámite.",
+          "narration_en": "Why did the ball for Germany two thousand six have a plus sign in its name? Because of paperwork.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Teamgeist, espíritu de equipo en alemán. Pero esa palabra sola no se podía registrar como marca.",
+          "narration_en": "It was called Teamgeist, German for team spirit. But that word alone couldn't be registered as a trademark.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2006",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Entonces le pusieron un más al principio. Se escribe, pero no se dice.",
+          "narration_en": "So they put a plus at the beginning. You write it, but you don't say it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El cambio grande estaba en las piezas: de treinta y dos cosidas pasaron a catorce, pegadas con calor.",
+          "narration_en": "The big change was in the panels: from thirty-two stitched ones to fourteen, bonded with heat.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "14"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Además, cada partido tuvo su propio balón, con los equipos, el estadio y la fecha impresos.",
+          "narration_en": "On top of that, every match had its own ball, printed with the teams, the stadium and the date.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y para la final hicieron uno especial, con detalles dorados. Desde entonces, la final suele tener el suyo.",
+          "narration_en": "And for the final they made a special one, with golden details. Since then, the final has usually had its own.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón que estudió la NASA",
+      "capitulo_en": "The ball NASA studied",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Jabulani",
+        "https://www.goal.com/en/news/fifa-world-cup-balls-tango-jabulani-telstar-azteca-brazuca/4mbzo7cssvp21x4djfllk2cpx",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls",
+        "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué científicos de la NASA estudiaron un balón de fútbol? Porque nadie entendía cómo volaba.",
+          "narration_en": "Why did NASA scientists study a football? Because nobody understood how it flew.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era el Jabulani, de Sudáfrica dos mil diez. Su nombre viene del zulú, y quiere decir alégrense.",
+          "narration_en": "It was the Jabulani, from South Africa twenty ten. Its name comes from Zulu, and it means be happy.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2010",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Tenía once colores, por los once jugadores y por los once idiomas oficiales de Sudáfrica.",
+          "narration_en": "It had eleven colors, for the eleven players and for South Africa's eleven official languages.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero los porteros no estaban nada alegres. El español Iker Casillas dijo que era un balón horrible.",
+          "narration_en": "But goalkeepers weren't happy at all. Spain's Iker Casillas called it a horrible ball.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La explicación: tenía solo ocho piezas y era muy liso, así que a cierta velocidad el aire lo movía de lado a lado.",
+          "narration_en": "The explanation: it had only eight panels and was very smooth, so at certain speeds the air pushed it side to side.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "8"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "No todos sufrieron. El uruguayo Diego Forlán practicó meses con él, y lo eligieron el mejor jugador de ese Mundial.",
+          "narration_en": "Not everyone suffered. Uruguay's Diego Forlán practiced with it for months, and was named the best player of that World Cup.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón que bautizó la gente",
+      "capitulo_en": "The ball the people named",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Brazuca",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls",
+        "https://www.foxsports.com/stories/soccer/history-world-cup-match-balls-from-1930-unveiling-2026-trionda"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién le pone nombre al balón de un Mundial? Para Brasil dos mil catorce, lo hizo la gente.",
+          "narration_en": "Who names a World Cup ball? For Brazil twenty fourteen, the people did.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Votaron más de un millón de brasileños, y había tres opciones en la boleta.",
+          "narration_en": "More than a million Brazilians voted, and there were three options on the ballot.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Bossa Nova, por la música. Carnavalesca, por el carnaval. Y Brazuca, una forma cariñosa de decir brasileño.",
+          "narration_en": "Bossa Nova, for the music. Carnavalesca, for the carnival. And Brazuca, a friendly way to say Brazilian.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "No hubo suspenso: Brazuca ganó con casi ocho de cada diez votos.",
+          "narration_en": "There was no suspense: Brazuca won with almost eight out of every ten votes.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "78",
+            "unidad": "%"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Sus cintas de colores recuerdan las pulseras de los deseos que mucha gente usa en Brasil.",
+          "narration_en": "Its colorful ribbons recall the wish bracelets that many people wear in Brazil.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y para no repetir los problemas del anterior, lo probaron más de dos años, a veces disfrazado con otro diseño en partidos reales.",
+          "narration_en": "And to avoid the previous ball's problems, they tested it for over two years, sometimes disguised in real matches.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2014",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El balón de los tres países",
+      "capitulo_en": "The ball of three countries",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Adidas_Trionda",
+        "https://www.foxsports.com/stories/soccer/history-world-cup-match-balls-from-1930-unveiling-2026-trionda",
+        "https://www.adidas.com/us/blog/the-complete-history-of-adidas-world-cup-match-balls"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cómo haces un balón para un Mundial con tres anfitriones? Con una ola de cada color.",
+          "narration_en": "How do you make a ball for a World Cup with three hosts? With a wave of each color.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Para dos mil veintiséis, el nombre juntó dos palabras: tri, de tres, y onda, de ola. Trionda.",
+          "narration_en": "For twenty twenty-six, the name joined two words: tri, for three, and onda, for wave. Trionda.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2026",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Rojo por Canadá, verde por México y azul por Estados Unidos.",
+          "narration_en": "Red for Canada, green for Mexico and blue for the United States.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Si lo miras de cerca, encuentras una hoja de maple, un águila y una estrella.",
+          "narration_en": "If you look closely, you'll find a maple leaf, an eagle and a star.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Está hecho con solo cuatro piezas, menos que ningún otro balón de Mundial. El de mil novecientos setenta llevaba treinta y dos.",
+          "narration_en": "It's made of just four panels, fewer than any other World Cup ball. The nineteen seventy one had thirty-two.",
+          "visual": {
+            "tipo": "comparacion",
+            "items": [
+              {
+                "etiqueta": "1970",
+                "valor": "32"
+              },
+              {
+                "etiqueta": "2026",
+                "valor": "4"
+              }
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y adentro de una de esas piezas va un sensor que le manda al videoarbitraje los movimientos del balón en tiempo real.",
+          "narration_en": "And inside one of those panels is a sensor that sends the ball's movements to the video referees in real time.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "De doce piezas de cuero cosidas a mano a cuatro pegadas con calor y un sensor adentro. Y sigue siendo redondo.",
+      "narration_en": "From twelve hand-stitched leather panels to four bonded with heat and a sensor inside. And it's still round.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Con cuál te habría gustado jugar? Cuéntanos en los comentarios cuál tuviste de niño.",
+      "narration_en": "Which one would you have liked to play with? Tell us in the comments which one you had as a kid.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "por-que-las-pelotas-de-tenis-vienen-en-lata",
+  "deporte": "tenis",
+  "tema": "ciencia",
+  "title_es": "¿Por qué las pelotas de tenis vienen en lata a presión? 🎾",
+  "title_en": "Why do tennis balls come in pressurized cans? 🎾",
+  "miniatura": "¿Por qué suena al abrirla?",
+  "description_es": "La pelota de tenis es hueca y rebota por el aire a presión que lleva dentro. La lata sellada tiene una presión parecida para que ese aire no se escape. Se vende así desde 1926.",
+  "description_en": "A tennis ball is hollow and bounces because of the pressurized air inside. The sealed can holds a similar pressure so that air doesn't escape. They've been sold like this since 1926.",
+  "hashtags": [
+    "Tenis",
+    "Tennis",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Tennis_ball",
+    "https://www.mentalfloss.com/sports/why-do-tennis-balls-have-airtight-containers",
+    "https://artsandculture.google.com/story/dAXxDhVAs0A3JA"
+  ],
+  "verificado": "2026-12-29: presión de la lata y pérdida de rebote al abrirla (Wikipedia y Mental Floss); 1926 (Wikipedia y Salón de la Fama del Tenis); antes, cajas de cartón y bolsas (Salón de la Fama).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las pelotas de tenis vienen en una lata a presión? Para que no pierdan el rebote.",
+      "narration_en": "Why do tennis balls come in a pressurized can? So they don't lose their bounce.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La pelota es hueca, y el aire apretado de adentro la hace saltar.",
+      "narration_en": "The ball is hollow, and the squeezed air inside makes it jump.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La lata tiene casi la misma presión, y ese aire no se escapa.",
+      "narration_en": "The can holds almost the same pressure, so that air doesn't escape.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Se venden así desde mil novecientos veintiséis; antes venían en cajas de cartón.",
+      "narration_en": "They've been sold that way since nineteen twenty-six; before that, they came in cardboard boxes.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1926",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1926",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Al abrirla, empiezan a perder rebote. ¿Cuánto te duran a ti? Comenta.",
+      "narration_en": "Once you open it, they start losing their bounce. How long do yours last? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

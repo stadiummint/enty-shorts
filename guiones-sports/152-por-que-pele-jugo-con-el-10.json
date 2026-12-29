@@ -1,0 +1,100 @@
+{
+  "slug": "por-que-pele-jugo-con-el-10",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Pelé jugó con el 10? ⚽",
+  "title_en": "Why did Pelé wear number 10? ⚽",
+  "miniatura": "El 10 fue por casualidad",
+  "description_es": "Brasil no entregó los números de sus jugadores para el Mundial de 1958 y se los asignaron sin ningún criterio. Al portero Gilmar le tocó el 3 y a Pelé, suplente de 17 años, el 10.",
+  "description_en": "Brazil didn't hand in its players' numbers for the 1958 World Cup, so they were assigned with no logic at all. Goalkeeper Gilmar got 3 and Pelé, a 17-year-old substitute, got 10.",
+  "hashtags": [
+    "Futbol",
+    "Pele",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://inside.fifa.com/es/news/curiosidades-y-datos-de-un-equipo-mitico-2894733",
+    "https://www.goal.com/es-cl/noticias/el-error-burocratico-que-cambio-la-vida-de-pele-y-del-futbol/1wab3x7xq981415tp7i91fh8kq"
+  ],
+  "verificado": "2026-12-29: Brasil no entregó los números y se asignaron al azar, Pelé empezó como suplente y recibió el 10 (FIFA y Goal); el portero con el 3 (FIFA); 17 años (Goal).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Pelé jugó con el diez? No lo pidió: le tocó por casualidad.",
+      "narration_en": "Why did Pelé wear number ten? He didn't ask for it: he got it by chance.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "persona": "pele"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Para el Mundial de mil novecientos cincuenta y ocho, Brasil no entregó los números de sus jugadores.",
+      "narration_en": "For the nineteen fifty-eight World Cup, Brazil didn't hand in its players' numbers.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1958",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1958",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Se los asignaron sin ningún orden: al portero le dieron el tres.",
+      "narration_en": "They were assigned in no order at all: the goalkeeper was given number three.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_BRA",
+        "cifra": {
+          "valor": "3",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Y a un suplente de diecisiete años, el diez.",
+      "narration_en": "And a seventeen-year-old substitute got the ten.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "17"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Ese suplente salió campeón, y el diez se volvió el número de los cracks. ¿Cuál usas tú? Comenta.",
+      "narration_en": "That substitute became a world champion, and ten became the number of the greats. Which one do you wear? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}
