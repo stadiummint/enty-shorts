@@ -81,7 +81,8 @@ Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para da
 `sports/tenis_lab3d.py` (la raqueta y la pelota a su tamaño, botarla y pegarle), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) y
 `sports/sedes_lab3d.py` (los estadios y lugares reales de `data/sports/sedes.json`; `python -m sports.sedes_lab3d hoja.jpg` los pinta todos), `sports/lanzar_lab3d.py` (el pitcher, el pase y la jabalina),
 `sports/lluvia_lab3d.py` (la cancha con lodo, la lluvia y el zapato de tacos), `sports/alberca_lab3d.py` (la alberca con fondo), `sports/trofeos_lab3d.py` (las copas
-de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (el portero) y
+de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (el portero), `sports/publico_lab3d.py` (el público de las tribunas: a quién sienta, cómo lo viste y
+las reglas que lo miden), `sports/suelo_lab3d.py` (el grano de la arcilla y del pasto y las rayas gastadas) y
 `sports/fichas_lab3d.py` (las personas y uniformes reales de `data/sports/reparto.json`: piel, cara, peinado, barba, lentes, gorro y ropa sobre el actor Snow) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
 protagonista señalándola, señalar la cifra o el objeto, presentar el objeto con las dos manos y festejar en grupo o
@@ -121,6 +122,19 @@ una nube, el público o los ladrillos no. La cámara de quien habla (`dirigir`) 
 En el pull request ese control tardó 37 minutos con las 335 escenas de la cola del 28 dic (antes de las reglas del encuadre, de 26 a
 29): el límite del trabajo `lab3d` pasó de 40 a 60 minutos. Si la cola crece, hay que partirlo en varios trabajos.
 
+Segunda tanda de la lista (28 dic, noche): el público, el piso, el cielo y la portería. La gente de las tribunas la sienta y la pinta
+`publico_lab3d.py`, igual en las sedes (`sedes_lab3d.Telon.gente`) que en la tribuna sin sede (`escena_lab3d.fondo_lab`), y lo que se
+pintó para la escena lo mide `revisar_escena`: `PUBLICO_CLONADO` (menos de 24 siluetas distintas, o más de la quinta parte de la gente
+con la misma), `PUBLICO_COLOR_REPETIDO` (menos de 10 tonos de ropa en cada tramo de 40 personas), `PUBLICO_EN_CUADRICULA` (más de 6 de
+cada 10 a un paso exacto de su vecino, o cabezas que no suben ni bajan), `PUBLICO_SIN_DISTANCIA` (la fila del fondo mide más del 90% de
+la de adelante), `GRADAS_SIN_FONDO` (el cuerpo no se oscurece hacia la fila de adelante), `PUBLICO_CHILLON` (ropa más viva que la de
+quien habla: croma media arriba de 0.16) y `PUBLICO_SIN_FESTEJO` / `PUBLICO_ALBOROTADO` (con `accion: festejar`, casi la mitad se pone
+de pie o alza los brazos; sin festejo, menos de la quinta parte). `PISO_LISO`: el material de un piso de arcilla o de pasto sin su grano
+y su relieve (`suelo_lab3d.vestir`; el grano fino se apaga de 14 a 40 unidades de la cámara, para que de lejos no titile, y la raya
+gastada deja ver el suelo que tiene junto). En la portería de futbol: `RED_DE_CUADRICULA` (el techo de la red cuelga menos de 4 cm),
+`RED_SIN_BASE` (sin el marco que la sujeta al piso) y `PORTERIA_SIN_SOMBRA`. `tests/test_lab3d.py` pinta el público de las 20 sedes que lo
+tienen (de 24) y de la tribuna sin sede y le pasa las mismas reglas, y repite sobre una grada llena la medida de la línea detrás de la cabeza.
+
 La tarea diaria «Laboratorio 3D de Enty Sports» (5:43 PM) hace la hoja de muestra con los actores (una por guion, 4 cuadros por
 escena para ver cómo se mueve), la critica con la skill `design-critique` (pedido de SM del 21 dic: «hasta llegar a un nivel
 profesional»), corrige lo que salga y avanza la etapa del calendario en la que esté.
@@ -133,7 +147,7 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 
 | Fechas | Qué se hace | Está listo cuando |
 |---|---|---|
-| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
+| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335; esa noche la revisión diaria sumó al dibujo `pintura_ojos` y `canasta_duraznos` y quedó en 98.8%, 331 de 335) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
 | 3 al 9 ene | Que cada deporte se juegue como ya se juega el fútbol: tomas con corte, manos y objeto que se tocan, uniforme completo. Orden: básquet, béisbol, tenis, atletismo, natación y los demás según cuántos guiones tengan en la cola | cada deporte de la cola tiene su jugada, y un video de prueba completo de tres deportes que no sean fútbol pasa la crítica |
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
@@ -439,6 +453,7 @@ python -m salud.programa --tabla         # la programación del día
 | Stories: dormida, Kiki seguía aleteando a toda velocidad | «Kiki no puede dormir» | `estudio.py`: con `dormido` las alas solo respiran |
 | Stories: el hongo con dos lunares cortados, la fresa con forma de escudo y el farol como un rectángulo | «El gigante de lunares», «¿Qué quieres soñar hoy?» y «El recado que cambió» | dibujos nuevos en `enty/scene.py` |
 | Largos de Stories: el cero junto a un dibujo (se ve uno, no ninguno) | «Más y menos» | `largo.errores` pide el cero sin `item`; prueba en `tests/test_stories.py` |
+| Laboratorio 3D, segunda tanda de la lista de SM: el público era el mismo muñeco en cuadrícula, con los cinco colores de la ficha, igual de grande en todas las filas, sin sombra entre fila y fila, tan vivo como quien habla y sentado igual en el festejo; la tierra batida y el pasto, lisos como pintados y con las rayas recién pintadas; el cielo, un degradado con una sola franja de nubes; la red de la portería, una cuadrícula tiesa que se perdía contra la barda, y la portería sin sombra | lista del 28 dic (100, 135, 141, 162 a 164, 167, 169 a 173, 179, 189, 228 y L57): 119 y 111, y las 20 sedes con público | `publico_lab3d.py` (complexión, peinado, prenda y postura de cada quien, tonos apagados, filas más chicas al fondo, asientos vacíos y pasillos; con `festejar`, de pie y con los brazos arriba) y sus siete reglas; `suelo_lab3d.py` (grano, manchas y relieve en el material de la arcilla y del pasto, y rayas gastadas) con `PISO_LISO`; `sedes_lab3d.cielo` (bruma al horizonte y nubes por capas); `futbol_lab3d.porteria` (la red cuelga, cuadro de 12 cm, marco al piso y sombra tendida) con `RED_DE_CUADRICULA`, `RED_SIN_BASE` y `PORTERIA_SIN_SOMBRA`; pruebas en `tests/test_lab3d.py` |
 
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 
@@ -454,12 +469,17 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
 - Laboratorio 3D, lista de SM del 28 dic: lo que **no** quedó corregido y sigue en el laboratorio (números de la lista). Modelado del
   actor (3, 4, 7 a 15, 49 y 153; 26 y 37); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
   va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); muñecas (59, 93 y 147); detalles del
-  taller (68 y 69); 100; uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118, 174, 175, 177 y 178); el
-  marcador flota sin poste (125); los otros futbolistas (127); 130; manos sobre el balón (133, 145, 146, 148 y 149); la red de la
-  portería (141 y 228); los números mandan sobre la acción (142 y 184); materiales (159 a 164 y 167); el público sigue pintado
-  (169 a 173 y 179); 191; 205; contexto de la escena (223 a 226); la sombra de la portería (L57 y 135, sin comprobar). Corregidos a
-  medias: 2, L7, 18, 22, 24, 89, 95, 105, 109, 110, 119, 128, 132, 143, 155, 156, 182, 189, 192, 230 y L37. La propia lista dice que no
+  taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118, 174, 175, 177 y 178); el
+  marcador flota sin poste (125); los otros futbolistas (127); 130; manos sobre el balón (133, 145, 146, 148 y 149); los números
+  mandan sobre la acción (142 y 184); piel, ropa y pelo del actor (159 a 161); 191; 205; contexto de la escena (223 a 226: la red de
+  1982 comparada con las fotos del partido sigue sin fuente). Corregidos a
+  medias: 2, L7, 18, 22, 24, 89, 95, 105, 109, 110, 119, 128, 132, 143, 155, 156, 182, 192, 230 y L37. La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
+  De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
+  se mueve bajo los corredores y el grano tiene que ir pegado a él); en la toma a ras del piso la sombra de la portería cae hacia
+  atrás y casi no se ve (desde arriba sí); el público es un dibujo en el telón: no se mueve durante la toma. De esa tanda se vieron
+  cuadros fijos con los actores (119 y 111, y un cuadro de béisbol, atletismo, golf y americano) y se midió que el grano no titila
+  en dos cuadros seguidos de la cancha de arcilla (cambia 1 nivel de 255); no se vio un video completo.
   El control de toda la cola corre con muñecos, como en el pull request; con los actores solo se midieron las escenas corregidas y la
   misma escena puede elegir otra toma (la Bota de Oro: desde arriba con muñecos, a ras del piso con actores): falta pasar la cola
   completa con actores antes del 17 de enero.
@@ -515,8 +535,8 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 99.4% de la cola (28 dic). Falta, en
-  orden: el parque con su perro (112, escena 5), quienes raspan el hielo (114, escena 4), el casco de americano y trapear (`python -m sports.lab3d --cola` da la lista al día).
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en 98.8% de la cola (28 dic, 331 de 335). Falta, en
+  orden: la pintura bajo los ojos (`pintura_ojos`, 079) y la canasta de duraznos (092; hoy sale la canasta de aro), que entraron al dibujo el 28 dic en la noche; el parque con su perro (112, escena 5), quienes raspan el hielo (114, escena 4), el casco de americano y trapear (`python -m sports.lab3d --cola` da la lista al día).
 - Laboratorio 3D, lo que dejaron pendiente las críticas del 21 al 25 dic: en el hockey el calzado sigue siendo zapato (las cuchillas casi no se ven) y las protecciones no llevan hombreras (084); los trajes de poliuretano de cuerpo completo no se ven cuando la voz habla de ellos (097); en la playa juegan con tenis (van descalzos); la calceta y la lengüeta del tenis se ven recortadas de cerca y el cuello de la playera suelta sale dentado (27 dic, 107 y 075); la jugada genérica de béisbol con cifra (029) deja
   al personaje chico; en la carrera los corredores no salen de los bloques
   cuando la voz habla de la salida; los estadios son un telón pintado: si la cámara gira mucho se nota que no tienen fondo (27 dic); sin `persona` ni `equipo`, el uniforme

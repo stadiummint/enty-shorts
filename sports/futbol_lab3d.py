@@ -8,10 +8,12 @@ Los segundos de cada toma están en lab3d.momentos: los leen Blender y los efect
 from __future__ import annotations
 
 import math
+import random
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
+from mathutils.geometry import convex_hull_2d
 
 import sports.personaje3d as P
 from sports import lab3d
@@ -194,6 +196,14 @@ def banderin(c, frames: int) -> list:
     return [asta, t]
 
 
+CUELGA_MINIMO = 0.04 * METRO     # lo menos que cuelga el techo de la red entre sus orillas: plano, es una cuadrícula
+CUADRO_RED = 0.12 * METRO        # el cuadro de la malla (el reglamentario mide de 10 a 12 cm; era de 15)
+# cuánto se vence cada paño de la red hacia afuera o hacia abajo, en el centro (metros): el techo cuelga, los lados y el
+# fondo se abomban apenas (el balón del gol se detiene en el plano del fondo: ahí casi no cambia)
+CUELGA = {"red_techo": 0.11, "red_fondo": 0.03, "red_lado": 0.05}
+SOMBRA_RED, SOMBRA_POSTE = 0.16, 0.34      # qué tan oscuras son en el pasto la sombra de la red y la de los postes (0 a 1)
+
+
 def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
     """Portería reglamentaria. Regresa lo que pide escena3d.gol_en_red (la red de fondo y su gancho) y sus `piezas`.
     Sin red (`porteria: "sin_red"`, la de antes de 1891) son solo los dos postes y el travesaño."""
@@ -207,17 +217,28 @@ def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
             piezas.append(S.tubo(nombre, a, b, rad, blanco))
     piezas.append(S.tubo("travesano", (centro_x - ANCHO / 2 - 2 * r, y, ALTO + r), (centro_x + ANCHO / 2 + 2 * r, y, ALTO + r), r, blanco))
     info = {"red": None, "y_linea": y, "pos": (centro_x, y, 0), "ancho": ANCHO, "alto": ALTO, "piezas": piezas}
+    _sombra_porteria(centro_x, y, con_red, r)
     if not con_red:
         return info
-    cuadro = 0.15 * METRO
+    cuadro = CUADRO_RED
+    azar = random.Random(19)
 
-    def malla(nombre, loc, rot, sx, sy):
+    def malla(nombre, loc, rot, sx, sy, afuera=-1.0):
+        """Un paño de la red. No es una cuadrícula tiesa: cuelga de sus orillas (el techo se vence, los lados y el fondo se
+        abomban hacia `afuera`) y cada nudo queda un poco fuera de su lugar (lista del 28 dic, 141)."""
         bpy.ops.mesh.primitive_grid_add(x_subdivisions=max(2, round(sx / cuadro)), y_subdivisions=max(2, round(sy / cuadro)), size=1,
                                         location=loc, rotation=rot)
         o = bpy.context.object
         o.name = nombre
         o.scale = (sx, sy, 1)
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        cuelga = CUELGA[nombre.rstrip("01")] * METRO
+        for v in o.data.vertices:
+            adentro = (1 - (2 * v.co.x / sx) ** 2) * (1 - (2 * v.co.y / sy) ** 2)      # 0 en las orillas, 1 en el centro
+            if adentro > 1e-6:
+                v.co.z += afuera * cuelga * adentro ** 0.7 + azar.uniform(-1, 1) * 0.012 * METRO
+                v.co.x += azar.uniform(-1, 1) * 0.008 * METRO
+                v.co.y += azar.uniform(-1, 1) * 0.008 * METRO
         o.data.materials.append(hilo)
         o["sin_choque"] = 1
         piezas.append(o)
@@ -226,7 +247,14 @@ def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
     de_pie = math.radians(90)
     red = malla("red_fondo", (centro_x, y + FONDO, ALTO / 2), (de_pie, 0, 0), ANCHO, ALTO)
     redes = [red, malla("red_techo", (centro_x, y + FONDO / 2, ALTO), (0, 0, 0), ANCHO, FONDO)]
-    redes += [malla(f"red_lado{k}", (centro_x + sx * ANCHO / 2, y + FONDO / 2, ALTO / 2), (0, de_pie, 0), ALTO, FONDO) for k, sx in ((0, -1), (1, 1))]
+    redes += [malla(f"red_lado{k}", (centro_x + sx * ANCHO / 2, y + FONDO / 2, ALTO / 2), (0, de_pie, 0), ALTO, FONDO, float(sx))
+              for k, sx in ((0, -1), (1, 1))]
+    # el marco que sujeta la red al piso, por los lados y por detrás: sin él, la orilla de abajo de la red se perdía contra
+    # la barda del estadio (lista del 28 dic, 228)
+    for sx in (-1, 1):
+        x = centro_x + sx * (ANCHO / 2 + r)
+        piezas.append(S.tubo("base_red", (x, y, 0.04), (x, y + FONDO, 0.04), 0.04, blanco))
+    piezas.append(S.tubo("base_red", (centro_x - ANCHO / 2 - r, y + FONDO, 0.04), (centro_x + ANCHO / 2 + r, y + FONDO, 0.04), 0.04, blanco))
     gancho = bpy.data.objects.new("red_gancho", None)
     bpy.context.collection.objects.link(gancho)
     gancho.location = red.location.copy()
@@ -238,6 +266,62 @@ def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
         w = o.modifiers.new("hilos", "WIREFRAME")
         w.thickness, w.use_even_offset = 0.034, False
     return {**info, "red": red, "gancho": gancho, "y_red": y + FONDO}
+
+
+def _sombra(nombre: str, puntos, alfa: float, z: float):
+    """Una sombra tendida en el pasto: una hoja oscura y translúcida con esos puntos (x, y). La cámara y el control la pasan
+    de largo (su nombre empieza con «sombra»)."""
+    mat = bpy.data.materials.get(f"lab_{nombre}")
+    if mat is None:
+        mat = bpy.data.materials.new(f"lab_{nombre}")
+        mat.use_nodes = True
+        b = mat.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (0.01, 0.035, 0.015, 1)
+        b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = alfa, 1.0
+        if hasattr(mat, "surface_render_method"):
+            mat.surface_render_method = "BLENDED"
+        else:
+            mat.blend_method = "BLEND"
+    malla = bpy.data.meshes.new(nombre)
+    malla.from_pydata([(px, py, z) for px, py in puntos], [], [tuple(range(len(puntos)))])
+    o = bpy.data.objects.new(nombre, malla)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(mat)
+    o.visible_shadow = False
+    o["sin_choque"] = 1
+    return o
+
+
+def _sombra_porteria(centro_x: float, y: float, con_red: bool, r: float) -> None:
+    """La sombra de la portería en el pasto. Los postes son delgados y la red es de hilos: casi no proyectaban nada y la
+    portería parecía flotar junto a un jugador que sí tenía sombra (lista del 28 dic: L57 y 135). De día se tiende hacia
+    donde va la luz del sol (la de los postes, la del travesaño y, más tenue, la de la red); de noche, con luz de todos
+    lados, queda al pie: un apoyo oscuro bajo cada poste y bajo la red."""
+    from sports import escena_lab3d as lab
+    corre = Vector((0.0, 0.0))
+    if lab.DE_DIA[0]:
+        a, b = (math.radians(g) for g in lab3d.SOL)
+        rayo = Vector((-math.cos(a) * math.sin(b), math.sin(a), -math.cos(a) * math.cos(b)))      # hacia dónde va la luz
+        corre = Vector((rayo.x, rayo.y)) * (ALTO / -rayo.z)
+    pies = [Vector((centro_x + sx * (ANCHO / 2 + r), y)) for sx in (-1, 1)]
+    for pie in pies:                                  # el apoyo de cada poste
+        disco = [(pie.x + 2.6 * r * math.cos(k * math.pi / 8), pie.y + 2.6 * r * math.sin(k * math.pi / 8)) for k in range(16)]
+        _sombra("sombra_poste", disco, SOMBRA_POSTE, 0.012)
+    if corre.length > 1e-3:
+        de_lado = Vector((-corre.y, corre.x)).normalized() * 1.2 * r
+        for pie in pies:                              # el poste tendido
+            _sombra("sombra_poste", [pie - de_lado, pie + de_lado, pie + corre + de_lado, pie + corre - de_lado], SOMBRA_POSTE, 0.0125)
+        a0, a1 = pies[0] + corre, pies[1] + corre     # y el travesaño
+        ancho = Vector((0.0, 1.2 * r))
+        _sombra("sombra_poste", [a0 - ancho, a1 - ancho, a1 + ancho, a0 + ancho], SOMBRA_POSTE, 0.013)
+    if con_red:
+        huella = [Vector((centro_x + sx * ANCHO / 2, y + q)) for sx in (-1, 1) for q in (0.0, FONDO)]
+        puntos = huella + [p + corre for p in huella]
+        orilla = [puntos[k] for k in convex_hull_2d(puntos)]
+        _sombra("sombra_porteria", orilla, SOMBRA_RED, 0.0135)
+    else:
+        _sombra("sombra_porteria", [pies[0] + Vector((0, -r)), pies[1] + Vector((0, -r)), pies[1] + Vector((0, r)), pies[0] + Vector((0, r))],
+                SOMBRA_RED * 0.5, 0.0135)
 
 
 def porteria_de_fondo(lado: int = 1, con_red: bool = True) -> None:

@@ -29,10 +29,12 @@ from sports import alberca_lab3d as W
 from sports import trofeos_lab3d as T
 from sports import hockey_lab3d as H
 from sports import modelos_lab3d as M
+from sports import publico_lab3d as U
 from sports import reparto_lab3d as X
 from sports import ropa_lab3d as R
 from sports import sedes_lab3d
 from sports import sets_lab3d as S
+from sports import suelo_lab3d as Z
 
 PLATA = (0.75, 0.76, 0.78)
 # escena3d corre como `python -m sports.escena3d` (módulo __main__): sus globales (texturas de balones, VERTICAL,
@@ -646,6 +648,7 @@ def coser(p, f0: int, f1: int, fps: int, centro: Vector, radio: float, fase: flo
 TORRES = (0.08, 0.29, 0.5, 0.71, 0.92)       # dónde van los reflectores, en partes del ancho del telón
 PISO = 1734                                  # fila del telón donde está el piso (z = 0)
 LAMPARAS = [True]                            # si el telón de esta escena lleva reflectores (lo decide preparar)
+FESTEJO = [False]                            # si en esta escena se festeja: el público del telón también (lo decide preparar)
 DE_DIA = [False]                             # si la escena es a pleno sol (lo decide preparar)
 DE_CIVIL = ("taller", "fabrica", "imprenta")      # cuartos donde la gente va vestida de calle
 BAJO_TECHO = {"gimnasio", "alberca", "hielo"}
@@ -732,9 +735,12 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
         campo_png = Q.cancha(campo_png, E.TEX)
     sedes_lab3d.RECTA[0] = en_cancha_de_tenis(plan, deporte)
     LAMPARAS[0] = LAMPARAS[0] and not bandera_al_aire(plan, deporte)
-    fondo = M.fondo_playa(PISO) if en_playa else Q.nublar(fondo_lab("futbol", False)) if mojado \
-        else sedes_lab3d.telon(plan["sede"], plan.get("noche")) if sede \
-        else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0], bandera_al_aire(plan, deporte))
+    # en el festejo el público festeja (lista del 28 dic, 100): es la misma gente, con los brazos arriba o de pie
+    FESTEJO[0] = plan.get("accion") == "festejar"
+    U.ULTIMO.clear()
+    fondo = M.fondo_playa(PISO) if en_playa else Q.nublar(fondo_lab("futbol", False, festejo=FESTEJO[0])) if mojado \
+        else sedes_lab3d.telon(plan["sede"], plan.get("noche"), FESTEJO[0]) if sede \
+        else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0], bandera_al_aire(plan, deporte), FESTEJO[0])
     fondo.save(E.TEX / f"tribuna_{deporte}.png")
     # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
     from PIL import Image, ImageOps
@@ -779,19 +785,14 @@ TECHO_LAB = PISO - 135 - FILAS_LAB * ALTO_FILA_LAB - 40      # la fila donde aca
 CUBIERTA_DE_DIA = (146, 152, 164)    # el techo de la tribuna de día
 
 
-def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: bool = False):
+def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: bool = False, festejo: bool = False):
     """Telón del laboratorio. Las gradas de siempre eran filas de puntos de colores (la crítica del 21 dic: «parece papel
     tapiz»); aquí hay público con cabeza, hombros y brazos, barandal, techo y reflectores. 100 px = 1 unidad del
     mundo y el piso queda en la fila `PISO` (escena3d.escenario cuelga la imagen de z = -5 a z = 17)."""
     from PIL import Image, ImageDraw, ImageFilter
     W, H = 4400, 2244
-    rnd = random.Random(7)                          # el mismo público en todas las escenas del video
-    arriba, abajo = ((7, 12, 34), (30, 44, 92)) if noche else ((70, 140, 215), (190, 222, 240))
-    im = Image.new("RGB", (1, H))
-    for y in range(H):
-        k = min(1.0, y / PISO)
-        im.putpixel((0, y), tuple(int(a + (b - a) * k) for a, b in zip(arriba, abajo)))
-    im = im.resize((W, H))
+    rnd = random.Random(7)                          # los mismos árboles en todas las escenas del video
+    im, _nubes = sedes_lab3d.cielo(noche)           # el mismo cielo de las sedes: con bruma y, de día, nubes por capas
     d = ImageDraw.Draw(im)
     if deporte in AL_AIRE or al_aire:
         lomas = (((24, 50, 66), (20, 58, 52), (18, 66, 44)) if noche else ((120, 170, 160), (86, 150, 104), (62, 128, 74)))
@@ -807,10 +808,6 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: 
                 for dx, dy, e in ((-0.5, -0.8, 0.8), (0.5, -0.8, 0.8), (0, -1.3, 0.95)):
                     d.ellipse((x + dx * r - r * e, y + dy * r - r * e, x + dx * r + r * e, y + dy * r + r * e), fill=hoja)
         return im
-    ropa = [(214, 76, 66), (236, 178, 60), (52, 150, 128), (70, 112, 200), (225, 225, 228), (130, 88, 170), (232, 128, 58),
-            (60, 66, 92)]
-    piel = [(238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 210, 176)]
-    pelo = [(30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20)]
     filas, alto_fila, primera = FILAS_LAB, ALTO_FILA_LAB, PISO - 135
     techo = TECHO_LAB
     # de día la tribuna conservaba la paleta de noche (gradas azul marino y público hacia el azul) y la visera era una viga
@@ -819,28 +816,16 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: 
     gradas = (44, 50, 84) if noche else (168, 166, 158)
     if not noche:
         d.rectangle((0, techo + 10, W, primera - (filas - 1) * alto_fila), fill=(84, 88, 98))
-    for n in reversed(range(filas)):                # de atrás hacia adelante: cada fila tapa las piernas de la otra
-        y = primera - n * alto_fila
-        luz = (0.62 if noche else 0.92) - 0.03 * n
-        d.rectangle((0, y - 6, W, y + alto_fila + 20), fill=tuple(int(c * luz) for c in gradas))
-        x = -30 + (n % 2) * 27
-        while x < W + 30:
-            if rnd.random() < 0.93:
-                cx, r = x + rnd.uniform(-5, 5), 14.5
-                cy = y - 44 + rnd.uniform(-5, 4)
-                gris = lambda c: sum(c) / 3                         # noqa: E731
-                # apagados y hacia el azul de la noche: el público acompaña, no compite con el protagonista
-                tono = (lambda c: tuple(int((v * 0.55 + gris(c) * 0.3 + az * 0.15) * luz) for v, az in zip(c, (60, 80, 150)))) if noche \
-                    else (lambda c: tuple(int((v * 0.8 + gris(c) * 0.2) * luz) for v in c))  # noqa: E731
-                r_, p_ = tono(rnd.choice(ropa)), tono(rnd.choice(piel))
-                if rnd.random() < 0.16:              # unos cuantos con los brazos arriba
-                    for sx in (-1, 1):
-                        d.line((cx + sx * 17, cy + 28, cx + sx * 25, cy - 24), fill=r_, width=9)
-                        d.ellipse((cx + sx * 25 - 6, cy - 34, cx + sx * 25 + 6, cy - 22), fill=p_)
-                d.rounded_rectangle((cx - 22, cy + 15, cx + 22, cy + 80), radius=14, fill=r_)
-                d.ellipse((cx - r, cy - r * 1.15, cx + r, cy + r * 1.15), fill=tono(rnd.choice(pelo)))
-                d.ellipse((cx - r * 0.82, cy - r * 0.6, cx + r * 0.82, cy + r * 1.12), fill=p_)
-            x += 54
+    # el público lo sienta y lo pinta publico_lab3d, el mismo de las sedes (lista del 28 dic: 100, 169 a 173 y 179): aquí
+    # solo va el escalón de cada fila, de atrás hacia adelante, para que cada una tape las piernas de la otra
+    gente = U.sin_sede(noche, festejo, primera, filas * alto_fila)
+    U.ULTIMO[:] = gente
+    escalones, luces = U.escalones_sin_sede(primera, filas * alto_fila), U.luces_sin_sede(noche)
+    for f, y in enumerate(escalones):
+        d.rectangle((0, y - 6, W, y + alto_fila + 20), fill=tuple(int(c * luces[f]) for c in gradas))
+        for p in gente:
+            if p.fila == f:
+                U.pintar(d, p)
     d.rectangle((0, PISO - 128, W, PISO + 40), fill=(20, 28, 62) if noche else (44, 84, 150))      # barda de la cancha
     d.rectangle((0, PISO - 128, W, PISO - 114), fill=(30, 178, 150))
     for x in range(0, W, 400):
@@ -1842,7 +1827,10 @@ def iluminar() -> None:
                 m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = \
                     LUZ_TELON_DE_DIA * 2 ** -EXPOSICION_DE_DIA if DE_DIA[0] else 1.25
             elif m.name.startswith(("cancha", "pista")) and m.node_tree.nodes.get("Image Texture"):
-                _rebote_gris(m.node_tree)
+                # la arcilla y el pasto, con grano, manchas y rayas gastadas (lista del 28 dic: 162 a 164)
+                _rebote_gris(m.node_tree, Z.vestir(m.node_tree) if m.name.startswith("cancha") else None)
+            elif m.name.startswith("lab_cal"):
+                Z.cal(m)
     for enlace in fondo.collection_objects:
         enlace.light_linking.link_state = "EXCLUDE"
     for o in bpy.data.objects:
@@ -1893,15 +1881,16 @@ def _de_luz_propia(mat) -> None:
     bsdf.inputs["Emission Strength"].default_value = 2 ** -EXPOSICION_DE_DIA if DE_DIA[0] else 0.9
 
 
-def _rebote_gris(nt) -> None:
-    """El pasto se ve verde, pero la luz que le rebota a la gente es casi gris: pintaba de verde las caras."""
+def _rebote_gris(nt, a_la_vista=None) -> None:
+    """El pasto se ve verde, pero la luz que le rebota a la gente es casi gris: pintaba de verde las caras. `a_la_vista` es
+    el color que ve la cámara si no es el del dibujo tal cual (el piso con su grano: suelo_lab3d.vestir)."""
     rayo, gris, mezcla = (nt.nodes.new(f"ShaderNode{n}") for n in ("LightPath", "HueSaturation", "Mix"))
     color = nt.nodes["Image Texture"].outputs["Color"]
     gris.inputs["Saturation"].default_value, gris.inputs["Value"].default_value = 0.15, 0.8
     mezcla.data_type = "RGBA"
     nt.links.new(color, gris.inputs["Color"])
     nt.links.new(rayo.outputs["Is Diffuse Ray"], mezcla.inputs["Factor"])
-    nt.links.new(color, mezcla.inputs[6])
+    nt.links.new(a_la_vista or color, mezcla.inputs[6])
     nt.links.new(gris.outputs["Color"], mezcla.inputs[7])
     nt.links.new(mezcla.outputs[2], nt.nodes["Principled BSDF"].inputs["Base Color"])
 
@@ -2126,6 +2115,24 @@ def revisar_escena(frames: int) -> list[dict]:
             anota("PERSONAJES_IGUALES", p.raiz.name, q)
     if _telon() is not None and E.VERTICAL and sum(_tapa_marca(None, [f]) for f in _muestras(1, frames)) >= 3:    # de paso no cuenta
         anota("MARCA_ENCIMADA", "lampara", "marca")
+    if _telon() is not None:                          # el público que se pintó en el telón de esta escena (publico_lab3d)
+        for regla, medida in U.revisar(U.ULTIMO, FESTEJO[0]):
+            anota(regla, "publico", hondo=medida)
+    if bpy.data.objects.get("red_fondo") is not None and DEPORTE in ("futbol", "general"):       # la portería de futbol
+        techo = bpy.data.objects.get("red_techo")
+        zs = [(techo.matrix_world @ v.co).z for v in techo.data.vertices] if techo is not None else []
+        if zs and max(zs) - min(zs) < F.CUELGA_MINIMO:
+            anota("RED_DE_CUADRICULA", "red_techo", hondo=max(zs) - min(zs))
+        if not any(o.name.startswith("base_red") for o in bpy.data.objects):
+            anota("RED_SIN_BASE", "red_fondo")
+        if not any(o.name.startswith("sombra_porteria") for o in bpy.data.objects):
+            anota("PORTERIA_SIN_SOMBRA", "red_fondo")
+    for m in bpy.data.materials:                      # la arcilla y el pasto llevan su grano y su relieve (suelo_lab3d)
+        nodos = m.node_tree.nodes if m.node_tree and m.users and m.name.startswith("cancha") else None
+        imagen = nodos.get("Image Texture") if nodos else None
+        if imagen is not None and imagen.image and Z.clase(bpy.path.abspath(imagen.image.filepath)) in Z.GRANO \
+                and not (nodos.get("grano_fino") and nodos["Principled BSDF"].inputs["Normal"].is_linked):
+            anota("PISO_LISO", m.name)
     paso, rastro, tapa, huecos = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}, []
     for f in range(1, frames + 1, paso):
         sc.frame_set(f)

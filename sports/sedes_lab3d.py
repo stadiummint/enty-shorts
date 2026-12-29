@@ -16,12 +16,12 @@ import random
 from functools import lru_cache
 from pathlib import Path
 
+from sports import publico_lab3d as U
+
 W, H = 4400, 2244                 # el telón
 PISO = 1734                       # la fila del piso (z = 0); la misma de escena_lab3d
 CW, CH = 1080, 1920               # el cuadro
 RUTA = Path(__file__).resolve().parent.parent / "data" / "sports" / "sedes.json"
-PIELES = ((238, 190, 150), (205, 150, 108), (150, 100, 66), (98, 64, 42), (246, 210, 176))
-PELOS = ((30, 24, 22), (70, 44, 26), (150, 104, 50), (20, 18, 20))
 MADERA, PIEDRA = (158, 107, 64), (204, 189, 158)
 SUPERFICIE = {"roland-garros": "arcilla", "wimbledon": "pasto"}      # la cancha de cada torneo, si el guion no la dice
 RECTA = [False]                   # gradas sin curva: el telón de la cancha de tenis va lejos y se ven varias copias (hacía olas)
@@ -55,32 +55,46 @@ def _mezcla(a, b, k: float) -> tuple:
     return tuple(int(x + (y - x) * k) for x, y in zip(a, b))
 
 
+# El cielo, del cenit al horizonte: (color de arriba, color de abajo, qué tanto se junta el cambio cerca del horizonte). De
+# día el aire lo aclara casi todo en el último tramo (la bruma); de noche es el de siempre.
+CIELO = {False: ((50, 116, 204), (206, 229, 241), 2.1), True: ((7, 12, 34), (34, 48, 98), 1.2)}
+# Las nubes de día, por capas: (cuántas, de qué fila a qué fila del telón, tamaño, qué tan marcadas de 0 a 255). Grandes y
+# blancas las de arriba, chicas y tenues las del horizonte: así el cielo tiene fondo (lista del 28 dic, 167). Ninguna va
+# más marcada que las de antes (150) ni toca la fila de arriba, de donde toma su color el cielo que sigue sobre el telón.
+NUBES = ((4, 250, 560, (25, 36), 150), (9, 640, 980, (13, 22), 128), (16, 1040, 1330, (6, 11), 92))
+
+
+def cielo(noche: bool) -> tuple:
+    """(imagen, nubes) del cielo del telón: el degradado con su bruma y, de día, las nubes (x, fila, tamaño, marca)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    arriba, abajo, junta = CIELO[bool(noche)]
+    col = Image.new("RGB", (1, H))
+    for y in range(H):
+        col.putpixel((0, y), _mezcla(arriba, abajo, min(1.0, y / PISO) ** junta))
+    im, nubes = col.resize((W, H)), []
+    if noche:
+        return im, nubes
+    r = random.Random(5)
+    capa = Image.new("L", (W // 4, H // 4))
+    n = ImageDraw.Draw(capa)
+    for cuantas, y0, y1, (t0, t1), marca in NUBES:
+        for _ in range(cuantas):
+            x, y, t = r.uniform(0, W / 4), r.uniform(y0, y1) / 4, r.uniform(t0, t1)
+            nubes.append((x * 4, y * 4, t * 4, marca))
+            for k in range(7):
+                dx, q = (k - 3) * t * 0.85, t * r.uniform(0.7, 1.0) * (1.15 - abs(k - 3) / 4)
+                n.ellipse((x + dx - q, y - q * 0.75, x + dx + q, y + q * 0.45), fill=marca)
+    im.paste((255, 255, 255), (0, 0), capa.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC))
+    return im, nubes
+
+
 class Telon:
     """El lienzo. `v0` es la altura del cuadro donde está el piso en el dibujo 2D de ese lugar."""
 
-    def __init__(self, noche: bool, v0: float = 0.58):
-        from PIL import Image, ImageDraw
-        self.noche, self.v0 = noche, v0
-        arriba, abajo = ((7, 12, 34), (34, 48, 98)) if noche else ((64, 134, 212), (196, 225, 241))
-        col = Image.new("RGB", (1, H))
-        for y in range(H):
-            col.putpixel((0, y), _mezcla(arriba, abajo, min(1.0, y / PISO) ** 1.2))
-        self.im = col.resize((W, H))
-        self.d = ImageDraw.Draw(self.im)
-        if not noche:
-            self._nubes()
-
-    def _nubes(self) -> None:
-        from PIL import Image, ImageDraw, ImageFilter
-        r = random.Random(5)
-        capa = Image.new("L", (W // 4, H // 4))
-        n = ImageDraw.Draw(capa)
-        for _ in range(13):
-            x, y, t = r.uniform(0, W / 4), r.uniform(150, 300), r.uniform(11, 24)
-            for k in range(7):
-                dx, q = (k - 3) * t * 0.85, t * r.uniform(0.7, 1.0) * (1.15 - abs(k - 3) / 4)
-                n.ellipse((x + dx - q, y - q * 0.75, x + dx + q, y + q * 0.45), fill=150)
-        self.im.paste((255, 255, 255), (0, 0), capa.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC))
+    def __init__(self, noche: bool, v0: float = 0.58, festejo: bool = False):
+        from PIL import ImageDraw
+        self.noche, self.v0, self.festejo = noche, v0, festejo
+        self.im, self.nubes = cielo(noche)
         self.d = ImageDraw.Draw(self.im)
 
     def x(self, u: float) -> float:
@@ -141,35 +155,24 @@ class Telon:
         self.im.paste((8, 10, 26), (0, 0), capa)
         self.d = ImageDraw.Draw(self.im)
 
-    def gente(self, v0, v1, curva, colores, semilla, tam=15.0, sombreros=False, x0=0.0, x1=float(W), lleno=0.95) -> None:
-        """El público de un nivel, de atrás hacia adelante: cabeza, pelo (o sombrero), hombros y unos cuantos brazos arriba.
-        Apagado, para que acompañe y no compita con quien habla."""
-        r = random.Random(semilla)
-        paso, fila = tam * 2.7, tam * 2.3
-        filas = max(1, round((v1 - v0) * CH / fila))
-        for f in range(filas):
-            luz = 0.78 + 0.2 * (f + 1) / filas
-            for k in range(int((x1 - x0) / paso) + 1):
-                x = x0 + k * paso + (paso / 2 if f % 2 else 0) + r.uniform(-3, 3)
-                ropa, piel, pelo = r.choice(colores), r.choice(PIELES), r.choice(PELOS)
-                alza, falta = r.random() < 0.13, r.random() > lleno
-                if falta or not x0 + tam * 0.4 <= x <= x1 - tam * 0.4:
-                    continue
-                y = self.yc(v0, x, curva) + tam * 1.0 + f * (v1 - v0) * CH / filas + r.uniform(-3, 3)
+    def gente(self, v0, v1, curva, colores, semilla, tam=15.0, sombreros=False, x0=0.0, x1=float(W), lleno=0.95, bufandas=False) -> None:
+        """El público de un nivel, de atrás hacia adelante. Lo sienta y lo pinta `publico_lab3d` (cada persona distinta, las
+        filas del fondo más chicas y cada cuerpo a la sombra de la fila de adelante); aquí se le da su lugar en la grada y
+        la luz de la escena: apagado, para que acompañe y no compita con quien habla, y un poco más pálido lo más lejano."""
+        filas = max(1, round((v1 - v0) * CH / (tam * U.FILA)))
+        aire = (16, 22, 48) if self.noche else (178, 196, 214)
 
-                def tono(c, m=0.24):
-                    g = sum(c) / 3
-                    return self.luz(_mezcla(c, (g * 0.9, g * 0.92, g), m), luz)
-                if alza and not sombreros:
-                    for sx in (-1, 1):
-                        self.d.line((x + sx * tam * 0.9, y + tam * 1.3, x + sx * tam * 1.25, y - tam * 1.1), fill=tono(ropa), width=int(tam * 0.5))
-                        self.d.ellipse((x + sx * tam * 1.25 - tam * 0.34, y - tam * 1.6, x + sx * tam * 1.25 + tam * 0.34, y - tam * 0.95), fill=tono(piel))
-                self.d.rounded_rectangle((x - tam * 1.12, y + tam * 0.72, x + tam * 1.12, y + tam * 3.0), radius=int(tam * 0.7), fill=tono(ropa))
-                self.d.ellipse((x - tam * 0.8, y - tam * 0.92, x + tam * 0.8, y + tam * 0.92), fill=tono(pelo))
-                self.d.ellipse((x - tam * 0.64, y - tam * 0.45, x + tam * 0.64, y + tam * 0.9), fill=tono(piel))
-                if sombreros:
-                    self.d.rounded_rectangle((x - tam * 0.75, y - tam * 1.1, x + tam * 0.75, y - tam * 0.2), radius=5, fill=tono((92, 82, 70)))
-                    self.d.ellipse((x - tam * 1.2, y - tam * 0.45, x + tam * 1.2, y - tam * 0.05), fill=tono((78, 69, 58)))
+        def tono(c, luz, lejos):
+            g = sum(c) / 3
+            return self.luz(_mezcla(_mezcla(c, (g * 0.9, g * 0.92, g), U.APAGA), aire, lejos), luz)
+        for fila in U.sentar(semilla, x0, x1, tam, filas, colores, noche=self.noche, sombreros=sombreros, festejo=self.festejo,
+                             bufandas=bufandas, lleno=lleno):
+            for q in fila:
+                y = self.yc(v0, q.x, curva) + tam * 1.0 + q.v * (v1 - v0) * CH + q.sube * q.tam
+                lejos = 0.3 * max(0.0, min(1.0, (17.0 - q.tam) / 9.0))
+                persona = U.vestir(q, y, lambda c, k: tono(c, k, lejos), semilla)
+                U.pintar(self.d, persona)
+                U.ULTIMO.append(persona)
 
     def barda(self, color, alto: float = 86) -> None:
         """La barda al pie de la grada, lisa y sin anuncios."""
@@ -320,7 +323,7 @@ def _estadio(t: Telon, f: dict) -> None:
         abajo = niveles[i - 1][0] if i else 0.6
         t.banda(v0 - 0.008, abajo + 0.01, curva, concreto)
         t.banda(v0, v1, curva, asientos, 0.7, 0.95)
-        t.gente(v0, v1, curva, colores, 11 + i, 17 - 1.6 * i, f.get("sombreros", False))
+        t.gente(v0, v1, curva, colores, 11 + i, 17 - 1.6 * i, f.get("sombreros", False), bufandas=True)
         if i:                                         # la barda del balcón, y su sombra sobre el nivel de abajo
             t.banda(v1 + 0.010, abajo + 0.004, curva, (30, 30, 42), 0.9, 1.2)
             t.banda(v1 - 0.002, v1 + 0.013, curva, concreto, 1.15, 0.9)
@@ -725,14 +728,22 @@ def salto(tonos: list, paso: int = 1) -> float:
     return max((abs(b - a) for a, b in zip(llenos, llenos[paso:])), default=0.0)
 
 
-def telon(clave: str, noche: bool | None = None):
-    """El fondo de la sede, del tamaño de escena_lab3d.fondo_lab."""
+def telon(clave: str, noche: bool | None = None, festejo: bool = False):
+    """El fondo de la sede, del tamaño de escena_lab3d.fondo_lab. Con `festejo`, su público festeja. La gente pintada queda
+    en `publico_lab3d.ULTIMO`, para el control."""
     from PIL import ImageFilter
     f = sedes()[clave]
     pinta, v0 = TIPOS[f["tipo"]] if f.get("tipo") else (_estadio, 0.58)
-    t = Telon(f.get("noche", False) if noche is None else bool(noche), v0)
+    t = Telon(f.get("noche", False) if noche is None else bool(noche), v0, festejo)
+    U.ULTIMO.clear()
     pinta(t, f)
     return t.im.filter(ImageFilter.GaussianBlur(2.5))
+
+
+def publico(clave: str, noche: bool | None = None, festejo: bool = False) -> list:
+    """La gente que se pinta en las gradas de la sede (lista de `publico_lab3d.Persona`)."""
+    telon(clave, noche, festejo)
+    return list(U.ULTIMO)
 
 
 # ---------------------------------------------------------------- lo que en esa sede está sobre el piso, ya con volumen
