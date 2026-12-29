@@ -51,11 +51,11 @@ PRODUCCION = [
     ("03:30", "sports-largo.yml", "Largo de Sports",
      "Produce 1 video largo en 3D (unas 6 horas, sin acaparar las máquinas) para la 1 PM del siguiente día libre"),
     ("03:40", "compilacion.yml", "Compilación de Stories",
-     "Junta Shorts ya publicados en un video para las 6 PM (empieza cuando haya 10 Shorts en Facebook)"),
+     "Junta Shorts ya publicados en un video para las 6 PM (con 10 o más)"),
 ]
 
 # ---------------------------------------------------------------- compilación de Stories
-# No graba nada nuevo: junta cuentos que ya salieron en YouTube y ya se copiaron a Facebook. Con menos de estos no
+# No graba nada nuevo: junta cuentos que ya salieron en YouTube, estén o no en Facebook. Con menos de estos no
 # hay compilación que producir ni que retomar. Lo usan enty/compilacion.py (para armarla) y el chequeo de salud
 # (para volver a lanzarla si la pausa por el límite de subidas de YouTube la frenó a las 3:40 AM).
 MIN_CUENTOS_COMPILACION = 10
@@ -63,7 +63,7 @@ MIN_CUENTOS_COMPILACION = 10
 
 def cuentos_para_compilar(hist: list[dict], now: datetime | None = None) -> list[dict]:
     iso = (now or datetime.now(TZ)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return [e for e in hist if e.get("youtube_id") and e.get("publicar_en", "") <= iso and e.get("facebook_id")]
+    return [e for e in hist if e.get("youtube_id") and e.get("publicar_en", "") <= iso]
 
 
 # ---------------------------------------------------------------- chequeo de salud
