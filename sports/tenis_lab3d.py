@@ -610,14 +610,20 @@ SUYOS = {"raqueta", "pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra"}
 
 # ---------------------------------------------------------------- botar la pelota en la raqueta
 
+BOTES: dict = {}                      # lo que bota en la raqueta: {nombre del objeto: {cuadro: dónde va}}, para la cámara y el control
+
+
 def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
-    """De frente, con la raqueta acostada delante del pecho, bota la pelota en las cuerdas una y otra vez."""
+    """De frente, con la raqueta acostada delante de la cintura, bota la pelota en las cuerdas una y otra vez. La raqueta iba
+    a la altura del pecho y la pelota subía hasta la cara: desde abajo le tapaba la boca en cada bote y, desde enfrente, la
+    raqueta era una raya (control del 28 dic sobre toda la cola). A la cintura, con el bote más corto, la cámara la ve un
+    poco desde arriba: se le ven las cuerdas y la pelota bota contra la playera, no contra la cara."""
     p = P.Personaje("tenista", (0.0, -0.2, 0), 2.3, mira=0.0, **P.prota())
     s, sc = p.s, bpy.context.scene
     p.cara_actor = "amable"
     p.dedos_actor = {"l": "relajada"}
     r = RADIO * s
-    alto = 0.27 * s                                                 # hasta dónde sube la pelota
+    alto = 0.21 * s                                                 # hasta dónde sube la pelota: al pecho, no a la cara
     vuelo = 2 * math.sqrt(2 * alto / T.G)
     toque = 0.4
     raiz_z = p.alto_cadera
@@ -629,7 +635,7 @@ def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
         k = ((t - toque) / vuelo) % 1.0                             # 0 = la pelota toca las cuerdas
         golpe = math.exp(-((min(k, 1 - k) * vuelo) / 0.075) ** 2)  # el empujón hacia arriba en cada toque
         mece = math.sin(1.1 * t)
-        c = Vector((-0.235 * s + 0.01 * s * mece, -0.27 * s, 0.075 * s + 0.03 * s * golpe))
+        c = Vector((-0.235 * s + 0.01 * s * mece, -0.27 * s, -0.005 * s + 0.03 * s * golpe))
         cara = Vector((0.05 * math.sin(2.3 * t), 0.06 * math.sin(1.7 * t), 1))
         g = _ejes(rumbo, cara)
         inc = 5.0 + 1.0 * mece
@@ -658,6 +664,7 @@ def botar(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
         o.rotation_euler = (1.4 * t, 0.9 * t, 0.3)
         for que in ("location", "scale", "rotation_euler"):
             o.keyframe_insert(que, frame=f)
+        BOTES.setdefault(o.name, {})[f] = (tuple(o.location), r)
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
     arriba = cifra(0.0, 4.75) if con_cifra else 4.75
     abajo = 1.6

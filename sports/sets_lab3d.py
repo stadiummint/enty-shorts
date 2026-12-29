@@ -74,15 +74,22 @@ def _tablas(nombre: str, base: tuple, w: int = 1536, h: int = 1536, n: int = 12)
     return destino
 
 
+JUNTA, LADRILLO = 0.9, (0.94, 1.05)  # qué tan oscura va la junta y entre qué tonos va cada ladrillo, contra el color de base
+
+
 def _ladrillos(nombre: str, base: tuple, w: int = 2304, h: int = 1536) -> Path:
+    """Pared de ladrillo aparejado. La junta va apenas más oscura que el ladrillo: con la de antes (0.78) cada hilada era una
+    raya marcada que pasaba por detrás de la cabeza de quien trabaja en la fábrica y competía con su cara (control de la
+    cola del 28 dic: «una línea del fondo por la cabeza» en tres escenas). El muro se sigue leyendo de ladrillo por el
+    aparejo y porque cada pieza cambia un poco de tono."""
     from PIL import Image, ImageDraw
     rnd = random.Random(5)
-    im = Image.new("RGB", (w, h), tuple(int(c * 0.78) for c in base))
+    im = Image.new("RGB", (w, h), tuple(int(c * JUNTA) for c in base))
     d = ImageDraw.Draw(im)
     a, b = 96, 40
     for j in range(h // b + 1):
         for i in range(-1, w // a + 1):
-            x, y, t = i * a + (j % 2) * a / 2, j * b, rnd.uniform(0.9, 1.06)
+            x, y, t = i * a + (j % 2) * a / 2, j * b, rnd.uniform(*LADRILLO)
             d.rounded_rectangle((x + 3, y + 3, x + a - 3, y + b - 3), radius=5, fill=tuple(int(min(255, c * t)) for c in base))
     destino = E.TEX / f"{nombre}.png"
     im.save(destino)
