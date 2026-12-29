@@ -248,5 +248,18 @@
     "miniatura_puesta": true,
     "miniatura_en": "2026-12-28T09:46:37Z",
     "en_lista": true
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "el-clima",
+    "title_es": "Aprende el clima con Enty 🌦️ | Sol, lluvia, nubes, viento y nieve | Video educativo para niños",
+    "tema": "el clima (sol, nubes, lluvia, viento y nieve)",
+    "youtube_id": "flkhownCG6o",
+    "publicar_en": "2026-12-29T19:00:00Z",
+    "segundos": 598.6,
+    "description_es": "Aprende el clima con Enty: el sol, las nubes, la lluvia, el viento y la nieve, y qué hacemos en cada uno. Incluye un cuento en la colina, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-29T09:32:27Z"
   }
 ]
