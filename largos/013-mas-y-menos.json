@@ -522,7 +522,6 @@
         "tipo": "grande",
         "texto": "0",
         "color": "gris",
-        "item": "ovalo:gris",
         "sub": "¡Ninguno!"
       },
       "enty": {
@@ -701,7 +700,6 @@
         "tipo": "grande",
         "texto": "0",
         "color": "amarillo",
-        "item": "corazon:amarillo",
         "sub": "2 menos 2"
       },
       "enty": {

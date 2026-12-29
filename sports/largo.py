@@ -388,7 +388,7 @@ def miniatura(ep: dict, out: Path) -> Path:
 
 def montar(ep: dict, limit: int | None = None) -> dict:
     from enty import config as enty_cfg
-    from enty.render import _mix_music
+    from enty.render import _mix_music, cuida_pico
 
     scs = escenas(ep)[:limit] if limit else escenas(ep)
     work = work_dir(ep)
@@ -423,6 +423,7 @@ def montar(ep: dict, limit: int | None = None) -> dict:
                     "-i", str(mixes["es"]), "-filter_complex", fc, "-map", "[v]", "-map", "2:a", "-c:v", "libx264",
                     "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)], check=True)
+    cuida_pico(video, mixes["es"], total)
     audio_en = final / f"{ep['slug']}_audio_en.mp3"
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mixes["en"]), "-t", f"{total:.3f}",
                     "-c:a", "libmp3lame", "-b:a", "192k", str(audio_en)], check=True)

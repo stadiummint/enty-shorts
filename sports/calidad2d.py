@@ -77,13 +77,17 @@ VOZ_PIDE = [
     # revisión del 27 dic, en la cola: las banderitas no salían en ninguna escena y todos nadaban crol
     (r"\bbanderitas", "natacion", "`banderitas: true` en `alberca` u `objeto: banderitas`", lambda p: p.get("banderitas") or p.get("objeto") == "banderitas"),
     (r"nad\w+ de espalda", "natacion", "`estilo: espalda`", lambda p: p.get("lugar") != "alberca" or p.get("estilo") == "espalda"),
+    # revisión del 28 dic: la voz decía «sin red» y se veía el aro con red; en la cola, 092 y 079
+    (r"\bsin red\b", "basquet", "`lugar: objeto` con `objeto: canasta_sin_red`", lambda p: p.get("objeto") == "canasta_sin_red"),
+    (r"durazno|canastas? con fondo|tenía fondo", "basquet", "`objeto: canasta_duraznos`", lambda p: p.get("objeto") == "canasta_duraznos"),
+    (r"bajo los ojos", "americano", "`pintura_ojos: true`", lambda p: bool(p.get("pintura_ojos"))),
     (r"\bmoto\b", "ciclismo", "`lugar: carretera` con `moto: true`", lambda p: bool(p.get("moto"))),
 ]
 # el dibujo hace otra cosa que la voz (revisión del 25 dic): un pitcher bateando, un pase pateado
 QUIETO = ("lanzar", "presentar", "festejar", "senalar")
 VOZ_LANZA = [("beisbol", "diamante", r"\bpitcher|\blanzador|\blanz(a|ó|an|aba|ar|ará)\b"),
              ("americano", "estadio", r"\bpases?\b|\blanz\w+")]
-LUGARES_VOZ = ("alberca", "pregunta", "pista", "gimnasio", "objeto", "taller", "carretera", "tenis")
+LUGARES_VOZ = ("alberca", "pregunta", "pista", "gimnasio", "objeto", "taller", "carretera", "tenis", "estadio")
 OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto))) | trofeos.OBJETOS   # los que se saben dibujar
 # lugares donde se ve de cerca a una persona: si la voz la nombra, tiene que ser ella
 CON_PERSONA = ("estadio", "diamante", "hielo", "carretera", "pista", "tenis", "golf", "gimnasio", "alberca", "playa",
@@ -162,19 +166,24 @@ def revisar_escena(nombre: str, plan: dict, frase: str, dur: float, idx: int, id
         if max(ImageStat.Stat(img.convert("L")).stddev) < 6:
             err("ESCENA_VACIA", "el cuadro es casi de un solo color", t)
         caras = [c for c in cajas if c[4] == "cabeza"]
+        pelos = [c for c in cajas if c[4] == "pelo"]
         for c in cajas:
             if c[4] == "nube" and _choca(c, MARCA) > 0:
                 err("MARCA_SOBRE_NUBE", "una nube blanca pasa detrás de la marca de agua y no se lee", t)
+            if c[4] == "torre" and _choca(c, MARCA) > 0:
+                err("MARCA_SOBRE_TORRE", "una torre de luz pasa detrás de la marca de agua", t)
             if c[4] == "protagonista" and rostros is not None:
                 rostros.setdefault(c[5], set()).add(idx)
             if c[4] == "protagonista" and (c[0] < 0 or c[2] > W):
                 err("PROTAGONISTA_FUERA", f"el protagonista se sale del cuadro ({c[0]:.0f}..{c[2]:.0f})", t)
             if c[4] == "objeto" and dichos and c[5] in COLOR_OBJETO and COLOR_OBJETO[c[5]] not in dichos:
                 err("COLOR_CONTRADICE", f"la voz dice pelota {'/'.join(sorted(dichos))}… y se dibuja {c[5]}", t)
-        cajas = [c for c in cajas if c[4] not in ("cabeza", "protagonista", "objeto", "nube")]
+        cajas = [c for c in cajas if c[4] not in ("cabeza", "protagonista", "objeto", "nube", "pelo", "torre")]
         for c in cajas:
             if c[4] in ("cifra", "etiqueta", "titulo") and any(_choca(c, k) > 0.05 for k in caras):
                 err("TEXTO_TAPA_CARA", f"{c[4]} «{c[5]}» encima de la cara de un personaje", t)
+            elif c[4] in ("cifra", "etiqueta", "titulo") and any(_choca(c, k) > 0.05 for k in pelos):
+                err("TEXTO_TAPA_PELO", f"{c[4]} «{c[5]}» encima del pelo o el casco de un personaje", t)
         for c in cajas:
             x0, y0, x1, y1, tipo, txt = c
             if x0 < ORILLA or x1 > W - ORILLA or y0 < 0 or y1 > H:

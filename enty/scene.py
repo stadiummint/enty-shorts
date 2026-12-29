@@ -91,10 +91,14 @@ def _sunflower(x, y, s, time):
             + petals + f'<circle cx="{x}" cy="{y - 260 * s}" r="{36 * s}" fill="{_night_tint("#8B5A2B", time)}" stroke="{INK}" stroke-width="6"/>')
 
 
+# los lunares, todos dentro del sombrero (se veían dos, cortados; revisión del 28 dic)
+LUNARES_HONGO = ((-46, -74, 7), (-22, -92, 10), (6, -76, 9), (18, -99, 8), (40, -76, 8))
+
+
 def _mushroom(x, y, s, time):
     return (f'<rect x="{x - 22 * s}" y="{y - 70 * s}" width="{44 * s}" height="{70 * s}" rx="{14 * s}" fill="{_night_tint("#FFF4E0", time)}" stroke="{INK}" stroke-width="7"/>'
             f'<path d="M{x - 80 * s} {y - 60 * s} Q{x} {y - 170 * s} {x + 80 * s} {y - 60 * s}Z" fill="{_night_tint("#FF6B6B", time)}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
-            f'<circle cx="{x - 30 * s}" cy="{y - 95 * s}" r="{11 * s}" fill="#fff"/><circle cx="{x + 22 * s}" cy="{y - 110 * s}" r="{9 * s}" fill="#fff"/>')
+            + "".join(f'<circle cx="{x + dx * s}" cy="{y + dy * s}" r="{r * s}" fill="#fff"/>' for dx, dy, r in LUNARES_HONGO))
 
 
 def _estrella_mar(x, y, s, time):
@@ -102,6 +106,20 @@ def _estrella_mar(x, y, s, time):
                    f"{y - 40 * s - math.sin(math.pi / 2 + i * math.pi / 5) * (42 if i % 2 == 0 else 19) * s:.1f}" for i in range(10))
     return (f'<polygon points="{pts}" fill="{_night_tint("#FF9F6B", time)}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
             f'<circle cx="{x}" cy="{y - 40 * s:.1f}" r="{5 * s:.1f}" fill="{INK}" opacity=".45"/>')
+
+
+def _fresa(x, y, s) -> str:
+    return (f"M{x} {y} C{x - 20 * s} {y - 6 * s} {x - 58 * s} {y - 52 * s} {x - 54 * s} {y - 82 * s} "
+            f"C{x - 50 * s} {y - 112 * s} {x - 16 * s} {y - 112 * s} {x} {y - 100 * s} "
+            f"C{x + 16 * s} {y - 112 * s} {x + 50 * s} {y - 112 * s} {x + 54 * s} {y - 82 * s} "
+            f"C{x + 58 * s} {y - 52 * s} {x + 20 * s} {y - 6 * s} {x} {y}Z")
+
+
+def _corona_fresa(x, y, s) -> str:
+    return (f'<path d="M{x} {y - 104 * s} L{x + 4 * s} {y - 128 * s}" stroke="{INK}" stroke-width="{9 * s}" stroke-linecap="round"/>'
+            f'<path d="M{x - 46 * s} {y - 104 * s} L{x - 20 * s} {y - 114 * s} L{x} {y - 118 * s} L{x + 20 * s} {y - 114 * s} L{x + 46 * s} {y - 104 * s} '
+            f'L{x + 24 * s} {y - 98 * s} L{x + 20 * s} {y - 80 * s} L{x + 4 * s} {y - 96 * s} L{x - 14 * s} {y - 78 * s} L{x - 22 * s} {y - 98 * s}Z" '
+            f'fill="#4FBF36" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
 
 
 def _luna(cx: float, cy: float) -> str:
@@ -365,18 +383,21 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                    f'<path d="M{x} {y - 60 * s} q-30 40 0 80 q30 40 0 80" stroke="{INK}" stroke-width="5" fill="none"/>'))
     if name == "piedra":
         return f'<path d="M{x - 80 * s} {y} Q{x - 90 * s} {y - 70 * s} {x - 20 * s} {y - 90 * s} Q{x + 70 * s} {y - 100 * s} {x + 85 * s} {y} Z" fill="{t("#A8B2C8")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
-    if name == "fresa":
-        return (f'<path d="M{x - 50 * s} {y - 100 * s} Q{x} {y - 120 * s} {x + 50 * s} {y - 100 * s} Q{x + 40 * s} {y - 20 * s} {x} {y} Q{x - 40 * s} {y - 20 * s} {x - 50 * s} {y - 100 * s}Z" fill="{t("#FF4D6D")}" stroke="{INK}" stroke-width="7"/>'
-                f'<path d="M{x - 34 * s} {y - 108 * s} l17 -18 l17 14 l17 -14 l17 18Z" fill="#5CC93C" stroke="{INK}" stroke-width="5"/>'
-                + "".join(f'<ellipse cx="{x + dx * s}" cy="{y + dy * s}" rx="4" ry="6" fill="#FFE8A3"/>' for dx, dy in [(-20, -80), (10, -70), (-5, -45), (20, -40), (-25, -55)]))
+    if name == "fresa":              # de hombros anchos y punta, con su corona de hojas y semillas (parecía un escudo; 28 dic)
+        return (f'<path d="{_fresa(x, y, s)}" fill="{t("#FF2F4F")}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M{x - 38 * s} {y - 84 * s} Q{x - 42 * s} {y - 62 * s} {x - 31 * s} {y - 44 * s}" stroke="#fff" stroke-width="{6 * s}" fill="none" stroke-linecap="round" opacity=".55"/>'
+                + "".join(f'<ellipse cx="{x + dx * s}" cy="{y + dy * s}" rx="{3.4 * s}" ry="{5.6 * s}" fill="#FFE27A"/>'
+                          for dx, dy in [(-20, -72), (4, -76), (28, -72), (-10, -52), (16, -50), (2, -28)])
+                + _corona_fresa(x, y, s))
     if name == "concha":
         return (f'<path d="M{x - 50 * s} {y} Q{x} {y - 110 * s} {x + 50 * s} {y}Z" fill="{t(color or "#FFB3C6")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
                 + "".join(f'<path d="M{x} {y} L{x + dx * s} {y - 60 * s}" stroke="{INK}" stroke-width="4"/>' for dx in (-30, -10, 10, 30)))
     if name == "media_fresa":        # partida a lo largo: se ve la pulpa clara por dentro
-        return (f'<path d="M{x - 50 * s} {y - 100 * s} Q{x} {y - 120 * s} {x + 50 * s} {y - 100 * s} Q{x + 40 * s} {y - 20 * s} {x} {y} Q{x - 40 * s} {y - 20 * s} {x - 50 * s} {y - 100 * s}Z" fill="{t("#FF4D6D")}" stroke="{INK}" stroke-width="7"/>'
-                f'<path d="M{x - 33 * s} {y - 90 * s} Q{x} {y - 102 * s} {x + 33 * s} {y - 90 * s} Q{x + 27 * s} {y - 34 * s} {x} {y - 18 * s} Q{x - 27 * s} {y - 34 * s} {x - 33 * s} {y - 90 * s}Z" fill="{t("#FFB8C4")}"/>'
-                f'<path d="M{x} {y - 84 * s} Q{x + 15 * s} {y - 60 * s} {x} {y - 34 * s} Q{x - 15 * s} {y - 60 * s} {x} {y - 84 * s}Z" fill="{t("#FFF1F3")}"/>'
-                f'<path d="M{x - 34 * s} {y - 108 * s} l17 -18 l17 14 l17 -14 l17 18Z" fill="#5CC93C" stroke="{INK}" stroke-width="5"/>')
+        dentro = _fresa(x, y - 16 * s, .7 * s)
+        return (f'<path d="{_fresa(x, y, s)}" fill="{t("#FF2F4F")}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="{dentro}" fill="{t("#FFB8C4")}"/>'
+                f'<path d="M{x} {y - 80 * s} Q{x + 15 * s} {y - 58 * s} {x} {y - 32 * s} Q{x - 15 * s} {y - 58 * s} {x} {y - 80 * s}Z" fill="{t("#FFF1F3")}"/>'
+                + _corona_fresa(x, y, s))
     if name == "flor_marchita":      # la flor triste: tallo doblado, cabeza caída y pétalos sin color
         cx, cy = x + 62 * s, y - 96 * s
         petalos = "".join(f'<ellipse cx="{cx + dx * s:.1f}" cy="{cy + dy * s:.1f}" rx="{17 * s:.1f}" ry="{27 * s:.1f}" transform="rotate({g} {cx + dx * s:.1f} {cy + dy * s:.1f})" fill="{t("#CFC3B8")}" stroke="{INK}" stroke-width="6"/>'
@@ -416,10 +437,14 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
         return (f'<rect x="{x - 84 * s}" y="{y - 58 * s}" width="{168 * s}" height="{58 * s}" rx="{12 * s}" fill="{t(color or "#4C8DF6")}" stroke="{INK}" stroke-width="7"/>'
                 f'<path d="M{x + 86 * s} {y - 44 * s} L{x - 62 * s} {y - 44 * s} Q{x - 76 * s} {y - 29 * s} {x - 62 * s} {y - 14 * s} L{x + 86 * s} {y - 14 * s}Z" fill="{t("#FFF9EC")}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
                 f'<path d="M{x - 50 * s} {y - 29 * s} L{x + 74 * s} {y - 29 * s}" stroke="{INK}" stroke-width="3" opacity=".45"/>')
-    if name == "farol":
-        return (f'<circle cx="{x}" cy="{y - 80 * s}" r="{90 * s}" fill="#FFC93C" opacity=".45"/>'
-                f'<rect x="{x - 35 * s}" y="{y - 130 * s}" width="{70 * s}" height="{100 * s}" rx="14" fill="#FFD84D" stroke="{INK}" stroke-width="7"/>'
-                f'<path d="M{x - 25 * s} {y - 140 * s} Q{x} {y - 190 * s} {x + 25 * s} {y - 140 * s}" stroke="{INK}" stroke-width="7" fill="none"/>')
+    if name == "farol":              # techo, vidrio con flama, base y asa (era un rectángulo amarillo; 28 dic)
+        return (f'<circle cx="{x}" cy="{y - 72 * s}" r="{92 * s}" fill="#FFC93C" opacity=".4"/>'
+                f'<path d="M{x - 30 * s} {y - 132 * s} Q{x} {y - 208 * s} {x + 30 * s} {y - 132 * s}" stroke="{INK}" stroke-width="7" fill="none"/>'
+                f'<path d="M{x - 34 * s} {y - 112 * s} L{x + 34 * s} {y - 112 * s} L{x + 40 * s} {y - 20 * s} L{x - 40 * s} {y - 20 * s}Z" fill="#FFF0A8" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M{x} {y - 94 * s} Q{x + 27 * s} {y - 56 * s} {x + 13 * s} {y - 36 * s} Q{x} {y - 26 * s} {x - 13 * s} {y - 36 * s} Q{x - 27 * s} {y - 56 * s} {x} {y - 94 * s}Z" fill="#FF8A1F" stroke="{INK}" stroke-width="5"/>'
+                f'<path d="M{x} {y - 66 * s} Q{x + 11 * s} {y - 46 * s} {x} {y - 36 * s} Q{x - 11 * s} {y - 46 * s} {x} {y - 66 * s}Z" fill="#FFE14D"/>'
+                f'<path d="M{x - 50 * s} {y - 108 * s} L{x - 22 * s} {y - 140 * s} L{x + 22 * s} {y - 140 * s} L{x + 50 * s} {y - 108 * s}Z" fill="{t("#E4572E")}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<rect x="{x - 50 * s}" y="{y - 24 * s}" width="{100 * s}" height="{24 * s}" rx="{8 * s}" fill="{t("#E4572E")}" stroke="{INK}" stroke-width="7"/>')
     if name == "corazon":
         return (f'<path d="M{x} {y - 20 * s} C{x - 90 * s} {y - 70 * s} {x - 60 * s} {y - 150 * s} {x} {y - 110 * s} '
                 f'C{x + 60 * s} {y - 150 * s} {x + 90 * s} {y - 70 * s} {x} {y - 20 * s}Z" fill="#FF6B8B" stroke="{INK}" stroke-width="8"/>')

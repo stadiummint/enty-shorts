@@ -426,10 +426,26 @@ python -m salud.programa --tabla         # la programación del día
 | Laboratorio 3D: con el pull request de la tarea diaria ya fusionado, el mismo control dejó 3 escenas: la toma a lo largo de la alberca («discos») veía el vacío donde se acaba la tribuna, que corre de un solo lado, y arriba de ella; y a quien señala la Bota de Oro en el Bernabéu le pasaban por la cabeza los anillos de la tribuna (de frente) o el círculo central (desde arriba): el número le quedaba encima en las tomas bajas, las únicas con la cabeza limpia, y la cámara no podía usarlas | 28 dic, `--revisar --cola` con Blender 4.2 sobre el código fusionado: 133 escenas 0 y 2 (`HUECO_EN_EL_CIELO`) y 082 escena 3 (`LINEA_EN_COYUNTURA`) | `alberca_lab3d._cabeceras`: la tribuna da la vuelta por las dos cabeceras y las tres siguen hacia arriba con el color de su última fila; `CIFRA_SOBRE_OBJETO`: el número de quien señala un objeto en su pedestal va a la hondura de la persona y a 5.5 (iba 0.6 más atrás y en 4.75), con aire sobre la coronilla del actor, y la toma baja deja la cabeza contra el cielo; pruebas en `tests/test_lab3d.py` |
 | Laboratorio 3D: en la pregunta del tenis la punta de la raya de fondo, con su marca del centro, asomaba por una esquina de abajo el primer segundo del Short (el control decía 0: tocaba dos columnas de siete y era de paso); en el marcador el «1 - 0» había quedado de la mitad del alto de las banderas al darle aire | crítica de diseño del 28 dic sobre las hojas ya corregidas, con los actores: 119, escena 1, y 111, escena 3 | `LINEA_EN_LA_ORILLA` mide tramos (`TRAMO_ORILLA`) y cuenta en el cuadro en que abre el Short; la cámara no acepta esa toma (`AL_ABRIR`) y en la pregunta la raya de fondo queda una unidad más atrás de quien habla (`tenis_lab3d.FONDO_PREGUNTA`): las seis preguntas de tenis de la cola salen en 0 con muñecos y con actores, con la toma baja; en el marcador el guion va cerca de sus números (`ESPACIO_RESULTADO`) y las banderas, un poco más chicas, le dejan el centro (`_tablero`): el resultado ya es tan alto como ellas; pruebas en `tests/test_lab3d.py` |
 
+## Corregidos el 28 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Con ropa de fútbol en otro deporte: short y medias en americano y en la alberca | «Agujetas del balón americano» y «Banderitas de la alberca» | `ilustrado.ropa_del_deporte()`; prueba en `tests/test_ilustrado.py` |
+| La voz decía «sin red» y se veía el aro con red | «Para qué sirve la red del básquet»; en la cola, 092 (canastas de duraznos) y 079 (lo negro bajo los ojos) | `canasta_sin_red`, `canasta_duraznos` y `pintura_ojos`; regla `VOZ_SIN_DIBUJO` |
+| El número o su palabra encima del pelo | «El gigante que ensanchó la zona» («SEGUNDOS» y «2.08 METROS»); en la cola, 103 y otros dos | con cifra, el protagonista va más chico y a la izquierda; regla `TEXTO_TAPA_PELO` |
+| El poste de luz pasaba detrás de la marca de agua | «Agujetas» y «Brasil de amarillo» | la torre va a un lado; regla `MARCA_SOBRE_TORRE` |
+| La hebilla «de plata» con el centro dorado, la bandera del hoyo saliendo de la cabeza al festejar, las ventanas del gimnasio y las banderitas debajo del subtítulo, y la mano cortada junto a la bandera | «El cinturón», «Catorce palos», «La red del básquet», «Banderitas» y «Brasil» | `ilustrado.py`, vistos en cuadros nuevos |
+| Un golpe de volumen de +3.2 dBTP al comprimir el audio (la mezcla iba limitada a -2.5) | «10 historias del futbol de México y Argentina», segundo 325.9 | `enty.render.cuida_pico()` mide el video terminado y, si pasa de -1, comprime otra vez solo el audio; en Shorts y largos de los dos canales; prueba en `tests/test_stories.py` |
+| Stories: dormida, Kiki seguía aleteando a toda velocidad | «Kiki no puede dormir» | `estudio.py`: con `dormido` las alas solo respiran |
+| Stories: el hongo con dos lunares cortados, la fresa con forma de escudo y el farol como un rectángulo | «El gigante de lunares», «¿Qué quieres soñar hoy?» y «El recado que cambió» | dibujos nuevos en `enty/scene.py` |
+| Largos de Stories: el cero junto a un dibujo (se ve uno, no ninguno) | «Más y menos» | `largo.errores` pide el cero sin `item`; prueba en `tests/test_stories.py` |
+
 Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese año (miniaturas de YouTube, si no hay otra cosa) y se anota en `referencia`. Lo que sigue diciendo «de memoria» o «sin foto» no se ha podido confirmar: se confirma cuando se use.
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- Revisión del 28 dic: en Stories, lo que la voz dice que se pega o se agarra se queda en el piso («Las manos pegajosas de Enty»: falta
+  `lugar: mano`); en Sports, falta una bolsa de palos de golf y la comparación arranca un segundo sin barras.
 - Stories (revisión del 27 dic): las piedritas del camino se ven como medias lunas planas y el corazón no está hecho de piedras; Kiki
   abre los dos ojos cuando la voz dice «con un ojito abierto»; el pico de Kiki roza a Lumi y a la cometa; en los largos, los «puentes»
   del arcoíris salen como corazones. La compilación usa Shorts viejos con errores ya corregidos (sol detrás de la cabeza, marca abajo).

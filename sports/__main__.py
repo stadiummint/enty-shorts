@@ -11,7 +11,7 @@ import time
 import shutil
 from datetime import datetime
 
-from enty.render import _mix_music, _narration_track, _run
+from enty.render import _mix_music, _narration_track, _run, cuida_pico
 from enty.voice import duration
 
 from . import config, graficos, guion as guion_mod, lab3d, musica, publicar, voz
@@ -75,6 +75,7 @@ def produce(g: dict, work, final) -> dict:
     _run(["-i", str(silent), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["es"]), "-filter_complex", fc,
           "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
           "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(video)])
+    cuida_pico(video, mixes["es"], total)
     audio_en = final / f"{g['slug']}_audio_en.mp3"
     _run(["-i", str(mixes["en"]), "-t", f"{total:.3f}", "-c:a", "libmp3lame", "-b:a", "256k", str(audio_en)])
     # Versión en inglés completa (video + voz EN), útil para Facebook/Instagram en inglés o para revisar
