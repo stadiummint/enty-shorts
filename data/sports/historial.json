@@ -916,5 +916,45 @@
     "segundos": 29.7,
     "miniatura_en": "2026-12-29T07:11:08Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "la-camiseta-azul-comprada-en-una-tienda",
+    "title_es": "La camiseta del Mundial que se compró en una tienda ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "hA1DqdZybNs",
+    "publicar_en": "2026-12-29T13:00:00Z",
+    "segundos": 30.6
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "por-que-se-pintan-negro-bajo-los-ojos",
+    "title_es": "¿Por qué se pintan de negro debajo de los ojos? 🏈",
+    "deporte": "americano",
+    "tema": "ciencia",
+    "youtube_id": "_w1QyAQzXAw",
+    "publicar_en": "2026-12-29T15:00:00Z",
+    "segundos": 28.1
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "por-que-cambian-las-pelotas-de-tenis",
+    "title_es": "¿Por qué cambian tanto las pelotas en el tenis? 🎾",
+    "deporte": "tenis",
+    "tema": "reglas",
+    "youtube_id": "_zmVeoqaJXM",
+    "publicar_en": "2026-12-29T17:00:00Z",
+    "segundos": 28.9
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "por-que-los-ciclistas-van-tan-pegados",
+    "title_es": "¿Por qué los ciclistas van tan pegados? 🚴",
+    "deporte": "ciclismo",
+    "tema": "ciencia",
+    "youtube_id": "5SauYYYh1ek",
+    "publicar_en": "2026-12-29T21:00:00Z",
+    "segundos": 29.5
   }
 ]
