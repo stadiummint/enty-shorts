@@ -324,13 +324,16 @@ def fabrica(nuevo) -> None:
                                                                      imagen=_ladrillos("ladrillo", (206, 160, 130))), madera)
     marco = E.material("lab_marco", (0.03, 0.1, 0.13), 0.5)
     vidrio = E.material("lab_vidrio", (0.55, 0.8, 1.0), 0.4, emision=1.5)
+    # arriba de las cabezas: con el ventanal más abajo (6.3), detrás de quien cose pasaba un barrote desde cualquier toma
+    # (guion 094, control del 30 dic); entre la repisa y él queda ladrillo liso
+    alto = 7.4
     for k in (-1, 0, 1):
         x, y = k * 2.9, PARED - 0.05
-        caja("ventana", (x, y, 6.3), (2.1, 0.1, 2.7), vidrio, 0)
+        caja("ventana", (x, y, alto), (2.1, 0.1, 2.7), vidrio, 0)
         for dx in (-1.05, -0.35, 0.35, 1.05):
-            caja("barrote", (x + dx, y - 0.08, 6.3), (0.09, 0.12, 2.8), marco, 0.01)
+            caja("barrote", (x + dx, y - 0.08, alto), (0.09, 0.12, 2.8), marco, 0.01)
         for dz in (-1.38, -0.46, 0.46, 1.38):
-            caja("travesano", (x, y - 0.08, 6.3 + dz), (2.2, 0.12, 0.09), marco, 0.01)
+            caja("travesano", (x, y - 0.08, alto + dz), (2.2, 0.12, 0.09), marco, 0.01)
     _repisa(0.0, 3.75, 8.6, lambda k, q: nuevo(k, q, 0.62), madera)
     for x in (-1.7, 1.7):
         _lampara(x, 0.6, 7.0, (0.02, 0.3, 0.28), 130)

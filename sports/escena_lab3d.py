@@ -2798,7 +2798,11 @@ def iluminar() -> None:
                     LUZ_TELON_DE_DIA * 2 ** -EXPOSICION_DE_DIA if DE_DIA[0] else 1.25
             elif m.name.startswith(("cancha", "pista")) and m.node_tree.nodes.get("Image Texture"):
                 # la arcilla y el pasto, con grano, manchas y rayas gastadas (lista del 28 dic: 162 a 164)
-                _rebote_gris(m.node_tree, Z.vestir(m.node_tree) if m.name.startswith("cancha") else None)
+                que = Z.clase(bpy.path.abspath(m.node_tree.nodes["Image Texture"].image.filepath))
+                if m.name.startswith("pista"):           # la que corre bajo los que compiten: el grano va pegado a ella
+                    que = Z.del_que_se_mueve(DEPORTE, que)
+                _rebote_gris(m.node_tree, Z.vestir(m.node_tree, que, con=bpy.data.objects.get("mundo") if m.name.startswith("pista") else None)
+                             if que else None)
             elif m.name.startswith("lab_cal"):
                 Z.cal(m)
     for enlace in fondo.collection_objects:
@@ -3307,6 +3311,10 @@ def revisar_escena(frames: int) -> list[dict]:
             anota("RED_SIN_BASE", "red_fondo")
         if not any(o.name.startswith("sombra_porteria") for o in bpy.data.objects):
             anota("PORTERIA_SIN_SOMBRA", "red_fondo")
+    for m in bpy.data.materials:                      # la pista y la carretera, el suyo, pegado al piso que corre
+        nodos = m.node_tree.nodes if m.node_tree and m.users and m.name.startswith("pista") and DEPORTE in ("atletismo", "ciclismo") else None
+        if nodos and nodos.get("Image Texture") and not (nodos.get("grano_fino") and nodos.get("grano_pegado")):
+            anota("PISO_LISO", m.name)
     for m in bpy.data.materials:                      # la arcilla y el pasto llevan su grano y su relieve (suelo_lab3d)
         nodos = m.node_tree.nodes if m.node_tree and m.users and m.name.startswith("cancha") else None
         imagen = nodos.get("Image Texture") if nodos else None

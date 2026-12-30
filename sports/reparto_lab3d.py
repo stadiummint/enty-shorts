@@ -56,9 +56,9 @@ def repartir(personajes: list, fichas: dict | None = None) -> None:
 def caracterizar(act, quien: str) -> None:
     d = REPARTO[quien]
     if d.get("ficha"):
-        from sports import fichas_lab3d as K
+        from sports import fichas_lab3d as K, lab3d
         f = d["ficha"]
-        rasgos(act, **K.rasgos(f))
+        rasgos(act, **lab3d.rasgos(f))
         esculpir(act, f.get("ancho", 1.0))
         K.caracterizar(E, act, f)
         K.uniforme(E, act, f["uniforme"], DEPORTE)

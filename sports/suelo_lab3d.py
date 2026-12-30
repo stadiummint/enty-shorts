@@ -24,7 +24,8 @@ from sports import talla_lab3d
 # una raya y cuánto cambia de matiz una mancha. Una unidad son unos 43 cm. «arcilla» es todo piso rojizo de grano: la
 # tierra batida y el tartán de la pista.
 GRANO = {"arcilla": {"fino": (22.0, 0.11), "manchas": (0.8, 0.04), "relieve": 0.35, "gasta": 0.5, "matiz": 0.0},
-         "pasto": {"fino": (13.0, 0.11), "manchas": (0.45, 0.075), "relieve": 0.4, "gasta": 0.5, "matiz": 0.03}}
+         "pasto": {"fino": (13.0, 0.11), "manchas": (0.45, 0.075), "relieve": 0.4, "gasta": 0.5, "matiz": 0.03},
+         "asfalto": {"fino": (26.0, 0.09), "manchas": (0.35, 0.05), "relieve": 0.3, "gasta": 0.35, "matiz": 0.0}}
 BLANCO_DESDE = 0.62            # un pixel del dibujo con sus tres colores por encima de esto (0 a 1) es de una raya
 JUNTO = 40                     # a cuántos pixeles del dibujo se mira el suelo que una raya tiene junto (la más ancha mide 24)
 CERCA, LEJOS = 14.0, 40.0      # unidades desde la cámara: hasta CERCA el grano fino va entero y desde LEJOS ya no se pone
@@ -93,6 +94,12 @@ def oscurece_de_mas(alto: float, ancho: float, sobre_el_piso: float | None, tran
     return "plana" if pintada else None
 
 
+def del_que_se_mueve(deporte: str, visto: str | None) -> str | None:
+    """La clase del piso que corre bajo los que compiten: la carretera es asfalto (su gris, por el color solo, sería también
+    el del cemento) y la pista, lo que diga su dibujo (`visto`). El fondo de la alberca se queda como está."""
+    return "asfalto" if deporte == "ciclismo" else visto if deporte == "atletismo" else None
+
+
 def _lineal(c) -> tuple:
     """Un color de imagen (sRGB, de 0 a 1) como lo quieren los nodos de Blender."""
     return tuple(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c)
@@ -142,9 +149,10 @@ def _desgaste(nt, lugar, hasta: float):
     return n.outputs[0]
 
 
-def vestir(nt, que: str | None = None):
+def vestir(nt, que: str | None = None, con=None):
     """Le pone el grano al material del piso (`nt`, su árbol de nodos) y devuelve la salida con el color ya trabajado, para
-    quien siga la cadena (`escena_lab3d._rebote_gris`). Si el piso no es de arcilla ni de pasto, devuelve el color del dibujo."""
+    quien siga la cadena (`escena_lab3d._rebote_gris`). `con` es el objeto que se lleva al piso (la pista y la carretera
+    corren hacia atrás con «mundo»): el grano se mide desde él y va pegado al piso. Si el piso no es de arcilla ni de pasto, devuelve el color del dibujo."""
     import bpy
     imagen = nt.nodes["Image Texture"]
     color = imagen.outputs["Color"]
@@ -153,7 +161,12 @@ def vestir(nt, que: str | None = None):
     if que not in GRANO or nt.nodes.get("grano_fino"):
         return color
     g = GRANO[que]
-    lugar = _nodo(nt, "NewGeometry").outputs["Position"]
+    if con is None:
+        lugar = _nodo(nt, "NewGeometry").outputs["Position"]
+    else:
+        pegado = _nodo(nt, "TexCoord", "grano_pegado")
+        pegado.object = con
+        lugar = pegado.outputs["Object"]
     cerca = _de_cerca(nt)
     fino = _ruido(nt, lugar, "grano_fino", g["fino"][0], 2.0)
     manchas = _ruido(nt, lugar, "grano_manchas", g["manchas"][0], 3.0, 0.5)
@@ -174,7 +187,8 @@ def vestir(nt, que: str | None = None):
     cuanto = _nodo(nt, "Math", "raya_gastada", operation="MULTIPLY")
     nt.links.new(es_raya.outputs[0], cuanto.inputs[0])
     nt.links.new(_desgaste(nt, lugar, g["gasta"]), cuanto.inputs[1])
-    uv = _nodo(nt, "TexCoord").outputs["UV"]
+    # por dónde se lee el dibujo: el que se repite a lo largo de la pista ya trae su propia cuenta
+    uv = imagen.inputs["Vector"].links[0].from_socket if imagen.inputs["Vector"].is_linked else _nodo(nt, "TexCoord").outputs["UV"]
     ancho, alto = (max(1, v) for v in imagen.image.size)
     junto = _nodo(nt, "Mix", "suelo_junto", data_type="RGBA", blend_type="DARKEN")
     junto.inputs[0].default_value = 1.0

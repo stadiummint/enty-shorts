@@ -2653,6 +2653,17 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.vacias([lab3d.MAX_ARRIBA_VACIO - 0.005] * 5), 5)      # al filo ya no la da por limpia
         self.assertEqual(lab3d.vacias([]), 0)
 
+    def test_la_pista_y_la_carretera_llevan_grano(self):
+        """Lo que faltaba de la 162 y la 164: su piso se mueve bajo los corredores y el grano tiene que ir pegado a él."""
+        from sports import suelo_lab3d as Z
+        self.assertEqual(Z.del_que_se_mueve("ciclismo", None), "asfalto")
+        self.assertEqual(Z.del_que_se_mueve("atletismo", "arcilla"), "arcilla")          # el tartán
+        self.assertIsNone(Z.del_que_se_mueve("natacion", None))                          # el fondo de la alberca, no
+        self.assertIn("asfalto", Z.GRANO)
+        self.assertLess(Z.GRANO["asfalto"]["fino"][1], Z.GRANO["arcilla"]["fino"][1])
+        texto = open("sports/escena_lab3d.py", encoding="utf-8").read()
+        self.assertTrue('con=bpy.data.objects.get("mundo")' in texto)
+
     def test_cada_deporte_tiene_su_columna(self):
         """Fila 191: el tenis y el fútbol enseñaban las cosas en la misma columna blanca con aro turquesa."""
         from sports import lab3d
@@ -2700,15 +2711,15 @@ class Laboratorio(unittest.TestCase):
     def test_no_hay_dos_futbolistas_sin_nombre_con_la_misma_cara(self):
         """Fila 14 de la lista del 28 dic: «poca diferenciación facial entre los futbolistas»."""
         import json
-        from sports import config, fichas_lab3d as K, lab3d
-        caras = [K.rasgos(f) for f in lab3d.SIN_NOMBRE]
+        from sports import config, lab3d
+        caras = [lab3d.rasgos(f) for f in lab3d.SIN_NOMBRE]
         for i, a in enumerate(caras):
             for b in caras[:i]:
                 self.assertGreater(sum(abs(a[k] - b[k]) for k in a), 0.20, (a, b))
         # y ninguna ficha del reparto se sale de lo que la cara da sin deformarse
         gente = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["personas"]
         for quien, f in gente.items():
-            r = K.rasgos(f)
+            r = lab3d.rasgos(f)
             self.assertTrue(0.86 <= r["ancho"] <= 1.12 and 0.82 <= r["mandibula"] <= 1.25 and 0.75 <= r["nariz"] <= 1.45, (quien, r))
 
     def test_el_cuerpo_tiene_pantorrillas_rodillas_y_complexion(self):
@@ -4078,7 +4089,7 @@ class Laboratorio(unittest.TestCase):
             self.assertEqual(clase("rayas", blanca), "arcilla")
             self.assertIsNone(suelo_lab3d.clase(Path(tmp) / "no-hay.png"))          # sin dibujo, el piso se queda como está
         (metro,) = _constantes("futbol_lab3d.py", "METRO")
-        self.assertEqual(set(suelo_lab3d.GRANO), {"arcilla", "pasto"})
+        self.assertEqual(set(suelo_lab3d.GRANO), {"arcilla", "pasto", "asfalto"})
         for que, g in suelo_lab3d.GRANO.items():
             self.assertGreaterEqual(g["fino"][0], 1 / (0.05 * metro), que)          # el grano mide menos de 5 cm
             self.assertLessEqual(g["manchas"][0], 1 / (0.5 * metro), que)           # y una mancha, más de medio metro
@@ -4093,7 +4104,7 @@ class Laboratorio(unittest.TestCase):
         self.assertNotIn("getdata", piso)                                           # Pillow la retira en 2027
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         luz = fuente.split("\ndef iluminar(")[1].split("\ndef ")[0]
-        self.assertIn('Z.vestir(m.node_tree) if m.name.startswith("cancha") else None', luz)
+        self.assertIn('_rebote_gris(m.node_tree, Z.vestir(m.node_tree, que,', luz)
         self.assertIn('elif m.name.startswith("lab_cal"):', luz)
         self.assertIn("Z.cal(m)", luz)
         self.assertIn('anota("PISO_LISO", m.name)', fuente.split("\ndef revisar_escena(")[1].split("\ndef ")[0])

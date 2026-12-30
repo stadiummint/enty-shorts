@@ -1131,6 +1131,11 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D (89): la malla de la red se perdía contra el muro verde | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | hilos la mitad más gruesos (`tenis_lab3d.poner_red`) |
 | Laboratorio 3D (132, 143 y 230): entre el balón que se lleva bajo el brazo y la cadera quedaba un hueco: parecía colgado de la mano | Lista de SM del 28 dic; visto de cerca en el guion 111 (escena 3), 30 dic | `actuacion_lab3d.arrimar`: el balón se corre hasta descansar en la ropa de quien actúa. Regla `BALON_LEJOS_DE_LA_CADERA` (al vestir). Los dedos ya rodean el balón desde la tercera tanda (133, 145 y 146) |
 | Laboratorio 3D (18, 109, 110, 128, 182 y 192): el peso del cuerpo, el reloj verdoso, las miradas entre rivales, las poses centradas y los números de lado | Lista de SM del 28 dic; revisadas otra vez en cuadros fijos de 111 y 119, 30 dic | ya las cubren cambios de las tandas anteriores: `piernas_lab3d.postura`, la carátula neutra con marcas negras, `de_pie` (voltea a ver al rival; `NO_SIGUE_LA_PELOTA` en la jugada), quien presenta va a un lado del cuadro y el número mira siempre a la cámara |
+| Laboratorio 3D (lo que faltaba de 162 y 164): la pista de atletismo y la carretera, lisas y con las rayas recién pintadas | Lista de SM del 28 dic; visto en un cuadro de 123 y otro de 148 con los actores, 30 dic | `suelo_lab3d.del_que_se_mueve` y `vestir(con=…)`: el grano se mide desde el piso que corre y va pegado a él. Regla `PISO_LISO` también en `pista` |
+| Laboratorio 3D: quien acababa de disparar en hockey se quedaba congelado viendo la portería | `ESCENA_QUIETA` en el guion 114 (escenas 1 y 2), control de la cola del 30 dic; no publicado | `tiro_lab3d`: el peso pasa de una pierna a la otra después del tiro |
+| Laboratorio 3D: cierres con casi un tercio del cuadro vacío arriba | `ARRIBA_VACIO` en los guiones 095 y 096 (escena 4), control de la cola del 30 dic; no publicado | `lab3d.vacias`: la cámara mide el cielo de cada toma y descarta esas |
+| Laboratorio 3D: un barrote del ventanal de la fábrica detrás de la cabeza de quien cose, desde cualquier toma | `LINEA_EN_COYUNTURA` en el guion 094 (escena 3), solo con los actores, 30 dic; no publicado | `sets_lab3d.fabrica`: el ventanal va arriba de las cabezas, con ladrillo liso detrás de ellas |
+| Pruebas: una prueba del laboratorio importaba Blender y fallaba donde solo hay Python (el control rápido del pull request) | Pull request 96, 30 dic | las medidas de la cara (`rasgos`) pasan a `lab3d.py`, que no usa Blender |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -1148,8 +1153,7 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
   mirada de quien lo enseña (150), los codos, los hombros y los brazos (3, 5, 6, 59, 153 y L21), el tiro libre (114), el cuerpo
   (10 a 14 y 49), los pies (26), las caras (37 y 154) y la luz de día (155 y 156). En la cuarta, del 30 dic, el resto (arriba). La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
-  De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
-  se mueve bajo los corredores y el grano tiene que ir pegado a él); en la toma a ras del piso la sombra de la portería cae hacia
+  De la segunda tanda (público, piso, cielo y portería) queda: en la toma a ras del piso la sombra de la portería cae hacia
   atrás y casi no se ve (desde arriba sí); el público es un dibujo en el telón: no se mueve durante la toma. De esa tanda se vieron
   cuadros fijos con los actores (119 y 111, y un cuadro de béisbol, atletismo, golf y americano) y se midió que el grano no titila
   en dos cuadros seguidos de la cancha de arcilla (cambia 1 nivel de 255); no se vio un video completo.

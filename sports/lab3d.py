@@ -205,6 +205,16 @@ VECINA = {"amable": "explica", "sonrisa": "amable", "explica": "amable", "feliz"
 MISMA_CARA = 2.8                        # segundos: lo más que alguien se queda con la misma
 
 
+def rasgos(f: dict) -> dict:
+    """Las proporciones de la ficha del 2D (cara, quijada, nariz), medidas en la cara del actor."""
+    def entre(v, lo, hi):
+        return max(lo, min(hi, v))
+    ancho = entre(1 + (f.get("cara", 1.0) - 1) * 1.2, 0.86, 1.12)
+    return {"ancho": ancho, "largo": 2 - ancho if ancho < 1 else 1.0,
+            "mandibula": entre(1 + (f.get("quijada", 0.62) - 0.62) * 1.5, 0.82, 1.25),
+            "nariz": entre(1 + (f.get("nariz", 1.0) - 1) * 0.9, 0.75, 1.45)}
+
+
 def caras_vivas(cambios: list, frames: int, fps: int) -> list:
     """`cambios` = [(cuadro, cara)]: a quien se queda más de `MISMA_CARA` con la misma, a la mitad le cambia un momento a una
     vecina y regresa (lista de SM del 28 dic, 154: igual en las cuatro capturas). Quien se concentra, piensa o pierde, no."""
