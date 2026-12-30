@@ -4,11 +4,13 @@ cara; con ella, lo atrapa."""
 from __future__ import annotations
 
 import math
+import random
 
 import bpy
 from mathutils import Matrix, Vector
 
 import sports.personaje3d as P
+from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
 
 E = None                                 # el módulo escena3d que corre (lo pone escena_lab3d)
@@ -220,3 +222,131 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
         lado = -1 if idx % 2 else 1
         r["tomas"] = [(1, corte, m + Vector((1.5 * lado, -4.3, -0.15)), m + Vector((0.8 * lado, -3.7, -0.10)), m, m + Vector((0, 0, 0.03)), 46), juego]
     return r
+
+
+# ---------------------------------------------------------------- limpiar el hielo a mano
+
+def _raspador(s: float):
+    """La pala ancha con la que se limpiaba el hielo a mano: hoja, travesaño y mango. Su origen es la orilla de la hoja, el mango
+    va hacia +z y la hoja a lo largo de x."""
+    madera, acero = E.material("lab_raspa_m", (0.55, 0.32, 0.13), 0.5), E.material("lab_raspa_h", (0.05, 0.10, 0.20), 0.35, 0.3)
+    partes = [S.caja("hoja", (0, 0, 0.075 * s), (0.56 * s, 0.016 * s, 0.15 * s), acero, 0.005 * s),
+              S.caja("travesano", (0, 0.004 * s, 0.16 * s), (0.34 * s, 0.032 * s, 0.036 * s), madera, 0.008 * s),
+              S.tubo("mango", (0, 0, 0.14 * s), (0, 0, 1.36 * s), 0.017 * s, madera)]
+    o = S._juntar(partes, "raspador", (0, 0, 0))
+    o["sin_choque"] = 1
+    return o
+
+
+def _nevar(largo: float) -> None:
+    """El hielo como queda tras jugar: polvo de nieve disparejo y surcos de patín."""
+    m = E.material("lab_nieve", (0.93, 0.96, 1.0), 0.95)
+    nt = m.node_tree
+    co, ruido, ram, surco, onda, suma = (nt.nodes.new(f"ShaderNode{t}") for t in ("TexCoord", "TexNoise", "MapRange", "MapRange", "TexWave", "Math"))
+    ruido.inputs["Scale"].default_value, ruido.inputs["Detail"].default_value = 0.9, 6.0
+    onda.inputs["Scale"].default_value, onda.inputs["Distortion"].default_value, onda.inputs["Detail Scale"].default_value = 0.55, 14.0, 0.35
+    for q, valores in ((ram, (0.36, 0.62, 0.25, 0.92)), (surco, (0.0, 0.06, -0.7, 0.0))):
+        for n, v in zip(("From Min", "From Max", "To Min", "To Max"), valores):
+            q.inputs[n].default_value = v
+    suma.operation, suma.use_clamp = "ADD", True
+    nt.links.new(co.outputs["Object"], ruido.inputs["Vector"])
+    nt.links.new(co.outputs["Object"], onda.inputs["Vector"])
+    nt.links.new(ruido.outputs["Fac"], ram.inputs["Value"])
+    nt.links.new(onda.outputs["Fac"], surco.inputs["Value"])
+    nt.links.new(ram.outputs["Result"], suma.inputs[0])
+    nt.links.new(surco.outputs["Result"], suma.inputs[1])
+    nt.links.new(suma.outputs[0], nt.nodes["Principled BSDF"].inputs["Alpha"])
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.012))
+    o = S._pon(bpy.context.object, "nieve_hielo", m)
+    o.scale = (largo, largo, 1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.visible_shadow = False
+
+
+def _monton(ancho: float, k: int):
+    """La nieve que la hoja va juntando adelante: grumos fundidos en una sola pila."""
+    rnd = random.Random(k)
+    bolas = []
+    for j in range(26):
+        x = rnd.uniform(-0.5, 0.5)
+        r = ancho * rnd.uniform(0.09, 0.16) * (1.15 - 1.1 * abs(x))
+        bolas.append(M._bola((x * ancho, -r * rnd.uniform(0.4, 1.5), r * rnd.uniform(0.35, 1.0)), (r * 1.25, r, r * 0.85)))
+    o = M._piel(bolas, 1.4 * ancho, E.material("lab_nieve_m", (0.92, 0.95, 1.0), 0.9), 3)
+    o.name, o["sin_choque"] = "monton_nieve", 1
+    return o
+
+
+def _hielo_limpio():
+    """El hielo recién raspado: liso, con brillo y con la orilla desvanecida (con la orilla dura parecía una tabla)."""
+    m = E.material("lab_hielo_limpio", (0.46, 0.68, 0.84), 0.07)
+    nt = m.node_tree
+    co, sep, lados, ram = (nt.nodes.new(f"ShaderNode{t}") for t in ("TexCoord", "SeparateXYZ", "Math", "MapRange"))
+    lados.operation = "PINGPONG"
+    lados.inputs[1].default_value = 0.5
+    for n, v in (("From Min", 0.0), ("From Max", 0.16), ("To Min", 0.0), ("To Max", 0.72)):
+        ram.inputs[n].default_value = v
+    nt.links.new(co.outputs["UV"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["X"], lados.inputs[0])
+    nt.links.new(lados.outputs[0], ram.inputs["Value"])
+    nt.links.new(ram.outputs["Result"], nt.nodes["Principled BSDF"].inputs["Alpha"])
+    return m
+
+
+def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
+    """«Una limpieza más»: tres personas raspan el hielo a mano, como antes de las máquinas. Avanzan hacia la cámara en
+    diagonal, empujan la nieve con la pala y detrás de cada una queda la franja limpia."""
+    s = 2.1
+    _nevar(26.0)
+    limpio = _hielo_limpio()
+    dura = frames / fps
+    rapidez = min(0.62, 2.3 / dura)
+    adelante = Vector((0.0, -1.0, 0.0))
+    for i, (x, y, quien) in enumerate(((0.0, 0.9, P.prota()), (-1.62, 2.7, P.otro(1)), (1.62, 3.1, P.otro(2)))):
+        if P.ROPA == "hockey":
+            quien["equipo"] = P.prota()["equipo"]
+        a = Vector((x, y, 0))
+        p = P.Personaje(f"limpia{i}", tuple(a), s, mira=0.0, **quien)
+        p.dedos_actor, p.cara_actor = {"r": "puno", "l": "puno"}, "amable"
+        p.abrigado = True
+        pala, nieve = _raspador(s), _monton(0.56 * s, i)
+        pala["en_mano"] = p.raiz.name.removesuffix("_raiz")
+        pala.rotation_mode = "QUATERNION"
+        cadencia, zancada, _ = E.T.zancada(rapidez, s)
+        fase, pr, pl = 1.7 * i, None, None
+        bpy.ops.mesh.primitive_plane_add(size=1)
+        franja = S._pon(bpy.context.object, "franja_limpia", limpio)
+        franja.data.transform(Matrix.Translation((0, 0.5, 0)) @ Matrix.Scale(0.58 * s, 4, (1, 0, 0)))    # crece desde la hoja hacia atrás
+        franja.visible_shadow = False
+        for f in range(1, frames + 1):
+            t = (f - 1) / fps
+            fase += 2 * math.pi * cadencia / fps
+            pos = a + adelante * rapidez * t
+            P.paso(p, f, pos, 0.0, fase, zancada, False)
+            alza = _suave((math.sin(2 * math.pi * 0.26 * t + 1.9 * i) - 0.35) / 0.5)        # ve la nieve y a ratos a la cámara
+            p.torso.rotation_euler = (math.radians(17), 0, math.radians(2.0 * math.sin(fase)))
+            p.cabeza.rotation_euler = (math.radians(12 - 24 * alza), 0, math.radians(5 * math.sin(0.9 * t + i)))
+            bpy.context.view_layer.update()
+            empuja = 0.03 * s * math.sin(2 * fase)
+            hoja = pos + Vector((0.0, -0.98 * s - empuja, 0.012))
+            puno = pos + Vector((0.02 * s, -0.36 * s - empuja * 0.5, 1.10 * s))
+            eje = (puno - hoja).normalized()
+            al_torso = p.torso.matrix_world.inverted()
+            arriba, abajo = hoja + eje * 1.25 * s, hoja + eje * 0.93 * s
+            pl, (hl, cl) = P._brazo_hacia(s, 1, al_torso @ arriba, pl, polo=(0.9, 0.35, -0.5))
+            pr, (hr, cr) = P._brazo_hacia(s, -1, al_torso @ abajo, pr, polo=(-0.9, 0.35, -0.5))
+            for lado, h, c in (("l", hl, cl), ("r", hr, cr)):
+                p.j[f"hombro_{lado}"].rotation_euler, p.j[f"codo_{lado}"].rotation_euler = h, c
+            for o in (p.torso, p.cabeza, *(p.j[f"{n}_{lado}"] for n in ("hombro", "codo") for lado in "lr")):
+                o.keyframe_insert("rotation_euler", frame=f)
+            pala.location, pala.rotation_quaternion = hoja, Matrix((Vector((1, 0, 0)), eje.cross(Vector((1, 0, 0))), eje)).transposed().to_quaternion()
+            nieve.location = hoja + Vector((0, -0.01 * s, 0))
+            crece = 0.62 + 0.5 * t / dura
+            nieve.scale = (0.8 + 0.2 * crece, crece, crece * (1 + 0.05 * math.sin(2 * fase)))
+            franja.location, franja.scale = (x, hoja.y, 0.018 + 0.001 * i), (1, max(0.01, a.y + 9.0 - hoja.y), 1)
+            for o, campos in ((pala, ("location", "rotation_quaternion")), (nieve, ("location", "scale")), (franja, ("location", "scale"))):
+                for c in campos:
+                    o.keyframe_insert(c, frame=f)
+    piso = 5.0
+    if (plan.get("cifra") or {}).get("valor"):
+        cifra(0.0, piso)
+    return {"mira_fija": True, "cerca": 4.5, "cifra_lista": True, "ancho": 2.7, "toma": 4, "mira_z": 3.0}
