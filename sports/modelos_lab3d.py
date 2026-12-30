@@ -10,14 +10,14 @@ import random
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from sports import sets_lab3d as S
 
-OBJETOS = {"perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro"}
+OBJETOS = {"perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "canasta_duraznos"}
 MEDIO = {"cinturon": 0.27}                                       # del centro a la base, en partes de `alto`
-CHICO = {"perro_salchicha": 0.9, "garrocha": 1.95, "cinturon": 0.92, "guante_beisbol": 1.25, "guante_ambidiestro": 1.2}
-GRANDE = {"perro_salchicha": 1.35, "garrocha": 3.4, "cinturon": 1.42, "guante_beisbol": 2.3, "guante_ambidiestro": 2.3}
+CHICO = {"perro_salchicha": 0.9, "garrocha": 1.95, "cinturon": 0.92, "guante_beisbol": 1.25, "guante_ambidiestro": 1.2, "canasta_duraznos": 1.35}
+GRANDE = {"perro_salchicha": 1.35, "garrocha": 3.4, "cinturon": 1.42, "guante_beisbol": 2.3, "guante_ambidiestro": 2.3, "canasta_duraznos": 2.2}
 
 
 # ---------------------------------------------------------------- piezas
@@ -381,6 +381,223 @@ def anemometro(E, x: float, y: float, alto: float, frames: int, fps: int) -> Non
         rotor.keyframe_insert("rotation_euler", frame=f)
 
 
+# ---------------------------------------------------------------- la canasta de duraznos y el parque
+
+def _tejido(r0: float, r1: float, z0: float, z1: float, varas: int, vueltas: int, h: float, mat_a, mat_b) -> list:
+    """La pared de una cesta tejida: tiras paradas y cintas que pasan una vez por fuera y otra por dentro de cada tira."""
+    partes = []
+    for k in range(varas):
+        a = 2 * math.pi * k / varas
+        d = Vector((math.cos(a), math.sin(a), 0))
+        lado = Vector((-d.y, d.x, 0))
+        ancho = 0.62 * math.pi * (r0 + r1) / varas
+        verts = [tuple(d * (r + e) + lado * q * ancho / 2 * (r / r1) + Vector((0, 0, z))) for r, z in ((r0, z0), (r1, z1)) for q in (-1, 1) for e in (-0.008 * h, 0.008 * h)]
+        m = bpy.data.meshes.new("vara")
+        m.from_pydata(verts, [], [(0, 2, 6, 4), (1, 5, 7, 3), (0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6)])
+        o = bpy.data.objects.new("vara", m)
+        bpy.context.collection.objects.link(o)
+        partes.append(S._pon(o, "vara", mat_a))
+    n, paso = varas * 6, (z1 - z0) / vueltas
+    for j in range(vueltas):
+        zc, medio, verts, caras = z0 + paso * (j + 0.5), 0.41 * paso, [], []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            r = r0 + (r1 - r0) * (zc - z0) / (z1 - z0) + 0.017 * h * math.cos(a * varas / 2 + math.pi * j)
+            for e, dz in ((-0.006 * h, -medio), (0.008 * h, -0.8 * medio), (0.008 * h, 0.8 * medio), (-0.006 * h, medio)):
+                verts.append(((r + e) * math.cos(a), (r + e) * math.sin(a), zc + dz))
+        for i in range(n):
+            b, c = 4 * i, 4 * ((i + 1) % n)
+            caras += [(b + q, c + q, c + (q + 1) % 4, b + (q + 1) % 4) for q in range(4)]
+        m = bpy.data.meshes.new("cinta")
+        m.from_pydata(verts, [], caras)
+        o = bpy.data.objects.new("cinta", m)
+        bpy.context.collection.objects.link(o)
+        partes.append(S._pon(o, "cinta", mat_b))
+    return partes
+
+
+def _aro(r: float, z: float, alto: float, grueso: float, mat):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=1.0, location=(0, 0, 0), major_segments=64, minor_segments=12)
+    o = S._pon(bpy.context.object, "aro_cesta", mat)
+    for v in o.data.vertices:                                    # aplanado: una cinta de madera, no una llanta
+        d = Vector((v.co.x, v.co.y, 0)).normalized()
+        dentro = Vector((v.co.x, v.co.y, 0)).length - r
+        v.co = d * (r + dentro * grueso) + Vector((0, 0, v.co.z * alto))
+    o.location.z = z
+    return o
+
+
+def canasta_duraznos(pos, alto: float):
+    """La cesta de 1891: tiras de madera tejidas, sus aros, su fondo y los duraznos asomando. Con la fruta se sabe qué
+    canasta es; vacía parecía una maceta y con aro y red era la de hoy, que es justo lo que la voz dice que no había."""
+    h = alto
+    claro, oscuro, aro = (E_mat(n, c) for n, c in (("lab_cesta_a", (0.50, 0.27, 0.10)), ("lab_cesta_b", (0.68, 0.42, 0.17)), ("lab_cesta_c", (0.36, 0.17, 0.055))))
+    r0, r1, z0, z1 = 0.30 * h, 0.44 * h, -0.49 * h, 0.17 * h
+    partes = _tejido(r0, r1, z0, z1, 22, 7, h, claro, oscuro)
+    partes += [_aro(r0 + 0.02 * h, z0 + 0.03 * h, 0.032 * h, 0.022 * h, aro), _aro(r1 + 0.012 * h, z1, 0.045 * h, 0.03 * h, aro)]
+    bpy.ops.mesh.primitive_cylinder_add(radius=r0, depth=0.02 * h, location=(0, 0, z0 + 0.012 * h), vertices=48)
+    partes.append(S._pon(bpy.context.object, "fondo_cesta", claro))
+    durazno, hoja, rabo = S.E.material("lab_durazno", rough=0.62, imagen=_piel_durazno()), E_mat("lab_hoja", (0.05, 0.22, 0.03)), E_mat("lab_rabo", (0.12, 0.06, 0.02))
+    rnd, r = random.Random(5), 0.135 * h
+    sitios = [(0.28 * h * math.cos(a), 0.28 * h * math.sin(a), z1 - 0.01 * h) for a in (2 * math.pi * (k + 0.25) / 7 for k in range(7))]
+    sitios += [(0.145 * h * math.cos(a), 0.145 * h * math.sin(a), z1 + 0.13 * h) for a in (2 * math.pi * k / 3 - 0.5 * math.pi for k in range(3))] + [(0, 0, z1 - 0.05 * h)]
+    for k, q in enumerate(sitios):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=20)
+        o = S._pon(bpy.context.object, "durazno", durazno)
+        for v in o.data.vertices:                                # el surco de un lado y el hoyito del rabo
+            surco = math.exp(-(math.atan2(v.co.y, v.co.x) + math.pi / 2) ** 2 / 0.035)
+            v.co *= 1 - 0.075 * surco * (1 - abs(v.co.z) ** 6)
+            v.co.z -= 0.22 * math.exp(-((v.co.x ** 2 + v.co.y ** 2) / 0.05)) * (1 if v.co.z > 0 else 0)
+            v.co *= r
+        o.location = q
+        o.rotation_euler = (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(-0.7, 0.7))
+        partes.append(o)
+        if k in (1, 5, 7, 8):
+            giro = o.rotation_euler.to_matrix()
+            punta = Vector(q) + giro @ Vector((0, 0, 0.80 * r))
+            partes.append(S.tubo("rabo", punta, punta + giro @ Vector((0.03 * r, 0, 0.34 * r)), 0.05 * r, rabo))
+            hj = _bola((0, 0, 0), (0.62 * r, 0.25 * r, 0.035 * r))
+            hj.location = punta + giro @ Vector((0.52 * r, 0, 0.24 * r))
+            hj.rotation_euler = (giro @ Matrix.Rotation(-0.35, 3, "Y")).to_euler()
+            partes.append(S._pon(hj, "hoja", hoja))
+    o = S._juntar(partes, "canasta_duraznos", pos)
+    return o
+
+
+def E_mat(nombre: str, color: tuple, rough: float = 0.65):
+    return S.E.material(nombre, color, rough)
+
+
+def _piel_durazno() -> Path:
+    """Amarillo que se va a rojo de un lado, con su pelusa."""
+    import numpy as np
+    from PIL import Image
+    w, h = 512, 256
+    x, y = np.meshgrid(np.arange(w) / w, np.arange(h) / h)
+    chico = np.random.default_rng(3).integers(0, 255, (16, 32), "uint8")
+    ruido = np.asarray(Image.fromarray(chico).resize((w, h), Image.BICUBIC), "float32") / 255
+    k = np.clip(0.42 + 0.6 * np.cos(2 * math.pi * (x - 0.95)) + 0.6 * (ruido - 0.5), 0, 1)[..., None]
+    img = np.array((250, 200, 118.0)) * (1 - k) + np.array((232, 128, 84.0)) * k
+    destino = S.E.TEX / "durazno.png"
+    Image.fromarray(img.astype("uint8")).save(destino)
+    return destino
+
+
+def perro(frames: int, fps: int, h: float, sitio, rumbo: float, olfatea: bool, meta=None):
+    """Perro blanco con manchas negras, como el del 2D, de `h` unidades del piso al lomo, parado en `sitio` y mirando hacia
+    `rumbo` (radianes; 0 = a la derecha del cuadro). Con `olfatea` baja el hocico, lo mueve sobre el piso y a ratos alza la
+    cara; si no, brinca de gusto. Regresa (raíz, cabeza)."""
+    E = S.E
+    pelo, negro = E.material("lab_can", rough=0.7, imagen=_manchas()), E.material("lab_can_n", (0.012, 0.012, 0.016), 0.45)
+    nariz, blanco = E.material("lab_can_z", (0.008, 0.008, 0.01), 0.15), E.material("lab_can_b", (0.85, 0.84, 0.8), 0.7)
+    rojo, brillo = E.material("lab_can_r", (0.62, 0.03, 0.03), 0.45), E.material("lab_can_g", (1, 1, 1), 0.2, emision=3.0)
+    raiz = bpy.data.objects.new("perro_raiz", None)
+    bpy.context.collection.objects.link(raiz)
+    raiz.location, raiz.rotation_euler = (*sitio, 0), (0, 0, rumbo)
+    v = lambda x, y, z: Vector((x * h, y * h, z * h))                    # noqa: E731
+    # tronco: pecho hondo, vientre recogido y grupa
+    bolas = _miembro(v(-0.50, 0, 0.80), v(0.02, 0, 0.77), 0.19 * h, 0.195 * h) + _miembro(v(0.02, 0, 0.77), v(0.38, 0, 0.76), 0.195 * h, 0.235 * h)
+    if not olfatea:                                              # si baja la cabeza, ese arranque del cuello quedaba como joroba
+        bolas += _miembro(v(0.44, 0, 0.84), v(0.60, 0, 0.98), 0.185 * h, 0.15 * h)
+    for y in (-0.115, 0.115):
+        bolas += _miembro(v(0.38, y, 0.68), v(0.36, y, 0.36), 0.115 * h, 0.07 * h) + _miembro(v(0.36, y, 0.36), v(0.38, y, 0.08), 0.066 * h, 0.056 * h)
+        bolas.append(_bola(v(0.425, y, 0.052), (0.098 * h, 0.07 * h, 0.052 * h)))
+        bolas += _miembro(v(-0.50, y, 0.74), v(-0.44, y, 0.46), 0.155 * h, 0.085 * h) + _miembro(v(-0.44, y, 0.46), v(-0.60, y, 0.30), 0.078 * h, 0.055 * h)
+        bolas += _miembro(v(-0.60, y, 0.30), v(-0.54, y, 0.07), 0.055 * h, 0.053 * h)
+        bolas.append(_bola(v(-0.495, y, 0.052), (0.098 * h, 0.07 * h, 0.052 * h)))
+    cuerpo = _piel(bolas, h, pelo)
+    uv = cuerpo.data.uv_layers.new(name="lado")
+    for lo in cuerpo.data.loops:
+        c = cuerpo.data.vertices[lo.vertex_index].co
+        uv.data[lo.index].uv = (c.x / h / 1.6 + 0.5, c.z / h / 1.6 + 0.02 + (0.0 if c.y < 0 else 0.03))
+    nt = pelo.node_tree
+    mapa = nt.nodes.new("ShaderNodeUVMap")
+    mapa.uv_map = "lado"
+    nt.links.new(mapa.outputs["UV"], next(k for k in nt.nodes if k.type == "TEX_IMAGE").inputs["Vector"])
+    cuerpo.name, cuerpo.parent = "perro_cuerpo", raiz
+    # cuello y cabeza, con el giro en la base del cuello
+    cuello = bpy.data.objects.new("perro_cuello", None)
+    bpy.context.collection.objects.link(cuello)
+    cuello.parent, cuello.location = raiz, v(0.53, 0, 0.93)
+    cb = _piel(_miembro(v(-0.13, 0, -0.17) if olfatea else v(-0.03, 0, -0.03), v(0.17, 0, 0.27), 0.155 * h, 0.125 * h) + [_bola(v(0.21, 0, 0.35), (0.175 * h, 0.155 * h, 0.15 * h))]
+               + _miembro(v(0.30, 0, 0.31), v(0.47, 0, 0.275), 0.092 * h, 0.07 * h), h, blanco)
+    partes = [cb, S._pon(_bola(v(0.535, 0, 0.30), (0.038 * h, 0.044 * h, 0.034 * h)), "nariz", nariz)]
+    for sy in (-1, 1):
+        partes.append(S._pon(_bola(v(0.325, sy * 0.103, 0.405), (0.028 * h, 0.026 * h, 0.034 * h)), "ojo", nariz))
+        partes.append(S._pon(_bola(v(0.345, sy * 0.122, 0.418), 0.008 * h), "brillo", brillo))
+        e = _bola(v(0.135, sy * 0.155, 0.34), (0.085 * h, 0.03 * h, 0.165 * h))
+        e.rotation_euler = (math.radians(sy * 14), math.radians(14), 0)
+        partes.append(S._pon(e, "oreja", negro))
+        partes.append(_cuerda([v(0.52 - 0.2 * k / 8, sy * (0.03 + 0.055 * k / 8), 0.243 - 0.016 * math.sin(math.pi * k / 8) + 0.018 * k / 8) for k in range(9)], 0.006 * h, negro))
+    partes.append(S._pon(_bola(v(0.225, -0.075, 0.415), (0.105 * h, 0.088 * h, 0.092 * h)), "mancha", negro))      # la mancha del ojo
+    cabeza = S._juntar(partes, "perro_cabeza", (0, 0, 0))
+    cabeza.parent = cuello
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.158 * h, minor_radius=0.022 * h, location=v(0.02, 0, 0.05), rotation=(0, math.radians(34), 0))
+    collar = S._pon(bpy.context.object, "perro_collar", rojo)
+    collar.parent = cuello
+    cola = _piel(_miembro((0, 0, 0), v(-0.20, 0, 0.17), 0.058 * h, 0.044 * h) + _miembro(v(-0.20, 0, 0.17), v(-0.25, 0, 0.40), 0.044 * h, 0.02 * h), h, blanco, 4)
+    cola.name, cola.parent, cola.location = "perro_cola", raiz, v(-0.64, 0, 0.88)
+    for o in (cuerpo, cabeza, collar, cola):
+        o["sin_choque"] = 1
+    for f in range(1, frames + 1, 2):
+        t = (f - 1) / fps
+        cola.rotation_euler = (math.radians(30) * math.sin(2 * math.pi * 2.3 * t), 0, 0)
+        cola.keyframe_insert("rotation_euler", frame=f)
+        if olfatea:                                              # baja, husmea de lado a lado y a media escena alza la cara
+            alza = _sube(t, 0.52 * frames / fps, 1.5)
+            baja = 98 * (1 - alza) + 6 * alza + 2.6 * math.sin(2 * math.pi * 3.1 * t) * (1 - alza)
+            lado = 9 * math.sin(2 * math.pi * 0.42 * t) * (1 - alza) - 34 * alza
+            cuello.rotation_euler = (0, math.radians(baja), math.radians(lado))
+            cuello.location = v(0.53, 0, 0.93).lerp(v(0.60, 0, 0.60), (baja - 6) / 92)      # estira el cuello hacia el pasto
+            cuello.keyframe_insert("location", frame=f)
+            raiz.location.z = 0.0
+        else:
+            salto = abs(math.sin(2 * math.pi * 0.95 * t))
+            raiz.location.z = 0.26 * h * salto
+            cuello.rotation_euler = (0, math.radians(-8 - 10 * salto), math.radians(-24 + 6 * math.sin(2.1 * t)))
+        cuello.keyframe_insert("rotation_euler", frame=f)
+        raiz.keyframe_insert("location", frame=f)
+    return raiz, cabeza
+
+
+def _sube(t: float, desde: float, dura: float) -> float:
+    """0 → 1 → 0: alza la cara en `desde`, la sostiene `dura` segundos y la vuelve a bajar."""
+    a, b = (max(0.0, min(1.0, x)) for x in ((t - desde) / 0.4, (t - desde - dura) / 0.45))
+    return a * a * (3 - 2 * a) - b * b * (3 - 2 * b)
+
+
+def _manchas() -> Path:
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.new("RGB", (800, 800), (238, 235, 226))
+    d = ImageDraw.Draw(im)
+    for x, y, a, b in ((300, 330, 120, 78), (215, 395, 70, 60), (560, 350, 62, 48), (420, 300, 44, 30)):       # sobre el lomo
+        d.ellipse((x - a, y - b, x + a, y + b), fill=(34, 32, 40))
+    destino = S.E.TEX / "perro_manchas.png"
+    im.filter(ImageFilter.GaussianBlur(5)).save(destino)
+    return destino
+
+
+def picnic(x: float, y: float, ancho: float) -> None:
+    """El mantel de cuadros en el pasto con su canasta de fruta."""
+    from PIL import Image, ImageDraw
+    n, c = 10, 64
+    im = Image.new("RGB", (n * c, n * c), (244, 240, 232))
+    d = ImageDraw.Draw(im, "RGBA")
+    for k in range(0, n, 2):
+        d.rectangle((k * c, 0, (k + 1) * c - 1, n * c), fill=(204, 42, 46, 130))
+        d.rectangle((0, k * c, n * c, (k + 1) * c - 1), fill=(204, 42, 46, 130))
+    img = S.E.TEX / "mantel.png"
+    im.save(img)
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=40, y_subdivisions=40, size=1, location=(x, y, 0.03), rotation=(0, 0, math.radians(14)))
+    o = S._pon(bpy.context.object, "mantel", S.E.material("lab_mantel", rough=0.85, imagen=img))
+    for q in o.data.vertices:                                    # tela sobre pasto: no queda plana
+        q.co.z = 0.022 * (math.sin(9 * q.co.x + 1) * math.cos(8 * q.co.y) + 0.6 * math.sin(17 * q.co.x * q.co.y + 4 * q.co.y))
+    for q in o.data.polygons:
+        q.use_smooth = True
+    o.scale = (ancho, 0.8 * ancho, 1)
+    canasta_duraznos((x + 0.12 * ancho, y + 0.06 * ancho, 0.05 + 0.49 * 0.34 * ancho), 0.34 * ancho)
+
+
 def objeto(nombre: str, pos, alto: float):
     if nombre == "perro_salchicha":
         return perro_salchicha(pos, alto, bpy.context.scene.frame_end)
@@ -388,6 +605,8 @@ def objeto(nombre: str, pos, alto: float):
         return garrocha(pos, alto)
     if nombre == "cinturon":
         return cinturon(pos, alto)
+    if nombre == "canasta_duraznos":
+        return canasta_duraznos(pos, alto)
     return guante(pos, alto, nombre == "guante_ambidiestro")
 
 

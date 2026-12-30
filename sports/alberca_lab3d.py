@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 import random
 
+import bmesh
 import bpy
 from mathutils import Vector
 
@@ -389,12 +390,164 @@ def _hundido(z: float, frames: int, fps: int):
     return p
 
 
-def _nadar(frames: int, fps: int) -> None:
-    """El crol de escena3d con el cuerpo a ras del agua: al actor las piernas le salían al aire."""
-    crol = P.brazada
+# ---------------------------------------------------------------- los otros tres estilos
+
+# Por dónde pasa cada mano en un ciclo, medido desde su hombro en tallas del muñeco: (momento, hacia afuera, hacia la espalda,
+# hacia adelante). La espalda es «arriba» en pecho y mariposa y «abajo» en dorso, donde se nada boca arriba.
+_MANOS = {
+    "pecho": [(0.00, -0.15, 0.00, 0.545), (0.24, -0.15, -0.01, 0.55), (0.38, 0.17, -0.05, 0.46), (0.50, 0.24, -0.17, 0.24),
+              (0.60, 0.02, -0.29, 0.10), (0.68, -0.13, -0.22, 0.17), (0.82, -0.15, -0.08, 0.42)],
+    "mariposa": [(0.00, 0.03, 0.02, 0.55), (0.12, 0.08, -0.08, 0.53), (0.26, 0.05, -0.33, 0.30), (0.38, -0.08, -0.42, 0.00),
+                 (0.50, 0.08, -0.12, -0.46), (0.60, 0.34, 0.12, -0.34), (0.74, 0.52, 0.17, 0.02), (0.88, 0.34, 0.13, 0.38)],
+    "espalda": [(0.00, 0.02, 0.05, 0.55), (0.12, 0.16, 0.20, 0.44), (0.26, 0.34, 0.18, 0.12), (0.40, 0.24, 0.10, -0.28),
+                (0.50, 0.07, 0.02, -0.52), (0.62, 0.05, -0.34, -0.42), (0.75, 0.05, -0.55, 0.00), (0.88, 0.04, -0.38, 0.38)],
+}
+# las piernas de pecho: (momento, muslo hacia abajo, rodilla, qué tanto se abren, punta del pie)
+_RANA = [(0.00, 0, 4, 3, -34), (0.44, 0, 6, 3, -32), (0.66, 34, 112, 17, 30), (0.76, 24, 84, 36, 48), (0.86, 6, 22, 27, 6), (0.94, 0, 5, 5, -28)]
+RITMO = {"pecho": 0.62, "mariposa": 0.72, "espalda": 0.85}     # ciclos por cada ciclo de crol
+
+
+def _por(claves: list, k: float) -> Vector:
+    """Curva suave y cerrada que pasa por `claves` [(momento, valores…)], en el momento k (0 a 1)."""
+    n = len(claves)
+    k = k % 1.0
+    i = max(j for j in range(n) if claves[j][0] <= k)
+
+    def punto(j):
+        q = claves[j % n]
+        return q[0] + j // n, Vector(q[1:])
+    (k0, p0), (k1, p1), (k2, p2), (k3, p3) = (punto(i + d) for d in (-1, 0, 1, 2))
+    t = (k - k1) / (k2 - k1)
+    m1, m2 = (p2 - p0) * ((k2 - k1) / (k2 - k0)), (p3 - p1) * ((k2 - k1) / (k3 - k1))
+    return (2 * t ** 3 - 3 * t ** 2 + 1) * p1 + (t ** 3 - 2 * t ** 2 + t) * m1 + (-2 * t ** 3 + 3 * t ** 2) * p2 + (t ** 3 - t ** 2) * m2
+
+
+def _otro_estilo(p, f: int, pos, mira: float, fase: float, cual: str) -> None:
+    """Un cuadro de pecho, mariposa o espalda. Pecho: las dos manos se abren, juntan el agua bajo la barbilla y salen al
+    frente mientras las piernas hacen la patada de rana; respira en cada ciclo y luego desliza estirado. Mariposa: los dos
+    brazos a la vez por encima del agua y el cuerpo en onda, con dos patadas juntas por ciclo. Espalda: boca arriba, un brazo
+    y luego el otro, con patada corta."""
+    s, r = p.s, math.radians
+    v = fase / (2 * math.pi) * RITMO[cual]
+    u = v - math.floor(v)
+    previo = p.__dict__.setdefault("_brazos_estilo", {})
+    a, tuerce = {}, 0.0
+    if cual == "espalda":
+        tuerce = 24 * math.sin(2 * math.pi * (u - 0.02))
+    for lado, sx, des in (("r", -1, 0.0), ("l", 1, 0.5 if cual == "espalda" else 0.0)):
+        d = _por(_MANOS[cual], v + des) * s
+        mano = Vector((sx * (0.22 * s + d.x), d.y, 0.47 * s + d.z))
+        polo = {"pecho": (sx, 0.25, -0.1), "mariposa": (sx, 0.55, 0.0), "espalda": (sx, 0.8, -0.3)}[cual]
+        polo = (polo[0], polo[1], polo[2] - 0.8 * _suave((0.12 - d.z / s) / 0.4))        # atrás, el codo mira a los pies
+        previo[lado], (a[f"eul_hombro_{lado}"], a[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, mano, previo.get(lado), polo=polo)
+    x, y, z = pos
+    if cual == "pecho":
+        muslo, rodilla, abre, punta = _por(_RANA, u)
+        aire = _suave((u - 0.40) / 0.18) * (1 - _suave((u - 0.68) / 0.16))              # sube a respirar con el jalón
+        x += 0.10 * s * math.sin(2 * math.pi * (u - 0.95))                              # la patada lo empuja y luego desliza
+        a.update(pierna_l=muslo, pierna_r=muslo, rodilla_l=max(2.0, rodilla), rodilla_r=max(2.0, rodilla), abrep_l=-abre, abrep_r=-abre,
+                 tobillo_l=punta, tobillo_r=punta, inclina=-15 * aire, cabeza=2 - 34 * aire, acostado=86 - 7 * aire)
+        z += -0.03 * s + 0.02 * s * aire
+    elif cual == "mariposa":
+        onda = math.sin(4 * math.pi * u - 0.6)
+        aire = _suave((u - 0.36) / 0.16) * (1 - _suave((u - 0.66) / 0.18))
+        pat = 13 * math.sin(4 * math.pi * u + 0.9)
+        rod = 8 + 24 * max(0.0, math.sin(4 * math.pi * u + 2.6))
+        a.update(pierna_l=pat, pierna_r=pat, rodilla_l=rod, rodilla_r=rod, abrep_l=-2, abrep_r=-2, tobillo_l=-34, tobillo_r=-34,
+                 inclina=7 * onda - 12 * aire, cabeza=6 - 34 * aire, acostado=86 + 5 * onda)
+        z += 0.025 * s * onda
+    else:
+        pat = math.sin(6 * math.pi * v)
+        mira += math.pi
+        a.update(pierna_l=5 + 11 * pat, pierna_r=5 - 11 * pat, rodilla_l=8 + 14 * max(0.0, pat), rodilla_r=8 + 14 * max(0.0, -pat), abrep_l=-3, abrep_r=-3,
+                 tobillo_l=-30, tobillo_r=-30, gira=tuerce, cabeza=9, cabeza_gira=-0.9 * tuerce, acostado=-84)
+        z += -0.01 * s
+    a["mira"] = mira
+    p.pose(f, pos=Vector((x, y, z)), **a)
+
+
+TERCERO = (1.95, 1.75)                # la x de quien va en medio, al empezar y al acabar: adelante de los otros dos y sin rozarlos
+
+
+def _tercero(frames: int, fps: int) -> None:
+    """Quien nada en el carril de en medio (escena3d.travelling solo pone a dos en la alberca)."""
+    s, y = E.ESCALA_ATLETA["natacion"], E.CARRILES[1]
+    avanza = E.T.VEL_REAL["natacion"] * s / fps
+    p = P.Personaje("atleta2", (TERCERO[0], y, 0), s, mira=math.pi / 2, **P.otro(2))
+    P.gafas_de_nado(p)
+    xs, fases, dist = {}, {}, [0.0, 0.0]
+    for f in range(1, frames + 1):
+        xs[f], fases[f] = TERCERO[0] + (TERCERO[1] - TERCERO[0]) * (f - 1) / frames, 0.9 + 2 * math.pi * E.T.BRAZADAS_S * (f - 1) / fps
+        P.brazada(p, f, (xs[f], y, E.T.Z_NADO), math.pi / 2, fases[f])
+        dist.append(dist[-1] + avanza)
+    E._agua_del_nadador(2, y, s, xs, fases, fases[1], dist, bpy.data.objects["mundo"], fps)
+
+
+def _deshacer(copo, semilla: int) -> None:
+    """La espuma de la patada era de tres bolas lisas: desde arriba parecían huevos. Se deshace en gotas y grumos de
+    tamaños distintos, con el mismo movimiento."""
+    rnd = random.Random(semilla)
+    vs, cs = [], []
+    ico = bpy.data.meshes.new("gota")
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+    bm.to_mesh(ico)
+    bm.free()
+    for j in range(46):
+        a, d = rnd.uniform(0, 2 * math.pi), rnd.random() ** 0.6
+        r = rnd.uniform(0.10, 0.36) * (1.15 - 0.75 * d)
+        c = Vector((1.75 * d * math.cos(a), 1.35 * d * math.sin(a), rnd.uniform(-0.2, 1.3) * (1.1 - d)))
+        n = len(vs)
+        vs += [c + v.co * r for v in ico.vertices]
+        cs += [tuple(n + q for q in p.vertices) for p in ico.polygons]
+    malla = bpy.data.meshes.new("espuma_rota")
+    malla.from_pydata(vs, [], cs)
+    for p in malla.polygons:
+        p.use_smooth = True
+    for m in copo.data.materials:
+        malla.materials.append(m)
+    copo.data = malla
+
+
+def _entradas(cual: str, dur: float, fase0: float) -> list:
+    """Cuándo entran las manos al agua: en mariposa las dos juntas, en espalda una y luego la otra; en pecho no salen de ella."""
+    if cual == "pecho":
+        return []
+    ritmo, v0 = E.T.BRAZADAS_S * RITMO[cual], fase0 / (2 * math.pi) * RITMO[cual]
+    out = []
+    for mano, des in (("r", 0.0), ("l", 0.5 if cual == "espalda" else 0.0)):
+        t = ((-des - v0) % 1.0) / ritmo
+        while t < dur:
+            out.append((t, mano))
+            t += 1.0 / ritmo
+    return sorted(out)
+
+
+def _nadar(frames: int, fps: int, estilos: tuple = ()) -> None:
+    """El crol de escena3d con el cuerpo a ras del agua: al actor las piernas le salían al aire. `estilos` dice cómo nada cada
+    quien, en orden (la protagonista, el rival y, si son tres, el del carril de en medio); sin él, todos van de crol."""
+    crol, agua, entradas = P.brazada, E._agua_del_nadador, E.T.entradas_mano
+
+    def de(quien: int) -> str:
+        return estilos[quien] if quien < len(estilos) else "crol"
+
+    def su_agua(i, *a):
+        if de(i) != "crol":
+            E.T.entradas_mano = lambda dur, fase0=0.0: _entradas(de(i), dur, fase0)
+        try:
+            agua(i, *a)
+        finally:
+            E.T.entradas_mano = entradas
+        for k in range(3):
+            _deshacer(bpy.data.objects[f"patada{i}_{k}"], 10 * i + k)
 
     def plano(p, f, pos, mira, fase):
         pose = p.pose
+
+        cual = de(int(p.raiz.name.removesuffix("_raiz")[-1]))
+        if cual != "crol":
+            _otro_estilo(p, f, pos, mira, fase, cual)
+            return
 
         def baja(f, **a):
             a["acostado"] = a["acostado"] - 7.0
@@ -404,11 +557,17 @@ def _nadar(frames: int, fps: int) -> None:
         p.pose = baja
         crol(p, f, (pos[0], pos[1], pos[2] - 0.05), mira, fase)
         del p.pose
-    P.brazada = plano
+    P.brazada, E._agua_del_nadador = plano, su_agua
     try:
         E.travelling("natacion", frames, fps)
+        if len(estilos) > 2:
+            _tercero(frames, fps)
     finally:
-        P.brazada = crol
+        P.brazada, E._agua_del_nadador = crol, agua
+
+
+# (cámara al empezar, al acabar, lente), desde quien nada: alta para abrir, a ras del agua y del otro lado para lo demás
+TOMAS_DE_FRENTE = (((5.4, -2.5, 3.0), (4.7, -2.1, 2.5), 36), ((6.4, -2.6, 1.7), (5.9, -2.2, 1.45), 36), ((5.6, 1.7, 2.8), (5.1, 1.35, 2.4), 36))
 
 
 def nado(plan: dict, frames: int, fps: int, cifra) -> dict:
@@ -420,7 +579,10 @@ def nado(plan: dict, frames: int, fps: int, cifra) -> dict:
     abajo = ap in ("hondo", "revuelve", "gigante")
     arriba_t = plan.get("vista") == "fondo" and not abajo and ap != "discos"
     corte = int(frames * 0.42) if ap == "hondo" and idx == 0 else 0      # la primera: por fuera y, de golpe, todo lo que hay abajo
-    _nadar(frames, fps)
+    estilo = plan.get("estilo") or "crol"
+    if estilo == "pecho" and not ap and not con_cifra and not arriba_t:      # la patada de rana pasa bajo el agua: ahí se ve
+        ap, abajo, corte = "estilo", True, int(frames * 0.45)
+    _nadar(frames, fps, ("mariposa", "espalda", "pecho") if ap == "estilos" else (estilo, estilo))
     mundo, sc = bpy.data.objects["mundo"], bpy.context.scene
     sc.frame_set(frames)
     avance = -mundo.location.x
@@ -443,16 +605,33 @@ def nado(plan: dict, frames: int, fps: int, cifra) -> dict:
         return r
     if not abajo:
         piso = 2.5
-        if con_cifra:
+        if ap == "estilos":
+            cifra(-4.3, 1.5, 5.4)
+        elif con_cifra:
             cifra(0.35, piso)
-        c = Vector((0.45, y + 0.5, 1.35 if con_cifra else 0.45))
-        lejos = 9.0 if con_cifra else 7.0
-        lado = 1 if idx % 2 else -1
-        p0, p1 = (c + Vector((3.2 + 0.4 * lado, -lejos * 0.86, 1.6 if con_cifra else 2.9)), c + Vector((2.3 + 0.6 * lado, -lejos * 0.82, 1.2 if con_cifra else 2.2)))
-        r["tomas"] = [(1, frames, p0, p1, c, c + Vector((0.2, 0, 0)), 30)]
+        if ap == "estilos":                                      # de frente y desde arriba: un carril y un estilo para cada quien
+            c = Vector((0.35, 0.9, 0.9))
+            r["tomas"] = [(1, frames, c + Vector((6.6, -5.6, 5.6)), c + Vector((6.0, -5.7, 5.2)), c, c, 32)]
+            return r
+        if con_cifra:
+            c = Vector((0.45, y + 0.5, 1.35))
+            lado = 1 if idx % 2 else -1
+            r["tomas"] = [(1, frames, c + Vector((3.2 + 0.4 * lado, -7.74, 1.6)), c + Vector((2.3 + 0.6 * lado, -7.38, 1.2)), c, c + Vector((0.2, 0, 0)), 30)]
+            return r
+        # de frente: el cuerpo se va hacia el fondo y llena el cuadro parado. De lado quedaba chico, entre la tribuna y un
+        # tercio de azulejo vacío, y tres escenas del mismo Short eran la misma toma (crítica del 29 dic)
+        a, b, lente = TOMAS_DE_FRENTE[0 if idx == 0 else 1 + idx % 2]
+        c = Vector((-0.35, y + 0.15, 0.45))
+        r["tomas"] = [(1, frames, c + Vector(a), c + Vector(b), c, c + Vector((0.5, 0, 0)), lente)]
         return r
     desde = corte + 1 if corte else 0
     _luz_de_abajo(desde)
+    if ap == "estilo":                                           # a contraluz el cuerpo quedaba casi negro
+        bpy.ops.object.light_add(type="AREA", location=(-3.0, y - 1.5, -3.4))
+        o = bpy.context.object
+        o.rotation_euler = (Vector((-0.3, y, 0)) - o.location).to_track_quat("-Z", "Y").to_euler()
+        o.data.size, o.data.color, o.visible_glossy = 3.0, (0.8, 0.95, 1.0), False
+        _entra(o.data, "energy", 0.0, 420.0, desde)
     _rayos(frames, z)
     if corte:
         F.solo_en([o for o in bpy.data.objects if o.name.startswith("haz")], desde, frames)
@@ -474,6 +653,11 @@ def nado(plan: dict, frames: int, fps: int, cifra) -> dict:
     elif ap == "revuelve":                                       # de abajo y de cerca: la mano jala y el agua se arremolina
         c = Vector((0.7, y, -0.75))
         r["tomas"] = [(1, frames, c + Vector((3.3, -4.6, -1.5)), c + Vector((2.2, -4.7, -1.0)), c, c + Vector((0.1, 0, -0.1)), 30)]
+    elif ap == "estilo":
+        # por fuera, de frente: los brazos se abren y sale a respirar. Por dentro, desde atrás y abajo: la patada de rana
+        c, q = Vector((-0.2, y, 0.35)), Vector((-0.45, y, 0.0))
+        r["tomas"] = [(1, corte, c + Vector((5.0, -1.3, 2.3)), c + Vector((4.6, -1.0, 2.0)), c, c, 34),
+                      (corte + 1, frames, q + Vector((-3.9, -1.7, -2.9)), q + Vector((-3.2, -1.2, -2.9)), q, q + Vector((0.3, 0, 0)), 30)]
     elif corte:
         c, q = Vector((0.45, y + 0.5, 0.45)), Vector((0.3, y + 0.4, -2.0))
         r["tomas"] = [(1, corte, c + Vector((3.4, -6.0, 2.9)), c + Vector((2.9, -5.6, 2.3)), c, c, 30),
