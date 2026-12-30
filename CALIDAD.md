@@ -1118,6 +1118,17 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D (26): en todas las escenas los pies quedaban a la misma distancia | Lista de SM del 28 dic; vistas tres escenas, 30 dic | `piernas_lab3d.postura`: cinco maneras de pararse, distinta en cada escena y de quien está junto |
 | Laboratorio 3D (37 y 154): la misma expresión en toda la escena, y la de quien sale chico no se entendía | Lista de SM del 28 dic, 30 dic | `lab3d.caras_vivas` (después de 2.8 s la cara pasa un momento a otra y regresa) y `lab3d.exagera` (cejas y boca hasta 1.7 veces más marcadas de lejos) |
 | Laboratorio 3D (155 y 156): de día la cara salía pareja y lo blanco sin forma, porque la lámpara principal quedaba del lado contrario al sol | Lista de SM del 28 dic; medido en 111 y 119: el lado del sol era de 1.45 a 2.1 veces el otro y con una mezcla muy cercana a la que quedó, de 1.8 a 2.8 | `lab3d.MEZCLA_DE_DIA` |
+| Laboratorio 3D (125, 127, 223 y 224): el marcador flotaba sin poste, en la cancha solo había dos personas, alguien iba parado en el punto de saque y cada escena quedaba en otro lado de la cancha | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | el tablero va en dos postes hasta el piso (regla `MARCADOR_EN_EL_AIRE`), un compañero y un rival llegan caminando (`lab3d.EN_LA_CANCHA`), quien presenta se para junto a la banda (`futbol_lab3d.banda`, `lejos_del_saque`) y el lado no cambia entre escenas seguidas |
+| Laboratorio 3D (112, 117, 122, 123 y 218): los uniformes de Alemania, Austria y Argelia no eran los de 1982 | Lista de SM del 28 dic; cuadros de los partidos de Gijón en YouTube, 30 dic | fichas de uniforme por época. Sin escudos ni marcas |
+| Laboratorio 3D (118, 174, 175, 177 y 178): estadios sin nombre, muros lisos y orillas vacías | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | `sports/detalle_lab3d.py`: letrero con el nombre, banderas de los países del partido, muros con uso, túneles y piezas en el techo |
+| Laboratorio 3D (225 y 226): cuando la voz cuenta el gol de 1982 solo se veía una portería vacía, con red de hoy | Lista de SM del 28 dic; un cuadro de esa portería en junio de 1982 y la crónica de la DFB (centro de Littbarski desde la izquierda, remate de Hrubesch), 30 dic | `lab3d.REDES` y `futbol_lab3d.gol_al_fondo`: techo corto, red que cae hacia afuera y el gol al fondo. El portero no se dibuja |
+| Laboratorio 3D (56, 68, 69, 199 y 205): los 2 milímetros no se entendían, las herramientas del taller no se reconocían y las 40 toneladas no decían de qué | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | ladrillo molido sobre su losa y la mano con «así de poquito» (`manos_lab3d.FORMAS`), herramientas con su perfil, piso de tablas distintas y un segundo renglón en la etiqueta («TONELADAS DE LADRILLO», «PARA 20 CANCHAS») |
+| Laboratorio 3D (46, 190 y L8): la tercera parte de arriba del cuadro quedaba vacía | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | la persona se asienta más arriba (`lab3d.ASIENTO_ENTERO`); regla `ARRIBA_VACIO` en el control |
+| Laboratorio 3D (119, 142, 184 y 191): los números mandaban sobre la acción, eran muy hondos y todos los deportes usaban la misma columna | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | `lab3d.talla_del_numero` y `GRUESO_NUMERO`; el del fondo conserva su talla (`ALTO_NUMERO_LEJOS`) porque a la de una jugada medía el 6 % del cuadro; `lab3d.columna`: una por deporte |
+| Laboratorio 3D (2, L7 y L37): de espaldas los tenis eran un bloque de un color, sin suela | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | `ropa_lab3d.suela_aparte`: la suela y la tira del talón van de otro color |
+| Laboratorio 3D (22): el tenista y el futbolista pensaban con la misma pose | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | `lab3d.como_piensa`: en la mitad de los deportes una mano sostiene el codo y en la otra mitad cuelga |
+| Laboratorio 3D (24 y 95): el festejo era solo de los brazos | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | `piernas_lab3d.cuerpo_del_festejo`: el pecho se abre y se cierra con el puño, los hombros giran y la cadera va al lado contrario con los pies puestos |
+| Laboratorio 3D (89): la malla de la red se perdía contra el muro verde | Lista de SM del 28 dic; visto en cuadros fijos con los actores, 30 dic | hilos la mitad más gruesos (`tenis_lab3d.poner_red`) |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -1129,16 +1140,11 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 - Sports (revisión del 27 dic): en voleibol, la voz habla de cuatro personas con toallas y se ve un balón, y el piso nunca sale mojado;
   los guantes de boxeo se repiten en todas las escenas; en los largos, curling, esquí y patinaje siguen sin su equipo ni su pista.
 - Laboratorio 3D, lista de SM del 28 dic: lo que **no** quedó corregido y sigue en el laboratorio (números de la lista). Modelado del
-  actor: la estatura no varía todavía (13); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
-  va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); detalles del taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118,
-  174, 175, 177 y 178); el marcador flota sin poste (125); los otros futbolistas (127); los números mandan sobre la acción (142 y
-  184); 191; 205; contexto de la escena (223 a 226: la red de
-  1982 comparada con las fotos del partido sigue sin fuente). De esa lista ya quedaron en la tercera tanda, del 29 y el 30 dic (arriba,
+  actor: la estatura no varía todavía (13); costura y acabado de los demás balones; en el gol de 1982 no se dibuja al portero. De esa lista ya quedaron en la tercera tanda, del 29 y el 30 dic (arriba,
   cada una con su regla): las manos (7, 8, 9, 133, 145 y 146), las muñecas (4, 93 y 147), la ropa (130, 160 y 161), la piel (159),
   el pelo (15), los zapatos que se enterraban (105), las sombras de contacto (157, 158 y 149), el balón junto al pecho (148) y la
   mirada de quien lo enseña (150), los codos, los hombros y los brazos (3, 5, 6, 59, 153 y L21), el tiro libre (114), el cuerpo
-  (10 a 14 y 49), los pies (26), las caras (37 y 154) y la luz de día (155 y 156). Corregidos a
-  medias: 2, L7, 18, 22, 24, 89, 95, 109, 110, 119, 128, 132, 143, 182, 192, 230 y L37. La propia lista dice que no
+  (10 a 14 y 49), los pies (26), las caras (37 y 154) y la luz de día (155 y 156). En la cuarta, del 30 dic, el resto (arriba). La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
   De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
   se mueve bajo los corredores y el grano tiene que ir pegado a él); en la toma a ras del piso la sombra de la portería cae hacia
@@ -1149,7 +1155,7 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
   misma escena puede elegir otra toma (la Bota de Oro: desde arriba con muñecos, a ras del piso con actores): falta pasar la cola
   completa con actores antes del 17 de enero.
 - Laboratorio 3D, lo que dejó pendiente la crítica de diseño del 28 dic sobre las hojas corregidas (119 y 111, con actores): en el
-  peloteo el «40» va chico y al fondo a propósito (lista, 184: manda el juego), pero sobre el público claro contrasta poco (cerca de
+  peloteo el «40» va al fondo a propósito (lista, 184: manda el juego), pero sobre el público claro contrasta poco (cerca de
   1.5 a 1): probarlo contra el muro verde; en la pregunta de la raqueta (142, escena 1) el signo «?» pisa la punta de la raqueta;
   `LINEA_EN_LA_ORILLA` solo mira la última franja del cuadro: una raya que cruza el primer plano un poco más arriba (así salía la
   142 antes de alejar la raya de fondo) no la mide todavía; en el cierre del Azteca la orilla del techo queda a la altura del

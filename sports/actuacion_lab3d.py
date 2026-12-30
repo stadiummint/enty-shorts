@@ -664,7 +664,7 @@ def _como_va(act, lado: str) -> tuple:
     return act.mundo(f"FK-Hand.{L}"), (act.mundo(f"FK-Forearm.{L}") - S).normalized(), act.pb[f"FK-Hand.{L}"].matrix.to_3x3().normalized()
 
 
-def pensativo(act, cuadros: list, hasta: int | None = None, suelta: int = 0) -> list:
+def pensativo(act, cuadros: list, hasta: int | None = None, suelta: int = 0, sostiene: bool = True) -> list:
     """El puño derecho debajo de la barbilla y la mano izquierda sosteniendo ese codo, medidos en este actor y en cada
     cuadro (la cabeza se mueve mientras piensa). Con las medidas del muñeco el puño quedaba en la clavícula y la otra mano
     en el aire (lista del 28 dic: L10, L11 y L43). Cada mano toca lo suyo con el giro que su brazo puede: con un giro
@@ -672,7 +672,8 @@ def pensativo(act, cuadros: list, hasta: int | None = None, suelta: int = 0) -> 
     23 hacia el pulgar (medido el 29 dic).
     La pose se sostiene hasta el cuadro `hasta` y se suelta en los `suelta` que siguen (`manos_lab3d.soltando`): ahí cada
     brazo va de esta pose a lo que hace después, que es como lo trae en ese cuadro. Soltarla de un cuadro al siguiente
-    hacía saltar las muñecas de 3 a 5 cm y girar hasta 116 grados. Regresa a cuánto quedaron los nudillos de la barbilla
+    hacía saltar las muñecas de 3 a 5 cm y girar hasta 116 grados. Sin `sostiene`, la izquierda no se toca: cuelga, como la
+    dejó la pose (no todos piensan igual: lista del 28 dic, 22). Regresa a cuánto quedaron los nudillos de la barbilla
     en cada cuadro en que la pose va entera (metros del actor)."""
     sc = bpy.context.scene
     md, mi = _mano(act, "r"), _mano(act, "l")
@@ -694,17 +695,19 @@ def pensativo(act, cuadros: list, hasta: int | None = None, suelta: int = 0) -> 
         _brazo(act, "r", pose["r"][0], polos["r"], pose["r"][1], f)
         act._upd()
         codo = act.mundo("FK-Forearm.R")
-        pose["l"] = _toca(act, mi, "l", codo + ejes @ Vector((0.012, -0.006, -0.04)) * act.s, ejes @ Vector((-1.0, -0.1, 0.12)),
-                          ejes @ Vector((0.0, 0.3, 0.95)), mi.dir * mi.largo + mi.abajo * mi.grueso, polos["l"])
+        if sostiene:
+            pose["l"] = _toca(act, mi, "l", codo + ejes @ Vector((0.012, -0.006, -0.04)) * act.s, ejes @ Vector((-1.0, -0.1, 0.12)),
+                              ejes @ Vector((0.0, 0.3, 0.95)), mi.dir * mi.largo + mi.abajo * mi.grueso, polos["l"])
         if queda < 1.0:                                                  # ya la va soltando: de esta pose a lo que sigue
-            for lado in "rl":
+            for lado in pose:
                 muneca, polo, mano = iba[lado]
                 giro = mano.to_quaternion().slerp(pose[lado][1].to_quaternion(), queda).to_matrix()
                 _brazo(act, lado, muneca.lerp(pose[lado][0], queda), polo.lerp(polos[lado].normalized(), queda), giro, f)
             act._upd()
             continue
-        _brazo(act, "l", pose["l"][0], polos["l"], pose["l"][1], f)
-        act._upd()
+        if sostiene:
+            _brazo(act, "l", pose["l"][0], polos["l"], pose["l"][1], f)
+            act._upd()
         lejos.append((act.mundo("FK-Middle1.R") - barba).length / act.s)
     return lejos
 

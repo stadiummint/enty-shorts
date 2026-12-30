@@ -406,22 +406,31 @@ def ladrillo_molido(x: float, y: float, z: float) -> float:
     r = random.Random(5)
     rojo, polvo = E.material("lab_ladrillo_e", (0.5, 0.12, 0.05), 0.9), E.material("lab_ladrillo_m", (0.62, 0.13, 0.04), 0.95)
     piezas = [caja("losa", (x, y, z + 0.13), (1.3, 1.0, 0.26), E.material("lab_caliza", (0.86, 0.85, 0.8), 0.95), 0.012),
-              caja("losa_capa", (x, y, z + 0.27), (1.3, 1.0, PIEL), polvo, 0.0)]
-    alto = z + 0.28
+              caja("losa_capa", (x, y, z + 0.28), (1.304, 1.004, 0.04), polvo, 0.0)]
+    alto = z + 0.3
     # medio ladrillo: entero por fuera y mordido por donde se rompió, con dos de sus hoyos
     b = 0.46
     borde = [(0.0, 0.0), (0.62, 0.0), (0.55, 0.1), (0.66, 0.19), (0.52, 0.29), (0.6, 0.37), (0.5, b), (0.0, b)]
     piezas.append(placa("ladrillo_roto", borde, (x - 0.58, y + 0.18, alto), 0.42, rojo, 0.02, (0, 0, math.radians(-14))))
     # el montón: un cono bajo con su falda, y granos sueltos alrededor
-    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.36, radius2=0.03, depth=0.27, location=(x + 0.26, y - 0.14, alto + 0.13))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=48, ring_count=24, location=(x + 0.27, y - 0.1, alto - 0.05))
     monton = _pon(bpy.context.object, "polvo", polvo)
-    for v in monton.data.vertices:
-        v.co.x, v.co.y = v.co.x * r.uniform(0.9, 1.1), v.co.y * r.uniform(0.9, 1.1)
-    monton.modifiers.new("suave", "BEVEL").width = 0.04
+    for v in monton.data.vertices:                    # una falda que se abre abajo, sin aristas
+        q = max(0.0, v.co.z)
+        ancho = 0.3 * (1.12 - 0.5 * q * q) * (1 + 0.05 * math.sin(3 * math.atan2(v.co.y, v.co.x)))
+        v.co = (v.co.x * ancho, v.co.y * ancho, max(0.1, v.co.z) * 0.33)      # lo de abajo, plano: queda dentro de la losa
+    for c in monton.data.polygons:
+        c.use_smooth = True
     piezas.append(monton)
+    for _ in range(90):                               # y su grano, para que se lea molido
+        a, q = r.uniform(0, 2 * math.pi), math.radians(r.uniform(12, 80))
+        ancho = 0.3 * (1.12 - 0.5 * math.sin(q) ** 2) * math.cos(q)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=r.uniform(0.012, 0.026), subdivisions=1, rotation=(r.random() * 3, r.random() * 3, 0),
+                                              location=(x + 0.27 + ancho * math.cos(a), y - 0.1 + ancho * math.sin(a), alto - 0.05 + 0.33 * math.sin(q)))
+        _pon(bpy.context.object, "grano_rojo", rojo if r.random() < 0.6 else polvo)
     for _ in range(70):
         a, q = r.uniform(0, 2 * math.pi), 0.2 + 0.36 * r.random() ** 0.7
-        px, py, g = x + 0.24 + q * math.cos(a), y - 0.14 + 0.8 * q * math.sin(a), r.uniform(0.012, 0.036)
+        px, py, g = x + 0.24 + q * math.cos(a), y - 0.1 + 0.8 * q * math.sin(a), r.uniform(0.012, 0.036)
         if abs(px - x) < 0.62 and abs(py - y) < 0.47:
             bpy.ops.mesh.primitive_ico_sphere_add(radius=g, subdivisions=1, location=(px, py, alto + g * 0.6), rotation=(r.random() * 3, r.random() * 3, 0))
             _pon(bpy.context.object, "grano_rojo", rojo if r.random() < 0.5 else polvo)

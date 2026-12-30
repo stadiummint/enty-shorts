@@ -128,6 +128,13 @@ def elenco(guion: dict) -> list[dict]:
     for d, p in zip(out, planes):
         if medida and p.get("lugar") == "taller":
             d["medida"] = medida
+    # las escenas seguidas en un mismo lugar van en un mismo bloque: la cámara no brinca al otro lado de la cancha entre una y
+    # otra (la raya se inclinaba al revés de una a la siguiente: lista del 28 dic, 224)
+    bloque, donde = -1, None
+    for d, p in zip(out, planes):
+        if (p.get("lugar"), p.get("sede")) != donde:
+            bloque, donde = bloque + 1, (p.get("lugar"), p.get("sede"))
+        d["bloque"] = bloque
     # «…y Argelia quedó fuera»: el equipo que la voz deja fuera se ve irse. Es el rival del Short que lleva ese nombre
     equipo = next((p["equipo"] for p in planes if isinstance(p.get("equipo"), str) and p["equipo"]), "")
     rivales = {p["rival"] for p in planes if isinstance(p.get("rival"), str) and p["rival"]}
@@ -436,8 +443,89 @@ def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
 # quiénes más están en la cancha en la escena del marcador: si es del equipo del protagonista, de dónde sale, a dónde llega y en
-# cuántos segundos. Llegan trotando desde fuera del cuadro a los lados, cerca: más atrás, el marcador les tapaba la cabeza
-EN_LA_CANCHA = ((True, (-8.6, 2.6), (-3.15, 1.0), 1.5), (False, (9.2, 3.0), (3.35, 1.25), 1.9))
+# cuántos segundos. Llegan a paso vivo desde fuera del cuadro a los lados, cerca: más atrás, el marcador les tapaba la cabeza. Sin trotar: al frenar,
+# el muñeco cambiaba de correr a caminar en un cuadro
+EN_LA_CANCHA = ((True, (-6.1, 1.7), (-3.15, 1.0), 1.6), (False, (6.5, 1.9), (3.35, 1.25), 1.7))
+
+
+# Cuando lo que se ve cabe a lo ancho y sobra cuadro a lo alto, dónde va esa holgura (0 = toda abajo, 1 = toda arriba). Iba casi
+# dos tercios arriba y quedaba un cielo vacío de más de un quinto del cuadro, distinto en cada escena; abajo la tapan el título y
+# los botones de Shorts (lista del 28 dic: 46, 190 y L8)
+ASIENTO_ENTERO = 0.25
+MAX_ARRIBA_VACIO = 0.30              # hasta dónde puede bajar lo primero que se ve (cabeza, número u objeto), del alto del cuadro
+
+
+def arriba_vacio(altos: list) -> float:
+    """`altos`, en cada cuadro medido, dónde empieza lo primero que la escena enseña (0 = la orilla de arriba). Regresa el peor
+    si en más de media toma queda más abajo de `MAX_ARRIBA_VACIO`; 0 si pasa."""
+    mal = [a for a in altos if a > MAX_ARRIBA_VACIO]
+    return max(mal) if 2 * len(mal) > len(altos) else 0.0
+
+
+# Lo más alto que mide el número grande (en unidades: una persona mide de 4 a 4.6). Producción agranda los cortos hasta 1.45 veces
+# para llenar el ancho: el «10» y el «2» salían más altos que «1982» y mandaban sobre la persona y la jugada (lista del 28 dic,
+# 142 y 184). Sigue siendo lo más grande después de la gente (regla de SM: cifras grandes con su etiqueta), más chico en la jugada
+ALTO_NUMERO, ALTO_NUMERO_JUGADA = 1.9, 1.6
+GRUESO_NUMERO = 0.7                  # y su fondo, contra el de producción: «1982» se veía demasiado hondo (119)
+
+
+QUIETA = {"pensar", "senalar", "presentar", "sostiene", "juntos"}      # quien habla; en lo demás hay una jugada que mirar
+
+
+ALTO_NUMERO_LEJOS = 2.4              # el que va al fondo, sobre la tribuna: allá, el de una jugada medía el 6 % del cuadro
+
+
+def talla_del_numero(alto: float, accion: str | None, al_fondo: bool = False) -> float:
+    """Por cuánto se achica un número que mide `alto`; nunca lo agranda. `al_fondo`: va lejos, sobre la tribuna."""
+    tope = ALTO_NUMERO_LEJOS if al_fondo else ALTO_NUMERO if accion in QUIETA else ALTO_NUMERO_JUGADA
+    return min(1.0, tope / max(alto, 1e-6))
+
+
+# Cómo piensa quien pregunta: «cruzado» (el puño en la barbilla y la otra mano bajo ese codo) o «suelto» (la otra cuelga). El
+# tenista y el futbolista pensaban igual (lista del 28 dic, 22)
+PIENSA_SUELTO = {"tenis", "beisbol", "natacion", "hockey", "ciclismo"}
+
+
+def como_piensa(deporte: str) -> str:
+    return "suelto" if deporte in PIENSA_SUELTO else "cruzado"
+
+
+# La columna en que cada deporte enseña sus cosas: (la columna, su aro). Era la misma, blanca con aro turquesa, y el tenis y el
+# futbol se veían iguales (lista del 28 dic, 191)
+COLUMNA = ((0.9, 0.9, 0.93), (0.05, 0.62, 0.62))
+COLUMNAS = {"futbol": ((0.9, 0.9, 0.93), (0.03, 0.03, 0.035)), "tenis": ((0.05, 0.22, 0.13), (0.92, 0.92, 0.88)),
+            "basquet": ((0.55, 0.33, 0.16), (0.85, 0.28, 0.05)), "beisbol": ((0.86, 0.8, 0.68), (0.65, 0.05, 0.05)),
+            "golf": ((0.88, 0.9, 0.86), (0.1, 0.4, 0.16)), "voleibol": ((0.93, 0.78, 0.3), (0.08, 0.2, 0.55)),
+            "natacion": ((0.88, 0.93, 0.97), (0.04, 0.3, 0.7)), "hockey": ((0.8, 0.9, 0.97), (0.7, 0.06, 0.08)),
+            "atletismo": ((0.62, 0.2, 0.12), (0.93, 0.93, 0.93)), "ciclismo": ((0.9, 0.9, 0.93), (0.95, 0.72, 0.05))}
+
+
+def columna(deporte: str) -> tuple:
+    return COLUMNAS.get(deporte, COLUMNA)
+
+
+SE_PESA = {"TONELADAS": "TONS", "KILOS": "KILOS", "GRAMOS": "GRAMS", "LITROS": "LITERS"}
+CUANTAS = {"dos": ("two", 2), "tres": ("three", 3), "cuatro": ("four", 4), "diez": ("ten", 10), "doce": ("twelve", 12), "veinte": ("twenty", 20)}
+
+
+def de_que_son(palabra: dict, sc: dict) -> dict:
+    """La palabra de un peso o un volumen, completa con lo que dice la voz: «40 TONELADAS» no decía de qué (lista del 28 dic,
+    205). Solo si las dos voces lo dicen; en lo demás, la palabra como viene."""
+    es, en = palabra["es"], palabra["en"]
+    if es not in SE_PESA:
+        return palabra
+    a = re.search(rf"\b{es.lower()} de (\w+)", sc.get("narration_es", "").lower())
+    b = re.search(rf"\b{en.lower()} of (\w+)", sc.get("narration_en", "").lower())
+    return {"es": f"{es} DE {a[1].upper()}", "en": f"{en} OF {b[1].upper()}"} if a and b else palabra
+
+
+def para_cuantas(sc: dict) -> dict | None:
+    """«Para sus veinte canchas»: para cuántas alcanza lo que cuenta el número, en un segundo renglón más chico."""
+    m = re.search(r"\bpara (?:sus|las) (\w+) canchas\b", sc.get("narration_es", "").lower())
+    n = CUANTAS.get(m[1]) if m else None
+    if not n or not re.search(rf"\b{n[0]} courts\b", sc.get("narration_en", "").lower()):
+        return None
+    return {"es": f"PARA {n[1]} CANCHAS", "en": f"FOR {n[1]} COURTS"}
 
 
 def medida_chica(cifra: dict | None) -> bool:
@@ -448,6 +536,30 @@ def medida_chica(cifra: dict | None) -> bool:
         return tope is not None and 0 < float(str(c.get("valor", "")).replace(",", ".")) <= tope
     except ValueError:
         return False
+
+
+# La red de cada estadio de época: cuánto mide su techo (contra lo hondo que es en el piso) y si lleva una cuerda a media altura.
+# El Molinón, 1982: en el cuadro del festejo de Argelia contra Alemania (YouTube J1XjrS68EXY, visto el 30 dic) el techo son unas
+# cuantas hiladas y la red cae hacia afuera, sin marco de caja; la cuerda la cuenta «The 50 Greatest Goal Posts of All-Time»
+RED_DE_HOY = {"techo": 1.0, "cuerda": False}
+REDES = {"molinon-1982": {"techo": 0.42, "cuerda": True}}
+
+
+def red_de(sede: str | None) -> dict:
+    return REDES.get(sede or "", RED_DE_HOY)
+
+
+def hondo_de_red(red: dict, alto: float) -> float:
+    """Qué tan atrás va el fondo de la red a esa altura (0 = el piso, 1 = el travesaño), contra lo hondo que es en el piso."""
+    return 1.0 + (red["techo"] - 1.0) * max(0.0, min(1.0, alto))
+
+
+# El gol de Alemania a Austria en El Molinón (111), visto desde atrás de quien lo cuenta. Según la DFB, Littbarski centró desde la
+# izquierda y Hrubesch la empujó con cabeza y rodilla (dfb.de, «Sieg gegen Österreich…», leída el 30 dic). De dónde sale el balón,
+# dónde lo remata y por dónde cruza la línea: a lo ancho desde el centro de la portería, a lo hondo desde la línea de meta y alto.
+# Al segundo poste: el primero lo tapa quien lo cuenta
+CENTRO_Y_REMATE = ((-17.0, -9.0, 0.3), (4.2, -4.2, 3.75), (6.4, 0.0, 1.3))
+DE_CENTRO_Y_REMATE = {"molinon-1982"}        # solo donde se sabe cómo fue: de otro gol no se inventa la jugada
 
 
 def postes_del_marcador(ancho: float) -> tuple:
@@ -589,6 +701,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["telas"] = [str(tela_equipo(local)), str(tela_equipo(visita))]
     if plan.get("lugar") == "taller" and re.search(r"\bpiedra\b.*\bcapas?\b|\bcapas?\b.*\bpiedra\b", sc.get("narration_es", "").lower()):
         plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
+    if plan.get("porteria") and plan.get("sede") in DE_CENTRO_Y_REMATE and re.search(r"\bel gol (cay[óo]|lleg[óo])\b", sc.get("narration_es", "").lower()):
+        plan["gol"] = True                  # la voz cuenta el gol: se ve al fondo, en la portería (225)
     if plan.get("accion") == "senalar" and plan.get("cifra") and not plan.get("objeto") and "ladrillo molido" in sc.get("narration_es", "").lower():
         plan["aparato"] = "ladrillo"        # «lo rojo es ladrillo molido»: ahí está, sobre la losa blanca, y se señala
     if plan.get("lugar") == "tenis" and re.search(RIEGO, sc.get("narration_es", "").lower()):
@@ -607,7 +721,10 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),
                            "en": ilustrado._etq(c["etiqueta"], "en", c.get("etiqueta_en")).upper()}
+        plan["palabra"] = de_que_son(plan["palabra"], sc)
         plan["palabra_arriba"] = palabra_arriba(c)
+        if plan["palabra"]["es"] != c["etiqueta"].upper() and para_cuantas(sc):
+            plan["detalle"] = para_cuantas(sc)
     elif plan.get("lugar") == "comparacion" and plan.get("unidad"):
         plan["palabra"] = {i: ilustrado._etq(plan["unidad"], i, plan.get("unidad_en")).upper() for i in ("es", "en")}
     if plan.get("objeto") and bandera_suelta(plan["objeto"]):
@@ -833,6 +950,10 @@ def poner_etiqueta(img, datos: dict, t: float, idioma: str = "es"):
     ilustrado.texto_con_borde(capa, datos["palabra"][idioma], x * config.WIDTH, y * config.HEIGHT,
                               int(max(64, min(118, alto * config.HEIGHT))), (255, 255, 255), grosor=9, escala=k,
                               tipo="etiqueta")
+    if datos.get("detalle"):                          # el segundo renglón (205)
+        tam = max(64, min(118, alto * config.HEIGHT))
+        ilustrado.texto_con_borde(capa, datos["detalle"][idioma], x * config.WIDTH, y * config.HEIGHT + 0.95 * tam, int(0.72 * tam),
+                                  (255, 255, 255), grosor=7, escala=k, tipo="etiqueta")
     base = img.convert("RGBA")
     return Image.alpha_composite(base, capa if capa.size == base.size else capa.resize(base.size, Image.LANCZOS))
 

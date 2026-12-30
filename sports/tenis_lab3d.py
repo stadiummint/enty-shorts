@@ -331,7 +331,7 @@ def poner_red(y: float) -> None:
     red.location = (0, y, 0)
     m.materials.append(hilo)
     w = red.modifiers.new("red", "WIREFRAME")
-    w.thickness = 0.02
+    w.thickness = 0.03                     # con 0.02 los hilos se perdían contra el muro verde (89)
     red["sin_choque"] = 1
     # la banda: una cinta que sigue la caída, doblada sobre el cable
     verts, caras = [], []

@@ -395,6 +395,8 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
             for i, slot in enumerate(o.material_slots):
                 if slot.material and slot.material.node_tree:
                     _de_un_color(o, i, suela if "bottom" in o.name else zapato, 0.4)
+    # el botín de futbol lleva la suela oscura, un tono más clara que el cuero; los tenis, blanca (o negra si son blancos)
+    R.suela_aparte(act, (0.26, 0.26, 0.27) if deporte == "futbol" and sum(zapato) < 0.6 else suela)
     act.uniforme = u
 
 

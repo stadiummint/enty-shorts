@@ -28,6 +28,19 @@ PIE_DE = {"rain": {"suela": 0.0763, "tacon": 0.0, "talon": 0.0509, "dedos": 0.10
           "rain descalza": {"suela": 0.0720, "tacon": 0.0, "talon": 0.0415, "dedos": 0.1044, "punta": 0.1714, "ancho": 0.088}}
 DEDOS_DOBLAN = 60.0           # grados: lo más que los dedos doblan hacia el empeine (de puntas, al empujar el paso)
 
+# La suela, del punto más bajo del calzado para arriba: hasta el canto que las dos mallas traen marcado (L37)
+ALTO_SUELA = 0.0195
+
+
+def es_suela(z: float, bajo: float) -> bool:
+    """¿La cara con el centro a esa altura es de la suela? `bajo` = lo más bajo de su calzado (reposo del esqueleto)."""
+    return z < bajo + ALTO_SUELA
+
+
+def es_talon(centro, atras: float, medio: float) -> bool:
+    """¿La cara es de la tira de atrás del talón? `atras` = el y más atrás de su calzado; `medio` = el x del pie."""
+    return centro[1] > atras - 0.022 and abs(abs(centro[0]) - abs(medio)) < 0.013 and centro[2] > 0.024
+
 
 def quien_pisa(nombre: str, ropa: str) -> str:
     """Con qué pie pisa quien actúa con esa ropa (`personaje3d.ROPA`): su zapato o, si nada, su pie descalzo. Es la clave

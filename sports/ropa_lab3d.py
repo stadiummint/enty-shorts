@@ -571,8 +571,39 @@ def medias(actor, mat, alto: float = 0.4) -> None:
     _piel_bajo_la_media(actor)
 
 
-def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
-    """El calzado del actor teñido de botín: cuero de un color, agujetas y suela claras."""
+def suela_aparte(actor, color) -> None:
+    """La suela y la tira del talón, del color `color`: en la malla de los dos el cuero y la suela son una sola pieza de un
+    color, y de espaldas los tenis se veían como un bloque sin suela ni detalle (lista del 28 dic, L37)."""
+    for o in actor.mallas:
+        if o.name.split(".")[0] not in ("GEO-rain-shoes", "GEO-snow-shoes_base") or not o.material_slots:
+            continue
+        me = o.data
+        if me.get("suela_aparte") is None:
+            base = o.material_slots[0].material
+            if base is None or not base.node_tree:
+                continue
+            m = base.copy()
+            m.name = "lab_suela"
+            me.materials.append(m)
+            i = len(me.materials) - 1
+            cuero = [q for q in me.polygons if q.material_index == 0]
+            bajo = min(v.co.z for v in me.vertices)
+            atras = max(v.co.y for v in me.vertices)
+            tira = [v.co for v in me.vertices if v.co.x > 0 and v.co.y > atras - 0.02]
+            medio = (min(c.x for c in tira) + max(c.x for c in tira)) / 2
+            for q in cuero:
+                if talla_lab3d.es_suela(q.center.z, bajo) or talla_lab3d.es_talon(q.center, atras, medio):
+                    q.material_index = i
+            me["suela_aparte"] = i
+        m = o.material_slots[me["suela_aparte"]].material
+        b = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None)
+        for enlace in list(b.inputs["Base Color"].links):
+            m.node_tree.links.remove(enlace)
+        b.inputs["Base Color"].default_value = (*color, 1)
+
+
+def botines(actor, color, suela=(0.85, 0.85, 0.85), aparte: bool = True) -> None:
+    """El calzado del actor teñido de botín: cuero de un color, agujetas y suela claras (`aparte`: `suela_aparte`)."""
     for o in actor.mallas:
         if "shoes" not in o.name or "deformer" in o.name:
             continue
@@ -581,7 +612,7 @@ def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
             if not m or not m.node_tree:
                 continue
             n = m.name.lower()
-            if ".metal" in n or ".socks" in n:
+            if ".metal" in n or ".socks" in n or n.startswith(("lab_suela", "lab_calceta", "lab_media")):
                 continue
             m = m.copy()
             slot.material = m
@@ -593,6 +624,8 @@ def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
             claro = ".laces" in n or "bottom" in o.name
             b.inputs["Base Color"].default_value = (*(suela if claro else color), 1)
             b.inputs["Roughness"].default_value = 0.35
+    if aparte:
+        suela_aparte(actor, suela)
 
 
 DE_TENIS = {"tenis", "basquet", "voleibol", "atletismo", "beisbol", "americano", "golf"}      # se veían las sandalias del actor

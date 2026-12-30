@@ -205,16 +205,18 @@ CUELGA = {"red_techo": 0.11, "red_fondo": 0.03, "red_lado": 0.05}
 SOMBRA_RED, SOMBRA_POSTE = 0.16, 0.34      # qué tan oscuras son en el pasto la sombra de la red y la de los postes (0 a 1)
 
 
-def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
+def porteria(centro_x: float, y: float, con_red: bool = True, sede: str | None = None) -> dict:
     """Portería reglamentaria. Regresa lo que pide escena3d.gol_en_red (la red de fondo y su gancho) y sus `piezas`.
     Sin red (`porteria: "sin_red"`, la de antes de 1891) son solo los dos postes y el travesaño."""
     blanco = E.material("lab_poste", (0.93, 0.93, 0.93), 0.28)
     hilo = E.material("lab_red", (0.86, 0.88, 0.9), 0.9)
     piezas, r = [], 0.06 * METRO
+    forma = lab3d.red_de(sede)                        # la de su época: el fondo puede caer hacia afuera (lista del 28 dic, 226)
+    arriba = FONDO * lab3d.hondo_de_red(forma, 1.0)
     for sx in (-1, 1):
         x = centro_x + sx * (ANCHO / 2 + r)
-        for nombre, a, b, rad in (("poste", (x, y, 0), (x, y, ALTO + 2 * r), r), ("tubo_red", (x, y + FONDO, 0), (x, y + FONDO, ALTO), 0.04),
-                                  ("tubo_red", (x, y, ALTO + r), (x, y + FONDO, ALTO), 0.04))[:3 if con_red else 1]:
+        for nombre, a, b, rad in (("poste", (x, y, 0), (x, y, ALTO + 2 * r), r), ("tubo_red", (x, y + FONDO, 0), (x, y + arriba, ALTO), 0.04),
+                                  ("tubo_red", (x, y, ALTO + r), (x, y + arriba, ALTO), 0.04))[:3 if con_red else 1]:
             piezas.append(S.tubo(nombre, a, b, rad, blanco))
     piezas.append(S.tubo("travesano", (centro_x - ANCHO / 2 - 2 * r, y, ALTO + r), (centro_x + ANCHO / 2 + 2 * r, y, ALTO + r), r, blanco))
     info = {"red": None, "y_linea": y, "pos": (centro_x, y, 0), "ancho": ANCHO, "alto": ALTO, "piezas": piezas}
@@ -246,10 +248,20 @@ def porteria(centro_x: float, y: float, con_red: bool = True) -> dict:
         return o
 
     de_pie = math.radians(90)
-    red = malla("red_fondo", (centro_x, y + FONDO, ALTO / 2), (de_pie, 0, 0), ANCHO, ALTO)
-    redes = [red, malla("red_techo", (centro_x, y + FONDO / 2, ALTO), (0, 0, 0), ANCHO, FONDO)]
+    cae = FONDO - arriba
+    red = malla("red_fondo", (centro_x, y + FONDO - cae / 2, ALTO / 2), (de_pie + math.atan2(cae, ALTO), 0, 0), ANCHO, math.hypot(ALTO, cae))
+    redes = [red, malla("red_techo", (centro_x, y + arriba / 2, ALTO), (0, 0, 0), ANCHO, arriba)]
     redes += [malla(f"red_lado{k}", (centro_x + sx * ANCHO / 2, y + FONDO / 2, ALTO / 2), (0, de_pie, 0), ALTO, FONDO, float(sx))
               for k, sx in ((0, -1), (1, 1))]
+    if cae > 0:                                       # los lados siguen la caída del fondo
+        for o in redes[2:]:
+            for v in o.data.vertices:
+                v.co.y = (v.co.y + FONDO / 2) * lab3d.hondo_de_red(forma, 0.5 - v.co.x / ALTO) - FONDO / 2
+    if forma["cuerda"]:                               # la cuerda a media altura, por los lados y por atrás
+        medio = y + FONDO * lab3d.hondo_de_red(forma, 0.5)
+        izq, der = centro_x - ANCHO / 2, centro_x + ANCHO / 2
+        for a, b in (((izq, y, ALTO / 2), (izq, medio, ALTO / 2)), ((izq, medio, ALTO / 2), (der, medio, ALTO / 2)), ((der, medio, ALTO / 2), (der, y, ALTO / 2))):
+            piezas.append(S.tubo("cuerda_red", a, b, 0.035, hilo))
     # el marco que sujeta la red al piso, por los lados y por detrás: sin él, la orilla de abajo de la red se perdía contra
     # la barda del estadio (lista del 28 dic, 228)
     for sx in (-1, 1):
@@ -354,15 +366,23 @@ def raya_atras() -> None:
         piso.location.y = RAYA_ATRAS
 
 
-def porteria_lejos(con_red: bool = True, centro_x: float = 2.0) -> list:
+def banda() -> None:
+    """La línea de banda, detrás de quienes están junto al marcador (`escena_lab3d.lejos_del_saque`)."""
+    _linea((-70, 3.4), (70, 3.4))
+
+
+def porteria_lejos(con_red: bool = True, centro_x: float = 2.0, sede: str | None = None, gol: tuple | None = None) -> list:
     """La portería detrás de quien habla del gol: completa y a su medida, lejos, sobre su línea de meta, con el área grande,
     el área chica, el punto penal y la media luna. De cerca medía más que el cuadro (se veía un poste y el travesaño le
     pasaba por detrás de la cabeza), estaba parada sobre la raya de media cancha con el círculo central delante y no tenía
     áreas (lista del 28 dic: L53, L55, 131, 138 y 255). El pasto se alarga y la tribuna se va detrás de la portería, a su
-    tamaño de lejos. Regresa las líneas que la cámara debe librar: (punta, punta, nombre, clase)."""
-    info = porteria(centro_x, Y_META, con_red)
+    tamaño de lejos. Con `gol` (cuadros, fps), además cae el gol del que habla (`gol_al_fondo`). Regresa las líneas que la
+    cámara debe librar: (punta, punta, nombre, clase)."""
+    info = porteria(centro_x, Y_META, con_red, sede)
     for o in info["piezas"]:
         o["a_cuadro"], o["sin_tapar"] = "marco", 1    # la cámara la ve entera en todo el plano, y el número no la tapa
+    if gol and con_red:
+        gol_al_fondo(info, centro_x, *gol)
     _linea((-70, Y_META), (70, Y_META))               # la línea de meta
     for hondo in (5.5 * METRO, 16.5 * METRO):         # el área chica y el área grande
         medio = ANCHO / 2 + hondo
@@ -569,6 +589,29 @@ def _vuelo_a_gol(o, info: dict, f0: int, linea: int, fin, fps: int, frames: int)
         return
     E.gol_en_red(o, info, tuple(punto(ultimo)), tuple(fin), ultimo, (linea - ultimo) / fps, fps, frames, R_BALON)
     info["red"].modifiers["gancho"].falloff_radius = 2.6
+
+
+def gol_al_fondo(info: dict, centro_x: float, frames: int, fps: int) -> None:
+    """El gol del que habla la voz, en la portería del fondo: el centro desde la izquierda, el remate de cabeza y la red que lo
+    recibe (`lab3d.CENTRO_Y_REMATE`); quien lo mete llega caminando y festeja. Antes solo se veía la portería vacía (225)."""
+    sale, remata, entra = (Vector((centro_x + x, Y_META + y, z)) for x, y, z in lab3d.CENTRO_Y_REMATE)
+    f0, golpe = 1 + int(0.15 * fps), 1 + int(1.35 * fps)
+    b, _ = E.balon("futbol", tuple(sale), R_BALON, nombre="balon_gol")
+    for f in range(1, golpe + 1):
+        k = max(0, f - f0)
+        b.location = T.balistica(tuple(sale), tuple(remata), k / fps, (golpe - f0) / fps)
+        b.rotation_euler = (0.2 * k, 0.1 * k, 0)
+        b.keyframe_insert("location", frame=f)
+        b.keyframe_insert("rotation_euler", frame=f)
+    E.gol_en_red(b, info, tuple(remata), tuple(entra), golpe, 0.34, fps, frames, R_BALON)
+    pies, desde = Vector((remata.x + 0.1, remata.y - 0.75, 0.0)), Vector((remata.x - 0.9, remata.y - 3.6, 0.0))
+    d = pies - desde
+    p = P.Personaje("rematador", tuple(desde), 2.05, mira=math.atan2(d.y, d.x) + math.pi / 2, **P.prota())
+    p.de_fondo = True
+    p.dedos_actor, p.cara_actor = {"l": "relajada", "r": "relajada"}, "feliz"
+    P.correr(p, 1, golpe, fps, desde, pies)
+    if golpe < frames:
+        P.festejar(p, golpe + 1, frames, fps, p.mira0, 0.8)
 
 
 def volar(bola, f0: int, toca: int, f1: int, fps: int, v0: Vector) -> None:

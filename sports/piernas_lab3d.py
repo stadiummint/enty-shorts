@@ -33,6 +33,21 @@ PUNTA_ABAJO = 55.0            # grados: lo más que baja la punta el pie que emp
 DORSAL, PLANTAR = 20.0, -45.0  # grados: lo que un tobillo da, con la punta hacia la espinilla y hacia abajo (el pie que va en el aire)
 
 
+def cuerpo_del_festejo(brazo_l: float, brazo_r: float, ladea: float, inclina: float) -> dict:
+    """Lo que el resto del cuerpo pone en un festejo que producción posa casi solo con los brazos (lista del 28 dic, 24 y
+    95), en grados: el pecho se abre y se echa atrás con el puño arriba y se cierra al bajarlo, los hombros giran con el
+    brazo que sube y la cadera se va al lado contrario del torso (`corre_la_cadera`). Con todo en cero, nada cambia."""
+    sube = lambda b: max(0.0, min(1.0, (b - 60.0) / 100.0))
+    l, r = sube(brazo_l), sube(brazo_r)
+    alto = max(l, r)
+    return {"inclina": 1.5 * inclina - 6.0 * alto * alto, "ladea": 1.5 * ladea, "gira": 14.0 * (r * r - l * l), "cadera": -0.75 * ladea}
+
+
+def corre_la_cadera(grados: float, pierna: float) -> float:
+    """Cuánto se va de lado la cadera cuando las dos piernas, con los pies puestos, giran esos grados."""
+    return pierna * math.sin(math.radians(grados))
+
+
 # De pie con el peso en una pierna, por s: a cuánto del centro va el pie que carga, a cuánto el que descansa y cuánto se adelanta.
 # Todas las escenas usaban la primera: los pies quedaban a lo mismo en todo el Short (lista de SM del 28 dic, 26).
 POSTURAS = (

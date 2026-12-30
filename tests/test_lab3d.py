@@ -2192,7 +2192,7 @@ class Laboratorio(unittest.TestCase):
         piensa = escena.split("\ndef pensar(")[1].split("\ndef ")[0]
         self.assertIn('setdefault("a_colgar", {"l": {}, "r": {}})["l"][f] = (', piensa)
         self.assertIn('math.radians(-cuelga["brazo_l"]), math.radians(abre), 0.0), (math.radians(-cuelga["codo_l"]), 0.0, 0.0), k)', piensa)
-        self.assertIn("if f > p.pensativo[1]:", piensa)
+        self.assertIn("if f > p.pensativo[1] and not suelto:", piensa)      # a quien ya la lleva colgando no le baja (22)
         # y quien la actúa se adelanta con eso, antes de despegar lo que falte
         actua = (ROOT / "sports/actuacion_lab3d.py").read_text(encoding="utf-8")
         adelanta = actua.split("\ndef al_ir_a_colgar(act, muneco, cuadros: list")[1].split("\ndef ")[0]
@@ -2491,17 +2491,18 @@ class Laboratorio(unittest.TestCase):
         from sports import lab3d
         self.assertEqual({suyo for suyo, *_ in lab3d.EN_LA_CANCHA}, {True, False})         # de los dos equipos
         for _, a, b, tarda in lab3d.EN_LA_CANCHA:
-            self.assertGreater(math.dist(a, b) / tarda, 2.05 * 1.1)                  # llegan trotando, no parados
+            self.assertGreater(math.dist(a, b), 2.5)                                 # llegan de fuera del cuadro
+            self.assertLess(2 * math.dist(a, b) / tarda, 2.0 * 2.05)                 # sin pasar de correr a caminar al frenar
             self.assertGreater(abs(b[0]), 2.8)                                       # a los lados de los de adelante…
             self.assertTrue(0.6 < b[1] < 1.6, b)                                     # …un paso atrás y sin que los tape el marcador
 
     def test_los_estadios_tienen_nombre_uso_y_orillas_con_piezas(self):
         """Filas 118, 174, 175, 177 y 178 de la lista del 28 dic."""
         from sports import detalle_lab3d as Y, sedes_lab3d as SE
-        futbol = [k for k, f in SE.sedes().items() if f["lugar"] == "estadio"]
+        futbol = [k for k, f in SE.sedes().items() if f["lugar"] in ("estadio", "tenis")]
         self.assertEqual([k for k in futbol if k not in Y.LETREROS], [])                # cada estadio, su nombre
         self.assertGreaterEqual(len(Y.BANDERAS["molinon-1982"]), 4)                    # España 82: las banderas de su grupo
-        for clave in ("molinon-1982", "azteca", "camp-nou"):
+        for clave in ("molinon-1982", "azteca", "roland-garros", "camp-nou"):
             im = SE.telon(clave)
             self.assertGreater(Y.variacion(im, SE.PISO - 50, SE.PISO - 6), Y.MURO_VIVO, clave)
             self.assertIn(clave, SE.LETREROS_PUESTOS)
@@ -2540,6 +2541,124 @@ class Laboratorio(unittest.TestCase):
         self.assertFalse(lab3d.medida_chica({"valor": "85", "etiqueta": "CENTÍMETROS"}))
         self.assertNotIn("aparato", lab3d.plan_3d({**sc, "narration_es": "La capa mide dos milímetros."}, 1, "tenis"))
         self.assertEqual(M.revisar(M.FORMAS["poquito"]), [])
+
+    def test_el_tercio_de_arriba_no_queda_vacio(self):
+        """Filas 46, 190 y L8 de la lista del 28 dic: cielo de sobra arriba, y distinto en cada escena."""
+        from sports import lab3d
+        self.assertLess(lab3d.ASIENTO_ENTERO, 0.4)                                        # la holgura va abajo, bajo los botones
+        self.assertEqual(lab3d.arriba_vacio([0.16, 0.2, 0.24]), 0.0)
+        self.assertAlmostEqual(lab3d.arriba_vacio([0.38, 0.4, 0.2]), 0.4)                 # más de media toma
+        self.assertEqual(lab3d.arriba_vacio([0.38, 0.2, 0.2]), 0.0)                       # de paso no cuenta
+        self.assertEqual(lab3d.arriba_vacio([]), 0.0)
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertTrue('"ARRIBA_VACIO"' in escena)
+
+    def test_dos_escenas_seguidas_en_el_mismo_lugar_se_ven_del_mismo_lado(self):
+        """Fila 224 de la lista del 28 dic: la raya del campo se inclinaba al revés de una escena a la siguiente."""
+        from sports import lab3d
+        guion = {"scenes": [{"dibujo": {"lugar": "pregunta", "accion": "pensar"}}, {"dibujo": {"lugar": "bandera", "pais": "ALG"}},
+                            {"dibujo": {"lugar": "estadio", "sede": "molinon-1982", "accion": "juntos"}},
+                            {"dibujo": {"lugar": "estadio", "sede": "molinon-1982", "accion": "senalar"}},
+                            {"dibujo": {"lugar": "estadio", "sede": "azteca", "accion": "presentar"}}]}
+        self.assertEqual([d["bloque"] for d in lab3d.elenco(guion)], [0, 1, 2, 2, 3])
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertTrue('(BLOQUE[0] + salto) % 2' in escena)
+
+    def test_en_el_marcador_nadie_esta_en_el_punto_de_saque(self):
+        """Fila 223: con el círculo central debajo parecía un saque con el rival pegado al balón."""
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertTrue('or lejos_del_saque(plan, deporte):\n        campo_png = F.pasto(campo_png)' in escena)
+
+    def test_la_red_de_el_molinon_es_la_de_1982(self):
+        """Fila 226: la caja de hoy no es la portería del partido. En el cuadro del Argelia contra Alemania (junio de 1982, el mismo
+        estadio) el techo de la red es corto, la de atrás cae hacia afuera y no hay marco de caja; a media altura lleva una cuerda."""
+        from sports import lab3d
+        vieja, hoy = lab3d.red_de("molinon-1982"), lab3d.red_de(None)
+        self.assertLess(vieja["techo"], 0.6 * hoy["techo"])                      # el techo, corto
+        self.assertTrue(vieja["cuerda"] and not hoy["cuerda"])
+        self.assertAlmostEqual(lab3d.hondo_de_red(vieja, 0.0), 1.0)              # abajo, igual de honda
+        self.assertAlmostEqual(lab3d.hondo_de_red(vieja, 1.0), vieja["techo"])
+        self.assertAlmostEqual(lab3d.hondo_de_red(hoy, 0.5), 1.0)
+
+    def test_el_numero_no_manda_sobre_la_accion(self):
+        """Filas 119, 142 y 184: «10» y «2» crecían hasta 1.45 veces para llenar el ancho y salían más altos que «1982»."""
+        from sports import lab3d
+        self.assertAlmostEqual(lab3d.talla_del_numero(2.6, "senalar") * 2.6, lab3d.ALTO_NUMERO)
+        self.assertLess(lab3d.talla_del_numero(2.6, "peloteo"), lab3d.talla_del_numero(2.6, "senalar"))      # en la jugada, menos
+        self.assertEqual(lab3d.talla_del_numero(1.2, "senalar"), 1.0)                                       # nunca lo agranda
+        self.assertLess(lab3d.GRUESO_NUMERO, 0.8)
+        self.assertGreater(lab3d.ALTO_NUMERO_JUGADA, 1.4)                                                    # la cifra sigue grande (SM)
+
+    def test_el_numero_del_fondo_se_sigue_leyendo(self):
+        """SM: «cifras grandes con su etiqueta». Sobre la tribuna, a la talla de los de adelante, «40» medía el 6 % del cuadro."""
+        from sports import lab3d
+        self.assertGreater(lab3d.talla_del_numero(3.0, "peloteo", al_fondo=True) * 3.0, 1.35 * lab3d.ALTO_NUMERO_JUGADA)
+        self.assertEqual(lab3d.talla_del_numero(1.2, "peloteo", al_fondo=True), 1.0)
+
+    def test_no_todos_piensan_igual(self):
+        """Fila 22: el tenista y el futbolista pensaban con la misma pose, el puño en la barbilla y el otro brazo cruzado."""
+        from sports import lab3d
+        self.assertNotEqual(lab3d.como_piensa("futbol"), lab3d.como_piensa("tenis"))
+        todos = [lab3d.como_piensa(d) for d in ("futbol", "basquet", "tenis", "beisbol", "golf", "voleibol", "natacion", "ciclismo", "atletismo", "hockey")]
+        self.assertEqual({c: todos.count(c) for c in set(todos)}, {"cruzado": 5, "suelto": 5})
+
+    def test_el_festejo_es_de_todo_el_cuerpo(self):
+        """Filas 24 y 95: festejaba solo con los brazos. El pecho se abre con el puño arriba y la cadera va al lado contrario."""
+        from sports import piernas_lab3d as L
+        arriba, abajo = L.cuerpo_del_festejo(35, 165, -5, -4), L.cuerpo_del_festejo(35, 110, -5, 6)
+        self.assertLess(arriba["inclina"], -8)                    # se echa atrás con el puño arriba
+        self.assertGreater(abajo["inclina"], 6)                   # y se cierra al bajarlo
+        self.assertNotAlmostEqual(arriba["gira"], abajo["gira"], delta=4)
+        self.assertGreater(arriba["cadera"], 2.0)                 # el torso va a un lado y la cadera al otro
+        self.assertLess(L.cuerpo_del_festejo(35, 165, 5, -4)["cadera"], -2.0)
+        quieto = L.cuerpo_del_festejo(0, 0, 0, 0)
+        self.assertTrue(all(abs(v) < 1e-9 for v in quieto.values()))
+        # la cadera se corre y los pies se quedan: lo que se mueve es lo que las piernas giran
+        self.assertAlmostEqual(L.corre_la_cadera(3.0, 1.0), math.sin(math.radians(3.0)))
+
+    def test_la_suela_es_lo_de_abajo_del_calzado(self):
+        """L37: de espaldas los tenis eran un bloque de un color. Los anillos de la malla de los dos (medidos el 30 dic)."""
+        from sports import talla_lab3d as T
+        for bajo, dentro, fuera in ((0.0012, 0.0191, 0.0218), (-0.0018, 0.0167, 0.0196)):
+            self.assertTrue(T.es_suela(dentro, bajo))
+            self.assertFalse(T.es_suela(fuera, bajo))
+        self.assertTrue(T.es_talon((0.075, 0.040, 0.05), 0.0467, 0.075))
+        self.assertFalse(T.es_talon((0.075, 0.0, 0.05), 0.0467, 0.075))
+        self.assertFalse(T.es_talon((0.11, 0.040, 0.05), 0.0467, 0.075))
+
+    def test_cada_deporte_tiene_su_columna(self):
+        """Fila 191: el tenis y el fútbol enseñaban las cosas en la misma columna blanca con aro turquesa."""
+        from sports import lab3d
+        col = {d: lab3d.columna(d) for d in ("futbol", "tenis", "basquet", "beisbol", "golf", "voleibol")}
+        self.assertEqual(len(set(col.values())), 6)
+        lejos = lambda a, b: math.dist(a[0], b[0]) + math.dist(a[1], b[1])
+        self.assertGreater(lejos(col["futbol"], col["tenis"]), 0.8)
+        self.assertEqual(lab3d.columna("otro"), lab3d.COLUMNA)
+
+    def test_el_gol_de_1982_se_ve_en_la_porteria(self):
+        """Fila 225. Según la DFB: centro de Littbarski desde la izquierda y Hrubesch la empuja «con cabeza y rodilla»."""
+        from sports import lab3d
+        sc = {"narration_es": "El gol cayó a los diez minutos, y Argelia quedó fuera.",
+              "dibujo": {"lugar": "estadio", "sede": "molinon-1982", "accion": "senalar", "porteria": True, "cifra": {"valor": "10", "etiqueta": "MINUTOS"}}}
+        self.assertTrue(lab3d.plan_3d(sc, 3, "futbol").get("gol"))
+        self.assertNotIn("gol", lab3d.plan_3d({**sc, "narration_es": "Faltaban diez minutos."}, 3, "futbol"))
+        otra = {**sc, "dibujo": {**sc["dibujo"], "sede": "azteca"}}
+        self.assertNotIn("gol", lab3d.plan_3d(otra, 3, "futbol"))                # de otro gol no se inventa cómo fue
+        centro, remate, entra = lab3d.CENTRO_Y_REMATE
+        self.assertLess(centro[0], remate[0] - 8)                                # viene de la izquierda del ataque
+        self.assertTrue(3.2 < remate[2] < 4.4 and entra[2] < 2.44 * 2.4 and abs(entra[0]) < 7.32 * 1.2)   # a la cabeza, y entra
+
+    def test_las_toneladas_dicen_de_que_y_para_cuanto(self):
+        """Fila 205: «40 TONELADAS» no decía de qué ni que son para las veinte canchas."""
+        import json
+        from sports import config, lab3d
+        g = json.loads(next(config.GUIONES.glob("119-*.json")).read_text(encoding="utf-8"))
+        plan = lab3d.plan_3d(g["scenes"][3], 3, "tenis")
+        self.assertEqual(plan["palabra"], {"es": "TONELADAS DE LADRILLO", "en": "TONS OF BRICK"})
+        self.assertEqual(plan["detalle"], {"es": "PARA 20 CANCHAS", "en": "FOR 20 COURTS"})
+        metros = {"narration_es": "Muchas miden tres metros de fondo.", "narration_en": "Many are three meters deep.",
+                  "dibujo": {"lugar": "alberca", "cifra": {"valor": "3", "etiqueta": "METROS", "etiqueta_en": "METERS"}}}
+        self.assertEqual(lab3d.plan_3d(metros, 1, "natacion")["palabra"]["es"], "METROS")       # solo lo que se pesa o se vierte
 
     def test_el_marcador_va_parado_en_dos_postes(self):
         """Fila 125 de la lista del 28 dic: «el marcador aparece suspendido sin una integración física clara con el estadio»."""
@@ -3658,7 +3777,7 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("1.5 * j) / 0.2) ** 2) for j in range(6))", pensar)
         self.assertIn("for j in range(4)]", fuente.split("def de_pie(")[1].split("\ndef ")[0])
         # y al soltar el codo, la mano baja rodeando la cadera, no a través de ella (BRAZO_ATRAVIESA_CUERPO en una pregunta larga)
-        self.assertIn("codo.lerp(colgada, k) + rodeo", pensar)
+        self.assertIn("codo.lerp(colgada, baja) + rodeo", pensar)
 
     def test_botar_la_pelota_se_ve_y_no_tapa_la_cara(self):
         # quien bota la pelota en la raqueta la llevaba al pecho: desde enfrente la raqueta era una raya y, desde abajo, la
@@ -3719,7 +3838,7 @@ class Laboratorio(unittest.TestCase):
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         piso, cuerpo, altos = _constantes("escena_lab3d.py", "CIFRA_SOBRE_OBJETO")[0], _cuerpos(), _altos()
         senala = fuente.split("def _senala(")[1].split("\ndef ")[0]
-        self.assertIn('P.Personaje("senala", (-0.55 if capas else -1.3 if nombre else -0.7, 0.0, 0), 2.3,', senala)
+        self.assertIn('P.Personaje("senala", (-0.55 if capas else -1.3 if nombre or ladrillo else -0.7, 0.0, 0), 2.3,', senala)
         # la coronilla del muñeco de 2.3 queda en 4.22 (1.836 tamaños); la de Snow, 0.19 tamaños más arriba (`_sube_cabeza`)
         extra = (cuerpo["snow"]["barbilla"][2] + altos["snow"]) - (cuerpo[None]["barbilla"][2] + altos[None])
         self.assertGreaterEqual(piso - (1.836 + extra) * 2.3, 0.75)
@@ -4269,7 +4388,7 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("SUELTA_LA_POSE", pensar)                   # el muñeco y quien lo actúa sueltan la pose en el mismo tiempo
         self.assertIn("_colgando(s, 1, t", pensar)                # la izquierda baja a colgar como cuelga cualquier brazo
         self.assertIn("p._abre_sin_choque(1, ", pensar)           # sin meterse en su cadera
-        self.assertIn('suelto_l=f > p.pensativo[1]', pensar)        # y quien lo actúa la cuelga de su propio hombro
+        self.assertIn('suelto_l=suelto or f > p.pensativo[1]', pensar)        # y quien lo actúa la cuelga de su propio hombro
         self.assertNotIn("0.93 * (quien", pensar)                 # ya no va a un punto fijo con el codo doblado
         vestir = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
         self.assertIn("A.medir_munecas(act, vistos, p)", vestir)

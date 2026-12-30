@@ -14,7 +14,8 @@ import random
 # el nombre que se lee en el letrero de cada sede. Solo el del lugar: sin escudos, clubes ni patrocinadores (regla de SM)
 LETREROS = {"azteca": "ESTADIO AZTECA", "centenario": "ESTADIO CENTENARIO", "maracana-1950": "MARACANÃ", "bernabeu-1990": "SANTIAGO BERNABÉU",
             "stamford-bridge-1937": "STAMFORD BRIDGE", "molinon-1982": "EL MOLINÓN", "wembley-1966": "WEMBLEY", "wembley": "WEMBLEY",
-            "bombonera": "LA BOMBONERA", "camp-nou": "CAMP NOU"}
+            "bombonera": "LA BOMBONERA", "camp-nou": "CAMP NOU",
+            "roland-garros": "ROLAND GARROS", "wimbledon": "WIMBLEDON", "arthur-ashe": "ARTHUR ASHE"}
 # las banderas de los países de ese torneo que ondean sobre el techo: las del grupo que jugó ahí y la del anfitrión.
 # ("h" a lo ancho o "v" a lo alto, colores)
 PAISES = {"ESP": ("h", ((198, 40, 44), (240, 190, 50), (240, 190, 50), (198, 40, 44))), "GER": ("h", ((26, 26, 30), (206, 38, 44), (240, 190, 50))),
@@ -22,10 +23,12 @@ PAISES = {"ESP": ("h", ((198, 40, 44), (240, 190, 50), (240, 190, 50), (198, 40,
           "CHI": ("h", ((240, 240, 236), (206, 38, 44))), "MEX": ("v", ((24, 112, 66), (240, 240, 236), (198, 40, 44))),
           "ARG": ("h", ((120, 178, 224), (240, 240, 236), (120, 178, 224))), "ENG": ("cruz", ((240, 240, 236), (206, 38, 44))),
           "URU": ("h", ((240, 240, 236), (60, 110, 190), (240, 240, 236), (60, 110, 190), (240, 240, 236))),
-          "BRA": ("h", ((34, 138, 74),)), "ITA": ("v", ((24, 128, 74), (240, 240, 236), (206, 38, 44)))}
+          "BRA": ("h", ((34, 138, 74),)), "ITA": ("v", ((24, 128, 74), (240, 240, 236), (206, 38, 44))),
+          "FRA": ("v", ((38, 66, 150), (240, 240, 236), (206, 38, 44)))}
 BANDERAS = {"molinon-1982": ("ESP", "GER", "AUT", "ALG", "CHI"), "azteca": ("MEX", "ARG", "GER", "ENG", "ITA"),
             "centenario": ("URU", "ARG", "CHI", "BRA", "MEX"),
-            "maracana-1950": ("BRA", "URU", "ESP", "MEX", "CHI")}
+            "maracana-1950": ("BRA", "URU", "ESP", "MEX", "CHI"),
+            "roland-garros": ("FRA", "ESP", "ITA", "FRA", "ARG")}
 MURO_VIVO = 2.2        # lo menos que varía de tono (de 0 a 255) un muro a lo largo, para no verse de un solo color
 TECHO_VIVO = 4         # lo menos que sobresale algo de la orilla del techo en el ancho de un cuadro, en piezas
 
@@ -87,7 +90,7 @@ def bocas(d, x0: float, x1: float, arriba, abajo, luz, concreto: tuple, semilla:
     r, x, hay = random.Random(semilla), x0 + 180, []
     while x < x1:
         y1 = abajo(x)
-        h = (y1 - arriba(x)) * 0.52
+        h = min(118.0, (y1 - arriba(x)) * 0.52)                                  # la altura de una puerta, no de media grada
         w = h * 0.62
         d.rectangle((x - w / 2 - 6, y1 - h - 6, x + w / 2 + 6, y1), fill=luz(concreto, 0.92))
         d.rectangle((x - w / 2, y1 - h, x + w / 2, y1), fill=luz((38, 40, 52), 1.0))

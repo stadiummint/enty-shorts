@@ -313,6 +313,22 @@ HITOS = {"torre_homenajes": _torre_homenajes, "torres_gemelas": _torres_gemelas,
 
 # ---------------------------------------------------------------- estadios de futbol, armados con su ficha
 
+def _remata(t: Telon, orilla, concreto: tuple) -> None:
+    """Lo que va sobre la orilla de arriba de un estadio: sus piezas, las banderas y su nombre."""
+    REMATES_PUESTOS[:] = Y.remates(t.d, 0, W, orilla, t.luz, 61, _k(concreto, 0.62))
+    paises, puestas = Y.BANDERAS.get(t.clave, ()), 0
+    for k in range(-9, 16) if paises else ():
+        x = t.x(0.02 + 0.185 * k)
+        if any(abs(x - t.x(u)) < 230 for u in LETRERO_EN):       # la tela no va detrás del letrero
+            continue
+        Y.bandera(t.d, x, orilla(x), paises[puestas % len(paises)], t.luz)
+        puestas += 1
+    if t.clave in Y.LETREROS:
+        for u in LETRERO_EN:
+            LETREROS_PUESTOS[t.clave] = Y.letrero(t.im, t.x(u), orilla(t.x(u)), Y.LETREROS[t.clave], t.luz, str(config.FONT),
+                                                  patas=92 if t.noche else 16)         # de noche, arriba de los reflectores
+
+
 def _estadio(t: Telon, f: dict) -> None:
     curva, concreto, asientos = f.get("curva", 0.03), _hx(f["concreto"]), _hx(f["asientos"])
     colores = [_hx(c) for c in f["publico"]]
@@ -372,17 +388,7 @@ def _estadio(t: Telon, f: dict) -> None:
 
     def orilla(x):
         return t.yc(v, x, c)
-    REMATES_PUESTOS[:] = Y.remates(t.d, 0, W, orilla, t.luz, 61, _k(concreto, 0.62))
-    paises = Y.BANDERAS.get(t.clave, ())
-    for k in range(-9, 16) if paises else ():
-        x = t.x(0.02 + 0.185 * k)
-        if any(abs(x - t.x(u)) < 230 for u in LETRERO_EN):       # la tela no va detrás del letrero
-            continue
-        Y.bandera(t.d, x, orilla(x), paises[k % len(paises)], t.luz)
-    if t.clave in Y.LETREROS:
-        for u in LETRERO_EN:
-            LETREROS_PUESTOS[t.clave] = Y.letrero(t.im, t.x(u), orilla(t.x(u)), Y.LETREROS[t.clave], t.luz, str(config.FONT),
-                                                  patas=92 if t.noche else 16)         # de noche, arriba de los reflectores
+    _remata(t, orilla, concreto)
     if t.noche:
         v = f.get("techo_y", alto - 0.02) + (0.036 if techo else -0.02)
         t.brillos([(t.x(u), t.yc(v, t.x(u), curva)) for u in (0.06 + 0.11 * k for k in range(-14, 23))])
@@ -558,6 +564,7 @@ def _ashe(t: Telon, f: dict) -> None:
         x, x2, x3 = (t.x((k + q) / 16) for q in (0, 0.5, 1))
         t.raya([(x, t.yc(0.198, x, c)), (x2, t.yc(0.224, x2, c)), (x3, t.yc(0.198, x3, c))], (247, 247, 252), 7)
     t.sombra(0.224, 0.27, c, 0.4)
+    _remata(t, lambda x: t.yc(0.165, x, c), (204, 212, 224))
     t.barda((26, 56, 112), 96)
 
 
@@ -572,6 +579,7 @@ def _wimbledon(t: Telon, f: dict) -> None:
     t.sombra(0.29, 0.35, c, 0.55)
     t.banda(0.235, 0.29, c, verde, 0.95, 0.6)
     t.banda(0.220, 0.238, c, (237, 240, 235), 1.05, 0.9)
+    _remata(t, lambda x: t.yc(0.220, x, c), (150, 158, 150))
     t.barda(verde, 100)
 
 
@@ -586,6 +594,7 @@ def _roland(t: Telon, f: dict) -> None:
     for k in range(-16, 27):                          # los pasillos y sus muros de concreto claro
         x = t.x(0.1 + 0.27 * k)
         t.poli([(x - 9, t.yc(0.392, x, c)), (x + 9, t.yc(0.392, x, c)), (x + 11, t.yc(0.41, x, c)), (x - 11, t.yc(0.41, x, c))], (70, 66, 62))
+    _remata(t, lambda x: t.yc(0.266, x, c), (224, 217, 203))
     t.barda((24, 92, 70), 118)
 
 

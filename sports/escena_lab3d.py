@@ -95,6 +95,16 @@ def _pose_anotada(self, f: int, **a):
         for lado in "lr":
             if f"abre_{lado}" in a and not a.get(f"eul_hombro_{lado}"):
                 a[f"abre_{lado}"] = manos_lab3d.cruza_al_patear(a[f"abre_{lado}"], a.get(f"brazo_{lado}", 0.0))
+    if self.__dict__.get("jugada") == "festejar":    # el festejo es de todo el cuerpo, no solo de los brazos (24 y 95)
+        pone = piernas_lab3d.cuerpo_del_festejo(a.get("brazo_l", 0.0), a.get("brazo_r", 0.0), a.get("ladea", 0.0), a.get("inclina", 0.0))
+        for n in ("inclina", "ladea"):
+            a[n] = pone[n]
+        a["gira"] = a.get("gira", 0.0) + pone["gira"]
+        if "pos" in a:                               # la cadera se va de lado y las piernas giran lo mismo: los pies no se mueven
+            va = piernas_lab3d.corre_la_cadera(pone["cadera"], self.muslo_l + self.pierna_l)
+            mira = a.get("mira", self.mira0)
+            a["pos"] = Vector(a["pos"]) + Vector((math.cos(mira), math.sin(mira), 0.0)) * va
+            a["abrep_l"], a["abrep_r"] = a.get("abrep_l", 0.0) + pone["cadera"], a.get("abrep_r", 0.0) - pone["cadera"]
     hecho = _POSE(self, f, **a)
     self.__dict__.setdefault("giros", {})[f] = tuple((tuple(self.j[f"hombro_{lado}"].rotation_euler), tuple(self.j[f"codo_{lado}"].rotation_euler))
                                                      for lado in "lr")
@@ -966,17 +976,17 @@ def enfocar(punto) -> None:
 
 
 def pedestal(x: float, y: float, alto: float, radio: float = 0.75):
-    """Columna blanca con un aro turquesa arriba (el aro va por fuera: nunca comparte cara con la columna)."""
+    """Columna con los colores del deporte (`lab3d.columna`) y un aro arriba (el aro va por fuera: nunca comparte cara con la columna)."""
     bpy.ops.mesh.primitive_cylinder_add(radius=radio, depth=alto, location=(x, y, alto / 2), vertices=64)
     c = bpy.context.object
     c.name = "pedestal"
-    c.data.materials.append(E.material("lab_pedestal", (0.9, 0.9, 0.93), 0.45))
+    c.data.materials.append(E.material("lab_pedestal", lab3d.columna(DEPORTE)[0], 0.45))
     bev = c.modifiers.new("bisel", "BEVEL")
     bev.width, bev.segments = 0.04, 3
     bpy.ops.mesh.primitive_torus_add(major_radius=radio + 0.01, minor_radius=0.05, location=(x, y, alto - 0.12))
     aro = bpy.context.object
     aro.name = "pedestal_aro"
-    aro.data.materials.append(E.material("lab_pedestal_b", E.TURQ, 0.4))
+    aro.data.materials.append(E.material("lab_pedestal_b", lab3d.columna(DEPORTE)[1], 0.4))
     aro["sin_choque"] = 1
     return c
 
@@ -1150,7 +1160,9 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
         acento = sum(math.exp(-((t - explica - d) / 0.16) ** 2) for d in (1.15, 2.25, 3.6, 4.85, 6.2, 7.45, 8.8, 10.1))
         # la mano abierta sale hacia un lado y al frente, a la altura del pecho, con el codo despegado del cuerpo (pegada
         # al hombro, con el codo cerrado, parecía que se tocaba la oreja)
-        abierta = hombro + Vector((sx * abre, -0.66, -0.26 - 0.1 * acento)) * alcance * s
+        # con la medida entre los dedos, la mano sube junto a la cara: a la altura del pecho y de punta no se leía
+        fuera = (sx * 0.52, -0.5, 0.2 - 0.06 * acento) if muestra == "poquito" else (sx * abre, -0.66, -0.26 - 0.1 * acento)
+        abierta = hombro + Vector(fuera) * alcance * s
         polo = Vector((sx * 0.6, 0.6, -0.4)).lerp(Vector((sx * 0.3, 0.45, -1.0)), k)       # al explicar, el codo abajo
         prev, (eh, ec) = P._brazo_hacia(s, sx, punta.lerp(abierta, k), prev, polo=tuple(polo))
         # mira lo que señala, luego a la cámara; cuando abre la mano vuelve a ver el dato un momento
@@ -1193,6 +1205,7 @@ def pensar(p, f0: int, f1: int, fps: int, peso: int = -1) -> None:
     dura = (f1 - f0) / fps
     idea = max(2.3, 0.56 * dura) if dura > 3.3 else 99.0
     p.pensativo = (f0, min(f1, f0 + int(idea * fps)), int(round(SUELTA_LA_POSE * fps)) if idea < 90 else 0)
+    p.piensa_suelto = suelto = lab3d.como_piensa(DEPORTE) == "suelto"      # la otra mano cuelga en vez de sostener el codo (22)
     p.cara_actor = "duda"                           # piensa con cara de duda: sonreía, y no se leía que no sabe (28 y 107)
     if idea < 90:
         fi = f0 + int(idea * fps)
@@ -1213,6 +1226,8 @@ def pensar(p, f0: int, f1: int, fps: int, peso: int = -1) -> None:
         pr, (hr, cr) = P._brazo_hacia(s, -1, puno.lerp(dedo, k), pr, polo=tuple(Vector((-0.35, -0.35, -0.9)).lerp(Vector((-0.5, 0.4, -0.8)), k)))
         busca, duda = math.sin(2 * math.pi * 0.33 * t), math.sin(2 * math.pi * 0.19 * t + 0.6)
         ladea = (2.5 + 1.2 * duda) * (1 - k) - 1.5 * k
+        if suelto:                                       # sin el codo sostenido se ladea hacia el otro lado y más erguido
+            ladea = (-3.0 + 1.2 * duda) * (1 - k) - 1.5 * k
         inclina = (3.0 - 2.0 * math.cos(2 * math.pi * 0.26 * t)) * (1 - k) + 1.0 * k          # se acerca y se aleja mientras piensa
         # la izquierda, de debajo del codo a colgar: va a donde la deja el brazo que cuelga (`_colgando`, abierto lo justo
         # para no entrar en su cadera), con el codo hacia donde ese brazo lo lleva. Baja por delante y por fuera: en línea
@@ -1222,15 +1237,16 @@ def pensar(p, f0: int, f1: int, fps: int, peso: int = -1) -> None:
         alto = Euler((math.radians(-cuelga["brazo_l"]), math.radians(abre), 0.0), "XYZ").to_matrix()
         codo_c = hombro + alto @ Vector((0.0, 0.0, -0.28 * s))
         colgada = codo_c + alto @ Euler((math.radians(-cuelga["codo_l"]), 0.0, 0.0), "XYZ").to_matrix() @ Vector((0.0, 0.0, -0.29 * s))
-        rodeo = Vector((0.05 * s, -0.09 * s, 0.0)) * math.sin(math.pi * k)
-        pl, (hl, cl) = P._brazo_hacia(s, 1, codo.lerp(colgada, k) + rodeo, pl,
-                                      polo=tuple(Vector((0.8, 0.1, -0.6)).lerp((codo_c - hombro).normalized(), k)))
-        if f > p.pensativo[1]:                          # a dónde va esa mano (los giros del brazo ya colgado) y qué parte de la
+        baja = 1.0 if suelto else k
+        rodeo = Vector((0.05 * s, -0.09 * s, 0.0)) * math.sin(math.pi * baja)
+        pl, (hl, cl) = P._brazo_hacia(s, 1, codo.lerp(colgada, baja) + rodeo, pl,
+                                      polo=tuple(Vector((0.8, 0.1, -0.6)).lerp((codo_c - hombro).normalized(), baja)))
+        if f > p.pensativo[1] and not suelto:                          # a dónde va esa mano (los giros del brazo ya colgado) y qué parte de la
             p.__dict__.setdefault("a_colgar", {"l": {}, "r": {}})["l"][f] = (             # bajada lleva: actuacion_lab3d.al_ir_a_colgar
                 (math.radians(-cuelga["brazo_l"]), math.radians(abre), 0.0), (math.radians(-cuelga["codo_l"]), 0.0, 0.0), k)
         ve = k * (1 - _suave((t - idea - 1.3) / 0.4))                  # voltea a ver el objeto y regresa a la cámara
         # la izquierda ya baja a colgar, o cuelga: va suelta, como cualquier brazo que cuelga
-        p.pose(f, mira=p.mira0, eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, suelto_l=f > p.pensativo[1],
+        p.pose(f, mira=p.mira0, eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, suelto_l=suelto or f > p.pensativo[1],
                cabeza=(-5 - 2.5 * busca) * (1 - k) - 3 * k + 3.5 * acento * k, cabeza_gira=(11 + 6 * duda) * (1 - k) + 24 * ve + 3 * k,
                ladea=ladea, inclina=inclina, **_apoyo(p, t, peso, 0.3))
 
@@ -1349,7 +1365,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     E._TEX["futbol"] = F.texturas_balon(E.TEX)[0]
     if lab3d.es_tiro(plan, deporte) and not (plan.get("cifra") or {}).get("valor") and (plan.get("porteria") or plan.get("desde")):
         campo_png = F.pasto(campo_png)
-    if habla_ante_la_porteria(plan, deporte) or bandera_al_aire(plan, deporte):
+    if habla_ante_la_porteria(plan, deporte) or bandera_al_aire(plan, deporte) or lejos_del_saque(plan, deporte):
         campo_png = F.pasto(campo_png)
     color = lab3d.PLAYERAS.get(plan.get("camiseta"))
     if color:
@@ -1403,6 +1419,12 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
 
 SIN_CANCHA = {"taller", "fabrica", "playa", "sala_tv", "parque"}       # ahí el piso no es el de la cancha
 HABLAN = {"senalar", "presentar", "pensar"}                            # quien lo hace está de pie, hablándole a la cámara
+
+
+def lejos_del_saque(plan: dict, deporte: str) -> bool:
+    """El marcador con los dos rivales y su balón va junto a la banda, sin el círculo central: ahí parecía un saque de centro
+    con el rival encima del balón (lista del 28 dic, 223; la regla pide 9.15 m)."""
+    return bool(plan.get("marcador")) and deporte == "futbol"
 
 
 def habla_ante_la_porteria(plan: dict, deporte: str) -> bool:
@@ -1556,7 +1578,7 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                 ocupadas[lado].update(f for f in ag["ruta"] if "suelta" not in ag or f <= ag["suelta"][0])
         for lado in ocupadas:                                    # y lo que sigue a la mano del muñeco (el palo, el trofeo)
             ocupadas[lado].update(getattr(p, "lleva", {}).get(lado, ()))
-            if getattr(p, "pensativo", False):
+            if getattr(p, "pensativo", False) and not (lado == "l" and getattr(p, "piensa_suelto", False)):
                 ocupadas[lado].update(range(p.pensativo[0], p.pensativo[1] + 1))
         # lo que producción le colgó de la mano al muñeco (el bate, el palo) se escondió con él: otra vez a la vista
         utileria = _ensenar_utileria(act, p)
@@ -1599,7 +1621,7 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         if getattr(p, "abrigado", False) and not ficha and act.nombre == "rain":     # agachada sobre el hielo, se paraba como antena
             act.colgar_cola(cuadros)
         if getattr(p, "con_patines", False) and not ficha:                           # la bota del patín, no un tenis con cuchilla
-            R.botines(act, (0.02, 0.02, 0.024))
+            R.botines(act, (0.02, 0.02, 0.024), aparte=False)
         # el short, ya cortado: entre su orilla y el muslo no queda un hueco por el que se vea lo de adentro, negro (97)
         hueco = R.hueco_del_short(act)
         if hueco is not None and hueco > R.HUECO:
@@ -1661,7 +1683,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                     print(f"   {'✗ BALON_PEGADO_A_LA_ROPA' if claro < manos_lab3d.LEJOS_DE_LA_ROPA else '✓ el balón va despegado de la ropa:'} "
                           f"{act.nombre} cuadro {cuadro}: lo más cerca, a {claro * 1000:.0f} mm suyos de su ropa", flush=True)
         if getattr(p, "pensativo", False):                   # el puño toca la barbilla y la otra mano sostiene el codo, medidos
-            lejos = A.pensativo(act, [f for f in cuadros if p.pensativo[0] <= f < p.pensativo[1] + p.pensativo[2]], *p.pensativo[1:])
+            lejos = A.pensativo(act, [f for f in cuadros if p.pensativo[0] <= f < p.pensativo[1] + p.pensativo[2]], *p.pensativo[1:],
+                                sostiene=not getattr(p, "piensa_suelto", False))
             peor = max(lejos, default=0.0)
             print(f"   {'✗ MANO_LEJOS_DE_LA_BARBILLA' if peor > TOPE_BARBILLA else '✓ el puño toca la barbilla'}: {peor * 100:.1f} cm del actor", flush=True)
         if getattr(p, "mirada", None):                       # los ojos van a lo que mira (el balón que sostiene, lo que señala)
@@ -1903,6 +1926,7 @@ def _camara_sin_freno(cam) -> None:
 
 # ---------------------------------------------------------------- la cámara del laboratorio
 
+BLOQUE = [0]                            # y en qué lugar seguido va (lab3d.elenco): en el mismo, la cámara no cambia de lado
 IDX = [0]                               # qué escena del Short es: de una a otra cambian el ángulo, la altura y el movimiento
 SLUG = [""]
 DIRIGIDA = [False]                      # si a esta escena la encuadró `dirigir` (a esas se les miden las reglas de encuadre)
@@ -2521,7 +2545,7 @@ def dirigir(r: dict, frames: int) -> list:
     nombres = [m[0] for m in MOVIMIENTOS]
     salto = sum(map(ord, SLUG[0])) % 6
     cual = nombres.index(r["movimiento"]) if r.get("movimiento") in nombres else (IDX[0] * 5 + salto) % 6
-    lado = r.get("lado") or (1 if (IDX[0] + salto) % 2 else -1)
+    lado = r.get("lado") or (1 if (BLOQUE[0] + salto) % 2 else -1)
     # el movimiento que le toca a la escena; si desde ahí una línea del lugar pasa por una coyuntura o por el eje de alguien,
     # el mismo movimiento un poco más arriba o más abajo o por el otro lado, y solo si ninguno queda limpio, el siguiente
     orden = [(cual, lado), (cual, -lado)] + [((cual + k) % len(MOVIMIENTOS), q) for k in range(1, len(MOVIMIENTOS)) for q in (lado, -lado)]
@@ -2536,7 +2560,7 @@ def dirigir(r: dict, frames: int) -> list:
                 puntas = []
                 for az, el, lejos in (a, b):
                     for sube in range(12):                       # la cámara nunca queda al ras del piso ni debajo de él
-                        c = _encuadrar(pts, az * q, el + alza + 0.03 * sube, lente, lejos, 1.0 if plano != "entero" else 0.65, r.get("centro", 0.5))
+                        c = _encuadrar(pts, az * q, el + alza + 0.03 * sube, lente, lejos, 1.0 if plano != "entero" else lab3d.ASIENTO_ENTERO, r.get("centro", 0.5))
                         if c is None or c[0].z >= 0.55:
                             break
                     puntas.append(c)
@@ -3052,7 +3076,7 @@ def guardar_etiqueta(plan: dict, frames: int, fps: int, destino: Path) -> None:
         cuadros.append([round(v, 5) for v in _renglon()])
     sc.frame_set(1)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"palabra": plan["palabra"], "fps": fps, "entra": 0.4, "cuadros": cuadros}), encoding="utf-8")
+    destino.write_text(json.dumps({"palabra": plan["palabra"], **({"detalle": plan["detalle"]} if plan.get("detalle") else {}), "fps": fps, "entra": 0.4, "cuadros": cuadros}), encoding="utf-8")
 
 
 def revisar_textos(frames: int) -> list[dict]:
@@ -3177,7 +3201,7 @@ def revisar_escena(frames: int) -> list[dict]:
     for p, q in zip(P.PERSONAJES, quienes):
         if q and quienes.count(q) > 1:
             anota("PERSONAJES_IGUALES", p.raiz.name, q)
-    if bpy.data.objects.get("tablero"):               # el marcador, parado en el piso (125)
+    if (bpy.data.objects.get("tablero") or {}).get("texto"):      # el marcador, parado en el piso (125)
         sc.frame_set(max(1, frames // 2))
         bajan = [min((o.matrix_world @ Vector(c)).z for c in o.bound_box) for o in bpy.data.objects if o.name.startswith("tablero_poste")]
         if len(bajan) < 2 or max(bajan) > 0.02:
@@ -3469,6 +3493,7 @@ def _revisar_encuadre(anota, frames: int) -> None:
     sc = bpy.context.scene
     veces: dict = {}
     altos: dict = {}
+    techo: dict = {}                                        # en cada cuadro, dónde empieza lo primero que la escena enseña
     cuadros = sorted({*range(1, frames + 1, 5), frames})
     for f in cuadros:
         sc.frame_set(f)
@@ -3483,6 +3508,7 @@ def _revisar_encuadre(anota, frames: int) -> None:
                 continue
             pies = max(_ver((p.pie(lado).x, p.pie(lado).y, p.base.z))[1] for lado in "lr")
             altos.setdefault(f, []).append(pies - coronilla[1])
+            techo[f] = min(techo.get(f, 1.0), coronilla[1])
             if pies <= 1 - AIRE_PIES:
                 continue                                    # de cuerpo entero, con piso debajo
             corte = next((k / 50 for k in range(0, 60) if _ver((raiz.x, raiz.y, p.base.z + k / 50 * s))[1] <= 1.0), 1.2)
@@ -3492,6 +3518,8 @@ def _revisar_encuadre(anota, frames: int) -> None:
                 veces.setdefault(("CORTE_EN_LA_PIERNA", p.raiz.name, ""), []).append((f, corte))
         cosas = [o for o in bpy.data.objects if not o.hide_render and (o.get("a_cuadro") or _en_la_mano(o, f))]
         cosas += [q for q in (bpy.data.objects.get(getattr(p, "raqueta", "") or "") for p in P.PERSONAJES) if q is not None and not q.hide_render]
+        for o in cosas + [o for o in bpy.data.objects if o.get("texto") and not o.hide_render]:
+            techo[f] = min([techo.get(f, 1.0)] + [y for x, y in map(_ver, _esquinas(o)) if 0 <= x <= 1])
         for o in cosas:
             if PLANO[0] != "entero" and o.get("a_cuadro") == "pie":
                 continue
@@ -3516,6 +3544,11 @@ def _revisar_encuadre(anota, frames: int) -> None:
                 veces.setdefault(("LINEA_EN_LA_ORILLA", "una raya del piso", "la orilla de abajo"), []).append((f, 0.0))
             for nombre, _que, _donde in _pelota_en_la_cara(cam.matrix_world.translation, mira.matrix_world.translation, cam.data.lens, f, 2, 2):
                 veces.setdefault(("PELOTA_TAPA_LA_CARA", nombre, ""), []).append((f, 0.0))
+    vacio = lab3d.arriba_vacio([max(0.0, y) for _, y in sorted(techo.items())])
+    if vacio:                                               # cielo de sobra arriba (lista del 28 dic: 46, 190 y L8)
+        anota("ARRIBA_VACIO", "la orilla de arriba", hondo=vacio, f=1)
+    if os.getenv("ENTY_LAB_TECHO") and techo:
+        print("   techo:", round(sum(techo.values()) / len(techo), 3), flush=True)
     # la gente, a un tamaño que se vea: quien más ocupa del cuadro, de la coronilla a los pies (control del 29 dic)
     chicos = [(f, max(v)) for f, v in sorted(altos.items()) if max(v) < PERSONA_MINIMA]
     if altos and 2 * len(chicos) >= len(altos):
@@ -3648,6 +3681,11 @@ def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = N
     E._numero_con_unidad(str(c["valor"]), "", (x, Y_CIFRA, E._z(piso + 2)), 3.0, fps, maximo)
     if plan.get("marcador"):
         _tablero(plan, fps)
+    else:
+        n = next(o for o in reversed(bpy.data.objects) if o.get("texto") and o.name.split(".")[0] == "numero")
+        x0, x1, z0, z1 = E._caja(n)
+        k = lab3d.talla_del_numero(z1 - z0, plan.get("accion"), (y or 0.0) > 5.0)
+        _a_lo_ancho(n, (x1 - x0) * k, (z1 - z0) * k, lab3d.GRUESO_NUMERO)
     objs, _, _, abajo, arriba = _numero_abajo()
     va_arriba = bool(plan.get("palabra")) and bool(plan.get("palabra_arriba"))      # la palabra nombra al número (lab3d.palabra_arriba)
     sube = piso + (ALTO_PALABRA + AIRE if plan.get("palabra") and not va_arriba else 0.0) - abajo
@@ -3731,7 +3769,9 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
         N.montar(DE_DIA[0])
         LINEAS.extend(N.lineas())
     elif r is not None and r.get("cerca") and r.get("toma") == 4:
-        if deporte == "futbol" and not habla_ante_la_porteria(plan, deporte) and plan.get("lugar") not in SIN_CANCHA | {"bandera"}:
+        if lejos_del_saque(plan, deporte):
+            F.banda()
+        elif deporte == "futbol" and not habla_ante_la_porteria(plan, deporte) and plan.get("lugar") not in SIN_CANCHA | {"bandera"}:
             F.raya_atras()
     if not tenis:                                  # el cielo sigue arriba del telón (el tenis ya lo trae, en `montar`)
         N._cielo(_telon())
@@ -3771,6 +3811,7 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
     IDX[0], SLUG[0] = int(plan.get("idx") or 0), str(plan.get("slug") or "")
+    BLOQUE[0] = int(plan.get("bloque", IDX[0]))
     F.TOMAS.clear()
     plan = lab3d.parecido(plan)
     S.PLAYERA = plan.get("tela_playera")
@@ -3815,7 +3856,7 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
     if lugar == "carretera" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
         return C.carrera(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8))
     if habla_ante_la_porteria(plan, deporte):
-        LINEAS.extend(F.porteria_lejos(plan["porteria"] != "sin_red"))
+        LINEAS.extend(F.porteria_lejos(plan["porteria"] != "sin_red", sede=plan.get("sede"), gol=(frames, fps) if plan.get("gol") else None))
     elif plan.get("porteria") and deporte == "futbol":
         F.porteria_de_fondo(1 if accion == "senalar" else -1, plan["porteria"] != "sin_red")
     if accion == "croquet" and lugar == "golf":
@@ -4204,7 +4245,7 @@ def _juntos(plan, deporte, frames, fps):
 
 
 def _en_la_cancha(frames: int, fps: int) -> None:
-    """El partido sigue: un compañero y un rival llegan trotando a los lados del marcador y se quedan viendo la jugada. Con solo
+    """El partido sigue: un compañero y un rival llegan a los lados del marcador y se quedan viendo la jugada. Con solo
     dos personas en todo el campo no se entendía que se jugaba un partido (lista del 28 dic, 127)."""
     for i, (suyo, desde, hasta, tarda) in enumerate(lab3d.EN_LA_CANCHA):
         a, b = Vector((*desde, 0)), Vector((*hasta, 0))
@@ -4257,8 +4298,8 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
             arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.8, y=0.0)
         marco = [] if en_mesa else _marco(-2.0, 2.05, 0.5, 4.4)
     elif ladrillo and con_cifra:                   # lo que se mide, en su columna, y la medida arriba
-        pedestal(1.4, -0.4, 1.35, 0.78)
-        alto = S.ladrillo_molido(1.4, -0.4, 1.35)
+        pedestal(1.4, -0.4, 1.9, 0.78)
+        alto = S.ladrillo_molido(1.4, -0.4, 1.9)
         arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.2, y=0.0)
         objetivo, marco = Vector((1.4, -0.4, alto + 0.1)), _marco(-2.0, 2.15, 0.5, 4.4)
     elif con_cifra:
