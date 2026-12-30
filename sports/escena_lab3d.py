@@ -576,6 +576,12 @@ def _cuelga_de_la_mano(p) -> list:
     return [o for lado in "lr" for o in p.j[f"mano_{lado}"].children_recursive if o.type == "MESH" and o.name not in propias]
 
 
+def _con_goggles(p) -> bool:
+    """¿El muñeco `p` nada con goggles? Producción se los pone a quien nada (`personaje3d.gafas_de_nado`): dos lentes y su
+    banda, que cuelgan de su cabeza y se esconden con él cuando entra quien lo actúa."""
+    return any(o.name.startswith(f"{p.raiz.name}_lente") for o in p.cabeza.children)
+
+
 def _anotar_lo_que_llevan(modulo) -> None:
     """Lo que producción le pega a una mano del muñeco (`_pegar_a_mano`: el trofeo que levanta, el balón que carga) o le
     pone entre las dos (`_entre_manos`) sigue a esas manos: queda anotado en `lleva` para que quien lo actúa no saque
@@ -1509,7 +1515,9 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         if deporte == "natacion":
             act.de_nadador()
             R.gorra(act, E.material(f"lab_gorra{min(i, 1)}", ((0.72, 0.03, 0.05), (0.9, 0.9, 0.92))[min(i, 1)], 0.35))
-            if plan.get("objeto") == "goggles" and plan.get("lugar") == "alberca":
+            # los goggles: el Short que habla de ellos y quien nada con ellos de muñeco (46 nadadores de la cola del 29 dic
+            # nadaban sin goggles: los del muñeco se esconden con él)
+            if plan.get("objeto") == "goggles" and plan.get("lugar") == "alberca" or _con_goggles(p):
                 R.ponerse_goggles(E, act)
         elif getattr(p, "casco", False):
             C.casco(act, playera, E.material("lab_casco_c", (0.012, 0.013, 0.016), 0.6))
@@ -1596,6 +1604,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         if ocultas:
             print(f"   ✗ UTILERIA_OCULTA {act.nombre}: lo que {p.raiz.name.removesuffix('_raiz')} lleva en la mano no se ve "
                   f"({', '.join(ocultas)})", flush=True)
+        # y quien nada con goggles de muñeco los lleva puestos (NADADOR_SIN_GOGGLES)
+        if _con_goggles(p) and not any(o.name.startswith("goggles_puestos") for o in act.rig.children):
+            print(f"   ✗ NADADOR_SIN_GOGGLES {act.nombre}: {p.raiz.name.removesuffix('_raiz')} nada con goggles y quien lo actúa no "
+                  f"los lleva", flush=True)
         # las manos se miden solo en los cuadros en que sale a cuadro: quien espera su toma escondido no cuenta (082)
         vistos = manos_lab3d.a_la_vista(cuadros, F.tomas_de(p))
         # contra el pantalón y la pierna: ninguna va metida en la tela (MANO_EN_LA_ROPA, 114)

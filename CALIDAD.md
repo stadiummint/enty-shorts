@@ -240,6 +240,14 @@ jabalina) llevaban su forma solo en el primer cuadro y en el último de cada ped
 medio, donde se unen dos pedazos (el meñique, de 38 a 72 grados): la forma va ahora en cada cuadro y `DEDOS_A_BRINCOS` lo mide al
 vestir (una falange que gira más de 30 grados de un cuadro al siguiente).
 
+Los goggles de quien nada (30 dic). Producción le pone goggles al muñeco que nada (`personaje3d.gafas_de_nado`: dos lentes y su
+banda, que cuelgan de su cabeza) y, al entrar quien lo actúa, se escondían con el muñeco: quien actúa solo los llevaba en el
+Short que habla de ellos (`objeto: goggles`). En la cola del 29 dic eran 46 nadadores sin goggles. Ahora los lleva quien dobla a
+un muñeco que los trae (`escena_lab3d._con_goggles`) y `NADADOR_SIN_GOGGLES` lo mide al vestir (el muñeco nada con goggles y
+quien lo actúa no los lleva). Comprobado el 30 dic con la escena de los tres estilos de 154, armada como al renderizar: las tres
+los llevan y la regla no marca; se abrieron el cuadro 60 entero y un acercamiento a cada cabeza (a la que nada de espalda se le
+ven sobre los ojos; a las dos que van boca abajo, la banda sobre la gorra). Son cuadros fijos.
+
 Saltos entre una jugada y la siguiente (29 dic). El control mide, cuadro por cuadro y con la misma cuenta de `BRAZO_A_BRINCOS`
 (`manos_lab3d.escalones`), el rumbo de cada pierna (`PIERNA_A_BRINCOS`) y el cuerpo entero (`CUERPO_A_BRINCOS`: el torso que
 voltea, se inclina o se ladea, el giro de la cabeza sobre el torso y lo que viaja la cadera en cada cuadro, en centésimas del alto
@@ -722,6 +730,7 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D: con las manos en la cintura, las muñecas resbalaban de 7 a 8 cm por la cadera al voltear el torso y el puño quedaba en el aire, de 21 a 49 mm | Guion 105, medido con quien lo actúa, 29 dic | el apoyo es un punto fijo de la cadera (`manos_lab3d.visto_del_torso`) y la mano se arrima a la tela sin pasarse (`manos_lab3d.arrimo`); regla `MANO_LEJOS_DE_LA_CADERA` |
 | Laboratorio 3D: en la pregunta que abre cada Short, quien piensa giraba el antebrazo 105 grados de los 85 que puede y, al ocurrírsele la idea, las muñecas saltaban de 3 a 5 cm en un cuadro | La pregunta de 119 y 093, medida con quien la actúa, 29 dic | `manos_lab3d.tocar` (la mano pide lo que su brazo puede) y `manos_lab3d.soltando` (la pose se suelta poco a poco) |
 | Laboratorio 3D: el palo del portero de hockey quedaba a 36 mm de la mano de quien lo actúa; los dedos sobre la raqueta o el manubrio cambiaban de forma donde se unen dos pedazos del video | Reglas nuevas del vestir, 29 dic | `manos_lab3d.al_alcance`; la forma de los dedos va en cada cuadro; reglas `COSA_FUERA_DE_LA_MANO` y `DEDOS_A_BRINCOS` |
+| Laboratorio 3D: con quien lo actúa, quien nada iba sin goggles (los del muñeco se esconden con él): 46 nadadores de la cola | Censo de la cola, 29 dic; la escena de los tres estilos de 154 armada como al renderizar, 30 dic | quien dobla a un muñeco con goggles los lleva puestos (`escena_lab3d._con_goggles`, `ropa_lab3d.ponerse_goggles`); regla `NADADOR_SIN_GOGGLES` al vestir |
 
 ## Lo que sigue (para llegar a calidad de película)
 

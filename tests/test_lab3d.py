@@ -2376,6 +2376,26 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("UTILERIA_SIN_MARCA", calidad)
         self.assertIn("UTILERIA_OCULTA", calidad)
 
+    def test_quien_nada_con_goggles_los_lleva_tambien_con_quien_lo_actua(self):
+        """Censo de la cola del 29 dic: producción le pone goggles a quien nada (`personaje3d.gafas_de_nado`: sus lentes
+        cuelgan de la cabeza del muñeco) y, cuando entra quien lo actúa, el muñeco se esconde con ellos: 46 nadadores de la
+        cola nadaban con gorra y sin goggles. Solo se los ponía el Short que habla de goggles. Quien los lleva de muñeco los
+        lleva también quien lo actúa, y al vestir se mide (NADADOR_SIN_GOGGLES)."""
+        produccion = (ROOT / "sports/personaje3d.py").read_text(encoding="utf-8")
+        gafas = produccion.split("\ndef gafas_de_nado(")[1].split("\ndef ")[0]
+        self.assertIn('f"{p.raiz.name}_lente{sx}", p.cabeza', gafas)       # así se reconocen: cuelgan de su cabeza
+        for archivo in ("escena3d.py", "alberca_lab3d.py"):               # quienes nadan en la alberca
+            self.assertIn("P.gafas_de_nado(p)", (ROOT / "sports" / archivo).read_text(encoding="utf-8"))
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        con = escena.split("\ndef _con_goggles(")[1].split("\ndef ")[0]
+        self.assertIn("_lente", con)
+        self.assertIn("p.cabeza.children", con)
+        vestir = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertRegex(vestir, r"if [^\n]*_con_goggles\(p\)[^\n]*:\n\s+R\.ponerse_goggles\(E, act\)")
+        self.assertIn('plan.get("objeto") == "goggles"', vestir)            # y el Short que habla de ellos, como antes
+        self.assertIn("NADADOR_SIN_GOGGLES", vestir)                        # al vestir se mide que sí los lleve
+        self.assertIn("NADADOR_SIN_GOGGLES", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
     def test_los_dedos_de_lo_que_se_agarra_no_cambian_donde_se_unen_los_trozos(self):
         """29 dic, al seguir cuadro por cuadro la mano de la raqueta: la forma de los dedos sobre algo delgado (la raqueta,
         el manubrio, la jabalina) se dejaba solo en el primer cuadro y en el último de los que se visten, y los de en
