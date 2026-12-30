@@ -2493,8 +2493,8 @@ class Laboratorio(unittest.TestCase):
         for _, a, b, tarda in lab3d.EN_LA_CANCHA:
             self.assertGreater(math.dist(a, b), 2.5)                                 # llegan de fuera del cuadro
             self.assertLess(2 * math.dist(a, b) / tarda, 2.0 * 2.05)                 # sin pasar de correr a caminar al frenar
-            self.assertGreater(abs(b[0]), 2.8)                                       # a los lados de los de adelante…
-            self.assertTrue(0.6 < b[1] < 1.6, b)                                     # …un paso atrás y sin que los tape el marcador
+            self.assertTrue(2.2 < abs(b[0]) < 2.7, b)                                # a los lados de los de adelante, enteros en el cuadro:
+            self.assertTrue(2.0 < b[1] < 3.6, b)                                     # más afuera, la orilla partía a uno por la mitad (30 dic)
 
     def test_los_estadios_tienen_nombre_uso_y_orillas_con_piezas(self):
         """Filas 118, 174, 175, 177 y 178 de la lista del 28 dic."""
@@ -2643,6 +2643,15 @@ class Laboratorio(unittest.TestCase):
         for t0 in (1.2, 1.6, 2.4, 3.5, 5.0):
             puntos = [T.brazos(quien, T.pose(t0 + 0.1 * k))["puno"] for k in range(21)]
             self.assertGreater(max(math.dist(q, puntos[0]) for q in puntos), 0.035)      # la regla pide 0.03
+
+    def test_la_camara_busca_una_toma_sin_cielo_de_sobra(self):
+        """ARRIBA_VACIO en el cierre de 095 y 096 (30 dic): en plano medio, con el objeto a un lado, el ancho manda y la persona
+        quedaba en la mitad de abajo. La cámara tiene que contarlo como una falla de la toma, con menos margen que el control."""
+        from sports import lab3d
+        self.assertEqual(lab3d.vacias([0.1, 0.2, 0.28, 0.41, 0.29]), 0)            # solo una de cinco: pasa
+        self.assertEqual(lab3d.vacias([0.41, 0.40, 0.39, 0.38, 0.36]), 5)
+        self.assertEqual(lab3d.vacias([lab3d.MAX_ARRIBA_VACIO - 0.005] * 5), 5)      # al filo ya no la da por limpia
+        self.assertEqual(lab3d.vacias([]), 0)
 
     def test_cada_deporte_tiene_su_columna(self):
         """Fila 191: el tenis y el fútbol enseñaban las cosas en la misma columna blanca con aro turquesa."""

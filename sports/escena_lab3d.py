@@ -2506,6 +2506,9 @@ def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vecto
     cuadro o quien habla queda muy chico."""
     sc, out, canto = bpy.context.scene, [], {}
     momentos = (0.0, 0.25, 0.5, 0.75, 1.0)
+    altos = [min((_a_cuadro(p0.lerp(p1, k), m0.lerp(m1, k), lente, q)[1] for q, zona in pts or [] if zona in ("cara", "texto", "objeto", "mano")),
+                 default=0.0) for k in momentos]
+    out += [("lo que la escena enseña", "la orilla de arriba", "mucho cielo")] * lab3d.vacias(altos)      # (46, 190 y L8)
     for k in momentos:
         sc.frame_set(int(round(1 + k * (frames - 1))))
         bpy.context.view_layer.update()

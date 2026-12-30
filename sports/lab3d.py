@@ -443,9 +443,9 @@ def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
 # quiénes más están en la cancha en la escena del marcador: si es del equipo del protagonista, de dónde sale, a dónde llega y en
-# cuántos segundos. Llegan a paso vivo desde fuera del cuadro a los lados, cerca: más atrás, el marcador les tapaba la cabeza. Sin trotar: al frenar,
+# cuántos segundos. Llegan a paso vivo desde fuera del cuadro y quedan enteros en él, a los lados. Sin trotar: al frenar,
 # el muñeco cambiaba de correr a caminar en un cuadro
-EN_LA_CANCHA = ((True, (-6.1, 1.7), (-3.15, 1.0), 1.6), (False, (6.5, 1.9), (3.35, 1.25), 1.7))
+EN_LA_CANCHA = ((True, (-5.2, 4.0), (-2.35, 3.2), 1.6), (False, (5.5, 3.3), (2.5, 2.6), 1.7))
 
 
 # Cuando lo que se ve cabe a lo ancho y sobra cuadro a lo alto, dónde va esa holgura (0 = toda abajo, 1 = toda arriba). Iba casi
@@ -460,6 +460,13 @@ def arriba_vacio(altos: list) -> float:
     si en más de media toma queda más abajo de `MAX_ARRIBA_VACIO`; 0 si pasa."""
     mal = [a for a in altos if a > MAX_ARRIBA_VACIO]
     return max(mal) if 2 * len(mal) > len(altos) else 0.0
+
+
+def vacias(altos: list) -> int:
+    """La misma cuenta para la cámara, antes de quedarse con una toma: en cuántos momentos le sobra cielo, con un poco menos
+    de margen que el control; 0 si no es más de media toma."""
+    n = sum(a > MAX_ARRIBA_VACIO - 0.015 for a in altos)
+    return n if 2 * n > len(altos) else 0
 
 
 # Lo más alto que mide el número grande (en unidades: una persona mide de 4 a 4.6). Producción agranda los cortos hasta 1.45 veces
