@@ -168,6 +168,42 @@ def short_de_epoca(equipo: str | None) -> str | None:
     return "corto" if m and SHORT_CORTO[0] <= int(m.group(1)) <= SHORT_CORTO[1] else None
 
 
+# la cara y el cuerpo de quien juega sin nombre: ninguno igual a otro de la misma escena (lista del 28 dic, 13 y 14). `ancho`
+# es la complexión (complexion_lab3d); `cejas`, su grosor
+SIN_NOMBRE = (
+    {"ancho": 1.0, "cara": 1.0, "nariz": 1.0, "quijada": 0.62, "cejas": 1.0},
+    {"ancho": 0.92, "cara": 0.92, "nariz": 1.35, "quijada": 0.54, "cejas": 0.8},
+    {"ancho": 1.10, "cara": 1.06, "nariz": 0.88, "quijada": 0.74, "cejas": 1.35},
+    {"ancho": 0.97, "cara": 0.97, "nariz": 1.2, "quijada": 0.70, "cejas": 1.15},
+    {"ancho": 1.13, "cara": 1.03, "nariz": 1.4, "quijada": 0.66, "cejas": 1.0},
+    {"ancho": 0.94, "cara": 1.04, "nariz": 0.92, "quijada": 0.56, "cejas": 0.9},
+    {"ancho": 1.05, "cara": 0.94, "nariz": 1.1, "quijada": 0.76, "cejas": 1.25},
+)
+
+
+# la cara a la que pasa un momento quien lleva mucho con la misma, y de la que regresa
+VECINA = {"amable": "explica", "sonrisa": "amable", "explica": "amable", "feliz": "sonrisa", "risa": "feliz"}
+MISMA_CARA = 2.8                        # segundos: lo más que alguien se queda con la misma
+
+
+def caras_vivas(cambios: list, frames: int, fps: int) -> list:
+    """`cambios` = [(cuadro, cara)]: a quien se queda más de `MISMA_CARA` con la misma, a la mitad le cambia un momento a una
+    vecina y regresa (lista de SM del 28 dic, 154: igual en las cuatro capturas). Quien se concentra, piensa o pierde, no."""
+    out = []
+    for (a, cara), b in zip(cambios, [c[0] for c in cambios[1:]] + [frames + 1]):
+        out.append((a, cara))
+        if b - a > MISMA_CARA * fps and cara in VECINA:
+            va = a + round(0.42 * (b - a))
+            out += [(va, VECINA[cara]), (min(va + round(1.2 * fps), b - round(0.7 * fps)), cara)]
+    return out
+
+
+def exagera(alto: float) -> float:
+    """Cuánto se exagera la cara de quien sale chico: `alto` es lo que mide su cabeza en partes del alto del cuadro. De lejos
+    las cejas y la boca de siempre no se distinguen (lista de SM del 28 dic, 37)."""
+    return 1.0 + 0.7 * min(1.0, max(0.0, (0.10 - alto) / 0.06))
+
+
 def fichas(plan: dict) -> dict:
     """Quién es cada personaje de la escena, ya resuelto para Blender: `prota` y `acompana` (personas con nombre), `suyo` y
     `rival` (gente de un equipo, sin nombre). Las mismas reglas de reales.elenco."""
@@ -192,12 +228,12 @@ def fichas(plan: dict) -> dict:
         f["color_gorro"] = f.get("color_gorro") or u.get("color_gorro") or u.get("color", "#1c2a55")
         return f
 
-    def jugador(equipo: str, i: int) -> dict:
-        u = de_epoca(equipo)
+    def jugador(equipo: str, i: int, lado: str = "suyo") -> dict:
+        u, otro_lado = de_epoca(equipo), 3 if lado == "rival" else 0       # el rival no repite ni peinado ni cara
         pieles, pelos = u.get("pieles") or ["#dcaa82", "#8a5a3a", "#efc3a0"], u.get("pelos") or ["#1c1511", "#3c281b"]
         return _con_gorro({"clave": f"{equipo}-{i}", "uniforme": u, "piel": pieles[i % len(pieles)], "color_pelo": pelos[i % len(pelos)],
-                           "pelo": ("corto", "raya", "rizado", "peinado_atras")[i % 4], "cara": (1.0, 0.94, 1.05)[i % 3],
-                           "nariz": (1.0, 1.25, 0.9)[i % 3], "quijada": (0.62, 0.7, 0.58)[i % 3]})
+                           "pelo": ("corto", "raya", "rizado", "peinado_atras")[(i + otro_lado) % 4],
+                           **SIN_NOMBRE[(i + otro_lado) % len(SIN_NOMBRE)]})
     quien, otro, eq, rival = (plan.get(k) if isinstance(plan.get(k), str) else None for k in ("persona", "acompana", "equipo", "rival"))
     out = {}
     if quien in P:
@@ -210,9 +246,9 @@ def fichas(plan: dict) -> dict:
     if eq in Q:
         out["suyo"] = [jugador(eq, i) for i in (1, 2, 3)]
     if rival in Q:
-        out["rival"] = [jugador(rival, i) for i in (1, 2, 3)]
+        out["rival"] = [jugador(rival, i, "rival") for i in (1, 2, 3)]
     elif plan.get("fuera") in Q:           # el equipo que la voz deja fuera, aunque esta escena no traiga `rival`
-        out["rival"] = [jugador(plan["fuera"], i) for i in (1, 2, 3)]
+        out["rival"] = [jugador(plan["fuera"], i, "rival") for i in (1, 2, 3)]
     if otro in P:
         out["acompana"] = persona(otro, rival)
     return out

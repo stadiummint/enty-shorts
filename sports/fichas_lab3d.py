@@ -630,7 +630,7 @@ def peinado(E, act, estilo: str, color: tuple, bajo_gorra: float | None = None) 
             alto = min(alto, 1.735 - p.z + 0.012 * math.sin(a / 14))
         borde = _suave((alto + 0.002) / 0.02)
         if alto < -0.004:
-            return -0.012
+            return -0.012 + (0.0 if largo else pelo_lab3d.hondo(alto))
         arriba = _suave((p.z - 1.68) / 0.08)
         q = p - CENTRO
         if estilo == "rapado":
@@ -952,9 +952,12 @@ def _visera(E, act, color: tuple, medio: float, sale: float, z: float, cae: floa
 
 def rasgos(f: dict) -> dict:
     """Las proporciones de la ficha del 2D (cara, quijada, nariz), medidas en la cara del actor."""
-    ancho = 1 + (f.get("cara", 1.0) - 1) * 0.9
-    return {"ancho": ancho, "largo": 2 - ancho if ancho < 1 else 1.0, "mandibula": 1 + (f.get("quijada", 0.62) - 0.62) * 1.1,
-            "nariz": 1 + (f.get("nariz", 1.0) - 1) * 0.55}
+    def entre(v, lo, hi):
+        return max(lo, min(hi, v))
+    ancho = entre(1 + (f.get("cara", 1.0) - 1) * 1.2, 0.86, 1.12)
+    return {"ancho": ancho, "largo": 2 - ancho if ancho < 1 else 1.0,
+            "mandibula": entre(1 + (f.get("quijada", 0.62) - 0.62) * 1.5, 0.82, 1.25),
+            "nariz": entre(1 + (f.get("nariz", 1.0) - 1) * 0.9, 0.75, 1.45)}
 
 
 def caracterizar(E, act, f: dict) -> None:

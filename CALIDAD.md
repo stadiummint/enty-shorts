@@ -465,6 +465,24 @@ espinilla; y en la «pose de reposo del muñeco» (`_reposo_muneco`) los dos que
   que se para de puntas, para que la punta no se clave (34 mm en el primer ensayo), y posa en el piso el pie que flota a menos de
   6 mm (`POSA`: el muñeco abre las piernas sin bajar la cadera y sus pies se despegan de 3 a 5 mm). Quien nada pisa descalza, con
   las medidas de su pie.
+- **La raqueta sube por fuera del hombro (30 dic).** En la volea alta (119, escena 3) la muñeca pasaba a 11 cm del hombro: el codo
+  se cerraba a 22 grados y el brazo giraba 53 grados sobre sí mismo en un cuadro (HOMBRO_A_GIROS). `manos_lab3d.rodea_el_hombro` la
+  lleva por fuera, a 24 cm o más. La mano libre iba a la muñeca del muñeco, a donde el brazo de quien juega no llega, y se
+  estiraba del todo: cuando no sostiene la raqueta va suelta, desde su propio hombro.
+- **El cuerpo, esculpido (30 dic; lista de SM, 10, 11, 12, 13, 14 y 49).** `complexion_lab3d.mueve` mueve la malla en reposo, igual la
+  piel que la ropa: los dos gemelos a distinta altura y el tendón delgado, la rótula con sus huecos, las clavículas y el índice
+  más grueso. Cada persona lleva su complexión: la `ancho` de su ficha (que el 2D ya usaba y el 3D no), y los que juegan sin
+  nombre, una de siete combinaciones de cuerpo y cara (`lab3d.SIN_NOMBRE`), sin repetirse entre los dos equipos. Nada se mueve más
+  de 1.3 cm y las articulaciones no cambian: los agarres y las medidas siguen valiendo. La estatura no varía todavía.
+- **El palo de hockey, con las dos manos (30 dic).** Visto en cinco cuadros de la 144 (escena 2) y medido: el palo de quien
+  dispara iba suelto en el aire, de 4 a 13 cm de la mano de quien lo actúa (COSA_FUERA_DE_LA_MANO en la 114 y la 144), y la otra
+  mano no lo tocaba. El golpe bajo de producción cuelga el palo de la muñeca del muñeco, a donde el brazo de la actriz no llega.
+  En el laboratorio el disparo es otro (`tiro_lab3d`, sin Blender; `hockey_lab3d.disparar` lo posa): espera con la hoja en el
+  hielo, la lleva atrás, le pega y sigue hacia la portería, con las dos manos en el palo del primer cuadro al último, y al final
+  voltea a la cámara en vez de brincar. El palo mide lo que le llega a la barbilla a cada quien y la hoja se arma al ángulo con
+  que pega plana. Quien dispara lleva patines y mangas: iba en tenis y de tirantes sobre el hielo. El disco se leía
+  como una bola: ahora sus caras van planas y descansa acostado (`hockey_lab3d.disco_de_verdad`). La prueba recorre las
+  posturas cuadro por cuadro con los tres cuerpos.
 - **Quien dispara agachado.** El golpe bajo de producción (`batear`: quien dispara en hockey) baja la cadera 0.05 de su alto con
   las piernas a 10 y 20 grados, abiertas 12, y no dobla el tobillo: el tobillo del muñeco queda a 0.012 de su alto del piso y no a
   0.03, y la punta de sus pies, 6.5 cm bajo el hielo. Con quien lo actúa no se veía, porque su zapato se planta aparte; lo encontró

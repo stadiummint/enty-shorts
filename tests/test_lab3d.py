@@ -2428,6 +2428,199 @@ class Laboratorio(unittest.TestCase):
         calidad = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         self.assertIn("manos_lab3d.al_alcance", calidad)
 
+    def test_cada_escena_para_a_su_gente_con_los_pies_distintos(self):
+        """Fila 26 de la lista del 28 dic: «la separación entre los pies resulta demasiado uniforme entre distintas escenas»."""
+        from sports import piernas_lab3d as L
+        self.assertGreaterEqual(len(L.POSTURAS), 4)
+        abren = [a["planta"] + a["libre"] for a in L.POSTURAS]
+        for i, a in enumerate(abren):
+            for b in abren[:i]:
+                self.assertGreater(abs(a - b), 0.019)                          # más de 3 cm de una persona de verdad
+        for a in L.POSTURAS:                                                 # los pies ni se enciman ni quedan de zancada
+            self.assertTrue(0.09 <= a["planta"] <= 0.125 and 0.10 <= a["libre"] <= 0.20 and 0.03 <= a["delante"] <= 0.13, a)
+        # dos personas de la misma escena no se paran igual, y dos escenas seguidas del mismo Short tampoco
+        for escena in range(20):
+            self.assertNotEqual(L.postura("111", escena, 0), L.postura("111", escena, 1))
+            self.assertNotEqual(L.postura("111", escena, 0), L.postura("111", escena + 1, 0))
+
+    def test_la_cara_cambia_durante_la_escena_y_de_lejos_se_exagera(self):
+        """Filas 154 y 37 de la lista del 28 dic: la misma expresión en las cuatro capturas; la del jugador del fondo no se entiende."""
+        from sports import lab3d
+        cinco = lab3d.caras_vivas([(1, "amable")], 150, 30)
+        self.assertEqual(cinco[0], (1, "amable"))
+        self.assertGreater(len({c for _, c in cinco}), 1)
+        for (a, x), (b, y) in zip(cinco, cinco[1:]):
+            self.assertNotEqual(x, y)
+            self.assertGreaterEqual(b - a, 20)                               # ninguna dura menos de dos tercios de segundo
+        self.assertEqual(lab3d.caras_vivas([(1, "amable")], 60, 30), [(1, "amable")])       # en dos segundos no hace falta
+        for seria in ("atento", "triste", "duda"):                             # quien se concentra, pierde o piensa no sonríe a media jugada
+            self.assertNotIn("sonrisa", {c for _, c in lab3d.caras_vivas([(1, seria)], 200, 30)})
+        ya = [(1, "atento"), (40, "feliz"), (90, "amable")]
+        self.assertEqual(lab3d.caras_vivas(ya, 120, 30), ya)                    # la que ya cambia se queda como estaba
+        self.assertEqual(lab3d.exagera(0.14), 1.0)                            # la cabeza grande en el cuadro: la cara de siempre
+        self.assertAlmostEqual(lab3d.exagera(0.03), 1.7)
+        self.assertTrue(1.0 < lab3d.exagera(0.07) < 1.7)
+
+    def test_no_hay_dos_futbolistas_sin_nombre_con_la_misma_cara(self):
+        """Fila 14 de la lista del 28 dic: «poca diferenciación facial entre los futbolistas»."""
+        import json
+        from sports import config, fichas_lab3d as K, lab3d
+        caras = [K.rasgos(f) for f in lab3d.SIN_NOMBRE]
+        for i, a in enumerate(caras):
+            for b in caras[:i]:
+                self.assertGreater(sum(abs(a[k] - b[k]) for k in a), 0.20, (a, b))
+        # y ninguna ficha del reparto se sale de lo que la cara da sin deformarse
+        gente = json.loads((config.ROOT / "data/sports/reparto.json").read_text(encoding="utf-8"))["personas"]
+        for quien, f in gente.items():
+            r = K.rasgos(f)
+            self.assertTrue(0.86 <= r["ancho"] <= 1.12 and 0.82 <= r["mandibula"] <= 1.25 and 0.75 <= r["nariz"] <= 1.45, (quien, r))
+
+    def test_el_cuerpo_tiene_pantorrillas_rodillas_y_complexion(self):
+        """Lista de SM del 28 dic: la pantorrilla con una sola curva (10), la rodilla sin huesos (11), el cuello que se funde
+        con los hombros (12), todos con el mismo cuerpo (13) y el índice muy delgado (49). El cuerpo se esculpe en reposo, igual
+        la piel que la ropa (`complexion_lab3d.mueve`)."""
+        from sports import complexion_lab3d as K
+        for quien, h in K.HUESOS.items():
+            (rx, ry, rz), (tx, ty, tz) = h["rodilla"], h["tobillo"]
+
+            def anillo(z, grados, r=0.045, **k):
+                g = math.radians(grados)
+                u = min(1.0, max(0.0, (rz - z) / (rz - tz)))
+                ex, ey = rx + (tx - rx) * u, ry + (ty - ry) * u
+                q = K.mueve((ex + r * math.cos(g), ey + r * math.sin(g), z), quien, **k)
+                return math.hypot(q[0] - ex, q[1] - ey) - r
+            alturas = [rz - (rz - tz) * i / 60 for i in range(3, 56)]
+            adentro = max(alturas, key=lambda z: anillo(z, 160))
+            afuera = max(alturas, key=lambda z: anillo(z, 20))
+            self.assertGreater(afuera - adentro, 0.02, quien)                        # los dos gemelos no van a la misma altura
+            self.assertGreater(anillo(adentro, 130), 0.005)
+            self.assertLess(anillo(rz - 0.74 * (rz - tz), 90), -0.003)               # y se adelgaza hacia el tendón
+            self.assertGreater(anillo(rz + 0.01, -90), 0.004)                        # la rótula sale
+            self.assertLess(anillo(rz - 0.004, -45, r=0.048), -0.001)                # con su hueco al lado
+            # nada se mueve de más, y un lado es espejo del otro
+            for i in range(400):
+                p = (0.9 * ((i * 37) % 100) / 100, -0.12 + 0.2 * ((i * 53) % 100) / 100, 1.5 * ((i * 71) % 100) / 100)
+                q, e = K.mueve(p, quien), K.mueve((-p[0], p[1], p[2]), quien)
+                self.assertLess(math.dist(p, q), 0.013, p)
+                self.assertEqual(tuple(round(v, 9) for v in (-q[0], q[1], q[2])), tuple(round(v, 9) for v in e))
+            # sin escalones: dos puntos vecinos de la malla se mueven casi igual
+            for i in range(600):
+                p = (0.9 * ((i * 37) % 100) / 100, -0.12 + 0.2 * ((i * 53) % 100) / 100, 1.5 * ((i * 71) % 997) / 997)
+                for eje in range(3):
+                    v = tuple(c + (0.001 if k == eje else 0.0) for k, c in enumerate(p))
+                    a, b = K.mueve(p, quien, 1.14), K.mueve(v, quien, 1.14)
+                    self.assertLess(math.dist(a, b), 0.0019, (quien, p, eje))
+            # la complexión: la cintura y el muslo cambian; las articulaciones, la mano y el pie se quedan en su sitio
+            cintura, muslo = (0.12, -0.02, h["axila"] - 0.10), (rx + 0.07, ry, rz + 0.18)
+            for p in (cintura, muslo):
+                self.assertGreater(K.mueve(p, quien, 1.14)[0] - K.mueve(p, quien, 0.90)[0], 0.012, (quien, p))
+            for p in (h["rodilla"], h["tobillo"], h["codo"], h["muneca"], (h["muneca"][0] + 0.03, 0.01, h["muneca"][2]), (tx, ty - 0.08, 0.03)):
+                self.assertLess(math.dist(K.mueve(p, quien, 1.14, marca=False), p), 0.002, (quien, p))
+            a, b = h["indice"][1:3]
+            medio = tuple((u + v) / 2 for u, v in zip(a, b))
+            self.assertGreater(K.mueve((medio[0], medio[1], medio[2] + 0.007), quien)[2] - medio[2], 0.0076)       # el índice, más grueso
+        self.assertEqual(K.complexion(1.25), K.COMPLEXION[1])
+        # y se usa: cada persona de la escena con su complexión y ninguna repetida entre los que no tienen nombre
+        from sports import lab3d
+        f = lab3d.fichas({"lugar": "estadio", "accion": "juntos", "equipo": "GER-1982", "rival": "AUT-1982"})
+        for grupo in ("suyo", "rival"):
+            self.assertEqual(len({(q["ancho"], q["cara"], q["nariz"], q["quijada"]) for q in f[grupo]}), len(f[grupo]))
+            self.assertGreater(max(q["ancho"] for q in f[grupo]) - min(q["ancho"] for q in f[grupo]), 0.1)
+        reparto = (ROOT / "sports/reparto_lab3d.py").read_text(encoding="utf-8")
+        caracterizar = reparto.split("\ndef caracterizar(")[1].split("\ndef ")[0]
+        self.assertEqual(caracterizar.count("esculpir(act, "), 2)
+        self.assertLess(caracterizar.index("esculpir(act, "), caracterizar.index("K.uniforme("))      # antes de la ropa, que sale del cuerpo
+        self.assertIn("complexion_lab3d", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
+    def test_la_raqueta_sube_por_fuera_del_hombro_y_la_mano_libre_sale_del_suyo(self):
+        """30 dic, medido con quien la actúa (119, escena 3, cuadros 40 a 43): al subir la raqueta para la volea alta la
+        muñeca pasaba a 11 cm del hombro, casi por dentro de él: el codo se cerraba a 22 grados y el brazo giraba 53 grados
+        sobre sí mismo en un cuadro (HOMBRO_A_GIROS). Y la mano libre iba a donde la tiene el muñeco, a donde su brazo no
+        llega: se estiraba del todo y giraba 55. La raqueta sube por fuera del hombro (`manos_lab3d.rodea_el_hombro`) y la mano libre sale
+        del hombro de quien juega."""
+        from sports import manos_lab3d as M
+        camino = [(0.065, -0.346, -0.270), (0.040, -0.292, -0.230), (0.003, -0.219, -0.174), (-0.041, -0.136, -0.109),
+                  (-0.087, -0.052, -0.040), (-0.129, 0.021, 0.028), (-0.163, 0.076, 0.090), (-0.183, 0.103, 0.139),
+                  (-0.190, 0.104, 0.180), (-0.190, 0.087, 0.216)]                       # de la 119, visto desde el hombro
+        hombro = (-0.22, 0.0, 0.47)
+        va = [M._mas(M.rodea_el_hombro(M._mas(hombro, q), hombro, "r"), hombro, -1.0) for q in camino]
+        for antes, q in zip(camino, va):
+            self.assertGreaterEqual(M._largo(q), M.LEJOS_DEL_HOMBRO - 1e-9)
+            if M._largo(antes) >= M.LEJOS_DEL_HOMBRO:
+                self.assertEqual(tuple(round(x, 9) for x in q), tuple(round(x, 9) for x in antes))       # lejos, no la toca
+            self.assertLessEqual(q[0], antes[0] + 1e-9)                                                  # solo hacia afuera
+        self.assertLess(max(math.dist(a, b) for a, b in zip(va, va[1:])), 0.17)                          # sin brincos
+        espejo = M.rodea_el_hombro((0.25, -0.05, 0.45), (0.22, 0.0, 0.47), "l")
+        self.assertGreater(espejo[0], 0.25)
+        tenis = (ROOT / "sports/tenis_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("der = Vector(manos_lab3d.rodea_el_hombro(tuple(der), tuple(HOMBRO_D), \"r\"))", tenis)
+        self.assertIn("suelto_l=en_espera <= 0", tenis)
+        self.assertIn("rodea_el_hombro", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
+    def test_quien_dispara_en_hockey_lleva_el_palo_con_las_dos_manos(self):
+        """30 dic, visto en cinco cuadros de la 144 (escena 2) y medido: el palo de quien dispara iba suelto en el aire, a 11 cm
+        de la mano de quien lo actúa (de 4 a 13 cm en la 114 y la 144), y la otra mano no lo tocaba. El golpe bajo de
+        producción (`personaje3d.batear`) es de brazos al frente y el palo cuelga de la muñeca del muñeco, a donde el brazo
+        de la actriz no llega. En el laboratorio dispara con las dos manos (`tiro_lab3d`): aquí se recorre cuadro por
+        cuadro, con las medidas de cada quien, que las dos alcanzan el palo, que ninguna muñeca pasa de lo que puede ni
+        brinca, que el palo mide siempre lo mismo y que la hoja espera en el hielo, va atrás y pasa por el disco."""
+        from sports import manos_lab3d as M, tiro_lab3d as D
+        angulo = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(M._uni(a), M._uni(b)))))))
+        fps = 30
+        for nombre, quien in _cuerpos().items():
+            antes, hojas = None, {}
+            alcance = quien["brazo"] + quien["antebrazo"]
+            for k in range(-28, 200):
+                p = D.pose(k / fps)
+                b = D.brazos(quien, p)
+                self.assertAlmostEqual(math.dist(b["puno"], b["talon"]), D.largo(quien), places=6)
+                self.assertAlmostEqual(math.dist(b["l"]["centro"], b["r"]["centro"]), D.SEPARA * alcance, places=6)
+                for lado in "lr":
+                    m, donde = b[lado], (nombre, k, lado)
+                    self.assertLess(m["falta"], 1e-6, donde)                                          # la mano alcanza el palo
+                    self.assertTrue(M.ABRE_MANGO[0] - 1e-3 <= angulo(m["dedos"], b["palo"]) <= M.ABRE_MANGO[1] + 1e-3, donde)
+                    self.assertEqual(M.sobra(m["flexion"], m["desvio"], M.MUNECA), 0.0, donde)
+                    self.assertLess(math.hypot(m["flexion"] / 55.0, m["desvio"] / (20.0 if m["desvio"] > 0 else 32.0)), 0.85, donde)
+                    self.assertGreater(min(m["giro"] + M.GIRO["pronacion"], M.GIRO["supinacion"] - m["giro"]), 12.0, donde)
+                    self.assertGreater(180.0 - angulo(M._mas(m["codo"], m["hombro"], -1.0), M._mas(m["muneca"], m["codo"], -1.0)),
+                                       M.CODO_CERRADO, donde)
+                    if antes:
+                        self.assertLess(math.dist(m["muneca"], antes[lado]["muneca"]), 0.10, donde)
+                        self.assertLess(abs(m["giro"] - antes[lado]["giro"]), 10.0, donde)
+                hojas[k] = (b["talon"][0] + p["raiz"], b["talon"][1], b["talon"][2] + p["alto"])      # vista desde sus pies
+                antes = b
+            # espera con la hoja en el hielo, detrás del disco; la lleva atrás y arriba; al golpe está otra vez en el hielo
+            for k in (-28, -20, 0, 60, 199):
+                self.assertAlmostEqual(hojas[k][2], D.MEDIA_HOJA, delta=0.012, msg=(nombre, k))
+            self.assertTrue(-0.35 < hojas[-20][0] < -0.08, hojas[-20])
+            atras = min(hojas, key=lambda k: hojas[k][0])
+            self.assertTrue(-9 <= atras <= -4 and hojas[atras][0] < -0.55 and hojas[atras][2] > 0.25, (nombre, atras, hojas[atras]))
+            self.assertAlmostEqual(hojas[0][0], 0.0, delta=0.03)
+            self.assertGreater(max(x for x, _, _ in hojas.values()), 0.6)                             # y sigue hacia la portería
+            self.assertTrue(all(z >= D.MEDIA_HOJA - 0.012 for _, _, z in hojas.values()))             # nunca bajo el hielo
+            pasos = {k: hojas[k][0] - hojas[k - 1][0] for k in hojas if k - 1 in hojas}
+            self.assertIn(max(pasos, key=pasos.get), range(-3, 4))                                    # lo más rápido, en el golpe
+            # la hoja, acostada en el hielo al pegar, con su cara hacia donde sale el disco
+            cara = D.ejes(D.brazos(quien, D.pose(0.0))["palo"])[1]
+            self.assertLess(angulo(cara, (1.0, 0.0, 0.0)), 12.0)
+            self.assertTrue(35.0 < D.acuesta(quien) < 65.0, (nombre, D.acuesta(quien)))
+        # ve el disco hasta que le pega; luego, la portería; y ya que lo vio entrar, a la cámara
+        self.assertGreater(D.pose(0.7)["ve"][0], 0.7)
+        self.assertLess(D.pose(4.0)["ve"][0], -0.3)
+        self.assertGreater(D.pose(4.0, a_camara=False)["ve"][0], 0.7)
+        hockey = (ROOT / "sports/hockey_lab3d.py").read_text(encoding="utf-8")
+        disparar = hockey.split("\ndef disparar(")[1].split("\ndef ")[0]
+        self.assertIn("p.agarres = ", disparar)
+        self.assertIn("equipar(p, portero=False)", disparar)                                          # con patines, no en tenis
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("\nP.bate = H.con_su_palo(P.bate)\n", escena)
+        self.assertIn("\nP.batear = H.con_las_dos_manos(P.batear)\n", escena)
+        self.assertIn("    H.disco_de_verdad(modulo)\n", escena)                                   # el disco, plano y acostado
+        vestir = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn("R.botines(act, ", vestir.split('if getattr(p, "con_patines", False)')[1][:200])
+        self.assertIn("act.colgar_cola(cuadros)", vestir.split('if getattr(p, "abrigado", False) and')[1][:200])
+        self.assertIn("tiro_lab3d", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
     def test_lo_que_el_muneco_lleva_en_la_mano_sigue_a_la_vista_con_quien_lo_actua(self):
         """29 dic, visto en 12 cuadros del bateador y medido en la escena: en el laboratorio bateaba SIN BATE. Producción le
         cuelga el bate a la mano del muñeco y, cuando entra quien lo actúa, el muñeco se esconde con todo lo que cuelga de
@@ -2467,12 +2660,10 @@ class Laboratorio(unittest.TestCase):
         actuacion = (ROOT / "sports/actuacion_lab3d.py").read_text(encoding="utf-8")
         medir = actuacion.split("\ndef medir_munecas(")[1].split("\ndef ")[0]
         self.assertIn('o.get("utileria")', medir)
-        # el portero de hockey del laboratorio ya trae su propio palo para el rival: el de producción, que solo sirve para
-        # saber dónde pega, no sale además (ni con el muñeco ni con quien lo actúa)
+        # el palo de hockey del laboratorio no cuelga de una mano (va entre las dos, `tiro_lab3d`), pero es de quien lo lleva:
+        # se enseña con él y se esconde con él
         hockey = (ROOT / "sports/hockey_lab3d.py").read_text(encoding="utf-8")
-        portero = hockey.split("\ndef portero(")[1]
-        self.assertIn('o.pop("utileria", None)', portero)
-        self.assertIn("o.hide_render = True", portero)
+        self.assertIn('palo["utileria"] = palo["en_mano"] = nombre', hockey.split("\ndef con_su_palo(")[1].split("\ndef ")[0])
         calidad = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         self.assertIn("UTILERIA_SIN_MARCA", calidad)
         self.assertIn("UTILERIA_OCULTA", calidad)
@@ -2647,6 +2838,10 @@ class Laboratorio(unittest.TestCase):
         # el rasurado no acaba en escalón (su orilla se veía dentada): de su grueso a meterse en la cabeza va de corrido
         self.assertAlmostEqual(PL.al_ras(0.02), 0.0025, places=6)                  # arriba de su línea, 2.5 mm de sombra de pelo
         self.assertAlmostEqual(PL.al_ras(-0.02), -0.012, places=6)                 # abajo, metido en la cabeza
+        # y más abajo, hondo: con una quijada ancha, 12 mm no alcanzaban en el pliegue del cuello y asomaba una raya de pelo
+        self.assertEqual(PL.hondo(-0.02), 0.0)
+        self.assertLess(PL.hondo(-0.08), -0.028)
+        self.assertLess(PL.al_ras(-0.08), -0.040)
         pasos = [PL.al_ras(a / 10000) - PL.al_ras((a - 1) / 10000) for a in range(-200, 201)]    # cada décima de milímetro
         self.assertGreaterEqual(min(pasos), 0.0)
         self.assertLess(max(pasos), 0.0005)                                        # antes brincaba 14.5 mm de un punto al de junto

@@ -33,6 +33,23 @@ PUNTA_ABAJO = 55.0            # grados: lo más que baja la punta el pie que emp
 DORSAL, PLANTAR = 20.0, -45.0  # grados: lo que un tobillo da, con la punta hacia la espinilla y hacia abajo (el pie que va en el aire)
 
 
+# De pie con el peso en una pierna, por s: a cuánto del centro va el pie que carga, a cuánto el que descansa y cuánto se adelanta.
+# Todas las escenas usaban la primera: los pies quedaban a lo mismo en todo el Short (lista de SM del 28 dic, 26).
+POSTURAS = (
+    {"planta": 0.105, "libre": 0.145, "delante": 0.075},
+    {"planta": 0.118, "libre": 0.182, "delante": 0.050},
+    {"planta": 0.093, "libre": 0.112, "delante": 0.115},
+    {"planta": 0.112, "libre": 0.164, "delante": 0.095},
+    {"planta": 0.105, "libre": 0.122, "delante": 0.040},
+)
+
+
+def postura(slug: str, escena: int, quien: int = 0) -> dict:
+    """Cómo se para esta persona en esta escena: siempre igual para el mismo guion, distinta de la escena de junto y de quien
+    está a su lado."""
+    return POSTURAS[(sum(map(ord, slug)) + escena * 2 + quien) % len(POSTURAS)]
+
+
 def _poco_a_poco(x: float) -> float:
     x = min(1.0, max(0.0, x))
     return x * x * (3 - 2 * x)

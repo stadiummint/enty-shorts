@@ -113,7 +113,14 @@ def al_ras(alto: float) -> float:
     Pasaba de un salto de 2.5 mm por fuera a 12 por dentro, y la orilla salía en escalones, uno por cada cuadro de la malla;
     ahora baja de corrido."""
     t = min(1.0, max(0.0, (alto + PASA) / (2 * PASA)))
-    return RAS[1] + (RAS[0] - RAS[1]) * t * t * (3 - 2 * t)
+    return RAS[1] + (RAS[0] - RAS[1]) * t * t * (3 - 2 * t) + hondo(alto)
+
+
+def hondo(alto: float) -> float:
+    """Lo que la cáscara se mete de más donde ya va muy abajo de su línea de pelo (quijada y cuello, donde nunca se ve): a 12 mm
+    apenas, en el pliegue del cuello de una quijada ancha volvía a salir y se veía como una raya negra."""
+    t = min(1.0, max(0.0, (-alto - 0.03) / 0.04))
+    return -0.03 * t * t * (3 - 2 * t)
 
 
 def anillos(largo: float) -> int:

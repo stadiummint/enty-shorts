@@ -318,6 +318,9 @@ def _en_guardia(batear):
 
 P.batear = _en_guardia(P.batear)
 
+# quien dispara en hockey: el palo con las dos manos (tiro_lab3d), en lugar de colgado de una muñeca
+P.batear = H.con_las_dos_manos(P.batear)
+
 
 def _swing_del_laboratorio(p, f0: int, fps: int, pos, mira: float, bate) -> int:
     """El bateo del laboratorio (`bateo_lab3d`) en lugar del de producción (`personaje3d.swing_bate`), con sus mismos
@@ -429,7 +432,7 @@ def _con_el_bate_en_la_mano(parado):
     lo posó hasta el último cuadro con el bate en la mano de adelante (`_swing_del_laboratorio`): aquí no se le vuelve a
     posar. La producción no cambia: esto solo se carga con el laboratorio."""
     def con_su_bate(p, *a, **k):
-        if getattr(p, "batea", None):
+        if getattr(p, "batea", None) or getattr(p, "tira_hockey", None):
             return None
         return parado(p, *a, **k)
     return con_su_bate
@@ -588,6 +591,8 @@ def _utileria_a_la_vista(arma):
 
 for _arma in UTILERIA_EN_MANO:
     setattr(P, _arma, _utileria_a_la_vista(getattr(P, _arma)))
+
+P.bate = H.con_su_palo(P.bate)
 
 
 def _ensenar_utileria(act, p) -> list:
@@ -1082,8 +1087,9 @@ def _apoyo(p, t: float, peso: int = 1, fase: float = 0.0, baja: float = 0.0, pas
     cadera = base + al_mundo @ Vector((peso * (0.042 + 0.007 * vaiven) * s, 0.004 * vaiven * s, 0.0))
     cadera.z = p.base.z + p.alto_cadera - (0.012 + baja + 0.003 * vaiven) * s
     libre = "r" if peso > 0 else "l"
-    pies = {"l": Vector((0.105 * s, 0.02 * s, 0.03 * s)), "r": Vector((-0.105 * s, 0.02 * s, 0.03 * s))}
-    pies[libre] = Vector((-peso * (0.125 + 0.02 * paso) * s, -0.075 * paso * s, 0.06 * s))
+    para = piernas_lab3d.postura(SLUG[0], IDX[0], P.PERSONAJES.index(p) if p in P.PERSONAJES else 0)
+    pies = {lado: Vector((sx * para["planta"] * s, 0.02 * s, 0.03 * s)) for lado, sx in (("l", 1), ("r", -1))}
+    pies[libre] = Vector((-peso * (para["libre"] + 0.02 * (paso - 1)) * s, -para["delante"] * paso * s, 0.06 * s))
     kw = {"pos": cadera}
     for lado in "lr":
         kw.update(N._pierna(p, lado, cadera, p.mira0, base + al_mundo @ pies[lado]))
@@ -1491,6 +1497,20 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: 
     return im
 
 
+def _alto_de_la_cabeza(act, tamano: float, cuadros: list) -> float:
+    """Lo que mide la cabeza de quien actúa en partes del alto del cuadro, lo más de tres momentos de la escena; `tamano`, el del
+    muñeco al que dobla."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc, mide = bpy.context.scene, 0.0
+    for f in {cuadros[0], cuadros[len(cuadros) // 2], cuadros[-1]}:
+        sc.frame_set(f)
+        abajo = act.mundo("FK-Head")
+        a, b = (world_to_camera_view(sc, sc.camera, q) for q in (abajo, abajo + Vector((0, 0, ALTO_CABEZA[act.nombre] * tamano))))
+        if a.z > 0:
+            mide = max(mide, abs(b.y - a.y))
+    return mide or 1.0
+
+
 def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> None:
     """Lo que se viste y se actúa cuando los personajes ya están armados: el uniforme del deporte, el pelo, la gorra y los
     goggles de los nadadores, el número, las manos que agarran, los gestos y el parpadeo."""
@@ -1571,6 +1591,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             R.pelo_corto(act)
         elif not corriendo and act.nombre == "rain":      # en las carreras el viento la lleva estirada hacia atrás
             act.colgar_cola(cuadros)
+        if getattr(p, "abrigado", False) and not ficha and act.nombre == "rain":     # agachada sobre el hielo, se paraba como antena
+            act.colgar_cola(cuadros)
+        if getattr(p, "con_patines", False) and not ficha:                           # la bota del patín, no un tenis con cuchilla
+            R.botines(act, (0.02, 0.02, 0.024))
         # el short, ya cortado: entre su orilla y el muslo no queda un hueco por el que se vea lo de adentro, negro (97)
         hueco = R.hueco_del_short(act)
         if hueco is not None and hueco > R.HUECO:
@@ -1640,7 +1664,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         cambios = sorted(getattr(p, "caras", []))
         if not cambios or cambios[0][0] > 1:               # la cara con la que abre la escena también es de las de aquí
             cambios.insert(0, (1, getattr(p, "cara_actor", "sonrisa")))
-        A.caras(act, cambios, fps)
+        alto = _alto_de_la_cabeza(act, p.s, cuadros)
+        act.exagera = lab3d.exagera(alto)
+        print(f"   ✓ la cara de {act.nombre}: la cabeza mide {alto:.3f} del cuadro; se exagera por {act.exagera:.2f}", flush=True)
+        A.caras(act, lab3d.caras_vivas(cambios, frames, fps), fps)
         if deporte != "natacion":
             A.parpadear(act, frames, fps, 0.6 * i)
         sin = A.de_espaldas(act, p, cuadros)                 # de espaldas no asoman las pestañas (240)
@@ -3723,6 +3750,7 @@ def abrir_completo(fps: int) -> None:
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
     E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = modulo
+    H.disco_de_verdad(modulo)
     _anotar_lo_que_llevan(modulo)
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}

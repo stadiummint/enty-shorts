@@ -417,6 +417,21 @@ def _suave(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+LEJOS_DEL_HOMBRO = 0.24         # lo menos que la mano que sube una raqueta pasa de su hombro (el codo, a unos 50 grados)
+
+
+def rodea_el_hombro(mano, hombro, lado: str) -> tuple:
+    """La mano que sube algo de la cintura a atrás de la cabeza, por fuera de su hombro y no a través de él: cuando queda a
+    menos de `LEJOS_DEL_HOMBRO` se corre hacia su lado y un poco al frente lo justo para salir. Más lejos no se toca."""
+    v = _mas(mano, hombro, -1.0)
+    cerca = LEJOS_DEL_HOMBRO ** 2 - _punto(v, v)
+    if cerca <= 0.0:
+        return tuple(mano)
+    afuera = _uni((1.0 if lado == "l" else -1.0, -0.45, 0.0))
+    b = _punto(v, afuera)
+    return _mas(mano, afuera, math.sqrt(b * b + cerca) - b)
+
+
 def _por(rota, v) -> tuple:
     """`v` con el giro `rota` (sus tres filas)."""
     return (_punto(rota[0], v), _punto(rota[1], v), _punto(rota[2], v))

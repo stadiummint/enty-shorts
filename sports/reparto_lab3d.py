@@ -9,15 +9,16 @@ from __future__ import annotations
 import bpy
 from mathutils import Vector
 
+from sports import complexion_lab3d
 from sports import ropa_lab3d as R
 
 # actor, color de pelo y de piel (matiz, saturación, brillo sobre el del actor), rasgos de la cara y peinado
 REPARTO = {
     "rain": {"actor": "rain"},
-    "snow": {"actor": "snow"},
-    "ada": {"actor": "rain", "tinte": ((0.49, 1.6, 3.2), (0.5, 0.72, 2.3)), "pelo": "corto",
+    "snow": {"actor": "snow", "ancho": 1.04},
+    "ada": {"actor": "rain", "ancho": 1.08, "tinte": ((0.49, 1.6, 3.2), (0.5, 0.72, 2.3)), "pelo": "corto",
             "rasgos": {"ancho": 1.10, "largo": 0.92, "mandibula": 0.90, "nariz": 1.35}},
-    "leo": {"actor": "snow", "tinte": ((0.5, 0.8, 1.0), (0.5, 0.85, 1.75)), "pelo": "rapado",
+    "leo": {"actor": "snow", "ancho": 0.93, "tinte": ((0.5, 0.8, 1.0), (0.5, 0.85, 1.75)), "pelo": "rapado",
             "rasgos": {"ancho": 0.93, "largo": 1.06, "mandibula": 1.12, "nariz": 0.8}},
 }
 ORDEN = ("rain", "snow", "ada", "leo")           # el protagonista, y los demás en el orden en que entran a la escena
@@ -58,6 +59,7 @@ def caracterizar(act, quien: str) -> None:
         from sports import fichas_lab3d as K
         f = d["ficha"]
         rasgos(act, **K.rasgos(f))
+        esculpir(act, f.get("ancho", 1.0))
         K.caracterizar(E, act, f)
         K.uniforme(E, act, f["uniforme"], DEPORTE)
         act.ficha = f
@@ -66,6 +68,7 @@ def caracterizar(act, quien: str) -> None:
         act.tenir(*d["tinte"])
     if d.get("rasgos"):
         rasgos(act, **d["rasgos"])
+    esculpir(act, d.get("ancho", 1.0))
     if d.get("pelo") == "corto":
         R.pelo_corto(act)
     elif d.get("pelo") == "rapado":
@@ -94,12 +97,24 @@ def rasgos(act, ancho=1.0, largo=1.0, mandibula=1.0, nariz=1.0) -> None:
         g = _suave(1 - d / 0.055) * (nariz - 1)
         return Vector((co.x * (kx + 0.6 * g), co.y + (co.y - (yn + 0.05)) * 0.45 * g, z + (co.z - zn) * 0.3 * g))
 
+    _mover_en_reposo(act, f, barba - 0.07)
+
+
+def esculpir(act, ancho: float = 1.0) -> None:
+    """El cuerpo de esta persona (`complexion_lab3d`): su complexión, sus pantorrillas, sus rodillas, sus clavículas y su
+    dedo índice. Va antes de vestirla: la media, el short y los pliegues salen de la piel ya esculpida."""
+    _mover_en_reposo(act, lambda co: Vector(complexion_lab3d.mueve(tuple(co), act.nombre, ancho)), 0.0)
+
+
+def _mover_en_reposo(act, f, desde: float) -> None:
+    """Cada punto de las mallas del actor en reposo a donde diga `f`, con sus formas. `desde`: las mallas que no llegan a esa
+    altura no se tocan."""
     for o in act.mallas:
         if o.name.startswith("WGT") or any(m.type == "SURFACE_DEFORM" for m in o.modifiers):
             continue
         me = o.data
         base = [v.co.copy() for v in me.vertices]
-        if not base or max(v.z for v in base) < barba - 0.07:
+        if not base or max(v.z for v in base) < desde:
             continue
         nuevo = [f(v) for v in base]
         if me.shape_keys:

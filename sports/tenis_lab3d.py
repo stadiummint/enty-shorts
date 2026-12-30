@@ -1006,6 +1006,7 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
             raiz = Vector((x, y, 0)) + al_mundo @ Vector((-paso[0] * s, -paso[1] * s, 0))
             raiz.z = p.alto_cadera - (baja + 0.006 * mece) * s + 0.03 * s * brinco
             codo_r = P._curva(codos, t)[0]
+            der = Vector(manos_lab3d.rodea_el_hombro(tuple(der), tuple(HOMBRO_D), "r"))         # la raqueta sube por fuera
             pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=tuple(codo_r))
             # en espera, la mano libre sostiene el cuello de la raqueta, donde de verdad queda (lista del 28 dic, 241): la
             # raqueta va en el puño de quien actúa, que no cae donde el del muñeco, y la mano se quedaba a un palmo de ella
@@ -1023,7 +1024,8 @@ def peloteo(plan: dict, frames: int, fps: int, cifra) -> dict:
                 tob = pies0[lado] + al_mundo @ Vector((-pie[0] * s, -pie[1] * s, 0.03 * s * brinco))
                 piernas.update(_pierna(p, lado, raiz, rumbo, tob))
             p.pose(f, pos=raiz, mira=rumbo, inclina=8 - 5 * ya * (1 - quien) + 8 * ya * quien, gira=gira, cabeza=cabeza, cabeza_gira=cabeza_gira,
-                   eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl, **piernas)
+                   eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl,
+                   suelto_l=en_espera <= 0, **piernas)                # la libre, desde el hombro de quien juega
         p.dedos_actor = {"l": "agarra"}                                 # la mano libre, recogida (no abierta de par en par)
         p.gestos = [] if quien else [(max(1, int((tgana + 1.0) * fps)), frames, {"l": "puno"})]
         # juegan concentrados; al acabar el punto, quien lo gana ríe y quien lo pierde se queda serio (sonreían los dos

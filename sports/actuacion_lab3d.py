@@ -1467,6 +1467,12 @@ def cara(act, gesto: str) -> None:
             act.mover(f"{MEJILLA[act.nombre]}.{lado}", 0, 0, mejillas)
     if act.pb.get("MSTR-Mouth") is not None:
         act.mover("MSTR-Mouth", boca[0], 0, 0)
+    mas = getattr(act, "exagera", 1.0)                       # quien sale chico al fondo: cejas y boca más marcadas (lista, 37)
+    if mas != 1.0:
+        for n in CARA:
+            b = act.pb.get(n)
+            if b is not None and not n.startswith(("MSTR-Jaw", "MSTR-Eyelid", "ACT-Eyelid")):
+                b.location = b.location * mas
     act._upd()
 
 
