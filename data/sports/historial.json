@@ -1052,5 +1052,45 @@
     "youtube_id": "IqIWxzkKbzE",
     "publicar_en": "2026-12-30T21:00:00Z",
     "segundos": 27.3
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "por-que-los-ciclistas-se-rasuran-las-piernas",
+    "title_es": "¿Por qué los ciclistas se rasuran las piernas? 🚴",
+    "deporte": "ciclismo",
+    "tema": "ciencia",
+    "youtube_id": "zzp0GgJLYco",
+    "publicar_en": "2026-12-30T23:00:00Z",
+    "segundos": 27.1
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "por-que-el-portero-viste-de-otro-color",
+    "title_es": "¿Por qué el portero viste de otro color? ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "8RGnKBTxY3Y",
+    "publicar_en": "2026-12-31T01:00:00Z",
+    "segundos": 26.6
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "por-que-el-aro-esta-a-tres-metros-con-cinco",
+    "title_es": "¿Por qué el aro de básquet está a 3.05 metros? 🏀",
+    "deporte": "basquet",
+    "tema": "orígenes",
+    "youtube_id": "aS-Hb3bwlMU",
+    "publicar_en": "2026-12-31T03:00:00Z",
+    "segundos": 28.1
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "la-salida-en-falso-despues-del-disparo",
+    "title_es": "¿Por qué te descalifican por arrancar muy rápido? 🏃",
+    "deporte": "atletismo",
+    "tema": "reglas",
+    "youtube_id": "TkRaPouOzYg",
+    "publicar_en": "2026-12-31T07:00:00Z",
+    "segundos": 28.8
   }
 ]
