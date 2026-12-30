@@ -2636,6 +2636,14 @@ class Laboratorio(unittest.TestCase):
         texto = open("sports/escena_lab3d.py", encoding="utf-8").read()
         self.assertTrue("BALON_LEJOS_DE_LA_CADERA" in texto)
 
+    def test_quien_disparo_en_hockey_sigue_vivo(self):
+        """ESCENA_QUIETA en 114 (escenas 1 y 2), 30 dic: después del disparo solo respiraba (0.067 en dos segundos)."""
+        from sports import talla_lab3d, tiro_lab3d as T
+        quien = talla_lab3d.CUERPO[None]
+        for t0 in (1.2, 1.6, 2.4, 3.5, 5.0):
+            puntos = [T.brazos(quien, T.pose(t0 + 0.1 * k))["puno"] for k in range(21)]
+            self.assertGreater(max(math.dist(q, puntos[0]) for q in puntos), 0.035)      # la regla pide 0.03
+
     def test_cada_deporte_tiene_su_columna(self):
         """Fila 191: el tenis y el fútbol enseñaban las cosas en la misma columna blanca con aro turquesa."""
         from sports import lab3d

@@ -56,6 +56,8 @@ def pose(t: float, a_camara: bool = True) -> dict:
     `alto` y `raiz`; y `ve`, hacia dónde mira, visto desde la raíz. Ya que regresó la hoja al hielo, respira."""
     manos, hoja, sube, giro, inclina, alto, raiz = M.curva(CLAVES, t)
     vivo = _suave((t - 0.9) / 0.6)
+    mece = vivo * math.sin(2 * math.pi * 0.27 * (t - 0.9))        # y pasa el peso de un patín al otro: solo respirando se quedaba quieto
+    giro, raiz = giro - 5.0 * mece, raiz - 0.022 * mece
     ve = M._mas(DISCO, M._mas(PORTERIA, DISCO, -1.0), _suave((t - VE[0][0]) / VE[0][1]))
     if a_camara:
         ve = M._mas(ve, M._mas(A_CAMARA, ve, -1.0), _suave((t - VE[1][0]) / VE[1][1]))
