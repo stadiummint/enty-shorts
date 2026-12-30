@@ -2461,6 +2461,19 @@ class Laboratorio(unittest.TestCase):
         self.assertAlmostEqual(lab3d.exagera(0.03), 1.7)
         self.assertTrue(1.0 < lab3d.exagera(0.07) < 1.7)
 
+    def test_de_dia_manda_el_sol(self):
+        """Filas 155 y 156 de la lista del 28 dic: lo blanco sin forma y la cara pareja. Medido el 30 dic en 111 y 119: con esta
+        mezcla el lado de la cara que da al sol es de 1.8 a 2.8 veces el otro (antes, de 1.45 a 2.1)."""
+        from sports import config, lab3d
+        m = lab3d.MEZCLA_DE_DIA
+        self.assertGreater(m["sol"] / 4.2, 1.3)
+        self.assertLess(m["lamparas"] / 0.3, 0.4)
+        self.assertLess(m["cielo"], 0.6)
+        with open(config.ROOT / "sports/escena_lab3d.py", encoding="utf-8") as f:
+            escena = f.read()
+        for parte in m:                                                      # y es la que usa la escena
+            self.assertIn(f'lab3d.MEZCLA_DE_DIA["{parte}"]', escena)
+
     def test_no_hay_dos_futbolistas_sin_nombre_con_la_misma_cara(self):
         """Fila 14 de la lista del 28 dic: «poca diferenciación facial entre los futbolistas»."""
         import json

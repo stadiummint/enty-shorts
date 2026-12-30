@@ -423,6 +423,10 @@ def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
 
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
+# la mezcla de día: el sol, cuánto queda de las lámparas del estudio y cuánto rellena el cielo. Con el sol a 4.2, las lámparas
+# a 0.3 y el cielo a 0.7, la cara salía casi pareja aunque la sombra del piso fuera dura (lista del 28 dic, 156), y en lo blanco
+# no se veía la forma (155): la lámpara principal queda del lado contrario al sol y le borraba la sombra
+MEZCLA_DE_DIA = {"sol": 6.0, "lamparas": 0.105, "cielo": 0.56}
 VUELO_VOLEA = 0.65       # lo que tarda la pelota de una raqueta a la otra en el peloteo de voleas (los dos junto a la red)
 
 

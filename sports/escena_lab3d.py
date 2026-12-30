@@ -2776,14 +2776,14 @@ def _sol() -> None:
     """Escena de día: el sol pone la luz y la sombra en el piso, y el cielo rellena de azul. Las lámparas del estudio, que son
     de noche de estadio, bajan y pierden su color: con ellas al parejo la piel salía gris y nadie tenía sombra."""
     cielo = bpy.context.scene.world.node_tree.nodes["Background"]
-    cielo.inputs[0].default_value, cielo.inputs[1].default_value = (0.55, 0.74, 1.0, 1), 0.7
+    cielo.inputs[0].default_value, cielo.inputs[1].default_value = (0.55, 0.74, 1.0, 1), lab3d.MEZCLA_DE_DIA["cielo"]
     for o in bpy.data.objects:
         if o.type == "LIGHT":
-            o.data.energy *= 0.3
+            o.data.energy *= lab3d.MEZCLA_DE_DIA["lamparas"]
             o.data.color = (1.0, 0.97, 0.92)
     bpy.ops.object.light_add(type="SUN", location=(-6, -6, 12), rotation=(math.radians(lab3d.SOL[0]), math.radians(lab3d.SOL[1]), 0))
     sol = bpy.context.object.data
-    sol.energy, sol.angle, sol.color = 4.2, math.radians(2), (1.0, 0.9, 0.74)
+    sol.energy, sol.angle, sol.color = lab3d.MEZCLA_DE_DIA["sol"], math.radians(2), (1.0, 0.9, 0.74)
     # de día los colores salen como en las fichas. Con la curva de cine (AgX) y la exposición de las escenas de noche, el
     # rojo de Austria medía #D44A3B (coral) y la bandera alemana salía salmón, beige y gris; así la playera mide #C92928 y
     # la ficha pide #CF2032 (lista del 28 dic, 253; medido en el mismo cuadro guardado de las dos maneras)
