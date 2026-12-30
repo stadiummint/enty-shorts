@@ -13,9 +13,10 @@ import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
-from sports import manos_lab3d, ropa_lab3d
+from sports import brazos_lab3d, manos_lab3d, ropa_lab3d
 
 ABAJO = Vector((0, 0, -1))                       # la palma en reposo (brazos en cruz) ve hacia abajo
+ARRIBA = Vector((0, 0, 1))                       # el arriba del esqueleto, que en reposo va de pie
 
 
 class _Mano:
@@ -172,11 +173,230 @@ class _Mano:
         return out
 
 
+def _lo_que_lee(act, controlador):
+    """(clave, variable, hueso) de un controlador que enciende una forma del actor leyendo el giro de un solo hueso de su
+    esqueleto sobre uno de sus ejes; None si no es de esos."""
+    ruta, dr = controlador.data_path, controlador.driver
+    if not (ruta.startswith('key_blocks["') and ruta.endswith('"].value')) or dr.type != "SCRIPTED" or len(dr.variables) != 1:
+        return None
+    v = dr.variables[0]
+    t = v.targets[0]
+    if v.type != "TRANSFORMS" or t.id != act.rig or t.transform_space != "LOCAL_SPACE" or t.transform_type not in ("ROT_X", "ROT_Y", "ROT_Z"):
+        return None
+    hueso = act.rig.data.bones.get(t.bone_target)
+    return (ruta[len('key_blocks["'):-len('"].value')], v, hueso) if hueso is not None else None
+
+
+def despertar(act) -> list:
+    """Lista del 28 dic, 6, 5 y 153. Voltea los controladores de las formas que corrigen el hombro, la clavícula y el codo
+    cuando responden al lado contrario del que dice su nombre (`brazos_lab3d.al_reves`): en el actor alto, la del hombro
+    quedaba apagada con el brazo abajo y la del codo no entraba al flexionarlo. Lo decide con el reposo de cada hueso, así
+    que no toca las que ya entran bien (las de la actriz) y, llamado dos veces, la segunda no cambia nada. Regresa las
+    que volteó, como «malla:clave»."""
+    volteadas = []
+    for o in act.mallas:
+        claves = getattr(o.data, "shape_keys", None)
+        if not claves or not claves.animation_data:
+            continue
+        for d in claves.animation_data.drivers:
+            lee = _lo_que_lee(act, d)
+            que = lee and brazos_lab3d.hacia_donde(lee[0])
+            if not que:
+                continue
+            clave, v, hueso = lee
+            reposo = hueso.matrix_local.to_3x3()
+            eje, largo = tuple(reposo.col["XYZ".index(v.targets[0].transform_type[-1])]), tuple(reposo.col[1])
+            if que == "dobla":
+                if hueso.parent is None:
+                    continue
+                hacia = brazos_lab3d.al_doblar(tuple(hueso.parent.matrix_local.to_3x3().col[1]), largo)
+            else:
+                hacia = brazos_lab3d.RUMBOS[que]
+            if brazos_lab3d.al_reves(d.driver.expression, brazos_lab3d.sentido(eje, largo, hacia), v.name):
+                d.driver.expression = brazos_lab3d.voltear(d.driver.expression, v.name)
+                volteadas.append(f"{o.name}:{clave}")
+    return volteadas
+
+
+def _filas(m) -> tuple:
+    return tuple(tuple(fila) for fila in m)
+
+
+class _Bisagra:
+    """Un brazo del actor en reposo, para poner su codo de bisagra (`brazos_lab3d`): sus tres huesos, el eje del codo como
+    lo lleva el hueso del brazo, cómo va el antebrazo respecto al brazo y el pecho, que es quien carga al hombro."""
+
+    def __init__(self, act, lado: str):
+        L = lado.upper()
+        self.alto, self.bajo, self.mano = (act.pb[f"FK-{h}.{L}"] for h in ("Upperarm", "Forearm", "Hand"))
+        a, b, m = self.alto.bone, self.bajo.bone, self.mano.bone
+        self.brazo0 = (b.head_local - a.head_local).normalized()
+        alto0, bajo0 = a.matrix_local.to_3x3(), b.matrix_local.to_3x3()
+        eje0 = Vector(brazos_lab3d.bisagra_en_reposo(tuple(self.brazo0), tuple(m.head_local - b.head_local)))
+        if eje0.length < 0.5:                                # derecho en reposo: no lo dice. En los dos actores es su X
+            eje0 = alto0.col[0].normalized()
+        self.eje0 = eje0
+        self.suyo = tuple(alto0.inverted() @ eje0)
+        self.relacion = _filas(alto0.inverted() @ bajo0)
+        self.pecho = act.pb["FK-Chest"]
+        self.pecho0 = self.pecho.bone.matrix_local.to_3x3().inverted()
+        self.recuerdo = {}                                   # {cuadro: el giro que su hombro recuerda} (`recordar_codos`)
+
+    def visto_del_pecho(self, v: Vector) -> tuple:
+        """Un rumbo del rig en este cuadro, como se ve desde el pecho (en los ejes del esqueleto en reposo)."""
+        lleva = self.pecho.matrix.to_3x3().normalized() @ self.pecho0
+        return tuple(lleva.inverted() @ Vector(v))
+
+    def sin_girar(self, brazo: Vector) -> tuple:
+        """El eje del codo con el hombro sin girar, para el brazo que va hacia `brazo` (en el rig), en este cuadro. La
+        altura del brazo se mide contra el arriba del pecho, que es quien carga al hombro."""
+        lleva = self.pecho.matrix.to_3x3().normalized() @ self.pecho0
+        return brazos_lab3d.sin_girar(tuple(lleva @ self.brazo0), tuple(lleva @ self.eje0), tuple(brazo), tuple(lleva @ ARRIBA))
+
+    def de_partida(self, brazo: Vector, f: int) -> tuple:
+        """El eje del codo del que parte el brazo que va hacia `brazo` (en el rig) en el cuadro `f` cuando va derecho y no
+        dice hacia dónde dobla: el del hombro sin girar, girado lo que su hombro traía en el cuadro doblado más cercano
+        (`recordar_codos`). Sin recuerdo de ese cuadro, el del hombro sin girar."""
+        return brazos_lab3d.de_partida(self.sin_girar(brazo), tuple(brazo), self.recuerdo.get(f, 0.0))
+
+    def caida(self, brazo: Vector) -> float:
+        """Los grados que le faltan al brazo que va hacia `brazo` (en el rig) para colgar a lo largo del cuerpo, en este
+        cuadro: se mide contra el abajo del pecho. Contra el piso, a quien nada (que va acostada) el brazo que apunta al
+        fondo de la alberca le contaba como colgando, y va al frente de su cuerpo."""
+        lleva = self.pecho.matrix.to_3x3().normalized() @ self.pecho0
+        return math.degrees(brazo.angle(lleva @ ABAJO))
+
+
+def _bisagra(act, lado: str) -> _Bisagra:
+    suyas = act.__dict__.setdefault("_bisagras", {})
+    if lado not in suyas:
+        suyas[lado] = _Bisagra(act, lado)
+    return suyas[lado]
+
+
+def recordar_codos(act, muneco, quien: dict) -> None:
+    """Lista del 28 dic, 3, 5 y 153. Deja dicho, de toda la escena, el giro del hombro que lleva cada brazo de quien actúa
+    cuando va derecho (`brazos_lab3d.recuerdo_de`): el del cuadro más cercano en que su codo va doblado. Sale de los
+    giros del muñeco en toda la escena (`giros`, que anota escena_lab3d al posar) y de las medidas de quien lo actúa
+    (`manos_lab3d.rumbos_de_quien_actua`), no de los cuadros de este trozo: así no cambia de un trozo del video a otro.
+    Sin esto el brazo derecho partía siempre del hombro sin girar y, al estirarse de golpe, giraba sobre sí mismo hasta
+    79 grados en un cuadro (el tiro de básquetbol, 120, escena 1; la brazada, 110, escena 1)."""
+    giros = getattr(muneco, "giros", {})
+    for lado in ("l", "r"):
+        b = _bisagra(act, lado)
+        b.recuerdo = brazos_lab3d.recuerdo_de(manos_lab3d.rumbos_de_quien_actua(quien, giros, lado), tuple(b.brazo0), tuple(b.eje0))
+
+
+def _marcos(b: _Bisagra, brazo: Vector, antebrazo: Vector, f: int) -> tuple:
+    """Los giros (en el rig) del hueso del brazo y del antebrazo que van hacia `brazo` y `antebrazo` en el cuadro `f` con el
+    codo de bisagra: el brazo gira en el hombro hasta que su eje del codo queda perpendicular a los dos, y el antebrazo lo
+    sigue. El brazo derecho, que no dice hacia dónde dobla, parte del giro que su hombro recuerda (`_Bisagra.de_partida`)."""
+    u, v = tuple(brazo.normalized()), tuple(antebrazo.normalized())
+    alto = brazos_lab3d.marco(u, brazos_lab3d.eje_del_codo(b.de_partida(brazo, f), u, v), b.suyo)
+    return Matrix(alto), Matrix(brazos_lab3d.sigue(alto, b.relacion, v))
+
+
+def _fija(act, hueso, f: int) -> None:
+    """La clave se pone antes de actualizar: si no, Blender vuelve a leer la animación de antes y borra el cambio."""
+    hueso.rotation_mode = "QUATERNION"
+    hueso.keyframe_insert("rotation_quaternion", frame=f)
+    act._upd()
+
+
+def _poner_brazo(act, lado: str, brazo: Vector, antebrazo: Vector, mano: Matrix, f: int) -> None:
+    """Lista del 28 dic, 3, 5 y 153. Pone el brazo y el antebrazo del actor hacia `brazo` y `antebrazo` (rumbos en el rig)
+    con el codo de bisagra, y la mano con el giro `mano` (en el rig), en el cuadro `f`. Todo brazo que mueve el
+    laboratorio pasa por aquí."""
+    b = _bisagra(act, lado)
+    alto, bajo = _marcos(b, brazo, antebrazo, f)
+    for hueso, giro in ((b.alto, alto), (b.bajo, bajo), (b.mano, mano)):
+        nueva = giro.to_4x4()
+        nueva.translation = hueso.matrix.translation
+        hueso.matrix = nueva
+        _fija(act, hueso, f)
+
+
+def codos_de_bisagra(act, cuadros: list) -> None:
+    """Los brazos como los dejó el doblaje de producción, con el codo de bisagra: el hombro, el codo y la muñeca se quedan
+    donde están y la mano conserva su giro; lo que cambia es cuánto gira cada hueso sobre su eje. El doblaje copia el giro
+    de las piezas del muñeco, que son cápsulas, y el antebrazo llegaba torcido respecto al brazo hasta 179 grados."""
+    sc = bpy.context.scene
+    for f in cuadros:
+        sc.frame_set(f)
+        for lado in ("l", "r"):
+            b = _bisagra(act, lado)
+            hombro, codo, muneca = b.alto.head.copy(), b.bajo.head.copy(), b.mano.head.copy()
+            _poner_brazo(act, lado, codo - hombro, muneca - codo, b.mano.matrix.to_3x3(), f)
+
+
+def medir_codos(act, cuadros: list) -> list:
+    """Una lectura por cuadro y lado de los brazos del actor, para `brazos_lab3d.revisar_codos`: lo que dobla el codo, lo
+    que el antebrazo va girado sobre su eje respecto al brazo, lo que el brazo gira en el hombro (contando desde lo que
+    gira solo por ir en alto, «hombro»), hacia dónde va el brazo y su eje del codo vistos desde el pecho («brazo» y
+    «eje»: con ellos se mide lo que gira sobre sí mismo de un cuadro al siguiente) y cuántos grados le faltan para colgar
+    a lo largo del cuerpo («caida», contra el abajo del pecho)."""
+    sc = bpy.context.scene
+    serie = []
+    for f in cuadros:
+        sc.frame_set(f)
+        for lado in ("l", "r"):
+            b = _bisagra(act, lado)
+            brazo, antebrazo = b.bajo.head - b.alto.head, b.mano.head - b.bajo.head
+            alto, bajo = b.alto.matrix.to_3x3().normalized(), b.bajo.matrix.to_3x3().normalized()
+            eje = tuple(alto @ Vector(b.suyo))
+            serie.append({"cuadro": f, "lado": lado, "flexion": brazos_lab3d.flexion(tuple(brazo), tuple(antebrazo)),
+                          "torsion": brazos_lab3d.torsion(_filas(alto), _filas(bajo), b.relacion),
+                          "hombro": brazos_lab3d.gira_el_hombro(b.sin_girar(brazo), eje, tuple(brazo)),
+                          "brazo": b.visto_del_pecho(brazo.normalized()), "eje": b.visto_del_pecho(eje),
+                          "caida": b.caida(brazo)})
+    return serie
+
+
+def correcciones(act, serie: list) -> list:
+    """Lo que valen las correcciones que el modelo trae para el codo y el hombro donde más les toca, para
+    `brazos_lab3d.dormidas`: de cada brazo, el cuadro en que más dobla el codo y el cuadro en que más cuelga. Se leen del
+    cuerpo ya evaluado (las mallas de quien actúa van fuera de la vista y así no se evalúan; mientras se mide, a la vista
+    y sin sus modificadores, que no hacen falta para leer una clave)."""
+    cuerpo = act.malla("body")
+    claves = cuerpo and getattr(cuerpo.data, "shape_keys", None)
+    if not claves or not serie:
+        return []
+    suyas = {}
+    for k in claves.key_blocks:
+        que = brazos_lab3d.hacia_donde(k.name)
+        if que in ("dobla", "abajo"):
+            suyas.setdefault((que, k.name[-1].lower()), []).append(k.name)
+    elegidas = {}
+    for lado in ("l", "r"):
+        lecturas = [q for q in serie if q["lado"] == lado]
+        for q in (max(lecturas, key=lambda q: q["flexion"]), min(lecturas, key=lambda q: q["caida"])) if lecturas else ():
+            elegidas[(q["cuadro"], lado)] = q
+    sc = bpy.context.scene
+    oculto, modificadores = cuerpo.hide_viewport, [(m, m.show_viewport) for m in cuerpo.modifiers]
+    cuerpo.hide_viewport = False
+    for m, _ in modificadores:
+        m.show_viewport = False
+    lecturas = []
+    try:
+        for (f, lado), q in sorted(elegidas.items()):
+            sc.frame_set(f)
+            vivas = cuerpo.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys.key_blocks
+
+            def vale(que: str):
+                return max(vivas[n].value for n in suyas[(que, lado)]) if (que, lado) in suyas else None
+            lecturas.append({"cuadro": f, "lado": lado, "flexion": q["flexion"], "caida": q["caida"], "codo": vale("dobla"),
+                             "hombro": vale("abajo")})
+    finally:
+        cuerpo.hide_viewport = oculto
+        for m, visible in modificadores:
+            m.show_viewport = visible
+    return lecturas
+
+
 def _brazo(act, lado: str, muneca: Vector, polo: Vector, mano_quiero: Matrix, f: int) -> float:
-    """Hombro y codo para que la muñeca quede en `muneca` y la mano con el giro `mano_quiero` (en el rig); la mitad del
-    torcimiento de la muñeca la hace el antebrazo, como en un brazo de verdad. Regresa lo que faltó para llegar."""
-    L = lado.upper()
-    alto, bajo, punta = f"FK-Upperarm.{L}", f"FK-Forearm.{L}", f"FK-Hand.{L}"
+    """Hombro y codo para que la muñeca quede en `muneca` y la mano con el giro `mano_quiero` (en el rig), con el codo de
+    bisagra (`_poner_brazo`). Lo que la mano gira respecto al antebrazo lo reparte la piel del antebrazo, que sigue a la
+    mano; el hueso del antebrazo no gira sobre su eje: girado, el codo salía torcido. Regresa lo que faltó para llegar."""
     S, l1, l2 = _medidas(act, lado)
     d = muneca - S
     falta = max(0.0, d.length - (l1 + l2) * 0.998)
@@ -185,31 +405,9 @@ def _brazo(act, lado: str, muneca: Vector, polo: Vector, mano_quiero: Matrix, f:
     a = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
     h = math.sqrt(max(0.0, 1 - a * a)) * l1
     p = (polo - d * polo.dot(d)).normalized()
-    b, m = act.pb[bajo], act.pb[punta]
-
-    def fija(hueso):
-        """La clave se pone antes de actualizar: si no, Blender vuelve a leer la animación de antes y borra el cambio."""
-        hueso.rotation_mode = "QUATERNION"
-        hueso.keyframe_insert("rotation_quaternion", frame=f)
-        act._upd()
-    act.apuntar(alto, S + d * (a * l1) + p * h, actualizar=False)
-    fija(act.pb[alto])
-    act.apuntar(bajo, S + d * dist, actualizar=False)
-    fija(b)
-    F = b.matrix.to_3x3().normalized()
-    suelta = F @ b.bone.matrix_local.to_3x3().inverted() @ m.bone.matrix_local.to_3x3()
-    q = (mano_quiero @ suelta.inverted()).to_quaternion()
-    eje = (F @ Vector((0, 1, 0))).normalized()
-    tuerce = 2 * math.atan2(Vector((q.x, q.y, q.z)).dot(eje), q.w)
-    tuerce = (tuerce + math.pi) % (2 * math.pi) - math.pi
-    nueva = (Matrix.Rotation(0.6 * tuerce, 3, eje) @ F).to_4x4()
-    nueva.translation = b.matrix.translation
-    b.matrix = nueva
-    fija(b)
-    nueva = mano_quiero.to_4x4()
-    nueva.translation = m.matrix.translation
-    m.matrix = nueva
-    fija(m)
+    codo = d * (a * l1) + p * h                              # del hombro al codo y, abajo, del codo a la muñeca (en el mundo)
+    al_rig = act.rig.matrix_world.to_3x3().inverted()
+    _poner_brazo(act, lado, al_rig @ codo, al_rig @ (d * dist - codo), mano_quiero, f)
     return falta
 
 
@@ -784,8 +982,11 @@ def _libres(muneco, ocupadas: dict | None, quien: dict | None) -> dict:
     """{lado: los cuadros en que ese brazo va suelto}: los que anota la jugada (`sueltos`), menos aquellos en que las dos
     manos van juntas y aquellos en que esa mano lleva algo (`ocupadas`). Van juntas cuando lo dice
     `manos_lab3d.van_juntas` con los giros de los brazos del muñeco en ese cuadro (`giros`, que la jugada deja anotados
-    de toda la escena) y las medidas de `quien` lo actúa (`escena_lab3d.CUERPO`; sin ellas, ninguno)."""
-    juntas = {f for f, (izq, der) in getattr(muneco, "giros", {}).items() if manos_lab3d.van_juntas(quien, izq, der)} if quien else set()
+    de toda la escena) y las medidas de `quien` lo actúa (`escena_lab3d.CUERPO`; sin ellas, ninguno). A quien nada (`nada`)
+    no se le quitan: a donde van juntas las manos del muñeco las suyas no llegan, y se paraban en seco (154, 30 dic)."""
+    juntas = set()
+    if quien and not getattr(muneco, "nada", False):
+        juntas = {f for f, (izq, der) in getattr(muneco, "giros", {}).items() if manos_lab3d.van_juntas(quien, izq, der)}
     return {lado: set(getattr(muneco, "sueltos", {}).get(lado, ())) - juntas - set((ocupadas or {}).get(lado, ())) for lado in "lr"}
 
 
@@ -819,6 +1020,8 @@ def con_sus_rumbos(act, muneco, cuadros: list, ocupadas: dict | None = None, qui
     sin_prisa = int(round(manos_lab3d.CARA_SIN_PRISA * sc.render.fps))
     se_abre = {lado: manos_lab3d.libra_la_cara(quien, getattr(muneco, "giros", {}), lado, sin_prisa, getattr(muneco, "festeja", ()))
                if quien else {} for lado in "lr"}
+    por_fuera = {lado: manos_lab3d.libra_la_cadera(quien, getattr(muneco, "giros", {}), lado, sin_prisa, getattr(muneco, "a_colgar", {}).get(lado, ()))
+                 if quien else {} for lado in "lr"}
     lejos = {"l": 0.0, "r": 0.0}
     for f in cuadros:
         pesos = {lado: manos_lab3d.suelto(f, libres[lado], rampa, 1, sc.frame_end) for lado in "lr"}
@@ -841,14 +1044,22 @@ def con_sus_rumbos(act, muneco, cuadros: list, ocupadas: dict | None = None, qui
             alto, bajo = manos_lab3d.con_sus_hombros(tuple(S), tuple(hombro), tuple(mano), tuple(alto), tuple(bajo), l1 + l2, lado,
                                                      tuple(arriba), tuple(costado))
             suya = Vector(manos_lab3d.brazo_con(tuple(S), alto, bajo, l1, l2))
-            # al festejar no tapa su propia cara: el puño se corre hacia su lado y el brazo gira entero desde el hombro
-            corre = se_abre[lado].get(f, 0.0) * muneco.s
+            # la mano que va de paso junto a la cadera pasa por fuera de ella (se corre la muñeca), y al festejar no tapa su propia
+            # cara (se corre el puño): las dos, hacia su lado y con el brazo entero girando desde el hombro
             gira = None
-            if corre > 1e-9:
-                puno = suya + Vector(bajo).normalized() * (m.largo * act.s)
-                libra = Vector(manos_lab3d.sin_doblar(tuple(S), tuple(puno), tuple(costado * (m.sx * corre))))
-                gira = (puno - S).rotation_difference(libra - S).to_matrix()
-                alto, bajo, suya = tuple(gira @ Vector(alto)), tuple(gira @ Vector(bajo)), S + gira @ (suya - S)
+            al_lado = muneco.raiz.matrix_world.to_3x3().normalized() @ Vector((1, 0, 0))                 # el de la cadera
+            no_cruza = 0.0
+            if getattr(muneco, "nada", False):              # y a quien nada las manos no se le enciman al frente
+                no_cruza = manos_lab3d.sin_cruzar(m.sx * (suya - muneco.raiz.matrix_world.translation).dot(al_lado) / muneco.s)
+            for corre, eje, largo in ((max(por_fuera[lado].get(f, 0.0), no_cruza), al_lado, 0.0),
+                                      (se_abre[lado].get(f, 0.0), costado, m.largo * act.s)):
+                if corre * muneco.s <= 1e-9:
+                    continue
+                punto = suya + Vector(bajo).normalized() * largo
+                libra = Vector(manos_lab3d.sin_doblar(tuple(S), tuple(punto), tuple(eje * (m.sx * corre * muneco.s))))
+                abre = (punto - S).rotation_difference(libra - S).to_matrix()
+                alto, bajo, suya = tuple(abre @ Vector(alto)), tuple(abre @ Vector(bajo)), S + abre @ (suya - S)
+                gira = abre if gira is None else abre @ gira
             muneca = ahora.lerp(suya, k)
             polo = (su_codo - S).normalized().lerp(Vector(alto), k)
             a_lo_largo = (muneca - S).normalized()
@@ -1042,7 +1253,10 @@ def despegar(act, cuadros: list, ocupadas: dict | None = None, llevadas: dict | 
     el codo de 17 a 42 grados, con el antebrazo echado 37 grados al frente (medido el 29 dic). Lo
     que se corre cambia parejo con la pose, sin buscar nada: buscar en cada cuadro cuánto abrir el brazo dejaba bien la
     mano que cuelga quieta, pero la que va de paso junto a la cadera (carrera, voleibol) brincaba de 9 a 14 cm de un
-    cuadro al siguiente (medido el 29 dic en 18 escenas). Cómo cuelga el brazo se decide antes (`con_sus_rumbos`).
+    cuadro al siguiente (medido el 29 dic en 18 escenas). Y la mano no se para en seco al llegar a `ROPA_LIBRE`: empieza
+    a apartarse `ROPA_FRENA` antes y frena poco a poco (`manos_lab3d.frenada`); parada en seco, la que se acerca al short
+    a 13 mm por cuadro quebraba su camino 12 mm en un cuadro (el peloteo de tenis, 119, 30 dic). Cómo cuelga el brazo se
+    decide antes (`con_sus_rumbos`).
     Cada cuadro se resuelve solo, con lo que hay en él: el video se arma en pedazos de 45 cuadros (graficos.TROZO_3D)
     que no se ven entre sí, y lo que dependiera de los cuadros de junto saldría distinto, con un brinco, donde se unen
     dos pedazos. `ocupadas` = {lado: cuadros en los que esa mano agarra algo}: esas no se tocan, salvo la que lleva en
@@ -1057,6 +1271,7 @@ def despegar(act, cuadros: list, ocupadas: dict | None = None, llevadas: dict | 
     sc = bpy.context.scene
     abajo = _Abajo(act)
     libre, tope = manos_lab3d.ROPA_LIBRE * act.s, manos_lab3d.ROPA_TOPE * act.s
+    frena = manos_lab3d.ROPA_FRENA * act.s
     corre = {"l": 0.0, "r": 0.0}
     try:
         for f in cuadros if abajo.piezas else ():
@@ -1077,10 +1292,18 @@ def despegar(act, cuadros: list, ocupadas: dict | None = None, llevadas: dict | 
                 S = act.mundo(f"FK-Upperarm.{m.L}")
                 ahora = act.mundo(f"FK-Hand.{m.L}")
                 pts = _puntos_de_la_mano(act, lado)
-                falta = _falta(abajo, hay, pts, libre, arriba)
                 peso = (apoyadas or {}).get(lado, {}).get(f, 0.0)
-                if peso > 0.0 and falta.length < 5e-4 * act.s:      # va a apoyarse en la cadera y no la toca: se arrima
-                    falta = _arrima(abajo, hay, pts, libre, arriba, peso, act.s, S)
+                falta = Vector((0, 0, 0))
+                if peso < 1.0:                                  # frena antes de llegar a la tela, sin pararse en seco
+                    pide = _falta(abajo, hay, pts, libre + frena, arriba)
+                    if pide.length > 1e-9:
+                        falta = pide * ((1.0 - peso) * manos_lab3d.frenada(pide.length, frena) / pide.length)
+                if peso > 0.0:                                  # la que va a apoyarse en la cadera no frena: llega a tocarla
+                    dura = _falta(abajo, hay, pts, libre, arriba)
+                    if dura.length < 5e-4 * act.s:              # y si no la toca, se arrima
+                        falta += _arrima(abajo, hay, pts, libre, arriba, peso, act.s, S)
+                    else:
+                        falta += dura * peso
                 if falta.length > tope:
                     falta *= tope / falta.length
                 if falta.length < 5e-4 * act.s:
@@ -1403,11 +1626,12 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira
     return ruta
 
 
-def al_costado(p, f0: int, f1: int, lado: str, radio: float) -> dict:
-    """El balón bajo el brazo `lado`, apoyado en la cadera: va pegado al cuerpo y la mano lo aprieta por fuera."""
+def al_costado(p, f0: int, f1: int, lado: str, radio: float, quien: dict) -> dict:
+    """El balón bajo el brazo `lado`, apoyado en la cadera: va pegado al cuerpo y la mano lo aprieta por fuera, hasta donde
+    le alcanza a `quien` lo actúa (sus medidas: `manos_lab3d.sostener_al_costado`)."""
     s, sc = p.s, bpy.context.scene
-    sx = 1 if lado == "l" else -1
-    c = Vector((sx * (0.165 * s + radio * 0.97), -0.05 * s, 0.11 * s))
+    c = Vector(manos_lab3d.balon_al_costado(lado, radio / s)) * s
+    asi = manos_lab3d.sostener_al_costado(quien, lado, radio / s)
     ruta = {}
     for f in range(f0, f1 + 1):
         sc.frame_set(f)
@@ -1415,7 +1639,7 @@ def al_costado(p, f0: int, f1: int, lado: str, radio: float) -> dict:
         m = p.torso.matrix_world
         ruta[f] = (m @ c, m.to_3x3().normalized())
     sc.frame_set(1)
-    p.agarre = {"ruta": ruta, "r": radio, "manos": {lado: ((sx * 0.8, -0.3, 0.22), (sx * 0.1, -0.75, -0.6))}, "polos": {lado: (sx * 0.9, 0.9, -0.1)}}
+    p.agarre = {"ruta": ruta, "r": radio, "manos": {lado: asi["mano"]}, "polos": {lado: asi["polo"]}}
     return ruta
 
 

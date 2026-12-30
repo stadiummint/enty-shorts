@@ -635,6 +635,73 @@ def sostener_balon(quien: dict, pasos: list, radio: float) -> dict:
     return {"manos": mejor[1], "polos": mejor[2], "adelanta": mejor[3]}
 
 
+# ---------------------------------------------------------------- el balón bajo el brazo (lista del 28 dic, 59 y 4)
+# Quien señala lleva su balón bajo el otro brazo, apoyado en la cadera. La mano iba siempre en el mismo lugar del balón, el
+# que le queda al muñeco: a Rain, de brazo más corto y hombros angostos, le pedía doblar la muñeca 41 grados con el balón de
+# básquetbol (MUNECA_DOBLADA en 139, control del 30 dic con la talla nueva de los actores) y de 34 a 36 con los otros dos.
+AL_COSTADO = ((0.8, -0.3, 0.22), (0.1, -0.75, -0.6))        # la mano izquierda de siempre, vista desde el balón: la palma por fuera; los dedos, al frente y hacia abajo
+CODOS_AL_COSTADO = ((0.9, 0.9, -0.1), (0.6, 1.0, -0.2), (0.3, 1.0, -0.3))      # el codo izquierdo: afuera y atrás, y cada vez más atrás
+RODEA = (0.0, 15.0, 30.0, 45.0)                              # grados que la mano rodea el balón hacia atrás, a la misma altura
+ANTEBRAZO = 0.02                                             # del eje del antebrazo a su piel, en tamaños del personaje
+
+
+def balon_al_costado(lado: str, radio: float) -> tuple:
+    """El centro del balón que se lleva bajo el brazo `lado`, visto desde el torso y en tamaños del personaje: a la altura
+    de la cadera, un poco al frente y pegado al cuerpo (entra en el tronco del muñeco 3 centésimas de su radio)."""
+    return ((1.0 if lado == "l" else -1.0) * (0.165 + radio * 0.97), -0.05, 0.11)
+
+
+def mano_al_costado(lado: str, rodea: float) -> tuple:
+    """(palma, dedos) de la mano `lado` sobre el balón que lleva bajo ese brazo, vistos desde el balón: la de siempre
+    (`AL_COSTADO`), recorrida `rodea` grados hacia atrás alrededor del balón, sin subir ni bajar."""
+    sx = 1.0 if lado == "l" else -1.0
+    palma = _uni(AL_COSTADO[0])
+    palma, dedos = (_girar(v, (0.0, 0.0, 1.0), rodea) for v in (palma, _de_lado(AL_COSTADO[1], palma)))
+    return (sx * palma[0], palma[1], palma[2]), (sx * dedos[0], dedos[1], dedos[2])
+
+
+def claro_del_antebrazo(centro, radio: float, codo, muneca) -> float:
+    """Lo que el eje del antebrazo (del `codo` a la `muneca`) queda separado de la cáscara de un balón; negativo: lo que
+    entra en él."""
+    tramo = _mas(muneca, codo, -1.0)
+    largo = _punto(tramo, tramo)
+    t = 0.0 if largo < 1e-12 else max(0.0, min(1.0, _punto(_mas(centro, codo, -1.0), tramo) / largo))
+    return _largo(_mas(_mas(codo, tramo, t), centro, -1.0)) - radio
+
+
+def comodo_al_costado(m: dict, centro, radio: float) -> bool:
+    """Si el brazo que quedó así (`al_sostener`) lleva el balón bajo el brazo sin esfuerzo: la muñeca dentro de lo que da
+    al sostener (`SOSTIENE`), el antebrazo sin girar de más (`GIRO_COMODO`), la mano llega, y el antebrazo ni toca el
+    tronco ni se mete en el balón."""
+    return (sobra(m["flexion"], m["desvio"], SOSTIENE) == 0.0 and (m["giro"] is None or abs(m["giro"]) <= GIRO_COMODO)
+            and m["falta"] == 0.0 and m["hondo"] <= -ROZA and claro_del_antebrazo(centro, radio, m["codo"], m["muneca"]) >= ANTEBRAZO)
+
+
+def sostener_al_costado(quien: dict, lado: str, radio: float) -> dict:
+    """Cómo lleva `quien` (sus medidas, en tamaños del personaje) un balón de ese `radio` bajo el brazo `lado`: {"mano":
+    (palma, dedos), "polo": hacia dónde va el codo, "rodea": los grados que la mano rodea el balón hacia atrás}. Es el
+    agarre de siempre si le queda cómodo (`comodo_al_costado`: así lo conservan el muñeco y el actor alto); si no, la mano
+    rodea el balón hacia atrás lo menos que haga falta (`RODEA`), con el codo cada vez más atrás (`CODOS_AL_COSTADO`): a
+    quien tiene el brazo corto, la mano le llega a donde le alcanza y el antebrazo le pasa por detrás del balón, como se
+    lleva de verdad bajo el brazo. Se probó con la mano encima del balón (30 dic): la muñeca también queda derecha, pero
+    se lee como una mano apoyada en un balón que flota. Si nada le queda cómodo, lo que menos le cuesta (`_cuesta`)."""
+    sx = 1.0 if lado == "l" else -1.0
+    centro = balon_al_costado(lado, radio)
+    quieto = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+    mejor = None
+    for rodea in RODEA:
+        mano = mano_al_costado(lado, rodea)
+        for polo in CODOS_AL_COSTADO:
+            asi = {"mano": mano, "polo": (sx * polo[0], polo[1], polo[2]), "rodea": rodea}
+            m = al_sostener(quien, lado, centro, quieto, radio, mano, asi["polo"])
+            if comodo_al_costado(m, centro, radio):
+                return asi
+            cuesta = _cuesta(m, quien["hombro"][2]) + 2000.0 * max(0.0, ANTEBRAZO - claro_del_antebrazo(centro, radio, m["codo"], m["muneca"]))
+            if mejor is None or cuesta < mejor[0]:
+                mejor = (cuesta, asi)
+    return mejor[1]
+
+
 def mano_en_barra(atras: float) -> tuple:
     """(palma, dedos) de una mano sobre un manubrio, vistos desde él (+x al frente, la barra a lo largo de y, z arriba): la
     palma encima, recorrida `atras` grados hacia quien maneja, y los dedos al frente (levantados eso mismo)."""
@@ -768,11 +835,26 @@ def revisar_munecas(serie: list, topes: dict = MUNECA, giros: dict = GIRO) -> li
 ROPA_LIBRE = 0.005           # lo que la mano suelta se queda separada del pantalón y de la pierna: cerca, casi rozando
 ROPA_HONDA = 0.004           # una mano metida más que esto en la tela o en la pierna es MANO_EN_LA_ROPA
 ROPA_TOPE = 0.09             # lo más que se corre una muñeca para despegar la mano: no manda el brazo en cruz
+ROPA_FRENA = 0.02            # la mano empieza a apartarse esto antes de llegar a ROPA_LIBRE de la tela, y frena poco a poco
 ROPA_PASO = 0.01             # un quiebre mayor que esto, sumado por el vestir al camino de una mano de un cuadro al siguiente, es un brinco
 QUIEBRE_DE_PASO = 0.5        # si además pasa de esta parte de lo que la mano viaja en esos cuadros: la que va aprisa dobla más sin que se note
 QUIEBRE_DE_LA_JUGADA = 1.25  # y si su camino queda quebrando más que esto por lo que quiebra ahí, o en el cuadro de junto, el de la mano del muñeco
 GRUESO_DE_DEDO = 0.008       # del hueso de un dedo a su piel, si no se pudo medir en el actor
 FALDON = (0.05, 0.8)         # para medir, la tela sigue esto más allá de su orilla (metros del actor) y se cierra esto por metro
+
+
+def frenada(pide: float, frena: float = ROPA_FRENA) -> float:
+    """Lo que se corre la mano que va hacia la tela. `pide` es lo que habría que correrla para dejarla a ROPA_LIBRE más
+    `frena`: si no pide nada no se corre; si ya va metida (pide el doble de `frena` o más) se corre lo de siempre,
+    `pide − frena`, que la deja a ROPA_LIBRE; y entre uno y otro sale de cero poco a poco, sin escalón ni quiebre (nunca
+    queda a menos de ROPA_LIBRE). Parada en seco al llegar a ROPA_LIBRE, la mano que se acerca a 13 mm por cuadro
+    quebraba su camino 12 mm de un cuadro al siguiente (el peloteo de tenis, 119, 30 dic); así, a paso `v` el quiebre no
+    pasa de v² / (2 · `frena`). Cada cuadro se resuelve solo: no mira a los de junto."""
+    if pide <= 0.0:
+        return 0.0
+    if frena <= 0.0 or pide >= 2.0 * frena:
+        return pide - max(frena, 0.0)
+    return pide * pide / (4.0 * frena)
 
 
 def faldon(orilla, base, sigue, largo: float = FALDON[0], cierra: float = FALDON[1]) -> tuple:
@@ -1055,6 +1137,15 @@ def _brazo_suyo(quien: dict, lado: str, hombro, codo) -> tuple:
     return suyo, alto, bajo, brazo_con(suyo, alto, bajo, quien["brazo"], quien["antebrazo"]), mano
 
 
+def rumbos_de_quien_actua(quien: dict, giros: dict, lado: str) -> dict:
+    """{cuadro: (rumbo de su brazo alto, rumbo de su antebrazo)} del brazo `lado` de quien actúa en toda la escena, visto
+    desde su pecho y con el torso derecho: los del muñeco (`giros`, como los anota escena_lab3d al posar) desde sus
+    propios hombros (`_brazo_suyo`). Con ellos se sabe qué giro traía su hombro cuando el brazo se estira
+    (`brazos_lab3d.recuerdo_de`)."""
+    k = 0 if lado == "l" else 1
+    return {f: _brazo_suyo(quien, lado, *par[k])[1:3] for f, par in giros.items()}
+
+
 def puno_suelto(quien: dict, lado: str, hombro, codo) -> tuple:
     """Dónde queda el centro del puño de un brazo que va suelto, respecto a la punta de la barbilla de quien actúa y con la
     cabeza derecha: (hacia su lado, hacia atrás, hacia arriba), en tamaños del muñeco. `hombro` y `codo` son los giros
@@ -1134,6 +1225,70 @@ def tapan_la_cara(serie: list, tope: float = TAPA_SU_CARA) -> tuple:
         if falta > max(tope, peor):
             peor, cuadro = falta, f
     return peor, cuadro
+
+
+# Lo que ocupa la cadera para la muñeca que pasa junto a ella, visto desde arriba: media elipse de cada lado, en partes de lo ancha
+# que es la cadera de quien actúa (su punto de la cintura, `CUERPO[...]["cintura"][0]`): qué tan al lado está su centro, cuánto
+# sale de él hacia el lado y hacia el frente, y qué tan al frente está. Medido el 30 dic en la carrera del tiro libre (082,
+# escena 2) con el actor alto: por ahí pasa la muñeca que ya no toca el short
+CADERA_AL_PASAR = (0.337, 0.675, 0.506, -0.05)
+CADERA_ALTO = (0.0, 0.10)    # el centro del puño, sobre la cadera: hasta dónde cuenta del todo y desde dónde ya pasa por arriba
+VA_DE_PASO = (0.03, 0.09)    # lo que la muñeca recorre de atrás al frente: menos es la que cuelga y se mece; más, la que va de paso
+
+
+def por_la_cadera(quien: dict, lado: str, hombro, codo) -> float:
+    """Lo que a la muñeca del brazo `lado`, suelta y colgando a plomo de su hombro, le falta hacia afuera para librar la cadera
+    y el short de quien actúa (`CADERA_AL_PASAR`), en tamaños del muñeco; 0 si va por delante, por detrás o por arriba.
+    `hombro` y `codo` son los giros de ese brazo del muñeco. Sale solo de la pose, con el torso derecho: la muñeca que
+    cuelga queda a la altura de la cadera, y ahí lo que el torso se inclina casi no la mueve."""
+    sx = 1 if lado == "l" else -1
+    _, _, bajo, muneca, _ = _brazo_suyo(quien, lado, hombro, codo)
+    puno = muneca[2] + _uni(bajo)[2] * PALMA * quien["nudillo"]
+    ancho = quien["cintura"][0]
+    al_lado, sale, frente, centro = (k * ancho for k in CADERA_AL_PASAR)
+    d = (muneca[1] - centro) / frente
+    if abs(d) >= 1.0:
+        return 0.0
+    libra, pasa = CADERA_ALTO
+    return max(0.0, al_lado + sale * math.sqrt(1.0 - d * d) - sx * muneca[0]) * (1.0 - _suave((puno - libra) / (pasa - libra)))
+
+
+def libra_la_cadera(quien: dict, giros: dict, lado: str, n: int, salvo=()) -> dict:
+    """{cuadro: tamaños que la muñeca del brazo `lado` se corre hacia afuera} para que la mano suelta que va de paso junto a la
+    cadera la rodee sin frenarse (lista de SM, 114). `giros` = {cuadro: (giros del brazo izquierdo, giros del derecho)} de
+    toda la escena, como los anota escena_lab3d al posar, y `quien`, las medidas de quien actúa. En la carrera del tiro
+    libre la mano viene de frente, derecho hacia la cadera; `despegar`, que resuelve cada cuadro solo, la sacaba al
+    toparla: se paraba en seco dos cuadros y luego rodeaba, con un quiebre de 15 a 22 mm en su camino (medido con los
+    actores el 30 dic). Aquí el brazo se abre desde antes, lo que va a hacer falta (`por_la_cadera`) y sin prisa
+    (`sin_prisa`, `n` cuadros), y vuelve igual de despacio. Solo la que va de paso (`VA_DE_PASO`, lo que recorre en
+    `2n` cuadros de cada lado): la que cuelga quieta, o se mece al respirar, se queda donde la deja `despegar`. Los
+    cuadros `salvo` no cuentan: son los de la mano que baja a colgar, que ya aparta `al_ir_a_colgar`. Sale solo de los
+    giros de toda la escena: es igual en cada trozo del video."""
+    k = 0 if lado == "l" else 1
+    frente = {f: _brazo_suyo(quien, lado, *par[k])[3][1] for f, par in giros.items() if f not in salvo}
+    if not frente:
+        return {f: 0.0 for f in giros}
+    primero, ultimo = min(frente), max(frente)
+    desde, del_todo = VA_DE_PASO
+    pide = {}
+    for f, par in giros.items():
+        falta = por_la_cadera(quien, lado, *par[k]) if f in frente else 0.0
+        if falta > 0.0:
+            cerca = [frente[g] for g in (min(ultimo, max(primero, f + j)) for j in range(-2 * n, 2 * n + 1)) if g in frente]
+            falta *= _suave((max(cerca) - min(cerca) - desde) / (del_todo - desde))
+        pide[f] = falta
+    return sin_prisa(pide, n)
+
+
+DE_SU_LADO = 0.055           # la muñeca de quien nada, lo menos que queda del centro de su cuerpo: las del muñeco se tocan a 0.11
+FRENA_AL_CENTRO = 0.06       # y desde cuánto antes empieza a frenar la que viene hacia el centro
+
+
+def sin_cruzar(al_lado: float) -> float:
+    """Lo que se corre hacia su lado la mano de quien nada para no cruzar el centro del cuerpo. `al_lado` es lo que su muñeca
+    queda del centro hacia su lado, en tamaños del muñeco (negativo si ya cruzó). En pecho y mariposa las dos manos van
+    juntas al frente; con los rumbos del muñeco y desde unos hombros más angostos, a la nadadora se le encimaban."""
+    return frenada(DE_SU_LADO + FRENA_AL_CENTRO - al_lado, FRENA_AL_CENTRO)
 
 
 LLANO_MIN = 0.3              # si de un empuje queda menos de esto al quitarle lo que sube o baja, no se libra de lado

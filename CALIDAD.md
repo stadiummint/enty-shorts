@@ -177,7 +177,19 @@ con lo que hace (150): `manos_lab3d.ve_el_balon` lo mira mientras lo tiene junto
 y para despedirse; con la mirada en la cámara el balón queda casi quieto, y si antes de despedirse apenas alcanzaría a bajar la
 mirada, no la baja (`se_despide`: sería un cabeceo). Reglas: `BALON_PEGADO_AL_PECHO` (control: a menos de `DESPEGADO` del tronco del
 muñeco) y, al vestir, `BALON_PEGADO_A_LA_ROPA` (a menos de 5 cm de la playera o del pantalón de quien actúa, con sus prendas ya
-dobladas: `actuacion_lab3d.claro_a_la_ropa`). El balón que se lleva bajo el brazo sí va pegado a la cadera y no se mide. `en_la_barra`
+dobladas: `actuacion_lab3d.claro_a_la_ropa`). El balón que se lleva bajo el brazo sí va pegado a la cadera y esa distancia no se
+mide; su mano sí (30 dic; lista del 28 dic, 59 y 4). Quien señala lo lleva bajo el otro brazo con la mano por fuera, y ese agarre era
+uno fijo, el mismo para todos, hecho a la medida del muñeco: a Rain, de brazo más corto y hombros angostos, le pedía doblar la muñeca
+41 grados con el balón de básquetbol (`MUNECA_DOBLADA` en 139, escenas 0 y 2, en el control con la talla nueva de los actores) y de
+34 a 36 con los de fútbol y voleibol, sin que nada avisara; de cerca se veía la mano quebrada hacia adentro.
+`manos_lab3d.sostener_al_costado` lo escoge ahora con las medidas de quien actúa: el de siempre si le queda cómodo
+(`comodo_al_costado`: así lo conservan el muñeco y el actor alto, que se ven como se veían) y, si no, la mano rodea el balón hacia
+atrás lo menos que haga falta (`RODEA`: a Rain, 30 grados con los balones de fútbol y voleibol y 45 con el de básquetbol), con el codo
+cada vez más atrás y el antebrazo por detrás del balón, sin meterse en él (`claro_del_antebrazo`). Su muñeca queda pidiendo de 13.5
+a 15.6 grados. Se probó también con la mano encima del balón: la muñeca quedaba igual de derecha, pero se leía como una mano apoyada
+en un balón que flota. Comprobado el 30 dic con Rain ya vestida (139, escena 0): sus huesos miden 16.0 grados de muñeca, donde antes
+pasaba del tope por 1.7, y la mano toca el balón sin entrar; visto de cerca un cuadro de básquetbol (139) y uno de voleibol (104,
+escena 3), antes y después: cuadros fijos, no un video. `en_la_barra`
 hace lo mismo que `sostener_balon` con el manubrio
 (la palma encima y el codo donde ni la muñeca pasa de `EMPUNA` ni el antebrazo de su giro). Quien lanza: `CODO_CERRADO` (el camino de
 la mano no puede cerrar el codo a menos de 35 grados ni pasar por donde el codo da la vuelta) y la mano con la curva de
@@ -290,7 +302,15 @@ del muslo, la mano salía del short pero quedaba flotando 8 cm enfrente de él: 
 corrección se mira siempre de frente y de lado. Cada cuadro se resuelve solo, con lo que hay en él y con lo que la jugada dejó
 dicho de toda la escena: el video se arma en pedazos de 45 cuadros (`graficos.TROZO_3D`) que no se ven entre sí, y una corrección
 suavizada con los cuadros de junto habría brincado donde se unen dos pedazos. Para que tampoco brinque dentro de un pedazo, al
-medir la tela no se acaba de golpe en su orilla: sigue 5 cm más allá, cerrándose (`manos_lab3d.faldon`). Al vestir se miden, solo
+medir la tela no se acaba de golpe en su orilla: sigue 5 cm más allá, cerrándose (`manos_lab3d.faldon`), y la mano no se para en
+seco al llegar a 5 mm de la tela: empieza a apartarse 2 cm antes (`ROPA_FRENA`) y frena poco a poco (`manos_lab3d.frenada`;
+la que ya va metida se corre lo de siempre y queda a 5 mm; la que va a apoyarse en la cadera no frena). Parada en seco, la mano del
+rival en el peloteo de tenis (119, escena 3), que se acerca al short a 13 mm por cuadro, quebraba su camino 12 mm en un cuadro
+(`MANO_A_BRINCOS`, medido cuadro por cuadro el 30 dic). En la carrera del tiro libre frenar no bastaba: la mano viene de frente,
+derecho hacia la cadera, topaba con ella y luego la rodeaba, con un quiebre de 15 a 22 mm en un cuadro (082, escena 2). Ahí el
+brazo suelto se abre desde antes y poco a poco lo que va a hacer falta para pasar por fuera (`manos_lab3d.libra_la_cadera`, que
+sale de los giros del muñeco en toda la escena: es igual en cada pedazo). Medido con el actor: `despegar` corría esa mano hasta 73 mm
+y ahora 0.5. La mano que cuelga quieta no cambia, ni la de quien corre con el codo doblado, que pasa arriba de la cadera. Al vestir se miden, solo
 en los cuadros en que el personaje sale a cuadro (`manos_lab3d.a_la_vista`, con las tomas de `futbol_lab3d.tomas_de`: quien espera
 su toma escondido no cuenta): `MANO_EN_LA_ROPA` (una mano metida más de 4 mm en el pantalón o en la pierna); `MANO_A_BRINCOS` (el
 vestir le suma al camino de la mano un quiebre de más de 1 cm de un cuadro al siguiente, que además pasa de la mitad de lo que la
@@ -554,6 +574,79 @@ Blender, y la leen las pruebas.
   tenue. La ropa no la lleva: probada en la camiseta (el balón presentado de 111 y el balón en la cadera de 143), la dejaba
   moteada y con grano, y la sombra que el balón le hace con las luces ya se ve sin ella.
 
+**Los codos, los antebrazos y los hombros de quien actúa** (30 dic; lista de SM del 28 dic, filas 3, 5, 6 y 153: «los antebrazos
+presentan cambios de grosor poco naturales al flexionarse», «los codos tienen una deformación angular poco orgánica», «los hombros de
+los futbolistas presentan una forma demasiado redondeada y elevada» y «los codos presentan una forma demasiado redondeada al
+flexionarse»). Dos causas, las dos medidas (`sports/brazos_lab3d.py` tiene las cuentas, sin Blender):
+
+- **El codo llegaba torcido.** Producción (`actor3d.Actor.doblar`) le copia a cada hueso de quien actúa el giro de la pieza del
+  muñeco. El brazo y el antebrazo del muñeco son cápsulas: que una gire sobre su propio eje no se ve y nadie cuida ese giro, así que
+  al actor el antebrazo le llegaba torcido sobre su eje respecto al brazo. El codo es una bisagra: torcido, la piel del codo y del
+  antebrazo se retuerce. Censo del 30 dic en 12 escenas de 9 deportes con los dos actores: de 348 lecturas con el codo doblado 30
+  grados o más, 306 iban torcidas más de 8 grados, y hasta 179. Ahora, al vestir (`actuacion_lab3d.codos_de_bisagra`, cuadro por
+  cuadro), el hombro, el codo y la muñeca se quedan donde estaban y la mano como iba; solo giran sobre sí mismos los huesos del
+  brazo y del antebrazo: el eje del codo es la normal del plano que hacen el brazo y el antebrazo (`brazos_lab3d.eje_del_codo`), el
+  antebrazo lo sigue sin torsión (`brazos_lab3d.sigue`) y el giro de la mano se queda en la mano, de donde la cadena de huesos del
+  antebrazo del actor lo reparte hacia el codo, como gira un antebrazo de verdad. Con el brazo casi derecho (menos de 10 grados) ese
+  plano no existe y el eje es el del hombro sin girar (`brazos_lab3d.sin_girar`, abajo); de 10 a 18 grados se pasa de uno a
+  otro sin escalón. Al principio el plano mandaba desde 30 grados: con el codo a 18, que es como van los brazos en alto del
+  festejo, el eje quedaba a medio camino y la mano del actor alto, girada 117 grados respecto al hueso del antebrazo (de 62 a 67
+  ya con el punto de partida de abajo; 139, escena 4), más de lo que da un antebrazo. Con el plano desde 18 queda en 7, lo
+  mismo que con el codo bien doblado. Los brazos que el laboratorio pone por su cuenta (`_brazo`: la mano que va a un punto) pasan por la misma
+  cuenta (`_poner_brazo`); antes le daban al hueso del antebrazo el 60 % del giro de la mano, que también torcía el codo (error mío
+  del 29 dic).
+- **Las correcciones del actor alto entraban al revés.** El modelo de Snow trae formas que corrigen la malla según gira un hueso:
+  `ShouldersDownExt` (el hombro cuando el brazo baja), `ClaviclesUp`, `ElbowsBend` y `ElbowsBendExt` (el codo al doblarse). Como
+  carga en el Blender de los videos de prueba (5.2), sus fórmulas leen el giro con el signo cambiado: valían 0 con los brazos abajo
+  y con el codo doblado, y entraban al subir el brazo o al estirar el codo de más. Medido en su esqueleto solo: con los brazos abajo
+  la del hombro valía 0 (ya corregida, 0.78) y con el codo a 90 grados `ElbowsBend` valía 0 (ya corregida, 1.0). Por eso los
+  futbolistas, que los actúa Snow, salían con los hombros como dos bolas alzadas y el codo doblado como un tubo. Las de Rain están
+  bien. Al vestir, `actuacion_lab3d.despertar` lee cada corrección, saca del reposo del hueso hacia qué lado es «el brazo baja»,
+  «la clavícula sube» o «el codo se dobla» (`brazos_lab3d.sentido`, `al_doblar`), evalúa la fórmula de los dos lados
+  (`brazos_lab3d.al_reves`) y, solo si entra nada más del lado contrario, le voltea el signo (`brazos_lab3d.voltear`). A Snow le
+  voltea 10 (el hombro y el codo en el cuerpo; el hombro y la clavícula en la playera) y a Rain ninguna; una segunda pasada no
+  voltea nada. El archivo del actor no se toca: el cambio es en memoria, al vestir.
+- **El hombro «sin girar» era el de los brazos en cruz** (error mío del 30 dic, visto el mismo día en el censo). El punto desde
+  el que se cuenta lo que gira el hombro, que también es el eje del codo de un brazo casi derecho, era el de reposo (los brazos en
+  cruz, el codo doblando al frente) llevado al brazo por el giro más corto (`brazos_lab3d.desde_la_cruz`). Con el brazo en alto no
+  sirve: un hombro gira hacia afuera al subir el brazo. En el festejo del voleibol de playa (113, escena 1) la regla del hombro
+  marcó 148, 149 y 159 grados en una pose natural, y al actor alto el brazo en alto, casi derecho, le giraba 96 grados sobre sí
+  mismo en 6 cuadros y doblaba el codo de lado y hacia atrás. Medido con los muñecos en 62 escenas de once deportes (11 739
+  lecturas con el codo doblado 30 grados o más, 1 292 de ellas con el brazo arriba): abajo de la horizontal los codos doblan
+  repartidos alrededor de ese punto (de −105 a 95 grados); arriba, más hacia afuera: de 55 a 66 grados de mediana a cualquier
+  altura y hasta 160 con el brazo al frente y arriba. 106 lecturas de poses naturales (el tiro de básquetbol, el disparo de hockey,
+  el festejo) pasaban de los 120 de la regla. Ahora `brazos_lab3d.sin_girar` gira ese eje hacia afuera lo que dice
+  `brazos_lab3d.al_subir`: nada con el brazo en la horizontal o más abajo (los brazos que cuelgan y el reposo quedan como estaban)
+  y `SUBE_GIRANDO` (80 grados) cuando el brazo ya apunta hacia arriba `YA_ARRIBA` (0.4) o más, medido contra el arriba del pecho.
+  Con eso las 11 739 lecturas quedan a 105 grados o menos de su punto de partida y ninguna pasa de 120. Probé otras curvas (70, 90
+  y 100 grados; hasta 0.6, 0.8 y 1.0; en recta): ninguna baja ese extremo, que es de un brazo abajo de la horizontal, y entre
+  ellas cambian pocos grados.
+- **Reglas, al vestir** (salen al renderizar, como las demás del vestir; el control del pull request no viste a nadie):
+  `CODO_TORCIDO` (el antebrazo gira más de 8 grados sobre su eje respecto al brazo), `HOMBRO_TORCIDO` (con el codo doblado 30
+  grados o más, el brazo tendría que girar en el hombro más de 120 desde el hombro sin girar, que ya cuenta lo que gira al subir:
+  el codo apunta hacia donde un hombro no da), `HOMBRO_A_GIROS` (el brazo, doblado o derecho, gira sobre sí mismo más de 45 grados
+  de un cuadro al siguiente; se mide entre los dos cuadros, `brazos_lab3d.giro_entre`: contado desde los brazos en cruz, un brazo que
+  solo cambiaba de rumbo aprisa parecía girar) y `CORRECCION_DORMIDA` (con el codo doblado
+  80 grados o más su corrección vale menos de 0.5, o con el brazo colgando a lo largo del cuerpo, a 15 grados o menos
+  del abajo de su pecho, la del hombro vale menos de 0.5: algo volvió a apagarlas. Al principio medía «colgando» contra el piso y a
+  quien nada, que va acostada, le avisaba en falso con el brazo que apunta al fondo de la alberca: 110, escena 1). El renglón de los codos imprime además lo más que el brazo gira sobre sí mismo de un cuadro al siguiente, vaya
+  doblado o derecho (`brazos_lab3d.mayor_giro`).
+- **El brazo que se estira conserva el giro de su hombro** (30 dic). Doblado, el plano del codo dice cuánto va girado el hombro; al
+  estirarse, ese plano se pierde y el brazo volvía de golpe al hombro sin girar: de 66 a 79 grados en un cuadro en el tiro de
+  básquetbol (120, escena 1). Ahora `actuacion_lab3d.recordar_codos` lee de toda la escena cuánto va girado el hombro cada vez que el
+  codo se ve doblado (`brazos_lab3d.desvio`, con los rumbos de `manos_lab3d.rumbos_de_quien_actua`) y entre una lectura y otra pasa
+  poco a poco (`brazos_lab3d.recuerdo`): ese tiro queda en 8 grados. Lo que falta: el recuerdo sale de la pose del muñeco, así que
+  solo es exacto en los brazos que van con sus rumbos; en los que van a un punto puede diferir.
+- **Quien nada bracea desde su propio hombro** (30 dic). Producción manda la muñeca de quien actúa a donde va la del muñeco. A la
+  nadadora, de brazo más corto y hombros más angostos, le quedaba fuera de su alcance casi toda la brazada: nadaba con el codo trabado
+  (5 grados donde el del muñeco dobla de 53 a 97), el brazo como un palo, y el codo se le doblaba 50 grados en un cuadro cuando por
+  fin la alcanzaba. Los cuatro estilos posan ya con los brazos sueltos (`alberca_lab3d._nadar`, `alberca_lab3d._otro_estilo`): en el
+  crol de 110 (escena 1) el codo dobla hasta 98 grados. En pecho, con las dos manos juntas al frente, la mano se paraba en seco al
+  llegar a lo que mide su brazo (12 y 21 mm); ahora van con sus rumbos y cada una de su lado del centro (`manos_lab3d.sin_cruzar`).
+  En mariposa el codo mira más hacia la espalda: al sacar la mano, el brazo giraba 49 grados en un cuadro y en papel quedan 19.
+- **El grosor** (fila 3), medido en el cierre de 111 antes y después: el antebrazo cambia de −3 a +5 % en los dos casos; cerca del
+  hombro el brazo queda de 15 a 20 % más delgado, porque ya entra la forma que el modelo trae para el brazo abajo.
+
 Lo que `escena_lab3d.py` cambia de producción al cargarse, sin editar sus archivos (solo con el laboratorio encendido): la búsqueda
 con que el muñeco abre el brazo (`Personaje._abre_sin_choque`) y `Personaje.pose`, que además anota lo que hizo cada cuadro; `paso`
 (la zancada); `parado`, `correr`, `paso`, `festejar`, `patear` y `dominadas` (los brazos sueltos); `_piernas_plantadas` y `_entre`;
@@ -562,14 +655,18 @@ y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (
 `_entre_manos` de `escena3d` (anotan lo que cada mano lleva), y `doblar`, `_reposo_muneco` y `_contactos` de `actor3d.Actor` (los
 pies de quien actúa, arriba). Y al terminar de armar cada escena, la sombra de contacto les agrega nodos a los materiales que
 producción hizo para el piso, los apoyos y las pelotas (`cancha` y los demás: el sombreado liso queda como estaba para los
-rebotes), y a las piezas pintadas a ras del piso les quita el dar sombra. Los errores que esas jugadas tienen en producción siguen en
+rebotes), y a las piezas pintadas a ras del piso les quita el dar sombra. Y al vestir a quien actúa cambia dos cosas suyas, en
+memoria y sin tocar su archivo: les voltea el signo a las fórmulas de las correcciones del hombro, la clavícula y el codo que entran
+al revés (`actuacion_lab3d.despertar`: las 10 del actor alto) y, en cada cuadro, gira sobre sí mismos los huesos del brazo y del
+antebrazo para que el codo solo se doble (`codos_de_bisagra`). Los errores que esas jugadas tienen en producción siguen en
 `personaje3d.py`, que es con lo que se hacen los largos de Sports que ya se publican en 3D: agachado, el muñeco flota de 4 a 5 cm;
 el festejo cae 4.3 cm en un cuadro; el tiro de básquetbol, el paso de quien corre, quien avienta la pelota y el empalme entre dos
 jugadas dan los brincos de arriba, y el swing del bateador arranca a toda velocidad, corre las manos de 2.5 en 2.5 cm, se frena en
 seco, baja el bate dando media vuelta en un cuadro y deja corta la pierna de adelante; y el golpe bajo (`batear`: quien dispara en
 hockey) deja las puntas de los pies 6.5 cm bajo el piso. No se tocaron: un cambio en la jugada de un
 video que ya se publica lo decide SM. El doblaje con actores de producción (`actor3d.py`) conserva los tres errores de los pies de
-arriba. Hoy no salen en ningún video publicado, porque producción no dobla jugadas con actores (`ENTY_ACTOR_JUGADAS` va vacío en
+arriba, el codo torcido (copia del muñeco el giro del brazo y del antebrazo sobre su eje) y, con el actor alto, las correcciones
+del hombro, la clavícula y el codo al revés. Hoy no salen en ningún video publicado, porque producción no dobla jugadas con actores (`ENTY_ACTOR_JUGADAS` va vacío en
 `sports-diario.yml`): saldrían el día que se encienda un deporte, y salen en los videos de prueba con actores y sin laboratorio.
 Tampoco se tocó.
 
@@ -988,6 +1085,10 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D (157, 158 y 149): los zapatos, las patas de la mesa, el pedestal, las pelotas y lo que hay sobre el piso se veían recortados sobre él, sin sombra de contacto, y entre los dedos y el balón faltaba profundidad | Lista de SM del 28 dic; cuadros con y sin la sombra de 11 escenas de 9 guiones, 30 dic | `suelo_lab3d.contacto`: el piso, lo que hace de piso, los apoyos y las pelotas se oscurecen junto a lo que los toca, solo para lo que ve la cámara y con 4 rayos (de 2 a 12 % más de render por cuadro); lo pintado a ras del piso deja de dar sombra (`oscurece_de_mas`). Reglas `SIN_SOMBRA_DE_CONTACTO` y `PIEZA_QUE_OSCURECE_EL_PISO`. La ropa no la lleva: probada, moteaba la camiseta blanca |
 | Laboratorio 3D, cuatro errores míos al poner la sombra de contacto; ninguno llegó a un video. La escena de la alberca tronaba al armarse (el piso se buscaba también entre lo escondido: «Object 'Plane' has no evaluated mesh data»); los pisos del taller, que van uno sobre otro al mismo nivel, se quitaban la sombra entre sí; las gotas del riego, encogidas a cero antes de salir, contaban como pintura del piso; y el costo del render lo medí a 60 % del tamaño de los videos (de 9 a 12 % más por cuadro) y lo di por bueno: al tamaño de verdad eran de 25 a 49 % | Control de la cola y cuadros de 097, 119 y 152, 30 dic | `pies_lab3d.piso_bajo` no mira lo que no se ve; una pieza «plana» tiene que sobresalir del piso y tener ancho (`suelo_lab3d.oscurece_de_mas`); la sombra se mide solo para lo que ve la cámara (`_solo_a_la_camara`) y con 4 rayos: 2 % más en futbol de noche y cerca de 12 % en la pregunta de tenis, medido al tamaño de los videos, con la máquina libre y cinco lecturas alternadas |
 | Laboratorio 3D (148 y 150): quien enseña un balón con las dos manos lo llevaba junto al pecho, donde de frente parecía recargado en la camiseta (no la tocaba: quedaba de 36 a 46 mm de ella), y lo giraba viendo a la cámara: lo miraba al empezar y un momento a media escena | Lista de SM del 28 dic; el cierre de 111 medido con quien actúa y visto en 4 cuadros antes y 8 después, y el básquetbol de 103 y el voleibol de 104 en 3 cuadros cada uno, 30 dic | `manos_lab3d.balon_al_pecho` lo lleva despegado (`DESPEGADO`: 8 cm o más del pecho; con quien actúa queda de 82 a 93 mm de la camiseta del actor alto y de 106 a 118 del top de la actriz, y de 141 a 189 al ofrecerlo) y acorta lo que lo ofrece, para que el brazo llegue a donde llegaba; `ve_el_balon`: lo mira mientras lo gira y ve a la cámara al ofrecerlo y para despedirse, con el balón casi quieto. Reglas `BALON_PEGADO_AL_PECHO` (control; con el balón donde iba lo marca en el cuadro 85, a 3.7 cm del pecho) y `BALON_PEGADO_A_LA_ROPA` (al vestir). Probé antes ponerle sombra de contacto a la camiseta y la descarté: la moteaba. El balón bajo el brazo sigue pegado a la cadera (13 mm), sin cambio |
+| Laboratorio 3D (59 y 4): quien señala con el balón bajo el otro brazo doblaba esa muñeca 41 grados con el balón de básquetbol y de 34 a 36 con los de fútbol y voleibol cuando la actúa Rain: el agarre era uno fijo, a la medida del muñeco, y a ella, de brazo más corto, no le alcanzaba. Con los dos balones chicos nada avisaba | Control de la cola con la talla nueva de los actores, 30 dic: `MUNECA_DOBLADA` en 139, escenas 0 y 2; medido en papel con las medidas de cada quien y visto de cerca | `manos_lab3d.sostener_al_costado`: el agarre de siempre si le queda cómodo a quien actúa y, si no, la mano rodea el balón hacia atrás lo menos que haga falta, con el antebrazo por detrás del balón (`RODEA`, `comodo_al_costado`, `claro_del_antebrazo`). El muñeco y el actor alto no cambian. Con Rain ya vestida, su muñeca mide 16.0 grados. Lo mide el control con las medidas de los actores (`MUNECA_DOBLADA`) |
+| Laboratorio 3D (114): en la carrera del tiro libre la mano topaba con la cadera, se frenaba dos cuadros y luego la rodeaba (quiebre de 15 a 22 mm en un cuadro) | `MANO_A_BRINCOS` en 082, escena 2, medido paso por paso del vestir, 30 dic | `manos_lab3d.libra_la_cadera`: el brazo se abre desde antes y la mano pasa por fuera |
+| Laboratorio 3D (5, 153 y L21): la nadadora llevaba los brazos estirados como palos, porque su muñeca iba a la del muñeco y no la alcanza; en pecho las manos se paraban en seco y en mariposa el brazo giraba 49 grados en un cuadro | `HOMBRO_A_GIROS` y `MANO_A_BRINCOS` en 110 (escena 1) y 154 (escenas 2 y 3), 30 dic; visto en 5 cuadros de crol antes y después | brazos sueltos en los cuatro estilos (`alberca_lab3d._nadar`, `_otro_estilo`) y `manos_lab3d.sin_cruzar` |
+| Laboratorio 3D: al estirarse, un brazo giraba sobre sí mismo de 66 a 79 grados en un cuadro. Error de esta misma tanda; no llegó a ningún video | Censo con los actores, 30 dic (120, escena 1) | `brazos_lab3d.recuerdo`: conserva el giro que traía su hombro. La regla ahora mide entre cuadros (`brazos_lab3d.giro_entre`) |
 
 ## Lo que sigue (para llegar a calidad de película)
 

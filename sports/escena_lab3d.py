@@ -19,6 +19,7 @@ from mathutils import Euler, Matrix, Vector
 import sports.personaje3d as P
 from sports import actuacion_lab3d as A
 from sports import bateo_lab3d as B
+from sports import brazos_lab3d
 from sports import ciclismo_lab3d as C
 from sports import tenis_lab3d as N
 from sports import fichas_lab3d as K
@@ -1505,6 +1506,17 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
     medido, munecas = [], []
     for i, p in enumerate(con_actor):
         act = p.actor
+        # los brazos, antes de medir o vestir nada sobre el cuerpo (lista del 28 dic: 3, 5, 6 y 153). Las formas con que el
+        # modelo corrige el hombro, la clavícula y el codo, cuando entran al revés (el actor alto), se voltean; y el codo
+        # queda de bisagra: el doblaje copia el giro de las piezas del muñeco y el antebrazo llegaba torcido respecto al brazo.
+        # El brazo derecho, que no dice hacia dónde dobla, parte del giro que su hombro traía en el cuadro doblado más
+        # cercano de toda la escena (`recordar_codos`): partiendo siempre del hombro sin girar, giraba al estirarse
+        volteadas = A.despertar(act)
+        if volteadas:
+            print(f"   ✓ {act.nombre}: {len(volteadas)} correcciones del hombro, la clavícula y el codo entraban al revés y ya "
+                  f"entran al derecho", flush=True)
+        A.recordar_codos(act, p, cuerpo(p))
+        A.codos_de_bisagra(act, cuadros)
         # las manos, con las formas del laboratorio (manos_lab3d): producción las deja con un solo ángulo por dedo, y la que
         # no pedía forma salía abierta y plana, de maniquí (lista del 28 dic: 7, 8, 9, 145 y 146)
         pedidas = getattr(p, "dedos_actor", {})
@@ -1699,6 +1711,23 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             munecas.append({"actor": act.nombre, "mano": lado, "reglas": [list(m) for m in mal],
                             "flexion": round(max(m[1] for m in serie), 1), "extension": round(-min(m[1] for m in serie), 1),
                             "radial": round(max(m[2] for m in serie), 1), "cubital": round(-min(m[2] for m in serie), 1)})
+        # los brazos, como quedaron: el codo solo se dobla (CODO_TORCIDO), el hombro no gira más de lo que un hombro da ni
+        # de golpe (HOMBRO_TORCIDO y HOMBRO_A_GIROS) y las correcciones del modelo van encendidas (CORRECCION_DORMIDA)
+        codos = A.medir_codos(act, vistos)
+        mal = brazos_lab3d.revisar_codos(codos)
+        for falla in mal:
+            print(f"   ✗ {falla['regla']} {act.nombre} brazo {falla['lado']} cuadro {falla['cuadro']}: {falla['grados']:.0f} grados", flush=True)
+        apagadas = brazos_lab3d.dormidas(A.correcciones(act, codos))
+        for falla in apagadas:
+            print(f"   ✗ CORRECCION_DORMIDA {act.nombre} brazo {falla['lado']} cuadro {falla['cuadro']}: la corrección del "
+                  f"{falla['cual']} vale {falla['vale']:.2f}", flush=True)
+        if codos and not mal and not apagadas:
+            doblado = max(codos, key=lambda q: q["flexion"])
+            print(f"   ✓ los codos de {act.nombre} solo se doblan: lo más que el antebrazo gira respecto al brazo, "
+                  f"{max(abs(q['torsion']) for q in codos):.1f} grados; el hombro, hasta "
+                  f"{max((abs(q['hombro']) for q in codos if q['flexion'] >= brazos_lab3d.SE_VE_DOBLADO), default=0.0):.0f} "
+                  f"(el codo dobla hasta {doblado['flexion']:.0f}); de un cuadro al siguiente el brazo gira sobre sí mismo "
+                  f"hasta {brazos_lab3d.mayor_giro(codos):.0f}", flush=True)
         # la suela sobre el piso que se ve, medida con la malla de su calzado (ZAPATO_BAJO_EL_PISO y ZAPATO_EN_EL_AIRE, 105)
         pisa = pies_lab3d.suelas(act, p, vistos)
         mal = talla_lab3d.revisar_suelas(pisa)
@@ -4190,7 +4219,7 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
     if radio:                       # quien habla de fútbol lleva su balón bajo el brazo que no señala
         otro = "r" if objetivo.x > p.raiz.location.x else "l"
         p.dedos_actor = {k: v for k, v in p.dedos_actor.items() if k != otro}
-        ruta = A.al_costado(p, 1, frames, otro, radio)
+        ruta = A.al_costado(p, 1, frames, otro, radio, cuerpo(p))
         o = objeto3d(plan["balon"], tuple(ruta[1][0]), radio * 2) if plan.get("balon") in GRANDES else E.balon(deporte, tuple(ruta[1][0]), radio)[0]
         o["en_mano"] = p.raiz.name.removesuffix("_raiz")
         A.llevar(o, ruta)
