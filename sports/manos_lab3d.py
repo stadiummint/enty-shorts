@@ -845,10 +845,34 @@ def van_juntas(quien: dict, izquierdo, derecho) -> bool:
     return math.dist(*del_muneco) < TOCAN or math.dist(*suyas) < ENCIMAN
 
 
+MANO_DEL_MUNECO = 0.07       # de la muñeca a los nudillos del muñeco, en tamaños suyos (el «nudillo» de escena_lab3d.CUERPO[None])
+
+
+def a_la_caja(punto, menor, mayor) -> float:
+    """Del `punto` a una caja derecha, dada por sus dos esquinas (la de las coordenadas menores y la de las mayores), todo en
+    las mismas coordenadas: 0 si el punto está dentro."""
+    return _largo([max(lo - x, 0.0, x - hi) for x, lo, hi in zip(punto, menor, mayor)])
+
+
+def tramo_de_agarre(muneca, nudillos, partes: int = 4) -> list:
+    """Los puntos de una mano desde los que se mide si lleva algo: de la muñeca a los nudillos, que es donde se agarra (el
+    mango cruza la palma; la pelota va en los dedos). Medir solo desde la muñeca daba por suelta la pelota del pitcher: la
+    mano de quien actúa mide 102 mm de la muñeca a los nudillos y la del muñeco, 61 (072, 30 dic)."""
+    return [_mas(muneca, _mas(nudillos, muneca, -1.0), k / partes) for k in range(partes + 1)]
+
+
+def nudillos_del_muneco(codo, muneca, talla: float) -> tuple:
+    """Hasta dónde llega la mano del muñeco: no tiene muñeca, sigue al antebrazo `MANO_DEL_MUNECO` tamaños."""
+    return _mas(muneca, _uni(_mas(muneca, codo, -1.0)), MANO_DEL_MUNECO * talla)
+
+
 def fuera_de_la_mano(serie: list, cerca: float = COSA_CERCA, suelta: float = COSA_SUELTA) -> tuple:
     """(lo más que la mano de quien actúa se aparta de lo que lleva, en qué cuadro), o (0.0, None). `serie` = [(cuadro, de la
-    muñeca del muñeco a la cosa, de la muñeca de quien lo actúa a la cosa)], en metros del actor. La cosa sigue a la mano
-    del muñeco: si la de quien lo actúa se va a otro lado, la cosa se queda flotando (COSA_FUERA_DE_LA_MANO)."""
+    mano del muñeco a la cosa, de la mano de quien lo actúa a la cosa)], en metros del actor. De la del muñeco se mide todo
+    su tramo (`tramo_de_agarre`) a la caja de la cosa: solo dice en qué mano va. De la de quien lo actúa, del centro de su
+    palma (`llevado` con radio 0) a la superficie de la cosa. La cosa sigue a la mano del muñeco: si la de quien lo actúa
+    se va a otro lado, la cosa se queda flotando (COSA_FUERA_DE_LA_MANO). Lo que se le encaja en la mano no es de aquí:
+    eso lo mide MANO_TRASPASA."""
     peor, cuadro = 0.0, None
     for f, del_muneco, suya in serie:
         if del_muneco is None or del_muneco > cerca:

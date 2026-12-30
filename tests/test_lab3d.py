@@ -3940,6 +3940,69 @@ class Laboratorio(unittest.TestCase):
         self.assertNotIn("pide = (tuple(codo - hombro), tuple(mano - codo), tuple(giro @ d), tuple(-(giro @ u)))", control)
         self.assertIn("rumbos_del_brazo", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
 
+    def test_lo_que_se_lleva_se_mide_desde_la_palma_de_quien_actua(self):
+        """30 dic, 072 escena 1 (el pitcher de los dos brazos, con Snow): COSA_FUERA_DE_LA_MANO decía que la pelota le
+        quedaba a 57 mm de la mano en todos los cuadros. Vista de cerca, la lleva en los dedos. La regla medía de la muñeca
+        a la cosa, y la mano de quien actúa es más larga que la del muñeco (102 mm de la muñeca a los nudillos contra 61):
+        la pelota, puesta donde él la agarra, queda más lejos de su muñeca sin haberse salido de su mano. El primer arreglo
+        midió desde todo el tramo de la muñeca a los nudillos hasta la caja de la cosa; comprobado al revés (apartando a
+        quien actúa 60 mm de la pelota hacia seis lados), solo lo vio en 2 de 6: una mano de 102 mm, corrida a lo largo,
+        sigue junto a la caja de una pelota de 74. Se mide del centro de la palma, que es donde va lo que se lleva
+        (`llevado`), a la superficie de la cosa."""
+        import math
+        from sports import manos_lab3d as M
+        # en metros del actor: la muñeca, los dedos hacia +x y la palma viendo hacia -z; sus nudillos, a 102 mm
+        muneca, dedos, palma = (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0)
+        largo, grueso, r = 0.102 * M.PALMA, 0.014, 0.037
+        pelota = M.llevado(muneca, dedos, palma, largo, grueso, r)             # donde el agarre pone la pelota
+        su_palma = M.llevado(muneca, dedos, palma, largo, grueso, 0.0)         # el centro de su palma, en la piel
+        caja = (tuple(v - r for v in pelota), tuple(v + r for v in pelota))
+
+        def a_la_pelota(punto):
+            return abs(math.dist(punto, pelota) - r)
+
+        self.assertAlmostEqual(a_la_pelota(su_palma), 0.0)                            # la lleva: su palma la toca
+        self.assertEqual(M.fuera_de_la_mano([(1, 0.0, a_la_pelota(su_palma))]), (0.0, None))
+        self.assertGreater(M.a_la_caja(muneca, *caja), M.COSA_SUELTA)                 # desde la muñeca: el aviso falso
+        # la mano se aparta 60 mm de la pelota, hacia cada lado menos hacia dentro de ella (eso lo mide MANO_TRASPASA)
+        lados = [(-0.06, 0.0, 0.0), (0.06, 0.0, 0.0), (0.0, 0.06, 0.0), (0.0, -0.06, 0.0), (0.0, 0.0, 0.06)]
+        del_tramo = []
+        for k, lado in enumerate(lados):
+            corrida = tuple(a + b for a, b in zip(su_palma, lado))
+            self.assertGreater(a_la_pelota(corrida), M.COSA_SUELTA, lado)             # desde la palma se ve hacia los cinco
+            self.assertEqual(M.fuera_de_la_mano([(k, 0.0, a_la_pelota(corrida))])[1], k, lado)
+            tramo = [tuple(a + b for a, b in zip(q, lado)) for q in M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))]
+            del_tramo.append(min(M.a_la_caja(q, *caja) for q in tramo))
+        self.assertLess(del_tramo[0], M.COSA_SUELTA)                                  # desde el tramo, corrida a lo largo
+        self.assertLess(del_tramo[1], M.COSA_SUELTA)                                  # no se veía hacia ningún lado
+        # la mano del muñeco no tiene muñeca: sigue al antebrazo 0.07 tamaños (61 mm del actor con el muñeco de 2.3). De
+        # ella solo se saca en qué mano va cada cosa, y para eso sí sirve todo su tramo
+        codo, del_muneco, talla = (-0.25, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0
+        hasta = M.nudillos_del_muneco(codo, del_muneco, talla)
+        for medido, esperado in zip(hasta, (M.MANO_DEL_MUNECO, 0.0, 0.0)):
+            self.assertAlmostEqual(medido, esperado)
+        self.assertAlmostEqual(M.MANO_DEL_MUNECO, _constantes("escena_lab3d.py", "CUERPO")[0][None]["nudillo"])
+        self.assertEqual(len(M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))), 5)
+        self.assertEqual(M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))[0], muneca)
+        self.assertEqual(M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))[-1], (0.102, 0.0, 0.0))
+        # y lo que de verdad se queda atrás se sigue viendo: un palo delgado a 36 mm de la palma
+        palo = ((-0.2, -0.01, su_palma[2] - 0.036 - 0.02), (0.4, 0.01, su_palma[2] - 0.036))
+        self.assertAlmostEqual(M.a_la_caja(su_palma, *palo), 0.036)
+        self.assertEqual(M.fuera_de_la_mano([(7, 0.0, M.a_la_caja(su_palma, *palo))]), (0.036, 7))
+        fuente = (ROOT / "sports/actuacion_lab3d.py").read_text(encoding="utf-8")
+        mide = fuente.split("\ndef medir_munecas(")[1].split("\ndef ")[0]
+        self.assertEqual(mide.count("manos_lab3d.tramo_de_agarre("), 1)                # solo la del muñeco
+        self.assertIn("manos_lab3d.nudillos_del_muneco(", mide)
+        self.assertRegex(mide, r"manos_lab3d\.llevado\(del_actor, d, p, [^\n]*, 0\.0\)")   # el centro de su palma
+        self.assertIn("_a_la_superficie(o, ", mide)
+        self.assertNotIn("FK-Middle1", mide)
+        superficie = fuente.split("\ndef _a_la_superficie(")[1].split("\ndef ")[0]
+        self.assertIn("closest_point_on_mesh(", superficie)                           # la malla, no su caja
+        self.assertIn("_a_la_cosa(o, punto)", superficie)                             # sin caras, su caja
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("_a_la_superficie", guia)
+        self.assertIn("centro de la palma", guia)
+
     def test_el_balon_a_dos_manos_cabe_en_la_muneca(self):
         """Lista del 28 dic, 147 («las muñecas presentan cambios angulares poco naturales», con el balón en las dos manos) y
         4. El control del 29 dic lo midió en las 22 escenas de quien sostiene un balón: MUNECA_DESVIADA, de 47 a 58 grados
@@ -5214,6 +5277,82 @@ class Laboratorio(unittest.TestCase):
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         marco = fuente.split("def _marco_presenta(")[1].split("\ndef ")[0]
         self.assertIn("CIFRA_SOBRE_OBJETO if", marco)
+
+    def test_un_texto_que_pisa_el_pelo_cuenta_como_pegado_a_la_cabeza(self):
+        """30 dic, control de toda la cola con las medidas de los actores: el «1935» del green (100, escena 1) le pisaba el
+        pelo a quien golpea en todos los cuadros (2.7 % del alto del cuadro) y el «1958» de Pelé (152, escena 1), igual. La
+        regla solo decía «pegado» hasta media cara de radio por debajo de la coronilla y «cara» desde 0.85: en medio había
+        una franja ciega, la cámara daba esas tomas por limpias y el control solo veía los cuadros de la orilla."""
+        aire = _constantes("escena_lab3d.py", "AIRE_CABEZA")[0]
+        en = lab3d.texto_en_la_cabeza
+        # el green, cuadro 38, con Snow: la caja del número, el centro de su cara y media cara, como los mide el control
+        que, cuanto = en((0.168, 0.199, 0.762, 0.335), 0.508, 0.366, 0.033, aire)
+        self.assertEqual(que, "pegado")
+        self.assertAlmostEqual(cuanto, -0.027, places=3)
+        # Pelé, cuadros 42 y 132 (este ya se veía)
+        self.assertEqual(en((0.217, 0.184, 0.931, 0.339), 0.328, 0.369, 0.029, aire)[0], "pegado")
+        self.assertEqual(en((0.208, 0.199, 0.924, 0.323), 0.349, 0.361, 0.030, aire)[0], "pegado")
+        # la misma escena con el muñeco: 8 % de aire sobre la coronilla, limpia
+        self.assertIsNone(en((0.130, 0.232, 0.882, 0.387), 0.299, 0.531, 0.034, aire))
+        # sin franja ciega: bajando la orilla del texto desde el aire hasta la barbilla, siempre estorba
+        cx, cy, rad = 0.5, 0.5, 0.03
+        coronilla = cy - 1.75 * rad
+        for k in range(0, 200):
+            abajo = coronilla - aire + 0.001 + k * (cy + rad - coronilla + aire - 0.002) / 199
+            mal = en((0.2, 0.1, 0.8, abajo), cx, cy, rad, aire)
+            self.assertIsNotNone(mal, abajo)
+            self.assertEqual(mal[0], "cara" if abajo - (cy - rad) > 0.1 * rad else "pegado", abajo)
+        for abajo, parte in ((0.49, 1 / 3), (0.7, 1.0)):                                         # un tercio de la cara, y entera
+            que, cuanto = en((0.2, 0.3, 0.8, abajo), cx, cy, rad, aire)
+            self.assertEqual(que, "cara")
+            self.assertAlmostEqual(cuanto, parte)
+        que, cuanto = en((0.2, 0.3, 0.8, coronilla - 0.03), cx, cy, rad, aire)                  # 3 % de aire: pegado
+        self.assertEqual(que, "pegado")
+        self.assertAlmostEqual(cuanto, 0.03)
+        self.assertIsNone(en((0.2, 0.3, 0.8, coronilla - 0.05), cx, cy, rad, aire))              # 5 %: libre
+        self.assertIsNone(en((0.2, 0.54, 0.8, 0.6), cx, cy, rad, aire))                          # debajo de la barbilla
+        self.assertIsNone(en((0.6, 0.3, 0.9, 0.49), cx, cy, rad, aire))                          # a un lado
+        # y es la cuenta que usan la cámara y el control
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        regla = fuente.split("def _texto_en_la_cabeza(")[1].split("\ndef ")[0]
+        self.assertIn("lab3d.texto_en_la_cabeza(", regla)
+        self.assertNotIn("-0.5 * rad", regla)
+
+    def test_el_numero_sube_con_la_cabeza_de_quien_actua(self):
+        """30 dic: cada escena pone su número grande a una altura fija pensada para el muñeco (4.4 en el green, 5.0 con
+        quien señala) y Snow lleva la coronilla 0.43 más arriba: con ella, el número le pisaba el pelo y la cámara probaba
+        116 tomas sin hallar una limpia; con el muñeco la hallaba al tercer intento. Ya se había subido a mano en dos escenas
+        (quien señala un objeto y quien lo sostiene); ahora sube solo, en todas, lo que haga falta para dejarle a quien
+        actúa el aire que la escena le dejaba al muñeco."""
+        sube = lab3d.sube_el_numero
+        cuerpo, altos = _constantes("escena_lab3d.py", "CUERPO", "ALTO_CABEZA")
+        muneco = 1.836 * 2.3                                                    # la coronilla del muñeco de 2.3: 4.22
+        extra = ((cuerpo["snow"]["barbilla"][2] + altos["snow"]) - (cuerpo[None]["barbilla"][2] + altos[None])) * 2.3
+        self.assertAlmostEqual(extra, 0.43, places=2)
+        self.assertEqual(sube(4.4, [(muneco, 0.0)]), 0.0)                       # con el muñeco (el control del pull request) y
+        self.assertEqual(sube(5.0, [(muneco, 0.0)]), 0.0)                       # con Rain, que mide lo mismo, nada cambia
+        self.assertAlmostEqual(sube(4.4, [(muneco, extra)]), extra)             # el green: el mismo aire que al muñeco
+        self.assertAlmostEqual(sube(5.0, [(muneco, extra)]), extra)             # quien señala
+        self.assertGreaterEqual(lab3d.AIRE_DE_SOBRA, 0.75)                      # con esto sobre la coronilla ya no sube más:
+        self.assertAlmostEqual(sube(5.1, [(muneco, extra)]), muneco + extra + lab3d.AIRE_DE_SOBRA - 5.1)
+        piso = _constantes("escena_lab3d.py", "CIFRA_SOBRE_OBJETO")[0]
+        self.assertEqual(sube(piso, [(muneco, extra)]), 0.0)                    # las que ya se habían subido para Snow
+        self.assertEqual(sube(5.7, [(muneco, extra)]), 0.0)                     # y el número que ya va alto, ante la portería
+        self.assertEqual(sube(1.75, [(muneco, extra)]), 0.0)                    # a media altura, a un lado: no va sobre la cabeza
+        self.assertAlmostEqual(sube(4.7, [(muneco, 0.0), (muneco, extra)]), extra)       # dos personas: manda la más alta
+        self.assertAlmostEqual(sube(4.7, [(muneco - 0.9, extra), (muneco, 0.0)]), 0.0)   # agachada, le sobra aire
+        self.assertEqual(sube(4.7, []), 0.0)
+        # se sube con la escena ya armada y antes de poner la cámara, la palabra y el aire de arriba
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        reserva = fuente.split("def reservar_etiqueta(")[1].split("\ndef ")[0]
+        self.assertIn("lab3d.sube_el_numero(", reserva)
+        self.assertLess(reserva.index("lab3d.sube_el_numero("), reserva.index('ETIQUETA["pos"] ='))
+        bajo = fuente.split("def _cabezas_bajo_el_numero(")[1].split("\ndef ")[0]
+        self.assertIn("_sube_cabeza(p)", bajo)
+        self.assertIn('P.ROPA == "natacion"', bajo)                             # los nadadores solo están hechos con Rain
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("lab3d.sube_el_numero", guia)
+        self.assertIn("lab3d.texto_en_la_cabeza", guia)
 
     def test_el_gimnasio_de_1891_no_tiene_la_cancha_de_hoy(self):
         from PIL import Image

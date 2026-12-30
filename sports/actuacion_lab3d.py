@@ -305,14 +305,24 @@ def _a_la_cosa(o, punto: Vector) -> float:
     return (o.matrix_world @ cerca - punto).length
 
 
+def _a_la_superficie(o, punto: Vector) -> float:
+    """Del `punto` (en el mundo) a la superficie de la cosa `o`: a su malla como se va a ver, con sus modificadores, y no a
+    su caja (la de una raqueta es tan ancha como su aro, y la de una pelota tiene esquinas donde ella no llega). Sin caras,
+    a su caja."""
+    vista = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    hay, cerca, _, _ = vista.closest_point_on_mesh(vista.matrix_world.inverted() @ punto)
+    return (vista.matrix_world @ cerca - punto).length if hay else _a_la_cosa(o, punto)
+
+
 def medir_munecas(act, cuadros: list, muneco=None) -> dict:
     """{lado: [(cuadro, flexión, desvío, giro del antebrazo)]} de las dos manos del actor, como quedaron al final (lo que
     se va a ver): se mide después de todo lo que mueve brazos y manos. Con `muneco`, cada medida lleva además lo que la
     muñeca del actor se aparta de la mano del muñeco y dónde va esa, en metros del actor: lo que el vestir le sumó a la
     jugada, que no debe quebrarle el camino a la mano (`manos_lab3d.brincos_de`, MANO_A_BRINCOS). Y, de lo que el muñeco lleva en la
-    mano (`en_mano`, y lo que producción le colgó: `utileria`), lo que queda de su muñeca y de la del actor a la cosa más
+    mano (`en_mano`, y lo que producción le colgó: `utileria`), lo que queda de su mano y de la del actor a la cosa más
     cercana a la del muñeco, en metros del actor, o (None, None): si iba en esa mano, la del actor no se le aparta
-    (`manos_lab3d.fuera_de_la_mano`)."""
+    (`manos_lab3d.fuera_de_la_mano`). De la del muñeco se mide todo su tramo (`manos_lab3d.tramo_de_agarre`) a la caja de
+    la cosa, que solo dice en qué mano va; de la del actor, del centro de su palma a la superficie de la cosa."""
     sc = bpy.context.scene
     out = {"l": [], "r": []}
     nombre = muneco.raiz.name.removesuffix("_raiz") if muneco is not None else None
@@ -328,7 +338,16 @@ def medir_munecas(act, cuadros: list, muneco=None) -> dict:
             if muneco is not None:
                 del_muneco, del_actor = muneco.j[f"mano_{lado}"].matrix_world.translation, act.mundo(f"FK-Hand.{lado.upper()}")
                 suya = inv @ del_muneco
-                cosa = min(((_a_la_cosa(o, del_muneco), _a_la_cosa(o, del_actor)) for o in a_la_vista), default=(None, None))
+                # de la mano del muñeco, todo su tramo: solo dice en qué mano va cada cosa. De la de quien lo actúa, el
+                # centro de su palma, que es donde va lo que lleva (`manos_lab3d.llevado`), a la superficie de la cosa: desde
+                # la pura muñeca, la pelota que el pitcher lleva en los dedos se leía a 57 mm de su mano, que es más larga
+                # que la del muñeco (072); y desde todo su tramo, una mano corrida 60 mm a lo largo no se veía
+                agarra_el = manos_lab3d.tramo_de_agarre(del_muneco, manos_lab3d.nudillos_del_muneco(
+                    muneco.j[f"codo_{lado}"].matrix_world.translation, del_muneco, muneco.s))
+                m = _mano(act, lado)
+                su_palma = Vector(manos_lab3d.llevado(del_actor, d, p, m.largo * act.s, m.grueso * act.s, 0.0))
+                cosa = min(((min(_a_la_cosa(o, Vector(q)) for q in agarra_el), _a_la_superficie(o, su_palma))
+                            for o in a_la_vista), default=(None, None))
                 medida += (tuple(inv @ del_actor - suya), tuple(suya), tuple(None if c is None else c / act.s for c in cosa))
             out[lado].append(medida)
     return out

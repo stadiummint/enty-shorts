@@ -2252,19 +2252,12 @@ def _cajas_de_textos(ver) -> dict:
 
 def _texto_en_la_cabeza(caja: tuple, p, ver) -> tuple | None:
     """(«cara», qué parte de ella tapa) si la caja de un texto cae sobre la cara de `p`; («pegado», el aire que deja) si
-    queda a menos de AIRE_CABEZA de su coronilla; None si no estorba. La cabeza es la de quien lo actúa (`_sube_cabeza`)."""
-    a, b, c, d = caja
+    queda a menos de AIRE_CABEZA de su coronilla o le pisa el pelo; None si no estorba. La cabeza es la de quien lo actúa
+    (`_sube_cabeza`) y la cuenta, la de `lab3d.texto_en_la_cabeza`."""
     centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
     cx, cy = ver(centro)[:2]
     rad = abs(ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
-    ancho = min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8)      # la cabeza es más angosta que alta
-    alto = min(d, cy + rad) - max(b, cy - rad)
-    if ancho > 0 and alto > 0.1 * rad:
-        return "cara", alto / (2 * rad)
-    aire = (cy - 1.75 * rad) - d
-    if ancho > 0 and -0.5 * rad < aire < AIRE_CABEZA:
-        return "pegado", aire
-    return None
+    return lab3d.texto_en_la_cabeza(caja, cx, cy, rad, AIRE_CABEZA)
 
 
 TEXTO_EN_CABEZA = {"cara": "la cara", "pegado": "encima de la cabeza"}
@@ -2599,6 +2592,27 @@ def _numero_abajo() -> tuple | None:
             min(c[2] for c in cajas), max(c[3] for c in cajas))
 
 
+def _cabezas_bajo_el_numero(objs: list) -> list:
+    """De cada quien parado bajo el número grande en algún momento de la escena, (la altura de la coronilla del muñeco, lo
+    que la de quien lo actúa queda más arriba): lo que pide `lab3d.sube_el_numero`. La cabeza se mide como en la regla del
+    texto pegado a la cabeza (`_texto_en_la_cabeza`); los de fondo no cuentan."""
+    if not P.CON_ACTOR or P.ROPA == "natacion":      # los nadadores solo están hechos con Rain, que mide lo que el muñeco
+        return []
+    cajas = [E._caja(o) for o in objs]
+    x0, x1 = min(c[0] for c in cajas), max(c[1] for c in cajas)
+    sc, out = bpy.context.scene, []
+    for f in _muestras(1, sc.frame_end):
+        sc.frame_set(f)
+        for p in P.PERSONAJES:
+            if _oculto(p) or getattr(p, "de_fondo", False):
+                continue
+            centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s))
+            if x0 - 0.15 * p.s < centro.x < x1 + 0.15 * p.s:
+                out.append((centro.z + 1.75 * 0.13 * p.s, _sube_cabeza(p).z))
+    sc.frame_set(1)
+    return out
+
+
 def _dorar(o) -> None:
     """Dorado de verdad: el amarillo de siempre salía beige con las luces del estadio. Mate: con brillo de metal, los cantos
     del número sacaban reflejos blancos iguales en cualquier escena (lista del 28 dic: 55 y 165); así toma la luz del lugar."""
@@ -2722,6 +2736,19 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
         _sin_sombra_los_textos()
         return
     objs, x, y, abajo, arriba = n
+    # el número, sobre la cabeza de quien actúa: cada escena lo pone a una altura fija medida con el muñeco, y a Snow, que
+    # lleva la coronilla más arriba, le pisaba el pelo (el «1935» del green y el «1958» de Pelé, control de toda la cola con
+    # las medidas de los actores, 30 dic). Sube con su tablero antes de que se pongan la palabra y la cámara
+    palabra_abajo = bool(plan.get("palabra")) and not plan.get("palabra_arriba") and bool(r.get("cifra_lista"))
+    sube = 0.0 if r.get("palabra_en") else lab3d.sube_el_numero(abajo - (ALTO_PALABRA + AIRE if palabra_abajo else 0.0),
+                                                                _cabezas_bajo_el_numero(objs))
+    if sube > 0.005:
+        for o in objs:
+            o.location.z += sube
+        abajo, arriba = abajo + sube, arriba + sube
+        if r.get("mira_z") is not None:
+            r["mira_z"] += sube / 2
+        print(f"   el número sube {sube:.2f}: quien actúa lleva la coronilla más arriba que el muñeco", flush=True)
     for o in objs:
         if r.get("travelling") or r.get("giro"):     # la carrera se filma de lado: el número voltea hacia la cámara
             for c in E.curvas(o):                 # (`aparecer` ya le puso movimiento: se corre toda la curva)

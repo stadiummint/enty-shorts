@@ -587,6 +587,48 @@ def errores_del_rotulo(plan: dict) -> list[dict]:
     return []
 
 
+def texto_en_la_cabeza(caja: tuple, cx: float, cy: float, rad: float, aire_minimo: float) -> tuple | None:
+    """¿Un texto estorba a una cabeza? Todo en el cuadro, de 0 a 1 desde arriba a la izquierda: `caja` es la del texto
+    (izquierda, arriba, derecha, abajo); (cx, cy), el centro de la cara, y `rad`, media cara de alto. La coronilla, con
+    pelo, queda 1.75 medias caras arriba del centro. Regresa («cara», qué parte de ella tapa), («pegado», el aire que deja
+    sobre la coronilla: negativo cuando le pisa el pelo) o None si no estorba: deja `aire_minimo` o más, va a un lado o
+    queda debajo de la barbilla.
+
+    «Pegado» solo contaba hasta media `rad` por debajo de la coronilla y «cara» empieza en 0.85: en medio había una franja
+    ciega. El «1935» del green y el «1958» de Pelé le pisaban el pelo a Snow en todos los cuadros (hasta 2.7 % del alto
+    del cuadro) y la cámara daba esas tomas por limpias (control de toda la cola con las medidas de los actores, 30 dic)."""
+    a, b, c, d = caja
+    if min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8) <= 0:        # la cabeza es más angosta que alta
+        return None
+    alto = min(d, cy + rad) - max(b, cy - rad)
+    if alto > 0.1 * rad:
+        return "cara", alto / (2 * rad)
+    aire = (cy - 1.75 * rad) - d
+    if aire < aire_minimo and b < cy - rad:                             # llega desde arriba: en el aire o sobre el pelo
+        return "pegado", aire
+    return None
+
+
+AIRE_DE_SOBRA = 0.8                   # con este aire sobre la coronilla de quien actúa (unidades del mundo), el número ya no sube
+
+
+def sube_el_numero(fondo: float, cabezas: list, de_sobra: float = AIRE_DE_SOBRA) -> float:
+    """Lo que tiene que subir el número grande (con su palabra y su tablero) para dejarle a quien actúa el aire que la
+    escena le dejaba al muñeco. `fondo` es la orilla de abajo de esos textos y `cabezas`, de cada quien parado debajo, (la
+    altura de la coronilla del muñeco, lo que la de quien lo actúa queda más arriba), todo en unidades del mundo.
+
+    Cada escena pone su número a una altura fija, medida con el muñeco: 4.4 en el green, 5.0 con quien señala. Rain mide
+    lo que el muñeco, pero Snow (todas las personas reales del guion) lleva la coronilla 0.43 más arriba: el número le
+    pisaba el pelo. Nunca baja, no toca el número que va a un lado de la persona (por debajo de su coronilla) y deja de
+    subir cuando a quien actúa ya le sobran `de_sobra` de aire: las escenas que ya lo llevan alto se quedan como están."""
+    sube = 0.0
+    for del_muneco, extra in cabezas:
+        aire = fondo - del_muneco                 # el que la escena le dejó al muñeco
+        if extra > 0 and aire > 0:
+            sube = max(sube, del_muneco + extra + min(aire, de_sobra) - fondo)
+    return sube
+
+
 def tela_bandera(pais: str) -> Path:
     """PNG plano de la bandera oficial, la misma del 2D (sin asta y sin onda: la onda la hace la tela 3D)."""
     from . import ilustrado
