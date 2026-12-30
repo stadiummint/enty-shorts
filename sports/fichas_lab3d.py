@@ -13,12 +13,14 @@ import bpy
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
-from sports import pelo_lab3d
+from sports import lab3d, pelo_lab3d
 from sports import ropa_lab3d as R
 
 CENTRO = Vector((0, 0.0, 1.66))                   # el centro del cráneo de Snow en reposo (metros)
 MANGA = 0.163                                     # de aquí hacia afuera, la playera es manga
 CINTURA = 0.93
+COSTADO = 0.098                                   # de aquí a la manga, el costado de la playera
+FRANJA = (0.004, 0.011, 1.345, lab3d.FRANJAS)     # las del hombro: dónde empieza la primera (hacia la espalda), su ancho, de qué altura para arriba y cuántas
 
 
 def lineal(c: str) -> tuple:
@@ -226,6 +228,17 @@ def _pintar_playera(m, u: dict) -> None:
         col = N.pinta(col, c2, donde)
     if u.get("manga"):
         col = N.pinta(col, lineal(u["manga"]), N.mayor(ax, MANGA))
+    if u.get("costados"):                         # los paneles de los costados, de la axila a la cintura, con sus rayitas
+        lado = N.y(tronco, N.mayor(ax, COSTADO))
+        col = N.pinta(col, lineal(u["costados"]), lado)
+        if u.get("raya_costado"):
+            for a in (COSTADO + 0.009, COSTADO + 0.019):
+                col = N.pinta(col, lineal(u["raya_costado"]), N.y(tronco, franja(ax, a, a + 0.004)))
+    if u.get("franjas"):                          # las franjas del hombro: por arriba, del cuello a la orilla de la manga
+        arriba = N.y(N.mayor(ax, 0.075), N.mayor(z, FRANJA[2]))
+        for k in range(FRANJA[3]):
+            a = FRANJA[0] + k * FRANJA[1] * 2
+            col = N.pinta(col, lineal(u["franjas"]), N.y(arriba, franja(y, a, a + FRANJA[1])))
     frente = N.menor(y, 0.0)
     if tipo == "beisbol":                         # abierta al frente: el vivo a los lados del cierre y los botones
         vivo = lineal(u.get("cuello") or "#16161c")
@@ -254,7 +267,9 @@ def _pintar_playera(m, u: dict) -> None:
     if tipo == "tirantes":
         nt.links.new(N.menor(N.atributo("fuera").outputs["Fac"], 0.0), b.inputs["Alpha"])
     if u.get("puno"):
-        col = N.pinta(col, lineal(u["puno"]), N.menor(N.atributo("d_puno").outputs["Fac"], 0.014))
+        # por lo que falta para la punta de la manga: la orilla abierta de la tela queda doblada por dentro, más arriba, y medido
+        # desde ahí el puño salía como una mancha a media manga
+        col = N.pinta(col, lineal(u["puno"]), N.mayor(ax, u.get("punta_manga", 0.3) - 0.016))
     entra = b.inputs["Base Color"]
     for enlace in list(entra.links):
         nt.links.remove(enlace)
@@ -349,7 +364,7 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
             d = camisa.modifiers.new("tirante", "DISPLACE")
             d.vertex_group, d.mid_level, d.strength = "tirante", 0.0, 0.009
         _medidas(camisa, cuello, punos)
-        _pintar_playera(_propio(camisa, 0), u)
+        _pintar_playera(_propio(camisa, 0), {**u, "punta_manga": max(abs(v.co.x) for v in camisa.data.vertices)})
     if u.get("manga_larga") and tipo not in ("torso", "bano", "tirantes"):
         tela = _liso(E, "manga", lineal(u.get("manga") or u["color"]), 0.8)
         for lado in (1, -1):
@@ -373,12 +388,30 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
                 media = _oscuro(media, 0.55)
             alto = 0.2 if tipo == "tirantes" else 0.54 if deporte == "hockey" else 0.45          # en hockey la media sube hasta el pantalón
             R.medias(act, _liso(E, "media", media, 0.8), alto)
+    if u.get("costado_short"):
+        _raya_del_short(pantalon, lineal(u["costado_short"]))
     for o in act.mallas:
         if "shoes" in o.name and "deformer" not in o.name:
             for i, slot in enumerate(o.material_slots):
                 if slot.material and slot.material.node_tree:
                     _de_un_color(o, i, suela if "bottom" in o.name else zapato, 0.4)
     act.uniforme = u
+
+
+def _raya_del_short(pantalon, color: tuple) -> None:
+    """La franja de los costados del short, de la cintura a la orilla. Va con el short ya cortado: se lee dónde quedó cada punto."""
+    me = pantalon.data
+    a = me.attributes.get("reposo") or me.attributes.new("reposo", "FLOAT_VECTOR", "POINT")
+    a.data.foreach_set("vector", [v for p in me.vertices for v in p.co])
+    for slot in pantalon.material_slots:
+        nt, b = slot.material.node_tree, _bsdf(slot.material)
+        N = _Nodos(nt)
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(N.atributo("reposo").outputs["Vector"], sep.inputs[0])
+        x, y, _ = sep.outputs
+        donde = N.y(N.mayor(N.cuenta("ABSOLUTE", x), 0.115), N.mayor(y, -0.034), N.menor(y, 0.020))
+        entra = b.inputs["Base Color"]
+        nt.links.new(N.pinta(tuple(entra.default_value)[:3], color, donde), entra)
 
 
 def faldon(act, mat) -> None:

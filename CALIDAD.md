@@ -472,8 +472,8 @@ espinilla; y en la «pose de reposo del muñeco» (`_reposo_muneco`) los dos que
 - **El cuerpo, esculpido (30 dic; lista de SM, 10, 11, 12, 13, 14 y 49).** `complexion_lab3d.mueve` mueve la malla en reposo, igual la
   piel que la ropa: los dos gemelos a distinta altura y el tendón delgado, la rótula con sus huecos, las clavículas y el índice
   más grueso. Cada persona lleva su complexión: la `ancho` de su ficha (que el 2D ya usaba y el 3D no), y los que juegan sin
-  nombre, una de siete combinaciones de cuerpo y cara (`lab3d.SIN_NOMBRE`), sin repetirse entre los dos equipos. Nada se mueve más
-  de 1.3 cm y las articulaciones no cambian: los agarres y las medidas siguen valiendo. La estatura no varía todavía.
+  nombre, una de siete combinaciones de cuerpo y cara (`lab3d.SIN_NOMBRE`), sin repetirse entre los dos equipos. Las marcas
+  mueven la piel 1 cm a lo más y las articulaciones no cambian: los agarres y las medidas siguen valiendo. La estatura no varía todavía.
 - **El palo de hockey, con las dos manos (30 dic).** Visto en cinco cuadros de la 144 (escena 2) y medido: el palo de quien
   dispara iba suelto en el aire, de 4 a 13 cm de la mano de quien lo actúa (COSA_FUERA_DE_LA_MANO en la 114 y la 144), y la otra
   mano no lo tocaba. El golpe bajo de producción cuelga el palo de la muñeca del muñeco, a donde el brazo de la actriz no llega.
@@ -670,7 +670,8 @@ Lo que `escena_lab3d.py` cambia de producción al cargarse, sin editar sus archi
 con que el muñeco abre el brazo (`Personaje._abre_sin_choque`) y `Personaje.pose`, que además anota lo que hizo cada cuadro; `paso`
 (la zancada); `parado`, `correr`, `paso`, `festejar`, `patear` y `dominadas` (los brazos sueltos); `_piernas_plantadas` y `_entre`;
 `parado` y `festejar` (arrancan desde donde quedó el muñeco); `batear` (la espera en guardia y los pies a ras del piso); `tirar_canasta`, `lanzar_y_atrapar`
-y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (marcan lo que cuelgan); `_pegar_a_mano` y
+y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (marcan lo que cuelgan); en hockey, `batear` y `bate` (reemplazadas: el
+disparo con las dos manos y su palo) y el disco de `balon` y `tiro` de `escena3d`; `_pegar_a_mano` y
 `_entre_manos` de `escena3d` (anotan lo que cada mano lleva), y `doblar`, `_reposo_muneco` y `_contactos` de `actor3d.Actor` (los
 pies de quien actúa, arriba). Y al terminar de armar cada escena, la sombra de contacto les agrega nodos a los materiales que
 producción hizo para el piso, los apoyos y las pelotas (`cancha` y los demás: el sombreado liso queda como estaba para los
@@ -1109,6 +1110,14 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D (114): en la carrera del tiro libre la mano topaba con la cadera, se frenaba dos cuadros y luego la rodeaba (quiebre de 15 a 22 mm en un cuadro) | `MANO_A_BRINCOS` en 082, escena 2, medido paso por paso del vestir, 30 dic | `manos_lab3d.libra_la_cadera`: el brazo se abre desde antes y la mano pasa por fuera |
 | Laboratorio 3D (5, 153 y L21): la nadadora llevaba los brazos estirados como palos, porque su muñeca iba a la del muñeco y no la alcanza; en pecho las manos se paraban en seco y en mariposa el brazo giraba 49 grados en un cuadro | `HOMBRO_A_GIROS` y `MANO_A_BRINCOS` en 110 (escena 1) y 154 (escenas 2 y 3), 30 dic; visto en 5 cuadros de crol antes y después | brazos sueltos en los cuatro estilos (`alberca_lab3d._nadar`, `_otro_estilo`) y `manos_lab3d.sin_cruzar` |
 | Laboratorio 3D: al estirarse, un brazo giraba sobre sí mismo de 66 a 79 grados en un cuadro. Error de esta misma tanda; no llegó a ningún video | Censo con los actores, 30 dic (120, escena 1) | `brazos_lab3d.recuerdo`: conserva el giro que traía su hombro. La regla ahora mide entre cuadros (`brazos_lab3d.giro_entre`) |
+| Laboratorio 3D: en hockey, el palo de quien dispara iba suelto de 4 a 13 cm de su mano, la otra mano no lo tocaba, iba en tenis y de tirantes sobre el hielo, la cola de caballo salía parada como antena y el disco parecía una bola | `COSA_FUERA_DE_LA_MANO` en 114 y 144, 30 dic; visto en cuadros de 114, 144 y 163 antes y después | `tiro_lab3d` y `hockey_lab3d.disparar`, `con_su_palo` y `disco_de_verdad` |
+| Laboratorio 3D: en tenis, la raqueta subía a 11 cm del hombro y el brazo giraba de 53 a 55 grados en un cuadro | `HOMBRO_A_GIROS` en 119, escena 3, 30 dic; medido otra vez con la actriz, cuadros 24 a 60: ya no avisa | `manos_lab3d.rodea_el_hombro` y la mano libre suelta de su propio hombro |
+| Laboratorio 3D (10, 11, 12, 13 y 49): pantorrilla de una sola curva, rodilla y cuello sin huesos, todos los hombres con el mismo cuerpo, índice delgado | Lista de SM del 28 dic; vistos los dos actores de cerca antes y después, 30 dic | `complexion_lab3d.mueve` y `reparto_lab3d.esculpir` |
+| Laboratorio 3D (14): los futbolistas sin nombre compartían cara y peinado, y el rival repetía el de su contrario | Lista de SM del 28 dic; vistas seis caras juntas, 30 dic | `lab3d.SIN_NOMBRE`, `fichas_lab3d.rasgos` (más diferencia de cara, quijada y nariz, con tope) y otro peinado para el rival |
+| Laboratorio 3D: al ensanchar la quijada asomaba en el cuello una raya negra (la parte escondida del peinado). Error de esta misma tanda; no llegó a ningún video | Las seis caras vistas de cerca, 30 dic | `pelo_lab3d.hondo`: lo que nunca se ve va 4 cm adentro |
+| Laboratorio 3D (26): en todas las escenas los pies quedaban a la misma distancia | Lista de SM del 28 dic; vistas tres escenas, 30 dic | `piernas_lab3d.postura`: cinco maneras de pararse, distinta en cada escena y de quien está junto |
+| Laboratorio 3D (37 y 154): la misma expresión en toda la escena, y la de quien sale chico no se entendía | Lista de SM del 28 dic, 30 dic | `lab3d.caras_vivas` (después de 2.8 s la cara pasa un momento a otra y regresa) y `lab3d.exagera` (cejas y boca hasta 1.7 veces más marcadas de lejos) |
+| Laboratorio 3D (155 y 156): de día la cara salía pareja y lo blanco sin forma, porque la lámpara principal quedaba del lado contrario al sol | Lista de SM del 28 dic; medido en 111 y 119: el lado del sol era de 1.45 a 2.1 veces el otro y con una mezcla muy cercana a la que quedó, de 1.8 a 2.8 | `lab3d.MEZCLA_DE_DIA` |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -1120,16 +1129,16 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 - Sports (revisión del 27 dic): en voleibol, la voz habla de cuatro personas con toallas y se ve un balón, y el piso nunca sale mojado;
   los guantes de boxeo se repiten en todas las escenas; en los largos, curling, esquí y patinaje siguen sin su equipo ni su pista.
 - Laboratorio 3D, lista de SM del 28 dic: lo que **no** quedó corregido y sigue en el laboratorio (números de la lista). Modelado del
-  actor (3, 10 a 14, 49 y 153; 26 y 37); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
-  va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); la muñeca de quien señala, medida con
-  quien actúa (59); detalles del taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118,
+  actor: la estatura no varía todavía (13); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
+  va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); detalles del taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118,
   174, 175, 177 y 178); el marcador flota sin poste (125); los otros futbolistas (127); los números mandan sobre la acción (142 y
   184); 191; 205; contexto de la escena (223 a 226: la red de
   1982 comparada con las fotos del partido sigue sin fuente). De esa lista ya quedaron en la tercera tanda, del 29 y el 30 dic (arriba,
   cada una con su regla): las manos (7, 8, 9, 133, 145 y 146), las muñecas (4, 93 y 147), la ropa (130, 160 y 161), la piel (159),
   el pelo (15), los zapatos que se enterraban (105), las sombras de contacto (157, 158 y 149), el balón junto al pecho (148) y la
-  mirada de quien lo enseña (150). Corregidos a
-  medias: 2, L7, 18, 22, 24, 89, 95, 109, 110, 119, 128, 132, 143, 155, 156, 182, 192, 230 y L37. La propia lista dice que no
+  mirada de quien lo enseña (150), los codos, los hombros y los brazos (3, 5, 6, 59, 153 y L21), el tiro libre (114), el cuerpo
+  (10 a 14 y 49), los pies (26), las caras (37 y 154) y la luz de día (155 y 156). Corregidos a
+  medias: 2, L7, 18, 22, 24, 89, 95, 109, 110, 119, 128, 132, 143, 182, 192, 230 y L37. La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
   De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
   se mueve bajo los corredores y el grano tiene que ir pegado a él); en la toma a ras del piso la sombra de la portería cae hacia

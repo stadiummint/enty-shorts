@@ -3172,6 +3172,11 @@ def revisar_escena(frames: int) -> list[dict]:
     for p, q in zip(P.PERSONAJES, quienes):
         if q and quienes.count(q) > 1:
             anota("PERSONAJES_IGUALES", p.raiz.name, q)
+    if bpy.data.objects.get("tablero"):               # el marcador, parado en el piso (125)
+        sc.frame_set(max(1, frames // 2))
+        bajan = [min((o.matrix_world @ Vector(c)).z for c in o.bound_box) for o in bpy.data.objects if o.name.startswith("tablero_poste")]
+        if len(bajan) < 2 or max(bajan) > 0.02:
+            anota("MARCADOR_EN_EL_AIRE", "tablero", hondo=max(bajan, default=9.9))
     if _telon() is not None and E.VERTICAL and sum(_tapa_marca(None, [f]) for f in _muestras(1, frames)) >= 3:    # de paso no cuenta
         anota("MARCA_ENCIMADA", "lampara", "marca")
     if _telon() is not None:                          # el público que se pintó en el telón de esta escena (publico_lab3d)
@@ -3687,6 +3692,12 @@ def _tablero(plan: dict, fps: int) -> None:
         # un filo claro alrededor: la franja negra de la bandera alemana se perdía contra el tablero oscuro (L50 y 124)
         filo = S.caja("tablero_filo", (x + lado * lejos, y + 0.075, z), (w + 0.06, 0.02, h + 0.06), E.material("lab_filo_bandera", (0.82, 0.82, 0.8), 0.6), 0.0)
         piezas.append(filo)
+    # su estructura: dos postes que bajan al piso y un travesaño atrás; colgado del aire no se entendía qué era (lista del 28
+    # dic, 125). Bajan de más, por debajo del piso, porque la toma puede correr el tablero para que quepa
+    acero = E.material("lab_poste", (0.16, 0.18, 0.22), 0.35, 0.7)
+    for px in lab3d.postes_del_marcador(ancho):
+        piezas.append(S.tubo("tablero_poste", (x + px, y + 0.44, z + alto / 2 - 0.1), (x + px, y + 0.44, -1.0), 0.075, acero))
+    piezas.append(S.tubo("tablero_travesano", (x - ancho / 2 + 0.3, y + 0.44, z - alto / 2 + 0.2), (x + ancho / 2 - 0.3, y + 0.44, z - alto / 2 + 0.2), 0.05, acero))
     bpy.context.view_layer.update()
     for q in piezas:
         q["sin_choque"] = 1

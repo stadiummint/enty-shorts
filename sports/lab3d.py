@@ -168,6 +168,18 @@ def short_de_epoca(equipo: str | None) -> str | None:
     return "corto" if m and SHORT_CORTO[0] <= int(m.group(1)) <= SHORT_CORTO[1] else None
 
 
+# Lo que distingue a un uniforme de su época y las fichas del 2D no traen (lista del 28 dic: 112, 117, 122, 123 y 218). Visto
+# en cuadros de Alemania-Austria y Alemania-Argelia de 1982 (YouTube, 30 dic): Alemania, franjas negras del cuello a la orilla
+# de la manga; Austria, las mismas en blanco y el puño blanco; Argelia, costados blancos con rayitas verdes en la playera y en
+# el short. Las franjas van de dos en dos: tres serían las de una marca, y las marcas quedan fuera (regla de SM)
+FRANJAS = 2
+DETALLES_DE_EPOCA = {
+    "GER-1982": {"franjas": "#16161c"},
+    "AUT-1982": {"franjas": "#f7f7f5", "puno": "#f7f7f5"},
+    "ALG-1982": {"franjas": "#127a45", "costados": "#f7f7f5", "raya_costado": "#127a45", "costado_short": "#f7f7f5"},
+}
+
+
 # la cara y el cuerpo de quien juega sin nombre: ninguno igual a otro de la misma escena (lista del 28 dic, 13 y 14). `ancho`
 # es la complexión (complexion_lab3d); `cejas`, su grosor
 SIN_NOMBRE = (
@@ -214,7 +226,7 @@ def fichas(plan: dict) -> dict:
 
     def de_epoca(equipo: str | None) -> dict | None:
         u = Q.get(equipo or "")
-        return {**u, "short": u.get("short") or short_de_epoca(equipo)} if u and short_de_epoca(equipo) else u
+        return {**u, **DETALLES_DE_EPOCA.get(equipo, {}), "short": u.get("short") or short_de_epoca(equipo)} if u and short_de_epoca(equipo) else u
 
     def persona(clave: str, equipo: str | None, gorro: str | None = None) -> dict:
         f = dict(P[clave])
@@ -423,6 +435,12 @@ def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
 
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
+def postes_del_marcador(ancho: float) -> tuple:
+    """A dónde van los dos postes que cargan el marcador, desde su centro: adentro de sus orillas, para que se lean como
+    patas de ese tablero, y separados, para que no salgan de la cabeza de nadie que esté al centro."""
+    return -0.36 * ancho, 0.36 * ancho
+
+
 # la mezcla de día: el sol, cuánto queda de las lámparas del estudio y cuánto rellena el cielo. Con el sol a 4.2, las lámparas
 # a 0.3 y el cielo a 0.7, la cara salía casi pareja aunque la sombra del piso fuera dura (lista del 28 dic, 156), y en lo blanco
 # no se veía la forma (155): la lámpara principal queda del lado contrario al sol y le borraba la sombra

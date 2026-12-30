@@ -2474,6 +2474,28 @@ class Laboratorio(unittest.TestCase):
         for parte in m:                                                      # y es la que usa la escena
             self.assertIn(f'lab3d.MEZCLA_DE_DIA["{parte}"]', escena)
 
+    def test_los_uniformes_de_1982_llevan_lo_que_los_distingue(self):
+        """Filas 112, 117, 122, 123 y 218 de la lista del 28 dic, comparadas el 30 dic con cuadros de los dos partidos."""
+        from sports import lab3d
+        f = lab3d.fichas({"equipo": "GER-1982", "rival": "AUT-1982"})
+        self.assertEqual(f["suyo"][0]["uniforme"]["franjas"], "#16161c")            # Alemania: franjas negras del cuello a la manga
+        self.assertEqual(f["rival"][0]["uniforme"]["franjas"], "#f7f7f5")           # Austria: blancas, y el puño blanco
+        self.assertEqual(f["rival"][0]["uniforme"]["puno"], "#f7f7f5")
+        arg = lab3d.fichas({"equipo": "ALG-1982"})["suyo"][0]["uniforme"]            # Argelia: los costados blancos, también en el short,
+        self.assertEqual((arg["costados"], arg["costado_short"]), ("#f7f7f5", "#f7f7f5"))    # que así no se funde con la playera
+        self.assertEqual(lab3d.FRANJAS, 2)                                         # dos, no las tres de una marca
+        self.assertNotIn("franjas", lab3d.fichas({"equipo": "MEX"})["suyo"][0]["uniforme"])
+
+    def test_el_marcador_va_parado_en_dos_postes(self):
+        """Fila 125 de la lista del 28 dic: «el marcador aparece suspendido sin una integración física clara con el estadio»."""
+        from sports import config, lab3d
+        izq, der = lab3d.postes_del_marcador(4.3)
+        self.assertTrue(-2.15 < izq < -1.0 and der == -izq)
+        with open(config.ROOT / "sports/escena_lab3d.py", encoding="utf-8") as f:
+            escena = f.read()
+        self.assertIn('S.tubo("tablero_poste"', escena)
+        self.assertIn('anota("MARCADOR_EN_EL_AIRE"', escena)
+
     def test_no_hay_dos_futbolistas_sin_nombre_con_la_misma_cara(self):
         """Fila 14 de la lista del 28 dic: «poca diferenciación facial entre los futbolistas»."""
         import json
