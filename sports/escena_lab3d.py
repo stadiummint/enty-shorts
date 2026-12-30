@@ -27,6 +27,7 @@ from sports import lab3d
 from sports import lanzar_lab3d as L
 from sports import lluvia_lab3d as Q
 from sports import manos_lab3d
+from sports import piel_lab3d
 from sports import piernas_lab3d
 from sports import alberca_lab3d as W
 from sports import trofeos_lab3d as T
@@ -1536,6 +1537,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             print(f"   ✗ HUECO_BAJO_EL_SHORT {act.nombre}: entre la orilla del short y el muslo quedan {hueco * 1000:.0f} mm abiertos", flush=True)
         # la tela, ya vestido: cada prenda con los pliegues de sus zonas y su caída, distinta en cada personaje (130, 160 y 161)
         R.arrugar(act, i)
+        # la piel, ya vestido: la luz del actor bajo la piel a su tamaño, menos brillo, más aspereza y vello fino (159)
+        piel_lab3d.acabar(act)
+        for material, le_falta in piel_lab3d.de_plastico(act):
+            print(f"   ✗ PIEL_DE_PLASTICO {act.nombre}: {material}, {'; '.join(le_falta)}", flush=True)
         if corriendo and plan.get("accion") in lab3d.JUGADA and deporte in ("atletismo", "general") and not getattr(p, "gestos", None):
             A.gestos(act, [(1, frames, {"l": "puno", "r": "puno"})])        # corría con las manos abiertas, como quien pide algo
         if plan.get("lugar") == "lodo":

@@ -182,6 +182,23 @@ actores y los 9 tipos de short: de 1 a 22 mm antes (22 con el short de época, 1
 actor alto) y 1 mm después. La regla medía al principio contra toda la piel, también la escondida, y daba 1 mm con el hueco a la
 vista: una regla se compara siempre con la imagen antes de darla por buena.
 
+La piel de los actores (lista de SM, 159; 30 dic). Se veía de plástico por dos cosas, las dos medidas. Una: los actores salen de
+2.57 a 2.68 veces más grandes que como se hicieron y la luz que pasa bajo la piel se mide en unidades de la escena, no del actor
+(comprobado con dos esferas del mismo material, una de radio 1 y otra de radio 0.4 puesta a escala 2.5: salen idénticas; con esa
+medida multiplicada por 2.5, distintas), así que su piel dejaba pasar de 0.37 a 0.39 de la luz que el actor trae a su tamaño: dura,
+sin el tono cálido de las orejas y los dedos. Otra: el brillo, largo y parejo, en los brazos, las piernas y la frente. Al vestir,
+`piel_lab3d.acabar` le pone a cada material de piel del actor (`act.datos["piel"]`) esa luz a su tamaño (la medida por la escala de
+su esqueleto), la mitad del brillo (`BRILLO`), su aspereza repartida de 0.5 a 1 (`ASPERA`) y un poco de vello fino en la orilla
+(`VELLO`); la cabeza del actor alto comparte la piel con los labios y se lleva su propia copia, para que los labios no cambien.
+`PIEL_DE_PLASTICO` lo mide al vestir (`piel_lab3d.de_plastico`): el brillo entero, la aspereza sin piso, la luz bajo la piel fuera
+de su tamaño o sin vello. Se probaron y no entraron: el relieve de poros (con las 8 muestras de los videos parpadearía), las manchas
+de tono (se veían como parches) y enrojecer lo que sobresale (casi no se nota). Comprobado el 30 dic en dos escenas armadas como al
+renderizar (la pregunta de 119 con Rain y la de 147 con Snow caracterizado): la regla marca las cuatro pieles de las escenas de
+antes y ninguna de las de después; en el cuadro 90 de cada una, de cerca, con la misma cámara y la misma máscara de piel, lo más
+claro de la piel (percentil 99) pasó de 1.88 a 1.68 veces su mediana con Rain y de 1.45 a 1.40 con Snow. Es un cambio de acabado,
+no de modelado: la piel sigue lisa, sin poros ni arrugas. Se vieron cuadros fijos, no un video. Producción no cambia: `actor3d.py`
+no sabe de esto y el acabado solo se pone en `vestir_actores`, que es del laboratorio.
+
 La mano que cuelga y el pantalón (lista de SM, 114 y L21). Producción pone la muñeca del actor donde la tiene el muñeco, que es más
 angosto, de torso más corto y sin short con vuelo. En la escena de Alemania y Austria (111) las manos que colgaban entraban de 37 a
 72 mm en el short y un dedo salía por debajo de la orilla; el actor alto, con el torso 8 cm más largo que el muñeco, llevaba además
@@ -738,6 +755,7 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D: el palo del portero de hockey quedaba a 36 mm de la mano de quien lo actúa; los dedos sobre la raqueta o el manubrio cambiaban de forma donde se unen dos pedazos del video | Reglas nuevas del vestir, 29 dic | `manos_lab3d.al_alcance`; la forma de los dedos va en cada cuadro; reglas `COSA_FUERA_DE_LA_MANO` y `DEDOS_A_BRINCOS` |
 | Laboratorio 3D: con quien lo actúa, quien nada iba sin goggles (los del muñeco se esconden con él): 46 nadadores de la cola | Censo de la cola, 29 dic; la escena de los tres estilos de 154 armada como al renderizar, 30 dic | quien dobla a un muñeco con goggles los lleva puestos (`escena_lab3d._con_goggles`, `ropa_lab3d.ponerse_goggles`); regla `NADADOR_SIN_GOGGLES` al vestir |
 | Laboratorio 3D, control: aviso falso de `PIERNA_A_BRINCOS` en el último cuadro de una escena (un ciclista que pedalea parejo; el último cambio solo tenía un cuadro vecino y la pierna pasaba por el punto muerto) | Control de la cola, guion 148 escena 2, 30 dic; medido cuadro por cuadro | al último cambio le hace de vecino lo que el movimiento traía (`manos_lab3d.traia`); un brinco de verdad al final se sigue marcando (comprobado metiendo uno de 25 grados) |
+| Laboratorio 3D (159): la piel de quien actúa se veía de plástico: dejaba pasar de 0.37 a 0.39 de la luz que el actor trae bajo la piel (sale 2.6 veces más grande que como se hizo y esa luz se mide en unidades de la escena) y llevaba un brillo largo y parejo | Lista de SM del 28 dic; la pregunta de 119 (Rain) y la de 147 (Snow), cuadro 90 de cerca, 30 dic | `sports/piel_lab3d.py` (`acabar`): la luz bajo la piel a su tamaño, la mitad del brillo, más aspereza y vello fino; regla `PIEL_DE_PLASTICO` al vestir. Lo más claro de la piel pasó de 1.88 a 1.68 veces su mediana (Rain) y de 1.45 a 1.40 (Snow) |
 
 ## Lo que sigue (para llegar a calidad de película)
 

@@ -2434,6 +2434,47 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("NADADOR_SIN_GOGGLES", vestir)                        # al vestir se mide que sí los lleve
         self.assertIn("NADADOR_SIN_GOGGLES", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
 
+    def test_la_piel_de_quien_actua_no_lleva_acabado_de_plastico(self):
+        """Lista de SM, 159: «La piel presenta un acabado plástico». Medido el 30 dic: (1) los actores van 2.6 veces más
+        grandes que como se hicieron y Cycles mide en unidades del mundo la luz que pasa bajo la piel (dos esferas iguales,
+        una hecha a escala 2.5, salen idénticas): su piel dejaba pasar 2.6 veces menos luz de la que el actor trae y se
+        veía dura; (2) de cerca, el brillo largo y parejo de brazos, piernas y cara es lo que se ve de plástico. La piel
+        de quien actúa lleva la luz del actor a su tamaño, la mitad del brillo, más aspereza y vello fino en la orilla
+        (`piel_lab3d.acabar`), y PIEL_DE_PLASTICO lo mide al vestir. Sin relieve de poros: con las 8 muestras con que se
+        renderizan los videos parpadearía de un cuadro a otro."""
+        from sports import piel_lab3d as PL
+        self.assertLessEqual(PL.BRILLO, 0.6)                 # a lo más, seis décimas del brillo que trae el actor
+        self.assertGreaterEqual(PL.BRILLO, 0.3)              # sin nada de brillo la piel se ve de barro
+        self.assertTrue(0.45 <= PL.ASPERA < 0.8)             # la textura de aspereza del actor se reparte de aquí a 1
+        self.assertTrue(0.0 < PL.VELLO <= 0.2)
+        rain, snow = 2.568, 2.623                            # la escala con que salen los dos actores
+        como_viene = PL.falta(brillo=1.0, aspera=None, luz=1.0, escala=rain, vello=0.0)
+        self.assertEqual(len(como_viene), 4)                 # el actor tal cual: brillo, lisura, luz y vello
+        self.assertEqual(PL.falta(brillo=PL.BRILLO, aspera=PL.ASPERA, luz=rain, escala=rain, vello=PL.VELLO), [])
+        self.assertEqual(PL.falta(brillo=PL.BRILLO, aspera=PL.ASPERA, luz=snow, escala=snow, vello=PL.VELLO), [])
+        for mal in (dict(brillo=1.0), dict(aspera=None), dict(aspera=0.2), dict(luz=1.0), dict(vello=0.0)):
+            medida = {"brillo": PL.BRILLO, "aspera": PL.ASPERA, "luz": snow, "escala": snow, "vello": PL.VELLO, **mal}
+            self.assertEqual(len(PL.falta(**medida)), 1, mal)                  # cada cosa se mide por separado
+        self.assertEqual(len(PL.falta(brillo=PL.BRILLO, aspera=PL.ASPERA, luz=rain, escala=snow * 1.2, vello=PL.VELLO)), 1)   # la luz de otro tamaño no sirve
+        piel = (ROOT / "sports/piel_lab3d.py").read_text(encoding="utf-8")
+        self.assertNotIn("import bpy", piel)                 # se prueba sin Blender
+        acabar = piel.split("\ndef acabar(")[1].split("\ndef ")[0]
+        self.assertIn("act.rig.matrix_world.to_scale()", acabar)               # la luz bajo la piel, al tamaño con que sale el actor
+        for entrada in ('"Subsurface Scale"', '"Specular IOR Level"', '"Roughness"', '"Sheen Weight"'):
+            self.assertIn(entrada, piel)
+        self.assertIn('act.datos["piel"]', piel)             # la piel de cada actor, por el nombre de sus materiales
+        self.assertNotIn("Bump", piel)                       # sin relieve de poros
+        self.assertIn("falta(", piel.split("\ndef de_plastico(")[1].split("\ndef ")[0])
+        viste = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8").split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn("piel_lab3d.acabar(act)", viste)
+        self.assertIn("piel_lab3d.de_plastico(act)", viste)
+        self.assertIn("PIEL_DE_PLASTICO", viste)
+        self.assertLess(viste.index("R.arrugar(act, i)"), viste.index("piel_lab3d.acabar(act)"))        # ya vestido: la piel que se ve
+        self.assertNotIn("piel_lab3d", (ROOT / "sports/actor3d.py").read_text(encoding="utf-8"))       # producción no cambia
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("PIEL_DE_PLASTICO", guia)
+        self.assertIn("piel_lab3d", guia)
+
     def test_los_dedos_de_lo_que_se_agarra_no_cambian_donde_se_unen_los_trozos(self):
         """29 dic, al seguir cuadro por cuadro la mano de la raqueta: la forma de los dedos sobre algo delgado (la raqueta,
         el manubrio, la jabalina) se dejaba solo en el primer cuadro y en el último de los que se visten, y los de en
