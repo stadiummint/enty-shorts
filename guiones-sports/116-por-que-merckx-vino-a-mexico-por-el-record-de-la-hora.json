@@ -93,5 +93,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Eddy Merckx cruzó el mar para pedalear una sola hora en México.",
+          "narration_en": "Eddy Merckx crossed an ocean to ride for just one hour in Mexico."
+        }
+      }
+    }
+  }
 }

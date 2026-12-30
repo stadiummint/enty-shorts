@@ -94,5 +94,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Se llama ring aunque es un cuadrado, porque al principio era un círculo.",
+          "narration_en": "It's called a ring even though it's a square, because at first it was a circle."
+        }
+      }
+    }
+  }
 }

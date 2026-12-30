@@ -83,3 +83,13 @@ def next_slot(taken: set[str] | None = None) -> str:
                 return iso
         day += timedelta(days=1)
     raise RuntimeError("No encontré horario libre")
+
+
+def proximos(n: int, taken: set[str] | None = None) -> list[str]:
+    """Los `n` horarios libres que siguen, en orden: el que le tocará a cada Short de esta tanda si todos salen. La
+    preparación los usa para saber a cuál mitad del laboratorio va cada uno antes de grabar su voz."""
+    ocupados, out = set(taken or ()), []
+    for _ in range(n):
+        out.append(next_slot(ocupados))
+        ocupados.add(out[-1])
+    return out

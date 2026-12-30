@@ -2,7 +2,7 @@
 
 Esta guía la sigue Claude en la tarea programada **«Guiones de Enty Stories»** (una vez al día): escribe los cuentos que falten, los guarda en `cuentos/` y los sube a `main`. Subirlos solo llena la cola: el Reloj de Enty lanza la producción en la madrugada y GitHub Actions los convierte en Shorts (7 al día: 7:00, 9:00, 11:00, 15:00, 17:00, 19:00 y 21:00).
 
-**Cuánto escribir.** El canal mantiene un colchón de 30 días: **210 cuentos en cola**. Si la cola ya llegó a 210, hoy no se escribe. Si no, se escriben **hasta 10 cuentos** al día. La calidad manda sobre la cantidad: si una idea no sale buena, se escribe menos. Los videos largos de Stories (colchón de 30, hasta 2 al día) siguen [LARGOS.md](LARGOS.md) en la misma tarea.
+**Cuánto escribir.** El canal mantiene un colchón de 10 a 14 días: **de 70 a 98 cuentos en cola**. SM lo bajó de un mes a dos semanas el 29 dic, para que una regla nueva llegue pronto a los videos. Si la cola ya llegó a 98, hoy no se escribe. Si no, se escriben los que falten para llegar a 98, **hasta 10 cuentos** al día. La calidad manda sobre la cantidad: si una idea no sale buena, se escribe menos. Los videos largos de Stories (colchón de 10 a 14, hasta 2 al día) siguen [LARGOS.md](LARGOS.md) en la misma tarea.
 
 ## Antes de escribir y al terminar
 
@@ -15,8 +15,8 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 
 ## Pasos de la tarea diaria
 
-1. Corre `python -m enty.indice cuentos`: dice cuántos cuentos hay en cola y da una línea por cuento (título, tema, lugar, hora, protagonista y moraleja) para no repetir tramas, combinaciones de lugar y tema, ni moralejas. No abras los archivos de `cuentos/` ni `data/historial.json` uno por uno: gastan mucho y el índice trae lo necesario. Si ya hay 210 o más en cola, no escribas cuentos hoy y termina diciendo cuántos hay.
-2. Escribe hasta 10 cuentos que sean distintos entre sí: cambia el tema, el lugar, el protagonista y la hora del día. Salen en orden de número, 7 por día: alterna energía de día y calma, y deja algunos tranquilos tipo cuento para dormir.
+1. Corre `python -m enty.indice cuentos`: dice cuántos cuentos hay en cola y da una línea por cuento (título, tema, lugar, hora, protagonista y moraleja) para no repetir tramas, combinaciones de lugar y tema, ni moralejas. No abras los archivos de `cuentos/` ni `data/historial.json` uno por uno: gastan mucho y el índice trae lo necesario. Si ya hay 98 o más en cola, no escribas cuentos hoy y termina diciendo cuántos hay.
+2. Escribe los cuentos que falten, hasta 10, y que sean distintos entre sí: cambia el tema, el lugar, el protagonista y la hora del día. Salen en orden de número, 7 por día: alterna energía de día y calma, y deja algunos tranquilos tipo cuento para dormir.
 3. Guarda cada uno como `cuentos/NNN-slug.json`, con NNN el siguiente número libre.
 4. Valida con `python -m enty.validar cuentos/NNN-slug.json` (instala lo mínimo: `pip install cairosvg pillow`) y corrige lo que marque hasta que todos digan OK.
 5. Haz un solo commit con los guiones nuevos (cuentos y largos) y push directo a `main`, sin pull request. Si choca, `git pull --rebase`, renumera si otro subió el mismo número y reintenta. No cambies código ni otros archivos.

@@ -14,7 +14,7 @@ from datetime import datetime
 from enty.render import _mix_music, _narration_track, _run, cuida_pico
 from enty.voice import duration
 
-from . import config, graficos, guion as guion_mod, lab3d, musica, publicar, voz
+from . import config, graficos, guion as guion_mod, lab3d, laboratorio, musica, publicar, voz
 
 
 def durations(g: dict, voices: dict) -> list[float]:
@@ -106,18 +106,25 @@ def main() -> None:
     ap.add_argument("--guion", required=True)
     ap.add_argument("--voz-demo", action="store_true")
     ap.add_argument("--no-publish", action="store_true")
+    ap.add_argument("--variante", help="produce con esa variante del laboratorio de arranque (para revisar en local)")
     args = ap.parse_args()
     if args.voz_demo:
         config.TTS_PROVIDER = "demo"
     g = guion_mod.load(args.guion)
+    publica = not (args.no_publish or not os.getenv("SPORTS_GOOGLE_REFRESH_TOKEN"))
+    # laboratorio de arranque: si las voces ya se grabaron manda lo que se decidió entonces; si no, el horario previsto
+    previsto = publicar.next_slot({h.get("publicar_en") for h in guion_mod.load_history()}) if publica and config.AUTO_SCHEDULE else None
+    g, marca = laboratorio.para_producir(g, previsto, args.variante)
     print(f"«{g['title_es']}» / «{g['title_en']}»", flush=True)
+    if marca:
+        print(f"   Laboratorio «{marca['prueba']}»: {marca['brazo']}", flush=True)
     run = config.OUT / f"{datetime.now():%Y%m%d-%H%M}-{g['slug']}"
     work, final = run / "trabajo", run / "final"
     work.mkdir(parents=True, exist_ok=True)
     res = produce(g, work, final)
     notes = publicar.notes_file(g, res, final / f"{g['slug']}_textos.txt")
     print(f"   {res['video']} ({res['seconds']} s)")
-    if args.no_publish or not os.getenv("SPORTS_GOOGLE_REFRESH_TOKEN"):
+    if not publica:
         print("4/4 Sin publicar (modo prueba o falta SPORTS_GOOGLE_REFRESH_TOKEN).")
         return
     when = publicar.next_slot({h.get("publicar_en") for h in guion_mod.load_history()}) if config.AUTO_SCHEDULE else None
@@ -152,6 +159,8 @@ def main() -> None:
                 extra["miniatura_429_en"] = extra["miniatura_en"]
     except Exception as exc:  # noqa: BLE001 — la miniatura nunca debe tumbar la subida
         print(f"   (sin miniatura: {str(exc)[:200]})")
+    if marca:      # de aquí sale la tabla de cada noche (sports/laboratorio.py)
+        extra["laboratorio"] = marca
     guion_mod.save_to_history(g, youtube_id=vid, publicar_en=when, segundos=res["seconds"], **extra)
     print(f"   Listo para aprobar: {link}")
     shutil.copy(notes, config.OUT / "ultimo.txt")

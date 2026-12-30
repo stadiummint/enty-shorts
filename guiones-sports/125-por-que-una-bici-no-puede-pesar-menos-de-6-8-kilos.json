@@ -97,5 +97,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Una bici de carreras no puede ser más ligera porque está prohibido.",
+          "narration_en": "A racing bike can't be any lighter because it's against the rules."
+        }
+      }
+    }
+  }
 }

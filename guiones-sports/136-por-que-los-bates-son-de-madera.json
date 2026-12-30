@@ -79,5 +79,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En Grandes Ligas los bates son de madera y no de aluminio.",
+          "narration_en": "Major League bats are made of wood and not aluminum."
+        }
+      }
+    }
+  }
 }

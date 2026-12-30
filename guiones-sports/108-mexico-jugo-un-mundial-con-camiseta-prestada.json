@@ -114,5 +114,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "México llegó a un Mundial y tuvo que jugar un partido con camiseta prestada.",
+          "narration_en": "Mexico once reached a World Cup and had to play a game in a borrowed shirt."
+        }
+      }
+    }
+  }
 }

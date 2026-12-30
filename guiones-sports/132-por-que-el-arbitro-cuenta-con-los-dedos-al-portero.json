@@ -97,5 +97,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El árbitro le cuenta con los dedos al portero porque se le acaba el tiempo.",
+          "narration_en": "The referee counts on their fingers at the goalkeeper because time is running out."
+        }
+      }
+    }
+  }
 }

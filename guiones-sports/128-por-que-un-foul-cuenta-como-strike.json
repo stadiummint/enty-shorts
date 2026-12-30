@@ -86,5 +86,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Un foul cuenta como strike por un bateador que no se dejaba ponchar.",
+          "narration_en": "A foul ball counts as a strike because of a hitter who refused to strike out."
+        }
+      }
+    }
+  }
 }

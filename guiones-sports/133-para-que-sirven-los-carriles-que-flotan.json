@@ -81,5 +81,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los discos que flotan entre los carriles sirven para matar las olas.",
+          "narration_en": "The floating discs between swimming lanes are there to kill the waves."
+        }
+      }
+    }
+  }
 }

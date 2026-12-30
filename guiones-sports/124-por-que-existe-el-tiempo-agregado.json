@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El árbitro agrega minutos, y todo empezó con una trampa genial.",
+          "narration_en": "The referee adds minutes, and it all started with a brilliant trick."
+        }
+      }
+    }
+  }
 }

@@ -112,5 +112,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Un mediocampista jugó un Mundial con el uno, el número del portero.",
+          "narration_en": "A midfielder played a World Cup wearing number one, the goalkeeper's number."
+        }
+      }
+    }
+  }
 }

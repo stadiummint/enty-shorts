@@ -105,5 +105,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Un partido de fútbol dura noventa minutos por un acuerdo entre dos ciudades.",
+          "narration_en": "A soccer match lasts ninety minutes because two cities made a deal."
+        }
+      }
+    }
+  }
 }

@@ -105,5 +105,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El penal se cobra a once metros porque la regla nació en yardas: doce.",
+          "narration_en": "Penalties are taken from eleven meters because the rule was born in yards: twelve."
+        }
+      }
+    }
+  }
 }

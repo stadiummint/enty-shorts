@@ -95,5 +95,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Clavar el balón estuvo prohibido, y muchos dicen que fue por un solo jugador.",
+          "narration_en": "Dunking was once banned, and many say it was because of one player."
+        }
+      }
+    }
+  }
 }

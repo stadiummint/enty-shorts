@@ -90,5 +90,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los campeones de básquet cortan la red porque un entrenador quería un recuerdo.",
+          "narration_en": "Basketball champions cut down the net because a coach wanted a souvenir."
+        }
+      }
+    }
+  }
 }

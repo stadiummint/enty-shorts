@@ -84,5 +84,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El campo de golf más famoso del mundo cierra los domingos: se vuelve parque.",
+          "narration_en": "The world's most famous golf course closes on Sundays: it turns into a park."
+        }
+      }
+    }
+  }
 }

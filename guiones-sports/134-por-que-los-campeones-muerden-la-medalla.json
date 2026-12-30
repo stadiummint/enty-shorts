@@ -88,5 +88,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los campeones muerden la medalla, y no es para ver si es de oro.",
+          "narration_en": "Champions bite their medals, and it's not to check if they're gold."
+        }
+      }
+    }
+  }
 }

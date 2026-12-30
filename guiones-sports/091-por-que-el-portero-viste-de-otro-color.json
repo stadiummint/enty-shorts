@@ -100,5 +100,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El portero viste de otro color para que el árbitro lo encuentre.",
+          "narration_en": "The goalkeeper wears a different color so the referee can find him."
+        }
+      }
+    }
+  }
 }

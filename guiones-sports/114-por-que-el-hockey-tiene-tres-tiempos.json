@@ -93,5 +93,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El hockey tiene tres tiempos y no dos, y la culpa es del hielo.",
+          "narration_en": "Hockey has three periods and not two halves, and the ice is to blame."
+        }
+      }
+    }
+  }
 }

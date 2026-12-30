@@ -96,5 +96,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El balón de México ochenta y seis tenía algo especial: no era de cuero.",
+          "narration_en": "The ball of Mexico eighty-six had something special: it wasn't leather."
+        }
+      }
+    }
+  }
 }

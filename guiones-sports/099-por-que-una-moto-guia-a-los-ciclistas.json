@@ -97,5 +97,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Una moto va delante de los ciclistas, y nadie puede rebasarla todavía.",
+          "narration_en": "A motorbike rides in front of the cyclists, and nobody is allowed to pass it yet."
+        }
+      }
+    }
+  }
 }

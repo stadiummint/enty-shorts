@@ -7,8 +7,9 @@ apareciendo mientras habla. También puede haber partes de **cuento** con los am
 Quién lo ve: niños de **2 a 6 años**, muchas veces con mamá o papá al lado.
 
 **Cuánto escribir.** Los escribe la tarea programada «Guiones de Enty Stories», junto con los cuentos
-([GUIONISTA.md](GUIONISTA.md)). El canal mantiene un colchón de **30 largos en cola** (`python -m enty.indice largos`
-dice cuántos hay): si ya hay 30, hoy no se escribe; si no, **hasta 2 al día**. La calidad manda sobre la cantidad.
+([GUIONISTA.md](GUIONISTA.md)). El canal mantiene un colchón de **10 a 14 largos en cola** (`python -m enty.indice largos`
+dice cuántos hay; SM lo bajó de 30 el 29 dic): si ya hay 14, hoy no se escribe; si no, los que falten para llegar
+a 14, **hasta 2 al día**. La calidad manda sobre la cantidad.
 
 ## Antes de escribir y al terminar
 
