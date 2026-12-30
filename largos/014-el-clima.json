@@ -681,7 +681,7 @@
     "tipo": "grande",
     "texto": "Nieve",
     "color": "celeste",
-    "item": "estrella:blanco",
+    "item": "copo",
     "sub": "¡Brrr!"
    },
    "enty": {
@@ -703,7 +703,7 @@
     "items": [
      "nube",
      "gota",
-     "estrella:blanco"
+     "copo"
     ],
     "texto": "De gota a copito",
     "etiquetas": [
@@ -727,9 +727,9 @@
     "tipo": "titulo",
     "texto": "Shhh…",
     "items": [
-     "estrella:blanco",
-     "estrella:blanco",
-     "estrella:blanco"
+     "copo",
+     "copo",
+     "copo"
     ]
    },
    "enty": {
@@ -803,7 +803,7 @@
     "texto": "¿Cae nieve aquí?",
     "items": [
      "casa",
-     "estrella:blanco"
+     "copo"
     ]
    },
    "enty": {
@@ -825,7 +825,7 @@
      "nube",
      "gota",
      "hoja",
-     "estrella:blanco"
+     "copo"
     ],
     "texto": "Los cinco climas",
     "etiquetas": [
@@ -1264,7 +1264,7 @@
     "tipo": "grande",
     "texto": "¡Nieve!",
     "color": "celeste",
-    "item": "estrella:blanco",
+    "item": "copo",
     "sub": "Calladito"
    },
    "enty": {
@@ -1357,7 +1357,7 @@
     "tipo": "grande",
     "texto": "Nieve",
     "color": "celeste",
-    "item": "estrella:blanco",
+    "item": "copo",
     "sub": "¡Shhh!"
    },
    "enty": {

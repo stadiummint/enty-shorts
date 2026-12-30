@@ -51,7 +51,8 @@
           "valor": "1891",
           "etiqueta": "AÑO",
           "etiqueta_en": "YEAR"
-        }
+        },
+        "area": "sin_punto"
       },
       "sonido": "golpe"
     },
@@ -65,7 +66,8 @@
         "lugar": "estadio",
         "accion": "patear",
         "porteria": true,
-        "noche": false
+        "noche": false,
+        "area": "sin_punto"
       },
       "sonido": "redoble"
     },

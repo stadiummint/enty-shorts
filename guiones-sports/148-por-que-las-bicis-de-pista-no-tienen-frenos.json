@@ -37,7 +37,8 @@
         "tipo": "icono"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "peloton": true
       },
       "sonido": "golpe"
     },

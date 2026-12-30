@@ -18,7 +18,7 @@ from io import BytesIO
 from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 from . import config
-from .animate import (AGUA_MEDIO, AGUA_Y, BASE_HEIGHT, BORDE, CORONILLA, FLYERS, FONDO_AGUA, GROUND_Y, LUGARES_OBJETO, SIZE, ancho,
+from .animate import (AGUA_MEDIO, AGUA_Y, BASE_HEIGHT, BORDE, CAJA_OBJETO, ESCALA_OBJETO, CORONILLA, FLYERS, FONDO_AGUA, GROUND_Y, LUGARES_OBJETO, SIZE, ancho,
                       colocar, colocar_objetos, desplazamiento_caminar, en_aire, en_suelo, escala_objeto, piso_objeto,
                       ocupado_suelo, sin_sol, _luz_cine, _medio_objeto, _weather)
 from .cast import DRAW, INK, MIRAN_IZQUIERDA, OJOS_CERRADOS, _mouth
@@ -102,6 +102,8 @@ def dibujo(nombre: str, expr: str, pose: dict) -> str:
             svg = _mirada(svg, pose["mirada"])
         if pose.get("ojos", 1) < 1:
             svg = _parpados(svg, pose["ojos"])
+    if nombre == "tito" and pose.get("escondido"):
+        return _tito_escondido(cerrado)
     v, ala, brazo = pose.get("vaiven", 0.0), pose.get("ala", 0.0), pose.get("brazo", 0.0)
     ls = svg.strip().split("\n")
     if nombre == "enty":
@@ -129,6 +131,20 @@ def dibujo(nombre: str, expr: str, pose: dict) -> str:
         ls[0] = _g(f"rotate({ala:.2f} 176 240)", ls[0])
         ls[1] = _g(f"rotate({-ala:.2f} 218 220)", ls[1])
     return "\n".join(ls)
+
+
+def _tito_escondido(cerrado: bool) -> str:
+    """Tito metido en su casita: la concha en el suelo y, en la entrada, solo sus ojos (revisión del 29 dic: «Tito
+    escondió la cabecita» con la cabeza de fuera)."""
+    tinta = 'stroke="#1F2A44"'
+    ojos = "".join(f'<path d="M{x - 15} 322 Q{x} 334 {x + 15} 322" {tinta} stroke-width="7" fill="none" stroke-linecap="round"/>' if cerrado else
+                   f'<circle cx="{x}" cy="320" r="17" fill="#fff" {tinta} stroke-width="5"/><circle cx="{x - 3}" cy="323" r="8" fill="#1F2A44"/>'
+                   for x in (106, 150))
+    return (f'<path d="M62 388 C62 366 90 358 128 358 L300 358 C340 358 352 372 350 388Z" fill="#C7B3FF" {tinta} stroke-width="9" stroke-linejoin="round"/>'
+            f'<circle cx="222" cy="252" r="130" fill="#FF9F43" {tinta} stroke-width="10"/>'
+            f'<path d="M236 236 m0 0 a18 18 0 1 1 18 18 a40 40 0 1 1 -48 -44 a64 64 0 1 1 86 72 a86 86 0 0 1 -136 -40" {tinta} stroke-width="8" fill="none" stroke-linecap="round"/>'
+            f'<path d="M116 226 a120 120 0 0 1 66 -84" stroke="#FFC98F" stroke-width="12" fill="none" stroke-linecap="round"/>'
+            f'<ellipse cx="128" cy="322" rx="66" ry="52" fill="#C7B3FF" {tinta} stroke-width="9"/>{ojos}')
 
 
 def _suave(x: float) -> float:
@@ -188,9 +204,14 @@ def _movimiento(nombre: str, accion: str, c: dict, t: float, dur: float, i: int)
         giro = 3 * math.sin(2 * math.pi * t / 1.6)
     else:
         giro = 1.1 * math.sin(2 * math.pi * t / 3.7 + i * 2)
-    if nombre in FLYERS and accion != "volar":
+    if nombre in FLYERS and accion not in ("volar", "caminar"):       # quien camina va por el suelo
         dy += 16 * math.sin(2 * math.pi * t / 2.0 + i)
     return dx, dy, giro, s
+
+
+def camina(c: dict) -> bool:
+    """Quien vuela y en esta escena va a pie (Nubi es una nube: ella nunca)."""
+    return c["nombre"] in ("kiki", "lumi") and c.get("accion") == "caminar"
 
 
 def _alto(c: dict) -> float:
@@ -206,6 +227,9 @@ def _bases(chars: list[dict], casita: list[dict]) -> list[float]:
     for c in chars:
         if c["nombre"] not in FLYERS:
             out.append(PISO + PIE[c["nombre"]] * _alto(c))
+            continue
+        if camina(c):                          # Kiki caminaba en el aire (revisión del 29 dic, «Kiki camina como Tito»)
+            out.append(PISO + 10)
             continue
         y = GROUND_Y - (600 if c["nombre"] == "nubi" else 215)
         for x, top, w in suelo:
@@ -284,9 +308,39 @@ class Capa:
         lienzo.paste(franja, (0, a), franja)
 
 
-def nubes_libres(nubes: list[Capa], plan: tuple, n: int, dur: float) -> list[Capa]:
+def objetos_libres(props: list[dict], chars: list[dict], bases: list[float]) -> list[dict]:
+    """Lo que flota se corre a los lados hasta que nadie lo tapa: el corazón del final quedaba escondido detrás de Lumi
+    (revisión del 29 dic). Si no cabe en ninguna parte, se queda donde menos lo tapan."""
+    out = [dict(o) for o in props]
+    cajas = []
+    for c, base in zip(chars, bases):
+        x, medio, h = float(c["x"]) * BG_W, ancho(c["nombre"], c) / 2 + (32 if c.get("accion") == "volar" else 8), _alto(c)
+        a, b = VISIBLE[c["nombre"]]
+        cajas.append((x - medio, base - h * (1 - a) - (SALTO if c.get("accion") == "saltar" else 26), x + medio, base - h * (1 - b) + 26))
+    for o in out:
+        if not en_aire(o) or o["nombre"].startswith("sombra_"):
+            continue
+        medio, abajo = _medio_objeto(o), GROUND_Y - 480
+        arriba = abajo - CAJA_OBJETO.get(o["nombre"], (70, 140))[1] * ESCALA_OBJETO.get(o.get("tamano", "normal"), 1.0) - 20
+        x0 = float(o.get("x", .5)) * BG_W
+        orilla = medio + BORDE
+
+        area = 2 * medio * (abajo - arriba)
+
+        def tapa(x: float, s: float) -> float:
+            return sum(max(0.0, min(x + medio, k[2]) - max(x - medio, k[0])) * max(0.0, min(abajo - s, k[3]) - max(arriba - s, k[1])) for k in cajas) / area
+
+        lugares = [(min(max(x0 + d, orilla), BG_W - orilla), s) for s in (0, 90, 180, 270, 360) for k in range(0, BG_W, 12) for d in (k, -k)]
+        x, s = min(lugares, key=lambda q: (max(0.0, round(tapa(*q) - 0.05, 2)), abs(q[0] - x0) + 1.5 * q[1]))
+        o["x"], o["_sube"], o["_tapa"] = x / BG_W, s, tapa(x, s)
+        cajas.append((x - medio, arriba - s, x + medio, abajo - s))
+    return out
+
+
+def nubes_libres(nubes: list[Capa], plan: tuple, n: int, dur: float, nubi: tuple | None = None) -> list[Capa]:
     """Las nubes que en ningún momento de la escena quedan detrás de la marca de agua: de cerca, la blanca la borraba
-    (revisión del 26 dic). La nube grande que tapa la luna (`sin_luna`) está del otro lado y nunca la toca."""
+    (revisión del 26 dic). La nube grande que tapa la luna (`sin_luna`) está del otro lado y nunca la toca.
+    `nubi`: caja de Nubi en el fondo; una nube blanca detrás de ella se confunde con su cuerpo (revisión del 29 dic)."""
     from .render import MARCA_ANCHO, MARCA_X, MARCA_Y
 
     aire, lado = 14, config.WIDTH * MARCA_ANCHO
@@ -296,7 +350,11 @@ def nubes_libres(nubes: list[Capa], plan: tuple, n: int, dur: float) -> list[Cap
         k, ox, oy = _proyecta(_camara(plan, t, dur), nube.fondo)
         x, y = (nube.x0 + (n * 6 + t) * 4) * k + ox, nube.y0 * k + oy
         w, h = nube.img.width * k / nube.escala, nube.img.height * k / nube.escala
-        return x < marca[2] and x + w > marca[0] and y < marca[3] and y + h > marca[1]
+        zonas = [marca]
+        if nubi:
+            k, ox, oy = _proyecta(_camara(plan, t, dur))
+            zonas.append((nubi[0] * k + ox, nubi[1] * k + oy, nubi[2] * k + ox, nubi[3] * k + oy))
+        return any(x < z[2] and x + w > z[0] and y < z[3] and y + h > z[1] for z in zonas)
 
     return [nube for nube in nubes if not any(choca(nube, dur * u / 4) for u in range(5))]
 
@@ -731,7 +789,7 @@ def _plan(spec: dict, chars: list[dict], props: list[dict], bases: list[float], 
     for o in props:
         x, m = float(o.get("x", .5)) * BG_W, (330 if o["nombre"] == "casita_hojas" else _medio_objeto(o))
         x0, x1 = min(x0, x - m), max(x1, x + m)
-        y0 = min(y0, GROUND_Y - 560 if o["nombre"] == "casita_hojas" else GROUND_Y - 1130 if o["nombre"].startswith("sombra_") else GROUND_Y - 760 if en_aire(o) else y0)
+        y0 = min(y0, GROUND_Y - 560 if o["nombre"] == "casita_hojas" else GROUND_Y - 1130 if o["nombre"].startswith("sombra_") else GROUND_Y - 760 - o.get("_sube", 0) if en_aire(o) else y0)
         y1 = max(y1, AGUA_Y + 40 if o.get("lugar") == "agua" else AGUA_Y + FONDO_AGUA + 20 if o.get("lugar") == "fondo" else piso_objeto(o) if en_suelo(o) else y1)
     # arriba quedan libres el sol y la marca de agua (TECHO) y abajo la zona de los botones (18 %); si alguien vuela muy
     # alto, la cámara se aleja un poco más que el fondo de siempre
@@ -792,6 +850,8 @@ def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[floa
             "ala": (15 * math.sin(2 * math.pi * t * 6.3) if nombre == "kiki" else 9 * math.sin(2 * math.pi * t * 4.1))}
     if expr == "dormido":                   # dormida, las alas solo respiran: seguían aleteando a toda velocidad (28 dic)
         pose["ala"] = 2 * math.sin(2 * math.pi * t / 2.6)
+    if c.get("escondido"):
+        pose["escondido"] = True
     if c.get("hojita") == "caida":          # Enty triste o malito: la voz dice que su hojita está caída (27 dic)
         pose["hoja"] = 58 + 0.4 * pose["hoja"]
     if accion == "saludar" and nombre == "enty":
@@ -828,7 +888,7 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
         if o["nombre"] == "cangrejo":        # la concha que camina, camina: pasitos de lado
             x, y = x + 26 * math.sin(2 * math.pi * t / 3.6), y - 5 * abs(math.sin(2 * math.pi * t / 0.45))
         if aire:
-            y = GROUND_Y - (690 if o["nombre"].startswith("sombra_") else 500) + 20 * math.sin(2 * math.pi * t / 2.4 + i)
+            y = GROUND_Y - (690 if o["nombre"].startswith("sombra_") else 500 + o.get("_sube", 0)) + 20 * math.sin(2 * math.pi * t / 2.4 + i)
         elif lugar == "cabeza" and cabezas:
             x, y = min(cabezas, key=lambda q: abs(q[0] - x))
         elif lugar == "agua":
@@ -861,6 +921,7 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
     props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars, esc.get("lugar", ""))
     bases = _aire_libre(chars, casita)
+    props = objetos_libres(props, chars, bases)
     plan = _plan(spec, chars, props + casita, bases, n)
     cam = _camara(plan, t, dur)
     k, ox, oy = _proyecta(cam)
@@ -870,7 +931,11 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     capas = _capas(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""), round(max(plan[0]) * config.WIDTH / BG_W, 3))
     viento = 0.006 * math.sin(2 * math.pi * t / 4.2 + n)
     capas["cielo"].pegar(lienzo, cam)
-    for nube in nubes_libres(capas["nubes"], plan, n, dur):
+    nubi = next(((float(c["x"]) * BG_W - ancho("nubi", c) / 2 - 30, b - _alto(c) * (1 - VISIBLE["nubi"][0]) - 30,
+                  float(c["x"]) * BG_W + ancho("nubi", c) / 2 + 30, b - _alto(c) * (1 - VISIBLE["nubi"][1]) + 30)
+                 for c, b in zip(chars, bases) if c["nombre"] == "nubi"), None)
+    tapa_luna = esc.get("cielo") == "sin_luna"            # esa nube es del cuento: se queda
+    for nube in nubes_libres(capas["nubes"], plan, n, dur, None if tapa_luna else nubi):
         nube.pegar(lienzo, cam, dx=(n * 6 + t) * 4)
     capas["colinas"].pegar(lienzo, cam)
     if "olas" in capas:
@@ -888,7 +953,7 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     _pon_objetos(lienzo, props, t, hora, cam, aire=True)
     for i, c in enumerate(chars):
         dx, dy, _, _ = _movimiento(c["nombre"], c.get("accion", "quieto"), c, t, dur, i)
-        alto = max(0.0, -dy) / 300 if c["nombre"] not in FLYERS else .62
+        alto = max(0.0, -dy) / 300 if c["nombre"] not in FLYERS or camina(c) else .62
         if c["nombre"] != "nubi":
             _pon_sombra(lienzo, (float(c["x"]) * BG_W + dx) * k + ox, (PISO - 4) * k + oy,
                         ancho(c["nombre"], c) * (.98 if c["nombre"] not in FLYERS else .8) * (1 - .35 * alto), k, 1 - .7 * alto)
@@ -914,6 +979,7 @@ def cajas(spec: dict, n: int, t: float) -> tuple[list[tuple[str, tuple]], tuple 
     casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
     props = colocar_objetos([o for o in spec.get("objetos", []) if o not in casita], chars, esc.get("lugar", ""))
     bases = _aire_libre(chars, casita)
+    props = objetos_libres(props, chars, bases)
     cam = _camara(_plan(spec, chars, props + casita, bases, n), t, 1)
     k, ox, oy = _proyecta(cam)
     out = []
@@ -927,6 +993,14 @@ def cajas(spec: dict, n: int, t: float) -> tuple[list[tuple[str, tuple]], tuple 
         (sx, sy), (k, ox, oy) = sol(esc.get("hora", "dia")), _proyecta(cam, 1.0)
         astro = ((sx - 95) * k + ox, (sy - 95) * k + oy, (sx + 95) * k + ox, (sy + 95) * k + oy)
     return out, astro
+
+
+def en_el_aire(spec: dict) -> list[dict]:
+    """Lo que flota en la escena, ya acomodado, con la parte que le tapan los personajes en `_tapa` (control de calidad)."""
+    chars = sorted(colocar([c for c in spec.get("personajes", []) if c.get("nombre") in DRAW]), key=lambda c: c["nombre"] in FLYERS)
+    casita = [o for o in spec.get("objetos", []) if o.get("nombre") == "casita_hojas"]
+    bases = _aire_libre(chars, casita)
+    return [o for o in objetos_libres([o for o in spec.get("objetos", []) if o not in casita], chars, bases) if en_aire(o)]
 
 
 def boca(voz, inicio: float, cuadros: int, fps: int) -> list[float]:

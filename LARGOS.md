@@ -106,6 +106,7 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 Se pueden pedir con color: `"globo:azul"`, `"triangulo:verde"`, `"pez:morado"`. De los objetos de los cuentos solo aceptan color
 manzana, hoja, flor, regalo, cometa y pelota (el arcoíris no); con los demás el guion no pasa la validación.
 
+- **Nieve y dientes:** `copo` (copo de nieve) y `diente`; una estrella blanca en su lugar la rechaza el control
 - **Formas:** circulo, cuadrado, rectangulo, triangulo, ovalo, rombo, estrella, corazon, hexagono
 - **Naturaleza y cielo:** sol, luna, nube, gota, arcoiris, arbol, flor, hoja, hongo, piedra, concha, semilla
 - **Animales:** pez, mariposa, abeja, mariquita, caracol, pollito, rana, gato, perro, conejo, oso, pato

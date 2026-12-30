@@ -1083,7 +1083,7 @@
     "tipo": "items",
     "items": [
      "gota",
-     "estrella:blanco",
+     "diente",
      "libro",
      "corazon:rojo"
     ],
@@ -1146,7 +1146,7 @@
     "tipo": "grande",
     "texto": "6",
     "color": "turquesa",
-    "item": "estrella:blanco",
+    "item": "diente",
     "sub": "Lavar los dientes"
    },
    "enty": {
@@ -1179,8 +1179,8 @@
     "tipo": "titulo",
     "texto": "Chiqui, chiqui",
     "items": [
-     "estrella:blanco",
-     "estrella:blanco"
+     "diente",
+     "diente"
     ]
    },
    "enty": {
@@ -1196,7 +1196,7 @@
     "tipo": "titulo",
     "texto": "¡Los de atrás!",
     "items": [
-     "estrella:blanco"
+     "diente"
     ]
    },
    "enty": {
@@ -1386,7 +1386,7 @@
     "items": [
      "pelota",
      "luna",
-     "estrella:blanco"
+     "diente"
     ],
     "etiquetas": [
      "4",

@@ -154,7 +154,7 @@ class Persona:
         self.calceta = (0.97, 0.97, 0.97)
         self.manga = None                      # color de la manga; None = el de la playera
         self.manga_larga = self.sin_mangas = False
-        self.pantalon_largo = False
+        self.pantalon_largo = self.medias_altas = False      # medias altas: las del hockey, que tapan la rodilla
         self.color_numero = self.hombrera = None
         self.casco = None                      # color del casco de fútbol americano; None = sin casco
         self.pintura_ojos = False              # las rayas negras bajo los ojos (americano)
@@ -217,14 +217,16 @@ class Persona:
             miembro2(ctx, (hx_, cadera_y), rod, pie, (0.5 if self.pantalon_largo else 0.42) * s,
                      self.pantalon if self.pantalon_largo else self.piel)
             # short
-            miembro(ctx, hx_, cadera_y, hx_ + (rod[0] - hx_) * 0.45, cadera_y + (rod[1] - cadera_y) * 0.45,
+            baja = 0.85 if self.medias_altas else 0.45
+            miembro(ctx, hx_, cadera_y, hx_ + (rod[0] - hx_) * baja, cadera_y + (rod[1] - cadera_y) * baja,
                     0.62 * s, self.pantalon)
             if self.descalzo:
                 self._pie(ctx, pie[0], pie[1] + 0.12 * s, s)
                 continue
+            sube = 0.95 if self.medias_altas else 0.42
             if not self.pantalon_largo:   # calceta
-                miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * 0.42,
-                        pie[1] + (rod[1] - pie[1]) * 0.42, 0.44 * s, self.calceta, 5)
+                miembro(ctx, pie[0] + (rod[0] - pie[0]) * 0.08, pie[1] - 0.05 * s, pie[0] + (rod[0] - pie[0]) * sube,
+                        pie[1] + (rod[1] - pie[1]) * sube, 0.44 * s, self.calceta, 5)
             self._zapato(ctx, pie[0], pie[1] + 0.12 * s, s, lado)
             if p.get("patines"):   # la cuchilla debajo de la bota
                 miembro(ctx, pie[0] - 0.3 * s, pie[1] + 0.24 * s, pie[0] + 0.42 * s, pie[1] + 0.24 * s, 0.07 * s,
@@ -2097,7 +2099,7 @@ def fondo_fabrica(ctx, t):
     gradiente_v(ctx, 0, 0, W, H * 0.62, (0.90, 0.88, 0.82), (0.82, 0.80, 0.74))
     for k in range(3):   # ventanas altas
         ctx.new_path()
-        rect_r(ctx, 90 + k * 330, 420, 240, 300, 12)
+        rect_r(ctx, 90 + k * 330, 510, 240, 260, 12)       # debajo del subtítulo de dos renglones (29 dic)
         relleno(ctx, (0.65, 0.85, 0.98), 6)
     gradiente_v(ctx, 0, H * 0.62, W, H * 0.38, (0.62, 0.55, 0.48), (0.52, 0.46, 0.40))
     ctx.move_to(0, H * 0.62)
@@ -2313,6 +2315,77 @@ def fondo_playa(ctx, t, con_red: bool = False):
         ctx.fill()
     if con_red:
         red_voleibol(ctx)
+
+
+def area_penal(ctx, punto: bool = True, resalta: bool = False):
+    """Las rayas frente a la portería: área chica, punto penal, área grande y la media luna. Sin ellas, el Short que
+    explica la media luna nunca la enseñó (revisión del 29 dic). `resalta`: la media luna en amarillo."""
+    def raya(color=(1, 1, 1, 0.85), ancho=9):
+        ctx.set_source_rgba(*color)
+        ctx.set_line_width(ancho)
+        ctx.stroke()
+
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.new_path()
+    ctx.move_to(-40, H * 0.665)            # línea de meta
+    ctx.line_to(W + 40, H * 0.665)
+    raya()
+    ctx.move_to(W * 0.05, H * 0.665)       # área chica
+    ctx.line_to(-W * 0.03, H * 0.715)
+    ctx.line_to(W * 1.03, H * 0.715)
+    ctx.line_to(W * 0.95, H * 0.665)
+    raya()
+    ctx.move_to(-40, H * 0.85)             # frente del área grande
+    ctx.line_to(W + 40, H * 0.85)
+    raya(ancho=11)
+    ctx.save()                             # la media luna: solo lo que sale del área
+    ctx.rectangle(-40, H * 0.85, W + 80, H * 0.2)
+    ctx.clip()
+    ctx.new_path()
+    ctx.save()
+    ctx.translate(W * 0.5, H * 0.79)
+    ctx.scale(1, 0.42)
+    ctx.arc(0, 0, W * 0.37, 0, 2 * math.pi)
+    ctx.restore()
+    raya((1.0, 0.85, 0.15, 1.0) if resalta else (1, 1, 1, 0.85), 18 if resalta else 11)
+    ctx.restore()
+    if punto:
+        ctx.new_path()
+        ctx.save()
+        ctx.translate(W * 0.5, H * 0.79)
+        ctx.scale(1, 0.45)
+        ctx.arc(0, 0, 25, 0, 2 * math.pi)
+        ctx.restore()
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.fill()
+    ctx.new_path()
+    ctx.restore()
+
+
+def foso(ctx, x: float, t: float, s: float = 1.0):
+    """La ría de los tres mil metros con obstáculos: la valla fija y el foso con agua detrás (29 dic)."""
+    y = H * 0.80
+    lejos, cerca = (x + 150 * s, y - 130 * s), (x, y + 130 * s)      # dónde apoya la valla, atravesada en los carriles
+    ctx.new_path()                         # el agua, en perspectiva
+    for px, py in ((lejos[0] + 20 * s, lejos[1]), (lejos[0] + 330 * s, lejos[1]), (cerca[0] + 380 * s, cerca[1]), (cerca[0] + 30 * s, cerca[1])):
+        ctx.line_to(px, py)
+    ctx.close_path()
+    relleno(ctx, (0.30, 0.66, 0.92), 7)
+    for k in range(4):                     # brillos que se mueven
+        yy = y + (-85 + 55 * k) * s
+        xx = x + (215 - 32 * k + 18 * math.sin(t * 2.2 + k)) * s
+        miembro(ctx, xx, yy, xx + 110 * s, yy, 7, (0.80, 0.93, 1.0), 0)
+    for px, py in (lejos, cerca):          # patas de la valla
+        miembro(ctx, px, py, px, py - 90 * s, 22 * s, (0.95, 0.95, 0.95), 5)
+    alto, viga = 125 * s, 58 * s
+    for k in range(5):                     # la viga, a franjas rojas y blancas
+        p, q = ((lejos[0] + (cerca[0] - lejos[0]) * v, lejos[1] + (cerca[1] - lejos[1]) * v) for v in (k / 5, (k + 1) / 5))
+        ctx.new_path()
+        for px, py in ((p[0], p[1] - alto), (q[0], q[1] - alto), (q[0], q[1] - alto + viga), (p[0], p[1] - alto + viga)):
+            ctx.line_to(px, py)
+        ctx.close_path()
+        relleno(ctx, (0.98, 0.98, 0.98) if k % 2 else (0.88, 0.20, 0.20), 6)
 
 
 def porteria(ctx, con_red: bool = True):
@@ -2631,16 +2704,42 @@ def _bateo(ctx, p, plan: dict, piso: float, t: float) -> None:
         objeto(ctx, plan["objeto"], W * 0.72, H * 0.47, 120, t)
 
 
-# donde la gente va vestida de su deporte (en la fábrica, la sala o el taller van de civil; el nadador ya trae lo suyo)
-CON_ROPA = ("estadio", "pregunta", "gimnasio", "golf", "pista", "bandera")
+# donde la gente va vestida de su deporte (en la fábrica y la sala van de civil; el nadador ya trae lo suyo). En el taller
+# también: el protagonista llevaba pantalón largo en todo el Short y short frente al pizarrón (revisión del 29 dic)
+CON_ROPA = ("estadio", "pregunta", "gimnasio", "golf", "pista", "bandera", "taller", "hielo")
+
+
+def _lugar_festejo(i: int, n: int) -> float:
+    return W * (0.5 + (i - (n - 1) / 2) * (0.36 if n == 2 else 0.29))
+
+
+def _tam_festejo(p: Persona, n: int) -> float:
+    """El tamaño con el que los brazos en alto no llegan a los del vecino: las manos quedaban encima de su cabeza
+    (revisión del 29 dic). La mano llega a 0.72 de la complexión más 0.93 y mide 0.24."""
+    paso = W * (0.36 if n == 2 else 0.29)
+    return min(110 if n == 2 else 94, (paso / 2 - 4) / (0.72 * p.ancho + 1.17), (W / 2 - paso * (n - 1) / 2) / (0.72 * p.ancho + 1.17))
+
+
+def _maroma(ctx, p: Persona, piso: float, t: float) -> None:
+    """La voltereta con la que se festejaba un gol: salta girando hacia atrás, cae y levanta los brazos (29 dic)."""
+    ciclo = (t % 2.0) / 2.0
+    k = min(1.0, max(0.0, (ciclo - 0.12) / 0.5))
+    s, x = 105, W * 0.5
+    centro = piso - 2.4 * s - 330 * 4 * k * (1 - k)
+    ctx.save()
+    ctx.translate(x, centro)
+    ctx.rotate(-2 * math.pi * ease(k))
+    ctx.translate(-x, -(piso - 2.4 * s))
+    p.dibujar(ctx, x, piso, s, t, {"brazos": "arriba" if k in (0.0, 1.0) else "sostiene", "boca": "abierta"})
+    ctx.restore()
 
 
 def _festejan(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
     """Dos personas con los brazos arriba, o las que pida `grupo` (antes fuera del estadio siempre eran dos; 25 dic)."""
     n = min(3, max(2, int(plan.get("grupo", 2))))
     for i in range(n):
-        x = W * (0.32 + 0.36 * i) if n == 2 else W * (0.22 + 0.28 * i)
-        gente[i].dibujar(ctx, x, piso - (i % 2) * 20 * (n > 2), 110 if n == 2 else 94, t + i,
+        x = _lugar_festejo(i, n)
+        gente[i].dibujar(ctx, x, piso - (i % 2) * 20 * (n > 2), _tam_festejo(gente[i], n), t + i,
                          {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
 
 
@@ -2665,6 +2764,8 @@ def ropa_del_deporte(p: Persona, deporte: str, jugando: bool = False) -> None:
             p.camiseta = p.piel
     elif deporte == "basquet":              # playera sin mangas
         p.uniforme, p.sin_mangas = {"tipo": "tirantes"}, True
+    elif deporte == "hockey":               # calzón largo y medias hasta la rodilla: jugaban con las piernas al aire (29 dic)
+        p.medias_altas = True
     elif deporte == "golf":                 # pantalón largo
         p.pantalon_largo, p.pantalon = True, (0.80, 0.72, 0.56)
 
@@ -2803,7 +2904,13 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             lider = gente[0]
         moto = bool(plan.get("moto"))      # keirin: la moto va adelante y todos la siguen
         otras = [c for c in ("azul", "rojo", "blanco", "morado") if c != plan.get("camiseta")]
-        for i, dx in enumerate((-0.55, 0.15, -0.2)):   # el grupo atrás y el de amarillo adelante
+        if plan.get("peloton"):            # muy pegados, con gente adelante, atrás y a los lados del protagonista (29 dic)
+            for i in range(9):
+                fila = i // 5
+                g = Persona(semilla + 200 + i, CAMISETAS[otras[i % 3]])
+                ciclista(ctx, g, W * (0.02 + 0.215 * (i % 5) + 0.10 * fila) + math.sin(t * 1.5 + i) * 8,
+                         H * (0.745 + 0.05 * fila), 56 + 5 * fila, t + i * 0.3, list(CAMISETAS.values())[i % 7])
+        for i, dx in enumerate((-0.55, 0.15, -0.2) if not plan.get("peloton") else ()):   # el grupo atrás y el de amarillo adelante
             x = W * (0.5 + dx) + math.sin(t * 1.5 + i) * 20
             if plan.get("acompana") and i == 1:            # el rival con nombre se dibuja aparte, más cerca
                 continue
@@ -2814,7 +2921,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             ciclista(ctx, g, x - 160, H * 0.78, 62, t + i * 0.3, list(CAMISETAS.values())[i])
         if plan.get("acompana"):
             ciclista(ctx, gente[1], W * 0.29 + math.sin(t * 1.3) * 18, H * 0.84, 72, t + 0.4, (0.2, 0.35, 0.8))
-        ciclista(ctx, lider, W * (0.30 if moto else 0.68) + math.sin(t) * (12 if moto else 25), H * 0.9, 78, t)
+        ciclista(ctx, lider, W * (0.30 if moto else 0.46 if plan.get("peloton") else 0.68) + math.sin(t) * (12 if moto else 25), H * 0.9, 78, t)
         if moto:
             ciclista(ctx, Persona(semilla + 50, CAMISETAS["naranja"], ""), W * 0.74 + math.sin(t * 0.8) * 12, H * 0.9, 74, t, moto=True)
     elif lugar == "fabrica":
@@ -2856,6 +2963,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         if not (lugar == "alberca" and plan.get("vista") == "fondo") and lugar_real() and lugar == "golf" \
                 and con_hoyo and plan["sede"] != "st-andrews":      # ahí se ve el puente
             hoyo_golf(ctx, t)
+        if lugar == "pista" and plan.get("foso"):
+            foso(ctx, W * 0.50 if accion != "correr" else W * 1.1 - (t * 420) % (W * 1.9), t)
         if accion not in ("festejar", "correr") and lugar != "alberca":   # quien señala o sostiene va a la izquierda:
             cifra_x = W * 0.64                                             # la cifra al centro le tapaba la cara (18 dic)
         if lugar == "alberca" and plan.get("vista") == "fondo":
@@ -2882,7 +2991,11 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                     ctx.fill()
             for i in range(3):      # el protagonista va adelante y siempre en cuadro (23 dic: salía y se veían otros)
                 x = W * ((0.42, 0.26, 0.62)[i] + (0.22, 0.05, -0.12)[i] * ease(t / max(dur, 0.1))) + math.sin(t * 1.4 + i * 2) * 18
-                gente[i].dibujar(ctx, x, H * (0.76 + 0.06 * i), 78, t, {"paso": t * 11 + i, "brazos": "corre", "mira": 1,
+                salta = 0.0
+                if plan.get("foso"):         # cada quien salta cuando le pasa por debajo
+                    k_ = (x - (W * 1.1 - (t * 420) % (W * 1.9)) + 170) / 640
+                    salta = 210 * 4 * k_ * (1 - k_) if 0 < k_ < 1 else 0.0
+                gente[i].dibujar(ctx, x, H * (0.76 + 0.06 * i) - salta, 78, t, {"paso": t * 11 + i, "brazos": "corre", "mira": 1,
                                                                         "boca": "abierta"})
         elif accion == "trapear":     # dos personas secan el piso con toallas, de rodillas
             for i in range(2):
@@ -2974,6 +3087,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         if plan.get("niebla"):       # la niebla va detrás del personaje: él se ve, la cancha no
             niebla(ctx, t)
         elif plan.get("porteria"):   # `true`, o "sin_red" para la época en que no la tenía
+            if plan.get("area", True):               # "sin_punto": antes de que existiera; "media_luna": se resalta
+                area_penal(ctx, plan.get("area") != "sin_punto", plan.get("area") == "media_luna")
             porteria(ctx, con_red=plan["porteria"] != "sin_red")
         if accion == "senalar":
             cifra_x = W * 0.64
@@ -2993,11 +3108,12 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                                                           "brazos": "abajo", "boca": "abierta"})
             bx = W * 0.5 + max(0, ciclo - 0.4) * W * 1.2
             objeto(ctx, plan.get("objeto", "balon"), bx, piso - 60 - max(0, ciclo - 0.4) * 500, 68, t * 8)
+        elif accion == "maroma":
+            _maroma(ctx, gente[0], piso, t)
         elif accion == "festejar":
-            n = int(plan.get("grupo", 3))
+            n = max(1, int(plan.get("grupo", 3)))
             for i in range(n):
-                x = W * (0.5 + (i - (n - 1) / 2) * (0.28 if n > 2 else 0.31))   # con 3, los brazos de la orilla se cortaban
-                gente[i].dibujar(ctx, x, piso - (i % 2) * 20, 94 if n > 2 else 105, t + i * 0.3,
+                gente[i].dibujar(ctx, _lugar_festejo(i, n), piso - (i % 2) * 20, _tam_festejo(gente[i], n), t + i * 0.3,
                                  {"brazos": "arriba", "salto": abs(math.sin(t * 4 + i)) * 0.4, "boca": "abierta"})
             if plan.get("perro"):     # el perro festeja adelante, brincando
                 perro(ctx, W * 0.5, H * 0.94, 105, t, mira=1, salta=abs(math.sin(t * 5)) * 0.4)

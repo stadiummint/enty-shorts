@@ -51,6 +51,7 @@
         },
         {
           "nombre": "tito",
+          "escondido": true,
           "x": 0.72,
           "expresion": "triste",
           "accion": "quieto",
