@@ -74,5 +74,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Las bicis de velódromo no tienen frenos porque frenar de golpe sería más peligroso.",
+          "narration_en": "Velodrome bikes don't have brakes because braking hard would be more dangerous."
+        }
+      }
+    }
+  }
 }

@@ -83,5 +83,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En el estilo libre todos nadan igual, aunque es libre, porque el crol es lo más rápido.",
+          "narration_en": "Everyone swims the same way in freestyle, even though it's free, because front crawl is the fastest."
+        }
+      }
+    }
+  }
 }

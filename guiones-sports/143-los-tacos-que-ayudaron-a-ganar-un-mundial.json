@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Unos tacos de fútbol ayudaron a ganar un Mundial, el de mil novecientos cincuenta y cuatro.",
+          "narration_en": "A set of studs helped win a World Cup, the one in nineteen fifty-four."
+        }
+      }
+    }
+  }
 }

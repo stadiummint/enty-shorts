@@ -86,5 +86,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En el béisbol hay elevados que son out aunque nadie los atrape, para evitar una trampa.",
+          "narration_en": "Some pop-ups in baseball are an out even if nobody catches them, to stop a trick."
+        }
+      }
+    }
+  }
 }

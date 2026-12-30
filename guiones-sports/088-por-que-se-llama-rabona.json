@@ -107,5 +107,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Patear con la pierna cruzada por detrás se llama rabona por faltar a la escuela.",
+          "narration_en": "Kicking with your leg wrapped behind the other is called a rabona because of skipping school."
+        }
+      }
+    }
+  }
 }

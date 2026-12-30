@@ -89,5 +89,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Una alberca olímpica es muy honda, aunque todos nadan arriba.",
+          "narration_en": "An Olympic pool is very deep, even though everyone swims at the top."
+        }
+      }
+    }
+  }
 }

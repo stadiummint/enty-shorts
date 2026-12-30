@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Las famosas canchas de arcilla de Roland Garros no son de arcilla.",
+          "narration_en": "The famous clay courts at Roland Garros aren't made of clay."
+        }
+      }
+    }
+  }
 }

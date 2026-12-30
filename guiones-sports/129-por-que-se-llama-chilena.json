@@ -98,5 +98,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "La patada de espaldas se llama chilena, y cuentan que la inventó un español.",
+          "narration_en": "The bicycle kick is called a chilena in Spanish, and the story says a Spaniard invented it."
+        }
+      }
+    }
+  }
 }

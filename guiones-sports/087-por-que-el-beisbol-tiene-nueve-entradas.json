@@ -103,5 +103,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El béisbol tiene nueve entradas porque antes nadie sabía cuándo iba a acabar un juego.",
+          "narration_en": "Baseball has nine innings because before, nobody knew when a game would end."
+        }
+      }
+    }
+  }
 }

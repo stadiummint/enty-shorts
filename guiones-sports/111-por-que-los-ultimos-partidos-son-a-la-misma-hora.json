@@ -119,5 +119,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los últimos partidos de cada grupo del Mundial empiezan a la misma hora.",
+          "narration_en": "The last games in each World Cup group kick off at the same time."
+        }
+      }
+    }
+  }
 }

@@ -88,5 +88,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El ponche se anota con una K, aunque la palabra ponche no lleva K.",
+          "narration_en": "A strikeout is written as a K, even though the word starts with an S."
+        }
+      }
+    }
+  }
 }

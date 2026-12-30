@@ -109,5 +109,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Antes de vestir de verde, México jugaba de guinda, y así fue a tres Mundiales.",
+          "narration_en": "Before wearing green, Mexico played in maroon, and wore it at three World Cups."
+        }
+      }
+    }
+  }
 }

@@ -84,5 +84,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El árbitro deja un brazo en alto en algunos tiros libres porque el gol directo no vale.",
+          "narration_en": "The referee keeps one arm up on some free kicks because you can't score directly."
+        }
+      }
+    }
+  }
 }

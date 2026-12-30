@@ -90,5 +90,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "La rapidez de un green de golf se mide con una rampa y una pelota.",
+          "narration_en": "They measure how fast a golf green is with a ramp and a ball."
+        }
+      }
+    }
+  }
 }

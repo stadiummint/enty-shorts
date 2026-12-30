@@ -109,5 +109,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Ya nadie juega con raquetas de madera porque el grafito pega más fuerte.",
+          "narration_en": "Nobody plays with wooden rackets anymore because graphite hits harder."
+        }
+      }
+    }
+  }
 }

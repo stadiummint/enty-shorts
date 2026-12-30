@@ -102,5 +102,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El balón de voleibol es de colores para que lo veas mejor.",
+          "narration_en": "The volleyball is colorful so that you can see it better."
+        }
+      }
+    }
+  }
 }

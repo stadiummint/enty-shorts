@@ -94,5 +94,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En el voleibol de playa, las señas que hacen en la espalda significan algo.",
+          "narration_en": "In beach volleyball, the signals behind the back all mean something."
+        }
+      }
+    }
+  }
 }

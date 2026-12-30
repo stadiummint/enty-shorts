@@ -107,5 +107,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Una vez, Argentina jugó un partido de Mundial vestida de amarillo.",
+          "narration_en": "Argentina once played a whole World Cup game dressed in yellow."
+        }
+      }
+    }
+  }
 }

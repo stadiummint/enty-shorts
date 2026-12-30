@@ -100,5 +100,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Las pelotas de tenis tienen pelusa porque sin ella irían demasiado rápido.",
+          "narration_en": "Tennis balls are fuzzy because without the fuzz they would fly too fast."
+        }
+      }
+    }
+  }
 }

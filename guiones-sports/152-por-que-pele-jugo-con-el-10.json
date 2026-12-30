@@ -96,5 +96,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Pelé jugó con el diez, y no lo pidió: le tocó por casualidad.",
+          "narration_en": "Pelé wore number ten, and he didn't ask for it: he got it by chance."
+        }
+      }
+    }
+  }
 }

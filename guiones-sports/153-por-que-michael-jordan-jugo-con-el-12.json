@@ -100,5 +100,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Michael Jordan jugó un partido con el doce porque le robaron la camiseta veintitrés.",
+          "narration_en": "Michael Jordan played a game wearing twelve because someone stole his number twenty-three."
+        }
+      }
+    }
+  }
 }

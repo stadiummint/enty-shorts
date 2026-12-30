@@ -87,5 +87,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "La línea azul del maratón es para no correr de más.",
+          "narration_en": "They paint a blue line on the marathon street so nobody runs extra."
+        }
+      }
+    }
+  }
 }

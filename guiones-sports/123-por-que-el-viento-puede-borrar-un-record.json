@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El viento a favor puede borrar un récord de cien metros.",
+          "narration_en": "The wind at your back can wipe out a hundred-meter record."
+        }
+      }
+    }
+  }
 }

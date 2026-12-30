@@ -90,5 +90,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El trofeo del Open de golf es una jarra porque se quedaron sin premio.",
+          "narration_en": "The Open golf trophy is a jug because they ran out of prizes."
+        }
+      }
+    }
+  }
 }

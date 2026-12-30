@@ -94,5 +94,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los tenistas cambian de lado a cada rato por culpa del sol y del viento.",
+          "narration_en": "Tennis players keep switching sides because of the sun and the wind."
+        }
+      }
+    }
+  }
 }

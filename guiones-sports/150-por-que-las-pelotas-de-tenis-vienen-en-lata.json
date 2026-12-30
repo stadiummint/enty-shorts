@@ -89,5 +89,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Las pelotas de tenis vienen en una lata a presión para que no pierdan el rebote.",
+          "narration_en": "Tennis balls come in a pressurized can so they don't lose their bounce."
+        }
+      }
+    }
+  }
 }

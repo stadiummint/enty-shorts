@@ -97,5 +97,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Argentina no pudo retirar la camiseta diez de Maradona porque la FIFA dijo que no.",
+          "narration_en": "Argentina couldn't retire Maradona's number ten shirt because FIFA said no."
+        }
+      }
+    }
+  }
 }

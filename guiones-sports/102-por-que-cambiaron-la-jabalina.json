@@ -102,5 +102,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Cambiaron la jabalina porque ya nadie sabía si un tiro era bueno.",
+          "narration_en": "They changed the javelin because nobody could tell if a throw was good anymore."
+        }
+      }
+    }
+  }
 }
