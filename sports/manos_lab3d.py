@@ -108,6 +108,8 @@ GIRO = {"pronacion": 80.0, "supinacion": 85.0}        # lo que gira el antebrazo
 MAX_SALTO_MUNECA = 28.0      # grados que puede cambiar el doblez de la muñeca de un cuadro al siguiente (147)
 MAX_SALTO_GIRO = 55.0        # y el giro del antebrazo
 ABRE_RAQUETA = 50.0          # del rumbo de la mano al mango: el aro sale del puño por el lado del pulgar
+ABRE_MANGO = (ABRE_RAQUETA, 90.0)    # entre lo que un mango cruza la palma del puño que lo lleva: de como va la raqueta a
+#                                      como va el manubrio (a escuadra de la mano)
 CODO_RECTO = 0.2             # con el codo casi recto (seno de su ángulo) no se sabe hacia dónde gira el antebrazo
 HOLGURA = 0.5                # grados que no cuentan: la mano que se deja justo en el tope se mide una pizca de más
 PALMA = 0.86                 # de la muñeca al centro de la palma, en partes de lo que hay de la muñeca a los nudillos
@@ -320,9 +322,36 @@ def empunar(brazo_alto, antebrazo, cara, alza, lado: str = "r") -> dict:
             "desvio": mano["desvio"], "giro": mano["giro"], "cede": mano["movio"]}
 
 
+def mango_de(dedos, palma, lado: str, abre: float) -> tuple:
+    """Hacia dónde sale, por el lado del pulgar, el mango que esa mano lleva en el puño, cruzando su palma a `abre` grados
+    del rumbo de la mano."""
+    return _uni(_girar(_uni(dedos), _uni(palma), (-1 if lado == "r" else 1) * abre))
+
+
 def raqueta_de(dedos, palma, lado: str = "r") -> tuple:
     """(hacia dónde va el aro, hacia dónde ven las cuerdas) de la raqueta que lleva esa mano."""
-    return _uni(_girar(_uni(dedos), _uni(palma), (-1 if lado == "r" else 1) * ABRE_RAQUETA)), _uni(palma)
+    return mango_de(dedos, palma, lado, ABRE_RAQUETA), _uni(palma)
+
+
+def puno_en_mango(antebrazo, mango, lado: str, abre: tuple = ABRE_MANGO) -> dict:
+    """El puño que ese `antebrazo` (del codo a la muñeca) cierra sobre un mango que sale hacia `mango` por el lado de su
+    pulgar (el barril del bate): el que le queda más cerca. El mango va acostado en la palma y la cruza a `abre` grados del
+    rumbo de la mano; mientras cabe en lo que da un puño (`ABRE_MANGO`), la mano sigue derecho a su antebrazo, y cuando no,
+    la muñeca solo se desvía hacia un lado (`desvio`: hacia el pulgar, positivo), sin doblarse hacia la palma ni hacia el
+    dorso. Es la cuenta al revés de `mango_de`. Las manos del bateador iban abiertas y el bate les pasaba por la muñeca
+    (visto de cerca el 29 dic); un bate es redondo, así que cada puño lo toma por el lado que le queda a su brazo."""
+    a, e = _uni(antebrazo), _uni(mango)
+    entre = math.degrees(math.acos(max(-1.0, min(1.0, _punto(a, e)))))
+    de_lado = _mas(a, e, -_punto(a, e))
+    if _largo(de_lado) < 1e-6:                               # el antebrazo en línea con el mango: cualquier lado sirve
+        de_lado = _cruz(e, (1.0, 0.0, 0.0) if abs(e[0]) < 0.9 else (0.0, 1.0, 0.0))
+    de_lado = _uni(de_lado)
+    cruza = max(abre[0], min(abre[1], entre))
+    c, s = math.cos(math.radians(cruza)), math.sin(math.radians(cruza))
+    dedos = _uni(_mas((e[0] * c, e[1] * c, e[2] * c), de_lado, s))
+    al_pulgar = _uni(_mas(e, dedos, -c))
+    palma = _cruz(al_pulgar, dedos) if lado == "r" else _cruz(dedos, al_pulgar)
+    return {"dedos": dedos, "palma": _uni(palma), "abre": cruza, "desvio": entre - cruza}
 
 
 def dedos_en_raqueta(lado: str = "r") -> tuple:

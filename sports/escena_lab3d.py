@@ -18,6 +18,7 @@ from mathutils import Euler, Matrix, Vector
 
 import sports.personaje3d as P
 from sports import actuacion_lab3d as A
+from sports import bateo_lab3d as B
 from sports import ciclismo_lab3d as C
 from sports import tenis_lab3d as N
 from sports import fichas_lab3d as K
@@ -283,6 +284,105 @@ def _en_guardia(batear):
 
 P.batear = _en_guardia(P.batear)
 
+
+def _swing_del_laboratorio(p, f0: int, fps: int, pos, mira: float, bate) -> int:
+    """El bateo del laboratorio (`bateo_lab3d`) en lugar del de producción (`personaje3d.swing_bate`), con sus mismos
+    cuadros (`tiempos.f_swing`) y regresando lo mismo: el cuadro del golpe, en el que producción manda la pelota al punto
+    dulce del bate. Con el de producción las manos de quien actúa no empuñaban el bate: iban abiertas y el mango les pasaba
+    por la muñeca; del golpe en adelante sus muñecas no podían seguirlo (les faltaban hasta 54 grados), el bate acababa
+    envuelto detrás de la espalda y, al festejar, se quedaba a 12 cm de la mano (128, visto de cerca y medido el 29 dic).
+    Aquí el muñeco queda posado hasta el último cuadro de la escena: espera, carga, batea, deja el bate sobre el hombro de
+    adelante, lo baja y se queda con él en las dos manos, respirando y volteando a la cámara (`bateo_lab3d.asentado`).
+    El bate ya no cuelga de una mano del muñeco: va por el mundo, por donde lo llevan las dos, y cada mano es un agarre de
+    todos los cuadros (`agarres`) con el codo de cada pose (`codos`): quien actúa lo empuña al vestirse
+    (`actuacion_lab3d.agarrar`) y el control mide lo que eso le pide a sus muñecas (`revisar_escena`). Las muñecas del
+    muñeco van a donde el swing pone las de quien lo actúa, con los brazos del muñeco. La producción no cambia: esto solo
+    se carga con el laboratorio."""
+    sc = bpy.context.scene
+    s, mio, nombre = p.s, CUERPO[None], p.raiz.name.removesuffix("_raiz")
+    _, golpe = P.T.f_swing(fps, f0)
+    p.torso.rotation_mode = "ZYX"                     # primero gira sobre la espalda y luego se inclina (`bateo_lab3d.torso`)
+    al_mundo = Matrix.Rotation(mira, 3, "Z")
+    costado = Vector((math.cos(mira), math.sin(mira), 0.0))
+
+    def pierna(sx, raiz_x, raiz_z, pie):
+        """Los giros de una pierna con su tobillo en `pie`: la cuenta de `personaje3d.swing_bate`."""
+        vx, vy, vz = pie[0] - (raiz_x + sx * piernas_lab3d.SEPARA * s), pie[1], pie[2] - (raiz_z - piernas_lab3d.CADERA * s)
+        linea, ang, dob = P._ik(p.muslo_l, p.pierna_l, -vy, math.hypot(vx, vz))
+        return math.degrees(linea + ang), math.degrees(dob), -math.degrees(math.atan2(sx * vx, -vz))
+
+    bate.parent = None                                # ya no cuelga de la mano derecha del muñeco: lo llevan las dos
+    for o in bate.children_recursive:
+        if o.type == "MESH":
+            o["en_mano"] = nombre                     # que sus manos lo toquen no es un choque (calidad3d)
+    rutas, codos, previo, lleva, giro_previo = {"l": {}, "r": {}}, {"l": {}, "r": {}}, {}, None, None
+    for f in range(f0, sc.frame_end + 1):
+        q = B.pose((f - golpe) / fps)
+        b = B.brazos(cuerpo(p), q)                    # con las medidas de quien lo actúa: su mango queda a su alcance
+        pn = B.piernas(q, p.alto_cadera / s)
+        raiz_x, raiz_z = pn["raiz"][0] * s, pn["raiz"][1] * s
+        ml, rl, al = pierna(1, raiz_x, raiz_z, Vector(pn["pie_l"]) * s)
+        mr, rr, ar = pierna(-1, raiz_x, raiz_z, Vector(pn["pie_r"]) * s)
+        raiz = Vector((pos[0], pos[1], p.base.z + raiz_z)) + costado * raiz_x
+        al_torso = tuple(zip(*B.torso(q["giro"], q["inclina"])))
+        eul = {}
+        for lado, sx in (("l", 1.0), ("r", -1.0)):   # los brazos del muñeco, con sus medidas, a las muñecas del swing
+            hombro = (sx * mio["hombro"][0], mio["hombro"][1], mio["hombro"][2])
+            codo, llega, _ = manos_lab3d.codo_de(hombro, manos_lab3d._por(al_torso, b[lado]["muneca"]), mio["brazo"],
+                                                 mio["antebrazo"], q["codos"][lado])
+            ang = P._angulos_brazo((Vector(codo) - Vector(hombro)).normalized(), (Vector(llega) - Vector(codo)).normalized(),
+                                   previo.get(lado))
+            previo[lado] = ang
+            eul[lado] = ((ang[0], 0.0, ang[1]), (-ang[2], 0.0, ang[3]))
+        p.pose(f, pos=raiz, mira=mira, inclina=q["inclina"], gira=q["giro"],
+               eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1],
+               pierna_l=ml, rodilla_l=rl, abrep_l=al, tobillo_l=rl - ml,
+               pierna_r=mr, rodilla_r=rr, abrep_r=ar, tobillo_r=rr - mr - pn["talon_r"],
+               cabeza=q["cabeza"], cabeza_gira=q["cabeza_gira"])
+        # el bate, del pomo hacia su punta (su eje z apunta al revés); lo que gira sobre sí mismo, lo menos de cuadro a cuadro
+        ez = -(al_mundo @ Vector(b["bate"])).normalized()
+        ex = lleva - ez * lleva.dot(ez) if lleva is not None else Vector((0.0, 0.0, 1.0)).cross(ez)
+        lleva = ex.normalized() if ex.length > 1e-3 else ez.orthogonal().normalized()
+        giro = Matrix((lleva, ez.cross(lleva), ez)).transposed().to_quaternion()
+        if giro_previo is not None and giro_previo.dot(giro) < 0:
+            giro.negate()
+        giro_previo = giro.copy()
+        bate.location = raiz + al_mundo @ (Vector(b["origen"]) * s)
+        bate.rotation_quaternion = giro
+        bate.keyframe_insert("location", frame=f)
+        bate.keyframe_insert("rotation_quaternion", frame=f)
+        for lado in "lr":                             # cada mano, cerrada sobre el mango con el rumbo de su antebrazo
+            dedos, palma = al_mundo @ Vector(b[lado]["dedos"]), al_mundo @ Vector(b[lado]["palma"])
+            rutas[lado][f] = (raiz + al_mundo @ (Vector(b[lado]["centro"]) * s), Matrix((dedos, palma, dedos.cross(palma))).transposed())
+            codos[lado][f] = tuple(al_mundo @ Vector(b[lado]["polo"]))
+    p.agarres = [*getattr(p, "agarres", []),
+                 *({"ruta": rutas[lado], "r": B.R_MANGO * s, "manos": {lado: ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0))},
+                    "codos": {lado: codos[lado]}, "dedos": "manubrio"} for lado in "lr")]
+    p.lleva = {"l": set(), "r": set()}                # ninguna mano sigue ya a la del muñeco: las dos van al mango
+    p.batea = (f0, sc.frame_end)                      # ya posado hasta el final: no festeja (`_sin_soltar_el_bate`)
+    p.cara_actor = "atento"                           # espera y batea concentrado; ya que le pegó, contento
+    p.caras = [(1, "atento"), (golpe + int(0.3 * fps), "feliz")]
+    return golpe
+
+
+P.swing_bate = _swing_del_laboratorio
+
+
+def _sin_soltar_el_bate(parado):
+    """`parado` de producción, menos para quien batea con el swing del laboratorio. Al acabar el swing, producción pone al
+    bateador a festejar con brincos (`parado` con ánimo) y el bate colgado de una mano: ahí el bate se quedaba a 12 cm de
+    la mano de quien lo actúa y esa mano entraba 49 mm en el muslo (128, medido el 29 dic). El swing del laboratorio ya
+    lo posó hasta el último cuadro con el bate en las dos manos (`_swing_del_laboratorio`): aquí no se le vuelve a posar.
+    La producción no cambia: esto solo se carga con el laboratorio."""
+    def con_su_bate(p, *a, **k):
+        if getattr(p, "batea", None):
+            return None
+        return parado(p, *a, **k)
+    return con_su_bate
+
+
+P.parado = _sin_soltar_el_bate(P.parado)
+
 # El tren superior del tiro en suspensión: (segundo del tiro, brazo, codo, abre, inclina, cabeza), en grados. La primera
 # clave, la del segundo 0, es la pose con que el tirador llega de la espera. Sube el balón al agacharse, lo lleva sobre
 # la frente al dejar el piso, estira los brazos cerca de lo más alto del brinco (el balón se suelta a los 0.70 segundos,
@@ -442,7 +542,8 @@ def _ensenar_utileria(act, p) -> list:
     puesto (`puesto`): en las tomas en que quien lo lleva no sale, tampoco sale lo que lleva (futbol_lab3d.aplicar_tomas).
     Regresa las piezas."""
     nombre = p.raiz.name.removesuffix("_raiz")
-    suyas = [o for o in p.raiz.children_recursive if o.type == "MESH" and o.get("utileria") == nombre]
+    # lo que sigue colgado de su mano y lo que el laboratorio soltó de ella (el bate que llevan las dos manos)
+    suyas = [o for o in bpy.data.objects if o.type == "MESH" and o.get("utileria") == nombre]
     for o in suyas:
         o.hide_render = False
     act.puesto = getattr(act, "puesto", []) + [o for o in suyas if o not in getattr(act, "puesto", [])]
@@ -1364,7 +1465,7 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             if getattr(p, "pensativo", False):
                 ocupadas[lado].update(range(p.pensativo[0], p.pensativo[1] + 1))
         # lo que producción le colgó de la mano al muñeco (el bate, el palo) se escondió con él: otra vez a la vista
-        _ensenar_utileria(act, p)
+        utileria = _ensenar_utileria(act, p)
         # la mano parte del antebrazo del muñeco, sin el giro que el esqueleto de cada actor trae de reposo: la izquierda de
         # la actriz salía girada 34 grados en todos los cuadros (114 y 147)
         A.manos_del_muneco(act, p, cuadros)
@@ -1410,7 +1511,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         A.gestos(act, getattr(p, "gestos", []))
         for ag in getattr(p, "agarres", []):                 # algo delgado (manubrio, raqueta): la mano se cierra sobre él
             suyos = [f for f in cuadros if f in ag["ruta"]]
-            se_lo_lleva(ag, A.agarrar(act, ag["ruta"], ag["r"], ag["manos"], suyos, ag.get("polos"), ag.get("brazos")), act, p)
+            se_lo_lleva(ag, A.agarrar(act, ag["ruta"], ag["r"], ag["manos"], suyos, ag.get("polos"), ag.get("brazos"), ag.get("codos")),
+                        act, p)
             for lado in ag["manos"]:                         # su forma, en cada cuadro: solo en el primero y en el último de
                 A.poner(act, lado, ag["dedos"], suyos)       # los que se visten, los dedos brincaban donde se unen dos trozos
         if getattr(p, "soltar", None):                       # después de lanzar, la mano se abre
@@ -1462,7 +1564,7 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             mas = max(tope, key=tope.get)
             print(f"   ✓ la tela de {act.nombre} se pliega con el cuerpo ({len(act.tela)} prendas; lo más, {mas[4:]}: {tope[mas]:.2f})", flush=True)
         # lo que el muñeco lleva en la mano se ve con quien lo actúa (UTILERIA_OCULTA): el bateador salía sin bate (128)
-        ocultas = sorted(o.name for o in _cuelga_de_la_mano(p) if o.hide_render)
+        ocultas = sorted({o.name for o in (*_cuelga_de_la_mano(p), *utileria) if o.hide_render})
         if ocultas:
             print(f"   ✗ UTILERIA_OCULTA {act.nombre}: lo que {p.raiz.name.removesuffix('_raiz')} lleva en la mano no se ve "
                   f"({', '.join(ocultas)})", flush=True)
@@ -2786,14 +2888,17 @@ def revisar_escena(frames: int) -> list[dict]:
                 # la mano que va a buscar algo (un balón, el manubrio) la pone al final quien actúa, con su hombro y sus brazos,
                 # que miden distinto que los del muñeco: se mide lo que ese agarre le pide a él (con el muñeco, a sus medidas).
                 # Lo que se lleva en la mano (la raqueta) copia los rumbos del brazo del muñeco: ahí se miden sus brazos
-                suyo = "polos" in ag and "brazos" not in ag
+                suyo = ("polos" in ag or "codos" in ag) and "brazos" not in ag
                 for f in sorted(ag["ruta"]):
                     sc.frame_set(f)
                     giro = ag["ruta"][f][1]
                     if suyo:
                         al_torso = p.torso.matrix_world.inverted()
+                        visto = al_torso.to_3x3().normalized()
+                        # el codo: el de toda la escena, o el de este cuadro (va en el mundo: aquí, visto desde su torso)
+                        polo = tuple(visto @ Vector(ag["codos"][lado][f])) if "codos" in ag else ag["polos"][lado]
                         m = manos_lab3d.al_sostener(cuerpo(p), lado, tuple(al_torso @ ag["ruta"][f][0] / p.s),
-                                                    [tuple(fila) for fila in al_torso.to_3x3().normalized() @ giro], ag["r"] / p.s, (palma, dedos), ag["polos"][lado])
+                                                    [tuple(fila) for fila in visto @ giro], ag["r"] / p.s, (palma, dedos), polo)
                         serie.append((f, m["flexion"], m["desvio"], m["giro"]))
                         continue
                     hombro, codo, mano = (p.j[f"{k}_{lado}"].matrix_world.translation for k in ("hombro", "codo", "mano"))

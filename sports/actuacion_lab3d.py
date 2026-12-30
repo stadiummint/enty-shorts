@@ -220,9 +220,13 @@ def _medidas(act, lado: str) -> tuple:
     return S, (act.mundo(f"FK-Upperarm.{L}", True) - S).length, (act.mundo(f"FK-Forearm.{L}", True) - act.mundo(f"FK-Forearm.{L}")).length
 
 
-def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict | None = None, brazos: dict | None = None) -> dict:
+def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict | None = None, brazos: dict | None = None,
+            codos: dict | None = None) -> dict:
     """Las `manos` ({"l": (hacia dónde está la palma vista desde el centro del balón, hacia dónde van los dedos)}) agarran el
     balón de radio `r` en los `cuadros`. `ruta[f]` = (centro, giro 3x3) del balón: las manos van pegadas a él.
+    El codo de la mano que va a buscar algo sale hacia su polo: el de `polos` ({"l": rumbo}), uno para toda la escena y
+    visto desde la cadera de quien actúa, o el de `codos` ({"l": {cuadro: rumbo}}), uno por cuadro y ya en el mundo, para
+    quien gira el torso mientras agarra (quien batea lo gira más de 100 grados: `escena_lab3d._swing_del_laboratorio`).
     Con `brazos` ({"r": {cuadro: (rumbo del brazo alto, rumbo del antebrazo)}}) esa mano no va a buscar nada: lleva consigo
     lo que agarra (una raqueta). El actor pone su brazo con los rumbos con los que se diseñó la jugada, así su muñeca queda
     doblada igual aunque su brazo mida distinto, y lo que lleva se va con su mano: regresa {cuadro: centro} de dónde quedó."""
@@ -255,7 +259,9 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
                 movido[f] = Vector(manos_lab3d.llevado(act.mundo(f"FK-Hand.{m.L}"), dw, -uw, largo, grueso, r))
             else:                                              # va a buscarlo: la muñeca, donde la mano queda sobre él
                 muneca = Vector(manos_lab3d.muneca_de(centro, dw, -uw, largo, grueso, r))
-                polo = act.rig.matrix_world.to_3x3() @ Vector((polos or {}).get(lado, (m.sx * 0.75, 0.25, -0.6)))
+                suyo = ((codos or {}).get(lado) or {}).get(f)          # el codo de este cuadro, ya en el mundo
+                polo = Vector(suyo) if suyo is not None \
+                    else act.rig.matrix_world.to_3x3() @ Vector((polos or {}).get(lado, (m.sx * 0.75, 0.25, -0.6)))
                 falta = _brazo(act, lado, muneca, polo, inv @ gira @ m.reposo, f)
                 if falta > 0.02:
                     print(f"   ✗ MANO_NO_LLEGA {lado} cuadro {f}: {falta:.2f}", flush=True)
