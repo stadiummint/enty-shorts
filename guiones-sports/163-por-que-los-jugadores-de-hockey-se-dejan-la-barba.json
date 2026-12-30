@@ -1,0 +1,96 @@
+{
+  "slug": "por-que-los-jugadores-de-hockey-se-dejan-la-barba",
+  "deporte": "hockey",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué los jugadores de hockey se dejan la barba? 🏒",
+  "title_en": "Why do hockey players grow beards? 🏒",
+  "miniatura": "La barba de los playoffs",
+  "description_es": "La barba de los playoffs se popularizó con los Islanders de Nueva York de 1980. Se cree que la idea venía de sus jugadores suecos, que admiraban al tenista Björn Borg.",
+  "description_en": "The playoff beard took off with the 1980 New York Islanders. The idea is believed to come from their Swedish players, who admired tennis star Björn Borg.",
+  "hashtags": [
+    "Hockey",
+    "CopaStanley",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.ualberta.ca/en/folio/2025/04/how-playoff-beards-grew-from-swedish-roots-to-hockey-tradition.html",
+    "https://www.nhl.com/islanders/news/maven-s-memories-playoff-beards-an-islanders-invention-306976620"
+  ],
+  "verificado": "2026-12-30: los Islanders de 1980 (Universidad de Alberta y NHL.com); los suecos, Björn Borg y las cuatro copas seguidas (Universidad de Alberta, que presenta lo de Borg como probable; por eso se dice «se cree»). NHL.com da el crédito a Ken Morrow, así que no se afirma quién fue el primero.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los jugadores de hockey se dejan la barba en los playoffs? Por cábala.",
+      "narration_en": "Why do hockey players grow beards in the playoffs? For good luck.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "persona": "islander-barbon-1980"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La moda viene de los Islanders de Nueva York de mil novecientos ochenta.",
+      "narration_en": "The trend goes back to the New York Islanders of nineteen eighty.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1980",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1980",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Se cree que sus suecos copiaron a Björn Borg, el tenista que no se afeitaba en los torneos.",
+      "narration_en": "Their Swedes are believed to have copied Björn Borg, the tennis star who didn't shave during tournaments.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "SWE"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Ganaron cuatro copas seguidas, y los demás equipos los imitaron.",
+      "narration_en": "They won four cups in a row, and the other teams copied them.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "copa_hockey",
+        "cifra": {
+          "valor": "4",
+          "etiqueta": "COPAS",
+          "etiqueta_en": "CUPS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde entonces, la navaja espera. ¿Tú qué cábala tienes? Comenta.",
+      "narration_en": "Since then, the razor waits. What's your lucky habit? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

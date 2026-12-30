@@ -1,0 +1,91 @@
+{
+  "slug": "por-que-los-ciclistas-usan-el-13-de-cabeza",
+  "deporte": "ciclismo",
+  "tema": "tradiciones",
+  "title_es": "¿Por qué los ciclistas se ponen el 13 de cabeza? 🚴",
+  "title_en": "Why do cyclists wear number 13 upside down? 🚴",
+  "miniatura": "El 13 va de cabeza",
+  "description_es": "En el ciclismo, a quien le toca el dorsal 13 suele ponérselo de cabeza para espantar la mala suerte. Tom Boonen lo hizo y ganó; en 2023 un equipo prefirió saltarse el número en el Tour.",
+  "description_en": "In cycling, whoever gets number 13 often wears it upside down to scare off bad luck. Tom Boonen did it and won; in 2023 one team chose to skip the number at the Tour.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrancia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.cyclingnews.com/features/how-are-tour-de-france-numbers-assigned",
+    "https://www.tour-magazin.de/en/professional-cycling/latest-news/superstition-in-cycling-race-number-13-as-a-lucky-charm/"
+  ],
+  "verificado": "2026-12-30: el 13 de cabeza por superstición (Cyclingnews y Tour Magazin); un equipo se saltó el 13 en el Tour de 2023 (Cyclingnews); Tom Boonen ganó con el 13 volteado y no hay regla escrita (Tour Magazin).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los ciclistas se ponen el trece de cabeza? Para espantar la mala suerte.",
+      "narration_en": "Why do cyclists wear number thirteen upside down? To scare off bad luck.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "13",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Ninguna regla lo pide: es una costumbre de todo el pelotón.",
+      "narration_en": "No rule asks for it: it's a habit across the whole peloton.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "peloton": true
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El belga Tom Boonen lo volteó en una carrera, y la ganó.",
+      "narration_en": "Belgium's Tom Boonen flipped it in one race, and won it.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "BEL"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En el Tour de dos mil veintitrés, un equipo pidió saltarse ese número.",
+      "narration_en": "At the twenty twenty-three Tour, one team asked to skip that number.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2023",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "2023",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Si te toca el trece, ya sabes: de cabeza. ¿Tú lo usarías derecho? Comenta.",
+      "narration_en": "If you get thirteen, now you know: upside down. Would you wear it the right way up? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

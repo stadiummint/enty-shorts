@@ -1,0 +1,998 @@
+{
+ "slug": "12-mascotas-del-mundial-y-su-historia",
+ "title_es": "12 mascotas del Mundial y la historia detrás de cada una ⚽",
+ "title_en": "12 World Cup mascots and the story behind each one ⚽",
+ "miniatura": "12 mascotas del Mundial",
+ "description_es": "Una naranja a la que comparaban con una calabaza, un muñeco que nació en un semáforo y un lobo inspirado en un perro. Doce mascotas del Mundial y lo que casi nadie cuenta de ellas.",
+ "description_en": "An orange people compared to a pumpkin, a figure born at a traffic light and a wolf inspired by a dog. Twelve World Cup mascots and what almost nobody tells you about them.",
+ "tags": [
+  "mascotas del Mundial",
+  "Naranjito",
+  "Pique",
+  "Zabivaka",
+  "Footix",
+  "historia de los Mundiales",
+  "enty sports"
+ ],
+ "hashtags": [
+  "Mundial",
+  "Futbol",
+  "DatosCuriosos"
+ ],
+ "verificado": "2026-12-30: cada mascota con 2 fuentes o más abiertas. Pagos, propuestas y votos según RFEF (Naranjito), Football365 y Destination Calcio (Ciao), FIFA y The Moscow Times (Zabivaka) y SI/AP (Fuleco).",
+ "intro": [
+  {
+   "narration_es": "¿Qué tienen en común una naranja, un chile jalapeño y un armadillo? Los tres fueron a un Mundial.",
+   "narration_en": "What do an orange, a jalapeño and an armadillo have in common? All three went to a World Cup.",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "sonido": "silbato"
+  },
+  {
+   "narration_es": "Hoy te contamos la historia de doce mascotas del Mundial de fútbol.",
+   "narration_en": "Today we tell you the story of twelve World Cup mascots.",
+   "visual": {
+    "tipo": "numero",
+    "valor": "12"
+   },
+   "sonido": "publico"
+  },
+  {
+   "narration_es": "Una nació en un semáforo, otra era en realidad un perro, y a otra la compararon con una calabaza.",
+   "narration_en": "One was born at a traffic light, another was really a dog, and another was compared to a pumpkin.",
+   "visual": {
+    "tipo": "icono",
+    "objeto": "balon"
+   },
+   "sonido": "whoosh"
+  }
+ ],
+ "datos": [
+  {
+   "capitulo_es": "Juanito, el niño del sombrero",
+   "capitulo_en": "Juanito, the boy in the hat",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://www.elcomercio.com/deportes/futbol/mundial-fifa-mascotas-nombres-historias/"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Quién fue la primera mascota mexicana de un Mundial? Un niño que se llamaba Juanito.",
+     "narration_en": "Who was Mexico's first World Cup mascot? A boy named Juanito.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Salió en mil novecientos setenta, con el uniforme de México y un sombrero enorme.",
+     "narration_en": "He appeared in nineteen seventy, wearing Mexico's kit and an enormous hat.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1970",
+      "contar": false
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "En el sombrero llevaba escrito el nombre del torneo: México setenta.",
+     "narration_en": "Written on the hat was the name of the tournament: Mexico Seventy.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "70",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Antes de él solo había existido una mascota mundialista, un león inglés, cuatro años atrás.",
+     "narration_en": "Only one World Cup mascot had come before him, an English lion, four years earlier.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Juanito fue la primera con forma de niño, y abrió una moda.",
+     "narration_en": "Juanito was the first one shaped like a child, and he started a trend.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Hasta su nombre era sencillo y cariñoso: Juanito, el diminutivo de Juan.",
+     "narration_en": "Even his name was simple and affectionate: Juanito, the short and friendly form of Juan.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "En los dos Mundiales siguientes, las mascotas también fueron niños vestidos de futbolistas.",
+     "narration_en": "At the next two World Cups, the mascots were also children dressed as players.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El Gauchito de Argentina",
+   "capitulo_en": "Argentina's Gauchito",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://www.perfil.com/noticias/deportes/mascotas-de-los-mundiales-historia-evolucion-e-impacto-cultural-desde-willie-hasta-laeeb-a35.phtml"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué llevaba en la mano la mascota de Argentina? Algo que quizá ninguna otra ha tenido: un rebenque.",
+     "narration_en": "What did Argentina's mascot carry in his hand? Something perhaps no other mascot has had: a riding whip.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Se llamaba Gauchito, y representaba a los gauchos, los jinetes del campo argentino.",
+     "narration_en": "His name was Gauchito, and he stood for the gauchos, the horsemen of the Argentine countryside.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Vestía la camiseta celeste y blanca, con pañuelo al cuello y sombrero.",
+     "narration_en": "He wore the sky blue and white shirt, with a scarf around his neck and a hat.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Fue la mascota del Mundial de mil novecientos setenta y ocho, el primero que ganó Argentina.",
+     "narration_en": "He was the mascot of the nineteen seventy-eight World Cup, the first one Argentina won.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1978",
+      "contar": false
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Salió del estudio de Manuel García Ferré, un dibujante muy querido en ese país.",
+     "narration_en": "He came from the studio of Manuel García Ferré, a cartoonist much loved in that country.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En el sombrero llevaba el nombre de su país y el año, igual que Juanito ocho años antes.",
+     "narration_en": "On his hat he carried his country's name and the year, just like Juanito eight years earlier.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "78",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Algunos se quejaron de que se parecía demasiado a Juanito. Y sí: podrían pasar por primos.",
+     "narration_en": "Some complained that he looked too much like Juanito. And true enough: they could pass for cousins.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "La naranja que parecía calabaza",
+   "capitulo_en": "The orange that looked like a pumpkin",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://rfef.es/es/noticias/naranjito-recuerdo-mas-dulce-del-mundial-espana82",
+    "https://www.perfil.com/noticias/deportes/mascotas-de-los-mundiales-historia-evolucion-e-impacto-cultural-desde-willie-hasta-laeeb-a35.phtml",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué la mascota de España mil novecientos ochenta y dos era una naranja?",
+     "narration_en": "Why was the mascot of Spain nineteen eighty-two an orange?",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Porque sus creadores no querían lo de siempre: ni toros ni panderetas.",
+     "narration_en": "Because its creators didn't want the usual things: no bulls and no tambourines.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Eran dos andaluces, María Dolores Salto y José María Martín Pacheco, y le ganaron a más de quinientas propuestas.",
+     "narration_en": "They were María Dolores Salto and José María Martín Pacheco, from Andalusia, and they beat more than five hundred proposals.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "586"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Al principio llovieron las críticas. Muchos decían que se parecía a Ruperta, la calabaza de un concurso de televisión.",
+     "narration_en": "At first the criticism poured in. Many said it looked like Ruperta, the pumpkin from a TV game show.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Naranjito respondió con su propia serie de dibujos animados, con novia, amigos y hasta un robot.",
+     "narration_en": "Naranjito answered with his own cartoon series, with a girlfriend, friends and even a robot.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En esa serie trabajó gente de fútbol de verdad: la asesoró Alfredo Di Stéfano, leyenda del Real Madrid.",
+     "narration_en": "Real football people worked on that series: its adviser was Alfredo Di Stéfano, a Real Madrid legend.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Sus creadores cobraron un millón de pesetas. Los derechos de la mascota movieron mil cuatrocientos millones.",
+     "narration_en": "The creators were paid one million pesetas. The mascot's rights moved one thousand four hundred million.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1400"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Pique, el chile con bigote",
+   "capitulo_en": "Pique, the pepper with a mustache",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://gulfnews.com/amp/story/sport%2Ffootball%2Fworld-cup%2Fevery-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+    "https://www.perfil.com/noticias/deportes/mascotas-de-los-mundiales-historia-evolucion-e-impacto-cultural-desde-willie-hasta-laeeb-a35.phtml"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué comida mexicana fue mascota de un Mundial? Un chile jalapeño llamado Pique.",
+     "narration_en": "Which Mexican food became a World Cup mascot? A jalapeño pepper called Pique.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "México fue sede otra vez en mil novecientos ochenta y seis, y cambió al niño por un chile.",
+     "narration_en": "Mexico hosted again in nineteen eighty-six, and swapped the boy for a pepper.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1986",
+      "contar": false
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Llevaba un gran sombrero y un bigote de los que no se olvidan.",
+     "narration_en": "He wore a big hat and a mustache you don't forget.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Su nombre viene de picante, lo que sientes cuando muerdes uno de verdad.",
+     "narration_en": "His name comes from picante, which is what you feel when you bite a real one.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "No a todos les hizo gracia: hubo quien lo vio como un estereotipo del país.",
+     "narration_en": "Not everybody found him funny: some people saw him as a stereotype of the country.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Con Naranjito forma el equipo de la fruta y la verdura: dos Mundiales seguidos con mascota comestible.",
+     "narration_en": "With Naranjito he makes up the fruit and vegetable team: two World Cups in a row with a mascot you could eat.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Aun así, quedó en la memoria del torneo que ganó la Argentina de Maradona.",
+     "narration_en": "Even so, he stayed in the memory of the tournament won by Maradona's Argentina.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Ciao, el muñeco del semáforo",
+   "capitulo_en": "Ciao, the figure from the traffic light",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://www.football365.com/news/world-cup-design-classics-mascot-ciao-from-1990",
+    "https://destinationcalcio.com/footballculture/how-ciao-never-said-goodbye-italia-90-mascot-is-still-on-show-all-over-the-country/",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Se puede inventar una mascota mientras esperas la luz verde? Así nació Ciao, la de Italia noventa.",
+     "narration_en": "Can you invent a mascot while waiting for a green light? That's how Ciao was born, for Italia Ninety.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "El diseñador Lucio Boscardin estaba en un semáforo, y pensó en la bandera de su país.",
+     "narration_en": "Designer Lucio Boscardin was at a traffic light, and he thought of his country's flag.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Dibujó la idea en el coche. Luego partió la palabra Italia en diez barritas y armó un jugador.",
+     "narration_en": "He sketched the idea in his car. Then he broke the word Italia into ten little sticks and built a player.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "10"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Solo faltaba la cabeza, y le puso un balón. Por eso es la única mascota mundialista sin cara.",
+     "narration_en": "Only the head was missing, so he used a ball. That's why it's the only World Cup mascot without a face.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Compitió contra unas cincuenta mil propuestas, y pasó tres años sin nombre.",
+     "narration_en": "It competed against some fifty thousand entries, and spent three years without a name.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "50000"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Entre los que lo eligieron estaba Sergio Pininfarina, famoso por sus diseños de automóviles.",
+     "narration_en": "One of the judges who picked it was Sergio Pininfarina, famous for his car designs.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Lo bautizaron los que jugaban a la quiniela, por votación: Ciao, que en italiano es hola y también adiós.",
+     "narration_en": "People who filled in the football pools named it by vote: Ciao, which in Italian means hello and also goodbye.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Footix y su familia",
+   "capitulo_en": "Footix and his family",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://www.irishtimes.com/sport/name-for-world-cup-mascot-1.110957",
+    "https://www.perfil.com/noticias/deportes/mascotas-de-los-mundiales-historia-evolucion-e-impacto-cultural-desde-willie-hasta-laeeb-a35.phtml"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué la mascota de Francia mil novecientos noventa y ocho fue un gallo?",
+     "narration_en": "Why was the mascot of France nineteen ninety-eight a rooster?",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Porque el gallo es uno de los símbolos de ese país, y desde hace siglos.",
+     "narration_en": "Because the rooster is one of that country's symbols, and has been for centuries.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Lo dibujó Fabrice Pialot, todo azul como la camiseta, con la cresta roja.",
+     "narration_en": "Fabrice Pialot drew him, all blue like the shirt, with a red crest.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "El nombre lo eligió el público de la televisión, entre cinco opciones: Footix.",
+     "narration_en": "TV viewers chose the name from five options: Footix.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "5"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Es football con un final que recuerda a Astérix, el galo más famoso de los cómics.",
+     "narration_en": "It's football with an ending that recalls Asterix, the most famous Gaul in comics.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En el pecho llevaba escrito Francia noventa y ocho, el Mundial que terminó ganando su propio país.",
+     "narration_en": "Written on his chest was France Ninety-Eight, the World Cup his own country went on to win.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "98",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Y dejó herencia: Ettie, la mascota del Mundial femenil de dos mil diecinueve, es su hija.",
+     "narration_en": "And he left a legacy: Ettie, the mascot of the twenty nineteen Women's World Cup, is his daughter.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2019",
+      "contar": false
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Los tres del futuro",
+   "capitulo_en": "The three from the future",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://www.elcomercio.com/deportes/futbol/mundial-fifa-mascotas-nombres-historias/",
+    "https://www.perfil.com/noticias/deportes/mascotas-de-los-mundiales-historia-evolucion-e-impacto-cultural-desde-willie-hasta-laeeb-a35.phtml"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué eran las mascotas de Corea y Japón? Ni animales, ni niños, ni frutas.",
+     "narration_en": "What were the Korea and Japan mascots? Not animals, not children, not fruit.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Eran tres criaturas hechas de energía: Ato, Kaz y Nik, una naranja, una morada y una azul.",
+     "narration_en": "They were three creatures made of energy: Ato, Kaz and Nik, one orange, one purple and one blue.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Llegaron en dos mil dos, en el primer Mundial con dos países como sede.",
+     "narration_en": "They arrived in two thousand two, at the first World Cup hosted by two countries.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2002",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Según su historia, vivían en el cielo, en la Atmozona, y jugaban su propio deporte, parecido al fútbol.",
+     "narration_en": "In their story they lived up in the Atmozone, and played their own sport, similar to football.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Ato era el entrenador, y los otros dos, sus jugadores.",
+     "narration_en": "Ato was the coach, and the other two were his players.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Eran criaturas hechas por computadora, y tuvieron su propia serie animada.",
+     "narration_en": "They were computer-made creatures, and they even had their own animated series.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Los nombres los votaron los aficionados, por internet y en restaurantes de hamburguesas de los dos países.",
+     "narration_en": "Fans voted for the names, online and at burger restaurants in both countries.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El león sin pantalones",
+   "capitulo_en": "The lion with no pants",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://www.perfil.com/noticias/deportes/mascotas-de-los-mundiales-historia-evolucion-e-impacto-cultural-desde-willie-hasta-laeeb-a35.phtml"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Notaste lo que le faltaba a la mascota de Alemania dos mil seis? Los pantalones.",
+     "narration_en": "Did you notice what Germany's twenty oh six mascot was missing? His pants.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Goleo era un león enorme con la camiseta alemana puesta, y nada más.",
+     "narration_en": "Goleo was a huge lion wearing the German shirt, and nothing else.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2006",
+      "contar": false
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Lo hizo la compañía de Jim Henson, la misma de los Muppets.",
+     "narration_en": "He was made by the Jim Henson Company, the same one behind the Muppets.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Su nombre junta gol con leo, que en latín quiere decir león.",
+     "narration_en": "His name joins goal with leo, which is Latin for lion.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Nunca andaba solo: lo acompañaba Pille, un balón que hablaba y presumía de saberlo todo.",
+     "narration_en": "He was never alone: with him came Pille, a talking ball who claimed to know everything.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Era como llevar un comentarista de bolsillo, solo que redondo y con muchas opiniones.",
+     "narration_en": "It was like carrying a pocket commentator, only round and full of opinions.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Mucha gente preguntó lo obvio: ¿y qué tiene que ver un león con Alemania? Porque ahí no hay.",
+     "narration_en": "Many people asked the obvious: what does a lion have to do with Germany? There aren't any there.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El leopardo de pelo verde",
+   "capitulo_en": "The leopard with green hair",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://en.wikipedia.org/wiki/Zakumi",
+    "https://kaizerchiefs.com/news/zakumi-official-mascot-unveiled-in-johannesburg",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué el leopardo de Sudáfrica dos mil diez tenía el pelo verde? Para esconderse.",
+     "narration_en": "Why did the leopard of South Africa twenty ten have green hair? To hide.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Según su historia oficial, se lo pintó para camuflarse en el pasto de la cancha.",
+     "narration_en": "According to his official story, he dyed it to blend in with the grass on the pitch.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Se llamaba Zakumi, y su nombre es un código en dos partes.",
+     "narration_en": "His name was Zakumi, and the name is a code in two parts.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "ZA son las letras internacionales de Sudáfrica, y kumi quiere decir diez en varias lenguas africanas.",
+     "narration_en": "ZA are South Africa's international letters, and kumi means ten in several African languages.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "10",
+      "contar": false
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "O sea que su nombre es, literalmente, Sudáfrica diez.",
+     "narration_en": "So his name is, literally, South Africa ten.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2010",
+      "contar": false
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Vestía de verde y oro, los colores que usan los equipos de su país.",
+     "narration_en": "He dressed in green and gold, the colors his country's teams wear.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Hasta su año de nacimiento tenía mensaje: mil novecientos noventa y cuatro, el año en que llegó la democracia a su país.",
+     "narration_en": "Even his birth year carried a message: nineteen ninety-four, the year democracy came to his country.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1994",
+      "contar": false
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El armadillo que se hace bola",
+   "capitulo_en": "The armadillo that rolls into a ball",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://www.si.com/soccer/2012/11/26/brazil-world-cup-armadillo-fuleco-ap",
+    "https://gulfnews.com/amp/story/sport%2Ffootball%2Fworld-cup%2Fevery-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué animal se convierte en balón cuando se asusta? El que eligió Brasil para su Mundial.",
+     "narration_en": "Which animal turns into a ball when it's scared? The one Brazil chose for its World Cup.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Es un armadillo de tres bandas. Si hay peligro, se enrolla hasta quedar redondo.",
+     "narration_en": "It's a three-banded armadillo. If there's danger, it curls up until it's round.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Además está en peligro, y Brasil quiso que el mundo lo conociera en dos mil catorce.",
+     "narration_en": "It's also under threat, and Brazil wanted the world to meet it in twenty fourteen.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2014",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "El nombre salió de una votación con más de un millón setecientos mil votos.",
+     "narration_en": "The name came from a vote with more than one million seven hundred thousand people.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1700000"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Ganó Fuleco, que mezcla fútbol y ecología, con el cuarenta y ocho por ciento.",
+     "narration_en": "The winner was Fuleco, a mix of football and ecology, with forty-eight percent.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "48",
+      "unidad": "%"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Era un mensaje en una sola palabra: disfruta el partido y cuida el planeta.",
+     "narration_en": "It was a message in a single word: enjoy the match and take care of the planet.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Los que perdieron eran Zuzeco y Amijubi. A muchos brasileños no les gustaba ninguno de los tres.",
+     "narration_en": "The losers were Zuzeco and Amijubi. Many Brazilians didn't like any of the three.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El lobo que era un perro",
+   "capitulo_en": "The wolf that was a dog",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://inside.fifa.com/en/news/wolf-chosen-2018-fifa-world-cup-official-mascot-and-named-zabivaka-2845435",
+    "https://www.themoscowtimes.com/all/61853?amp=1",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿En quién se inspiró el lobo de Rusia dos mil dieciocho? En un perro que se llamaba Tyson.",
+     "narration_en": "Who inspired the wolf of Russia twenty eighteen? A dog named Tyson.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Era la mascota de Ekaterina Bocharova, una estudiante de diseño que creció en un pueblo de Siberia.",
+     "narration_en": "He belonged to Ekaterina Bocharova, a design student who grew up in a small Siberian town.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Mandó su dibujo a un concurso con más de quinientas propuestas, y llegó a la final.",
+     "narration_en": "She sent her drawing to a contest with more than five hundred entries, and made the final.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "500"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Sus rivales eran un tigre y un gato, y votó más de un millón de personas.",
+     "narration_en": "Her rivals were a tiger and a cat, and more than a million votes were cast.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1000000"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "El lobo arrasó con el cincuenta y tres por ciento.",
+     "narration_en": "The wolf won easily, with fifty-three percent.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "53",
+      "unidad": "%"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En los primeros bocetos era casi idéntico a Tyson: las mismas orejas grandes y los mismos ojos buenos.",
+     "narration_en": "In the first sketches he was almost identical to Tyson: the same big ears and the same kind eyes.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Lo llamaron Zabivaka, que en ruso es el que anota. Y sus lentes, dice la FIFA, le afinan la puntería.",
+     "narration_en": "They named him Zabivaka, Russian for the one who scores. And his glasses, FIFA says, sharpen his aim.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Un trío para tres países",
+   "capitulo_en": "A trio for three countries",
+   "deporte": "futbol",
+   "fuentes": [
+    "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+    "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_official_mascots",
+    "https://gulfnews.com/amp/story/sport%2Ffootball%2Fworld-cup%2Fevery-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Cuántas mascotas necesita un Mundial con tres países? El de dos mil veintiséis tuvo tres.",
+     "narration_en": "How many mascots does a World Cup in three countries need? The twenty twenty-six one had three.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Maple es un alce de Canadá, y se llama como la hoja de su bandera.",
+     "narration_en": "Maple is a moose from Canada, named after the leaf on its flag.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Zayu es un jaguar de México, el animal que admiraban los pueblos antiguos.",
+     "narration_en": "Zayu is a jaguar from Mexico, the animal its ancient peoples admired.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Y Clutch es un águila calva de Estados Unidos.",
+     "narration_en": "And Clutch is a bald eagle from the United States.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Cada uno tiene su lugar en la cancha: el alce es portero, el águila juega en medio y el jaguar ataca.",
+     "narration_en": "Each has a position on the pitch: the moose is the goalkeeper, the eagle plays midfield and the jaguar attacks.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Fue la primera vez que cada país anfitrión tuvo su propio animal en el equipo.",
+     "narration_en": "It was the first time each host country had its own animal on the team.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Falta ver qué inventan en dos mil treinta, porque ese Mundial tendrá seis países.",
+     "narration_en": "Let's see what they come up with in twenty thirty, because that World Cup will have six countries.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "6"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "narration_es": "Una naranja, un semáforo y un perro llamado Tyson. Las mascotas parecen un juego, pero todas esconden una historia.",
+   "narration_en": "An orange, a traffic light and a dog named Tyson. Mascots look like a game, but they all hide a story.",
+   "visual": {
+    "tipo": "icono",
+    "objeto": "balon"
+   },
+   "sonido": "silbato"
+  },
+  {
+   "narration_es": "¿Cuál es tu favorita? Y si te tocara inventar la del próximo Mundial, ¿qué animal o qué comida sería? Cuéntanos en los comentarios.",
+   "narration_en": "Which one is your favorite? And if you had to invent the next one, what animal or food would it be? Tell us in the comments.",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "sonido": "publico"
+  },
+  {
+   "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+   "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+   "visual": {
+    "tipo": "cierre"
+   },
+   "sonido": "whoosh"
+  }
+ ]
+}

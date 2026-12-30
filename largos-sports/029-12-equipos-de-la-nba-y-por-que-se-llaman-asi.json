@@ -1,0 +1,992 @@
+{
+ "slug": "12-equipos-de-la-nba-y-por-que-se-llaman-asi",
+ "title_es": "¿Por qué se llaman así? 12 equipos de la NBA y su historia 🏀",
+ "title_en": "Why are they called that? 12 NBA team names and their stories 🏀",
+ "miniatura": "¿Por qué se llaman así?",
+ "description_es": "Un niño que hizo reír a su papá, un sombrero lleno de papelitos y 842 ciudades votando. Doce equipos de la NBA y la historia de cómo encontraron su nombre.",
+ "description_en": "A boy who made his dad laugh, a hat full of paper slips and 842 cities casting a vote. Twelve NBA teams and the story of how each one found its name.",
+ "tags": [
+  "NBA",
+  "nombres de equipos de la NBA",
+  "curiosidades del básquet",
+  "Chicago Bulls",
+  "Knicks",
+  "Raptors",
+  "enty sports"
+ ],
+ "hashtags": [
+  "NBA",
+  "Basquetbol",
+  "DatosCuriosos"
+ ],
+ "verificado": "2026-12-30: cada nombre con 2 fuentes o más abiertas. Donde las fuentes no coinciden (finalistas de los Raptors, cuándo quitó su apellido el dueño de los Pistons, cuántas ciudades contestaron en Minnesota) no se da el dato o se usa el de nba.com.",
+ "intro": [
+  {
+   "narration_es": "¿Por qué un equipo de básquet de Nueva York se llama como unos pantalones?",
+   "narration_en": "Why is a New York basketball team named after a pair of pants?",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "sonido": "silbato"
+  },
+  {
+   "narration_es": "Hoy te contamos de dónde salió el nombre de doce equipos de la NBA.",
+   "narration_en": "Today we tell you where the names of twelve NBA teams came from.",
+   "visual": {
+    "tipo": "numero",
+    "valor": "12"
+   },
+   "sonido": "publico"
+  },
+  {
+   "narration_es": "Hay un niño que hizo reír a su papá, un sombrero lleno de papelitos y cientos de ciudades votando por un lobo.",
+   "narration_en": "There's a boy who made his dad laugh, a hat full of paper slips and hundreds of cities voting for a wolf.",
+   "visual": {
+    "tipo": "icono",
+    "objeto": "balon"
+   },
+   "sonido": "whoosh"
+  }
+ ],
+ "datos": [
+  {
+   "capitulo_es": "La broma que nombró a los Bulls",
+   "capitulo_en": "The joke that named the Bulls",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name",
+    "https://bleacherreport.com/articles/1523132-the-origin-stories-of-every-nba-teams-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué el equipo de Chicago se llama Bulls, toros? Por el comentario de un niño.",
+     "narration_en": "Why is Chicago's team called the Bulls? Because of something a boy said.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "En mil novecientos sesenta y seis, Dick Klein buscaba nombre para su equipo nuevo.",
+     "narration_en": "In nineteen sixty-six, Dick Klein was looking for a name for his new team.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1966",
+      "contar": false
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Quería algo que recordara a la industria de la carne, que era famosa en Chicago.",
+     "narration_en": "He wanted something that recalled the meat industry Chicago was famous for.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Pensó en Matadors y en Toreadors, y se lo contó a su familia.",
+     "narration_en": "He considered Matadors and Toreadors, and told his family about it.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Uno de sus hijos soltó una frase que en inglés quiere decir «puras tonterías», y que lleva la palabra bull.",
+     "narration_en": "One of his sons blurted out: «Dad, that's a bunch of bull!».",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Era un regaño de broma: el niño creía que toda esa discusión de los nombres no valía la pena.",
+     "narration_en": "It was a joking complaint: the boy thought the whole debate over names was a waste of time.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "A Klein le encantó. El niño se estaba burlando, y sin querer bautizó a los Bulls.",
+     "narration_en": "Klein loved it. The boy was making fun of him, and by accident he named the Bulls.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Los pantalones de Nueva York",
+   "capitulo_en": "The pants of New York",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.nba.com/knicks/history/knickerbocker",
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué es un Knick? Es la forma corta de Knickerbocker, una palabra muy de Nueva York.",
+     "narration_en": "What is a Knick? It's short for Knickerbocker, a word that belongs to New York.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Así les decían a los descendientes de holandeses, que usaban pantalones recogidos en la rodilla.",
+     "narration_en": "That's what people called the descendants of Dutch settlers, who wore pants rolled up at the knee.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "El escritor Washington Irving la hizo famosa en mil ochocientos nueve, en un libro que firmó como Diedrich Knickerbocker.",
+     "narration_en": "Writer Washington Irving made it famous in eighteen oh nine, in a book he signed as Diedrich Knickerbocker.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1809",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Con los años, el señor Knickerbocker se volvió un símbolo de la ciudad, y hasta hubo un equipo de béisbol con ese nombre.",
+     "narration_en": "Over the years Father Knickerbocker became a symbol of the city, and there was even a baseball team with that name.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Así que cuando la ciudad tuvo equipo de básquet, la palabra ya estaba en boca de todos.",
+     "narration_en": "So when the city got a basketball team, the word was already on everyone's lips.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En mil novecientos cuarenta y seis, la gente del equipo escribió sus ideas en papelitos y los metió en un sombrero.",
+     "narration_en": "In nineteen forty-six, the team's staff wrote their ideas on slips of paper and dropped them in a hat.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1946",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Casi todos decían lo mismo: Knickerbockers. Era largo, así que muy pronto quedó en Knicks.",
+     "narration_en": "Most of them said the same thing: Knickerbockers. It was long, so it soon became Knicks.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Un año convertido en equipo",
+   "capitulo_en": "A year turned into a team",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name",
+    "https://bleacherreport.com/articles/1523132-the-origin-stories-of-every-nba-teams-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué un equipo de Filadelfia se llama Seventy Sixers, los setenta y seis?",
+     "narration_en": "Why is a Philadelphia team called the Seventy-Sixers?",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "No es por un número de camiseta ni por un marcador: es por un año.",
+     "narration_en": "It isn't a jersey number or a score: it's a year.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "76"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "En mil setecientos setenta y seis se firmó en Filadelfia la Declaración de Independencia de Estados Unidos.",
+     "narration_en": "In seventeen seventy-six, the Declaration of Independence of the United States was signed in Philadelphia.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1776",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "El equipo venía de otra ciudad, Syracuse, donde se llamaba los Nationals.",
+     "narration_en": "The team came from another city, Syracuse, where it was called the Nationals.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Se mudó en mil novecientos sesenta y tres, y necesitaba un nombre que sonara a su nueva casa.",
+     "narration_en": "It moved in nineteen sixty-three, and it needed a name that sounded like its new home.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1963",
+      "contar": false
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Ya no podían ser los Nationals de siempre: esta ciudad tenía su propia historia que contar.",
+     "narration_en": "They couldn't just stay the same old Nationals: this city had its own story to tell.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Eligieron el año más importante de la ciudad. Pocos equipos llevan una fecha en el pecho.",
+     "narration_en": "They picked the most important year in the city's history. Few teams wear a date on their chest.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Los cohetes que ya eran cohetes",
+   "capitulo_en": "The rockets that were already rockets",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.nba.com/rockets/news/behind_the_name.html",
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué los Rockets se llaman cohetes? Parece obvio: en Houston está la NASA.",
+     "narration_en": "Why are the Rockets called that? It seems obvious: NASA is in Houston.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Pero no fue por eso. El equipo ya se llamaba así antes de llegar a Texas.",
+     "narration_en": "But that's not the reason. The team already had the name before it got to Texas.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Nació en San Diego, California, en mil novecientos sesenta y siete.",
+     "narration_en": "It was born in San Diego, California, in nineteen sixty-seven.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1967",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Los aficionados eligieron el nombre, porque en esa ciudad crecía la industria espacial.",
+     "narration_en": "The fans chose the name, because the space industry was growing in that city.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Ahí se fabricaban los cohetes Atlas, y el lema local hablaba de una ciudad en movimiento.",
+     "narration_en": "Atlas rockets were built there, and the local slogan spoke of a city in motion.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "O sea que el cohete despegó en California, muy lejos de donde hoy todos lo imaginan.",
+     "narration_en": "So the rocket took off in California, far from where everyone pictures it today.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "En mil novecientos setenta y uno se mudaron a Houston, y el nombre les quedó perfecto. Pura casualidad.",
+     "narration_en": "In nineteen seventy-one they moved to Houston, and the name fit perfectly. Pure coincidence.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1971",
+      "contar": false
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Veintiocho mil cartas y un sol",
+   "capitulo_en": "Twenty-eight thousand entries and one sun",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://cronkitenews.azpbs.org/2020/04/25/suns-franchise-nickname/",
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Cuántas ideas hacen falta para llamar Suns, soles, a un equipo del desierto?",
+     "narration_en": "How many ideas does it take to name a desert team the Suns?",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Unas veintiocho mil. Esas llegaron al concurso que hizo Phoenix en mil novecientos sesenta y ocho.",
+     "narration_en": "About twenty-eight thousand. That's how many entered the contest Phoenix held in nineteen sixty-eight.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "28000"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Había propuestas muy raras: los Frijoles Saltarines, los Unicornios y hasta los Vaqueros del Cactus.",
+     "narration_en": "There were some very odd ones: the Jumping Beans, the Unicorns and even the Cactus Cowboys.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "El gerente, Jerry Colangelo, quería algo corto, que cupiera en un titular de periódico.",
+     "narration_en": "General manager Jerry Colangelo wanted something short that would fit in a newspaper headline.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Ganó Selinda King con cuatro letras: Suns. Más corto y más de Phoenix, imposible.",
+     "narration_en": "Selinda King won with four letters: Suns. You couldn't get shorter, or more Phoenix, than that.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "4"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "El nombre se anunció el veinticinco de abril, en una oficina chiquita del centro de la ciudad.",
+     "narration_en": "The name was announced on April twenty-fifth, in a small office in the middle of the city.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1968",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Su premio fueron mil dólares y boletos para toda la primera temporada.",
+     "narration_en": "Her prize was one thousand dollars and tickets for the whole first season.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1000"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El lobo que ganó una elección",
+   "capitulo_en": "The wolf that won an election",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.nba.com/timberwolves/history",
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Te imaginas a cientos de ciudades votando por el nombre de un equipo? Pasó en Minnesota.",
+     "narration_en": "Can you imagine hundreds of cities voting on a team's name? It happened in Minnesota.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "En mil novecientos ochenta y seis abrieron un concurso, y llegaron seis mil setenta y seis propuestas.",
+     "narration_en": "In nineteen eighty-six they opened a contest, and six thousand and seventy-six entries came in.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "6076"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Quedaron dos finalistas: Polars, por el frío, y Timberwolves, los lobos del bosque.",
+     "narration_en": "Two finalists were left: Polars, for the cold, and Timberwolves.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Entonces les preguntaron a los ochocientos cuarenta y dos ayuntamientos del estado cuál preferían.",
+     "narration_en": "Then they asked the eight hundred and forty-two city councils in the state which one they preferred.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "842"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Los lobos ganaron dos a uno, y con razón: Minnesota presume la población de lobos más grande del país.",
+     "narration_en": "The wolves won two to one, and for good reason: Minnesota boasts the largest wolf population in the country.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Hasta tiene, en un pueblo llamado Ely, un centro dedicado solo a estudiarlos.",
+     "narration_en": "It even has, in a town called Ely, a center devoted to studying them.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Lo curioso es que todavía no había equipo. La NBA les dijo que sí unos cuatro meses después.",
+     "narration_en": "The funny part is that there was no team yet. The NBA said yes about four months later.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "4"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Los Celtics casi fueron unicornios",
+   "capitulo_en": "The Celtics were almost unicorns",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name",
+    "https://bleacherreport.com/articles/1523132-the-origin-stories-of-every-nba-teams-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Sabes qué equipo legendario estuvo a punto de llamarse los Unicornios? Los de Boston.",
+     "narration_en": "Do you know which legendary team almost ended up as the Unicorns? Boston's.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "Su fundador, Walter Brown, también tenía en la lista Olympians y Whirlwinds, los torbellinos.",
+     "narration_en": "Its founder, Walter Brown, also had Olympians and Whirlwinds on his list.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "En mil novecientos cuarenta y seis se decidió por Celtics, por dos razones.",
+     "narration_en": "In nineteen forty-six he settled on Celtics, for two reasons.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1946",
+      "contar": false
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "La primera, un equipo de Nueva York muy ganador que ya había usado ese nombre años antes.",
+     "narration_en": "The first was a very successful New York team that had used that name years before.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "La segunda, la enorme comunidad irlandesa de Boston, que iba a sentirlo como suyo.",
+     "narration_en": "The second was Boston's huge Irish community, which would feel the name was its own.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Con una sola palabra honraba a un campeón de otra época y saludaba a sus vecinos.",
+     "narration_en": "With a single word he honored a champion from another era and greeted his neighbors.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Alguien de su equipo le advirtió que los nombres irlandeses no ganaban en Boston. Se equivocó por mucho.",
+     "narration_en": "Somebody on his staff warned him that Irish names never won in Boston. That turned out to be very wrong.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El dueño que fabricaba pistones",
+   "capitulo_en": "The owner who made pistons",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué los Pistons se llaman como una pieza de motor? Parece por los autos de Detroit, pero no.",
+     "narration_en": "Why are the Pistons named after an engine part? It sounds like Detroit's cars, but no.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "El equipo nació en otro lado: en Fort Wayne, una ciudad de Indiana.",
+     "narration_en": "The team was born somewhere else: in Fort Wayne, a city in Indiana.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Su dueño, Fred Zollner, tenía una fábrica de pistones, y le puso el nombre de su negocio.",
+     "narration_en": "Its owner, Fred Zollner, had a piston business, and he named the team after it.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Se llamaban los Zollner Pistons, con apellido y todo, hasta que el apellido desapareció.",
+     "narration_en": "They were the Zollner Pistons, surname included, until the surname was dropped.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Era como ponerle a tu equipo del barrio el nombre de tu taller, y llegar con él hasta la NBA.",
+     "narration_en": "It was like naming your neighborhood team after your workshop, and taking it all the way to the NBA.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En mil novecientos cincuenta y siete se mudaron a Detroit, la ciudad de los automóviles.",
+     "narration_en": "In nineteen fifty-seven they moved to Detroit, the city of automobiles.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1957",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Llegaron con el nombre puesto, y parecía hecho a la medida de su nueva casa.",
+     "narration_en": "They arrived with the name already on, and it looked tailor-made for their new home.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Caballos y autos en Indiana",
+   "capitulo_en": "Horses and cars in Indiana",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name",
+    "https://bleacherreport.com/articles/1523132-the-origin-stories-of-every-nba-teams-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué es un Pacer? En Indiana tiene dos respuestas, y las dos van muy rápido.",
+     "narration_en": "What is a Pacer? In Indiana there are two answers, and both of them move fast.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "La primera es un caballo: así se llama a los que corren al paso en las carreras con carrito.",
+     "narration_en": "The first is a horse: it's the name for those that race at a pace, pulling a light cart.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "La segunda es un auto: el pace car, el que sale adelante y marca el ritmo en las carreras.",
+     "narration_en": "The second is a car: the pace car, the one that goes out front and sets the speed.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Es famoso en las Quinientas Millas de Indianápolis, la gran carrera del estado.",
+     "narration_en": "It's famous at the Indianapolis Five Hundred, the state's great race.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "500"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Lo contó uno de los fundadores, el abogado Richard Tinkham: querían honrar a los dos, al caballo y al auto.",
+     "narration_en": "One of the founders, attorney Richard Tinkham, told the story: they wanted to honor both, the horse and the car.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Los inversionistas juntaron las dos tradiciones en mil novecientos sesenta y siete.",
+     "narration_en": "The investors brought both traditions together in nineteen sixty-seven.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1967",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Un solo nombre, dos orgullos locales. Y de paso, una buena promesa para un equipo que corre.",
+     "narration_en": "One name, two points of local pride. And a good promise for a team that likes to run.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Un nombre que rima",
+   "capitulo_en": "A name that rhymes",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Por qué los Nets se llaman redes? Por la canasta, sí, pero también por una rima.",
+     "narration_en": "Why are the Nets called the Nets? Because of the basket, yes, but also because of a rhyme.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "El equipo empezó en Nueva Jersey en mil novecientos sesenta y siete, y se llamaba los Americans.",
+     "narration_en": "The team started in New Jersey in nineteen sixty-seven, and it was called the Americans.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1967",
+      "contar": false
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Después se mudó a Nueva York, donde ya había dos equipos con nombres muy parecidos.",
+     "narration_en": "Then it moved to New York, where two teams already had very similar names.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Los Jets, de fútbol americano, y los Mets, de béisbol. Faltaba uno de básquet: los Nets.",
+     "narration_en": "The Jets in football and the Mets in baseball. Basketball was missing one: the Nets.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "Jets, Mets, Nets: dilo tres veces seguidas y ya suena a la misma familia.",
+     "narration_en": "Jets, Mets, Nets: say it three times in a row and it already sounds like one family.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "3"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "En los noventa pensaron en cambiarlo por algo de otro planeta: los Dragones del Pantano.",
+     "narration_en": "In the nineties they thought about swapping it for something wild: the Swamp Dragons.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "No se animaron. Hoy juegan en Brooklyn, con la misma rima de siempre.",
+     "narration_en": "They didn't go for it. Today they play in Brooklyn, with the same old rhyme.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "El dinosaurio de Toronto",
+   "capitulo_en": "Toronto's dinosaur",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.nba.com/raptors/news/behindthename_081606.html",
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Qué hace un dinosaurio en la NBA? La respuesta está en un cine.",
+     "narration_en": "What is a dinosaur doing in the NBA? The answer is in a movie theater.",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "En mil novecientos noventa y cuatro, Toronto pidió ideas a todo Canadá para nombrar a su equipo nuevo.",
+     "narration_en": "In nineteen ninety-four, Toronto asked all of Canada for ideas to name its new team.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1994",
+      "contar": false
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Llegaron más de dos mil nombres distintos, y entre los diez finalistas mandaban los animales.",
+     "narration_en": "More than two thousand different names came in, and animals ruled the top ten.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2000"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "Había castores, tarántulas, escorpiones y hasta cerdos, por un viejo apodo de la ciudad.",
+     "narration_en": "There were beavers, tarantulas, scorpions and even hogs, after an old nickname for the city.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "También estaban los dragones, los linces y, curiosamente, los osos grizzly, que acabarían en otro equipo.",
+     "narration_en": "There were also dragons, bobcats and, curiously, grizzlies, which would end up on another team.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Pero un año antes se había estrenado Parque Jurásico, y todo el mundo hablaba de los velocirraptores.",
+     "narration_en": "But a year earlier Jurassic Park had come out, and everybody was talking about velociraptors.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "1993",
+      "contar": false
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Ganó Raptors. Una película de dinosaurios le dio el empujón que faltaba.",
+     "narration_en": "Raptors won. A dinosaur movie had given the name the push it needed.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  },
+  {
+   "capitulo_es": "Los osos que se mudaron",
+   "capitulo_en": "The bears that moved away",
+   "deporte": "basquet",
+   "fuentes": [
+    "https://www.mentalfloss.com/sports/basketball/origins-all-30-nba-team-names",
+    "https://stacker.com/basketball/stories-behind-every-nba-team-name",
+    "https://bleacherreport.com/articles/1523132-the-origin-stories-of-every-nba-teams-name"
+   ],
+   "scenes": [
+    {
+     "narration_es": "¿Hay osos grizzly en Memphis, Tennessee? No. Entonces, ¿qué hacen en su equipo?",
+     "narration_en": "Are there grizzly bears in Memphis, Tennessee? No. So what are they doing on its team?",
+     "visual": {
+      "tipo": "pregunta"
+     },
+     "sonido": "silbato"
+    },
+    {
+     "narration_es": "La respuesta está muy lejos, en Vancouver, Canadá, donde nació la franquicia.",
+     "narration_en": "The answer is far away, in Vancouver, Canada, where the franchise was born.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "publico"
+    },
+    {
+     "narration_es": "Primero quisieron llamarse Mounties, como la policía montada de ese país.",
+     "narration_en": "At first they wanted to be the Mounties, like that country's mounted police.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon",
+      "accion": "presentar"
+     },
+     "sonido": "whoosh"
+    },
+    {
+     "narration_es": "A la policía no le gustó la idea, así que abrieron un concurso, y ahí ganaron los osos.",
+     "narration_en": "The police didn't like the idea, so they opened a contest, and that's where the bears won.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "redoble"
+    },
+    {
+     "narration_es": "En dos mil uno el equipo se mudó a Memphis, y el oso se fue con él.",
+     "narration_en": "In two thousand one the team moved to Memphis, and the bear went with it.",
+     "visual": {
+      "tipo": "numero",
+      "valor": "2001",
+      "contar": false
+     },
+     "sonido": "golpe"
+    },
+    {
+     "narration_es": "Podían haber cambiado de nombre, pero los aficionados de su nueva casa lo apoyaron.",
+     "narration_en": "They could have changed the name, but the fans in their new home backed it.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "punto"
+    },
+    {
+     "narration_es": "Así que son osos del norte viviendo en el sur, a miles de kilómetros de su bosque.",
+     "narration_en": "So they're northern bears living in the south, thousands of miles from their forest.",
+     "visual": {
+      "tipo": "icono",
+      "objeto": "balon"
+     },
+     "sonido": "silbato"
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "narration_es": "Una broma, un sombrero, una rima y una película. Ningún nombre salió de una junta aburrida.",
+   "narration_en": "A joke, a hat, a rhyme and a movie. None of these names came out of a boring meeting.",
+   "visual": {
+    "tipo": "icono",
+    "objeto": "balon"
+   },
+   "sonido": "silbato"
+  },
+  {
+   "narration_es": "¿Cuál historia te gustó más? Y si pudieras nombrar un equipo de tu ciudad, ¿cómo le pondrías? Cuéntanos en los comentarios.",
+   "narration_en": "Which story did you like best? And if you could name a team in your city, what would you call it? Tell us in the comments.",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "sonido": "publico"
+  },
+  {
+   "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+   "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+   "visual": {
+    "tipo": "cierre"
+   },
+   "sonido": "whoosh"
+  }
+ ]
+}

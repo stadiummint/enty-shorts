@@ -1,0 +1,110 @@
+{
+  "slug": "en-los-primeros-olimpicos-se-corria-al-reves",
+  "deporte": "atletismo",
+  "tema": "historia",
+  "title_es": "En los primeros Juegos Olímpicos se corría al revés 🏃",
+  "title_en": "At the first Olympics, they ran the wrong way round 🏃",
+  "miniatura": "Se corría al revés",
+  "description_es": "En Atenas 1896 las carreras se corrían en el sentido de las manecillas del reloj, al revés que hoy. La pista tenía rectas largas y curvas tan cerradas que ni siquiera hubo 200 metros.",
+  "description_en": "At Athens 1896, races were run clockwise, the opposite of today. The track had long straights and turns so tight that the 200 meters was not even held.",
+  "hashtags": [
+    "Atletismo",
+    "JuegosOlimpicos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.olympedia.org/editions/1/sports/ATH",
+    "https://vault.si.com/vault/2004/08/02/so-howd-it-go-last-time-athens-put-on-an-odd-show-at-the-first-modern-games"
+  ],
+  "verificado": "2026-12-30: sentido de las manecillas y curvas muy cerradas (Olympedia y Sports Illustrated); pista de unos 330 metros (Olympedia); sin 200 metros por miedo a caídas (Sports Illustrated).",
+  "scenes": [
+    {
+      "narration_es": "¿Te imaginas una carrera olímpica al revés? Así corrieron en los primeros Juegos modernos.",
+      "narration_en": "Can you imagine an Olympic race run backwards? That's how they ran at the first modern Games.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "noche": false,
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy la pista se corre hacia la izquierda, al revés que el reloj.",
+      "narration_en": "Today the track is run to the left, against the clock.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En Atenas, en mil ochocientos noventa y seis, daban la vuelta hacia la derecha.",
+      "narration_en": "In Athens, in eighteen ninety-six, they went round to the right.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1896",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "GRE",
+        "cifra": {
+          "valor": "1896",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Las curvas eran tan cerradas que ni siquiera corrieron los doscientos metros, por miedo a caídas.",
+      "narration_en": "The turns were so tight that they didn't even run the two hundred meters, for fear of falls.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "200",
+        "unidad": "m"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "noche": false,
+        "cifra": {
+          "valor": "200",
+          "etiqueta": "METROS",
+          "etiqueta_en": "METERS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "¿Te animas a dar una vuelta al revés? Comenta.",
+      "narration_en": "Would you dare to run a lap backwards? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "noche": false
+      },
+      "sonido": "campana"
+    }
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En los primeros Juegos Olímpicos modernos, las carreras se corrían al revés.",
+          "narration_en": "At the first modern Olympic Games, the races were run the wrong way round."
+        }
+      }
+    }
+  }
+}

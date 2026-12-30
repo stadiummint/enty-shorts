@@ -1,0 +1,83 @@
+{
+  "slug": "por-que-tiger-woods-viste-de-rojo-los-domingos",
+  "deporte": "golf",
+  "tema": "historia",
+  "title_es": "¿Por qué Tiger Woods viste de rojo los domingos? ⛳",
+  "title_en": "Why does Tiger Woods wear red on Sundays? ⛳",
+  "miniatura": "El rojo fue idea de su mamá",
+  "description_es": "La mamá de Tiger Woods creía que el rojo era su color de poder, por ser capricornio. Él quiso llevarle la contra vistiendo de azul, no le funcionó y regresó al rojo para los domingos.",
+  "description_en": "Tiger Woods's mother believed red was his power color, because he is a Capricorn. He tried to prove her wrong by wearing blue, it didn't work, and he went back to red for Sundays.",
+  "hashtags": [
+    "Golf",
+    "TigerWoods",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.golfmonthly.com/tour/why-tiger-woods-wears-red-on-sundays",
+    "https://uk.sports.yahoo.com/news/mom-always-tiger-woods-discusses-111502480.html"
+  ],
+  "verificado": "2026-12-30: la mamá, el capricornio y el color de poder, el azul para llevarle la contra y el regreso al rojo (Golf Monthly y Yahoo Sports, en palabras de Woods); Stanford de rojo en la ronda final (Golf Monthly). Las fuentes no coinciden en si ganó algún torneo de azul; se dice solo que no le funcionó. Su cara no se pudo ver en fotos: sale un golfista de rojo sin cara de nadie.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Tiger Woods viste de rojo los domingos? Por hacerle caso a su mamá.",
+      "narration_en": "Why does Tiger Woods wear red on Sundays? Because he listened to his mom.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar",
+        "camiseta": "rojo"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Ella decía que el rojo era su color de poder, por ser capricornio.",
+      "narration_en": "She said red was his power color, because he's a Capricorn.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "sostiene",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "De joven quiso llevarle la contra: jugó de azul, y no le funcionó.",
+      "narration_en": "As a boy he tried to prove her wrong: he played in blue, and it didn't work.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Volvió al rojo, y su universidad también vestía así en cada ronda final.",
+      "narration_en": "He went back to red, and his college team also wore it for every final round.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "golf"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Él mismo lo dijo: mamá siempre tiene la razón. ¿Cuál es tu color? Comenta.",
+      "narration_en": "He said it himself: mom is always right. What's your color? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "por-que-la-alberca-olimpica-no-es-calientita",
+  "deporte": "natacion",
+  "tema": "ciencia",
+  "title_es": "¿Por qué la alberca olímpica no es calientita? 🏊",
+  "title_en": "Why isn't the Olympic pool warm? 🏊",
+  "miniatura": "¿Por qué no es calientita?",
+  "description_es": "El agua de una alberca olímpica debe estar entre 25 y 28 grados. Nadar a tope produce mucho calor, y el agua fresca le ayuda al cuerpo a soltarlo.",
+  "description_en": "The water in an Olympic pool has to be between 25 and 28 degrees Celsius. Swimming flat out makes a lot of heat, and cool water helps the body let it go.",
+  "hashtags": [
+    "Natacion",
+    "JuegosOlimpicos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://swimswam.com/how-cold-is-an-olympic-swim-pool/",
+    "https://resources.fina.org/fina/document/2025/11/04/ea5e650d-44a0-4619-a705-c7354a367995/WA-Pool-Certification-Swimming.pdf"
+  ],
+  "verificado": "2026-12-30: de 25 a 28 grados (documento oficial de World Aquatics y SwimSwam); calor del esfuerzo, gorro de silicona y Londres 2012 a 27 grados (SwimSwam).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué la alberca olímpica no es calientita? Porque los nadadores se sobrecalentarían.",
+      "narration_en": "Why isn't the Olympic pool warm? Because the swimmers would overheat.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La regla pide agua de entre veinticinco y veintiocho grados.",
+      "narration_en": "The rule calls for water between twenty-five and twenty-eight degrees Celsius.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "28",
+        "unidad": "°"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "cifra": {
+          "valor": "25-28",
+          "etiqueta": "GRADOS",
+          "etiqueta_en": "DEGREES"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Nadar a tope produce muchísimo calor, y el gorro de silicona guarda todavía más.",
+      "narration_en": "Swimming flat out makes a huge amount of heat, and the silicone cap traps even more.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "vista": "fondo"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El agua fresca se lo lleva. En Londres dos mil doce estaba a veintisiete.",
+      "narration_en": "Cool water carries it away. At London twenty twelve it was twenty-seven.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "27",
+        "unidad": "°"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "GBR",
+        "cifra": {
+          "valor": "27",
+          "etiqueta": "GRADOS",
+          "etiqueta_en": "DEGREES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Para ellos, fresquita es más rápida. ¿Tú cómo la prefieres? Comenta.",
+      "narration_en": "For them, cooler is faster. How do you like your water? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

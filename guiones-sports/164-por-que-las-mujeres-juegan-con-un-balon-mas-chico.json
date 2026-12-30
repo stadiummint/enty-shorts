@@ -1,0 +1,99 @@
+{
+  "slug": "por-que-las-mujeres-juegan-con-un-balon-mas-chico",
+  "deporte": "basquet",
+  "tema": "reglas",
+  "title_es": "¿Por qué el básquet femenil usa un balón más chico? 🏀",
+  "title_en": "Why does women's basketball use a smaller ball? 🏀",
+  "miniatura": "Un balón más chico",
+  "description_es": "El balón del básquet femenil mide casi una pulgada menos de contorno. Llegó a las universidades de Estados Unidos a mediados de los ochenta para tener un juego más rápido, y en 2004 lo adoptó el básquet internacional.",
+  "description_en": "The women's basketball is about an inch smaller around. It reached US colleges in the mid-eighties to speed up the game, and international basketball adopted it in 2004.",
+  "hashtags": [
+    "Basquetbol",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://ncaanewsarchive.s3.amazonaws.com/2004/Association-wide/small-ball-goes-global---1-5-04.html",
+    "https://www.badensports.com/blogs/badensportsblog/what-is-the-origin-of-the-womens-size-basketball"
+  ],
+  "verificado": "2026-12-30: una pulgada menos de contorno y juego más rápido (NCAA News y Baden, que lo desarrolló); mediados de los ochenta (temporada 1984-85 según Baden, 1985 según NCAA News); torneos internacionales y Juegos Olímpicos desde octubre de 2004 (NCAA News).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el básquet femenil usa un balón más chico? Para jugar más rápido.",
+      "narration_en": "Why does women's basketball use a smaller ball? To play faster.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "pelo": "coleta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Mide unos dos centímetros y medio menos de contorno, y también pesa menos.",
+      "narration_en": "It's about one inch smaller around, and it weighs less too.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2.5",
+        "unidad": "cm"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "2.5",
+          "etiqueta": "CENTÍMETROS",
+          "etiqueta_en": "CENTIMETERS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Llegó a las universidades de Estados Unidos a mediados de los ochenta, entre críticas.",
+      "narration_en": "It reached colleges in the United States in the mid-eighties, amid criticism.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "USA"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Hubo mejor manejo y tiros de más lejos, y en dos mil cuatro lo adoptó el mundo.",
+      "narration_en": "It meant better handling and longer shots, and in two thousand four the world adopted it.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2004",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "2004",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Más chico, más rápido. ¿Ya habías notado la diferencia? Comenta.",
+      "narration_en": "Smaller and faster. Had you noticed the difference? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}
