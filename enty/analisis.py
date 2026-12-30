@@ -3,13 +3,19 @@
 python -m enty.analisis   → imprime tablas y guarda data/analisis/AAAA-MM-DD.json
 """
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import requests
 
 from . import config
 from .redes import GRAPH, IG_ID, PAGE_ID, _token
+
+# Lo que pide el Programa de socios de YouTube a un canal que solicite desde el 1 de febrero de 2027: 1,000
+# suscriptores y 20 millones de vistas de Shorts que cuentan en 90 días, u 8,000 horas de videos largos en 365
+# (blog de YouTube del 10 ago 2026 y su ayuda, leídos el 28 dic 2026; los enlaces están en «La meta» del documento
+# Análisis y plan). Si YouTube cambia la regla, se cambia aquí y en ese documento.
+META = {"suscriptores": 1000, "shorts_cuentan_90": 20_000_000, "largos_horas_365": 8000}
 
 
 def _hist(name: str) -> list[dict]:
@@ -47,7 +53,48 @@ def youtube(ids: list[str], _creds=None) -> dict:
         out["_analytics_error"] = str(exc)[:200]
         return out
     out["_profundo"] = profundo(ya, [i for i in ids if i in out["_analytics"]])
+    out["_meta"] = meta(ya)
     return out
+
+
+def meta(ya, hoy: date | None = None) -> dict:
+    """El medidor hacia el Programa de socios, con lo que YouTube sí cuenta. De los Shorts, solo las vistas en que
+    la persona se quedó (`engagedViews`: en Sports eran el 52 % de las vistas públicas el 28 dic), en los últimos
+    90 días. De los videos largos y los directos, las horas vistas en los últimos 365; lo visto en Shorts no suma
+    horas. El ritmo es el promedio de los 7 días que terminan en el último día con datos: YouTube los entrega con
+    dos o tres días de atraso y manda en ceros los que aún no procesa."""
+    hoy = hoy or date.today()
+    try:
+        rep = ya.reports().query(ids="channel==MINE", startDate=(hoy - timedelta(days=364)).isoformat(),
+                                 endDate=hoy.isoformat(), metrics="views,engagedViews,estimatedMinutesWatched",
+                                 dimensions="day,creatorContentType", sort="day").execute()
+    except Exception as exc:  # noqa: BLE001 — sin este dato el resto del reporte sale igual
+        return {"error": str(exc)[:200]}
+    cols = [h["name"] for h in rep["columnHeaders"]]
+    filas = [dict(zip(cols, r)) for r in rep.get("rows", [])]
+    for f in filas:   # YouTube escribe el tipo como SHORTS o shorts, VIDEO_ON_DEMAND o videoOnDemand
+        f["tipo"] = str(f["creatorContentType"]).replace("_", "").lower()
+    shorts = [f for f in filas if f["tipo"] == "shorts"]
+    largos = [f for f in filas if f["tipo"] in ("videoondemand", "livestream")]
+    d90 = (hoy - timedelta(days=89)).isoformat()
+    en90 = [f for f in shorts if f["day"] >= d90]
+    hasta = max((f["day"] for f in filas if f["views"] or f["estimatedMinutesWatched"]), default=None)
+    d7 = (date.fromisoformat(hasta) - timedelta(days=6)).isoformat() if hasta else None
+
+    def en7(grupo: list[dict], campo: str) -> float:
+        return sum(f[campo] for f in grupo if hasta and d7 <= f["day"] <= hasta) / 7
+
+    return {
+        "hasta": hasta,
+        "shorts_90": {"desde": d90, "vistas": sum(f["views"] for f in en90),
+                      "cuentan": sum(f["engagedViews"] for f in en90)},
+        "largos_365": {"desde": (hoy - timedelta(days=364)).isoformat(),
+                       "horas": round(sum(f["estimatedMinutesWatched"] for f in largos) / 60, 1)},
+        "ritmo_7": {"desde": d7, "hasta": hasta, "shorts_cuentan_dia": round(en7(shorts, "engagedViews")),
+                    "largos_horas_dia": round(en7(largos, "estimatedMinutesWatched") / 60, 1)},
+        "pide": {**META, "shorts_cuentan_dia": round(META["shorts_cuentan_90"] / 90),
+                 "largos_horas_dia": round(META["largos_horas_365"] / 365, 1)},
+    }
 
 
 def profundo(ya, ids: list[str], desde: str = "2026-12-01") -> dict:
@@ -139,7 +186,7 @@ def main() -> None:
     except (SystemExit, Exception) as exc:  # noqa: BLE001
         cts, meta_error = {}, str(exc)[:300]
     rep = {"viejos": {v: yt.get(v) for v in viejos}, "fecha": date.today().isoformat(), "canal_youtube": yt.get("_canal"), "cuentas": cts,
-           "meta_error": meta_error, "analytics_error": yt.get("_analytics_error"), "profundo": yt.get("_profundo"), "videos": []}
+           "meta_error": meta_error, "analytics_error": yt.get("_analytics_error"), "meta": yt.get("_meta"), "profundo": yt.get("_profundo"), "videos": []}
     for e in entries:
         row = {"slug": e["slug"], "titulo": e["title_es"], "tipo": e["tipo"], "publicar_en": e.get("publicar_en"),
                "segundos": e.get("segundos")}
