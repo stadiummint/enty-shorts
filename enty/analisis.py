@@ -23,7 +23,9 @@ def _hist(name: str) -> list[dict]:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
-def youtube(ids: list[str], _creds=None) -> dict:
+def youtube(ids: list[str], _creds=None, detalle: list[str] | None = None) -> dict:
+    """Lo que YouTube dice del canal y de esos videos. `detalle`: los videos de los que además se pide a Analytics,
+    uno por uno, cuántas vistas cuentan y cuánto se ve (los del laboratorio de arranque de Sports)."""
     from googleapiclient.discovery import build
 
     if _creds is None:
@@ -54,7 +56,39 @@ def youtube(ids: list[str], _creds=None) -> dict:
         return out
     out["_profundo"] = profundo(ya, [i for i in ids if i in out["_analytics"]])
     out["_meta"] = meta(ya)
+    if detalle:
+        out["_detalle"], errores = por_video(ya, detalle)
+        if errores:
+            out["_detalle_error"] = "; ".join(errores)
     return out
+
+
+def por_video(ya, ids: list[str], desde: str = "2026-12-01") -> tuple[dict, list[str]]:
+    """Lo que Analytics dice de cada uno de esos videos, pedidos por su nombre: vistas, vistas que cuentan (la persona
+    se quedó más allá de los primeros segundos), segundos vistos y porcentaje del video visto. Las listas de «los 50
+    más vistos» dejan fuera a los Shorts nuevos. Agrupar por `video` solo se permite cuando el filtro trae varios
+    (hasta 500; aquí van de 200 en 200, con `sort`, que es lo que exige un reporte por video); con uno solo, la
+    respuesta es una fila de ese video. Cada consulta va aparte: si YouTube rechaza una, las demás salen igual y el
+    error se devuelve en la lista."""
+    out: dict = {}
+    errores: list[str] = []
+    hoy = date.today().isoformat()
+    for i in range(0, len(ids), 200):
+        grupo = ids[i:i + 200]
+        agrupa = {"dimensions": "video", "sort": "-views", "maxResults": 200} if len(grupo) > 1 else {}
+        for metricas in ("engagedViews,views", "views,averageViewDuration,averageViewPercentage"):
+            try:
+                rep = ya.reports().query(ids="channel==MINE", startDate=desde, endDate=hoy, metrics=metricas,
+                                         filters="video==" + ",".join(grupo), **agrupa).execute()
+            except Exception as exc:  # noqa: BLE001
+                if str(exc)[:200] not in errores:
+                    errores.append(str(exc)[:200])
+                continue
+            columnas = [h["name"] for h in rep["columnHeaders"]]
+            for fila in rep.get("rows") or []:
+                datos = dict(zip(columnas, fila))
+                out.setdefault(datos.pop("video", grupo[0]), {}).update(datos)
+    return out, errores
 
 
 def meta(ya, hoy: date | None = None) -> dict:

@@ -8,7 +8,9 @@ Dibuja cada escena en varios momentos, con sus subtítulos, y mide las reglas 2D
 la orilla, subtítulos encima de un número o título, números en la zona que tapa YouTube, siglas sueltas, escenas
 vacías, escenas que truenan, un protagonista que cambia de cara entre escenas, una pelota de
 otro color del que dice la voz, un protagonista que se sale del cuadro, banderas que no se saben dibujar y escenas de un
-guion sin `dibujo`, y personas, uniformes o lugares reales sin ficha o que la voz nombra y no se dibujan. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
+guion sin `dibujo`, y personas, uniformes o lugares reales sin ficha o que la voz nombra y no se dibujan. Si el guion
+trae variantes del laboratorio de arranque (sports/laboratorio.py), revisa también cómo queda el Short con cada una y
+avisa de la que está mal escrita. Sale con código 1 si hay errores. Nunca detiene ni retrasa una publicación.
 """
 from __future__ import annotations
 
@@ -225,41 +227,75 @@ def _fichas(nombre: str, plan: dict, frase: str, idioma: str) -> list[dict]:
     return [{"escena": nombre, "idioma": idioma, "regla": r, "detalle": d, "segundo": 0} for r, d in malas]
 
 
-def _escenas_guion(ruta: Path) -> list[tuple]:
-    g = json.loads(ruta.read_text(encoding="utf-8"))
+def _escenas_guion(g: dict, nombre: str, solo: set | None = None) -> list[tuple]:
+    """Las escenas de un guion listas para `revisar_escena` (`solo`: nada más esas, por número desde 0)."""
     out, todos = [], ilustrado.planes(g)
     for i, sc in enumerate(g["scenes"]):
+        if solo is not None and i not in solo:
+            continue
         sem, prota = ilustrado.semillas(g.get("slug", "x"), i)     # las mismas que usa render_video
         for idioma in ("es", "en"):
             frase = sc.get(f"narration_{idioma}", "")
             dur = max(2.5, len(frase.split()) * 0.36 + config.SCENE_PAD_S)
-            out.append((f"{g['slug']}#{i}", todos[i], frase, dur, i, idioma,
+            out.append((f"{nombre}#{i}", todos[i], frase, dur, i, idioma,
                         sem, prota))
     return out
 
 
+def _de_todo_el_guion(g: dict, nombre: str, rostros: dict) -> list[dict]:
+    """Lo que se mide con todas las escenas juntas: el lugar real que la voz nombra y que el protagonista no cambie."""
+    errores, todos = [], ilustrado.planes(g)
+    for juntas in sedes.nombradas(" ".join(sc.get("narration_es", "") for sc in g["scenes"])):
+        if not {p.get("sede") for p in todos} & set(juntas):
+            errores.append({"escena": nombre, "idioma": "es", "regla": "SEDE_SIN_DIBUJO", "segundo": 0,
+                            "detalle": f"la voz nombra un lugar con ficha y ninguna escena lo dibuja: pon `sede: {juntas[0]}`"})
+    if len(rostros) > 1:
+        detalle = "; ".join(f"escenas {sorted(v)}: {k}" for k, v in rostros.items())
+        errores.append({"escena": nombre, "idioma": "es", "regla": "PROTAGONISTA_CAMBIA",
+                        "detalle": f"el protagonista cambia de cara entre escenas ({detalle})", "segundo": 0})
+    return errores
+
+
+def _revisar_variante(g: dict, pid: str, nombre: str, rostros: dict, del_guion: list[dict]) -> list[dict]:
+    """Cómo queda el Short con una variante del laboratorio de arranque (sports/laboratorio.py): las escenas que la
+    variante cambia se revisan como las demás, y lo que se mide con todo el guion se vuelve a medir. Una variante mal
+    escrita no sale (ese Short va como está escrito y la prueba pierde un video): se avisa con VARIANTE_MAL."""
+    from . import laboratorio
+
+    nombre = f"{nombre}+{pid}"
+    malos = laboratorio.errores_variante(g, pid)
+    if malos:
+        return [{"escena": nombre, "idioma": "es", "regla": "VARIANTE_MAL", "segundo": 0,
+                 "detalle": "; ".join(malos) + " (así no sale: ese Short va como está escrito)"}]
+    v = laboratorio.aplicar(g, pid)
+    antes, ahora = ilustrado.planes(g), ilustrado.planes(v)
+    cambia = {i for i in range(len(ahora)) if antes[i] != ahora[i] or g["scenes"][i] != v["scenes"][i]}
+    caras = {k: e - cambia for k, e in rostros.items() if e - cambia}     # las de las escenas que no cambian
+    errores = []
+    for e in _escenas_guion(v, nombre, cambia):
+        errores += revisar_escena(*e, rostros=caras)
+    ya = {(e["regla"], e["detalle"]) for e in del_guion}                  # lo que ya se dijo del guion no se repite
+    return errores + [e for e in _de_todo_el_guion(v, nombre, caras) if (e["regla"], e["detalle"]) not in ya]
+
+
 def revisar_guion(ruta: Path) -> list[dict]:
-    """Todas las escenas de un guion y, además, que el protagonista sea el mismo en todas."""
+    """Todas las escenas de un guion y, además, que el protagonista sea el mismo en todas. Si el guion trae variantes
+    del laboratorio de arranque, también cómo queda el Short con cada una."""
     rostros: dict = {}
     errores = []
     g = json.loads(ruta.read_text(encoding="utf-8"))
+    nombre = g.get("slug", ruta.stem)
     for i, sc in enumerate(g["scenes"]):   # obligatorio desde el 19 dic: sin él la escena sale genérica
         if not sc.get("dibujo"):
-            errores.append({"escena": f"{g.get('slug', ruta.stem)}#{i}", "idioma": "es", "regla": "ESCENA_SIN_DIBUJO",
+            errores.append({"escena": f"{nombre}#{i}", "idioma": "es", "regla": "ESCENA_SIN_DIBUJO",
                             "detalle": "la escena no trae `dibujo`: se arma uno genérico que no muestra lo que dice la voz",
                             "segundo": 0})
-    for e in _escenas_guion(ruta):
+    for e in _escenas_guion(g, nombre):
         errores += revisar_escena(*e, rostros=rostros)
-    todos = ilustrado.planes(g)
-    for juntas in sedes.nombradas(" ".join(sc.get("narration_es", "") for sc in g["scenes"])):
-        if not {p.get("sede") for p in todos} & set(juntas):
-            errores.append({"escena": g.get("slug", ruta.stem), "idioma": "es", "regla": "SEDE_SIN_DIBUJO", "segundo": 0,
-                            "detalle": f"la voz nombra un lugar con ficha y ninguna escena lo dibuja: pon `sede: {juntas[0]}`"})
-    if len(rostros) > 1:
-        slug = json.loads(ruta.read_text(encoding="utf-8")).get("slug", ruta.stem)
-        detalle = "; ".join(f"escenas {sorted(v)}: {k}" for k, v in rostros.items())
-        errores.append({"escena": slug, "idioma": "es", "regla": "PROTAGONISTA_CAMBIA",
-                        "detalle": f"el protagonista cambia de cara entre escenas ({detalle})", "segundo": 0})
+    errores += _de_todo_el_guion(g, nombre, rostros)
+    variantes = g.get("variantes")
+    for pid in variantes if isinstance(variantes, dict) else ():
+        errores += _revisar_variante(g, pid, nombre, rostros, errores)
     return errores
 
 
@@ -318,9 +354,10 @@ def main() -> None:
     for r in rutas:
         errores += revisar_guion(r)
     total = len(escenas) + sum(len(json.loads(r.read_text(encoding="utf-8"))["scenes"]) * 2 for r in rutas)
+    variantes = sum(len(json.loads(r.read_text(encoding="utf-8")).get("variantes") or ()) for r in rutas)
     for e in errores:
         print(f"✗ {e['escena']} [{e['idioma']}] {e['regla']}: {e['detalle']} (segundo {e['segundo']})")
-    print(f"\nEscenas 2D revisadas: {total} (ES y EN) · errores: {len(errores)}")
+    print(f"\nEscenas 2D revisadas: {total} (ES y EN) · variantes del laboratorio: {variantes} · errores: {len(errores)}")
     base = config.OUT / "calidad"
     base.mkdir(parents=True, exist_ok=True)
     (base / "resumen2d.json").write_text(json.dumps(errores, ensure_ascii=False, indent=1), encoding="utf-8")

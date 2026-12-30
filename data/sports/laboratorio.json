@@ -1,0 +1,11 @@
+{
+  "pruebas": [
+    {
+      "id": "afirma",
+      "nombre": "Apertura que afirma",
+      "desde": "2026-12-31",
+      "hasta": "2027-01-06",
+      "cambio": "La primera escena dice el dato más fuerte como afirmación, sin pregunta. Lo demás del Short queda igual y dura lo mismo."
+    }
+  ]
+}

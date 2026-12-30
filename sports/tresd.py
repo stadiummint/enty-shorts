@@ -6,7 +6,7 @@ import argparse
 import json
 import sys
 
-from . import config, graficos as G, lab3d
+from . import config, graficos as G, lab3d, laboratorio
 from .guion import load
 
 
@@ -18,7 +18,7 @@ def main() -> None:
     lista, portadas = [], []
     for plan_p in sorted((config.OUT / "prep").glob("*/plan.json")):
         plan = json.loads(plan_p.read_text(encoding="utf-8"))
-        g = load(config.ROOT / plan["guion"])
+        g = laboratorio.del_plan(load(config.ROOT / plan["guion"]), plan)   # con su variante, si así se grabó
         portadas.append((g["slug"], g.get("deporte", "futbol")))
         for idx, (sc, dur) in enumerate(zip(g["scenes"], plan["durs"])):
             visual, deporte = sc.get("visual", {}), sc.get("deporte", g.get("deporte", "general"))
