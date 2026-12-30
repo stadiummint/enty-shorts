@@ -116,7 +116,7 @@ Stories le puso el alto después de 10), así que las de videos ya publicados va
 
 ## Video largo educativo diario (1:00 pm)
 
-- Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Los escribe la tarea programada de Claude «Guiones de Enty Stories» (colchón de 30 en cola, hasta 2 al día).
+- Guiones en `largos/NNN-slug.json` (formato y reglas en [LARGOS.md](LARGOS.md)). Los escribe la tarea programada de Claude «Guiones de Enty Stories» (colchón de 10 a 14 en cola, hasta 2 al día).
 - El flujo **Producir video largo de Enty** (lo lanza el Reloj en la madrugada; subir un guion solo llena la cola) graba las voces en 8 máquinas a la vez, arma el video horizontal (Enty narrando junto a una pizarra animada) y lo programa en YouTube para la 1:00 pm (categoría Educación, hecho para niños, con capítulos y miniatura).
 - A la 1:02 pm, **Copiar a Facebook e Instagram** lo sube a la página de Facebook como video normal.
 - Probar sin voces: `python -m enty.largo voces largos/001-*.json --demo && python -m enty.largo montar largos/001-*.json --demo --limite 10`
