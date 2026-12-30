@@ -77,6 +77,14 @@ SHAPES = ("circulo", "cuadrado", "rectangulo", "triangulo", "ovalo", "rombo", "e
 
 def _thing(name, c):
     """Animales, frutas y cosas. `c` es el color pedido (o None para el color natural)."""
+    if name == "copo":          # la nieve salía como una estrella blanca (revisión del 29 dic, «El clima»)
+        brazo = '<path d="M150 150 V28 M150 62 L122 38 M150 62 L178 38 M150 100 L116 72 M150 100 L184 72"/>'
+        copo = "".join(f'<g transform="rotate({60 * i} 150 150)">{brazo}</g>' for i in range(6))
+        return "".join(f'<g fill="none" stroke="{c_}" stroke-width="{w}" stroke-linecap="round">{copo}</g>' for c_, w in ((INK, 30), ("#A9E3FF", 16)))
+    if name == "diente":        # los dientes también (en cola, «Hábitos saludables»)
+        return (f'<path d="M150 74 C112 40 48 52 48 120 C48 172 76 190 84 246 C90 284 118 280 124 240 C130 204 170 204 176 240 '
+                f'C182 280 210 284 216 246 C224 190 252 172 252 120 C252 52 188 40 150 74Z" fill="#FFFFFF" {S}/>'
+                f'<path d="M80 116 C82 96 92 86 106 84" fill="none" stroke="#BFE6FF" stroke-width="14" stroke-linecap="round"/>')
     if name == "globo":
         c = c or COLORES["rojo"]
         return (f'<path d="M150 228 Q140 260 160 285" stroke="{INK}" stroke-width="5" fill="none"/>'
@@ -236,8 +244,8 @@ def _thing(name, c):
 
 THINGS = ("pelota", "globo", "sol", "luna", "nube", "gota", "arcoiris", "pez", "mariposa", "abeja", "mariquita", "caracol",
           "pollito", "rana", "gato", "perro", "conejo", "oso", "pato", "platano", "uva", "naranja", "pera", "sandia",
-          "zanahoria", "casa", "carro", "arbol", "lapiz", "pastel", "castillo")
-SIN_COLOR = ("arcoiris",)   # piden color y no lo toman
+          "zanahoria", "copo", "diente", "casa", "carro", "arbol", "lapiz", "pastel", "castillo")
+SIN_COLOR = ("arcoiris", "copo", "diente")   # piden color y no lo toman
 # Los objetos de los Shorts también sirven (manzana, fresa, estrella, flor, hongo, hoja, regalo, libro…).
 PROPS_OK = ("semilla", "manzana", "regalo", "flor", "hongo", "hoja", "cometa", "piedra", "fresa", "concha", "libro", "farol")
 PROP_SCALE = {"semilla": 3.5, "flor": 0.95, "hongo": 1.15, "concha": 2.6, "cometa": 1.0, "farol": 1.3, "libro": 1.7}

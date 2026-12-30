@@ -29,7 +29,7 @@ TZ = ZoneInfo("America/Mexico_City")
 # ---------------------------------------------------------------- horas de publicación (las ve el público)
 HORAS_SHORTS = ["07:00", "09:00", "11:00", "15:00", "17:00", "19:00", "21:00"]   # 7 Shorts por canal
 # Sports suma un octavo Short a la 1 AM (SM, 28 dic: prueba de una semana, se mide el 4 ene). Se produce en la tanda
-# de las 3 AM y sale a la 1 AM del día siguiente. Lo copia a Facebook la corrida de atrasados de la 1:05 AM.
+# de las 3 AM y sale a la 1 AM del día siguiente. No va a Facebook.
 HORAS_SHORTS_SPORTS = ["01:00"] + HORAS_SHORTS
 HORA_LARGO = "13:00"                                                             # 1 video largo por canal
 HORA_COMPILACION = "18:00"                                                       # compilación de Stories
@@ -51,11 +51,11 @@ PRODUCCION = [
     ("03:30", "sports-largo.yml", "Largo de Sports",
      "Produce 1 video largo en 3D (unas 6 horas, sin acaparar las máquinas) para la 1 PM del siguiente día libre"),
     ("03:40", "compilacion.yml", "Compilación de Stories",
-     "Junta Shorts ya publicados en un video para las 6 PM (empieza cuando haya 10 Shorts en Facebook)"),
+     "Junta Shorts ya publicados en un video para las 6 PM (con 10 o más)"),
 ]
 
 # ---------------------------------------------------------------- compilación de Stories
-# No graba nada nuevo: junta cuentos que ya salieron en YouTube y ya se copiaron a Facebook. Con menos de estos no
+# No graba nada nuevo: junta cuentos que ya salieron en YouTube, estén o no en Facebook. Con menos de estos no
 # hay compilación que producir ni que retomar. Lo usan enty/compilacion.py (para armarla) y el chequeo de salud
 # (para volver a lanzarla si la pausa por el límite de subidas de YouTube la frenó a las 3:40 AM).
 MIN_CUENTOS_COMPILACION = 10
@@ -63,7 +63,7 @@ MIN_CUENTOS_COMPILACION = 10
 
 def cuentos_para_compilar(hist: list[dict], now: datetime | None = None) -> list[dict]:
     iso = (now or datetime.now(TZ)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return [e for e in hist if e.get("youtube_id") and e.get("publicar_en", "") <= iso and e.get("facebook_id")]
+    return [e for e in hist if e.get("youtube_id") and e.get("publicar_en", "") <= iso]
 
 
 # ---------------------------------------------------------------- chequeo de salud
@@ -82,12 +82,9 @@ SALUD = [
 # ---------------------------------------------------------------- lo que acompaña a cada publicación
 MINIATURA_ANTES_MIN = (35, 20)   # dos intentos antes de cada video (YouTube deja poner una cada 10 min por canal)
 REDES_DESPUES_MIN = 1            # copia a Facebook e Instagram un minuto después de publicarse en YouTube
-# A Facebook va un video por canal cada 2 horas, de corrido: 7, 9, 11 AM… 1, 3 y 5 AM (SM, 28 dic). De día lo sube la
-# corrida de cada publicación; de noche, estas, que sacan lo atrasado y también repasan Instagram.
-HORAS_ATRASADOS = ["23:05", "01:05", "03:05", "05:05"]
-ATRASADOS_DESDE = "2026-12-17T00:00:00Z"   # lo anterior a esto ya no se copia
-CADA_HORAS = 2                   # un turno de Facebook en cada hora impar
-TURNO_MIN = 30                   # lo que puede tardar la corrida de un turno: más tarde, se espera al siguiente
+# A Facebook van solo los videos nuevos de estas horas, 4 al día por canal (SM, 29 dic): con más, frena la página.
+HORAS_FACEBOOK = ["09:00", "13:00", "17:00", "21:00"]
+FACEBOOK_REINTENTO_H = 3         # si falla a su hora se reintenta hasta aquí: más tarde se juntaría con el siguiente
 ANALISIS = "21:10"               # números del día, antes de la revisión diaria de Claude
 
 
@@ -97,12 +94,13 @@ def _mas(hhmm: str, minutos: int) -> str:
     return f"{t // 60:02d}:{t % 60:02d}"
 
 
-def turno_facebook(now: datetime) -> datetime | None:
-    """La hora en que empezó el turno de Facebook que corre ahora, o None entre dos turnos: así una corrida de más
-    (la del chequeo, una a mano) no acerca dos videos."""
-    t = now.astimezone(TZ)
-    en_turno = t.hour % CADA_HORAS == 1 and t.minute <= TURNO_MIN
-    return t.replace(minute=0, second=0, microsecond=0) if en_turno else None
+def turno_facebook(now: datetime) -> str:
+    """A qué hora salió en YouTube el video que le toca ahora a Facebook (como «publicar_en»), o «» si no toca ninguno."""
+    for atras in range(FACEBOOK_REINTENTO_H):
+        t = (now.astimezone(TZ) - timedelta(hours=atras)).replace(minute=0, second=0, microsecond=0)
+        if f"{t:%H:%M}" in HORAS_FACEBOOK:
+            return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return ""
 
 
 def entradas() -> list[tuple[str, str, str, str]]:
@@ -119,18 +117,15 @@ def entradas() -> list[tuple[str, str, str, str]]:
         despues = REDES_DESPUES_MIN + (1 if h == HORA_LARGO else 0)
         for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):
             out.append((_mas(h, despues), flujo, f"Copia a Facebook e Instagram ({canal})",
-                        f"Copia lo que acaba de salir ({cual} de las {h}) y lo mete en su lista de YouTube"))
-    # las horas que solo tiene Sports: solo su miniatura (la copia a redes la hace la corrida de atrasados de la 1:05)
+                        f"Copia lo que acaba de salir ({cual} de las {h}) y lo mete en su lista de YouTube"
+                        + ("" if h in HORAS_FACEBOOK else "; este no va a Facebook")))
+    # las horas que solo tiene Sports: solo su miniatura (no va a Facebook; en su lista lo mete la corrida de las 7)
     for h in [h for h in HORAS_SHORTS_SPORTS if h not in HORAS_SHORTS]:
         for antes in MINIATURA_ANTES_MIN:
             out.append((_mas(h, -antes), "sports-miniaturas.yml", "Miniatura de Sports",
                         f"Pone la miniatura del video que está por salir (el Short de las {h}); una por corrida"))
     out.append((_mas(HORA_COMPILACION, REDES_DESPUES_MIN + 1), "redes.yml", "Copia a Facebook e Instagram (Stories)",
-                f"Copia lo que acaba de salir (la compilación de las {HORA_COMPILACION}) y lo mete en su lista de YouTube"))
-    for h in HORAS_ATRASADOS:
-        for flujo, canal in (("redes.yml", "Stories"), ("sports-redes.yml", "Sports")):
-            out.append((h, flujo, f"Copia a Facebook e Instagram ({canal})",
-                        "Sube a Facebook un video atrasado de cada canal (uno cada 2 horas) y repasa Instagram"))
+                f"Mete en su lista de YouTube la compilación de las {HORA_COMPILACION} y repasa Instagram"))
     out.append((ANALISIS, "analisis.yml", "Análisis de redes", "Guarda los números del día de YouTube, Facebook e Instagram"))
     return sorted(out, key=lambda e: (e[0], e[1]))
 

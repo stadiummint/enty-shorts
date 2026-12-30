@@ -564,26 +564,27 @@ def _roland(t: Telon, f: dict) -> None:
 # ---------------------------------------------------------------- otros
 
 def _springfield(t: Telon, f: dict) -> None:
-    """El gimnasio de 1891: ladrillo con ventanas altas, balcón con barandal y la canasta de duraznos clavada en él."""
+    """El gimnasio de 1891: ladrillo con ventanas altas, balcón con barandal y la canasta de duraznos clavada en él. El
+    ladrillo va oscuro y las ventanas en penumbra: claros, el oro de «1891» se perdía en los vidrios (crítica del 29 dic)."""
     r = random.Random(5)
-    t.d.rectangle((0, 0, W, H), fill=(178, 152, 116))
+    t.d.rectangle((0, 0, W, H), fill=(104, 66, 50))
     for y in range(0, H, 26):                         # ladrillo
         for x in range(-60, W, 66):
             q = r.random()
-            t.d.rectangle((x + (33 if y // 26 % 2 else 0), y, x + (33 if y // 26 % 2 else 0) + 62, y + 22), fill=_k((186, 138, 100), 0.9 + 0.16 * q))
+            t.d.rectangle((x + (33 if y // 26 % 2 else 0), y, x + (33 if y // 26 % 2 else 0) + 62, y + 22), fill=_k((138, 80, 58), 0.88 + 0.2 * q))
     for k in range(-8, 14):
         x = t.x(0.02 + 0.2 * k) + 14
         a, b = t.y(0.13), t.y(0.32)
         t.d.rounded_rectangle((x - 14, a - 14, x + 186, b + 14), radius=74, fill=_k(MADERA, 0.8))
-        t.d.rounded_rectangle((x, a, x + 172, b), radius=60, fill=(214, 232, 242))
-        t.d.rounded_rectangle((x, (a + b) / 2, x + 172, b), radius=60, fill=(232, 240, 240))
+        t.d.rounded_rectangle((x, a, x + 172, b), radius=60, fill=(92, 124, 142))
+        t.d.rounded_rectangle((x, (a + b) / 2, x + 172, b), radius=60, fill=(112, 142, 154))
         for q in (0.33, 0.66):
             t.raya([(x + 172 * q, a), (x + 172 * q, b)], MADERA, 8, 0.8)
         for q in (0.27, 0.52, 0.77):
             t.raya([(x, a + (b - a) * q), (x + 172, a + (b - a) * q)], MADERA, 8, 0.8)
     t.sombra(0.427, 0.50, 0, 0.6)
     for x in range(0, W, 38):
-        t.caja(x, t.y(0.352), 13, t.y(0.405) - t.y(0.352), (204, 158, 102), 0.3)
+        t.caja(x, t.y(0.352), 13, t.y(0.405) - t.y(0.352), (150, 102, 62), 0.3)
     t.caja(0, t.y(0.342), W, 0.013 * CH, _k(MADERA, 1.15), 0)
     t.caja(0, t.y(0.405), W, 0.024 * CH, MADERA, 0)
     for k in range(-2, 4):                            # espalderas de gimnasia
@@ -600,6 +601,26 @@ def _springfield(t: Telon, f: dict) -> None:
         for dy, w in ((-20, 98), (44, 84), (104, 72)):
             t.caja(x - w, y + dy, 2 * w, 18, (194, 138, 71), 0.35)
     t.caja(0, PISO - 34, W, 40, MADERA, 0)
+
+
+def duela(ruta: Path) -> Path:
+    """El piso de aquel gimnasio: tablas de madera sin pintar. La cancha de hoy, con su línea de tres y su área, no existía."""
+    from PIL import Image, ImageDraw, ImageFilter
+    r = random.Random(9)
+    w, h, tabla = 2000, 3200, 22
+    im = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(im)
+    for x in range(0, w, tabla):
+        y = -r.randint(0, 500)
+        while y < h:
+            largo = r.randint(420, 900)
+            d.rectangle((x, y, x + tabla, y + largo), fill=_k((158, 104, 62), r.uniform(0.86, 1.1)))
+            d.line((x, y, x + tabla, y), fill=(74, 44, 26), width=2)
+            y += largo
+        d.line((x, 0, x, h), fill=(92, 56, 34), width=2)
+    veta = Image.effect_noise((w, h // 16), 40).resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.7))
+    Image.composite(im, im.point(lambda v: int(v * 0.84)), veta).save(ruta)
+    return ruta
 
 
 def _alberca68(t: Telon, f: dict) -> None:

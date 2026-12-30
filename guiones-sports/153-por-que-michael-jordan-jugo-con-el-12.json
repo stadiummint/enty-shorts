@@ -1,0 +1,104 @@
+{
+  "slug": "por-que-michael-jordan-jugo-con-el-12",
+  "deporte": "basquet",
+  "tema": "historia",
+  "title_es": "¿Por qué Michael Jordan jugó un partido con el 12? 🏀",
+  "title_en": "Why did Michael Jordan play a game wearing 12? 🏀",
+  "miniatura": "Le robaron el 23",
+  "description_es": "El 14 de febrero de 1990, en Orlando, la camiseta 23 de Michael Jordan desapareció antes del partido. Usó una de repuesto con el 12 y sin nombre, y metió 49 puntos. Su equipo perdió en tiempo extra, 135 a 129.",
+  "description_en": "On February 14, 1990, in Orlando, Michael Jordan's number 23 jersey vanished before the game. He wore a spare number 12 with no name on it and scored 49 points. His team lost in overtime, 135-129.",
+  "hashtags": [
+    "Basquetbol",
+    "MichaelJordan",
+    "NBA",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.si.com/nba/2015/02/18/michael-jordan-bulls-jersey-number-12",
+    "https://www.thescore.com/nba/news/1717348"
+  ],
+  "verificado": "2026-12-29: camiseta robada, 12 de repuesto, 49 puntos y derrota 135-129 en tiempo extra (Sports Illustrated y theScore); sin nombre en la espalda (Sports Illustrated).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Michael Jordan jugó un partido con el doce? Porque le robaron la camiseta veintitrés.",
+      "narration_en": "Why did Michael Jordan play a game wearing twelve? Because someone stole his number twenty-three.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "persona": "michael-jordan",
+        "numero": "12"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Fue en Orlando, en febrero de mil novecientos noventa, poco antes de empezar.",
+      "narration_en": "It was in Orlando, in February nineteen ninety, not long before the game.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1990",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "numero": "12",
+        "cifra": {
+          "valor": "1990",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "No había otra veintitrés, solo una de repuesto con el doce y sin nombre.",
+      "narration_en": "There was no other twenty-three, just a spare with a twelve and no name.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "numero": "12"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con ella metió cuarenta y nueve puntos.",
+      "narration_en": "In it, he scored forty-nine points.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "49"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "numero": "12",
+        "cifra": {
+          "valor": "49",
+          "etiqueta": "PUNTOS",
+          "etiqueta_en": "POINTS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Aun así, su equipo perdió en tiempo extra. ¿Habías visto a Jordan con el doce? Comenta.",
+      "narration_en": "Even so, his team lost in overtime. Had you ever seen Jordan in number twelve? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "numero": "12"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

@@ -62,7 +62,8 @@
     "description_es": "Aprende las vocales A, E, I, O y U con Enty y sus amigos: cada vocal con su sonido, palabras que empiezan con ella y movimientos con todo el cuerpo. Incluye un cuento corto sobre un picnic, juegos de sonidos, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
     "largo": true,
     "en_lista": true,
-    "miniatura_en": "2026-12-25T01:47:04Z"
+    "miniatura_en": "2026-12-30T02:40:28Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-20",
@@ -260,7 +261,8 @@
     "description_es": "Aprende el clima con Enty: el sol, las nubes, la lluvia, el viento y la nieve, y qué hacemos en cada uno. Incluye un cuento en la colina, juego de movimiento, repaso y adivinanzas. Ideal para niños de 2 a 6 años.",
     "largo": true,
     "miniatura_puesta": true,
-    "miniatura_en": "2026-12-29T09:32:27Z"
+    "miniatura_en": "2026-12-29T09:32:27Z",
+    "en_lista": true
   },
   {
     "date": "2026-12-29",
@@ -272,6 +274,7 @@
     "description_es": "18 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
     "compilacion": true,
     "miniatura_puesta": true,
-    "miniatura_en": "2026-12-29T09:45:24Z"
+    "miniatura_en": "2026-12-29T09:45:24Z",
+    "en_lista": true
   }
 ]

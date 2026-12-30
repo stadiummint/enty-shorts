@@ -229,7 +229,9 @@
     "description_es": "¿A tu peque le cuesta pedir ayuda? Lumi intenta encender un farol enorme ella sola, hasta que se anima a pedirles ayuda a sus amigos. Un cuento tranquilo para dormir.",
     "publicar_en": "2026-12-19T13:00:00Z",
     "segundos": 32.7,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18160755868521573",
+    "atrasado_en": "2026-12-29T21:07:40Z"
   },
   {
     "date": "2026-12-19",
@@ -242,7 +244,9 @@
     "description_es": "¿Tu peque sabe trabajar en equipo? No hay viento, pero Nubi, Kiki y Enty se unen para hacer volar la cometa. Un cuento corto sobre la cooperación.",
     "publicar_en": "2026-12-19T15:00:00Z",
     "segundos": 34.1,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18121542571831396",
+    "atrasado_en": "2026-12-30T03:05:59Z"
   },
   {
     "date": "2026-12-19",
@@ -1283,7 +1287,8 @@
     "segundos": 32.6,
     "miniatura_en": "2026-12-29T16:25:34Z",
     "miniatura_puesta": true,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18135854404831800"
   },
   {
     "date": "2026-12-29",
@@ -1295,7 +1300,11 @@
     "youtube_id": "krMI96vAeeY",
     "description_es": "¿A tu peque le cuesta cuando cambian los planes? La lluvia moja el picnic y los amigos lo mudan de lugar. Un cuento sobre ser flexible.",
     "publicar_en": "2026-12-29T21:00:00Z",
-    "segundos": 38.9
+    "segundos": 38.9,
+    "miniatura_en": "2026-12-29T20:25:29Z",
+    "miniatura_puesta": true,
+    "en_lista": true,
+    "instagram_id": "18123379699803615"
   },
   {
     "date": "2026-12-29",
@@ -1307,7 +1316,11 @@
     "youtube_id": "AkbDokMdt6c",
     "description_es": "¿Cómo animar a tu peque a saludar? El buenos días de Nubi pasa de amigo en amigo hasta regresar. Un cuento alegre sobre la amabilidad.",
     "publicar_en": "2026-12-29T23:00:00Z",
-    "segundos": 34.4
+    "segundos": 34.4,
+    "miniatura_en": "2026-12-29T22:25:29Z",
+    "miniatura_puesta": true,
+    "en_lista": true,
+    "instagram_id": "17889067977527886"
   },
   {
     "date": "2026-12-29",
@@ -1319,7 +1332,11 @@
     "youtube_id": "3JTsUwZr-l8",
     "description_es": "¿Tu peque come a toda prisa? Tito le enseña a Kiki a oler, morder y saborear. Un cuento tranquilo sobre comer despacio y disfrutar.",
     "publicar_en": "2026-12-30T01:00:00Z",
-    "segundos": 38.3
+    "segundos": 38.3,
+    "miniatura_en": "2026-12-30T00:25:29Z",
+    "miniatura_puesta": true,
+    "instagram_id": "18043954613904645",
+    "en_lista": true
   },
   {
     "date": "2026-12-29",
@@ -1331,6 +1348,9 @@
     "youtube_id": "aQ56JhDOSWY",
     "description_es": "¿Tu peque ya sabe cuándo una broma deja de ser divertida? Kiki imita a Tito y descubre que las mejores bromas hacen reír a todos. Un cuento sobre el respeto.",
     "publicar_en": "2026-12-30T03:00:00Z",
-    "segundos": 36.4
+    "segundos": 36.4,
+    "miniatura_en": "2026-12-30T02:25:49Z",
+    "miniatura_puesta": true,
+    "en_lista": true
   }
 ]

@@ -1,0 +1,1766 @@
+{
+  "slug": "mezclar-colores",
+  "tema": "mezclar colores (primarios y los que salen de ellos)",
+  "title_es": "Aprende a mezclar colores con Enty 🎨 | Verde, naranja, morado, rosa y más | Video para niños",
+  "miniatura": "¡Mezclamos colores!",
+  "description_es": "¿Qué color sale si juntas azul y amarillo? Aprende a mezclar los colores con Enty: verde, naranja, morado, rosa, celeste, gris y café. Con un cuento, movimiento y adivinanzas. Ideal para niños de 3 a 6 años.",
+  "tags": [
+    "mezclar colores",
+    "mezcla de colores para niños",
+    "colores primarios",
+    "colores secundarios",
+    "los colores para niños",
+    "aprender los colores",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#ColoresParaNiños",
+    "#MezclaDeColores",
+    "#AprendeConEnty"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Plop, plop! Cayeron dos gotas de pintura, se juntaron y… ¡cambiaron de color! ¡Hola, amiguitos! Soy Enty.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Colores!",
+        "items": [
+          "gota:azul",
+          "gota:amarillo",
+          "gota:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "gota"
+    },
+    {
+      "texto": "Hoy vamos a mezclar colores, como si fuéramos magos. Con solo tres colores vamos a hacer muchos más.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A mezclar!",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Prepara tu varita mágica: ¡es tu dedito! Muévelo en círculos cada vez que mezclemos. Así: ¡ris, ras, ris, ras!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Ris, ras!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 3
+    },
+    {
+      "texto": "Primero conoce a los tres colores más importantes. Este es el rojo, como una fresa madura.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Rojo",
+        "color": "rojo",
+        "item": "fresa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "capitulo": "Los tres colores mágicos",
+      "sonido": "pop",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Ves algo rojo cerca de ti? Búscalo con tus ojitos y señálalo… ¡Muy bien!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "manzana:rojo",
+          "corazon:rojo",
+          "globo:rojo"
+        ],
+        "etiquetas": [
+          "Manzana",
+          "Corazón",
+          "Globo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Este es el azul, como el agua donde nada este pez. ¡Glup, glup! Dilo conmigo: ¡azul!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Azul",
+        "color": "azul",
+        "item": "pez:azul"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Y este es el amarillo, como el sol y como los pollitos. ¡Pío, pío! Dilo conmigo: ¡amarillo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Amarillo",
+        "color": "amarillo",
+        "item": "pollito"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "El amarillo es alegre y brilla mucho. ¿Me enseñas tu sonrisa más brillante? ¡Qué bonita! Parece un solecito.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "estrella:amarillo",
+          "platano"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Estrella",
+          "Plátano"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Rojo, azul y amarillo se llaman colores primarios, porque son los primeros. ¡De ellos nacen los demás!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:amarillo"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Repite conmigo y aplaude con cada uno: ¡rojo! ¡Azul! ¡Amarillo! Otra vez: ¡rojo! ¡Azul! ¡Amarillo!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:amarillo"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Primera mezcla! Ponemos una gota azul… y una gota amarilla. ¿Qué color crees que va a salir?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "gota:amarillo"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Azul y amarillo",
+      "sonido": "gota",
+      "pausa": 3
+    },
+    {
+      "texto": "Mueve tu dedito mágico: ¡ris, ras, ris, ras! Se juntan, dan vueltas y vueltas, y se hace…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "gota:amarillo"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Verde! Azul y amarillo hacen verde. ¡Qué magia tan bonita!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "gota:amarillo",
+          "gota:verde"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Amarillo",
+          "Verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Verde como la rana. ¡Croac! Salta una vez como ella: ¡boing!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Verde",
+        "color": "verde",
+        "item": "rana"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Verde como las hojas de los árboles. Verde como el pasto donde juegas. ¿Qué más es verde?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "hoja:verde",
+          "arbol",
+          "pera"
+        ],
+        "etiquetas": [
+          "Hoja",
+          "Árbol",
+          "Pera"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Contamos ranas verdes para celebrar: una, dos, tres, ¡cuatro! Cuatro ranas, y todas salieron de nuestra mezcla.",
+      "visual": {
+        "tipo": "contar",
+        "item": "rana",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Dilo conmigo, despacito: azul… más amarillo… ¡es verde! Una vez más: azul, más amarillo, ¡es verde!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:azul",
+          "circulo:amarillo",
+          "circulo:verde"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Amarillo",
+          "Verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Para que no se te olvide: el agua azul y el sol amarillo hacen crecer las plantas verdes.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "sol",
+          "hoja:verde"
+        ],
+        "etiquetas": [
+          "Agua",
+          "Sol",
+          "Hoja"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Segunda mezcla! Una gota roja… y una gota amarilla. ¿Qué saldrá esta vez? Piensa, piensa…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:amarillo"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Rojo y amarillo",
+      "sonido": "gota",
+      "pausa": 3
+    },
+    {
+      "texto": "Dedito mágico: ¡ris, ras, ris, ras! El rojo abraza al amarillo, y se hace…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:amarillo"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Naranja! Rojo y amarillo hacen naranja. ¡Lo hiciste con tu dedito!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:amarillo",
+          "gota:naranja"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Amarillo",
+          "Naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Naranja como… ¡la naranja! Es una fruta y también un color. ¡Dos en uno! Mmm, qué rica.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Naranja",
+        "color": "naranja",
+        "item": "naranja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Naranja como la zanahoria del conejo. Muérdela conmigo: ¡crac, crac, crac!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "zanahoria",
+          "conejo"
+        ],
+        "etiquetas": [
+          "Zanahoria",
+          "Conejo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Contamos zanahorias de color naranja: una, dos, tres, cuatro, ¡cinco! ¡El conejo va a hacer una fiesta!",
+      "visual": {
+        "tipo": "contar",
+        "item": "zanahoria",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Y naranja como el cielo cuando el sol se va a descansar. ¿Lo has visto alguna tarde?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "nube:naranja"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Nube"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Dilo conmigo: rojo… más amarillo… ¡es naranja! Más fuerte: rojo, más amarillo, ¡es naranja!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:amarillo",
+          "circulo:naranja"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Amarillo",
+          "Naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Tercera mezcla! Una gota roja… y una gota azul. Esta es muy misteriosa. ¿Tú qué crees?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:azul"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Rojo y azul",
+      "sonido": "gota",
+      "pausa": 3
+    },
+    {
+      "texto": "Todos juntos: ¡ris, ras, ris, ras! Gira, gira, gira… ¡y se hace!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:azul"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Morado! Rojo y azul hacen morado. ¡Es el color de los secretos y de las uvas!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:azul",
+          "gota:morado"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul",
+          "Morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Morado como un racimo de uvas. Cómete una conmigo: ¡ñam! ¡Qué jugosa!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Morado",
+        "color": "morado",
+        "item": "uva"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Morado como esta mariposa. Mueve tus alitas despacio: arriba… y abajo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Morado",
+        "color": "morado",
+        "item": "mariposa:morado"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¿Sabes qué? Si pones más rojo, el morado se parece a una ciruela. Si pones más azul, se parece a la noche.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:morado",
+          "gota:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Dilo conmigo: rojo… más azul… ¡es morado! Con voz de gigante: ¡rojo, más azul, es morado!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:morado"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul",
+          "Morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Mira cuántos tenemos! Empezamos con tres colores: rojo, azul y amarillo. Y ya hicimos verde, naranja y morado.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:amarillo",
+          "circulo:verde",
+          "circulo:naranja",
+          "circulo:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Vamos a contarlos: uno, dos, tres, cuatro, cinco, ¡seis colores! ¡Eres un gran mago!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡6 colores!",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:amarillo",
+          "circulo:verde",
+          "circulo:naranja",
+          "circulo:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 2
+    },
+    {
+      "texto": "Ahora llega un color muy especial: el blanco, como la nieve y como las nubes. Sirve para hacer colores suavecitos.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Blanco",
+        "color": "gris",
+        "item": "nube"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Colores suavecitos",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Si al rojo le ponemos mucho blanco, el rojo se vuelve suave, suave… ¿En qué color se convierte?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:blanco"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Blanco"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Rosa! Rojo y blanco hacen rosa. Como esta flor, que huele muy rico. Huélela: ¡mmm!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:blanco",
+          "flor:rosa"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Blanco",
+          "Rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Si al azul le ponemos blanco, sale el celeste, el color del cielo en la mañana. ¡Celeste!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:azul",
+          "circulo:blanco",
+          "circulo:celeste"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Blanco",
+          "Celeste"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¿Y si juntamos blanco y negro? ¡Sale el gris! Como las nubes cuando va a llover. ¡Plic, plic!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:blanco",
+          "circulo:negro",
+          "nube:gris"
+        ],
+        "etiquetas": [
+          "Blanco",
+          "Negro",
+          "Gris"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Haz una nube gris con tus manos: muévelas arriba de tu cabeza y haz llover con tus deditos. ¡Plic, plic, plic!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Gris",
+        "color": "gris",
+        "item": "nube:gris"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 3.5
+    },
+    {
+      "texto": "El blanco hace los colores más claritos, y el negro los hace más oscuros. ¡Como el día y la noche!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "luna"
+        ],
+        "etiquetas": [
+          "Claro",
+          "Oscuro"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¿Y qué pasa si mezclamos rojo, azul y amarillo, todos juntos? ¡Uy, uy, uy! Mueve tu dedito…",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:rojo",
+          "gota:azul",
+          "gota:amarillo"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul",
+          "Amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "¡Todos juntos!",
+      "sonido": "whoosh",
+      "pausa": 3
+    },
+    {
+      "texto": "¡Café! Los tres juntos hacen café, como la tierra donde crecen las semillas, y como un oso.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:cafe",
+          "oso"
+        ],
+        "etiquetas": [
+          "Café",
+          "Oso"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "tambor",
+      "pausa": 2
+    },
+    {
+      "texto": "Abraza fuerte, fuerte, como un oso café. ¿A quién tienes cerquita? ¡Dale un abrazo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Café",
+        "color": "cafe",
+        "item": "oso"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "El café también está en la madera, en las semillas y en el chocolate. ¿Qué cosa café te gusta a ti?",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "semilla",
+          "arbol"
+        ],
+        "etiquetas": [
+          "Semilla",
+          "Árbol"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: La flor morada de Lumi. Una tarde, Enty quiso pintar un regalo.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.28,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor:blanco",
+            "x": 0.62,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: la flor morada de Lumi",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—A Lumi le gusta el morado —dijo Enty—. ¡Pero solo tengo pintura roja, azul y amarilla!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.24,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "gota:rojo",
+            "x": 0.48
+          },
+          {
+            "item": "gota:azul",
+            "x": 0.64
+          },
+          {
+            "item": "gota:amarillo",
+            "x": 0.8
+          }
+        ],
+        "habla": "enty"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¡Zum! Llegó Kiki. —¡Yo te ayudo! ¡Las mezclo todas! ¡Ris, ras, ris, ras! ¡Plaf!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.7,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "sonido": "zum",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¡Ay, no! La flor quedó toda café. —Perdón —dijo Kiki—. Me ganó la prisa.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.8,
+            "expresion": "triste",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor:cafe",
+            "x": 0.5,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "kiki"
+      },
+      "pausa": 1.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—No pasa nada —dijo Tito—. El café también es bonito. ¿Y si probamos solo con dos colores?",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.24,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.78,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor:cafe",
+            "x": 0.5,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "tito"
+      },
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Probaron azul con amarillo. ¡Salió una flor verde! —Bonita, pero no es morada —dijo Enty.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.8,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor:verde",
+            "x": 0.5,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "enty"
+      },
+      "sonido": "pop",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¿Tú te acuerdas qué dos colores hacen el morado? ¡Díselo a Enty! ¡Dilo fuerte!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.24,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.76,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "gota:rojo",
+            "x": 0.44
+          },
+          {
+            "item": "gota:azul",
+            "x": 0.58
+          }
+        ],
+        "habla": "enty"
+      },
+      "pausa": 4.5,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Rojo y azul! —gritaron todos. ¡Ris, ras, ris, ras! ¡Y salió una flor morada, preciosa!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.18,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.8,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor:morado",
+            "x": 0.5,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "kiki"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Lumi llegó y su pancita brilló de alegría. —¡Tres flores! ¡Me gustan todas, hasta la café! Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.14,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.86,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "flor:cafe",
+            "x": 0.34,
+            "tamano": "grande"
+          },
+          {
+            "item": "flor:verde",
+            "x": 0.5,
+            "tamano": "grande"
+          },
+          {
+            "item": "flor:morado",
+            "x": 0.66,
+            "tamano": "grande"
+          }
+        ],
+        "habla": "lumi"
+      },
+      "sonido": "campanita",
+      "pausa": 2,
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¿Viste? A veces una mezcla sale distinta de lo que querías, ¡y también es bonita! Así se descubren colores.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "flor:cafe",
+          "flor:verde",
+          "flor:morado"
+        ],
+        "etiquetas": [
+          "Café",
+          "Verde",
+          "Morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Hora de moverse! De pie. Ahora tú eres una gota de pintura. ¡Plop! Haz un saltito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "gota:rojo",
+          "gota:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "boing",
+      "pausa": 3
+    },
+    {
+      "texto": "Eres una gota roja: marcha fuerte y rapidito. ¡Tan, tan, tan, tan!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Rojo",
+        "color": "rojo",
+        "item": "gota:rojo",
+        "sub": "¡Marcha!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Eres una gota azul: muévete como el agua, suavecito, de un lado al otro.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Azul",
+        "color": "azul",
+        "item": "gota:azul",
+        "sub": "¡Como el agua!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Eres una gota amarilla: estira tus brazos como los rayos del sol. ¡Bien grandotes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Amarillo",
+        "color": "amarillo",
+        "item": "gota:amarillo",
+        "sub": "¡Brilla!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Y ahora nos mezclamos: gira, gira, gira despacito… ¡y alto! ¿De qué color quedaste tú?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Gira!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 4.5
+    },
+    {
+      "texto": "Respira hondo por la nariz… y suelta el aire despacito. Todos los colores se quedan tranquilos.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "flor:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Vamos a repasar nuestras mezclas. Azul y amarillo hacen… ¡verde!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:azul",
+          "circulo:amarillo",
+          "circulo:verde"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Amarillo",
+          "Verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso",
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Rojo y amarillo hacen… ¡naranja! Como la zanahoria.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:amarillo",
+          "circulo:naranja"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Amarillo",
+          "Naranja"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Rojo y azul hacen… ¡morado! Como la flor de Lumi.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:morado"
+        ],
+        "etiquetas": [
+          "Rojo",
+          "Azul",
+          "Morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Rojo y blanco hacen… ¡rosa! Y azul con blanco, ¡celeste!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:rosa",
+          "circulo:celeste"
+        ],
+        "etiquetas": [
+          "Rosa",
+          "Celeste"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Blanco y negro hacen gris. Y los tres primeros, todos juntos… ¡café! ¡Cuántas mezclas ya te sabes!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "circulo:gris",
+          "circulo:cafe"
+        ],
+        "etiquetas": [
+          "Gris",
+          "Café"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 2
+    },
+    {
+      "texto": "Ahora sin ayuda: ¿qué dos colores hacen el verde? Dilo tú primero… ¡Azul y amarillo! ¡Qué buena memoria!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Verde?",
+        "items": [
+          "circulo:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Hora de las adivinanzas! Mira los colores, piensa con calma y dilo en voz alta.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivina!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Quiero pintar una rana. Tengo azul y amarillo. ¿Qué color me sale: rojo, verde o morado?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "circulo:rojo",
+          "circulo:verde",
+          "circulo:morado"
+        ],
+        "respuesta": "circulo:verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Verde! ¡Croac! Azul y amarillo hacen verde. ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Verde",
+        "color": "verde",
+        "item": "rana"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 1
+    },
+    {
+      "texto": "Quiero pintar una zanahoria. ¿Qué color necesito? Pista: sale de mezclar rojo y amarillo.",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "circulo:azul",
+          "circulo:rosa",
+          "circulo:naranja"
+        ],
+        "respuesta": "circulo:naranja"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Naranja! Rojo y amarillo hacen naranja. ¡El conejo te da las gracias!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Naranja",
+        "color": "naranja",
+        "item": "zanahoria"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Mezclé rojo y azul para pintar una fruta. ¿Cuál fruta pinté? Mira bien…",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "platano",
+          "uva",
+          "pera"
+        ],
+        "respuesta": "uva"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡La uva morada! Rojo y azul hacen morado. ¡Lo adivinaste!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Morado",
+        "color": "morado",
+        "item": "uva"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Tengo pintura roja y quiero un globo rosa. ¿Qué color le falta a mi mezcla: negro, blanco o verde?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "circulo:negro",
+          "circulo:blanco",
+          "circulo:verde"
+        ],
+        "respuesta": "circulo:blanco"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4.5
+    },
+    {
+      "texto": "¡El blanco! Rojo y blanco hacen rosa. ¡Qué globo tan bonito!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "Rosa",
+        "color": "rosa",
+        "item": "globo:rosa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Última y muy difícil. ¿Qué color no es primario: el rojo, el azul o el verde? Piénsalo bien…",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:verde"
+        ],
+        "respuesta": "circulo:verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4.5
+    },
+    {
+      "texto": "¡El verde! Porque el verde nace del azul y el amarillo. ¡Eres increíble!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gota:azul",
+          "gota:amarillo",
+          "gota:verde"
+        ],
+        "etiquetas": [
+          "Azul",
+          "Amarillo",
+          "Verde"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Hoy, con ayuda de un adulto, mezcla dos pinturas o dos plastilinas en tu casa. ¿Qué color vas a descubrir?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡En tu casa!",
+        "items": [
+          "casa",
+          "lapiz:rojo",
+          "lapiz:azul"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Y antes de irnos, un aplauso de colores: ¡rojo! ¡Azul! ¡Amarillo! ¡Verde! ¡Naranja! ¡Morado! ¡Bravo!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Bravo!",
+        "items": [
+          "circulo:rojo",
+          "circulo:azul",
+          "circulo:amarillo",
+          "circulo:verde",
+          "circulo:naranja",
+          "circulo:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Qué divertido fue mezclar contigo! Cada uno de mis amigos tiene su color, y juntos hacemos una fiesta.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.36,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Si hay un adulto contigo, puede suscribirse para que sigamos descubriendo colores juntos. ¡Adiós, amiguitos! ¡Hasta pronto!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.36,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.88,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "pausa": 1.5
+    }
+  ]
+}

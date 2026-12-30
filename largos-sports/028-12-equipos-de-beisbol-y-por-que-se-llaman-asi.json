@@ -1,0 +1,885 @@
+{
+  "slug": "12-equipos-de-beisbol-y-por-que-se-llaman-asi",
+  "title_es": "¿Por qué se llaman así? 12 equipos de béisbol y su historia ⚾",
+  "title_en": "Why are they called that? 12 baseball teams and their story ⚾",
+  "miniatura": "¿Por qué se llaman así?",
+  "description_es": "¿Qué esquivan los Dodgers? ¿Por qué hay piratas en una ciudad sin mar? ¿A qué rey le deben su nombre los Royals? Doce equipos de Grandes Ligas y la historia de cómo se llaman.",
+  "description_en": "What do the Dodgers dodge? Why are there pirates in a city with no sea? Which king are the Royals named after? Twelve big league teams and the story behind their names.",
+  "tags": [
+    "béisbol",
+    "MLB",
+    "por qué se llaman Dodgers",
+    "origen de los Yankees",
+    "nombres de equipos de béisbol",
+    "Grandes Ligas",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-29: cada equipo con 2 o más fuentes abiertas (MLB.com, SABR, Salón de la Fama, Wikipedia, Mental Floss, Stacker). El precio del nombre de los Angels no se dice porque las fuentes no coinciden (300 mil o 350 mil dólares). Los Tigres quedaron fuera: el origen se discute.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué un equipo de béisbol se llama Piratas en una ciudad que no tiene mar?",
+      "narration_en": "Why is a baseball team called the Pirates in a city with no sea?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy contamos de dónde salieron los nombres de doce equipos de las grandes ligas.",
+      "narration_en": "Today we tell you where the names of twelve big league teams came from.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un insulto que se volvió mascota, un astronauta que dio un consejo y unos reyes que en realidad eran vacas.",
+      "narration_en": "There's an insult that became a mascot, an astronaut who gave advice and some royalty that was really cattle.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "Los que esquivaban tranvías",
+      "capitulo_en": "The trolley dodgers",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/stories-behind-mlb-team-names-c160483276",
+        "https://en.wikipedia.org/wiki/History_of_baseball_team_nicknames",
+        "https://stacker.com/stories/baseball/stories-behind-every-mlb-team-name"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué esquivan los Dodgers? Porque eso quiere decir su nombre: los que esquivan. La respuesta está en Brooklyn.",
+          "narration_en": "What do the Dodgers dodge? Because that's what the name means. The answer is in Brooklyn.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes de vivir en Los Ángeles, el equipo era de Nueva York, y el barrio estaba lleno de tranvías.",
+          "narration_en": "Before living in Los Angeles, the team was from New York, and the borough was full of trolleys.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Cruzar la calle era toda una aventura, así que a la gente de Brooklyn le decían los esquivadores de tranvías.",
+          "narration_en": "Crossing the street was quite an adventure, so people from Brooklyn were called trolley dodgers.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El equipo tuvo otros apodos. Uno de ellos fue los Novios, porque varios jugadores se casaron casi al mismo tiempo.",
+          "narration_en": "The team had other nicknames. One of them was the Bridegrooms, because several players got married at about the same time.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero el de los tranvías fue el que se quedó, ya recortado: Dodgers.",
+          "narration_en": "But the trolley one is the one that stuck, cut short: Dodgers.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y ocho se mudaron a California y se llevaron el nombre, aunque los tranvías se quedaron atrás.",
+          "narration_en": "In nineteen fifty-eight they moved to California and took the name along, although the trolleys stayed behind.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1958",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El equipo acusado de piratería",
+      "capitulo_en": "The team accused of piracy",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/stories-behind-mlb-team-names-c160483276",
+        "https://en.wikipedia.org/wiki/History_of_baseball_team_nicknames",
+        "https://www.mentalfloss.com/sports/baseball/whats-nickname-origins-all-30-mlb-team-names"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué hay piratas en Pittsburgh, si no tiene mar? Porque un equipo rival los acusó de robar.",
+          "narration_en": "Why are there pirates in Pittsburgh, if it has no sea? Because a rival accused them of stealing.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Todo fue por Lou Bierbauer, un segunda base que había jugado en Filadelfia.",
+          "narration_en": "It was all about Lou Bierbauer, a second baseman who had played in Philadelphia.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Su equipo olvidó apartarlo en la lista de jugadores para la siguiente temporada, y quedó libre.",
+          "narration_en": "His team forgot to reserve him on its list of players for the next season, and he was free.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pittsburgh lo vio y lo contrató. Era legal, pero en Filadelfia dijeron que eso era cosa de piratas.",
+          "narration_en": "Pittsburgh noticed and signed him. It was legal, but Philadelphia called it an act of piracy.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La liga le dio la razón a Pittsburgh. Y en lugar de ofenderse, el equipo adoptó el insulto como nombre.",
+          "narration_en": "The league sided with Pittsburgh. And instead of taking offense, the team adopted the insult as its name.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1891",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hoy le siguen diciendo los Piratas, y todo por un jugador que alguien olvidó anotar.",
+          "narration_en": "They're still called the Pirates today, all because of a player somebody forgot to write down.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El rojo que se volvió pájaro",
+      "capitulo_en": "The red that became a bird",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/allie-may-schmidt-inspired-cardinals-logo-c254904614",
+        "https://missourilife.com/the-cardinals-logo-is-born-february-16-1921/",
+        "https://www.mlb.com/cut4/stories-behind-mlb-team-names-c160483276"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Sabías que los Cardenales de San Luis no se llaman así por el pájaro? Se llaman así por un color.",
+          "narration_en": "Did you know the St. Louis Cardinals aren't named after the bird? They're named after a color.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil ochocientos noventa y nueve estrenaron uniforme con adornos y calcetas rojas.",
+          "narration_en": "In eighteen ninety-nine they came out in uniforms with red trim and red socks.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1899",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un periodista oyó a una persona del público admirar ese tono de rojo cardenal, lo escribió, y el nombre pegó.",
+          "narration_en": "A reporter heard a fan admire that shade of cardinal red, wrote it down, and the name caught on.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El pájaro llegó más de veinte años después, por una reunión en una iglesia. Allie May Schmidt preparaba los adornos.",
+          "narration_en": "The bird came more than twenty years later, because of a church meeting. Allie May Schmidt was making the decorations.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1921",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Por la ventana vio dos cardenales en una rama con nieve, y los hizo de cartón para las mesas.",
+          "narration_en": "Through her window she saw two cardinals on a snowy branch, and she made cardboard ones for the tables.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El invitado de esa noche era Branch Rickey, el jefe del equipo. Le encantaron. Al año siguiente ya estaban en la camiseta, parados en un bate.",
+          "narration_en": "That night's speaker was Branch Rickey, who ran the team. He loved them. A year later they were on the jersey, perched on a bat.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El nombre que cabía en el titular",
+      "capitulo_en": "The name that fit the headline",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/stories-behind-mlb-team-names-c160483276",
+        "https://www.mentalfloss.com/sports/baseball/whats-nickname-origins-all-30-mlb-team-names",
+        "https://en.wikipedia.org/wiki/History_of_baseball_team_nicknames"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué los Yankees se llaman Yankees? En parte, porque su otro nombre no cabía en el periódico.",
+          "narration_en": "Why are the Yankees called the Yankees? Partly because their other name didn't fit in the newspaper.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El equipo llegó a Nueva York en mil novecientos tres, y la gente les decía los Highlanders.",
+          "narration_en": "The team came to New York in nineteen oh three, and people called them the Highlanders.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1903",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Quiere decir los de las tierras altas, y les quedaba bien: su estadio estaba en una de las zonas altas de Manhattan.",
+          "narration_en": "It means people from the high ground, and it suited them: their ballpark was on a hill in Manhattan.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero son once letras. Para quien escribe titulares, eso es un dolor de cabeza.",
+          "narration_en": "But it's a long word. If you write headlines for a living, that's a headache.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos cuatro, un editor del New York Press empezó a usar Yanks, que cabía en cualquier lado.",
+          "narration_en": "In nineteen oh four, an editor at the New York Press started using Yanks, which fit anywhere.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1904",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Hacia mil novecientos trece ya era el nombre de siempre. Así, uno de los equipos más famosos del mundo le debe el nombre a un titular.",
+          "narration_en": "By nineteen thirteen it was the regular name. So one of the most famous teams in the world owes its name to a headline.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1913",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los cachorros de Chicago",
+      "capitulo_en": "The cubs of Chicago",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/cut4/stories-behind-mlb-team-names-c160483276",
+        "https://en.wikipedia.org/wiki/History_of_baseball_team_nicknames",
+        "https://stacker.com/stories/baseball/stories-behind-every-mlb-team-name"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un equipo de grandes ligas se llama los cachorros? Porque eran muy jóvenes.",
+          "narration_en": "Why is a big league team called the Cubs? Because they were very young.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Primero se llamaron Medias Blancas. Sí, igual que el otro equipo de la ciudad, que tomó el nombre después.",
+          "narration_en": "First they were the White Stockings. Yes, like the city's other team, which picked up the name later.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Luego fueron los Potros de Anson, por su mánager y estrella, Cap Anson.",
+          "narration_en": "Then they were Anson's Colts, after their manager and star, Cap Anson.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Cuando Anson se fue, los periódicos les pusieron un apodo muy triste: los Huérfanos.",
+          "narration_en": "When Anson left, the newspapers gave them a very sad nickname: the Orphans.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1897",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos dos llegó otro mánager y armó un equipo de puros muchachos. Un diario los llamó Cubs, cachorros.",
+          "narration_en": "In nineteen oh two a new manager arrived and built a team of youngsters. A newspaper called them the Cubs.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1902",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pocos años después, en mil novecientos ocho, ya llevaban un osito en el uniforme. Y ganaron la Serie Mundial.",
+          "narration_en": "A few years later, in nineteen oh eight, there was a little bear on their uniform. And they won the World Series.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El color que otro equipo dejó",
+      "capitulo_en": "The color another team dropped",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/boston-red-sox-team-name-history",
+        "https://sabr.org/gamesproj/game/april-14-1908-boston-wins-first-game-as-the-red-sox-after-formal-name-change/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Cómo consiguió Boston sus medias rojas? Otro equipo de la ciudad las dejó, y alguien fue más rápido.",
+          "narration_en": "How did Boston get its red socks? Another team in town gave them up, and somebody was quick.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El equipo nació en mil novecientos uno, y durante siete temporadas no tuvo un nombre oficial.",
+          "narration_en": "The team was born in nineteen oh one, and for seven seasons it had no official name.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "7"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En la misma ciudad había otro club, el de la Liga Nacional, y ese sí usaba calcetas rojas.",
+          "narration_en": "In the same city there was another club, in the National League, and that one did wear red stockings.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos siete, ese club decidió quitarse el rojo. El dueño del otro, John Taylor, se enteró.",
+          "narration_en": "In nineteen oh seven, that club decided to drop the red. The other team's owner, John Taylor, heard about it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1907",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En diciembre pidió uniformes con medias rojas y anunció el nombre nuevo: Red Sox, las medias rojas.",
+          "narration_en": "That December he ordered uniforms with red stockings and announced the new name: the Red Sox.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El catorce de abril de mil novecientos ocho jugaron su primer partido con ese nombre. Lanzó Cy Young, y ganaron tres a uno.",
+          "narration_en": "On April fourteenth, nineteen oh eight, they played their first game under that name. Cy Young pitched, and they won three to one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El elefante de los Atléticos",
+      "capitulo_en": "The Athletics' elephant",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/oakland-athletics-elephant-logo-origin",
+        "https://baseballhall.org/discover/elephant-in-the-room"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el equipo de los Atléticos tiene un elefante, que no es precisamente ligero? Por un insulto.",
+          "narration_en": "Why do the Athletics have an elephant, which isn't exactly light on its feet? Because of an insult.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos dos jugaban en Filadelfia. John McGraw, mánager de los Gigantes de Nueva York, se burló de ellos.",
+          "narration_en": "In nineteen oh two they played in Philadelphia. John McGraw, manager of the New York Giants, made fun of them.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1902",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Dijo que eran un elefante blanco: en inglés y en español, algo que sale carísimo y no sirve para nada.",
+          "narration_en": "He said they were a white elephant: something that costs a fortune and is no use at all.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Connie Mack, el jefe de los Atléticos, no se enojó. Adoptó el elefante como símbolo, y ese mismo año ganaron su liga.",
+          "narration_en": "Connie Mack, who ran the Athletics, didn't get angry. He adopted the elephant, and that same year they won their league.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos cinco se encontraron los dos en la Serie Mundial. Antes de empezar, Mack le regaló a McGraw la estatuilla de un elefante blanco.",
+          "narration_en": "In nineteen oh five the two met in the World Series. Before it began, Mack gave McGraw a white elephant statue.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1905",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El equipo cambió de ciudad varias veces, y el elefante también regresó: sigue siendo su mascota.",
+          "narration_en": "The team changed cities several times, and the elephant came back too: it's still their mascot.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Cuatro letras para Nueva York",
+      "capitulo_en": "Four letters for New York",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/new-york-mets-team-name-history",
+        "https://sabr.org/journal/article/the-name-is-mets-just-plain-mets/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde sale la palabra Mets? Es el recorte de una palabra larguísima: Metropolitans.",
+          "narration_en": "Where does the word Mets come from? It's a very long word cut short: Metropolitans.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "A finales de los cincuenta, Nueva York perdió dos equipos de golpe: los Dodgers y los Gigantes se fueron a California.",
+          "narration_en": "In the late fifties, New York lost two teams at once: the Dodgers and the Giants left for California.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Joan Payson, la dueña, recibió permiso para armar un equipo nuevo. Faltaba ponerle nombre.",
+          "narration_en": "Joan Payson, the owner, got approval to put together a new team. All it needed was a name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "A ella le gustaba más otro: Meadowlarks, un pájaro de las praderas. Pero en mayo de mil novecientos sesenta y uno ganó Mets.",
+          "narration_en": "She preferred a different one: Meadowlarks, after a bird. But in May of nineteen sixty-one, Mets won.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1961",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Era corto, cabía en los titulares y recordaba a un equipo de la ciudad del siglo diecinueve.",
+          "narration_en": "It was short, it fit in headlines and it recalled a nineteenth-century team from the city.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "4"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Los colores también tienen historia: el azul es de los Dodgers y el naranja, de los Gigantes. Así nadie se sentía huérfano.",
+          "narration_en": "The colors have a story too: the blue is from the Dodgers and the orange from the Giants. That way nobody felt left behind.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El equipo que se llama dos veces igual",
+      "capitulo_en": "The team with the same name twice",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/los-angeles-angels-team-name-history",
+        "https://en.wikipedia.org/wiki/History_of_the_Los_Angeles_Angels"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te has fijado que los Angels de Los Ángeles se llaman lo mismo dos veces? Los Ángeles de Los Ángeles.",
+          "narration_en": "Have you noticed the Los Angeles Angels have the same name twice? In Spanish, it's the Angels of the Angels.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "La ciudad tiene nombre en español, y los equipos de béisbol de ahí simplemente lo tradujeron.",
+          "narration_en": "The city has a Spanish name, and its baseball teams simply translated it into English.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Y la idea es viejísima: hubo un club con ese nombre desde mil ochocientos noventa y dos.",
+          "narration_en": "And the idea is very old: there was a club with that name back in eighteen ninety-two.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1892",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos sesenta y uno, un cantante y actor de películas de vaqueros, Gene Autry, fundó el equipo de grandes ligas.",
+          "narration_en": "In nineteen sixty-one, a singer and star of cowboy movies, Gene Autry, founded the big league team.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1961",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero el nombre no era libre. Le pertenecía al dueño de los Dodgers, y Autry tuvo que comprárselo.",
+          "narration_en": "But the name wasn't free. It belonged to the owner of the Dodgers, and Autry had to buy it from him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Después fueron Angels de California y Angels de Anaheim. Hoy volvieron al principio, con el nombre repetido.",
+          "narration_en": "Later they were the California Angels and the Anaheim Angels. Today they're back where they started, with the double name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El consejo de un astronauta",
+      "capitulo_en": "An astronaut's advice",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/houston-astros-team-name-history",
+        "https://en.wikipedia.org/wiki/History_of_baseball_team_nicknames"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién ayudó a escoger el nombre de los Astros de Houston? Un astronauta de verdad.",
+          "narration_en": "Who helped choose the name of the Houston Astros? A real astronaut.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El equipo nació en mil novecientos sesenta y dos con otro nombre: Colt cuarenta y cinco, como el revólver.",
+          "narration_en": "The team was born in nineteen sixty-two with another name: the Colt forty-fives, like the revolver.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1962",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pero la fábrica del revólver empezó a poner peros por el uso de su marca.",
+          "narration_en": "But the company that made the revolver began to object over the use of its brand.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El dueño, Roy Hofheinz, dudaba entre dos opciones, Stars y Astros, y le preguntó a su amigo Alan Shepard.",
+          "narration_en": "The owner, Roy Hofheinz, was torn between two options, Stars and Astros, and he asked his friend Alan Shepard.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Shepard había sido el primer estadounidense en el espacio. Eligió Astros, que suena a astronautas.",
+          "narration_en": "Shepard had been the first American in space. He picked Astros, which sounds like astronauts.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo estrenaron en mil novecientos sesenta y cinco, junto con su estadio techado, el Astrodome. Y Houston ya era la ciudad de la NASA.",
+          "narration_en": "It debuted in nineteen sixty-five, along with their domed stadium, the Astrodome. And Houston was already NASA's city.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1965",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La realeza que era de vacas",
+      "capitulo_en": "The royalty that was about cattle",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/kansas-city-royals-team-name-origin",
+        "https://en.wikipedia.org/wiki/History_of_the_Kansas_City_Royals"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿A qué rey le deben su nombre los Royals de Kansas City? A ninguno. Se lo deben a las vacas.",
+          "narration_en": "Which king are the Kansas City Royals named after? None. They're named after cattle.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Cuando la ciudad consiguió equipo, hicieron un concurso, y llegaron unas diecisiete mil propuestas.",
+          "narration_en": "When the city got its team, there was a contest, and about seventeen thousand suggestions came in.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "17000"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Hubo ideas como las Mulas. Ganó Sanford Porte, que propuso Royals.",
+          "narration_en": "There were ideas like the Mules. The winner was Sanford Porte, who suggested Royals.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "No pensaba en coronas. Pensaba en el American Royal, la gran feria de ganado que se hace cada año en la ciudad.",
+          "narration_en": "He wasn't thinking of crowns. He was thinking of the American Royal, the big livestock show held in the city every year.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "La directiva votó: seis a favor y uno en contra. El que votó en contra fue el dueño, Ewing Kauffman.",
+          "narration_en": "The board voted: six in favor and one against. The one against was the owner, Ewing Kauffman.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con el tiempo le gustó. Y como el escudo lleva una corona, casi todo el mundo sigue pensando en reyes.",
+          "narration_en": "In time he came to like it. And since the logo has a crown, almost everyone still thinks of kings.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los padres de San Diego",
+      "capitulo_en": "The fathers of San Diego",
+      "deporte": "beisbol",
+      "fuentes": [
+        "https://www.mlb.com/news/san-diego-padres-team-name-origin",
+        "https://en.wikipedia.org/wiki/San_Diego_Padres"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un equipo de Estados Unidos se llama Padres, en español? Por unos frailes.",
+          "narration_en": "Why does a team in the United States have a Spanish name, Padres? Because of some friars.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil setecientos sesenta y nueve, frailes franciscanos fundaron en San Diego la primera misión española de California.",
+          "narration_en": "In seventeen sixty-nine, Franciscan friars founded the first Spanish mission in California, in San Diego.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1769",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un equipo de ligas menores tomó de ahí su nombre en mil novecientos treinta y seis, cuando se mudó a la ciudad.",
+          "narration_en": "A minor league team took its name from them in nineteen thirty-six, when it moved to the city.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1936",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Y en mil novecientos sesenta y nueve, justo doscientos años después de la misión, los Padres llegaron a las grandes ligas.",
+          "narration_en": "And in nineteen sixty-nine, exactly two hundred years after the mission, the Padres reached the big leagues.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "200"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Su mascota es un fraile sonriente, con sandalias y una cuerda en la cintura, que batea con todas sus ganas.",
+          "narration_en": "Their mascot is a smiling friar, with sandals and a rope around his waist, swinging a bat as hard as he can.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Cuando el equipo gana en casa, el fraile toca una campana, como las de la misión.",
+          "narration_en": "When the team wins at home, the friar rings a bell, like the ones at the mission.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Tranvías, titulares, calcetas y vacas. Casi ningún equipo se llama así por lo que uno pensaría.",
+      "narration_en": "Trolleys, headlines, socks and cattle. Hardly any team got its name the way you'd think.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon",
+        "accion": "presentar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál es tu equipo, y cuál origen no te esperabas? Cuéntanos en los comentarios.",
+      "narration_en": "What's your team, and which origin surprised you? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

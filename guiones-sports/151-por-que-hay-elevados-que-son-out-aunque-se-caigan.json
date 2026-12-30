@@ -1,0 +1,90 @@
+{
+  "slug": "por-que-hay-elevados-que-son-out-aunque-se-caigan",
+  "deporte": "beisbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué hay elevados que son out aunque se caigan? ⚾",
+  "title_en": "Why are some pop-ups an out even if they drop? ⚾",
+  "miniatura": "Out aunque se caiga",
+  "description_es": "La regla del infield fly evita que el defensa deje caer un elevado fácil a propósito para sacar dos outs. Vale con corredores en primera y segunda, o casa llena, y menos de dos outs.",
+  "description_en": "The infield fly rule stops a fielder from dropping an easy pop-up on purpose to get two outs. It applies with runners on first and second, or bases loaded, and fewer than two outs.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Infield_fly_rule",
+    "https://sabr.org/journal/article/revisiting-the-origin-of-the-infield-fly-rule/"
+  ],
+  "verificado": "2026-12-29: qué evita, corredores en primera y segunda y menos de dos outs, out cantado por el umpire (Wikipedia y SABR). El año de origen varía entre fuentes (1894 o 1895) y no se dice.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué en el béisbol hay elevados que son out aunque nadie los atrape? Para evitar una trampa.",
+      "narration_en": "Why are some pop-ups in baseball an out even if nobody catches them? To stop a trick.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Con corredores en primera y segunda, el defensa dejaba caer la pelota a propósito.",
+      "narration_en": "With runners on first and second, the fielder would drop the ball on purpose.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "guante_beisbol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Los corredores no sabían si correr, y él sacaba a dos en vez de uno.",
+      "narration_en": "The runners didn't know whether to run, and the fielder got two of them out instead of one.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "pelota_beisbol",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "JUGADORES",
+          "etiqueta_en": "PLAYERS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Por eso, si el elevado es fácil, el umpire canta out antes de que caiga.",
+      "narration_en": "So if it's an easy pop-up, the umpire calls the out before it lands.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Se llama infield fly. ¿Te ha confundido? Comenta.",
+      "narration_en": "It's called the infield fly rule. Has it ever confused you? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

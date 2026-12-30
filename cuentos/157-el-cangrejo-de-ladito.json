@@ -1,0 +1,212 @@
+{
+  "slug": "el-cangrejo-de-ladito",
+  "theme": "hay muchas maneras",
+  "setting": "la playa",
+  "moral_es": "hay muchas maneras de hacer las cosas y todas pueden llegar",
+  "title_es": "¡Kiki y el cangrejo que camina de lado! 🦀",
+  "title_en": "Kiki and the Sideways Crab! 🦀",
+  "description_es": "¿Tu peque hace las cosas a su manera? Kiki quiere enseñarle a un cangrejo a caminar derecho y termina bailando de ladito. Un cuento sobre respetar que cada quien es distinto.",
+  "description_en": "Does your little one do things their own way? Kiki tries to teach a crab to walk straight and ends up dancing sideways. A story about respecting differences.",
+  "scenes": [
+    {
+      "narration_es": "¡Tic, tic, tic! Un cangrejo camina de ladito por la arena.",
+      "narration_en": "Tick, tick, tick! A crab is walking sideways across the sand.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Así no se camina! —dijo Kiki—. ¡Es para adelante, mira!",
+      "narration_en": "\"That's not how you walk!\" said Kiki. \"You go forward, look!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "El cangrejo lo intentó y… ¡plof! Se enredó con sus patitas.",
+      "narration_en": "The crab gave it a try and… plop! It got its legs all tangled.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¿Y si nosotros probamos a su manera? —preguntó Enty.",
+      "narration_en": "\"What if we try it the crab's way?\" asked Enty.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.76,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "¡Tic, tic, tic! Todos de ladito. ¡Esto parece un baile!",
+      "narration_en": "Tick, tick, tick! Everybody sideways. It feels just like dancing!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¡Llegamos igual, y bailando! —rio Kiki—. ¿Otra vez de ladito?",
+      "narration_en": "\"We got there too, and dancing!\" laughed Kiki. \"Sideways one more time?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "por-que-las-bicis-de-pista-no-tienen-frenos",
+  "deporte": "ciclismo",
+  "tema": "ciencia",
+  "title_es": "¿Por qué las bicis de velódromo no tienen frenos? 🚴",
+  "title_en": "Why don't velodrome bikes have brakes? 🚴",
+  "miniatura": "¡Bicis sin frenos!",
+  "description_es": "En la pista todos ruedan muy pegados, y un frenazo tiraría a los de atrás. La rueda va fija a los pedales, así que la velocidad se controla con las piernas.",
+  "description_en": "On the track everyone rides very close, and sudden braking would bring down the riders behind. The wheel is fixed to the pedals, so speed is controlled with the legs.",
+  "hashtags": [
+    "Ciclismo",
+    "Velodromo",
+    "Bicicleta",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.cyclingnews.com/features/track-bike-vs-road-bike-understanding-the-differences",
+    "https://biketips.com/what-is-a-track-bike-explained-by-a-pro/"
+  ],
+  "verificado": "2026-12-29: sin frenos y con piñón fijo, no se puede dejar de pedalear y se baja la velocidad resistiendo los pedales (Cyclingnews y BikeTips); frenar de golpe en grupo sería más peligroso (BikeTips).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las bicis de velódromo no tienen frenos? Porque frenar de golpe sería más peligroso.",
+      "narration_en": "Why don't velodrome bikes have brakes? Because braking hard would be more dangerous.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Todos ruedan muy pegados: si uno frena en seco, se caen los de atrás.",
+      "narration_en": "Everyone rides very close: if one brakes suddenly, the riders behind go down.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "peloton": true
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Tampoco pueden dejar de pedalear: si la rueda gira, los pedales también.",
+      "narration_en": "They can't stop pedaling either: if the wheel turns, so do the pedals.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Para bajar la velocidad, aguantan con las piernas el empuje de los pedales.",
+      "narration_en": "To slow down, they hold back the pedals with their legs.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "O sea, el freno son las piernas. ¿Te subirías a una bici sin frenos? Comenta.",
+      "narration_en": "So the brakes are their legs. Would you ride a bike with no brakes? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

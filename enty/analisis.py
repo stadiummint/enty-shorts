@@ -97,7 +97,10 @@ def _get(url: str, **params) -> dict:
 
 
 def facebook(fid: str) -> dict:
-    d = _get(f"{GRAPH}/{fid}", fields="views,length,permalink_url,likes.summary(true),comments.summary(true)")
+    campos = "views,length,permalink_url,likes.summary(true)"
+    d = _get(f"{GRAPH}/{fid}", fields=f"{campos},comments.summary(true)")
+    if "error" in d:   # con comentarios de otros, Meta niega todo si la llave no puede leerlos
+        d = _get(f"{GRAPH}/{fid}", fields=campos)
     ins = _get(f"{GRAPH}/{fid}/video_insights")
     m = {}
     for it in ins.get("data", []):

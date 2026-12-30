@@ -166,7 +166,9 @@
     "publicar_en": "2026-12-29T19:00:00Z",
     "segundos": 527.2,
     "description_es": "Unos mineros que llevaron el fútbol a Hidalgo, un barco que le dio sus colores a Boca, un capitán que dejó el Mundial por un examen y un Azteca lleno para ver a mujeres en 1971. Diez historias verificadas con dos fuentes o más.",
-    "largo": true
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-29T18:25:30Z"
   },
   {
     "date": "2026-12-29",

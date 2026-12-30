@@ -1318,6 +1318,8 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
         blanco = plan["camiseta"] == "blanco"         # en tenis, de blanco es de pies a cabeza (Wimbledon)
         P.EQUIPOS[mio] = (color, antes[1] if not blanco else (0.9, 0.9, 0.9) if deporte == "tenis" else (0.02, 0.05, 0.15))
     sede = sedes_lab3d.ficha(plan)
+    if campo_png and sede and sede.get("tipo") == "springfield":
+        campo_png = sedes_lab3d.duela(E.TEX / "duela_1891.png")
     dentro = sede and (sede["lugar"] in BAJO_TECHO)
     DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "lodo", *DE_CIVIL, *BAJO_TECHO}
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
@@ -1514,6 +1516,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             R.mangas(act, E.material("lab_manga_" + "_".join(f"{c:.2f}" for c in playera), playera, 0.6))
         elif ficha:
             pass
+        elif getattr(p, "abrigado", False):                  # en el hielo, con mangas y no de tirantes
+            R.mangas(act, E.material(f"lab_manga_{i}", playera, 0.7))
         elif i == 0 and plan.get("pelo") == "corto":
             R.pelo_corto(act)
         elif not corriendo and act.nombre == "rain":      # en las carreras el viento la lleva estirada hacia atrás
@@ -3501,10 +3505,14 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _juntos(plan, deporte, frames, fps)
     if accion == "senalar":
         return _senala(plan, deporte, frames, fps)
+    if accion == "trabajar" and lugar == "hielo":
+        return H.limpiar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
+    if lugar == "parque":
+        return _parque(plan, frames, fps)
     if lab3d.de_portero(plan):
         return H.portero(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if lugar == "alberca" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
-        return W.nado(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4))
+        return W.nado(plan, frames, fps, lambda x, piso, y=None: _cifra(plan, x, piso, fps, maximo=3.4, y=y))
     if lugar == "tenis" and accion in lab3d.JUGADA:
         return N.peloteo(plan, frames, fps, lambda x, piso, y=None: _cifra(plan, x, piso, fps, maximo=4.2, y=y))
     if lugar == "tenis" and accion in ("presentar", "sostiene") and (obj or "pelota_tenis") in N.SUYOS:
@@ -3649,6 +3657,36 @@ def _festejo(plan, frames, fps):
     arriba = _cifra(plan, 0.0, piso, fps, maximo=3.8)
     return {**PLANO_MEDIO, "ancho": 1.6 + 0.6 * (n - 1), "puntos": puntos, "toma": 4,
             "mira_z": (0.25 + max(arriba, 4.9)) / 2}
+
+
+def _parque(plan, frames, fps):
+    """El campo hecho parque: el perro olfatea el objeto en el pasto, su dueño lo mira de pie y atrás está el picnic. Con
+    `festejar`, el perro brinca y el dueño también."""
+    olfatea = plan.get("accion") != "festejar"
+    M.picnic(-1.0, 3.2, 3.0)
+    h, sitio, rumbo = 1.2, Vector((0.35, -0.95, 0)), math.radians(-14)
+    raiz, _ = M.perro(frames, fps, h, sitio[:2], rumbo, olfatea)
+    puntos = []
+    for q in ((-1.0, 0, 0.05), (-0.95, 0, 1.3), (0.95, 0, 0.05), (0.8, 0, 1.4)):
+        d = Matrix.Rotation(rumbo, 3, "Z") @ Vector((q[0] * h, 0, q[2] * h))
+        puntos.append(tuple(sitio + d))
+    nombre = plan.get("objeto")
+    if nombre:
+        r = 0.15 if nombre in PELOTAS else 0.3
+        donde = sitio + Matrix.Rotation(rumbo, 3, "Z") @ Vector((1.17 * h, 0.0, 0))
+        o = objeto3d(nombre, (donde.x, donde.y, r if nombre in lab3d.BALONES else 0.5), 2 * r if nombre in lab3d.BALONES else 1.0)
+        o["a_cuadro"] = "pie"
+    if plan.get("persona"):
+        p = P.Personaje("dueno", (-1.15, 0.55, 0), 2.1, mira=0.25, **P.prota())
+        if olfatea:
+            de_pie(p, 1, frames, fps, 1, 0.4, "jarras")
+        else:
+            p.dedos_actor, p.cara_actor = {"r": "puno", "l": "puno"}, "risa"
+            P.festejar(p, 1 - int(0.75 * fps), frames, fps, 0.0, 1.0, estilo="puno")
+        ojos = sitio + Vector((0.5, 0, 1.0))                      # mira a su perro y luego a la cámara
+        p.mirada = {f: (ojos.copy(), 1 - _suave(((f - 1) / fps - 1.1) / 0.4)) for f in range(1, frames + 1)}
+    arriba = _cifra(plan, 0.0, 4.7, fps, maximo=3.6)
+    return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "puntos": puntos, "mira_z": max(arriba, 4.4) / 2}
 
 
 def _riego(plan, frames, fps):
@@ -4097,7 +4135,8 @@ def _marco_presenta(plan, fps):
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
     # sin palabra debajo, el número y el título bajaban hasta la frente de quien habla
     # (y con la palabra arriba del número, tampoco queda renglón entre la cabeza y la cifra)
-    arriba = _cifra(plan, 0.0, 4.75 if plan.get("palabra") and not plan.get("palabra_arriba") else 5.9, fps, maximo=3.4, y=0.0)
+    # el 4.75 de antes dejaba la palabra a 0.09 de la coronilla de Snow: «METROS» le tapaba la frente a Naismith (092, 29 dic)
+    arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO if plan.get("palabra") and not plan.get("palabra_arriba") else 5.9, fps, maximo=3.4, y=0.0)
     # de cerca: plano medio, cortado a medio muslo (de cuerpo entero el balón se perdía, y el corte de antes caía justo en
     # las rodillas: L58 y 186)
     return {**PLANO_MEDIO, "ancho": 1.3, "toma": 4, "mira_z": (1.9 + arriba) / 2 if con_cifra else 3.4, "plano": "medio",

@@ -1,0 +1,241 @@
+{
+  "slug": "el-gran-hojon",
+  "theme": "jugar a disfrazarse",
+  "setting": "el huerto al atardecer",
+  "moral_es": "con cualquier disfraz, por dentro sigues siendo tú",
+  "title_es": "¿Quién se esconde bajo la hoja, Kiki? 🍃",
+  "title_en": "Who's Hiding Under That Leaf, Kiki? 🍃",
+  "description_es": "¿A tu peque le encanta disfrazarse? Alguien sale al huerto con un sombrero de hoja y nadie sabe quién es. Un cuento divertido sobre jugar, imaginar y ser uno mismo.",
+  "description_en": "Does your little one love dressing up? Someone walks into the orchard in a leaf hat and nobody knows who it is. A playful story about pretending and being yourself.",
+  "scenes": [
+    {
+      "narration_es": "¡Buuu! Alguien salió al huerto con un sombrero de hoja rarísimo.",
+      "narration_en": "Boo! Someone came into the orchard wearing a very strange leaf hat.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Soy el Gran Hojón! ¿A que no adivinan quién soy?",
+      "narration_en": "\"I am the Great Leafy One! Bet you can't guess who I am!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.26,
+          "tamano": "grande",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¿Eres un árbol? —preguntó Kiki—. ¿Eres una lechuga con patas?",
+      "narration_en": "\"Are you a tree?\" asked Kiki. \"Are you a lettuce with legs?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.26,
+          "tamano": "grande",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Lumi se acercó calladita y le dio un abrazo. Mmm…",
+      "narration_en": "Lumi came over quietly and gave the leafy one a hug. Mmm…",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.64,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.35,
+          "tamano": "grande",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Eres Enty! Nadie más abraza así de calientito —dijo Lumi.",
+      "narration_en": "\"You're Enty! Nobody else gives such warm hugs,\" said Lumi.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.26,
+          "tamano": "grande",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Enty le puso la hoja a Kiki. —¡Buuu! ¿Y yo quién soy?",
+      "narration_en": "Enty put the leaf on Kiki. \"Boo! And who am I?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "cabeza",
+          "color": "verde"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    }
+  ]
+}

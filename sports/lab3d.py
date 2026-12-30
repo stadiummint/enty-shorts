@@ -32,7 +32,7 @@ ACTIVO = os.getenv("ENTY_3D_LAB") == "1"
 
 # lugares donde ya hay escenario 3D: la cancha de su deporte (escena3d.escenario) o un set propio del laboratorio
 CANCHAS = {"estadio": "futbol", "diamante": "beisbol", "hielo": "hockey", "carretera": "ciclismo", "pista": "atletismo",
-           "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis", "playa": "voleibol", "lodo": "futbol"}
+           "alberca": "natacion", "gimnasio": "basquet", "golf": "golf", "tenis": "tenis", "playa": "voleibol", "lodo": "futbol", "parque": "golf"}
 SETS = {"pregunta", "objeto", "bandera", "taller", "fabrica", "comparacion", "imprenta"}
 # deportes que comparten lugar: en el resto, el lugar manda (natación «en el mar» de un Short de deporte general
 # sale en la alberca, no en el estadio de fútbol que tocaría al deporte general)
@@ -51,8 +51,9 @@ def deporte_de(plan: dict, deporte: str) -> str:
 
 # acciones que el laboratorio actúa; None (o patear/correr/patinar…) es la jugada del deporte de siempre
 ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar", "juntos"}
-DE_UN_LUGAR = {"croquet": ("golf",), "lanzar": ("diamante", "pista", "estadio")}       # acciones que solo tienen sentido en su lugar
+DE_UN_LUGAR = {"croquet": ("golf",), "lanzar": ("diamante", "pista", "estadio"), "trabajar": ("hielo",), "olfatear": ("parque",)}       # acciones que solo tienen sentido en su lugar
 JUGADA = {None, "patear", "correr", "patinar"}
+ESTILOS = {"", "crol", "pecho", "espalda", "mariposa"}         # cómo se nada (sports/alberca_lab3d.py); "" es el crol de siempre
 
 
 PATRONES = {"", "rayas", "aros", "mitades", "franja_pecho"}      # los dibujos de playera que sabe pintar sets_lab3d._tela_camiseta
@@ -228,6 +229,8 @@ def _falta_elenco(plan: dict, deporte: str) -> list[str]:
     f = fichas(plan)
     papel = {"persona": "prota", "acompana": "acompana", "equipo": "prota", "rival": "rival"}
     for campo, cual in papel.items():
+        if campo == "persona" and plan.get(campo) is True and plan.get("lugar") == "parque":
+            continue                         # `persona: true`: alguien cualquiera junto al perro
         if plan.get(campo) and cual not in f:
             out.append(f"campo {campo}")
     if plan.get("rival") and plan.get("accion") not in ("juntos", "festejar") and not de_portero(plan):       # solo ahí se ve a los de enfrente
@@ -253,13 +256,13 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", 
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
-                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "raqueta", "jabalina",     # tenis_lab3d y modelos_lab3d
+                          "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "canasta_duraznos", "raqueta", "jabalina",     # tenis_lab3d y modelos_lab3d
                           "copa_mundial", "jules_rimet", "jarra_clarete", "bota_oro", "periodico"}      # trofeos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo",
              "balon_1930": "balon_cafe", "medalla_1968": "medalla",
-             "banderitas": "goggles", "canasta_sin_red": "canasta", "canasta_duraznos": "canasta"}
+             "banderitas": "goggles", "canasta_sin_red": "canasta"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
@@ -267,7 +270,7 @@ SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
 CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador",
-          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico"}
+          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico", "estilo"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -406,7 +409,7 @@ def es_peloteo(plan: dict, deporte: str) -> bool:
 
 
 def es_tiro(plan: dict, deporte: str) -> bool:
-    """El tiro nuevo. También cuando el lugar todavía no tiene set (imprenta, parque…): la jugada vieja traía la portería chica."""
+    """El tiro nuevo. También cuando el lugar todavía no tiene set (uno nuevo en los guiones): la jugada vieja traía la portería chica."""
     return deporte == "futbol" and plan.get("accion") in (None, "patear") and \
         (plan.get("lugar") in ("estadio", "lodo") or plan.get("lugar") not in SETS | set(CANCHAS) | {None})
 
@@ -465,6 +468,8 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
                 out.append(f"palabra en la barra ({i['etiqueta']})")
     if plan.get("pelo") and plan["pelo"] not in PELOS:
         out.append(f"pelo {plan['pelo']}")
+    if plan.get("estilo", "") not in ESTILOS or plan.get("estilo") and lugar != "alberca":
+        out.append(f"estilo {plan['estilo']}")
     if plan.get("superficie", "dura") not in {"dura", *SUPERFICIES}:
         out.append(f"superficie {plan['superficie']}")
     if plan.get("sede") and not (sedes_lab3d.lista(plan["sede"]) and sedes_lab3d.ficha(plan)):
@@ -521,6 +526,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
             plan["aparato"] = "zapatos"     # o de los zapatos en la cancha mojada: primero los pies, pisando el charco
     if plan.get("lugar") == "alberca" and plan.get("accion") in JUGADA:
         plan.update(alberca(sc.get("narration_es", "").lower(), plan.get("cifra") or {}))
+        if re.search(r"\b(otros tres|tres) estilos\b", sc.get("narration_es", "").lower()):
+            plan["aparato"] = "estilos"     # «los otros tres estilos»: se ven los tres, uno por carril
     c = plan.get("cifra") or {}
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),

@@ -1,0 +1,192 @@
+{
+  "slug": "el-grunido-de-la-colina",
+  "theme": "desayunar bien",
+  "setting": "la colina",
+  "moral_es": "un buen desayuno le da energía a tu cuerpo",
+  "title_es": "¿Qué gruñe en la colina, Tito? 🍎",
+  "title_en": "What's Growling on the Hill, Tito? 🍎",
+  "description_es": "¿Tu peque quiere salir a jugar sin desayunar? Un gruñido misterioso asusta a los amigos y sale de donde menos esperan. Un cuento divertido sobre comer bien por la mañana.",
+  "description_en": "Does your little one skip breakfast to go play? A mysterious growl surprises the friends, and it comes from a very funny place. A playful story about eating a good breakfast.",
+  "scenes": [
+    {
+      "narration_es": "¡Grrr! ¿Oíste eso? Algo gruñe muy cerquita en la colina.",
+      "narration_en": "Grrr! Did you hear that? Something is growling close by on the hill.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "Lumi voló junto a Enty. ¡Grrr! ¡Ahí está otra vez!",
+      "narration_en": "Lumi flew right next to Enty. Grrr! There it is again!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.64,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—¿Será un oso? ¿Será un trueno? —preguntó Enty, muy quietito.",
+      "narration_en": "\"Is it a bear? Is it thunder?\" asked Enty, keeping very still.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Ejem —dijo Tito—. Es mi pancita. Hoy salí sin desayunar.",
+      "narration_en": "\"Ahem,\" said Tito. \"It's my tummy. I skipped breakfast today.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Ñam, ñam, ñam! Tito mordió una manzana y el gruñido se fue.",
+      "narration_en": "Yum, yum, yum! Tito took a bite of an apple and the growl went away.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¡Grrr! —¿Otra vez, Tito? —¡No! ¡Ahora fue mi pancita! —rio Enty.",
+      "narration_en": "Grrr! \"Again, Tito?\" \"No! That was my tummy this time!\" laughed Enty.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "enty"
+    }
+  ]
+}

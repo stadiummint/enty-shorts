@@ -1,0 +1,209 @@
+{
+  "slug": "la-piedra-de-regalo",
+  "theme": "un regalo que no esperabas",
+  "setting": "la nieve al atardecer",
+  "moral_es": "un regalo trae cariño aunque no sea lo que esperabas",
+  "title_es": "¿Una piedra de regalo para Lumi? 🎁",
+  "title_en": "A Rock for a Present, Lumi? 🎁",
+  "description_es": "¿Qué hacer cuando un regalo no es lo que esperábamos? Lumi recibe una piedra y no entiende por qué, hasta que llega el frío. Un cuento sobre agradecer y descubrir el cariño.",
+  "description_en": "What do we do when a gift isn't what we hoped for? Lumi gets a rock and doesn't know why, until the cold comes. A story about gratitude and finding the love in a gift.",
+  "scenes": [
+    {
+      "narration_es": "¡Ras, ras! Lumi abrió su regalo y adentro había… ¿una piedra?",
+      "narration_en": "Rip, rip! Lumi opened her present and inside there was… a rock?",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.35,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Lumi quería una estrella. Dijo gracias, pero muy bajito y sin ganas.",
+      "narration_en": "Lumi had wanted a star. She said thank you, but in a tiny, sad voice.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "¡Brrr! Empezó a nevar y su pancita se puso helada.",
+      "narration_en": "Brrr! It started to snow and her belly got icy cold.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Abraza la piedra —dijo Tito—. Toda la mañana la puse al sol.",
+      "narration_en": "\"Hug the rock,\" said Tito. \"I left it in the sun all morning long.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Estaba calientita! Lumi se acurrucó y su pancita brilló de contenta.",
+      "narration_en": "It was nice and warm! Lumi snuggled up and her belly glowed with joy.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.42,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Es el mejor regalo! Ven, Tito, aquí cabemos los dos.",
+      "narration_en": "\"It's the best present ever! Come, Tito, there's room for both of us.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "atardecer",
+        "clima": "nieve"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "lumi"
+    }
+  ]
+}

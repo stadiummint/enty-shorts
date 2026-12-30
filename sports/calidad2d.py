@@ -81,6 +81,12 @@ VOZ_PIDE = [
     (r"\bsin red\b", "basquet", "`lugar: objeto` con `objeto: canasta_sin_red`", lambda p: p.get("objeto") == "canasta_sin_red"),
     (r"durazno|canastas? con fondo|tenía fondo", "basquet", "`objeto: canasta_duraznos`", lambda p: p.get("objeto") == "canasta_duraznos"),
     (r"bajo los ojos", "americano", "`pintura_ojos: true`", lambda p: bool(p.get("pintura_ojos"))),
+    # revisión del 29 dic: la media luna, el foso y el pelotón que la voz explica nunca salieron en pantalla
+    (r"media luna", "futbol", "`porteria: true` con `area: media_luna`", lambda p: p.get("lugar") != "estadio" or (p.get("porteria") and p.get("area") == "media_luna")),
+    (r"punto penal", "futbol", "`porteria: true` (con `area: sin_punto` si todavía no existía)", lambda p: p.get("lugar") != "estadio" or p.get("porteria")),
+    (r"foso con agua|salta\w* el (agua|charco)|\bla ría\b", "atletismo", "`foso: true` en `pista`", lambda p: p.get("foso")),
+    (r"pelotón|(tan|muy) pegados", "ciclismo", "`peloton: true` en `carretera`", lambda p: p.get("peloton")),
+    (r"\b(maroma|voltereta)", "futbol", "`accion: maroma` en `estadio`", lambda p: p.get("lugar") != "estadio" or p.get("accion") == "maroma"),
     (r"\bmoto\b", "ciclismo", "`lugar: carretera` con `moto: true`", lambda p: bool(p.get("moto"))),
 ]
 # el dibujo hace otra cosa que la voz (revisión del 25 dic): un pitcher bateando, un pase pateado

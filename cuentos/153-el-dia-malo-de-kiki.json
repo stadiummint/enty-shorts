@@ -1,0 +1,181 @@
+{
+  "slug": "el-dia-malo-de-kiki",
+  "theme": "un día difícil",
+  "setting": "el bosque de noche",
+  "moral_es": "contar lo que pasó aligera un día difícil, y mañana empieza otro",
+  "title_es": "¡Kiki tuvo un día muy malo! 🌙",
+  "title_en": "Kiki Had a Very Bad Day! 🌙",
+  "description_es": "¿Tu peque llegó a la noche con un mal día encima? A Kiki todo le salió al revés y Tito la escucha con calma. Un cuento para dormir sobre soltar el día y empezar de nuevo.",
+  "description_en": "Did your little one have a rough day? Everything went wrong for Kiki, and Tito listens with patience. A bedtime story about letting the day go and starting fresh.",
+  "scenes": [
+    {
+      "narration_es": "¡Ay, ay, ay! Hoy a Kiki todo le salió al revés.",
+      "narration_en": "Oh no, oh no! Today everything went wrong for Kiki.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Se le cayó la fresa, se atoró su cometa y perdió la carrera.",
+      "narration_en": "She dropped her strawberry, her kite got stuck, and she lost the race.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.45,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.25,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "cometa",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ]
+    },
+    {
+      "narration_es": "—¡Quiero que este día se acabe ya! —dijo con ojitos tristes.",
+      "narration_en": "\"I just want this day to be over!\" she said with sad little eyes.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito se acercó despacito. —¿Quieres contarme? Yo te escucho.",
+      "narration_en": "Tito came over slowly. \"Do you want to tell me? I'm listening.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki le contó todo. Con cada palabra, el día pesaba menos.",
+      "narration_en": "Kiki told him everything. With every word, the day felt lighter.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Buenas noches, día malo —bostezó Kiki—. Mañana estreno uno nuevo.",
+      "narration_en": "\"Good night, bad day,\" yawned Kiki. \"Tomorrow I get a brand-new one.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

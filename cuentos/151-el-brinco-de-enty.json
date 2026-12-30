@@ -1,0 +1,190 @@
+{
+  "slug": "el-brinco-de-enty",
+  "theme": "superarte a ti mismo",
+  "setting": "el estanque",
+  "moral_es": "la mejor carrera es contra ti mismo",
+  "title_es": "¿Quién brinca más, Enty o la ranita? 🐸",
+  "title_en": "Who Jumps Farther, Enty or the Frog? 🐸",
+  "description_es": "¿Tu peque se compara con otros niños? Enty quiere brincar tan lejos como la ranita y Tito le da una idea mejor. Un cuento sobre avanzar a tu paso, sin compararte.",
+  "description_en": "Does your child compare themselves with others? Enty wants to jump as far as the little frog, and Tito has a better idea. A story about growing at your own pace.",
+  "scenes": [
+    {
+      "narration_es": "¡Boing! ¡Boing! La ranita brincó lejísimos. ¡Qué salto tan enorme!",
+      "narration_en": "Boing! Boing! The little frog jumped so far. What a huge leap!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.75,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Enty brincó también. ¡Plof! Cayó cerquita, muy cerquita.",
+      "narration_en": "Enty jumped too. Plop! He landed close, very, very close.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Nunca voy a brincar así —suspiró Enty, con la hojita caída.",
+      "narration_en": "\"I'll never jump like that,\" sighed Enty, with a droopy leaf.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal",
+          "hojita": "caida"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—No le ganes a la ranita —dijo Tito—. Gánale a tu brinco de ayer.",
+      "narration_en": "\"Don't try to beat the frog,\" said Tito. \"Beat the jump you made yesterday.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty puso una piedrita en su marca y… ¡boing! ¡La pasó!",
+      "narration_en": "Enty put a pebble on his mark and… boing! He jumped past it!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.6,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.25,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Le gané a mi brinco! Mañana muevo la piedrita otra vez.",
+      "narration_en": "\"I beat my own jump! Tomorrow I'll move the pebble again.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.5,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    }
+  ]
+}
