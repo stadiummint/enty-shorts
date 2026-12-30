@@ -606,11 +606,11 @@ def nado(plan: dict, frames: int, fps: int, cifra) -> dict:
     if not abajo:
         piso = 2.5
         if ap == "estilos":
-            cifra(-4.3, 1.5, 5.4)
+            cifra(-3.9, 1.5, 5.4)
         elif con_cifra:
             cifra(0.35, piso)
         if ap == "estilos":                                      # de frente y desde arriba: un carril y un estilo para cada quien
-            c = Vector((0.35, 0.9, 0.9))
+            c = Vector((0.85, 0.9, 0.9))
             r["tomas"] = [(1, frames, c + Vector((6.6, -5.6, 5.6)), c + Vector((6.0, -5.7, 5.2)), c, c, 32)]
             return r
         if con_cifra:

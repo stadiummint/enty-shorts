@@ -546,7 +546,7 @@ Antes de dar por buena una ficha se compara con fotos o cuadros de video de ese 
 - La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (29 dic, 100%, 345 de 345). Los guiones
   nuevos lo bajan: lo que falte cada día lo dice `python -m sports.lab3d --cola`. Todavía sin dibujo si un guion lo pide: el casco de
   americano, trapear y «trabajar» fuera del hielo.
-- Laboratorio 3D, de la crítica del 29 dic: nadando se ve más la gorra que la cara, porque el agua tapa a quien no está respirando; quienes
+- Laboratorio 3D, de la crítica del 29 dic: el brazo que nada pasa por encima de la corchera (154); nadando se ve más la gorra que la cara, porque el agua tapa a quien no está respirando; quienes
   raspan el hielo (114) van de manga corta; en `parque` hay una bandera de golf aunque la voz no hable de golf; el control de los pull
   requests mide con los muñecos y no con los actores, así que lo que solo pasa con la cabeza de Snow se busca con
   `ENTY_ACTOR_JUGADAS=todos` y el Blender 5.2.
