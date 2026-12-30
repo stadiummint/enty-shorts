@@ -4303,8 +4303,11 @@ class Laboratorio(unittest.TestCase):
         manos sobre el swing de producción: del golpe en adelante sus muñecas tendrían que desviarse hasta 54 grados más de
         lo que dan, y al terminar el bate queda envuelto en la espalda, a 135 grados del antebrazo (una muñeca no pasa de
         110). El laboratorio lleva su propio swing (`bateo_lab3d`, sin Blender): aquí se mide, cuadro por cuadro y con las
-        medidas del muñeco y de cada actor, que las dos manos alcanzan el mango, que el mango les pasa por la palma, que
-        ninguna muñeca pasa de lo que puede ni brinca, y que el codo no se cierra de más."""
+        medidas del muñeco y de cada actor, que la mano que lleva el bate alcanza el mango, que el mango le pasa por la
+        palma, que su muñeca no pasa de lo que puede ni brinca, y que el codo no se cierra de más. Lo llevan las dos manos
+        hasta que los brazos van largos; después del golpe la de arriba (la derecha) lo suelta (`suelta`) y lo lleva solo
+        la de abajo: con las dos, del golpe en adelante el bate acababa por fuerza junto a la cara (ver
+        `test_ni_el_bate_ni_los_punos_se_ven_junto_a_la_cara_de_quien_batea`)."""
         from sports import bateo_lab3d as B, manos_lab3d as M
         punto = lambda a, b: sum(x * y for x, y in zip(a, b))
         resta = lambda a, b: tuple(x - y for x, y in zip(a, b))
@@ -4316,9 +4319,11 @@ class Laboratorio(unittest.TestCase):
         for nombre, quien in medidas.items():
             antes = None
             for t in tiempos:
-                b = B.brazos(quien, B.pose(t))
+                p = B.pose(t)
+                b = B.brazos(quien, p)
                 self.assertAlmostEqual(largo(b["bate"]), 1.0, places=6)
-                for lado in "lr":
+                llevan = "lr" if p["suelta"] == 0.0 else "l"                # la de arriba lo suelta después del golpe
+                for lado in llevan:
                     m, donde = b[lado], (nombre, round(t, 3), lado)
                     self.assertLess(m["falta"], 1e-6, donde)                                  # la mano alcanza el mango
                     self.assertTrue(M.ABRE_MANGO[0] - 1e-6 <= m["abre"] <= M.ABRE_MANGO[1] + 1e-6, donde)
@@ -4327,23 +4332,28 @@ class Laboratorio(unittest.TestCase):
                     self.assertLess(largo(resta(centro, m["centro"])), 1e-6, donde)           # el mango le pasa por la palma
                     self.assertLess(abs(m["flexion"]), 1.0, donde)                            # la muñeca solo se desvía
                     self.assertEqual(M.sobra(m["flexion"], m["desvio"], M.MUNECA), 0.0, donde + (round(m["desvio"], 1),))
+                    # y no va justa: le sobran 6 grados a la muñeca y 12 al giro del antebrazo (lo que dicen las `CLAVES`)
+                    self.assertGreater(min(m["desvio"] + M.MUNECA["cubital"], M.MUNECA["radial"] - m["desvio"]), 6.0, donde)
                     if m["giro"] is not None:
                         self.assertEqual(M.sobra_giro(m["giro"]), 0.0, donde + (round(m["giro"], 1),))
+                        self.assertGreater(min(m["giro"] + M.GIRO["pronacion"], M.GIRO["supinacion"] - m["giro"]), 12.0, donde)
                     codo = 180.0 - angulo(resta(m["codo"], m["hombro"]), resta(m["muneca"], m["codo"]))
                     self.assertGreater(codo, M.CODO_CERRADO, donde)
-                    if antes is not None:
+                    if antes is not None and lado in antes["llevan"]:
                         a = antes[lado]
                         gira_el_bate = angulo(antes["bate"], b["bate"])
                         self.assertLess(abs(m["desvio"] - a["desvio"]), M.MAX_SALTO_MUNECA, donde)
                         self.assertLess(M._entre_manos(a["dedos"], a["palma"], m["dedos"], m["palma"], lado), gira_el_bate + 35.0, donde)
                         if m["giro"] is not None and a["giro"] is not None:
                             self.assertLess(abs(m["giro"] - a["giro"]), M.MAX_SALTO_GIRO, donde)
-                # las dos palmas van juntas sobre el mango y el pomo queda detrás de la de abajo (la izquierda)
-                entre = resta(b["r"]["centro"], b["l"]["centro"])
-                self.assertAlmostEqual(largo(entre), B.SEPARA * quien["nudillo"], places=6)
-                self.assertLess(angulo(entre, b["bate"]), 0.01)
+                # mientras lo llevan las dos, las palmas van juntas sobre el mango; el pomo queda siempre detrás de la de
+                # abajo (la izquierda)
+                if "r" in llevan:
+                    entre = resta(b["r"]["centro"], b["l"]["centro"])
+                    self.assertAlmostEqual(largo(entre), B.SEPARA * quien["nudillo"], places=6)
+                    self.assertLess(angulo(entre, b["bate"]), 0.01)
                 self.assertGreater(punto(resta(b["l"]["centro"], b["pomo"]), b["bate"]), 0.4 * B.SEPARA * quien["nudillo"])
-                antes = b
+                antes = dict(b, llevan=llevan)
         # del pomo al origen del bate de producción (`personaje3d.bate_beisbol`: el pomo va 0.07 detrás de él)
         produccion = (ROOT / "sports/personaje3d.py").read_text(encoding="utf-8").split("\ndef bate_beisbol(")[1].split("\ndef ")[0]
         self.assertIn(f'_pomo", b, 0.03 * s, m, (0, 0, {B.POMO} * s)', produccion)
@@ -4351,13 +4361,244 @@ class Laboratorio(unittest.TestCase):
         for clave in ("bateo_lab3d", "manos_lab3d.puno_en_mango"):
             self.assertIn(clave, guia)
 
+    def test_la_mano_de_arriba_suelta_el_bate_despues_del_golpe(self):
+        """29 dic. Con las dos manos en el bate hasta el final, la cámara de la escena (que ve al bateador de perfil, por su
+        lado derecho) veía los puños o el bate junto a la cara: se probaron tres finales y tres búsquedas a ciegas, y de
+        las posturas que aguantan las muñecas la mejor dejaba el bate a menos de 1 cm de la barbilla en alguna de las
+        cinco cámaras. Como muchos bateadores, el del laboratorio suelta la mano de arriba (la derecha) ya que los brazos
+        van largos, y la de abajo se lleva el bate. Aquí se mide cómo la suelta: después del golpe, poco a poco y sin
+        volver a tomarlo; su muñeca sigue al mango al principio (no se frena en seco al soltar) y se recoge delante del
+        cuerpo, con el codo doblado, mientras termina el swing; baja a colgar a su lado hasta que se endereza, todo sin
+        tirones; el brazo le alcanza y no se le cierra el codo en ningún cuadro; el bate no le pasa por ese brazo; la
+        mano se va con su antebrazo, sin que la muñeca se le quiebre ni dé un brinco al soltar; y en ningún cuadro pasa
+        junto a la cadera ni a la panza. Yéndose a colgar en cuanto soltaba, la mano cruzaba por delante de la cadera con
+        el codo doblado y los dedos hacia ella: a la actriz, de brazos cortos y hombros angostos, le pasaba hasta 6 cm
+        por dentro del pantalón y el vestir se la sacaba de golpe (MANO_A_BRINCOS: 7 cm en un cuadro; 128, cuadros 38 a
+        40), y al actor alto le rozaba la orilla de la playera (visto de cerca)."""
+        from sports import bateo_lab3d as B, manos_lab3d as M
+        punto = lambda a, b: sum(x * y for x, y in zip(a, b))
+        resta = lambda a, b: tuple(x - y for x, y in zip(a, b))
+        angulo = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, punto(M._uni(a), M._uni(b))))))
+
+        def entre_segmentos(p1, q1, p2, q2):
+            """Lo menos que hay entre dos segmentos, a puro muestreo (basta para medir centímetros)."""
+            return min(math.dist(M._mas(p1, resta(q1, p1), i / 24), M._mas(p2, resta(q2, p2), j / 24)) for i in range(25) for j in range(25))
+
+        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        fps = 30
+        cuadros = list(range(-28, 260))
+        sueltas = [B.pose(k / fps)["suelta"] for k in cuadros]
+        # cuándo: con las dos manos hasta que los brazos van largos (0.06 s); la suelta enseguida y ya no lo vuelve a tomar
+        self.assertTrue(0.06 < B.SUELTA < 0.125, B.SUELTA)
+        self.assertEqual(max(v for v, k in zip(sueltas, cuadros) if k / fps <= B.SUELTA), 0.0)
+        self.assertEqual(B.pose(0.06)["suelta"], 0.0)
+        self.assertEqual(sueltas[-1], 1.0)
+        self.assertEqual(B.pose(B.SUELTA + B.SE_VA)["suelta"], 1.0)
+        pasos = [b - a for a, b in zip(sueltas, sueltas[1:])]
+        self.assertGreaterEqual(min(pasos), 0.0)
+        self.assertGreaterEqual(B.SE_VA, 0.3)                                     # sin prisa: tres décimas o más
+        self.assertLess(max(pasos), 1.6 / (B.SE_VA * fps))                        # y sin escalones
+        for nombre, quien in medidas.items():
+            alcance = quien["brazo"] + quien["antebrazo"]
+            rastro = {"l": [], "r": []}
+            antes = None
+            for k in cuadros:
+                p = B.pose(k / fps)
+                b = B.brazos(quien, p)
+                self.assertEqual(b["suelta"], p["suelta"])
+                m = b["r"]
+                # la mano va con su antebrazo: ni la muñeca ni el giro del antebrazo pasan de lo que pueden, tampoco al
+                # soltar, y de un cuadro al siguiente no brincan (del último cuadro en el mango al primero ya suelta, tampoco)
+                ante = resta(m["muneca"], m["codo"])
+                flexion, desvio = M.doblez(ante, m["dedos"], m["palma"], "r")
+                gira = M.giro(resta(m["codo"], m["hombro"]), ante, m["dedos"], m["palma"], "r")
+                self.assertEqual(M.sobra(flexion, desvio), 0.0, (nombre, k, flexion, desvio))
+                self.assertEqual(M.sobra_giro(gira), 0.0, (nombre, k, gira))
+                if antes is not None:
+                    self.assertLess(math.hypot(flexion - antes[0], desvio - antes[1]), M.MAX_SALTO_MUNECA, (nombre, k))
+                    self.assertLess(abs(gira - antes[2]), M.MAX_SALTO_GIRO, (nombre, k))
+                antes = (flexion, desvio, gira)
+                if p["suelta"] > 0.0:
+                    # y quien lo actúa pone su muñeca donde va esa: el agarre de esos cuadros es el de la mano que se va
+                    va = M.muneca_de(m["centro"], m["dedos"], m["palma"], M.PALMA * quien["nudillo"], quien["palma"], B.R_MANGO)
+                    self.assertLess(math.dist(va, m["muneca"]), 1e-6, (nombre, k))
+                self.assertLess(m["falta"], 1e-6, (nombre, k))                    # su muñeca le queda al alcance
+                self.assertAlmostEqual(math.dist(m["hombro"], m["codo"]), quien["brazo"], places=6, msg=(nombre, k))
+                self.assertAlmostEqual(math.dist(m["codo"], m["muneca"]), quien["antebrazo"], places=6, msg=(nombre, k))
+                codo = 180.0 - angulo(resta(m["codo"], m["hombro"]), resta(m["muneca"], m["codo"]))
+                self.assertGreater(codo, M.CODO_CERRADO, (nombre, k))
+                for lado in "lr":
+                    rastro[lado].append(b[lado]["muneca"])
+                # ya que se apartó del mango, el bate no le pasa por ese brazo
+                if k / fps > B.SUELTA + 0.1:
+                    punta = M._mas(b["pomo"], b["bate"], B.LARGO)
+                    cerca = min(entre_segmentos(b["pomo"], punta, m["hombro"], m["codo"]), entre_segmentos(b["pomo"], punta, m["codo"], m["muneca"]))
+                    self.assertGreater(cerca, 0.11, (nombre, k))
+            # su muñeca no da tirones al soltarlo ni al irse a colgar: de un cuadro al siguiente su paso no cambia más de
+            # lo que cambia el de la otra mano, la que lleva el bate, en lo más recio del swing (mientras van las dos en el
+            # mango, la de arriba recorre más: eso lo miden las pruebas del swing)
+            paso = {lado: [math.dist(a, b) for a, b in zip(v, v[1:])] for lado, v in rastro.items()}
+            cambia = {lado: [abs(b - a) for a, b in zip(v, v[1:])] for lado, v in paso.items()}
+            ya = [i for i, k in enumerate(cuadros[1:-1]) if k / fps > B.SUELTA - 1 / fps]         # desde el último cuadro en que lo lleva
+            self.assertLessEqual(max(cambia["r"][i] for i in ya), 1.2 * max(cambia["l"]), nombre)
+            # y al soltar sigue al mango en vez de frenarse en seco: en los cuadros que siguen no pierde, de uno al
+            # siguiente, más de la mitad de su paso
+            al_soltar = [i for i, k in enumerate(cuadros[:-1]) if B.SUELTA - 1 / fps < k / fps < B.SUELTA + 0.1]
+            self.assertEqual(len(al_soltar), 4)
+            for i in al_soltar:
+                self.assertGreater(paso["r"][i], 0.5 * paso["r"][i - 1], (nombre, cuadros[i]))
+            # mientras termina el swing va recogida delante del cuerpo: el brazo alto cuelga del hombro, el codo va doblado
+            # (sin cerrarse) y el antebrazo apunta al frente de su pecho, algo hacia abajo
+            for t in (B.SUELTA + B.SE_VA, B.ASIENTA[0]):
+                p = B.pose(t)
+                m = B.brazos(quien, p)["r"]
+                alto_r, ante = resta(m["codo"], m["hombro"]), resta(m["muneca"], m["codo"])
+                self.assertLess(angulo(alto_r, (0.0, 0.0, -1.0)), 25.0, (nombre, t))
+                self.assertTrue(50.0 < angulo(alto_r, ante) < 90.0, (nombre, t, angulo(alto_r, ante)))
+                al_frente = M._por(B.torso(p["giro"], 0.0), (0.0, -1.0, 0.0))
+                self.assertLess(angulo(ante, al_frente), 45.0, (nombre, t))
+                self.assertLess(ante[2], 0.0, (nombre, t))
+            # y ya que se enderezó, cuelga a su lado: la muñeca abajo del hombro, casi a plomo, con el codo apenas doblado
+            # y la mano derecha a su antebrazo, con la palma hacia la pierna
+            for t in (B.ASIENTA[1], 2.0, 5.0):
+                p = B.pose(t)
+                m = B.brazos(quien, p)["r"]
+                baja = resta(m["muneca"], m["hombro"])
+                self.assertLess(baja[2], -0.9 * alcance, (nombre, t))
+                self.assertLess(math.hypot(baja[0], baja[1]), 0.4 * alcance, (nombre, t))
+                self.assertLess(angulo(m["dedos"], resta(m["muneca"], m["codo"])), 15.0, (nombre, t))
+                hacia_adentro = M._por(B.torso(p["giro"], 0.0), (1.0, 0.0, 0.0))          # de su costado derecho hacia el cuerpo
+                self.assertLess(angulo(m["palma"], hacia_adentro), 50.0, (nombre, t))
+        # Y desde que la suelta, la mano no pasa junto a la cadera ni a la panza de nadie: en todo el camino va tan lejos de
+        # la cadera como cuando ya cuelga a su lado, o más, y a más de `manos_lab3d.LIBRE` del tronco. Se mide como la
+        # lleva cada quien: el brazo del muñeco, con sus medidas, va de donde el swing pone la muñeca de quien lo actúa a
+        # donde pone la suya (`_swing_del_laboratorio`), y quien lo actúa pasa de seguir esa muñeca a llevar el brazo con
+        # esos rumbos desde su hombro, abierto lo que piden sus hombros (`actuacion_lab3d.con_sus_rumbos`): se prueba de
+        # una punta a la otra de ese cambio. De la mano cuentan la muñeca, los nudillos y la punta de los dedos
+        propio, alto_cadera = medidas[None], 0.94
+        for nombre, quien in medidas.items():
+            alcance = quien["brazo"] + quien["antebrazo"]
+            libra = {"camino": (math.inf, None), "colgada": (math.inf, None)}
+            for k in cuadros:
+                p = B.pose(k / fps)
+                if p["suelta"] == 0.0:
+                    continue
+                rota = B.torso(p["giro"], p["inclina"])
+                al_torso = tuple(zip(*rota))
+                del_muneco, suyo = B.brazos(propio, p)["r"], B.brazos(quien, p)["r"]
+                va = M._mas(M._mas(suyo["muneca"], suyo["muneca"], -p["suelta"]), del_muneco["muneca"], p["suelta"])
+                polo = M._uni(M._mas(M._mas(suyo["polo"], suyo["polo"], -p["suelta"]), del_muneco["polo"], p["suelta"]))
+                codo, va, _ = M.codo_de(del_muneco["hombro"], va, propio["brazo"], propio["antebrazo"], polo)
+                alto_m, bajo_m = resta(codo, del_muneco["hombro"]), resta(va, codo)
+                alto_s, bajo_s = M.con_sus_hombros(suyo["hombro"], del_muneco["hombro"], va, alto_m, bajo_m, alcance, "r",
+                                                   (0.0, 0.0, 1.0), M._por(rota, (1.0, 0.0, 0.0)))
+                con_sus_rumbos = M.brazo_con(suyo["hombro"], alto_s, bajo_s, quien["brazo"], quien["antebrazo"])
+                sigue = M.codo_de(suyo["hombro"], va, quien["brazo"], quien["antebrazo"], polo)[1]
+                for parte in (0.0, 0.25, 0.5, 0.75, 1.0):
+                    muneca = M._mas(M._mas(sigue, sigue, -parte), con_sus_rumbos, parte)
+                    su_codo, muneca, _ = M.codo_de(suyo["hombro"], muneca, quien["brazo"], quien["antebrazo"], polo)
+                    dedos = M._uni(resta(muneca, su_codo))
+                    for a_lo_largo in (0.0, 1.0, 2.0):
+                        punto = M._mas(muneca, dedos, a_lo_largo * quien["nudillo"])
+                        donde = (nombre, k, parte, a_lo_largo)
+                        tramo = "camino" if k / fps <= B.ASIENTA[1] else "colgada"
+                        libra[tramo] = min(libra[tramo], (B.libra_la_cadera(p, alto_cadera, punto), donde))
+                        self.assertLess(M.hondo_en_tronco(M._por(al_torso, punto), M.TRONCO), -M.LIBRE, donde)
+            self.assertGreater(libra["colgada"][0], 0.02, libra)
+            self.assertGreaterEqual(libra["camino"][0], libra["colgada"][0], libra)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for clave in ("bateo_lab3d.SUELTA", "suelta la mano de arriba", "bateo_lab3d.RECOGIDA", "bateo_lab3d.libra_la_cadera"):
+            self.assertIn(clave, guia)
+
+    def test_las_piernas_del_bateador_alcanzan_el_piso(self):
+        """29 dic. Al medir dónde le quedan las rodillas salió que la pierna de adelante no alcanzaba su pie en 11 cuadros:
+        al dar el paso, con la cadera todavía arriba, le faltaban hasta 1.3 cm (4 cuadros) y, al enderezarse, la cadera
+        subía antes de que ese pie regresara y le faltaban hasta 2.5 cm (7 cuadros). El muñeco estira la pierna hasta
+        donde da (`personaje3d._ik`: 0.995 de su largo) y el pie se queda corto: flota. Es la cuenta de producción
+        (`personaje3d.swing_bate`), que aquí ya no se copia: la cadera se hunde al dar el paso y se endereza conforme el
+        pie de adelante regresa. Ninguna pierna va nunca más estirada que de pie, con las rodillas sin trabar, y la
+        cadera sube y baja sin tirones."""
+        from sports import bateo_lab3d as B, piernas_lab3d
+        alto = B.MUSLO + B.PIERNA + 0.07                                          # `Personaje.alto_cadera`, en tamaños
+        larga = B.MUSLO + B.PIERNA
+        de_pie = (alto - B.DESCANSA - piernas_lab3d.CADERA - B.PISO) / larga
+        self.assertLess(de_pie, 0.995)                                            # de pie el muñeco sí alcanza el piso
+        cuadros = list(range(-28, 260))
+        alturas = []
+        for k in cuadros:
+            pn = B.piernas(B.pose(k / 30), alto)
+            alturas.append(pn["raiz"][1])
+            for lado, sx in (("l", 1.0), ("r", -1.0)):
+                cadera = (pn["raiz"][0] + sx * piernas_lab3d.SEPARA, 0.0, pn["raiz"][1] - piernas_lab3d.CADERA)
+                self.assertLessEqual(math.dist(cadera, pn["pie_" + lado]) / larga, de_pie + 2e-4, (k, lado))
+        # la cadera: se hunde al dar el paso (la pierna de adelante va larga, no trabada), no sube mientras ese pie sigue
+        # plantado lejos y llega a su altura de pie al asentarse; de un cuadro al siguiente su paso cambia poco
+        a = dict(zip(cuadros, alturas))
+        self.assertLess(a[-5], a[-20] - 0.02)
+        self.assertLess(a[int(B.ASIENTA[0] * 30) + 1] - a[9], 0.002)
+        self.assertAlmostEqual(alturas[-1], alto - B.DESCANSA, places=6)
+        self.assertAlmostEqual(a[int(B.ASIENTA[1] * 30) + 1], alto - B.DESCANSA, places=6)
+        pasos = [y - x for x, y in zip(alturas, alturas[1:])]
+        self.assertLess(max(abs(x) for x in pasos), 0.012)
+        self.assertLess(max(abs(y - x) for x, y in zip(pasos, pasos[1:])), 0.003)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for clave in ("bateo_lab3d.piernas", "la pierna de adelante no alcanzaba"):
+            self.assertIn(clave, guia)
+
+    def test_el_bateador_sabe_donde_tiene_la_cadera_y_los_muslos(self):
+        """29 dic. El swing del laboratorio se diseña sin Blender y solo conocía el tronco del muñeco, de la cintura para
+        arriba (`manos_lab3d.TRONCO`): nada le decía que la mano que suelta el bate cruzaba por dentro del pantalón de
+        quien lo actúa. `bateo_lab3d.rodillas` dice dónde va cada rodilla en cada pose (la cuenta con que el swing posa las
+        piernas del muñeco) y `bateo_lab3d.libra_la_cadera`, lo que le falta a un punto para tocar la cadera o un muslo,
+        con todo y ropa. Las rodillas de la cuenta quedan donde se midieron las de la actriz al terminar el swing (128,
+        cuadros 32 a 44, en Blender)."""
+        from sports import bateo_lab3d as B, piernas_lab3d
+        produccion = (ROOT / "sports" / "personaje3d.py").read_text(encoding="utf-8")
+        self.assertIn("self.muslo_l, self.pierna_l = 0.44 * s, 0.43 * s", produccion)     # las piernas del muñeco
+        self.assertIn("self.alto_cadera = self.muslo_l + self.pierna_l + 0.07 * s", produccion)
+        self.assertEqual((B.MUSLO, B.PIERNA), (0.44, 0.43))
+        alto = B.MUSLO + B.PIERNA + 0.07
+        caderas = {"l": (piernas_lab3d.SEPARA, 0.0, -piernas_lab3d.CADERA), "r": (-piernas_lab3d.SEPARA, 0.0, -piernas_lab3d.CADERA)}
+        for k in range(-28, 160):
+            p = B.pose(k / 30)
+            pn, rodillas = B.piernas(p, alto), B.rodillas(p, alto)
+            for lado in "lr":
+                # cada rodilla, a un muslo de su cadera y a una pierna de su tobillo, y nunca atrás de la línea que los une
+                pie = pn["pie_" + lado]
+                tobillo = (pie[0] - pn["raiz"][0], pie[1], pie[2] - pn["raiz"][1])
+                self.assertAlmostEqual(math.dist(caderas[lado], rodillas[lado]), B.MUSLO, places=6, msg=(k, lado))
+                self.assertAlmostEqual(math.dist(rodillas[lado], tobillo), B.PIERNA, places=6, msg=(k, lado))
+                medio = tuple(c + (t - c) * B.MUSLO / (B.MUSLO + B.PIERNA) for c, t in zip(caderas[lado], tobillo))
+                self.assertLessEqual(rodillas[lado][1], medio[1] + 1e-9, (k, lado))
+        fin = B.rodillas(B.pose(0.3), alto)                   # como se midieron en Blender, con el paso dado y el peso adelante
+        self.assertLess(math.dist(fin["l"], (0.278, -0.104, -0.417)), 0.02, fin)
+        self.assertLess(math.dist(fin["r"], (-0.219, -0.279, -0.347)), 0.02, fin)
+        # lo que libra: en la cadera misma y a medio muslo entra todo su grueso; por fuera del muslo falta lo que hay a
+        # su eje menos el grueso; y lo que queda arriba de la cintura ya no es cadera (eso lo mide el tronco)
+        p = B.pose(0.3)
+        self.assertTrue(0.13 <= B.GRUESO_DE_CADERA <= 0.17, B.GRUESO_DE_CADERA)
+        self.assertAlmostEqual(B.libra_la_cadera(p, alto, caderas["l"]), -B.GRUESO_DE_CADERA, places=6)
+        self.assertAlmostEqual(B.libra_la_cadera(p, alto, (0.0, 0.0, -piernas_lab3d.CADERA)), -B.GRUESO_DE_CADERA, places=6)
+        medio_muslo = tuple((a + b) / 2 for a, b in zip(caderas["r"], fin["r"]))
+        self.assertAlmostEqual(B.libra_la_cadera(p, alto, medio_muslo), -B.GRUESO_DE_CADERA, places=6)
+        self.assertAlmostEqual(B.libra_la_cadera(p, alto, (medio_muslo[0] - 0.4, medio_muslo[1], medio_muslo[2])),
+                               0.4 * math.hypot(fin["r"][1] - caderas["r"][1], fin["r"][2] - caderas["r"][2]) / B.MUSLO - B.GRUESO_DE_CADERA,
+                               places=6)
+        self.assertGreater(B.libra_la_cadera(p, alto, (0.0, -0.1, 0.3)), 0.15)
+        # y cuenta la pierna de cada pose: ya de pie, donde tenía la rodilla derecha al terminar el swing no hay nada
+        self.assertAlmostEqual(B.libra_la_cadera(p, alto, fin["r"]), -B.GRUESO_DE_CADERA, places=6)
+        self.assertGreater(B.libra_la_cadera(B.pose(5.0), alto, fin["r"]), 0.1)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for clave in ("bateo_lab3d.rodillas", "bateo_lab3d.libra_la_cadera"):
+            self.assertIn(clave, guia)
+
     def test_el_bate_del_laboratorio_no_da_tirones(self):
         """29 dic, medido cuadro a cuadro en el swing de producción (128): al cortar el meneo de la espera el bate daba un
         tirón de 2.9 grados; el swing arrancaba a toda velocidad desde quieto; al terminar se frenaba en seco (de 17 grados
         por cuadro a 0); al bajarlo daba media vuelta de golpe (92 grados y un metro en la punta en un cuadro); y el
         bateador se enderezaba en un cuarto de segundo. En el swing del laboratorio el bate arranca desde quieto, va más
-        rápido al cruzar el plato, se frena poco a poco hasta quedar sobre el hombro de adelante y de ahí baja sin prisa,
-        todavía en las dos manos."""
+        rápido al cruzar el plato, se frena poco a poco hasta quedar al frente, ya solo en la mano de adelante (la de
+        arriba lo suelta después del golpe), y de ahí baja sin prisa hasta quedar a su lado."""
         from sports import bateo_lab3d as B, manos_lab3d as M
         punto = lambda a, b: sum(x * y for x, y in zip(a, b))
         angulo = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, punto(M._uni(a), M._uni(b))))))
@@ -4375,9 +4616,12 @@ class Laboratorio(unittest.TestCase):
         self.assertLess(golpe[1], -0.9)                                           # atravesado sobre el plato
         self.assertLess(abs(golpe[2]), 0.2)                                       # y acostado
         despues = [i for i, t in enumerate(tiempos[:-2]) if t > 0.03]
-        self.assertLess(max(gira[i] - gira[i + 1] for i in despues), 10.0)        # se frena poco a poco, no en seco
+        # se frena poco a poco, no en seco. Al bajar las manos del final a la altura del hombro (29 dic) el bate recorre 18
+        # grados menos después de pasar derecho hacia arriba y, con el mismo tiempo para llegar, perdía 8.5 grados por cuadro
+        # de un cuadro al otro y luego flotaba diez cuadros; con el final más temprano no pierde más de 7
+        self.assertLess(max(gira[i] - gira[i + 1] for i in despues), 7.5)
         self.assertGreater(B.ASIENTA[0], B.FINAL)                                 # llega a su final antes de asentarse
-        # y llega frenándose parejo, hasta quedar quieto un momento sobre el hombro: llegaba con un frenón (de 4.8 grados
+        # y llega frenándose parejo, hasta quedar quieto un momento en su final: llegaba con un frenón (de 4.8 grados
         # por cuadro a 0.6) y rebotaba 2 grados en un cuadro (medido en la escena del 128 ya con este swing, 29 dic)
         llegando = [i for i in range(len(tiempos) - 2) if tiempos[i] > 0.25 and tiempos[i + 2] <= B.ASIENTA[0] + 1e-9]
         self.assertLess(max(gira[i] - gira[i + 1] for i in llegando), 2.0)        # sin frenón
@@ -4419,8 +4663,8 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("bateo_lab3d.pose", guia)
 
     def test_el_bateador_ya_asentado_no_se_queda_tieso(self):
-        """29 dic. Después del swing el bateador del laboratorio se queda con el bate en las dos manos (no lo suelta para
-        brincar, como en producción) hasta que acaba la escena, que puede durar cinco segundos más. No se queda de
+        """29 dic. Después del swing el bateador del laboratorio se queda con el bate en la mano de adelante, abajo y a su
+        lado (no brinca con él, como en producción), hasta que acaba la escena, que puede durar cinco segundos más. No se queda de
         estatua: respira, pasa el peso de una pierna a la otra, voltea a la cámara con el cuerpo, asiente y vuelve a
         mirar hacia donde se fue la pelota. Se mide como lo mide el control (ESCENA_QUIETA: dos segundos sin que las manos
         ni la cara se muevan 0.03 tamaños), y queda de pie con las rodillas sin trabar y los pies en su sitio."""
@@ -4473,13 +4717,25 @@ class Laboratorio(unittest.TestCase):
         asentarse le pasaba por la cabeza a los tres cuerpos (hasta 35 mm adentro con las medidas de Rain, que tiene la
         cabeza más ancha que los hombros), porque el torso regresa mientras el bate se endereza; ahora baja por el lado
         de afuera. Y los codos salen hacia donde el brazo no entra en el tronco: producción sacaba las manos del pecho a
-        empujones de 2.5 cm."""
+        empujones de 2.5 cm. Con el final a una mano se mide igual, en todos los cuadros: el bate no pasa por la cabeza ni
+        por el tronco, y ni el brazo que lo lleva ni el que lo soltó y baja a colgar entran en el tronco."""
         from sports import bateo_lab3d as B, manos_lab3d as M
         medidas, = _constantes("escena_lab3d.py", "CUERPO")
         resta = lambda a, b: tuple(x - y for x, y in zip(a, b))
         for nombre, quien in medidas.items():
             for k in range(-28, 260):
-                self.assertGreater(B.libra_la_cabeza(quien, B.pose(k / 30)), 0.02, (nombre, k))
+                p = B.pose(k / 30)
+                self.assertGreater(B.libra_la_cabeza(quien, p), 0.02, (nombre, k))
+                # y el bate, de las manos a la punta, queda a más de 2 cm del tronco
+                b = B.brazos(quien, p)
+                al_torso = tuple(zip(*B.torso(p["giro"], p["inclina"])))
+                libre = 2.5 * B.SEPARA * quien["nudillo"] + 0.1          # hasta aquí lo cubren las manos
+                for j in range(33):
+                    a_lo_largo = B.LARGO * j / 32
+                    if a_lo_largo > libre:
+                        grueso = B.GRUESO[0] + (B.GRUESO[1] - B.GRUESO[0]) * j / 32
+                        q = M._por(al_torso, M._mas(b["pomo"], b["bate"], a_lo_largo))
+                        self.assertLess(M.hondo_en_tronco(q, M.TRONCO), -grueso - 0.02, (nombre, k, j))
         # la cuenta: un bate parado justo bajo la barbilla la atraviesa (negativo) y, lejos, da lo que le falta para tocarla
         quien = medidas[None]
         alcance = quien["brazo"] + quien["antebrazo"]
@@ -4504,13 +4760,102 @@ class Laboratorio(unittest.TestCase):
         guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         self.assertIn("bateo_lab3d.libra_la_cabeza", guia)
 
-    def test_el_bateador_del_laboratorio_batea_con_su_swing_y_no_suelta_el_bate(self):
+    def test_ni_el_bate_ni_los_punos_se_ven_junto_a_la_cara_de_quien_batea(self):
+        """29 dic. Visto desde la cámara de verdad de la escena del 128 (cuadros recortados sobre la cabeza y cuadros
+        enteros): al terminar el swing con las dos manos, los puños quedaban a la altura de la boca y pegados al perfil
+        de la cara; al bajarlos frente al hombro, quedaba 1 cm de aire entre el puño de arriba y la barbilla; y al
+        bajarlos más, era el bate el que subía pegado al perfil y, ya asentado, el barril quedaba junto a la mejilla.
+        Nada tocaba ni tapaba la cara, pero se leía como si tuviera el bate en la boca. La causa: la cámara ve al
+        bateador de perfil, por su lado derecho, y lo que queda del otro lado del cuerpo se le encima a la cara en la
+        imagen (y una cámara que mira 20 grados hacia abajo ve 7 cm más arriba lo que queda 20 cm más lejos).
+        `bateo_lab3d.junto_a_la_cara` mide eso mismo: en la imagen de una cámara, lo menos que hay del perfil de la cara
+        a lo que se ve de los puños y del bate. Del golpe en adelante, con el muñeco y con cada actor, desde las cámaras
+        de las cinco escenas de bateo de la cola, queda más de lo que pide `LIBRE_DE_LA_CARA`: por eso la mano de arriba
+        suelta el bate y la de abajo se lo lleva al frente. Mientras espera el lanzamiento no se mide: ahí las manos van
+        junto al hombro de atrás, como en cualquier bateador."""
+        from sports import bateo_lab3d as B, manos_lab3d as M
+        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        self.assertEqual(len(B.CAMARAS), 5)
+        self.assertEqual(set(B.LIBRE_DE_LA_CARA), {"puño-barbilla", "puño-cara", "bate-cara", "bate-barbilla"})
+        self.assertGreaterEqual(min(B.LIBRE_DE_LA_CARA.values()), 0.05)
+        for nombre, quien in medidas.items():
+            for k in range(0, 260):
+                p = B.pose(k / 30)
+                for az, el in B.CAMARAS:
+                    for par, claro in B.junto_a_la_cara(quien, p, az, el).items():
+                        self.assertGreater(claro, B.LIBRE_DE_LA_CARA[par], (nombre, k, az, el, par))
+        # la cuenta, con el torso derecho, la cabeza al frente y el bate parado
+        quien = medidas[None]
+        alcance = quien["brazo"] + quien["antebrazo"]
+        (bx, by, bz), (_, hy, hz) = quien["barbilla"], quien["hombro"]
+        derecho = dict(B.pose(-0.9), bate=(0.0, 0.0, 1.0), giro=0.0, inclina=0.0, cabeza=0.0, cabeza_gira=0.0, suelta=0.0)
+        con_manos_en = lambda x, y, z: dict(derecho, manos=(x / alcance, (y - hy) / alcance, (z - hz) / alcance))
+        media = 0.5 * B.SEPARA * quien["nudillo"]                    # del agarre al centro de cada puño, a lo largo del bate
+        # con las manos frente a la boca, la cámara de enfrente ve los puños encimados a la cara
+        ve = B.junto_a_la_cara(quien, con_manos_en(bx, by - 0.12, bz + 0.03), 0.0, 0.0)
+        self.assertLess(min(ve["puño-cara"], ve["puño-barbilla"]), 0.0)
+        # a un lado y a la altura de la barbilla: lo que hay de la barbilla al puño de abajo, menos medio puño
+        ve = B.junto_a_la_cara(quien, con_manos_en(bx + 0.5, by - 0.12, bz + media), 0.0, 0.0)
+        self.assertAlmostEqual(ve["puño-barbilla"], 0.5 - 0.5 * quien["nudillo"], places=6)
+        self.assertGreater(ve["bate-cara"], 0.4)
+        # la cámara no ve fondo: lo que queda más cerca de ella se ve más abajo si mira desde arriba y más arriba si mira
+        # desde abajo (20 cm más cerca: 7 cm con la cámara 20 grados arriba)
+        abajo = con_manos_en(bx, by - 0.2, bz - 0.2)
+        de_frente = B.junto_a_la_cara(quien, abajo, 0.0, 0.0)["puño-barbilla"]
+        self.assertGreater(B.junto_a_la_cara(quien, abajo, 0.0, 20.0)["puño-barbilla"], de_frente + 0.03)
+        self.assertLess(B.junto_a_la_cara(quien, abajo, 0.0, -15.0)["puño-barbilla"], de_frente - 0.03)
+        # lo que el cuerpo tapa no cuenta: los puños detrás de la espalda no se ven desde enfrente
+        ve = B.junto_a_la_cara(quien, con_manos_en(0.0, 0.25, hz - 0.2), 0.0, 0.0)
+        self.assertEqual(ve["puño-cara"], math.inf)
+        self.assertEqual(ve["puño-barbilla"], math.inf)
+        # ni la cara que la cámara no ve: con los puños junto a la oreja, de lado se ven junto a la cara; por detrás, la
+        # cabeza tapa la cara y no hay nada que medir
+        junto_a_la_oreja = con_manos_en(bx + 0.25, by + 0.25, bz + 0.05)
+        self.assertLess(B.junto_a_la_cara(quien, junto_a_la_oreja, 90.0, 0.0)["puño-cara"], 0.3)
+        self.assertEqual(set(B.junto_a_la_cara(quien, junto_a_la_oreja, 180.0, 0.0).values()), {math.inf})
+        # y gira con la cabeza: con la cabeza volteada a su izquierda, la cámara que la ve de perfil mide hasta la nariz
+        de_perfil = dict(con_manos_en(bx + 0.5, by - 0.12, bz + media), cabeza_gira=90.0)
+        self.assertLess(B.junto_a_la_cara(quien, de_perfil, 0.0, 0.0)["puño-cara"], ve_al_frente := B.junto_a_la_cara(
+            quien, con_manos_en(bx + 0.5, by - 0.12, bz + media), 0.0, 0.0)["puño-cara"])
+        self.assertGreater(ve_al_frente, 0.3)
+        # Y sigue en pie la cuenta de antes para las manos que llevan el bate (`manos_lab3d.ante_la_cara`: cuenta del todo
+        # a la altura de la cara y nada de 13 cm abajo de la barbilla para abajo): ninguna queda delante de la cara
+        for nombre, quien in medidas.items():
+            for k in range(-28, 260):
+                self.assertEqual(B.punos_ante_la_cara(quien, B.pose(k / 30)), 0.0, (nombre, k))
+        quien = medidas[None]
+        self.assertEqual(B.punos_ante_la_cara(quien, con_manos_en(bx, by - 0.05, bz + 0.03)), 1.0)
+        self.assertEqual(B.punos_ante_la_cara(quien, con_manos_en(bx + M.CARA[0] + M.CARA[1] + 0.01, by - 0.05, bz + 0.03)), 0.0)
+        self.assertEqual(B.punos_ante_la_cara(quien, con_manos_en(bx, by - 0.05, bz + M.CARA_ALTO[0] - 0.1)), 0.0)
+        girado = dict(con_manos_en(bx, by - 0.05, bz + 0.03), giro=106.0, inclina=14.0)
+        girado["bate"] = M._por(B.torso(106.0, 14.0), (0.0, 0.0, 1.0))
+        self.assertEqual(B.punos_ante_la_cara(quien, girado), 1.0)
+        # la mano que ya soltó el bate no cuenta como puño sobre el mango: con la de abajo fuera de la cuenta (13 cm abajo de
+        # la barbilla), la de arriba todavía queda ante la cara y cuenta; ya suelta, no
+        abajo = con_manos_en(bx, by - 0.05, bz + M.CARA_ALTO[0] + media - 0.001)
+        self.assertGreater(B.punos_ante_la_cara(quien, abajo), 0.3)
+        self.assertEqual(B.punos_ante_la_cara(quien, dict(abajo, suelta=1.0)), 0.0)
+        # el control mide lo mismo en cada escena, con su cámara de verdad y cuadro por cuadro
+        revisar = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8").split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertIn('"BATE_JUNTO_A_LA_CARA"', revisar)
+        self.assertIn("B.junto_a_la_cara(", revisar)
+        self.assertIn("B.LIBRE_DE_LA_CARA", revisar)
+        self.assertIn("sc.camera.matrix_world", revisar)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for clave in ("bateo_lab3d.punos_ante_la_cara", "bateo_lab3d.junto_a_la_cara", "BATE_JUNTO_A_LA_CARA"):
+            self.assertIn(clave, guia)
+
+    def test_el_bateador_del_laboratorio_batea_con_su_swing_y_se_queda_con_el_bate(self):
         """29 dic. El swing del laboratorio (`bateo_lab3d`, el que recorren las pruebas de arriba) entra a la escena en lugar
-        del de producción: con los mismos cuadros, el bate suelto de la mano del muñeco (lo llevan las dos manos de quien
-        batea, por el mundo) y un agarre por mano en todos los cuadros, con el codo saliendo hacia donde lo pide cada pose.
+        del de producción: con los mismos cuadros, el bate suelto de la mano del muñeco (lo llevan las manos de quien
+        batea, por el mundo) y un agarre por mano, con el codo saliendo hacia donde lo pide cada pose. La mano de adelante
+        lo lleva en todos los cuadros; la de arriba lo suelta después del golpe: su agarre dice hasta qué cuadro lo lleva,
+        quien lo actúa abre la mano y su brazo pasa del mango a ir suelto sin cortes (`manos_lab3d.soltando`: la cuenta
+        depende solo del cuadro, porque el video se arma en pedazos que no se ven entre sí).
         Después del swing producción lo pone a festejar con brincos y el bate en una mano: ahí el bate se quedaba a 12 cm
-        de la mano de quien lo actúa y esa mano entraba 49 mm en el muslo. En el laboratorio se queda con el bate en las
-        dos manos hasta el final de la escena."""
+        de la mano de quien lo actúa y esa mano entraba 49 mm en el muslo. En el laboratorio se queda con el bate en la
+        mano de adelante hasta el final de la escena."""
+        from sports import bateo_lab3d as B
         escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn("from sports import bateo_lab3d as B\n", escena)
         self.assertIn("\nP.swing_bate = _swing_del_laboratorio\n", escena)
@@ -4524,32 +4869,58 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("bate.parent = None", swing)                  # el bate ya no cuelga de una mano del muñeco
         self.assertIn('o["en_mano"] = ', swing)                     # y el control sabe quién lo lleva
         self.assertIn('"codos": {lado: ', swing)                    # cada mano, con su codo de cada cuadro
+        self.assertIn('manos_lab3d._por(al_torso, b[lado]["polo"])', swing)     # el del brazo como va en ese cuadro: el que suelta lo cambia
         self.assertIn('"dedos": "manubrio"', swing)                 # y el puño cerrado sobre el mango
         self.assertIn("p.batea = ", swing)
         self.assertIn('p.caras = [(1, "atento"), ', swing)          # espera y batea concentrado; ya que le pegó, contento
+        # la mano de arriba lo suelta: su agarre dice hasta qué cuadro lo lleva y en cuántos deja el mango y abre la mano;
+        # desde ahí ese brazo va suelto (sale del hombro de quien lo actúa, cuelga y se despega de la ropa como los demás)
+        self.assertIn('"suelta": (', swing)
+        for pieza in ("B.DEJA", "B.ABRE", 'suelto_r=q["suelta"] > 0.0'):
+            self.assertIn(pieza, swing)
+        # ya suelto, el brazo del muñeco pasa a colgar como cuelga el suyo: de ahí lo cuelga quien lo actúa, por fuera de
+        # su cadera (`manos_lab3d.con_sus_hombros`). Yendo a donde colgaría la muñeca de la actriz, que tiene los hombros más
+        # angostos que la cadera, la mano le quedaba dentro del short y el vestir la sacaba de golpe (16 cm en un cuadro)
+        self.assertIn('B.brazos(mio, q)["r"]', swing)
+        self.assertTrue(0.15 <= B.DEJA <= B.SE_VA, B.DEJA)          # el brazo deja el mango sin prisa, antes de acabar de colgar
+        self.assertTrue(0.05 <= B.ABRE <= B.DEJA, B.ABRE)           # y la mano se abre en lo que el mango se le va
         # quien actúa pone cada codo hacia donde se le pide en ese cuadro (antes, uno solo para toda la escena y visto
         # desde su cadera: el torso del bateador gira más de 100 grados)
         actuacion = (ROOT / "sports/actuacion_lab3d.py").read_text(encoding="utf-8")
         agarrar = actuacion.split("\ndef agarrar(")[1].split("\ndef ")[0]
         self.assertIn("codos: dict | None = None", agarrar)
         self.assertIn("(codos or {}).get(lado)", agarrar)
+        # y suelta el agarre poco a poco: de como va su brazo ya suelto en ese cuadro al agarre, con lo que queda de él
+        self.assertIn("suelta: tuple | None = None", agarrar)
+        self.assertIn("manos_lab3d.soltando(f, suelta[0], suelta[1])", agarrar)
+        self.assertIn("_como_va(act, lado)", agarrar)
+        # la mano se abre con la misma cuenta, con clave en cada cuadro del pedazo
+        abrir = actuacion.split("\ndef abrir(")[1].split("\ndef ")[0]
+        self.assertIn("manos_lab3d.soltando(", abrir)
+        self.assertIn('keyframe_insert("rotation_euler", frame=f)', abrir)
         vestir = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
         self.assertIn('ag.get("codos")', vestir)
-        # el control mide lo que ese agarre le pide a la muñeca de quien lo actúa, con el codo de cada cuadro
+        self.assertIn('ag.get("suelta")', vestir)
+        self.assertIn("A.abrir(", vestir)
+        self.assertIn('f <= ag["suelta"][0]', vestir)               # ya que soltó, esa mano no cuenta como ocupada
+        # el control mide lo que ese agarre le pide a la muñeca de quien lo actúa, con el codo de cada cuadro y solo
+        # mientras lo lleva
         revisar = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
         self.assertIn('ag["codos"][lado][f]', revisar)
+        self.assertIn('f <= ag["suelta"][0]', revisar)
         # después del swing no brinca con el bate en una mano
-        self.assertIn("\nP.parado = _sin_soltar_el_bate(P.parado)\n", escena)
-        self.assertGreater(escena.index("P.parado = _sin_soltar_el_bate(P.parado)"), escena.index('for _jugada in ("parado", "festejar"):'))
-        sin_soltar = escena.split("\ndef _sin_soltar_el_bate(")[1].split("\ndef ")[0]
-        self.assertIn('getattr(p, "batea", None)', sin_soltar)
+        self.assertIn("\nP.parado = _con_el_bate_en_la_mano(P.parado)\n", escena)
+        self.assertGreater(escena.index("P.parado = _con_el_bate_en_la_mano(P.parado)"), escena.index('for _jugada in ("parado", "festejar"):'))
+        con_el_bate = escena.split("\ndef _con_el_bate_en_la_mano(")[1].split("\ndef ")[0]
+        self.assertIn('getattr(p, "batea", None)', con_el_bate)
+        self.assertNotIn("_sin_soltar_el_bate", escena)             # el nombre de antes decía lo que ya no hace
         # y el bate suelto sigue entre lo que quien actúa trae puesto (se esconde con él en las tomas en que no sale)
         ensenar = escena.split("\ndef _ensenar_utileria(")[1].split("\ndef ")[0]
         self.assertIn("bpy.data.objects", ensenar)
         self.assertIn("(*_cuelga_de_la_mano(p), *utileria)", vestir)    # y UTILERIA_OCULTA lo cuenta aunque ya no cuelgue
         guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         self.assertIn("_swing_del_laboratorio", guia)
-        self.assertIn("_sin_soltar_el_bate", guia)
+        self.assertIn("_con_el_bate_en_la_mano", guia)
 
 
 def _constantes(archivo: str, *nombres: str) -> list:

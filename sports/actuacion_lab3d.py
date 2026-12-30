@@ -221,7 +221,7 @@ def _medidas(act, lado: str) -> tuple:
 
 
 def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict | None = None, brazos: dict | None = None,
-            codos: dict | None = None) -> dict:
+            codos: dict | None = None, suelta: tuple | None = None) -> dict:
     """Las `manos` ({"l": (hacia dónde está la palma vista desde el centro del balón, hacia dónde van los dedos)}) agarran el
     balón de radio `r` en los `cuadros`. `ruta[f]` = (centro, giro 3x3) del balón: las manos van pegadas a él.
     El codo de la mano que va a buscar algo sale hacia su polo: el de `polos` ({"l": rumbo}), uno para toda la escena y
@@ -229,7 +229,11 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
     quien gira el torso mientras agarra (quien batea lo gira más de 100 grados: `escena_lab3d._swing_del_laboratorio`).
     Con `brazos` ({"r": {cuadro: (rumbo del brazo alto, rumbo del antebrazo)}}) esa mano no va a buscar nada: lleva consigo
     lo que agarra (una raqueta). El actor pone su brazo con los rumbos con los que se diseñó la jugada, así su muñeca queda
-    doblada igual aunque su brazo mida distinto, y lo que lleva se va con su mano: regresa {cuadro: centro} de dónde quedó."""
+    doblada igual aunque su brazo mida distinto, y lo que lleva se va con su mano: regresa {cuadro: centro} de dónde quedó.
+    Con `suelta` = (hasta, dura) el agarre va entero hasta el cuadro `hasta` y se suelta en los `dura` que siguen
+    (`manos_lab3d.soltando`, la cuenta de `pensativo`): ahí el brazo va de como lo trae en ese cuadro, ya suelto, a este
+    agarre, con lo que queda de él, y los dedos ya no se cierran aquí (`abrir`). La mano de arriba de quien batea suelta así
+    el bate: de un cuadro al siguiente, la muñeca le brincaba del mango a donde cuelga."""
     sc = bpy.context.scene
     listas, movido = {}, {}
     for lado, (u, dedos) in manos.items():
@@ -241,6 +245,9 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
     inv = None
     for f in cuadros:
         if f not in ruta:
+            continue
+        queda = 1.0 if not suelta else manos_lab3d.soltando(f, suelta[0], suelta[1])
+        if queda <= 0.0:
             continue
         sc.frame_set(f)
         act._upd()
@@ -262,9 +269,16 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
                 suyo = ((codos or {}).get(lado) or {}).get(f)          # el codo de este cuadro, ya en el mundo
                 polo = Vector(suyo) if suyo is not None \
                     else act.rig.matrix_world.to_3x3() @ Vector((polos or {}).get(lado, (m.sx * 0.75, 0.25, -0.6)))
-                falta = _brazo(act, lado, muneca, polo, inv @ gira @ m.reposo, f)
+                mano = inv @ gira @ m.reposo
+                if queda < 1.0:                                # ya lo va soltando: de como va su brazo suelto a este agarre
+                    iba = _como_va(act, lado)
+                    muneca, polo = iba[0].lerp(muneca, queda), iba[1].lerp(polo.normalized(), queda)
+                    mano = iba[2].to_quaternion().slerp(mano.to_quaternion(), queda).to_matrix()
+                falta = _brazo(act, lado, muneca, polo, mano, f)
                 if falta > 0.02:
                     print(f"   ✗ MANO_NO_LLEGA {lado} cuadro {f}: {falta:.2f}", flush=True)
+            if queda < 1.0:
+                continue
             for nombre, q in giros.items():
                 b = act.rig.pose.bones[nombre]
                 b.rotation_mode = "XYZ"
@@ -1092,6 +1106,24 @@ def poner(act, lado: str, gesto: str, cuadros=()) -> None:
         b.rotation_mode = "XYZ"
         b.rotation_euler = q.to_euler("XYZ")
         for f in cuadros:
+            b.keyframe_insert("rotation_euler", frame=f)
+
+
+def abrir(act, lado: str, de: str, a: str, cuadros: list, hasta: int, dura: int) -> None:
+    """La mano `lado` lleva la forma `de` hasta el cuadro `hasta` y pasa a la forma `a` en los `dura` que siguen
+    (`manos_lab3d.soltando`), con clave en cada uno de los `cuadros`. La cuenta depende solo del cuadro: el pedazo del
+    video que empieza ya que soltó trae la mano abierta (con la forma puesta sin clave se quedaba cerrada hasta el final)
+    y los dedos no brincan donde se unen dos pedazos."""
+    m = _mano(act, lado)
+    cerrada, abierta = m.forma(de), m.forma(a)
+    for nombre, q in abierta.items():
+        b = act.rig.pose.bones[nombre]
+        b.rotation_mode = "XYZ"
+        previo = None
+        for f in cuadros:
+            giro = q.slerp(cerrada.get(nombre, q), manos_lab3d.soltando(f, hasta, dura))
+            previo = giro.to_euler("XYZ", previo) if previo is not None else giro.to_euler("XYZ")
+            b.rotation_euler = previo
             b.keyframe_insert("rotation_euler", frame=f)
 
 
