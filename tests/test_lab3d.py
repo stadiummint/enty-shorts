@@ -395,10 +395,48 @@ class Laboratorio(unittest.TestCase):
         revisa = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8").split("\ndef revisar_escena(")[1].split("\ndef ")[0]
         pasos = revisa.split("rumbos, tomas = ")[1].split("paso, rastro, tapa, huecos")[0]
         self.assertIn("mudos = {0} | {k for k, corta in enumerate(corte) if corta}", pasos)      # el cuadro 0 y los cortes no se reportan
-        self.assertEqual(pasos.count("manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien])"), 3)       # ni quien no se ve
+        self.assertEqual(pasos.count("manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], "), 3)      # ni quien no se ve
         self.assertNotIn("or corta else", pasos)                 # …pero ninguno se cuenta ya como cero
         self.assertNotIn("None if _oculto(p)", pasos)            # quien no se ve sigue teniendo su pose, que sirve de vecina
         self.assertIn("callados", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
+    def test_en_el_ultimo_cuadro_lo_que_ya_venia_moviendose_no_es_un_brinco(self):
+        """30 dic, ciclistas de pista de 148 (escena 2): el control marcaba PIERNA_A_BRINCOS de 2.25 grados en el último
+        cuadro (157) a un ciclista que pedalea parejo. El último cambio de la escena solo tiene un cuadro de junto, y
+        justo ahí la pierna pasaba por el punto muerto del pedaleo: su rumbo iba y regresaba (-1.87, -0.83, +0.55 y
+        +2.25 grados, ganando cada cuadro 0.3 más que el anterior, sin ningún brinco) y, medido sin signo, parecía que
+        de casi quieta saltaba. Del lado que falta va lo que el movimiento traía: el cambio que seguía con la
+        aceleración de los dos cuadros de antes (`manos_lab3d.traia`). Un brinco de verdad en el último cuadro se sigue
+        marcando."""
+        from sports import manos_lab3d as M
+        pierna = [3.59, 3.45, 3.13, 2.62, 1.87, 0.83, 0.55, 2.25]            # lo medido, sin signo: del cuadro 149 al 157
+        self.assertEqual(M.escalones(pierna), (2.25, 7))                      # como se medía: aviso falso en el último cuadro
+        traia = M.traia((-0.83, 0.0, 0.0), (0.55, 0.0, 0.0))                 # los dos cambios de antes del último, con su rumbo
+        self.assertAlmostEqual(traia, 1.93, places=2)                         # lo que seguía: 0.55 más los 1.38 que venía ganando
+        self.assertEqual(M.escalones(pierna, sigue=traia), (0.0, None))
+        self.assertAlmostEqual(M.traia((0.0, 3.0, 4.0), (0.0, 3.0, 4.0)), 5.0)                   # quien va parejo sigue igual
+        self.assertAlmostEqual(M.traia((1.0, 0.0, 0.0), (0.0, 1.0, 0.0)), math.sqrt(5.0))        # y el rumbo cuenta: (-1, 2, 0)
+        self.assertIsNone(M.traia(None, (0.3, 0.0, 0.0)))                     # sin las dos medidas no hay qué decir
+        self.assertIsNone(M.traia((0.3, 0.0, 0.0), None))
+        quieto = M.traia((0.3, 0.0, 0.0), (0.3, 0.0, 0.0))
+        self.assertEqual(M.escalones([0.3, 0.3, 0.3, 5.0], sigue=quieto), (5.0, 3))              # un brinco de verdad al final sí se marca
+        self.assertEqual(M.escalones([2.0, 2.0, 2.0, 9.0], sigue=M.traia((2.0, 0.0, 0.0), (2.0, 0.0, 0.0))), (9.0, 3))
+        self.assertEqual(M.escalones([0.3, 6.0, 0.3, 0.3], sigue=50.0), (6.0, 1))                # solo es vecino del último: no tapa a los de en medio
+        self.assertEqual(M.escalones([0.3, 0.3, 0.3, 5.0], sigue=None), (5.0, 3))                # sin saber lo que traía, como antes
+        self.assertEqual(M.escalones([0.3, 0.3, 0.3, 5.0], callados={3}, sigue=quieto), (0.0, None))
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        revisa = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        pasos = revisa.split("rumbos, tomas = ")[1].split("paso, rastro, tapa, huecos")[0]
+        self.assertEqual(pasos.count("manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, "), 3)
+        for paso in ("_paso_de_rumbo", "_paso_de_giro", "_paso_de_lugar"):  # cada serie, con su cambio y su rumbo
+            self.assertIn(f"\ndef {paso}(", escena)
+            self.assertIn(paso, pasos)
+        traia = escena.split("\ndef _lo_que_traia(")[1].split("\ndef ")[0]
+        self.assertIn("manos_lab3d.traia(", traia)
+        self.assertIn("serie[-4:-2], serie[-3:-1]", traia)         # los dos cambios de antes del último: no entra el que se juzga
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("manos_lab3d.traia", guia)
+        self.assertIn("148", guia.split("manos_lab3d.traia")[1][:300])          # con el caso que lo pidió
 
     def test_el_giro_del_cuerpo_se_mide_por_el_camino_corto(self):
         """29 dic, disparo de hockey (114): con la espera ya corregida, el control marcó CUERPO_A_BRINCOS de 346 grados

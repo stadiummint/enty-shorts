@@ -1169,17 +1169,33 @@ def vuelta_corta(grados: float) -> float:
     return min(g, 360.0 - g)
 
 
-def escalones(cambios: list, tope: float = ESCALON, callados=()) -> tuple:
+def traia(antes, ultimo):
+    """Lo que un movimiento traía al llegar al último cuadro de la escena: cuánto cambiaría en ese cuadro si siguiera
+    con la aceleración de los dos de antes. `antes` y `ultimo` son los cambios de esos dos cuadros, cada uno con su
+    rumbo (tres números, en lo mismo en que se miden los cambios); None si falta alguno. Hace de vecino del lado que
+    al último cambio le falta (`escalones`)."""
+    if antes is None or ultimo is None:
+        return None
+    return math.sqrt(sum((2 * b - a) ** 2 for a, b in zip(antes, ultimo)))
+
+
+def escalones(cambios: list, tope: float = ESCALON, callados=(), sigue=None) -> tuple:
     """(el brinco más grande del brazo, en qué posición de la lista) con lo que cambió su rumbo en cada cuadro, en grados
     (BRAZO_A_BRINCOS). Brinco es un cambio de más de `tope` que es más de cuatro veces el de los cuadros de junto: un
     brazo que va aprisa cambia mucho varios cuadros seguidos y no cuenta. (0.0, None) si no hay ninguno. Las posiciones
     de `callados` solo sirven de vecinas, con su medida de verdad, y no se reportan: son los cambios que no salen en el
     video (del cuadro de antes de abrir al primero, el de un corte de cámara y los de quien no se ve). Sin su medida, lo
     que ya venía moviéndose parecía un brinco en el cuadro de junto: quien termina de amortiguar su caída al abrir el
-    festejo del voleibol de playa (113) y los ciclistas que pedalean parejo junto a un corte de cámara (125), 29 dic."""
+    festejo del voleibol de playa (113) y los ciclistas que pedalean parejo junto a un corte de cámara (125), 29 dic.
+    El último cambio solo tiene un cuadro de junto: `sigue` (`traia`) es lo que el movimiento traía y le hace de vecino
+    del lado que falta. Sin él, la pierna de quien pedalea parejo parecía brincar en el último cuadro, al pasar por el
+    punto muerto, donde su rumbo va y regresa y, medido sin signo, se ve casi quieta (148, 30 dic)."""
     peor = (0.0, None)
     for k, c in enumerate(cambios):
-        junto = max([cambios[j] for j in (k - 1, k + 1) if 0 <= j < len(cambios)] + [0.2])
+        vecinos = [cambios[j] for j in (k - 1, k + 1) if 0 <= j < len(cambios)]
+        if sigue is not None and k == len(cambios) - 1:
+            vecinos.append(sigue)
+        junto = max(vecinos + [0.2])
         if k not in callados and c > tope and c > 4 * junto and c > peor[0]:
             peor = (c, k)
     return peor

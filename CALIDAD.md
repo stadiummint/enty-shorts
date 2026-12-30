@@ -253,7 +253,13 @@ Saltos entre una jugada y la siguiente (29 dic). El control mide, cuadro por cua
 voltea, se inclina o se ladea, el giro de la cabeza sobre el torso y lo que viaja la cadera en cada cuadro, en centésimas del alto
 del muñeco). El giro se mide por el camino corto (`manos_lab3d.vuelta_corta`). No se reportan los cambios que no salen en el video
 (del cuadro 0 al 1, un corte de cámara y quien no se ve: los `callados`), pero se miden igual y sirven de vecinos: lo que ya venía
-moviéndose al abrir la escena o al cortar la cámara no es un brinco. Con esas reglas salieron errores de las jugadas de producción,
+moviéndose al abrir la escena o al cortar la cámara no es un brinco. El último cambio de la escena solo tiene un cuadro de junto:
+del lado que falta va lo que el movimiento traía, que es el cambio que seguía con la aceleración de los dos cuadros de antes
+(`manos_lab3d.traia`, 30 dic). Sin eso, el control de la cola marcó en el último cuadro (157) a un ciclista de 148 que pedalea
+parejo: la pierna pasaba justo ahí por el punto muerto, donde su rumbo va y regresa y, medido sin signo, se ve casi quieta (aviso
+falso de la regla, de 2.25 grados; medido cuadro por cuadro, el pedaleo no brinca). Un brinco de verdad en el último cuadro se
+sigue marcando: se comprobó metiéndole uno de 25 grados al brazo de ese ciclista en la escena ya armada. Con esas reglas salieron
+errores de las jugadas de producción,
 que se pegan una tras otra sin paso entre ellas y arrancan cada una en su propia pose. Se corrigen solo en el laboratorio:
 `escena_lab3d.py` envuelve o reemplaza esas jugadas al cargarse (solo se carga con `ENTY_3D_LAB=1`) y `personaje3d.py` no cambia;
 cuando el laboratorio entre a los videos, las correcciones se pasan ahí. Lo que se encontró y cómo quedó: (1) la jugada que se pega
@@ -731,6 +737,7 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D: en la pregunta que abre cada Short, quien piensa giraba el antebrazo 105 grados de los 85 que puede y, al ocurrírsele la idea, las muñecas saltaban de 3 a 5 cm en un cuadro | La pregunta de 119 y 093, medida con quien la actúa, 29 dic | `manos_lab3d.tocar` (la mano pide lo que su brazo puede) y `manos_lab3d.soltando` (la pose se suelta poco a poco) |
 | Laboratorio 3D: el palo del portero de hockey quedaba a 36 mm de la mano de quien lo actúa; los dedos sobre la raqueta o el manubrio cambiaban de forma donde se unen dos pedazos del video | Reglas nuevas del vestir, 29 dic | `manos_lab3d.al_alcance`; la forma de los dedos va en cada cuadro; reglas `COSA_FUERA_DE_LA_MANO` y `DEDOS_A_BRINCOS` |
 | Laboratorio 3D: con quien lo actúa, quien nada iba sin goggles (los del muñeco se esconden con él): 46 nadadores de la cola | Censo de la cola, 29 dic; la escena de los tres estilos de 154 armada como al renderizar, 30 dic | quien dobla a un muñeco con goggles los lleva puestos (`escena_lab3d._con_goggles`, `ropa_lab3d.ponerse_goggles`); regla `NADADOR_SIN_GOGGLES` al vestir |
+| Laboratorio 3D, control: aviso falso de `PIERNA_A_BRINCOS` en el último cuadro de una escena (un ciclista que pedalea parejo; el último cambio solo tenía un cuadro vecino y la pierna pasaba por el punto muerto) | Control de la cola, guion 148 escena 2, 30 dic; medido cuadro por cuadro | al último cambio le hace de vecino lo que el movimiento traía (`manos_lab3d.traia`); un brinco de verdad al final se sigue marcando (comprobado metiendo uno de 25 grados) |
 
 ## Lo que sigue (para llegar a calidad de película)
 

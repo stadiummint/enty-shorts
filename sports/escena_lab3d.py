@@ -2879,6 +2879,35 @@ def _hueco_arriba() -> bool:
     return False
 
 
+def _paso_de_rumbo(a, b):
+    """Lo que cambió un rumbo (un vector de largo 1) de un cuadro al siguiente: los grados, hacia donde cambió."""
+    if a is None or b is None:
+        return None
+    return tuple(math.degrees(a.angle(b)) * (b - a).normalized()) if (b - a).length > 1e-9 else (0.0, 0.0, 0.0)
+
+
+def _paso_de_giro(a, b):
+    """Lo que giró algo de un cuadro al siguiente (dos cuaterniones): los grados, alrededor de su eje, por la vuelta corta."""
+    q = a.rotation_difference(b)
+    if q.w < 0:
+        q.negate()
+    return tuple(math.degrees(x) for x in q.to_exponential_map())
+
+
+def _paso_de_lugar(a, b, alto: float):
+    """Lo que viajó un punto de un cuadro al siguiente, en centésimas del alto del muñeco."""
+    return tuple(100 * (b - a) / alto)
+
+
+def _lo_que_traia(serie: list, paso):
+    """Lo que una serie traía al llegar al último cuadro de la escena (`manos_lab3d.traia`), con los dos cambios de antes
+    del último: `paso(a, b)` da el cambio de una muestra a la siguiente con su rumbo. El último cambio solo tiene un
+    cuadro de junto y esto le hace de vecino del otro lado (148, 30 dic)."""
+    if len(serie) < 4:
+        return None
+    return manos_lab3d.traia(*(paso(a, b) for a, b in zip(serie[-4:-2], serie[-3:-1])))
+
+
 def revisar_escena(frames: int) -> list[dict]:
     """Lo que SM vio el 24 dic, medido: PORTERIA_CHICA (la real mide 1.36 veces a una persona), BALON_GRANDE, PERSONAJES_IGUALES,
     MARCA_ENCIMADA (una lámpara detrás de la marca), BRAZO_TAPA_CARA (de un compañero) y ESCENA_QUIETA (dos segundos sin que
@@ -3003,19 +3032,19 @@ def revisar_escena(frames: int) -> list[dict]:
     ocultos = {quien: {k for k, (a, b) in enumerate(zip(serie, serie[1:])) if not (a and b)} for quien, serie in vistos.items()}
     for (quien, cual, lado), serie in rumbos.items():
         cambios = [0.0 if a is None or b is None else math.degrees(a.angle(b)) for a, b in zip(serie, serie[1:])]
-        grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien])
+        grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, _paso_de_rumbo))
         if k is not None:
             anota(f"{cual.upper()}_A_BRINCOS", quien, f"{cual} {lado}", hondo=grados, f=k + 1)
     for parte, series in (("cuerpo", giros), ("cabeza", cabezas)):
         for quien, serie in series.items():           # el cuerpo entero (voltear, inclinarse o ladearse) y la cabeza sobre el torso, de un cuadro al siguiente
             cambios = [manos_lab3d.vuelta_corta(math.degrees(a.rotation_difference(b).angle)) for a, b in zip(serie, serie[1:])]
-            grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien])
+            grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, _paso_de_giro))
             if k is not None:
                 anota("CUERPO_A_BRINCOS", quien, parte, hondo=grados, f=k + 1)
     altos = {p.raiz.name: p.s for p in P.PERSONAJES}
     for quien, serie in lugares.items():              # ni cambia de sitio de golpe: lo que viaja la cadera en cada cuadro, en centésimas del alto del muñeco
         cambios = [100 * (b - a).length / altos[quien] for a, b in zip(serie, serie[1:])]
-        viaje, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien])
+        viaje, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, lambda a, b: _paso_de_lugar(a, b, altos[quien])))
         if k is not None:
             anota("CUERPO_A_BRINCOS", quien, "cadera", hondo=viaje, f=k + 1)
     paso, rastro, tapa, huecos = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}, []
