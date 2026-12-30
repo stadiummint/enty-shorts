@@ -288,7 +288,8 @@
     "description_es": "Aprende qué es un patrón con Enty: rojo, azul, rojo, azul… ¿qué sigue? Con colores, formas, animales y frutas, un cuento en la playa, juego de movimiento, repaso y adivinanzas. Ideal para niños de 3 a 6 años.",
     "largo": true,
     "miniatura_puesta": true,
-    "miniatura_en": "2026-12-30T09:11:21Z"
+    "miniatura_en": "2026-12-30T09:11:21Z",
+    "en_lista": true
   },
   {
     "date": "2026-12-30",
