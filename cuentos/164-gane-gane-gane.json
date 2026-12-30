@@ -1,0 +1,169 @@
+{
+  "slug": "gane-gane-gane",
+  "theme": "saber ganar",
+  "setting": "la nieve",
+  "moral_es": "ganar es más bonito cuando también animas a los demás",
+  "title_es": "¡Kiki ganó y no para de presumir! ❄️",
+  "title_en": "Kiki Won and Won't Stop Bragging! ❄️",
+  "description_es": "¿Cómo enseñamos a ganar sin presumir? Kiki gana la carrera en la nieve, pero algo le falta a su festejo. Un cuento divertido sobre animar a los demás.",
+  "description_en": "How do we teach kids to win without bragging? Kiki wins the race in the snow, but something is missing from her party. A fun story about cheering for others.",
+  "scenes": [
+    {
+      "narration_es": "¡Gané, gané, gané! Kiki cruzó la nieve como un rayo.",
+      "narration_en": "I won, I won, I won! Kiki crossed the snow like lightning.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Soy la más rápida! ¡Nadie me alcanza! ¡Nadie, nadie, nadie!",
+      "narration_en": "\"I'm the fastest! Nobody can catch me! Nobody, nobody, nobody!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.32,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Enty bajó la mirada. Ya no tenía ganas de jugar.",
+      "narration_en": "Enty looked down. He didn't feel like playing anymore.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Kiki festejó solita un ratito. Mmm… ¡le faltaba algo a su fiesta!",
+      "narration_en": "Kiki celebrated all alone for a while. Hmm… something was missing from her party!",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Enty, ¡corriste muy bien! ¿Me enseñas tu súper brinco?",
+      "narration_en": "\"Enty, you ran so well! Will you teach me your super jump?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "¡Boing, boing! Brincaron juntos en la nieve. —¡Ganamos, ganamos, ganamos! —gritó Kiki.",
+      "narration_en": "Boing, boing! They jumped together in the snow. \"We won, we won, we won!\" shouted Kiki.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

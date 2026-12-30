@@ -1,0 +1,217 @@
+{
+  "slug": "un-regalo-dentro-de-otro",
+  "theme": "sorpresas chiquitas",
+  "setting": "los girasoles",
+  "moral_es": "la mejor sorpresa puede ser la más chiquita",
+  "title_es": "¡Enty abre un regalo dentro de otro! 🎁",
+  "title_en": "A Gift Inside a Gift, Enty! 🎁",
+  "description_es": "¿Qué habrá en la última caja? Enty y Kiki abren un regalo, y otro, y otro más, hasta encontrar algo chiquito y muy especial. Un cuento sobre el cariño y las sorpresas.",
+  "description_en": "What could be in the last box? Enty and Kiki open one gift, then another, then another, until they find something tiny and very special. A story about love and surprises.",
+  "scenes": [
+    {
+      "narration_es": "¡Pum! ¡Un regalo gigante entre los girasoles! ¿Qué tendrá adentro?",
+      "narration_en": "Boom! A giant gift among the sunflowers! What could be inside?",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "Enty lo abrió y… ¡adentro había otro regalo! —¿Otro? —dijo Kiki.",
+      "narration_en": "Enty opened it and… there was another gift inside! \"Another one?\" said Kiki.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "azul"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "¡Pop! Adentro de ese, uno más chiquito. ¡Y adentro, otro más!",
+      "narration_en": "Pop! Inside that one, a smaller one. And inside it, one more!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.7,
+          "tamano": "pequeno",
+          "lugar": "suelo",
+          "color": "amarillo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Rápido, rápido, ya quiero ver! —gritó Kiki, dando vueltas.",
+      "narration_en": "\"Hurry, hurry, I want to see!\" shouted Kiki, spinning around.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.7,
+          "tamano": "pequeno",
+          "lugar": "suelo",
+          "color": "amarillo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "En el último no había un juguete. ¡Había un corazón brillante!",
+      "narration_en": "The last one didn't have a toy. It had a shiny heart!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Es un abrazo que les guardé —dijo Lumi—. ¿Lo envolvemos otra vez?",
+      "narration_en": "\"It's a hug I saved for you,\" said Lumi. \"Shall we wrap it up again?\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "corazon",
+          "x": 0.36,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "lumi"
+    }
+  ]
+}

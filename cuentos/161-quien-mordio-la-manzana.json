@@ -1,0 +1,199 @@
+{
+  "slug": "quien-mordio-la-manzana",
+  "theme": "no echarle la culpa a otro",
+  "setting": "el huerto al atardecer",
+  "moral_es": "decir «fui yo» es de valientes",
+  "title_es": "¿Quién mordió la manzana, Kiki? 🍎",
+  "title_en": "Who Bit the Apple, Kiki? 🍎",
+  "description_es": "¿Qué hacemos cuando un niño le echa la culpa a otro? Kiki dice que fue el viento, y el viento no puede defenderse. Un cuento con risas sobre decir «fui yo».",
+  "description_en": "What do we do when a child blames someone else? Kiki says it was the wind, and the wind can't speak up. A funny story about saying \"it was me.\"",
+  "scenes": [
+    {
+      "narration_es": "¡Crunch! ¿Quién le dio una mordida a la manzana de Tito?",
+      "narration_en": "Crunch! Who took a bite out of Tito's apple?",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Fue el viento! —dijo Kiki, con la boca bien llena.",
+      "narration_en": "\"It was the wind!\" said Kiki, with her mouth full.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¿El viento tiene dientes? —preguntó Enty. Kiki miró para otro lado.",
+      "narration_en": "\"Does the wind have teeth?\" asked Enty. Kiki looked the other way.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Fiuuu… El viento sopló bajito. ¡Pobrecito, él no había sido!",
+      "narration_en": "Whoosh… The wind blew softly. Poor thing, it wasn't the wind at all!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "hojas"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—No fue el viento. Fui yo. Perdón, Tito —dijo Kiki.",
+      "narration_en": "\"It wasn't the wind. It was me. I'm sorry, Tito,\" said Kiki.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Gracias por decirme. ¿Le damos otra mordida entre todos? ¡Crunch! ¡Crunch!",
+      "narration_en": "\"Thank you for telling me. Shall we all have a bite? Crunch! Crunch!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.34,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    }
+  ]
+}

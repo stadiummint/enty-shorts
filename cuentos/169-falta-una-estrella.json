@@ -1,0 +1,183 @@
+{
+  "slug": "falta-una-estrella",
+  "theme": "esperar en calma",
+  "setting": "el huerto de noche",
+  "moral_es": "esperar con calma también es una manera de encontrar",
+  "title_es": "¡Kiki dice que falta una estrella! ⭐",
+  "title_en": "Kiki Says a Star Is Missing! ⭐",
+  "description_es": "¿A tu peque le cuesta quedarse quieto antes de dormir? Kiki busca una estrella por todos lados, y la encuentra cuando se detiene a respirar. Un cuento tranquilo para la noche.",
+  "description_en": "Does your little one struggle to settle down at bedtime? Kiki looks for a star everywhere, and finds it when she stops to breathe. A calm story for the night.",
+  "scenes": [
+    {
+      "narration_es": "—¡Falta una estrella! —gritó Kiki—. ¡Ayer estaba justo ahí!",
+      "narration_en": "\"A star is missing!\" shouted Kiki. \"It was right there yesterday!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "¡Zum! Buscó de un lado. ¡Zum! Buscó del otro. Nada, nada.",
+      "narration_en": "Zoom! She looked on one side. Zoom! She looked on the other. Nothing, nothing.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—Tal vez viene en camino —dijo Tito—. ¿La esperamos respirando?",
+      "narration_en": "\"Maybe it's on its way,\" said Tito. \"Shall we breathe while we wait?\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Un respiro… dos respiros… tres respiros, cada vez más despacito.",
+      "narration_en": "One breath… two breaths… three breaths, slower and slower.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "¡Tilín! Allá arriba, muy suave, se asomó la estrellita que faltaba.",
+      "narration_en": "Ting! Up there, very softly, the missing little star peeked out.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—Buenas noches, dormilona —dijo Kiki, y se le cerraron los ojos.",
+      "narration_en": "\"Good night, sleepyhead,\" said Kiki, and her eyes closed.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "estrella",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

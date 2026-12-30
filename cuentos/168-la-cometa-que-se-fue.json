@@ -1,0 +1,193 @@
+{
+  "slug": "la-cometa-que-se-fue",
+  "theme": "despedirse de algo que querías",
+  "setting": "la colina al atardecer",
+  "moral_es": "recordar lo bonito ayuda a decir adiós",
+  "title_es": "¡El viento se llevó la cometa de Enty! 🪁",
+  "title_en": "The Wind Took Enty's Kite! 🪁",
+  "description_es": "¿Qué le decimos a un niño cuando pierde algo que quería mucho? Enty ve irse su cometa y Nubi lo acompaña a recordarla. Un cuento tierno sobre decir adiós.",
+  "description_en": "What do we say when a child loses something they loved? Enty watches his kite fly away, and Nubi helps him remember it. A tender story about saying goodbye.",
+  "scenes": [
+    {
+      "narration_es": "¡Fiuuu! ¡El viento se llevó la cometa roja de Enty!",
+      "narration_en": "Whoosh! The wind took Enty's red kite!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "aire",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "Enty corrió y brincó, pero la cometa ya se veía chiquitita.",
+      "narration_en": "Enty ran and jumped, but the kite already looked tiny.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.32,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.75,
+          "tamano": "pequeno",
+          "lugar": "aire",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—Yo la quería mucho —dijo Enty, muy triste, mirando el cielo.",
+      "narration_en": "\"I loved it so much,\" said Enty sadly, looking at the sky.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Nubi se puso cerquita. —¿Me cuentas cómo volaba?",
+      "narration_en": "Nubi came close. \"Will you tell me how it used to fly?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Enty le contó de sus vueltas y sus piruetas, ¡y hasta se rio!",
+      "narration_en": "Enty told her about its loops and its twirls, and he even laughed!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Adiós, cometa! ¡Que vueles muy, muy lejos! —dijo Enty. ¡Fiuuu!",
+      "narration_en": "\"Goodbye, kite! Fly far, far away!\" said Enty. Whoosh!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.25,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.56,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cometa",
+          "x": 0.84,
+          "tamano": "pequeno",
+          "lugar": "aire",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "enty"
+    }
+  ]
+}

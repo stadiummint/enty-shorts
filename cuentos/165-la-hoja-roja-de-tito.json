@@ -1,0 +1,229 @@
+{
+  "slug": "la-hoja-roja-de-tito",
+  "theme": "los colores de las hojas",
+  "setting": "el bosque en otoño",
+  "moral_es": "a veces lo que buscas está más cerca de lo que crees",
+  "title_es": "¡Todos la ven menos Tito! 🍁",
+  "title_en": "Everyone Can See It but Tito! 🍁",
+  "description_es": "¿Tu peque ya reconoce los colores? Ayúdale a Tito a encontrar su hoja roja: ¡está más cerca de lo que él cree! Un cuento para jugar, señalar y reírse juntos.",
+  "description_en": "Does your little one know their colors? Help Tito find his red leaf: it is closer than he thinks! A story to play, point and laugh together.",
+  "scenes": [
+    {
+      "narration_es": "¿Dónde está la hoja roja de Tito? ¿Tú ya la viste?",
+      "narration_en": "Where is Tito's red leaf? Do you see it yet?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Esta es amarilla. Esta es verde. ¿Y la roja? —dijo Tito.",
+      "narration_en": "\"This one is yellow. This one is green. Where's the red one?\" said Tito.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.18,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "amarillo"
+        },
+        {
+          "nombre": "hoja",
+          "x": 0.82,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Zum! Kiki buscó arriba, abajo y detrás de una piedra. ¡Nada!",
+      "narration_en": "Zoom! Kiki looked up, down and behind a rock. Nothing!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "Enty miró a Tito, lo miró otra vez y soltó una risita.",
+      "narration_en": "Enty looked at Tito, looked again, and let out a giggle.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.74,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Tito… ¡la traes en la cabeza! ¡Siempre estuvo contigo!",
+      "narration_en": "\"Tito… it's on your head! It was with you all along!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.74,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito se rio tanto que… ¡plop! La hoja se cayó. ¿Dónde quedó?",
+      "narration_en": "Tito laughed so hard that… plop! The leaf fell off. Where did it go?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.47,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "campanita"
+    }
+  ]
+}

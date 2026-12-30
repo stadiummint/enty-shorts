@@ -1,0 +1,181 @@
+{
+  "slug": "la-cancion-de-gotitas",
+  "theme": "arrullar a tu manera",
+  "setting": "el bosque de noche",
+  "moral_es": "cada quien puede dar cariño a su manera",
+  "title_es": "Nubi no sabe cantar para dormir 🌙",
+  "title_en": "Nubi's Raindrop Lullaby 🌙",
+  "description_es": "¿Buscas un cuento tranquilo para la hora de dormir? Nubi cree que no sabe cantar, hasta que sus gotitas hacen música. Un arrullo suave sobre dar cariño a tu manera.",
+  "description_en": "Looking for a calm bedtime story? Nubi thinks she can't sing, until her raindrops make music. A gentle lullaby about showing love in your own way.",
+  "scenes": [
+    {
+      "narration_es": "Shhh… Enty ya casi se duerme. ¿Quién le canta una canción?",
+      "narration_en": "Shhh… Enty is almost asleep. Who will sing him a song?",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "Nubi quiso cantar, pero solo le salió un soplidito: fuuu.",
+      "narration_en": "Nubi tried to sing, but only a little puff came out: foooo.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—Yo no sé cantar —dijo Nubi, y se le escapó una gotita.",
+      "narration_en": "\"I can't sing,\" said Nubi, and a little drop slipped out.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Plic… cayó en una hoja. Ploc… cayó en un hongo. ¡Era música!",
+      "narration_en": "Plink… it fell on a leaf. Plonk… it fell on a mushroom. It was music!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.28,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "hongo",
+          "x": 0.74,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Nubi siguió, muy despacito: plic, ploc, plic, ploc. Lumi cerró los ojos.",
+      "narration_en": "Nubi kept going, very slowly: plink, plonk, plink, plonk. Lumi closed her eyes.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Y Enty se durmió sonriendo. ¿Tú también lo oyes? Plic… ploc… plic…",
+      "narration_en": "And Enty fell asleep smiling. Can you hear it too? Plink… plonk… plink…",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "noche",
+        "clima": "lluvia"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    }
+  ]
+}

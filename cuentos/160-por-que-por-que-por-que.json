@@ -1,0 +1,196 @@
+{
+  "slug": "por-que-por-que-por-que",
+  "theme": "hacer preguntas",
+  "setting": "la playa",
+  "moral_es": "preguntar es una forma bonita de aprender juntos",
+  "title_es": "¡Enty pregunta y pregunta! 🌊",
+  "title_en": "Enty Asks and Asks! 🌊",
+  "description_es": "¿Tu peque está en la etapa de los «por qué»? Enty no para de preguntarle cosas a Tito junto al mar. Un cuento sobre la curiosidad y la paciencia de quien contesta.",
+  "description_en": "Is your little one in the \"why\" stage? Enty can't stop asking Tito questions by the sea. A story about curiosity and the patience of the one who answers.",
+  "scenes": [
+    {
+      "narration_es": "—Tito, ¿por qué el mar hace shhh? —preguntó Enty, dando brincos.",
+      "narration_en": "\"Tito, why does the sea go shhh?\" asked Enty, hopping around.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Porque las olas se acuestan en la arena —dijo Tito, tranquilo.",
+      "narration_en": "\"Because the waves lie down on the sand,\" said Tito calmly.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¿Y por qué la concha es rosa? ¿Por qué? ¿Por qué?",
+      "narration_en": "\"And why is the shell pink? Why? Why?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito se rio despacito. —Enty, ¿y tú por qué preguntas tanto?",
+      "narration_en": "Tito chuckled slowly. \"Enty, why do YOU ask so many questions?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty pensó, pensó y pensó. —¡Porque contigo todo es más divertido!",
+      "narration_en": "Enty thought and thought and thought. \"Because everything is more fun with you!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Tito miró las olas. —Oye, Enty… ¿y por qué el mar hace shhh?",
+      "narration_en": "Tito looked at the waves. \"Hey, Enty… why does the sea go shhh?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "tito"
+    }
+  ]
+}
