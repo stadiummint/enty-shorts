@@ -481,14 +481,20 @@ class Laboratorio(unittest.TestCase):
         el punto iba fijo al torso: cuando voltea a ver al de junto, el torso gira de 4 a 17 grados sobre la cadera y las
         manos se iban con los hombros, resbalando por la cadera de 7 a 8 cm reales. Ahora cada quien tiene su punto de la
         cintura (`CUERPO[...]["cintura"]`), fijo en la cadera, y el torso gira encima (`manos_lab3d.visto_del_torso`)."""
-        from sports import manos_lab3d as M
-        cuerpos = _constantes("escena_lab3d.py", "CUERPO")[0]
+        from sports import manos_lab3d as M, talla_lab3d
+        cuerpos = _cuerpos()
         muneco, rain, snow = (cuerpos[quien]["cintura"] for quien in (None, "rain", "snow"))
+        medido_rain, medido_snow = (talla_lab3d.MEDIDO[quien]["cintura"] for quien in ("rain", "snow"))
         self.assertEqual(muneco, (0.225, -0.045, 0.05))            # el muñeco, con el que ya tenía
-        self.assertEqual(rain, (0.249, -0.057, 0.06))              # lo medido: donde descansa la muñeca de cada actor
-        self.assertEqual(snow, (0.289, -0.08, 0.06))
-        self.assertGreater(rain[0] - muneco[0], 0.02)              # el punto del muñeco les queda adentro
-        self.assertGreater(snow[0] - muneco[0], 0.06)
+        self.assertEqual(medido_rain, (0.249, -0.057, 0.06))       # lo medido: donde descansa la muñeca de cada actor
+        self.assertEqual(medido_snow, (0.289, -0.08, 0.06))        # (con la talla de producción)
+        self.assertGreater(medido_rain[0] - muneco[0], 0.02)       # el punto del muñeco les queda adentro
+        self.assertGreater(medido_snow[0] - muneco[0], 0.06)
+        # 30 dic: con su talla del laboratorio (fila 105) el punto de cada quien se acerca a la cadera con todo su cuerpo, 6 y
+        # 7 %; el del muñeco les sigue quedando adentro
+        for suyo, medido, quien in ((rain, medido_rain, "rain"), (snow, medido_snow, "snow")):
+            self.assertAlmostEqual(suyo[0], medido[0] * talla_lab3d.talla(quien))
+            self.assertGreater(suyo[0], muneco[0] + 0.005)
 
         def desde_la_cadera(v: tuple, inclina: float, ladea: float, gira: float) -> tuple:
             """Lo contrario: un punto del torso, visto desde la cadera (el torso gira sobre la raíz con Euler XYZ)."""
@@ -505,7 +511,7 @@ class Laboratorio(unittest.TestCase):
         for a, b in zip(M.visto_del_torso(snow, 0.0, 0.0, 17.0), solo_gira):
             self.assertAlmostEqual(a, b, places=9)
         # como lo da Blender con el torso inclinado 1.5, ladeado 2.8 y girado 17 (comprobado con mathutils el 29 dic)
-        for a, b in zip(M.visto_del_torso(snow, 1.5, 2.8, 17.0), (0.24975, -0.15905, 0.07648)):
+        for a, b in zip(M.visto_del_torso(medido_snow, 1.5, 2.8, 17.0), (0.24975, -0.15905, 0.07648)):
             self.assertAlmostEqual(a, b, places=4)
         for angulos in ((1.5, 2.8, 17.0), (-1.5, 1.6, 4.0), (3.0, -2.2, -21.0), (0.0, 0.0, 13.0)):
             for punto in (snow, rain, muneco, (-snow[0], snow[1], snow[2])):
@@ -826,6 +832,48 @@ class Laboratorio(unittest.TestCase):
         calidad = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         for mencion in ("lab3d.espera_antes", "_en_guardia"):
             self.assertIn(mencion, calidad)
+
+    def test_quien_dispara_agachado_tiene_los_pies_en_el_piso(self):
+        """30 dic, control de toda la cola con la regla nueva de los pies (PIE_BAJO_EL_PISO): en las 4 escenas de hockey en
+        que alguien dispara (114 #1 y #2, 144 #2 y #3) el muñeco tenía la punta de los pies 6.5 cm reales bajo el hielo
+        (0.028 de su alto) toda la espera y el arranque del golpe. `personaje3d.batear` baja la cadera 0.05 del alto con
+        las piernas a 10 y 20 grados, abiertas 12, y sin doblar el tobillo: el tobillo queda 0.018 del alto por debajo de
+        su altura de pie plano (medido: 2.75 cm sobre el hielo y no 6.9) y el pie, inclinado 10 grados con la espinilla.
+        En el laboratorio esas piernas se plantan (`piernas_lab3d.plantada`, con lo que abren): la rodilla dobla lo que
+        pide esa altura y el tobillo deja el pie plano. Producción no cambia."""
+        from sports import piernas_lab3d as Q
+        from sports import talla_lab3d as T
+        s = 2.3
+        muslo, pierna = 1.012, 0.989                                          # las del muñeco de 2.3, medidas en la escena
+        de_pie = muslo + pierna + (Q.CADERA + Q.TOBILLO) * s
+        raiz = de_pie - 0.05 * s                                              # la cadera de `personaje3d.batear`
+        self.assertAlmostEqual(raiz, 2.047, places=3)                         # la que traía en la escena
+
+        def tobillo(pr, rr, abre):                                            # a qué altura queda el tobillo con esos giros
+            r = math.radians
+            return raiz - Q.CADERA * s - (muslo * math.cos(r(pr)) + pierna * math.cos(r(pr - rr))) * math.cos(r(abre))
+        # como lo deja producción: el tobillo, 0.018 del alto abajo de su altura de pie plano, y la punta, 10 grados abajo
+        self.assertAlmostEqual(tobillo(10, 20, 12), 0.0275, places=3)
+        self.assertAlmostEqual((Q.TOBILLO * s - tobillo(10, 20, 12)) / s, 0.018, places=3)
+        self.assertEqual(T.revisar_pies([(1, "l", 0.0284), (1, "r", 0.0284)]),
+                         [("PIE_BAJO_EL_PISO", 1, "l", 0.0284), ("PIE_BAJO_EL_PISO", 1, "r", 0.0284)])       # lo que midió el control
+        # plantadas: el tobillo a su altura de pie plano y el pie plano, con la misma cadera y lo mismo de abiertas
+        una = Q.plantada(raiz - (Q.CADERA + Q.TOBILLO) * s, muslo, pierna, 0.0, abre=12.0)
+        self.assertAlmostEqual(tobillo(una["pierna"], una["rodilla"], 12), Q.TOBILLO * s, places=6)
+        self.assertAlmostEqual(una["tobillo"], una["rodilla"] - una["pierna"])
+        self.assertEqual(una["talon"], 0.0)
+        self.assertTrue(28 < una["rodilla"] < 34, una)                        # dobla más que los 20 de producción: lo que pide esa altura
+        fuente = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        a_ras = fuente.split("\ndef _con_los_pies_a_ras(")[1].split("\ndef ")[0]
+        self.assertIn("piernas_lab3d.plantada(", a_ras)
+        self.assertIn("abre=", a_ras)                                         # las piernas siguen abiertas lo que las abre producción
+        self.assertIn("del p.pose", a_ras)                                    # solo mientras posa esa jugada
+        # primero se plantan y luego la espera copia la primera pose del swing, ya plantada
+        self.assertLess(fuente.index("P.batear = _con_los_pies_a_ras(P.batear)"), fuente.index("P.batear = _en_guardia(P.batear)"))
+        produccion = (ROOT / "sports/personaje3d.py").read_text(encoding="utf-8")         # producción no cambia
+        self.assertIn("rodilla_l=20, rodilla_r=20,\n               pierna_l=10, pierna_r=10, abrep_l=-12, abrep_r=-12", produccion)
+        calidad = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("_con_los_pies_a_ras", calidad)
 
     def test_el_tiro_en_suspension_despega_y_cae_sin_cortes(self):
         """29 dic, tiro de básquetbol (120), medido cuadro a cuadro en el muñeco: `personaje3d.tirar_canasta` agacha a
@@ -1425,7 +1473,7 @@ class Laboratorio(unittest.TestCase):
         un cuadro al siguiente cada vez que el braceo cruzaba esa raya, y 15 cm en el festejo de voleibol (29 dic). Y de
         una forma a la otra se pasa poco a poco (`manos_lab3d.suelto`), no en un cuadro."""
         from sports import manos_lab3d as M
-        cuerpos = _constantes("escena_lab3d.py", "CUERPO")[0]
+        cuerpos = _cuerpos()
         muneco, rain = cuerpos[None], cuerpos["rain"]
         aparta, pasa = [], []
         for grados in range(-40, 71, 5):                          # el braceo: el brazo alto va y viene con el codo a 90 grados
@@ -1592,7 +1640,7 @@ class Laboratorio(unittest.TestCase):
         brazos de más. Se probó primero apuntar el brazo a donde el muñeco tiene la muñeca: de lado el brazo quedaba
         echado hacia adelante 8 grados de más y, al levantarlo de lado, la mano se adelantaba y luego se detenía."""
         from sports import manos_lab3d as M
-        cuerpos = _constantes("escena_lab3d.py", "CUERPO")[0]
+        cuerpos = _cuerpos()
         muneco, rain, snow = cuerpos[None], cuerpos["rain"], cuerpos["snow"]
         # el muñeco se queda con su brazo como va (no tiene cadera ni short que librar); quien actúa lo cuelga a plomo
         self.assertEqual([cuerpos[k]["a_plomo"] for k in (None, "rain", "snow")], [False, True, True])
@@ -1658,14 +1706,22 @@ class Laboratorio(unittest.TestCase):
         self.assertGreater(torcido[0] - suyo[0], 0.03)
         # el brazo que el muñeco trae hacia adentro no pasa de colgar derecho: mientras el del muñeco cruza de adentro a
         # plomo, el de quien actúa lo espera a plomo, y de ahí para afuera va con él
+        # (30 dic: con su talla del laboratorio el hombro de Snow queda 2 cm más adentro que el del muñeco, y la mano del
+        # muñeco pasa su plomada desde que abre 2 grados, no desde 0; hacia adentro sigue sin pasar nunca)
         for g in range(0, 8):
-            self.assertLess(abs(suya(snow, 1, 5, 17, 7 - g)[0][0] - snow["hombro"][0]), 0.006, g)
+            queda, _, _, del_muneco_ = suya(snow, 1, 5, 17, 7 - g)
+            afuera = max(0.0, del_muneco_[0] - snow["hombro"][0])               # lo que la mano del muñeco pasa de su plomada
+            self.assertGreater(queda[0] - snow["hombro"][0], -0.006, g)
+            self.assertLess(queda[0] - snow["hombro"][0], afuera + 0.006, g)
+        self.assertLess(abs(suya(snow, 1, 5, 17, 7)[0][0] - snow["hombro"][0]), 0.006)
         self.assertGreater(suya(snow, 1, 5, 17, -20)[0][0], snow["hombro"][0] + 0.15)
         # sin cadera que librar (el muñeco): lo que piden los hombros y nada más. El muñeco mismo, nada
         for a, b in zip(suya(muneco, 1, *cuelga)[0], mano):
             self.assertAlmostEqual(a, b, places=9)
         casi = M.con_sus_hombros(de(snow, 1), de(muneco, 1), mano, alto0, bajo0, snow["brazo"] + snow["antebrazo"], "l", a_plomo=False)
-        self.assertLess(math.degrees(math.acos(min(1.0, M._punto(casi[0], alto0)))), 1.5)
+        pide = math.degrees(math.asin((muneco["hombro"][0] - snow["hombro"][0]) / (snow["brazo"] + snow["antebrazo"])))
+        self.assertLess(abs(math.degrees(math.acos(min(1.0, M._punto(casi[0], alto0)))) - pide), 0.5)      # 2.2 grados con su talla
+        self.assertLess(pide, 3.0)
         # quien tuviera los hombros más anchos lo cerraría si no hay cadera que librar; a plomo, no se cierra
         derecho = ((0.30, 0.0, 0.47), (0.22, 0.0, 0.47), (0.22, 0.0, -0.1), (0.0, 0.0, -1.0), (0.0, 0.0, -1.0), 0.57, "l")
         self.assertLess(M.con_sus_hombros(*derecho, a_plomo=False)[0][0], -0.1)
@@ -1844,7 +1900,7 @@ class Laboratorio(unittest.TestCase):
         cruzaba la zona en 4 cuadros, con un quiebre de 39 mm (medido en cuatro escenas de festejo, 29 dic). Como quedó
         se mide al final contra la cabeza de verdad: MANO_TAPA_SU_CARA."""
         from sports import manos_lab3d as M
-        consts = dict(zip(("CUERPO",), _constantes("escena_lab3d.py", "CUERPO")))
+        consts = {"CUERPO": _cuerpos()}
         rain, snow = consts["CUERPO"]["rain"], consts["CUERPO"]["snow"]
 
         def giros(brazo, abre, codo, sx):
@@ -1865,7 +1921,9 @@ class Laboratorio(unittest.TestCase):
         self.assertLess(arriba[1], -0.09)                         # por delante
         self.assertAlmostEqual(puno(rain, (52, -24, 104), "r")[0], arriba[0], places=9)       # la otra mano, igual hacia su lado
         self.assertEqual(puno(rain, (52, -24, 104), "r")[1:], arriba[1:])
-        self.assertGreater(puno(snow, (52, -24, 104))[0], raya - 0.03)                # al actor alto le queda ya casi a un lado
+        # al actor alto le queda ya casi a un lado: a 3 centésimas de la raya con su talla del laboratorio (30 dic; a 2 con la
+        # de producción). La cara y el puño de cuentas (`CARA`) se dejan con la medida de producción: les quedan 7 % holgados
+        self.assertGreater(puno(snow, (52, -24, 104))[0], raya - 0.035)
         # cuánto cuenta: a la altura de la cara y por delante de ella; nada abajo del pecho ni detrás de las orejas
         self.assertEqual(M.ante_la_cara(arriba), 1.0)
         self.assertEqual(M.ante_la_cara(abajo), 0.0)
@@ -1995,9 +2053,14 @@ class Laboratorio(unittest.TestCase):
         self.assertLess(max(corre[f] for f in range(1, 9)), 0.002)
         self.assertGreater(min(donde[f] for f in range(36, 81)), raya - 0.03)
         self.assertEqual(brusco, [])
-        # al actor alto, de hombros anchos, apenas: lo que entra por la orilla. Y tampoco le queda brusco
+        # al actor alto, de hombros anchos, poco: menos de la mitad que a la actriz. Con su talla del laboratorio (30 dic) los
+        # hombros le quedan 7 % más juntos y el puño se le corre 4.1 centésimas (3.4 con la talla de producción); la cara de
+        # cuentas (`CARA`) sigue con la medida de producción, así que se corre de más y nunca de menos. Tampoco queda brusco
+        de_rain = max(corrida(rain, golpes)[0].values())
         corre, _, brusco, _ = corrida(snow, golpes)
-        self.assertLess(max(corre.values()), 0.04)
+        self.assertLess(max(corre.values()), 0.045)
+        self.assertLess(max(corre.values()), de_rain / 2)
+        self.assertGreater(max(corre.values()), 0.03)
         for g in (golpes, baja, llega, brinco):
             self.assertEqual(corrida(snow, g, set(range(41, 91)) if g is llega else None)[2], [])
         self.assertEqual(M.libra_la_cara(rain, {}, "l", n, set()), {})
@@ -2337,7 +2400,7 @@ class Laboratorio(unittest.TestCase):
         iba estirado del todo hacia un palo que se quedaba donde va la mano del muñeco. Las dos manos del portero van a
         donde alcanza quien lo actúa, con sus medidas (`manos_lab3d.al_alcance`), y el palo y el guante se van con ellas."""
         from sports import manos_lab3d as M
-        cuerpos = _constantes("escena_lab3d.py", "CUERPO")[0]
+        cuerpos = _cuerpos()
         junto_a_la_rodilla = (-0.30, -0.36, 0.02)                 # a donde iba la mano del palo, en el torso del muñeco
         for quien in (cuerpos["snow"], cuerpos["rain"]):
             hombro = (-quien["hombro"][0], quien["hombro"][1], quien["hombro"][2])
@@ -3073,10 +3136,13 @@ class Laboratorio(unittest.TestCase):
     def test_la_cabeza_se_mide_con_la_de_quien_actua(self):
         """Snow lleva la cabeza más arriba que Rain: con una sola medida, la de ella, un borde de la tribuna, un texto o la
         orilla del cuadro podían quedar en la frente de un futbolista sin que ninguna regla lo midiera."""
-        cuerpo, alto = _constantes("escena_lab3d.py", "CUERPO", "ALTO_CABEZA")
+        cuerpo, alto = _cuerpos(), _altos()
         coronilla = {quien: cuerpo[quien]["barbilla"][2] + alto[quien] for quien in cuerpo}
         self.assertGreater(coronilla["snow"] - coronilla["rain"], 0.15)
-        self.assertLess(abs(coronilla["rain"] - coronilla[None]), 0.03)        # la del muñeco sirve para ella
+        # la del muñeco sirve para ella: con su talla del laboratorio (30 dic) la coronilla de Rain queda 7 centésimas abajo
+        # de la del muñeco, nunca arriba (con la de producción quedaba a 1); a ella no se le sube nada (`_sube_cabeza`)
+        self.assertLessEqual(coronilla["rain"], coronilla[None])
+        self.assertGreater(coronilla["rain"], coronilla[None] - 0.08)
         src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         self.assertGreaterEqual(src.count("_sube_cabeza(p)"), 4)               # textos, cara tapada, cabeza cortada y cuerpo de frente
         self.assertIn("barbilla, coronilla = _cabeza(p)", src)                 # y las líneas del lugar
@@ -3254,7 +3320,7 @@ class Laboratorio(unittest.TestCase):
         # por la cabeza y desde arriba, el círculo central; la toma baja la deja contra el cielo, pero el número iba 0.6 más
         # atrás que la persona y en 4.75: visto desde abajo se le venía encima de la cabeza y la cámara no podía usarla
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
-        piso, cuerpo, altos = _constantes("escena_lab3d.py", "CIFRA_SOBRE_OBJETO", "CUERPO", "ALTO_CABEZA")
+        piso, cuerpo, altos = _constantes("escena_lab3d.py", "CIFRA_SOBRE_OBJETO")[0], _cuerpos(), _altos()
         senala = fuente.split("def _senala(")[1].split("\ndef ")[0]
         self.assertIn('P.Personaje("senala", (-0.55 if capas else -1.3 if nombre else -0.7, 0.0, 0), 2.3,', senala)
         # la coronilla del muñeco de 2.3 queda en 4.22 (1.836 tamaños); la de Snow, 0.19 tamaños más arriba (`_sube_cabeza`)
@@ -3576,7 +3642,7 @@ class Laboratorio(unittest.TestCase):
             codo, llega, _ = M.codo_de(hombro, muneca, quien["brazo"], quien["antebrazo"], polo, 0.998)
             alto, bajo = M._mas(codo, hombro, -1.0), M._mas(llega, codo, -1.0)
             return M.doblez(bajo, dedos, palma, lado), M.giro(alto, bajo, dedos, palma, lado), codo
-        cuerpos = _constantes("escena_lab3d.py", "CUERPO")[0]
+        cuerpos = _cuerpos()
         pide_r, polo_r = ((0.38, -0.12, 0.92), (-0.25, 1.0, 0.1)), (-0.5, -0.45, -0.75)
         pide_l, polo_l = ((-1.0, -0.1, 0.12), (0.0, 0.3, 0.95)), (0.75, -0.2, -0.65)
         de_mas = {}
@@ -3981,7 +4047,7 @@ class Laboratorio(unittest.TestCase):
         hasta = M.nudillos_del_muneco(codo, del_muneco, talla)
         for medido, esperado in zip(hasta, (M.MANO_DEL_MUNECO, 0.0, 0.0)):
             self.assertAlmostEqual(medido, esperado)
-        self.assertAlmostEqual(M.MANO_DEL_MUNECO, _constantes("escena_lab3d.py", "CUERPO")[0][None]["nudillo"])
+        self.assertAlmostEqual(M.MANO_DEL_MUNECO, _cuerpos()[None]["nudillo"])
         self.assertEqual(len(M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))), 5)
         self.assertEqual(M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))[0], muneca)
         self.assertEqual(M.tramo_de_agarre(muneca, (0.102, 0.0, 0.0))[-1], (0.102, 0.0, 0.0))
@@ -4011,7 +4077,7 @@ class Laboratorio(unittest.TestCase):
         abiertos. Era un solo agarre para todos; ahora se escoge con las medidas de quien actúa (cada quien tiene el hombro
         y el brazo de otro tamaño), entre los que una muñeca sí da, para cada balón y para lo que dura la escena."""
         from sports import manos_lab3d as M
-        cuerpos, grandes = _constantes("escena_lab3d.py", "CUERPO", "GRANDES")
+        cuerpos, grandes = _cuerpos(), _constantes("escena_lab3d.py", "GRANDES")[0]
         r_balon, = _constantes("futbol_lab3d.py", "R_BALON")
         s = 2.3                                                    # el tamaño de quien presenta (`_presenta`)
         # el brazo: el codo queda a lo que miden el brazo y el antebrazo, del lado que se le pide; si no alcanza, se estira
@@ -4106,7 +4172,7 @@ class Laboratorio(unittest.TestCase):
         todos: con las medidas de quien actúa, la muñeca quedaba de 58 a 67 grados hacia el dorso. Ahora cada quien lo
         empuña con la palma encima y el codo donde su muñeca y su antebrazo quedan dentro de lo que dan."""
         from sports import manos_lab3d as M
-        cuerpos, = _constantes("escena_lab3d.py", "CUERPO")
+        cuerpos = _cuerpos()
         mango, escala = _constantes("ciclismo_lab3d.py", "MANGO", "ESCALA")
         radio = mango / escala
 
@@ -4157,7 +4223,7 @@ class Laboratorio(unittest.TestCase):
         antebrazo: en la espera quedaba 56 grados más girado de lo que da, y medido con la actriz la muñeca se le iba 100
         grados de más. Ahora la mano sube por delante del hombro hasta junto a la cabeza, y la pelota va en la mano."""
         from sports import manos_lab3d as M
-        cuerpos, = _constantes("escena_lab3d.py", "CUERPO")
+        cuerpos = _cuerpos()
         claves, camino, polo = _constantes("lanzar_lab3d.py", "_CLAVES", "_QUE_LANZA", "_POLO")
         mide = cuerpos[None]
         hombro = (-mide["hombro"][0], mide["hombro"][1], mide["hombro"][2])                # el derecho, visto desde el torso
@@ -4549,7 +4615,7 @@ class Laboratorio(unittest.TestCase):
         for clave in ("manos_lab3d.mano_con(", "manos_lab3d.raqueta_de(", "manos_lab3d.brazo_con(", "manos_lab3d.llevado(", 'quien["brazo"]', 'quien["antebrazo"]',
                       'quien["nudillo"]', 'quien["palma"]', "manos_lab3d.EMPUNA", "manos_lab3d.GIRO"):
             self.assertIn(clave, en_el_puno)
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         self.assertEqual(set(medidas), {None, "rain", "snow"})
         for quien, m in medidas.items():
             self.assertEqual(set(m), {"barbilla", "hombro", "brazo", "antebrazo", "nudillo", "palma", "a_plomo", "cintura"}, quien)
@@ -4633,7 +4699,7 @@ class Laboratorio(unittest.TestCase):
         resta = lambda a, b: tuple(x - y for x, y in zip(a, b))
         largo = lambda a: math.sqrt(punto(a, a))
         angulo = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, punto(M._uni(a), M._uni(b))))))
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         fps = 30
         tiempos = [k / fps for k in range(-28, 260)]        # del primer cuadro (28 antes del golpe, `tiempos.f_swing`) a 8.6 s después
         for nombre, quien in medidas.items():
@@ -4695,7 +4761,7 @@ class Laboratorio(unittest.TestCase):
         el codo doblado y los dedos hacia ella: a la actriz, de brazos cortos y hombros angostos, le pasaba hasta 6 cm
         por dentro del pantalón y el vestir se la sacaba de golpe (MANO_A_BRINCOS: 7 cm en un cuadro; 128, cuadros 38 a
         40), y al actor alto le rozaba la orilla de la playera (visto de cerca)."""
-        from sports import bateo_lab3d as B, manos_lab3d as M
+        from sports import bateo_lab3d as B, manos_lab3d as M, talla_lab3d
         punto = lambda a, b: sum(x * y for x, y in zip(a, b))
         resta = lambda a, b: tuple(x - y for x, y in zip(a, b))
         angulo = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, punto(M._uni(a), M._uni(b))))))
@@ -4704,7 +4770,7 @@ class Laboratorio(unittest.TestCase):
             """Lo menos que hay entre dos segmentos, a puro muestreo (basta para medir centímetros)."""
             return min(math.dist(M._mas(p1, resta(q1, p1), i / 24), M._mas(p2, resta(q2, p2), j / 24)) for i in range(25) for j in range(25))
 
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         fps = 30
         cuadros = list(range(-28, 260))
         sueltas = [B.pose(k / fps)["suelta"] for k in cuadros]
@@ -4822,10 +4888,16 @@ class Laboratorio(unittest.TestCase):
                         punto = M._mas(muneca, dedos, a_lo_largo * quien["nudillo"])
                         donde = (nombre, k, parte, a_lo_largo)
                         tramo = "camino" if k / fps <= B.ASIENTA[1] else "colgada"
-                        libra[tramo] = min(libra[tramo], (B.libra_la_cadera(p, alto_cadera, punto), donde))
+                        libra[tramo] = min(libra[tramo], (B.libra_la_cadera(p, alto_cadera, punto, talla_lab3d.talla(nombre)), donde))
                         self.assertLess(M.hondo_en_tronco(M._por(al_torso, punto), M.TRONCO), -M.LIBRE, donde)
+            # 30 dic: la cadera es la de quien lo actúa, a su talla del laboratorio (`libra_la_cadera(..., talla)`). Al muñeco
+            # y al actor alto la mano nunca les pasa más cerca que cuando ya cuelga (0.083 y 0.058; 0.092 y 0.069); a la actriz,
+            # que ahora lleva el hombro 9 centésimas abajo del del muñeco, le pasa a 0.029 a medio recoger (cuadro 10) y le
+            # cuelga a 0.038: libra en todo el camino lo que antes se le pedía al colgar
             self.assertGreater(libra["colgada"][0], 0.02, libra)
-            self.assertGreaterEqual(libra["camino"][0], libra["colgada"][0], libra)
+            self.assertGreater(libra["camino"][0], 0.02, libra)
+            if nombre != "rain":
+                self.assertGreaterEqual(libra["camino"][0], libra["colgada"][0], libra)
         guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         for clave in ("bateo_lab3d.SUELTA", "suelta la mano de arriba", "bateo_lab3d.RECOGIDA", "bateo_lab3d.libra_la_cadera"):
             self.assertIn(clave, guia)
@@ -4953,7 +5025,7 @@ class Laboratorio(unittest.TestCase):
         self.assertLess(max(abs(gira[i + 1] - gira[i]) for i in asentado), 0.3)
         self.assertGreaterEqual(B.ASIENTA[1] - B.ASIENTA[0], 0.45)                # se asienta sin prisa (producción: 0.26 s)
         # las manos: aceleran hasta el golpe y se frenan después, sin escalones (producción las corría de 2.5 en 2.5 cm)
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         manos = [B.brazos(medidas[None], B.pose(t))["agarre"] for t in tiempos]   # por dónde pasan, vistas desde la cadera
         paso = [math.dist(a, b) for a, b in zip(manos, manos[1:])]
         cambia = [b - a for a, b in zip(paso, paso[1:])]
@@ -4989,7 +5061,7 @@ class Laboratorio(unittest.TestCase):
         mirar hacia donde se fue la pelota. Se mide como lo mide el control (ESCENA_QUIETA: dos segundos sin que las manos
         ni la cara se muevan 0.03 tamaños), y queda de pie con las rodillas sin trabar y los pies en su sitio."""
         from sports import bateo_lab3d as B, manos_lab3d as M
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         quien, fps, alto = medidas[None], 30, 0.94
         rastro = []
         for k in range(-28, 260, 5):                                              # cada 5 cuadros, como el control
@@ -5040,7 +5112,7 @@ class Laboratorio(unittest.TestCase):
         empujones de 2.5 cm. Con el final a una mano se mide igual, en todos los cuadros: el bate no pasa por la cabeza ni
         por el tronco, y ni el brazo que lo lleva ni el que lo soltó y baja a colgar entran en el tronco."""
         from sports import bateo_lab3d as B, manos_lab3d as M
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         resta = lambda a, b: tuple(x - y for x, y in zip(a, b))
         for nombre, quien in medidas.items():
             for k in range(-28, 260):
@@ -5094,7 +5166,7 @@ class Laboratorio(unittest.TestCase):
         suelta el bate y la de abajo se lo lleva al frente. Mientras espera el lanzamiento no se mide: ahí las manos van
         junto al hombro de atrás, como en cualquier bateador."""
         from sports import bateo_lab3d as B, manos_lab3d as M
-        medidas, = _constantes("escena_lab3d.py", "CUERPO")
+        medidas = _cuerpos()
         self.assertEqual(len(B.CAMARAS), 5)
         self.assertEqual(set(B.LIBRE_DE_LA_CARA), {"puño-barbilla", "puño-cara", "bate-cara", "bate-barbilla"})
         self.assertGreaterEqual(min(B.LIBRE_DE_LA_CARA.values()), 0.05)
@@ -5325,10 +5397,10 @@ class Laboratorio(unittest.TestCase):
         (quien señala un objeto y quien lo sostiene); ahora sube solo, en todas, lo que haga falta para dejarle a quien
         actúa el aire que la escena le dejaba al muñeco."""
         sube = lab3d.sube_el_numero
-        cuerpo, altos = _constantes("escena_lab3d.py", "CUERPO", "ALTO_CABEZA")
+        cuerpo, altos = _cuerpos(), _altos()
         muneco = 1.836 * 2.3                                                    # la coronilla del muñeco de 2.3: 4.22
         extra = ((cuerpo["snow"]["barbilla"][2] + altos["snow"]) - (cuerpo[None]["barbilla"][2] + altos[None])) * 2.3
-        self.assertAlmostEqual(extra, 0.43, places=2)
+        self.assertAlmostEqual(extra, 0.25, places=2)                           # 0.43 con la talla de producción (hasta el 30 dic)
         self.assertEqual(sube(4.4, [(muneco, 0.0)]), 0.0)                       # con el muñeco (el control del pull request) y
         self.assertEqual(sube(5.0, [(muneco, 0.0)]), 0.0)                       # con Rain, que mide lo mismo, nada cambia
         self.assertAlmostEqual(sube(4.4, [(muneco, extra)]), extra)             # el green: el mismo aire que al muñeco
@@ -5354,6 +5426,670 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("lab3d.sube_el_numero", guia)
         self.assertIn("lab3d.texto_en_la_cabeza", guia)
 
+    def test_quien_actua_pisa_con_su_suela_y_no_con_el_tobillo_del_muneco(self):
+        """30 dic, fila 105 de la lista del 28 dic («Los zapatos del futbolista parecen penetrar el terreno»). Medido con
+        los dos actores, con sus mallas como se ven: producción (`actor3d.Actor._contactos`) pone el tobillo de quien actúa
+        donde el del muñeco, a 0.03 de su alto sobre el piso (28 mm de Pelé), y su zapato mide 84 mm del tobillo a la suela
+        (76 el de Rain): con el pie plantado la suela quedaba de 45 a 83 mm bajo el pasto, en todos los cuadros. En el
+        laboratorio su tobillo sube lo que mide su zapato y su talla baja lo justo para que, de pie, la pierna le quede
+        derecha: de la cadera a la suela mide lo que el muñeco de la cadera al piso."""
+        from sports import piernas_lab3d, talla_lab3d as T
+        pierna = 0.44 + 0.43                                    # muslo y espinilla del muñeco, por su alto
+        self.assertIn("self.muslo_l, self.pierna_l = 0.44 * s, 0.43 * s", (ROOT / "sports" / "personaje3d.py").read_text(encoding="utf-8"))
+        self.assertAlmostEqual(T.PIERNA_MUNECO, pierna)
+        for quien, s in (("snow", 2.3), ("rain", 2.4)):
+            pie, largo = T.PIE_DE[quien], T.PIERNA_DE[quien]
+            de_produccion = pierna * s / largo                  # como lo deja producción: su pierna, la del muñeco
+            self.assertLess(piernas_lab3d.TOBILLO * s - pie["suela"] * de_produccion, -0.1)      # la suela, de 5 a 6 cm suyos bajo el piso
+            k, e = T.talla(quien), T.escala(quien, s)
+            self.assertAlmostEqual(e, k * de_produccion)
+            self.assertTrue(0.92 < k < 0.95, k)                 # 7 % menos Snow y 6 % menos Rain
+            # de la cadera a la suela, lo mismo que el muñeco de la cadera al piso: la pierna, derecha
+            self.assertAlmostEqual((largo + pie["suela"]) * e, (pierna + piernas_lab3d.TOBILLO) * s)
+            sube = T.sube_el_tobillo(quien, e, s)
+            self.assertGreater(sube, 0.1)
+            self.assertAlmostEqual(piernas_lab3d.TOBILLO * s + sube - pie["suela"] * e, 0.0)     # la suela, en el piso
+            self.assertAlmostEqual(pierna * s - sube, largo * e)                                # y de la cadera al tobillo, su pierna entera
+        self.assertEqual(T.talla(None), 1.0)                    # el muñeco se queda como es
+        self.assertAlmostEqual(T.talla("snow", 0.87), T.talla("snow"))
+        # las medidas, tomadas el 30 dic en el reposo del esqueleto de cada uno, donde los dos calzan con la suela plana
+        self.assertEqual(T.PIERNA_DE, {"rain": 0.7792, "snow": 0.7627})
+        self.assertEqual(T.PIE_DE["snow"], {"suela": 0.0840, "tacon": 0.0029, "talon": 0.0521, "dedos": 0.1436, "punta": 0.2285, "ancho": 0.126})
+        self.assertEqual(T.PIE_DE["rain"], {"suela": 0.0763, "tacon": 0.0, "talon": 0.0509, "dedos": 0.1044, "punta": 0.1823, "ancho": 0.095})
+
+    def test_el_zapato_de_quien_actua_no_se_clava_al_pararse_de_puntas(self):
+        """30 dic, con el ensayo de la fila 105 ya midiendo: el pie plantado quedó a 2 o 3 mm del piso, pero el que descansa
+        de puntas (18 grados, `_apoyo`) clavaba la punta 34 mm: el zapato de quien actúa mide 229 mm adelante del tobillo y
+        el pie del muñeco, 146 de los suyos. Un pie de verdad dobla los dedos sobre el piso y, si hace falta, sube el
+        tobillo: `talla_lab3d.pisa` dice cuánto, para que ni el talón, ni la articulación de los dedos, ni la punta queden
+        bajo el piso."""
+        from sports import talla_lab3d as T
+
+        def pie(grados: float, ladea: float = 0.0) -> tuple:     # hacia dónde ve el pie con la punta `grados` abajo, y su empeine
+            a, b = math.radians(grados), math.radians(ladea)
+            return (0.0, -math.cos(a), -math.sin(a)), (math.sin(b), -math.sin(a) * math.cos(b), math.cos(a) * math.cos(b))
+
+        for quien, s in (("snow", 2.3), ("rain", 2.4)):
+            e, m = T.escala(quien, s), T.PIE_DE[quien]
+            suela, talon, dedos, punta = (m[c] * e for c in ("suela", "talon", "dedos", "punta"))
+            hondo = (m["suela"] + m["tacon"]) * e                  # del tobillo a lo más bajo del talón (el del actor alto baja 3 mm más)
+            largo = punta - dedos                                  # lo que miden los dedos del zapato
+            frente, arriba = pie(0)
+            sube, dobla = T.pisa(quien, e, (1.0, 2.0, hondo), frente, arriba, 0.0)                        # plantado: nada que hacer
+            self.assertAlmostEqual(sube, 0.0)
+            self.assertEqual(dobla, 0.0)
+            self.assertEqual(T.pisa(quien, e, (1.0, 2.0, suela + 0.4), *pie(40), 0.0), (0.0, 0.0))        # en el aire, tampoco
+            self.assertEqual(T.pisa(quien, e, (1.0, 2.0, suela - 0.5), *pie(40), None), (0.0, 0.0))       # ni sin piso debajo
+            sube, dobla = T.pisa(quien, e, (1.0, 2.0, hondo - 0.05), frente, arriba, 0.0)                 # plano y hundido: sube
+            self.assertAlmostEqual(sube, 0.05)
+            self.assertEqual(dobla, 0.0)
+            sube, dobla = T.pisa(quien, e, (1.0, 2.0, 7.0 + hondo - 0.05), frente, arriba, 7.0)           # igual sobre un escalón
+            self.assertAlmostEqual(sube, 0.05)
+            for grados in (18.0, 40.0, 55.0):                       # de puntas: de `_apoyo` a lo más que empuja la zancada
+                frente, arriba = pie(grados)
+                a = math.radians(grados)
+                en_el_piso = dedos * math.sin(a) + suela * math.cos(a)      # el tobillo, con la articulación de los dedos tocando el piso
+                sube, dobla = T.pisa(quien, e, (0.0, 0.0, en_el_piso), frente, arriba, 0.0)
+                self.assertAlmostEqual(sube, 0.0)
+                self.assertAlmostEqual(dobla, grados)               # los dedos, planos sobre el piso
+                sube, dobla = T.pisa(quien, e, (0.0, 0.0, en_el_piso - 0.03), frente, arriba, 0.0)
+                self.assertAlmostEqual(sube, 0.03)                  # la articulación no baja del piso
+                self.assertAlmostEqual(dobla, grados)
+                medio = 0.5 * largo * math.sin(a)                   # a media altura: la punta toca y los dedos doblan solo lo que falta
+                sube, dobla = T.pisa(quien, e, (0.0, 0.0, en_el_piso + medio), frente, arriba, 0.0)
+                self.assertTrue(-0.25 * medio < sube <= 0.0)        # a 12 o 13 mm suyos del piso (18 grados) ya empieza a posarse
+                self.assertTrue(0.0 < dobla < grados)
+                self.assertAlmostEqual(medio + sube - largo * math.sin(a - math.radians(dobla)), 0.0)     # la punta, justo en el piso
+                self.assertEqual(T.pisa(quien, e, (0.0, 0.0, en_el_piso + 2.01 * medio), frente, arriba, 0.0), (0.0, 0.0))
+            # el pie que baja de puntas dobla los dedos poco a poco, sin brincos
+            frente, arriba = pie(30)
+            serie = [T.pisa(quien, e, (0.0, 0.0, suela + 0.5 - 0.01 * i), frente, arriba, 0.0) for i in range(80)]
+            self.assertEqual(serie[0], (0.0, 0.0))
+            self.assertAlmostEqual(serie[-1][1], 30.0)
+            self.assertLess(max(abs(b[1] - a[1]) for a, b in zip(serie, serie[1:])), 9.0)
+            self.assertLess(max(abs(b[0] - a[0]) for a, b in zip(serie, serie[1:])), 0.017)     # al posarse baja hasta 1.6 veces lo que baja el muñeco
+            # con la punta arriba (el talón que llega primero), el que no baja del piso es el talón
+            frente, arriba = pie(-20)
+            a = math.radians(20)
+            sube, dobla = T.pisa(quien, e, (0.0, 0.0, talon * math.sin(a) + hondo * math.cos(a) - 0.02), frente, arriba, 0.0)
+            self.assertAlmostEqual(sube, 0.02)
+            self.assertEqual(dobla, 0.0)
+            # ladeado (las piernas abiertas ladean el pie del muñeco 3 grados): la orilla del zapato tampoco baja del piso
+            frente, arriba = pie(0, 3.0)
+            sube, dobla = T.pisa(quien, e, (0.0, 0.0, hondo * math.cos(math.radians(3))), frente, arriba, 0.0)
+            self.assertAlmostEqual(sube, m["ancho"] * e / 2 * math.sin(math.radians(3)))
+            self.assertLess(sube, 0.01)
+            # y los dedos no doblan más de lo que da un pie
+            frente, arriba = pie(80)
+            a = math.radians(80)
+            self.assertEqual(T.pisa(quien, e, (0.0, 0.0, dedos * math.sin(a) + suela * math.cos(a)), frente, arriba, 0.0)[1], T.DEDOS_DOBLAN)
+        self.assertTrue(55.0 <= T.DEDOS_DOBLAN <= 70.0)
+
+    def test_las_medidas_de_quien_actua_siguen_a_su_talla(self):
+        """30 dic: con la talla del laboratorio (fila 105) el hombro, la barbilla y la cintura de quien actúa quedan más cerca
+        de su cadera, y sus brazos y sus manos miden menos. Las medidas con que se le calculan las manos, el encuadre y el
+        aire de los textos se tomaron el 28 y el 29 dic con la talla de producción (`talla_lab3d.MEDIDO`); se pasan a la del
+        laboratorio alrededor de la articulación de la cadera, que es lo único que no se mueve (`actor3d.Actor.doblar` la
+        pone en la del muñeco, 0.04 abajo de su raíz)."""
+        from sports import piernas_lab3d, talla_lab3d as T
+        self.assertEqual(T.CUERPO[None], T.MEDIDO[None])            # el muñeco, tal cual
+        self.assertEqual(T.ALTO_CABEZA[None], T.ALTO_MEDIDO[None])
+        cadera = piernas_lab3d.CADERA
+        for quien in ("rain", "snow"):
+            k, de, a = T.talla(quien), T.MEDIDO[quien], T.CUERPO[quien]
+            for punto in ("barbilla", "hombro", "cintura"):
+                self.assertAlmostEqual(a[punto][0], de[punto][0] * k)
+                self.assertAlmostEqual(a[punto][1], de[punto][1] * k)
+                self.assertAlmostEqual(a[punto][2] + cadera, (de[punto][2] + cadera) * k)      # su altura sobre la cadera
+            for largo in ("brazo", "antebrazo", "nudillo", "palma"):
+                self.assertAlmostEqual(a[largo], de[largo] * k)
+            self.assertIs(a["a_plomo"], True)
+            self.assertEqual(set(a), set(de))
+            self.assertAlmostEqual(T.ALTO_CABEZA[quien], T.ALTO_MEDIDO[quien] * k)
+        # las medidas de producción no se tocan: son lo que se midió
+        self.assertEqual(T.MEDIDO["snow"]["hombro"], (0.2145, 0.0075, 0.5613))
+        self.assertEqual(T.MEDIDO["rain"]["barbilla"], (0.004, -0.146, 0.567))
+        self.assertEqual(T.ALTO_MEDIDO, {None: 0.28, "rain": 0.34, "snow": 0.38})
+        # la coronilla de Snow quedaba 0.43 arriba de la del muñeco de 2.3; con su talla, 0.25, y la de Rain, abajo
+        corona = {q: T.CUERPO[q]["barbilla"][2] + T.ALTO_CABEZA[q] for q in (None, "rain", "snow")}
+        self.assertAlmostEqual((corona["snow"] - corona[None]) * 2.3, 0.25, places=2)
+        self.assertLess(corona["rain"], corona[None])
+        # la escena y sus jugadas calculan con las de su talla
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("CUERPO, ALTO_CABEZA = talla_lab3d.CUERPO, talla_lab3d.ALTO_CABEZA", fuente)
+        self.assertNotIn('"snow": {"barbilla"', fuente)             # una sola tabla, en talla_lab3d
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for mencion in ("talla_lab3d.MEDIDO", "talla_lab3d.pisa", "talla_lab3d.talla"):
+            self.assertIn(mencion, guia)
+
+    def test_el_pie_cerca_del_piso_se_asienta_plano(self):
+        """30 dic, al medir la fila 105 ya corregida: en el golf (100) el muñeco abre mucho las piernas y su pie, que solo
+        dobla hacia adelante, queda ladeado 13 grados. Quien lo actúa copiaba ese ladeo: el zapato quedaba sobre una orilla
+        y lo más bajo de la suela, de 6 a 7 mm en el aire (1 a 2 mm con los 5 grados de quien espera la pelota en el
+        béisbol). Una persona asienta el pie plano: cerca del piso, el pie de quien actúa pierde el ladeo
+        (`talla_lab3d.asienta`). En el aire lo conserva, y también el que va de canto (el de quien está tirado en el pasto)."""
+        from sports import talla_lab3d as T
+
+        def pie(grados: float, ladea: float = 0.0) -> tuple:     # hacia dónde ve el pie con la punta `grados` abajo, y su empeine
+            a, b = math.radians(grados), math.radians(ladea)
+            return (0.0, -math.cos(a), -math.sin(a)), (math.sin(b), -math.sin(a) * math.cos(b), math.cos(a) * math.cos(b))
+
+        def ladeo(frente, arriba) -> float:                      # grados que el costado del pie ve hacia arriba o hacia abajo
+            return math.degrees(math.asin(max(-1.0, min(1.0, arriba[0] * frente[1] - arriba[1] * frente[0]))))
+
+        self.assertTrue(0.003 <= T.ASIENTA[0] < T.ASIENTA[1] <= 0.04)       # metros de quien actúa sobre el piso
+        self.assertTrue(40.0 <= T.LADEA[0] < T.LADEA[1] <= 70.0)            # grados de ladeo (ver la prueba de las piernas muy abiertas)
+        for quien, s in (("snow", 2.3), ("rain", 2.4), ("rain descalza", 2.3)):
+            e, m = T.escala(quien, s), T.PIE_DE[quien]
+            suela, dedos = m["suela"] * e, m["dedos"] * e
+            frente, arriba = pie(0, 13.0)
+            self.assertAlmostEqual(abs(ladeo(frente, arriba)), 13.0)
+            for z in (suela, suela - 0.02, suela + 0.9 * T.ASIENTA[0] * e):       # plantado, hundido como en el golf, o a ras: plano
+                plano = T.asienta(quien, e, (3.0, 4.0, z), frente, arriba, 0.0)
+                self.assertAlmostEqual(plano[0], 0.0)
+                self.assertAlmostEqual(plano[1], 0.0)
+                self.assertAlmostEqual(plano[2], 1.0)
+            self.assertEqual(T.asienta(quien, e, (3.0, 4.0, suela + 0.5), frente, arriba, 0.0), arriba)        # en el aire: como lo trae
+            self.assertEqual(T.asienta(quien, e, (3.0, 4.0, suela), frente, arriba, None), arriba)             # sin piso debajo, igual
+            self.assertEqual(T.asienta(quien, e, (3.0, 4.0, 7.0 + suela + 0.5), frente, arriba, 7.0), arriba)
+            self.assertAlmostEqual(T.asienta(quien, e, (3.0, 4.0, 7.0 + suela), frente, arriba, 7.0)[2], 1.0)  # sobre un escalón
+            # el pie que baja se asienta poco a poco: sin brincos y sin pasarse
+            serie = [abs(ladeo(frente, T.asienta(quien, e, (0.0, 0.0, suela + 0.12 - 0.002 * i), frente, arriba, 0.0))) for i in range(70)]
+            self.assertAlmostEqual(serie[0], 13.0)
+            self.assertAlmostEqual(serie[-1], 0.0)
+            self.assertEqual(serie, sorted(serie, reverse=True))
+            self.assertLess(max(a - b for a, b in zip(serie, serie[1:])), 2.5)
+            # de puntas y ladeado: pierde el ladeo y la punta sigue igual de abajo; el empeine queda a escuadra con el pie
+            frente, arriba = pie(18.0, 5.0)
+            a = math.radians(18.0)
+            plano = T.asienta(quien, e, (0.0, 0.0, dedos * math.sin(a) + suela * math.cos(a)), frente, arriba, 0.0)
+            self.assertAlmostEqual(sum(x * y for x, y in zip(plano, frente)), 0.0)
+            self.assertAlmostEqual(ladeo(frente, plano), 0.0)
+            self.assertAlmostEqual(plano[2], math.cos(a))
+            self.assertAlmostEqual(sum(c * c for c in plano), 1.0)
+            # ya asentado, `pisa` no tiene orilla que subir: la suela queda en el piso. Ladeado, lo subía 8 a 12 mm suyos
+            frente, arriba = pie(0, 13.0)
+            plano = T.asienta(quien, e, (0.0, 0.0, suela), frente, arriba, 0.0)
+            sube, dobla = T.pisa(quien, e, (0.0, 0.0, (m["suela"] + m["tacon"]) * e), frente, plano, 0.0)
+            self.assertAlmostEqual(sube, 0.0)
+            self.assertAlmostEqual(dobla, 0.0)
+            self.assertGreater(T.pisa(quien, e, (0.0, 0.0, suela), frente, arriba, 0.0)[0] / e, 0.007)
+            # el que va de canto no se toca, y entre los dos límites de `LADEA` se va soltando
+            queda = {}
+            for grados in (10.0, 20.0, 35.0, sum(T.LADEA) / 2, T.LADEA[1], 80.0):
+                frente, arriba = pie(0, grados)
+                queda[grados] = abs(ladeo(frente, T.asienta(quien, e, (0.0, 0.0, suela), frente, arriba, 0.0)))
+            self.assertAlmostEqual(queda[10.0], 0.0)
+            self.assertAlmostEqual(queda[20.0], 0.0)
+            self.assertAlmostEqual(queda[35.0], 0.0)
+            self.assertTrue(5.0 < queda[sum(T.LADEA) / 2] < sum(T.LADEA) / 2)
+            self.assertAlmostEqual(queda[T.LADEA[1]], T.LADEA[1])
+            self.assertAlmostEqual(queda[80.0], 80.0)
+            # el pie que apunta al piso (la punta casi vertical) no tiene para dónde asentarse: se queda como viene
+            frente, arriba = pie(88.0, 13.0)
+            self.assertEqual(T.asienta(quien, e, (0.0, 0.0, dedos), frente, arriba, 0.0), arriba)
+        self.assertEqual(T.asienta(None, 2.3, (0.0, 0.0, 0.07), *pie(0, 13.0), 0.0), pie(0, 13.0)[1])        # el muñeco, como es
+        pies = (ROOT / "sports" / "pies_lab3d.py").read_text(encoding="utf-8")
+        planta = pies.split("\ndef plantar(")[1].split("\ndef ")[0]
+        self.assertIn("talla_lab3d.asienta(", planta)
+        self.assertIn("rotation_difference(", planta)               # el pie gira sobre su largo: del empeine que trae al asentado
+        # quien va en patines no asienta el pie: la cuchilla cuelga del tobillo del muñeco y el zapato se ladea con ella
+        # (el portero de hockey abre las piernas 14 a 17 grados y va 33 mm suyos sobre el hielo, medido el 30 dic)
+        self.assertIn('getattr(self.muneco, "con_patines", False)', planta)
+        self.assertIn("p.con_patines = True", (ROOT / "sports" / "hockey_lab3d.py").read_text(encoding="utf-8"))
+
+    def test_el_pie_apoyado_con_las_piernas_muy_abiertas_se_asienta_plano(self):
+        """30 dic, censo de la suela con el código de la fila 105: en el peloteo de tenis (119, escena 3) ZAPATO_EN_EL_AIRE
+        marcó las dos suelas del rival de 10 a 14 mm suyos en el aire en el cuadro 67. El muñeco abre tanto las piernas que
+        trae los pies ladeados 28.4 y 39.2 grados, y `asienta` solo quitaba el ladeo entero hasta 20 y nada desde 35: el
+        zapato quedaba de canto (medido: el plano de la suela a 37.8 grados) y `pisa` lo subía como si apoyara la orilla
+        más ancha, cuando la que baja es la del talón, más angosta, y además con la punta levantada (la punta va 6 grados
+        hacia afuera y, ladeado el pie, eso la sube). Censo del 30 dic con muñecos, 3,470 lecturas de pies apoyados en 88
+        escenas de 18 guiones: 3,257 con menos de 10 grados, 174 de 10 a 20, 35 de 20 a 30, 4 de 30 a 40 y ninguna de más
+        (lo más: 39.2 el tenis, 28.2 el bateador, 13 el golf). El pie apoyado se asienta plano hasta 45 grados; el que va
+        de canto de verdad (tirado en el pasto, una barrida) pasa de 65 y se queda como lo trae el muñeco."""
+        from sports import talla_lab3d as T
+
+        def pie(ladea: float) -> tuple:
+            b = math.radians(ladea)
+            return (0.0, -1.0, 0.0), (math.sin(b), 0.0, math.cos(b))
+
+        def ladeo(frente, arriba) -> float:
+            return abs(math.degrees(math.asin(max(-1.0, min(1.0, arriba[0] * frente[1] - arriba[1] * frente[0])))))
+
+        self.assertEqual(T.LADEA, (45.0, 65.0))
+        for quien, s in (("snow", 2.3), ("rain", 2.4), ("rain descalza", 2.3)):
+            e, m = T.escala(quien, s), T.PIE_DE[quien]
+            suela = m["suela"] * e
+            sube = T.sube_el_tobillo(quien, e, s)
+            for grados in (13.0, 28.2, 28.4, 39.2, 45.0):              # el golf, el bateador y los dos pies del rival de tenis
+                frente, arriba = pie(grados)
+                # el tobillo de quien actúa va sobre el del muñeco, hacia su empeine ladeado: más abajo que con el pie plano
+                tobillo = (0.0, 0.0, 0.03 * s + sube * arriba[2])
+                plano = T.asienta(quien, e, tobillo, frente, arriba, 0.0)
+                self.assertAlmostEqual(ladeo(frente, plano), 0.0, msg=f"{quien} {grados}")
+                self.assertAlmostEqual(plano[2], 1.0)
+                alza, dobla = T.pisa(quien, e, tobillo, frente, plano, 0.0)
+                # ya plano, la suela llega justo al piso: el talón (lo más hondo del zapato) queda en él y nada flota
+                self.assertAlmostEqual(tobillo[2] + alza - (m["suela"] + m["tacon"]) * e, 0.0, msg=f"{quien} {grados}")
+                self.assertEqual(dobla, 0.0)
+            queda = {}
+            for grados in (50.0, 55.0, 60.0, 65.0, 80.0, 90.0):
+                frente, arriba = pie(grados)
+                queda[grados] = ladeo(frente, T.asienta(quien, e, (0.0, 0.0, suela), frente, arriba, 0.0))
+            self.assertTrue(0.0 < queda[50.0] < queda[55.0] < queda[60.0] < 65.0, queda)      # se va soltando, sin brincos
+            self.assertLess(queda[50.0], 20.0)
+            self.assertAlmostEqual(queda[65.0], 65.0)                   # de canto: como lo trae
+            self.assertAlmostEqual(queda[80.0], 80.0)
+            self.assertAlmostEqual(queda[90.0], 90.0)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        pies = guia.split("Los pies de quien actúa")[1].split("Lo que `escena_lab3d.py` cambia de producción")[0]
+        self.assertIn("39.2 grados", pies)
+        self.assertIn("`LADEA`", pies)
+
+    def test_la_media_entra_al_zapato(self):
+        """30 dic, cuadros de cerca de los pies ya sobre el piso (fila 105): la media blanca de la tenista bajaba por encima
+        del tenis rojo, como una polaina, y en Pelé y en quien corre la lengüeta y las agujetas asomaban a manchas por la
+        media. Medido en reposo con las mallas de los dos actores: la media era la piel de la pierna 6 mm hacia afuera con 4
+        de tela (su cara de afuera, a 10 mm de la piel) desde 6 cm del piso; el zapato tapa la piel hasta 6 a 7.5 cm a los
+        lados y atrás y hasta 9 o 10 con la lengüeta, y su cuero va a 1.4 mm de la piel en el talón y en la lengüeta del
+        actor alto (de 6.6 a 13.4 la lengüeta de Rain). La media quedaba por fuera del cuero. Una media entra al zapato:
+        en la boca va delgada y, donde el cuero la tapa, por debajo de él (`talla_lab3d.media`)."""
+        from sports import talla_lab3d as T
+        self.assertTrue(0.008 <= T.MEDIA <= 0.012)                      # como iba: 6 mm y 4 de tela, a lo largo de la espinilla
+        self.assertTrue(0.001 <= T.MEDIA_EN_LA_BOCA <= 0.003)
+        self.assertTrue(0.02 <= T.MEDIA_AFINA <= 0.05)
+        self.assertTrue(0.001 <= T.BAJO_EL_CUERO <= 0.003)
+        # sin zapato cerca (descalza, o el pie no lleva nada): la media de siempre
+        self.assertEqual(T.media(None, None), T.MEDIA)
+        # a la vista: delgada en la boca del zapato y cada vez más gruesa al subir, sin escalón
+        self.assertAlmostEqual(T.media(0.0, None), T.MEDIA_EN_LA_BOCA)
+        self.assertAlmostEqual(T.media(T.MEDIA_AFINA, None), T.MEDIA)
+        self.assertAlmostEqual(T.media(0.3, None), T.MEDIA)
+        serie = [T.media(T.MEDIA_AFINA * i / 60, None) for i in range(61)]
+        self.assertEqual([round(x, 9) for x in serie], sorted(round(x, 9) for x in serie))
+        self.assertLess(max(b - a for a, b in zip(serie, serie[1:])), 0.0004)
+        # tapada por el zapato: siempre por debajo del cuero, con su holgura, y nunca más gruesa que en la boca
+        for cuero in (0.0134, 0.0066, 0.0047, 0.0023, 0.0014, 0.0003, -0.0012, -0.0029):       # lo medido en los dos actores
+            for al_borde in (0.0, 0.004, 0.012, 0.05):
+                afuera = T.media(al_borde, cuero)
+                self.assertLessEqual(afuera, T.MEDIA_EN_LA_BOCA)
+                self.assertLessEqual(afuera, cuero - T.BAJO_EL_CUERO + 1e-12, msg=f"{cuero} {al_borde}")
+                self.assertGreaterEqual(afuera, cuero - T.BAJO_EL_CUERO - 1e-12 if cuero - T.BAJO_EL_CUERO < T.MEDIA_EN_LA_BOCA else T.MEDIA_EN_LA_BOCA)
+        # dentro del zapato la media sigue hasta abajo: cortada a 2 cm de la boca, a quien corre se le veía la orilla bajo
+        # la lengüeta al ponerse de puntas (123, visto muy de cerca el 30 dic)
+        self.assertAlmostEqual(T.media(0.08, 0.012), T.MEDIA_EN_LA_BOCA)
+        self.assertAlmostEqual(T.media(0.021, 0.005), T.MEDIA_EN_LA_BOCA)
+        self.assertFalse(hasattr(T, "MEDIA_ENTRA"))
+        # donde la lengüeta del actor alto se mete en la espinilla (su cara de adentro, hasta 8.9 mm bajo la piel, y la de
+        # afuera a 2.3 o más por fuera), la media no cabe debajo de todo el cuero: va dentro de su grueso, bajo la cara de afuera
+        self.assertAlmostEqual(T.media(0.01, -0.0089, 0.0023), -T.MEDIA_SE_HUNDE)
+        self.assertAlmostEqual(T.media(0.01, -0.0066, 0.0101), -T.MEDIA_SE_HUNDE)
+        self.assertLessEqual(-T.MEDIA_SE_HUNDE, 0.0023 - T.BAJO_EL_CUERO)
+        # y donde ni la cara de afuera la taparía (la piel se sale entera del zapato, y el actor la esconde), no se teje
+        self.assertIsNone(T.media(0.01, -0.012, -0.006))
+        self.assertIsNone(T.media(0.01, -0.012))
+        # la malla de la media es su cara de afuera, la que se ve, y la tela la engruesa hacia adentro. Iba al revés (la
+        # malla `TELA` por dentro y el grueso hacia afuera) y la cara que se ve salía por la normal de la malla ya tejida,
+        # que junto a la boca del zapato va torcida: ahí la media baja de 2 mm por fuera de la piel a ir bajo el cuero
+        ropa = (ROOT / "sports" / "ropa_lab3d.py").read_text(encoding="utf-8")
+        medias = ropa.split("\ndef medias(")[1].split("\ndef ")[0]
+        self.assertIn("_hasta_el_zapato(", medias)
+        self.assertIn("hacia_adentro=True", medias)
+        hasta = ropa.split("\ndef _hasta_el_zapato(")[1].split("\ndef ")[0]
+        self.assertIn("talla_lab3d.media(", hasta)
+        self.assertNotIn("- TELA", hasta)
+        capa = ropa.split("\ndef _capa(")[1].split("\ndef ")[0]
+        self.assertIn("hacia_adentro: bool = False", capa)                # las demás prendas siguen engrosando hacia afuera
+        self.assertIn("b.thickness, b.offset = TELA, -1.0 if hacia_adentro else 1.0", capa)
+        self.assertIn("_paredes(", hasta)                                # el cuero que tapa cada punto, por su normal
+        self.assertIn("ray_cast(", ropa.split("\ndef _paredes(")[1].split("\ndef ")[0])
+        # qué tan cerca queda la boca se mide contra el cuero, no contra el vértice tapado más cercano: la malla del actor
+        # alto trae los puntos de la pierna a 2 cm uno de otro y la media salía gruesa (8 mm) a 5 mm de la boca
+        self.assertIn("find_nearest(", hasta)
+        self.assertIn("TELA = 0.004", ropa)
+        # el zapato, sin la calceta que trae cosida (la de Rain): esa se tiñe como la media y no cuenta como cuero
+        zapato = ropa.split("\ndef _zapato(")[1].split("\ndef ")[0]
+        self.assertIn('".socks"', zapato)
+        self.assertIn('"MIRROR"', zapato)                               # el zapato del actor alto es media malla con espejo
+        # el zapato se lleva a las medidas del cuerpo con lo que cada malla guarda de su lugar en el esqueleto, no con su
+        # lugar en el mundo: en la escena la malla del cuerpo va oculta en pantalla y el suyo se queda viejo. Con la tenista
+        # (119, 30 dic) el cuerpo decía estar en (0, 0, 0) y su zapato en (-1.11, 0.06, -0.03): la media no encontraba el
+        # zapato, salía entera a 10 mm desde 3.5 cm del piso y tapaba todo el tenis menos la puntera
+        self.assertNotIn("matrix_world", zapato)
+        self.assertIn("_en_su_esqueleto(", zapato)
+        lugar = ropa.split("\ndef _en_su_esqueleto(")[1].split("\ndef ")[0]
+        self.assertIn("matrix_parent_inverse", lugar)
+        self.assertIn("matrix_basis", lugar)
+        self.assertNotIn("matrix_world", lugar)
+        self.assertIn("_calceta_del_zapato(", ropa.split("\ndef tenis(")[1].split("\ndef ")[0])
+        self.assertIn("_calceta_del_zapato(", ropa.split("\ndef uniforme_futbol(")[1].split("\ndef ")[0])
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("talla_lab3d.media", guia)
+        self.assertIn("MEDIA_SOBRE_EL_ZAPATO", guia)
+
+    def test_dentro_del_zapato_la_media_va_con_el_zapato(self):
+        """30 dic, quien corre de puntas (123, cuadro 13), visto muy de cerca: con el pie de puntas la lengüeta se separa
+        de la espinilla y debajo asomaban la orilla de la media (se cortaba a 2 cm de la boca) y una mancha de piel. Es de
+        los actores: su piel se dobla con la espinilla (a 8 o 10 cm del piso, la mitad de su peso) y su zapato, con el pie
+        (8 o 9 partes de 10); ellos esconden esa piel bajo el pantalón. La parte de la media que el zapato tapa se mueve
+        con el zapato: cada punto toma los huesos del cuero que lo tapa, poco a poco desde la boca (`talla_lab3d.prende`,
+        `talla_lab3d.pesos_de_media`). La media que se ve sigue con la piel, como la dobla quien actúa: probé a llevarla
+        también con el zapato junto a su orilla y la regla MEDIA_SOBRE_EL_ZAPATO midió lo mismo en las tres poses (0); en
+        la estirada de tenis bajaba la medida sin dejarla en 0 (3.2 mm en 2 puntos contra 8.1 en 15), así que no se
+        agregó: eso lo resuelve el empujón del zapato (`test_el_zapato_empuja_la_media`). (La primera medida de esto, «13
+        puntos de 4 a 10.3 mm por fuera del cuero», contaba la cara de adentro de la lengüeta del actor alto, que ya en
+        reposo entra de 6.6 a 8.9 mm en su piel: no medía lo que se ve.)"""
+        from sports import talla_lab3d as T
+        self.assertTrue(0.008 <= T.MEDIA_PRENDE <= 0.03)
+        self.assertEqual(T.prende(0.0), 0.0)                             # en la boca, con la piel: ahí sigue a la pierna
+        self.assertEqual(T.prende(T.MEDIA_PRENDE), 1.0)                  # ya adentro, con el zapato
+        self.assertEqual(T.prende(0.2), 1.0)
+        self.assertEqual(T.prende(None), 1.0)                            # sin boca a la vista cerca: todo adentro
+        serie = [T.prende(T.MEDIA_PRENDE * i / 40) for i in range(41)]
+        self.assertEqual(serie, sorted(serie))
+        self.assertLess(max(b - a for a, b in zip(serie, serie[1:])), 0.05)          # sin escalón
+        for sobra in ("MEDIA_SUELTA", "MEDIA_APRIETA"):                  # la prueba que no se quedó no deja nada
+            self.assertFalse(hasattr(T, sobra))
+        piel = {"DEF-Shin2.L": 0.48, "DEF-Foot.L": 0.52}                 # la piel de Rain a 7 cm del piso
+        cuero = {"DEF-Foot.L": 0.92, "DEF-Toe.L": 0.02, "DEF-Shin2.L": 0.02}         # y su zapato ahí (no suma 1: se iguala)
+        self.assertEqual(T.pesos_de_media(piel, cuero, 0.0), piel)
+        todo = T.pesos_de_media(piel, cuero, 1.0)
+        self.assertAlmostEqual(sum(todo.values()), 1.0)
+        self.assertAlmostEqual(todo["DEF-Foot.L"], 0.92 / 0.96)
+        self.assertNotIn("DEF-Shin2.R", todo)
+        media = T.pesos_de_media(piel, cuero, 0.5)
+        self.assertAlmostEqual(sum(media.values()), 1.0)
+        self.assertAlmostEqual(media["DEF-Foot.L"], (0.52 + 0.92 / 0.96) / 2)
+        self.assertAlmostEqual(media["DEF-Shin2.L"], (0.48 + 0.02 / 0.96) / 2)
+        self.assertEqual(T.pesos_de_media(piel, {}, 1.0), piel)          # cuero sin huesos (no debería): se queda con la piel
+        self.assertEqual(T.pesos_de_media({}, {"DEF-Foot.R": 2.0}, 0.3), {"DEF-Foot.R": 1.0})
+        self.assertNotIn("DEF-Toe.L", T.pesos_de_media(piel, {"DEF-Foot.L": 1.0, "DEF-Toe.L": 0.0}, 1.0))
+        ropa = (ROOT / "sports" / "ropa_lab3d.py").read_text(encoding="utf-8")
+        hasta = ropa.split("\ndef _hasta_el_zapato(")[1].split("\ndef ")[0]
+        for pieza in ("talla_lab3d.prende(", "talla_lab3d.pesos_de_media(", "layers.deform", "_huesos_del_cuero("):
+            self.assertIn(pieza, hasta)
+        huesos = ropa.split("\ndef _huesos_del_cuero(")[1].split("\ndef ")[0]
+        self.assertIn("use_deform", huesos)                              # solo huesos que mueven malla: ni máscaras ni lados
+        self.assertIn("talla_lab3d.del_otro_lado(", huesos)              # la mitad de espejo del zapato del actor alto
+        self.assertEqual(T.del_otro_lado("DEF-Foot.L"), "DEF-Foot.R")
+        self.assertEqual(T.del_otro_lado("DEF-Toes.R"), "DEF-Toes.L")
+        self.assertEqual(T.del_otro_lado("DEF-Spine"), "DEF-Spine")
+        # las formas con que la piel se corrige al doblarse no son del zapato: lo que va con él las deja
+        self.assertIn("layers.shape", hasta)
+        # y el cuero se busca también por dentro de la piel: la lengüeta del actor alto entra hasta 9 mm en su espinilla
+        self.assertIn("METIDO = 0.012", ropa)
+        self.assertIn("co - normal * METIDO", ropa.split("\ndef _paredes(")[1].split("\ndef ")[0])
+        # la piel bajo la media, junto al zapato, no se dibuja: asomaba entre la media y la lengüeta con el pie de puntas.
+        # Va después del short, que es el que enseña la pierna
+        self.assertIn("_piel_bajo_la_media(actor)", ropa.split("\ndef medias(")[1].split("\ndef ")[0])
+        bajo = ropa.split("\ndef _piel_bajo_la_media(")[1].split("\ndef ")[0]
+        self.assertIn("_tapado(", bajo)
+        self.assertIn("SOBRE_LA_BOCA", bajo)
+        vestir = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8").split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertLess(vestir.index("R.de_corto("), vestir.index("R.tenis("))
+        self.assertLess(vestir.index("R.de_corto("), vestir.index("R.uniforme_futbol("))
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("talla_lab3d.prende", guia)
+
+    def test_la_media_que_tapa_el_zapato_se_mide_sola(self):
+        """MEDIA_SOBRE_EL_ZAPATO, al vestir: la media dibujada sobre el zapato (30 dic: iba toda a 1 cm de la piel y tapaba
+        el zapato de los 3.5 cm para arriba). Se mide con las mallas ya dobladas, en los cuadros que se visten: de cada
+        punto de la cara de afuera de la media que se ve (sin cuero por fuera), cuánto cuero le queda debajo. Lo más que
+        puede tapar es su propio grueso al entrar al zapato. Probada contra la media vieja y la corregida en tres poses
+        (123 cuadro 13, 119 cuadro 7 y 152 cuadro 85): la vieja, de 38 a 59 puntos, hasta 8.4 mm; la corregida, 0. Corrida
+        después en más escenas encontró lo que esas poses no tenían: con el tobillo muy doblado la media montaba la orilla
+        del zapato (`test_el_zapato_empuja_la_media`)."""
+        from sports import talla_lab3d as T
+        self.assertEqual(T.SOBRE_EL_CUERO, T.MEDIA_EN_LA_BOCA)
+        self.assertIsNone(T.revisar_media([]))
+        self.assertIsNone(T.revisar_media([(10, "l", 0.0015), (11, "r", T.SOBRE_EL_CUERO)]))
+        self.assertEqual(T.revisar_media([(10, "l", 0.0015), (11, "r", 0.0148), (11, "r", 0.006), (12, "l", 0.004)]),
+                         (0.0148, 11, "r", 3))                           # lo peor, dónde, y cuántos puntos se pasan
+        ropa = (ROOT / "sports" / "ropa_lab3d.py").read_text(encoding="utf-8")
+        mide = ropa.split("\ndef media_sobre_el_zapato(")[1].split("\ndef ")[0]
+        # no se apoya en cómo se tejió (`_zapato`, en reposo): mide lo que sale en el render, doblado, cuadro por cuadro
+        self.assertNotIn("_zapato(", mide)
+        self.assertNotIn("_paredes(", mide)
+        for pieza in ("frame_set(", "evaluated_get(", "matrix_world", "ray_cast(", '".socks"', "SOLIDIFY"):
+            self.assertIn(pieza, mide)
+        self.assertEqual(mide.count("ray_cast("), 2)                     # hacia afuera (¿lo tapa el cuero?) y hacia adentro
+        # la malla de la media ya es su cara de afuera: se mide desde ella, sin sumarle la tela
+        self.assertNotIn("TELA", mide)
+        # lo que va del todo con el zapato (dentro de él, lejos de la boca) no se lee: se mueve pegado al cuero que lo
+        # tapa y no sale. Sin esto la regla marcaba un punto dentro de la puntera, que no se ve: el cuero de enfrente le
+        # queda a más de lo que se busca y el de atrás, a 16.4 mm (30 dic, al cambiar desde dónde se mide)
+        self.assertIn('"adentro"', mide)
+        # la calceta cosida al zapato de Rain ya va teñida con el material de la media (`_calceta_del_zapato`) y deja de
+        # llamarse `.socks`: lo que el zapato lleva del material de la media es media, no cuero (30 dic: la regla la
+        # contaba como cuero y marcaba 5 puntos, hasta 3.9 mm, de media sobre media)
+        self.assertIn("media.material_slots", mide)
+        self.assertIn("hide_viewport = escondida", mide)                 # deja las mallas como estaban
+        # si quien actúa se dibuja o no se mira cuadro por cuadro, ya evaluado: hay tomas que lo esconden (las del tiro
+        # libre) y, medida con la escena parada en una de esas, la regla no leía nada y lo daba por bueno (30 dic: la
+        # patada del 132 marcaba 14.4 mm al vestir y 0 lecturas después)
+        self.assertLess(mide.index("frame_set("), mide.index("hide_render"))
+        self.assertIn("evaluated_get(dg).hide_render", mide)
+        vestir = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8").split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn("R.media_sobre_el_zapato(", vestir)
+        self.assertIn("talla_lab3d.revisar_media(", vestir)
+        self.assertIn("✗ MEDIA_SOBRE_EL_ZAPATO", vestir)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("MEDIA_SOBRE_EL_ZAPATO", guia)
+        self.assertIn("talla_lab3d.revisar_media", guia)
+
+    def test_el_zapato_empuja_la_media(self):
+        """30 dic, al medir MEDIA_SOBRE_EL_ZAPATO en más escenas que las tres poses: con el tobillo muy doblado, la media
+        de quien actúa le montaba la orilla del zapato (al actor alto: patada del 088, por atrás del talón, hasta 16.6 mm
+        en 18 puntos; estirada de tenis del 119, sobre la lengüeta, 8.1 mm en 20; tiro de básquet del 120, 6.7 mm en 6. A
+        la actriz chica, 14.4 mm en 21 en la patada del 132). La media que se ve sigue a la pierna y el zapato al pie: en
+        esas poses el cuello del zapato se mete en la pierna. Ahora el cuero empuja la media en cada cuadro
+        (`_el_zapato_empuja`): el punto de la media que tiene cuero debajo queda `BAJO_EL_CUERO` por debajo de él, y la
+        orilla del zapato se ve por delante. Lo que va del todo con el zapato (`talla_lab3d.adentro`) no se empuja. Medido
+        con la regla en esas cuatro jugadas: sin el empujón, de 12.2 a 14.4 mm en las dos patadas y en el tenis; con él,
+        0 (una lectura de 0.2 mm en el tenis). La primera prueba lo empeoraba: empujaba en los dos sentidos de la normal,
+        y al punto que ya iba bajo el cuero lo sacaba 5 mm por fuera."""
+        from sports import talla_lab3d as T
+        # del todo con el zapato: tapado y a más de `MEDIA_PRENDE` de la boca. En la boca, y lo que se ve, no
+        self.assertTrue(T.adentro(T.prende(None)))
+        self.assertTrue(T.adentro(T.prende(T.MEDIA_PRENDE)))
+        self.assertTrue(T.adentro(T.prende(0.2)))
+        self.assertFalse(T.adentro(T.prende(T.MEDIA_PRENDE * 0.9)))
+        self.assertFalse(T.adentro(T.prende(0.0)))
+        self.assertFalse(T.adentro(0.0))
+        ropa = (ROOT / "sports" / "ropa_lab3d.py").read_text(encoding="utf-8")
+        hasta = ropa.split("\ndef _hasta_el_zapato(")[1].split("\ndef ")[0]
+        self.assertIn("talla_lab3d.adentro(", hasta)
+        self.assertIn('"adentro"', hasta)
+        medias = ropa.split("\ndef medias(")[1].split("\ndef ")[0]
+        self.assertIn("_el_zapato_empuja(actor, ", medias)
+        empuja = ropa.split("\ndef _el_zapato_empuja(")[1].split("\ndef ")[0]
+        for pieza in ('"SHRINKWRAP"', '"PROJECT"', "ALCANCE", "-talla_lab3d.BAJO_EL_CUERO", '"adentro"',
+                      "invert_vertex_group", "modifiers.move("):
+            self.assertIn(pieza, empuja)
+        # solo hacia adentro: por la normal hacia afuera sacaba del zapato lo que ya iba debajo del cuero
+        self.assertIn("use_negative_direction, m.use_positive_direction = True, False", empuja)
+        # el zapato que trae calceta cosida en la misma malla (el de Rain) empuja con una copia suya sin la calceta
+        # (`_solo_el_cuero`): entera, la tomaría por cuero y metería la media debajo de ella. Sin empujón, a la actriz
+        # chica la regla le marcó 14.4 mm en 21 puntos en la patada del 132 (30 dic)
+        self.assertIn('".socks"', empuja)
+        self.assertIn("_solo_el_cuero(", empuja)
+        copia = ropa.split("\ndef _solo_el_cuero(")[1].split("\ndef ")[0]
+        for pieza in ("bmesh.ops.delete(", 'context="FACES"', "material_index", "hide_render = True", "visible_camera",
+                      'f"cuero_{actor.nombre}"'):
+            self.assertIn(pieza, copia)
+        self.assertNotIn("mallas.append", copia)                         # no es ropa ni cuerpo: nadie más la toca ni la enseña
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("_el_zapato_empuja", guia)
+        self.assertIn("talla_lab3d.adentro", guia)
+
+    def test_el_pie_que_flota_a_ras_se_posa(self):
+        """30 dic, con la fila 105 ya corregida y medida en la cola: quien espera la pelota en el béisbol (136) quedaba 5 mm
+        arriba del piso en el primer cuadro y el pitcher (072), 3: el muñeco abre las piernas sin bajar la cadera y sus pies
+        se despegan unos milímetros (con su zapato, que es una bola, no se nota). El pie de quien actúa que queda a menos de
+        `POSA[0]` del piso se posa en él y, de ahí a `POSA[1]`, va alcanzando su altura: el que da el paso o brinca sigue en
+        el aire. Y el zapato del actor alto es 3 mm más hondo en el talón que adelante (`tacon`; medido plano en el golf, en
+        la pista y con Pelé: talón -2.9, medio -1.9, punta +0.1): con el pie plano el talón bajaba esos 3 mm del piso."""
+        from sports import talla_lab3d as T
+        self.assertTrue(0.004 <= T.POSA[0] < T.POSA[1] <= 0.02)             # metros de quien actúa
+        self.assertEqual([T.PIE_DE[q]["tacon"] for q in ("snow", "rain", "rain descalza")], [0.0029, 0.0, 0.0])
+        frente, arriba = (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)
+        for quien, s in (("snow", 2.3), ("rain", 2.4), ("rain descalza", 2.3)):
+            e, m = T.escala(quien, s), T.PIE_DE[quien]
+            hondo = (m["suela"] + m["tacon"]) * e                           # el tobillo, con el pie plano en el piso
+
+            def queda(mm: float) -> float:                                  # dónde acaba (mm suyos) lo más bajo del pie que venía a `mm` del piso
+                sube, dobla = T.pisa(quien, e, (0.0, 0.0, hondo + mm / 1000 * e), frente, arriba, 0.0)
+                self.assertEqual(dobla, 0.0)
+                return mm + sube / e * 1000
+
+            for mm in (0.0, 0.5, 3.0, 5.0, T.POSA[0] * 1000):               # flotando a ras: al piso
+                self.assertAlmostEqual(queda(mm), 0.0)
+            for mm in (T.POSA[1] * 1000, 20.0, 80.0, 500.0):                # en el aire: como viene
+                self.assertAlmostEqual(queda(mm), mm)
+            for mm in (-3.0, -20.0, -76.0):                                 # hundido: al piso, como antes
+                self.assertAlmostEqual(queda(mm), 0.0)
+            serie = [round(queda(0.25 * i), 9) for i in range(100)]         # de 0 a 25 mm: sube parejo, sin brincos y sin bajar del piso
+            self.assertEqual(serie, sorted(serie))
+            self.assertGreaterEqual(min(serie), 0.0)
+            self.assertLess(max(b - a for a, b in zip(serie, serie[1:])), 0.75)
+            # con el talón del actor alto: plano en el piso, adelante queda esos 3 mm arriba y nada baja
+            sube, _ = T.pisa(quien, e, (0.0, 0.0, m["suela"] * e), frente, arriba, 0.0)
+            self.assertAlmostEqual(sube, m["tacon"] * e)
+            # de puntas y flotando 3 mm: la articulación de los dedos baja al piso y los dedos doblan sobre él
+            a = math.radians(18.0)
+            z = m["dedos"] * e * math.sin(a) + m["suela"] * e * math.cos(a) + 0.003 * e
+            sube, dobla = T.pisa(quien, e, (0.0, 0.0, z), (0.0, -math.cos(a), -math.sin(a)), (0.0, -math.sin(a), math.cos(a)), 0.0)
+            self.assertAlmostEqual(sube, -0.003 * e)
+            self.assertAlmostEqual(dobla, 18.0)
+            # quien va en patines no se posa: su zapato va sobre la cuchilla, 33 mm arriba del hielo, y ladeado con ella la
+            # orilla le queda a menos de 14 (el portero de hockey bajaba 2 mm hacia su cuchilla, medido el 30 dic). Subir, sí sube
+            self.assertEqual(T.pisa(quien, e, (0.0, 0.0, hondo + 0.004 * e), frente, arriba, 0.0, posa=False), (0.0, 0.0))
+            self.assertAlmostEqual(T.pisa(quien, e, (0.0, 0.0, hondo - 0.01), frente, arriba, 0.0, posa=False)[0], 0.01)
+        pies = (ROOT / "sports" / "pies_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("posa=not en_patines", pies.split("\ndef plantar(")[1].split("\ndef ")[0])
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for mencion in ("talla_lab3d.asienta", "POSA", "tacon"):
+            self.assertIn(mencion, guia)
+
+    def test_quien_nada_pisa_descalza(self):
+        """30 dic, con la fila 105: quienes nadan salen descalzos (`actor3d.Actor.de_nadador` esconde los tenis de Rain) y la
+        planta de su pie queda a 72.0 mm del tobillo, no a los 76.3 de su zapato (medido en el reposo del esqueleto, con la
+        piel sin la máscara que le quita los pies). Junto a la alberca pisa con la planta: ni hundida ni flotando."""
+        from sports import piernas_lab3d, talla_lab3d as T
+        self.assertEqual(T.PIE_DE["rain descalza"], {"suela": 0.0720, "tacon": 0.0, "talon": 0.0415, "dedos": 0.1044, "punta": 0.1714, "ancho": 0.088})
+        self.assertEqual(T.quien_pisa("rain", "natacion"), "rain descalza")
+        self.assertEqual(T.quien_pisa("rain", "futbol"), "rain")
+        self.assertEqual(T.quien_pisa("snow", "natacion"), "snow")          # solo nada Rain: de Snow no hay pie descalzo medido
+        self.assertEqual(T.quien_pisa("snow", "tenis"), "snow")
+        self.assertIn('o.name.startswith(("GEO-rain-shoes"', (ROOT / "sports" / "actor3d.py").read_text(encoding="utf-8"))
+        s = 2.3
+        e = T.escala("rain descalza", s)
+        pie = T.PIE_DE["rain descalza"]
+        # de la cadera a la planta, lo que el muñeco de la cadera al piso; y el tobillo sube lo que mide su pie
+        self.assertAlmostEqual((T.PIERNA_DE["rain"] + pie["suela"]) * e, (T.PIERNA_MUNECO + piernas_lab3d.TOBILLO) * s)
+        self.assertAlmostEqual(piernas_lab3d.TOBILLO * s + T.sube_el_tobillo("rain descalza", e, s) - pie["suela"] * e, 0.0)
+        self.assertTrue(0.0 < T.talla("rain descalza") - T.talla("rain") < 0.006)      # medio punto más alta que calzada
+        self.assertEqual(T.pisa("rain descalza", e, (0.0, 0.0, pie["suela"] * e), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0), 0.0), (0.0, 0.0))
+        sube, dobla = T.pisa("rain descalza", e, (0.0, 0.0, pie["suela"] * e - 0.02), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0), 0.0)
+        self.assertAlmostEqual(sube, 0.02)
+        self.assertEqual(T.talla("nadie descalza"), 1.0)                    # quien no tiene medidas se queda como es
+
+    def test_el_piso_de_quien_actua_es_el_que_se_ve(self):
+        """30 dic, con la fila 105. Para que el zapato no baje del piso hay que saber dónde está el piso bajo cada pie, y el
+        muñeco no lo dice: con el pie de puntas su propia suela baja 11 mm, la jugada del golf lo planta 8 mm bajo el pasto
+        y en el hielo hay nieve pintada 6 mm arriba. Se mide: de lo grande que se ve en el render, lo más alto que queda
+        bajo el tobillo. Medido en 13 escenas: la cancha (30 por 47), la pista (240 por 26), el piso del taller (22 por 17,
+        con la cancha oculta a la misma altura: esa no cuenta) y la nieve del hielo (26 por 26). El agua de la alberca no
+        es piso (el pie que patalea sale del agua y vuelve a entrar), ni la franja angosta que deja quien limpia el
+        hielo, ni nada del tamaño de un pie."""
+        from sports import talla_lab3d as T
+        for nombre, ancho, largo in (("Plane", 30.0, 47.2), ("pista", 239.6, 26.0), ("piso_cuarto", 22.0, 17.0), ("nieve_hielo", 26.0, 26.0),
+                                     ("fondo_alberca", 100.8, 11.0)):
+            self.assertTrue(T.es_piso(nombre, ancho, largo), nombre)
+        for nombre, ancho, largo in (("agua", 131.5, 11.0), ("agua.001", 66.1, 11.0), ("franja_limpia", 1.2, 11.1), ("senala_pie_l", 0.3, 0.5),
+                                     ("balon", 0.5, 0.5), ("base", 0.9, 0.9)):
+            self.assertFalse(T.es_piso(nombre, ancho, largo), nombre)
+        self.assertTrue(4.0 <= T.PISO_MIDE <= 10.0)                 # de lado, en el mundo: más que cualquier cosa que se carga o se pisa de paso
+        self.assertTrue(0.85 <= T.PISO_VE_ARRIBA < 1.0)             # y ve hacia arriba: una rampa empinada o una pared no son piso
+        self.assertEqual(T.SIN_PISO, ("agua",))
+        fuente = (ROOT / "sports" / "pies_lab3d.py").read_text(encoding="utf-8")
+        busca = fuente.split("\ndef pisos(")[1].split("\ndef ")[0] + fuente.split("\ndef piso_bajo(")[1].split("\ndef ")[0]
+        self.assertIn("talla_lab3d.es_piso(o.name, o.dimensions.x, o.dimensions.y)", busca)
+        self.assertIn("hide_render", busca)                         # el piso oculto no cuenta, aunque esté a la misma altura
+        self.assertIn(".ray_cast(", busca)
+        self.assertIn("talla_lab3d.PISO_VE_ARRIBA", busca)
+        self.assertNotIn("scene.ray_cast", busca)                   # objeto por objeto: el rayo de la escena se queda en el piso oculto
+
+    def test_el_pie_que_baja_del_piso_se_mide_solo(self):
+        """30 dic, las reglas de la fila 105. Con muñecos, en el control de cada escena (y del pull request): PIE_BAJO_EL_PISO
+        si algún pie del muñeco baja del piso que se ve más de 2 centésimas de su alto (lo de siempre son 4 milésimas con
+        el pie de puntas y con la jugada del golf); así no entra a la cola una jugada que entierre un pie ni un piso falso
+        que se lo levantaría a quien lo actúa. Y al vestir, con la malla del zapato de quien actúa: ZAPATO_BAJO_EL_PISO si
+        la suela baja más de 6 mm suyos (3 pixeles de cuerpo entero) y ZAPATO_EN_EL_AIRE si el pie que el muñeco tiene en
+        el piso (plano, de puntas o ladeado) le queda a más de 8 mm."""
+        from sports import talla_lab3d as T
+        self.assertTrue(0.015 <= T.HUNDIDO <= 0.025)
+        self.assertEqual(T.revisar_pies([]), [])
+        self.assertEqual(T.revisar_pies([(1, "l", 0.004), (30, "r", -0.2), (60, "l", 0.011)]), [])
+        self.assertEqual(T.revisar_pies([(1, "l", 0.004), (30, "r", 0.031), (60, "r", 0.05), (90, "l", 0.022)]),
+                         [("PIE_BAJO_EL_PISO", 60, "r", 0.05), ("PIE_BAJO_EL_PISO", 90, "l", 0.022)])        # el peor cuadro de cada pie
+        # con quien actúa: (cuadro, lado, lo que su suela queda bajo el piso en metros suyos, ¿el muñeco tiene ese pie en el piso?)
+        self.assertTrue(0.004 < T.TOCA <= 0.008)                    # el pie plano del muñeco va 4 milésimas de su alto sobre el piso
+        self.assertTrue(0.004 <= T.BAJO_EL_PISO <= 0.008)
+        self.assertTrue(0.006 <= T.EN_EL_AIRE <= 0.012)
+        self.assertEqual(T.revisar_suelas([]), [])
+        self.assertEqual(T.revisar_suelas([(1, "l", 0.002, True), (10, "r", -0.003, True), (20, "l", -0.3, False)]), [])   # en el aire, sin plantar: bien
+        self.assertEqual(T.revisar_suelas([(1, "l", 0.045, True), (10, "l", 0.083, True), (20, "r", 0.007, False)]),
+                         [("ZAPATO_BAJO_EL_PISO", 10, "l", 0.083), ("ZAPATO_BAJO_EL_PISO", 20, "r", 0.007)])   # así salía Pelé: 45 a 83 mm
+        self.assertEqual(T.revisar_suelas([(1, "l", -0.02, True), (10, "l", -0.009, True), (20, "r", -0.02, False)]),
+                         [("ZAPATO_EN_EL_AIRE", 1, "l", 0.02)])
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        control = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertIn("pies_lab3d.pies_del_muneco(", control)
+        self.assertIn("talla_lab3d.revisar_pies(", control)
+        vestir = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn("pies_lab3d.suelas(act, p, ", vestir)
+        self.assertIn("talla_lab3d.revisar_suelas(", vestir)
+        mide = (ROOT / "sports" / "pies_lab3d.py").read_text(encoding="utf-8").split("\ndef suelas(")[1].split("\ndef ")[0]
+        self.assertIn("pies_del_muneco(p, hay)", mide)              # «en el piso» lo dice el pie del muñeco contra el piso que se ve
+        self.assertIn("talla_lab3d.TOCA", mide)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for regla in ("PIE_BAJO_EL_PISO", "ZAPATO_BAJO_EL_PISO", "ZAPATO_EN_EL_AIRE"):
+            self.assertIn(regla, guia)
+
+    def test_quien_actua_se_planta_solo_en_el_laboratorio(self):
+        """30 dic, fila 105: lo que arregla los pies de quien actúa envuelve tres funciones del doblaje de producción
+        (`actor3d.Actor.doblar`, `_reposo_muneco` y `_contactos`) sin tocar su archivo, y solo se carga con el laboratorio
+        (`escena_lab3d.preparar`). Producción sigue igual hasta que SM decida pasar el 3D del laboratorio a los videos."""
+        produccion = (ROOT / "sports" / "actor3d.py").read_text(encoding="utf-8")
+        for linea in ("W = piezas[fin].matrix_world.translation.copy()", "self.s *= (p.muslo_l + p.pierna_l) / pierna",
+                      '("FK-Thigh.L", "cadera_l"), ("FK-Shin.L", "rodilla_l"), ("FK-Foot.L", "tobillo_l")',
+                      "reposo = self._reposo_muneco()", "self._contactos(piezas, reposo, inv, f)"):
+            self.assertIn(linea, produccion)                        # lo que se envuelve sigue como estaba, y con esos nombres
+        for archivo in ("actor3d.py", "escena3d.py", "personaje3d.py", "actores.py"):
+            fuente = (ROOT / "sports" / archivo).read_text(encoding="utf-8")
+            self.assertNotIn("pies_lab3d", fuente)
+            self.assertNotIn("talla_lab3d", fuente)
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("from sports import pies_lab3d", escena)
+        planta = escena.split("\ndef _plantar_a_quien_actua(")[1].split("\ndef ")[0]
+        self.assertIn('os.getenv("ENTY_ACTOR_JUGADAS")', planta)    # sin actores no se carga el doblaje
+        self.assertIn("from sports import actor3d", planta)
+        self.assertIn("pies_lab3d.plantar(actor3d.Actor)", planta)
+        self.assertIn("    _plantar_a_quien_actua()\n", escena.split("\ndef preparar(")[1].split("\ndef ")[0])
+        pies = (ROOT / "sports" / "pies_lab3d.py").read_text(encoding="utf-8")
+        planta = pies.split("\ndef plantar(")[1].split("\ndef ")[0] if "\ndef plantar(" in pies else ""
+        for pieza in ('getattr(clase, "plantada", False)', "clase.plantada = True", "clase.doblar, clase._reposo_muneco, clase._contactos = "):
+            self.assertIn(pieza, planta)
+        for pieza in ("talla_lab3d.quien_pisa(", "talla_lab3d.talla(", "talla_lab3d.sube_el_tobillo(", "talla_lab3d.pisa(", '"FK-W-Foot.',
+                      "matrix_local", 'keyframe_insert("rotation_euler"', "talla_lab3d.escala("):
+            self.assertIn(pieza, pies)
+        self.assertNotIn("import actor3d", pies)                    # no carga el doblaje: recibe la clase
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for mencion in ("pies_lab3d.plantar", "FK-W-Foot"):
+            self.assertIn(mencion, guia)
+
     def test_el_gimnasio_de_1891_no_tiene_la_cancha_de_hoy(self):
         from PIL import Image
         from sports import sedes_lab3d
@@ -5362,6 +6098,18 @@ class Laboratorio(unittest.TestCase):
             self.assertLess(im.getextrema()[1], 170)                                # sin una sola raya blanca
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn('sede.get("tipo") == "springfield"', fuente)
+
+
+def _cuerpos() -> dict:
+    """Las medidas de cada quien (el muñeco, Rain y Snow), ya en su talla del laboratorio: las que usan la escena y sus jugadas."""
+    from sports import talla_lab3d
+    return talla_lab3d.CUERPO
+
+
+def _altos() -> dict:
+    """De la barbilla a la coronilla de cada quien, en su talla del laboratorio."""
+    from sports import talla_lab3d
+    return talla_lab3d.ALTO_CABEZA
 
 
 def _constantes(archivo: str, *nombres: str) -> list:

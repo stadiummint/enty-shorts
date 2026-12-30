@@ -9,7 +9,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from sports import pliegues_lab3d
+from sports import pliegues_lab3d, talla_lab3d
 
 # short de cada deporte, en metros del actor en reposo (mide 1.65): dónde termina y cuánto se abre la pierna.
 # Los que no están (golf, béisbol, hockey, americano) juegan de pantalón largo.
@@ -223,11 +223,15 @@ def hueco_del_short(act) -> float | None:
 # ---------------------------------------------------------------- uniforme de fútbol: mangas, medias y botines
 
 HOMBRO = {"rain": {"cuello": (0.052, 1.305), "axila": (0.112, 1.17), "manga": 0.225, "brazo": (0.007, 1.247)}}
+TELA = 0.004                                  # lo que engruesa una prenda pegada al cuerpo (`_capa`)
 
 
-def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0):
+def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0, teje=None, hacia_adentro: bool = False):
     """Una prenda pegada al cuerpo: la malla del cuerpo recortada con los planos `cortes` (punto, normal hacia lo que se
-    queda) y `grueso(vértice)` metros por fuera de la piel. `lado` 1 o -1: solo esa mitad."""
+    queda) y `grueso(vértice)` metros por fuera de la piel. `lado` 1 o -1: solo esa mitad. `teje(malla, prenda)`, si se
+    da, dice en vez de `grueso` cuánto sale cada punto (un dict por vértice); puede quitar los que no van y cambiarles los
+    huesos con que se mueven. La tela engruesa la malla hacia afuera; con `hacia_adentro`, hacia la piel: la malla es
+    entonces la cara que se ve, justo donde se pidió."""
     import bmesh
     cuerpo = actor.malla("body")
     o = cuerpo.copy()
@@ -240,8 +244,9 @@ def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0):
     for co, no in cortes:
         bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_inner=True)
     bm.normal_update()
+    sale = teje(bm, o) if teje else {v: grueso(v.co) for v in bm.verts}
     formas = list(bm.verts.layers.shape.values())
-    for v, d in [(v, v.normal * grueso(v.co)) for v in bm.verts]:
+    for v, d in [(v, v.normal * sale[v]) for v in bm.verts]:
         v.co += d
         for capa in formas:
             v[capa] = v[capa] + d
@@ -255,7 +260,7 @@ def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0):
         if m.type in ("MASK", "VERTEX_WEIGHT_MIX", "CORRECTIVE_SMOOTH"):
             o.modifiers.remove(m)
     b = o.modifiers.new("grueso", "SOLIDIFY")
-    b.thickness, b.offset = 0.004, 1.0
+    b.thickness, b.offset = TELA, -1.0 if hacia_adentro else 1.0
     o.modifiers.move(len(o.modifiers) - 1, o.modifiers.find("Subdivision"))
     bpy.context.collection.objects.link(o)
     o.hide_viewport = cuerpo.hide_viewport
@@ -295,9 +300,275 @@ def mangas(actor, mat) -> None:
     _tapado(actor.malla("body"), lambda co, ya: ya or (co.z > 1.1 and xa - 0.01 < abs(co.x) < h["manga"] - 0.04))
 
 
+BAJO_LA_BOCA = 0.035                          # la media se corta aquí (metros del actor en reposo): adentro del zapato
+ALCANCE = 0.02                                # hasta dónde se busca, desde la piel y por su normal, el cuero que la tapa
+METIDO = 0.012                                # y desde cuánto por dentro de la piel: hay cuero que se mete en ella (hasta 9 mm)
+SOBRE_LA_BOCA = 0.01                          # la piel bajo la media no se dibuja hasta aquí arriba de donde el zapato la tapa
+
+
+def _en_su_esqueleto(o):
+    """Dónde va la malla de quien actúa en las medidas de su esqueleto, del que cuelga: lo que ella misma guarda. Su lugar
+    en el mundo no sirve para comparar dos mallas del mismo actor: el de la que va oculta en pantalla se queda viejo."""
+    return o.matrix_parent_inverse @ o.matrix_basis
+
+
+def _zapato(actor):
+    """El calzado de quien actúa, en el reposo de su esqueleto y en las medidas de su cuerpo: `(árbol, caras, puntos, de)`,
+    un árbol con sus caras para buscarlo desde la piel y, de cada punto, de qué malla y vértice salió y si es de la mitad
+    de espejo (el zapato del actor alto es media malla con espejo: van las dos mitades). Sin la calceta que algunos traen
+    cosida (la de Rain, material `.socks`): no es cuero, y se tiñe como la media (`_calceta_del_zapato`). None si no
+    lleva zapato."""
+    from mathutils.bvhtree import BVHTree
+    al_cuerpo = _en_su_esqueleto(actor.malla("body")).inverted()
+    puntos, caras, de = [], [], []
+    for o in actor.mallas:
+        if "shoes" not in o.name or "deformer" in o.name or o.hide_render:
+            continue
+        a = al_cuerpo @ _en_su_esqueleto(o)
+        mat = [slot.material.name.lower() if slot.material else "" for slot in o.material_slots] or [""]
+        for signo in (1, -1) if any(m.type == "MIRROR" for m in o.modifiers) else (1,):
+            base = len(puntos)
+            puntos += [a @ Vector((signo * v.co.x, v.co.y, v.co.z)) for v in o.data.vertices]
+            de += [(o, v.index, signo < 0) for v in o.data.vertices]
+            caras += [tuple(base + i for i in c.vertices) for c in o.data.polygons if ".socks" not in mat[c.material_index]]
+    return (BVHTree.FromPolygons(puntos, caras), caras, puntos, de) if caras else None
+
+
+def _paredes(arbol, co, normal):
+    """El cuero que tapa un punto de la piel, por su normal y desde `METIDO` por dentro de ella: `(a qué distancia de la
+    piel va la primera pared, a cuál la última, la cara de la primera, dónde la toca)`; las distancias, negativas si el
+    cuero se mete en la piel. None si no lo tapa."""
+    desde, falta, hallado = co - normal * METIDO, ALCANCE + METIDO, []
+    while falta > 0 and len(hallado) < 12:
+        donde, _normal, cara, lejos = arbol.ray_cast(desde, normal, falta)
+        if donde is None:
+            break
+        hallado.append((ALCANCE - falta + lejos, cara, donde))
+        desde, falta = donde + normal * 1e-5, falta - lejos - 1e-5
+    return (hallado[0][0], hallado[-1][0], hallado[0][1], hallado[0][2]) if hallado else None
+
+
+def _huesos_del_cuero(actor, zapato, cara: int, donde) -> dict:
+    """Los huesos con que se mueve el cuero en ese punto, `{hueso: peso}`: los del vértice más cercano de esa cara. Solo
+    huesos que mueven malla (`use_deform`): el zapato trae además grupos de máscaras y de lados. En la mitad de espejo, los
+    del otro lado."""
+    _arbol, caras, puntos, de = zapato
+    o, indice, espejo = de[min(caras[cara], key=lambda i: (puntos[i] - donde).length_squared)]
+    mueven = {b.name for b in actor.rig.data.bones if b.use_deform}
+    nombres = {g.index: g.name for g in o.vertex_groups}
+    pesos = {nombres[g.group]: g.weight for g in o.data.vertices[indice].groups if nombres[g.group] in mueven and g.weight > 0}
+    return {talla_lab3d.del_otro_lado(h): w for h, w in pesos.items()} if espejo else pesos
+
+
+def _hasta_el_zapato(actor, bm, media) -> dict:
+    """Cuánto sale de la piel cada punto de la media para que entre al zapato (`talla_lab3d.media`): a la vista adelgaza
+    hacia la boca; bajo el cuero va por debajo de él, hasta abajo. La malla es la cara de afuera de la media, la que se
+    ve (la tela la engruesa hacia adentro). Iba toda a 6 mm y por fuera del zapato. Y lo que el zapato tapa se mueve con
+    el zapato y no con la piel (`talla_lab3d.prende`): cada punto toma los huesos del cuero que lo tapa, poco a poco
+    desde la boca, y deja las formas con que la piel se corrige al doblarse. `media` es la prenda: ahí van sus huesos y,
+    en el grupo `adentro`, los puntos que van del todo con el zapato (`talla_lab3d.adentro`): a esos el zapato no los
+    empuja (`_el_zapato_empuja`) ni los lee la regla (`media_sobre_el_zapato`)."""
+    import bmesh
+    zapato = _zapato(actor)
+    arbol = zapato[0] if zapato else None
+    cuero = {v: _paredes(arbol, v.co, v.normal) if arbol else None for v in bm.verts}
+    cerca = max((v.co.z for v in bm.verts if cuero[v] is not None), default=-1.0) + talla_lab3d.MEDIA_AFINA
+    # lo que se ve de la media es una sola pieza, de arriba hasta la boca del zapato: lo que el rayo no encontró tapado
+    # pero no se une con eso (el empeine y los dedos, donde el cuero va más lejos de lo que se busca) va adentro del zapato
+    vista = {v for v in bm.verts if cuero[v] is None and v.co.z > cerca}
+    cola = list(vista)
+    while cola:
+        v = cola.pop()
+        for orilla in v.link_edges:
+            otro = orilla.other_vert(v)
+            if otro not in vista and cuero[otro] is None:
+                vista.add(otro)
+                cola.append(otro)
+    if not vista:                                       # una media que no pasa de la boca: todo lo que no va tapado
+        vista = {v for v in bm.verts if cuero[v] is None}
+    vistos = [v for v in vista if v.co.z <= cerca]
+    pesos = bm.verts.layers.deform.verify()
+    formas = list(bm.verts.layers.shape.values())
+    mueven = {b.name for b in actor.rig.data.bones if b.use_deform}
+    adentro = (media.vertex_groups.get("adentro") or media.vertex_groups.new(name="adentro")).index
+    nombres = {g.index: g.name for g in media.vertex_groups}
+    sale, sobran = {}, []
+    for v in bm.verts:
+        if v in vista:                                  # a la vista: lo que hay de ese punto de la piel al cuero
+            al_borde = arbol.find_nearest(v.co, talla_lab3d.MEDIA_AFINA)[3] if arbol else None
+            sale[v] = talla_lab3d.media(al_borde, None)
+            continue
+        if cuero[v] is None:                            # adentro, con el cuero más lejos de lo que se busca
+            donde, _normal, cara, lejos = arbol.find_nearest(v.co)
+            cuero[v] = (lejos, lejos, cara, donde)
+        primera, ultima, cara, donde = cuero[v]
+        afuera = talla_lab3d.media(None, primera, ultima)
+        if afuera is None:
+            sobran.append(v)
+            continue
+        sale[v] = afuera
+        # tapado: al punto a la vista más cercano, en su pierna; de ahí, cuánto va ya con el zapato
+        va = talla_lab3d.prende(min(((o.co - v.co).length for o in vistos if o.co.x * v.co.x > 0), default=None))
+        if talla_lab3d.adentro(va):
+            v[pesos][adentro] = 1.0
+        suyos = talla_lab3d.pesos_de_media({nombres[g]: w for g, w in v[pesos].items() if nombres[g] in mueven},
+                                           _huesos_del_cuero(actor, zapato, cara, donde), va)
+        for g in [g for g in v[pesos].keys() if nombres[g] in mueven]:
+            del v[pesos][g]
+        for hueso, peso in suyos.items():
+            v[pesos][(media.vertex_groups.get(hueso) or media.vertex_groups.new(name=hueso)).index] = peso
+        for forma in formas:                            # lo que la piel se corrige al doblarse no es del zapato
+            v[forma] = v.co + (v[forma] - v.co) * (1.0 - va)
+    bmesh.ops.delete(bm, geom=sobran, context="VERTS")
+    return sale
+
+
+def _solo_el_cuero(actor, zapato, cosida: list):
+    """Una copia del zapato sin la calceta que trae cosida (las caras de los materiales `cosida`), para que a la media
+    la empuje solo el cuero. Cuelga del mismo esqueleto y lleva los mismos modificadores y formas, así que se dobla igual
+    que el zapato; no se dibuja ni la ve ningún rayo, y no entra a las mallas de quien actúa (no es ropa ni cuerpo)."""
+    import bmesh
+    copia = zapato.copy()
+    copia.data = zapato.data.copy()
+    copia.name = f"cuero_{actor.nombre}"
+    bm = bmesh.new()
+    bm.from_mesh(copia.data)
+    bmesh.ops.delete(bm, geom=[c for c in bm.faces if c.material_index in cosida], context="FACES")
+    bm.to_mesh(copia.data)
+    bm.free()
+    bpy.context.collection.objects.link(copia)
+    copia.hide_viewport = zapato.hide_viewport
+    copia.hide_render = True
+    copia.visible_camera = copia.visible_diffuse = copia.visible_glossy = False
+    copia.visible_transmission = copia.visible_volume_scatter = copia.visible_shadow = False
+    return copia
+
+
+def _el_zapato_empuja(actor, media) -> None:
+    """El cuero empuja la media en cada cuadro: el punto de la media que tiene cuero debajo (por su normal, hacia
+    adentro, a `ALCANCE` o menos) queda `BAJO_EL_CUERO` por debajo de él. La media que se ve sigue a la pierna y el zapato
+    al pie: con el tobillo muy doblado el cuello del zapato se mete en la pierna, y la media le montaba la orilla (30 dic:
+    al actor alto, hasta 16.6 mm por atrás del talón en la patada; a la actriz chica, 14.4). Solo hacia adentro: empujando
+    también por la normal hacia afuera, el punto que ya iba bajo el cuero salía por encima. No se empuja lo que va del todo
+    con el zapato (grupo `adentro`). El zapato que trae calceta cosida en la misma malla (`.socks`, o ya teñida como la
+    media: el de Rain) empuja con una copia sin ella (`_solo_el_cuero`): entera, la tomaría por cuero y metería la media
+    debajo de la calceta."""
+    de_media = {slot.material for slot in media.material_slots if slot.material}
+    for o in list(actor.mallas):
+        if "shoes" not in o.name or "deformer" in o.name or o.hide_render:
+            continue
+        cosida = [i for i, slot in enumerate(o.material_slots)
+                  if slot.material and (slot.material in de_media or ".socks" in slot.material.name.lower())]
+        m = media.modifiers.new(f"empuja_{o.name}", "SHRINKWRAP")
+        m.target, m.wrap_method = _solo_el_cuero(actor, o, cosida) if cosida else o, "PROJECT"
+        m.use_negative_direction, m.use_positive_direction = True, False
+        m.use_project_x = m.use_project_y = m.use_project_z = False       # por la normal de cada punto
+        m.project_limit, m.offset, m.cull_face = ALCANCE, -talla_lab3d.BAJO_EL_CUERO, "OFF"
+        m.vertex_group, m.invert_vertex_group = "adentro", True
+        media.modifiers.move(len(media.modifiers) - 1, media.modifiers.find("grueso"))   # ya doblada y antes de engrosar
+
+
+def _piel_bajo_la_media(actor) -> None:
+    """La piel que la media tapa junto al zapato no se dibuja: hasta `SOBRE_LA_BOCA` arriba de donde el zapato la tapa.
+    Ahí la media va delgada o por debajo del cuero, y la piel, que se dobla con la espinilla, asomaba entre la media y la
+    lengüeta con el pie de puntas (una mancha de piel, vista muy de cerca el 30 dic). Va después del short, que la enseña."""
+    zapato, cuerpo = _zapato(actor), actor.malla("body")
+    if not zapato:
+        return
+    tapada = [v.co.z for v in cuerpo.data.vertices
+              if BAJO_LA_BOCA < v.co.z < 0.2 and abs(v.co.x) < 0.22 and _paredes(zapato[0], v.co, v.normal) is not None]
+    if tapada:
+        tope = max(tapada) + SOBRE_LA_BOCA
+        _tapado(cuerpo, lambda co, ya: ya or (co.z < tope and abs(co.x) < 0.22))
+
+
+def media_sobre_el_zapato(actor, cuadros: list, muestras: int = 16) -> list:
+    """Lo que mide MEDIA_SOBRE_EL_ZAPATO (`talla_lab3d.revisar_media`): `[(cuadro, lado, metros de quien actúa)]`, por
+    cada punto de la cara de afuera de su media que se ve (sin cuero por fuera) y tiene cuero debajo, cuánto. Con las
+    mallas como salen en el render, ya dobladas y con la media ya empujada por el zapato, en `muestras` de los cuadros
+    que se visten: la media sin engrosar (su malla es la cara de afuera) y el calzado sin la calceta que algunos traen
+    cosida (`.socks`, o ya teñida con el material de la media: es media, no cuero), los dos sin subdividir. No se leen
+    los puntos que van del todo con el zapato (grupo `adentro`): se mueven pegados al cuero que los tapa; si al vestir no
+    se halló el zapato, ninguno va marcado y se leen todos. Tampoco los cuadros en que la media o el zapato no se dibujan
+    (hay tomas que esconden a quien actúa): se mira en cada cuadro, ya evaluado. Mientras se mide, esas mallas se
+    evalúan; al terminar quedan como estaban. Sin media o sin zapato, nada."""
+    from mathutils.bvhtree import BVHTree
+    sc = bpy.context.scene
+    media = next((o for o in actor.mallas if o.name.split(".")[0] == "medias"), None)
+    calza = [o for o in actor.mallas if "shoes" in o.name and "deformer" not in o.name]
+    if media is None or not calza or not cuadros:
+        return []
+    de_media = {slot.material for slot in media.material_slots if slot.material}
+    adentro = media.vertex_groups.get("adentro")
+    empujan = [m.target for m in media.modifiers if m.type == "SHRINKWRAP" and m.target is not None]
+    evaluar = list(dict.fromkeys([media] + [o for o in actor.mallas if "shoe" in o.name.lower()] + empujan))
+    antes = [(o, o.hide_viewport, [(m, m.show_viewport) for m in o.modifiers]) for o in evaluar]
+    for o in evaluar:
+        o.hide_viewport = False
+        for m in o.modifiers:
+            m.show_viewport = m.show_render and m.type != "SUBSURF" and not (o is media and m.type == "SOLIDIFY")
+    out, cuadro0 = [], sc.frame_current
+    for f in sorted(cuadros)[::max(1, len(cuadros) // muestras)]:
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        if media.evaluated_get(dg).hide_render:
+            continue                                    # en este cuadro no se dibuja: hay tomas que esconden a quien actúa
+        puntos, caras = [], []
+        for o in calza:
+            if o.evaluated_get(dg).hide_render:
+                continue
+            ev = o.evaluated_get(dg)
+            me = ev.to_mesh()
+            es_media = [bool(slot.material) and (slot.material in de_media or ".socks" in slot.material.name.lower())
+                        for slot in o.material_slots] or [False]
+            base = len(puntos)
+            puntos += [ev.matrix_world @ v.co for v in me.vertices]
+            caras += [tuple(base + i for i in c.vertices) for c in me.polygons if not es_media[c.material_index]]
+            ev.to_mesh_clear()
+        if not caras:
+            continue
+        cuero = BVHTree.FromPolygons(puntos, caras)
+        tobillos = {lado: actor.mundo(f"FK-Foot.{lado.upper()}") for lado in "lr"}
+        ev = media.evaluated_get(dg)
+        me = ev.to_mesh()
+        giro = ev.matrix_world.to_3x3()
+        for v in me.vertices:
+            if adentro is not None and any(g.group == adentro.index and g.weight > 0 for g in v.groups):
+                continue                                # va del todo con el zapato, dentro de él
+            n = (giro @ v.normal).normalized()
+            afuera = ev.matrix_world @ v.co
+            if cuero.ray_cast(afuera, n, ALCANCE * actor.s)[0] is not None:
+                continue                                # el cuero lo tapa: no se ve
+            debajo = cuero.ray_cast(afuera, -n, ALCANCE * actor.s)
+            if debajo[0] is not None:
+                lado = min("lr", key=lambda x: (afuera - tobillos[x]).length_squared)
+                out.append((f, lado, debajo[3] / actor.s))
+        ev.to_mesh_clear()
+    for o, escondida, mods in antes:
+        o.hide_viewport = escondida
+        for m, se_ve in mods:
+            m.show_viewport = se_ve
+    sc.frame_set(cuadro0)
+    return out
+
+
+def _calceta_del_zapato(actor, mat) -> None:
+    """La calceta que el zapato trae cosida (la de Rain), del material de la media: asoma por la boca del zapato y la
+    media, que ahí va delgada, sigue en ella. De otro color se vería una calceta bajo la otra."""
+    for o in actor.mallas:
+        if "shoes" not in o.name or "deformer" in o.name:
+            continue
+        for slot in o.material_slots:
+            if slot.material and ".socks" in slot.material.name.lower():
+                slot.material = mat
+
+
 def medias(actor, mat, alto: float = 0.4) -> None:
-    _capa(actor, "medias", [((0, 0, 0.06), (0, 0, 1)), ((0, 0, alto), (0, 0, -1)), ((0.22, 0, 0), (-1, 0, 0)), ((-0.22, 0, 0), (1, 0, 0))],
-          lambda co: 0.006, mat)
+    """La media, de adentro del zapato hasta `alto` (metros del actor en reposo): la piel de la pierna hacia afuera."""
+    tejida = _capa(actor, "medias", [((0, 0, BAJO_LA_BOCA), (0, 0, 1)), ((0, 0, alto), (0, 0, -1)), ((0.22, 0, 0), (-1, 0, 0)), ((-0.22, 0, 0), (1, 0, 0))],
+                   None, mat, teje=lambda bm, prenda: _hasta_el_zapato(actor, bm, prenda), hacia_adentro=True)
+    _el_zapato_empuja(actor, tejida)
+    _piel_bajo_la_media(actor)
 
 
 def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
@@ -331,17 +602,23 @@ def tenis(E, actor, color, de_largo: bool = False) -> None:
     """Tenis del color de la playera con suela blanca y calceta corta. De blanco (Wimbledon), la calceta va más oscura: con
     todo blanco parecían una sola bota."""
     blanco = sum(color) > 2.2
-    if not (de_largo and actor.nombre == "snow"):         # su pantalón va pegado al tobillo: la calceta salía por la tela, a manchas
-        medias(actor, E.material(f"lab_calceta{int(blanco)}", (0.42, 0.44, 0.46) if blanco else (0.86, 0.86, 0.84), 0.8), 0.2)
+    calceta = E.material(f"lab_calceta{int(blanco)}", (0.42, 0.44, 0.46) if blanco else (0.86, 0.86, 0.84), 0.8)
+    con_media = not (de_largo and actor.nombre == "snow")  # su pantalón va pegado al tobillo: la calceta salía por la tela, a manchas
+    if con_media:
+        medias(actor, calceta, 0.2)
     botines(actor, (0.88, 0.88, 0.87) if blanco else tuple(c * 0.8 for c in color))
+    if con_media:
+        _calceta_del_zapato(actor, calceta)
 
 
 def uniforme_futbol(E, actor, color, portero: bool = False) -> None:
     """Mangas, medias del color de la playera y botines; el portero, además, con guantes."""
     clave = "_".join(f"{c:.2f}" for c in color)
     mangas(actor, E.material(f"lab_manga_{clave}", color, 0.6))
-    medias(actor, E.material(f"lab_media_{clave}", color, 0.75))
+    media = E.material(f"lab_media_{clave}", color, 0.75)
+    medias(actor, media)
     botines(actor, (0.02, 0.02, 0.025) if sum(color) > 1.6 else (0.92, 0.92, 0.9), (0.9, 0.35, 0.02) if sum(color) <= 1.6 else (0.9, 0.9, 0.9))
+    _calceta_del_zapato(actor, media)
     if portero:
         x = abs(actor.pb["FK-Hand.L"].bone.head_local.x) - 0.02
         for lado in (1, -1):

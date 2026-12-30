@@ -29,6 +29,7 @@ from sports import lluvia_lab3d as Q
 from sports import manos_lab3d
 from sports import piel_lab3d
 from sports import piernas_lab3d
+from sports import pies_lab3d
 from sports import alberca_lab3d as W
 from sports import trofeos_lab3d as T
 from sports import hockey_lab3d as H
@@ -37,6 +38,7 @@ from sports import publico_lab3d as U
 from sports import reparto_lab3d as X
 from sports import ropa_lab3d as R
 from sports import sedes_lab3d
+from sports import talla_lab3d
 from sports import sets_lab3d as S
 from sports import suelo_lab3d as Z
 
@@ -263,6 +265,36 @@ def _desde_donde_quedo(jugada):
 
 for _jugada in ("parado", "festejar"):
     setattr(P, _jugada, _desde_donde_quedo(getattr(P, _jugada)))
+
+
+def _con_los_pies_a_ras(batear):
+    """El golpe bajo de producción (`batear`: quien dispara en hockey) con los pies en el piso. Producción baja la cadera
+    0.05 del alto con las piernas a 10 y 20 grados, abiertas 12, y no dobla el tobillo: el tobillo quedaba 0.018 del alto
+    abajo de su altura de pie plano y el pie, inclinado 10 grados con la espinilla; la punta de los pies del muñeco iba
+    6.5 cm reales bajo el hielo toda la espera y el arranque del golpe (PIE_BAJO_EL_PISO en 114 y 144, control de toda la
+    cola del 30 dic). Aquí cada pose que escribe lleva las piernas plantadas (`piernas_lab3d.plantada`), con la misma
+    cadera y lo mismo de abiertas: la rodilla dobla lo que pide esa altura y el tobillo deja el pie plano. La producción
+    no cambia: esto solo se carga con el laboratorio."""
+    def plantado(p, *a, **k):
+        posar = p.pose
+
+        def a_ras(f, **pose):
+            if "pos" in pose and "abrep_l" in pose and "abrep_r" in pose:
+                cadera = pose["pos"][2] - (piernas_lab3d.CADERA + piernas_lab3d.TOBILLO) * p.s - p.base.z
+                for lado in "lr":
+                    una = piernas_lab3d.plantada(cadera, p.muslo_l, p.pierna_l, 0.0, abre=-pose[f"abrep_{lado}"])
+                    pose.update({f"{n}_{lado}": una[n] for n in ("pierna", "rodilla", "tobillo")})
+            return posar(f, **pose)
+
+        p.pose = a_ras                                # solo mientras posa esta jugada
+        try:
+            return batear(p, *a, **k)
+        finally:
+            del p.pose
+    return plantado
+
+
+P.batear = _con_los_pies_a_ras(P.batear)
 
 
 def _en_guardia(batear):
@@ -1002,21 +1034,10 @@ def _actor(p) -> str | None:
     return X.REPARTO[p.persona]["actor"]
 
 
-# dónde queda cada quien, visto desde el torso del muñeco y en tamaños del personaje (+x a su izquierda, -y al frente, z
-# sobre la cadera): la punta de la barbilla, el hombro izquierdo y lo que miden brazo, antebrazo y mano (de la muñeca a
-# los nudillos, y del hueso a la piel de la palma). Medido con los actores ya doblados sobre el muñeco, el 28 y el 29 dic.
-CUERPO = {
-    None: {"barbilla": (0.0, -0.175, 0.64), "hombro": (0.22, 0.0, 0.47), "brazo": 0.28, "antebrazo": 0.29, "nudillo": 0.07, "palma": 0.02,
-           "a_plomo": False, "cintura": (0.225, -0.045, 0.05)},
-    "rain": {"barbilla": (0.004, -0.146, 0.567), "hombro": (0.126, 0.033, 0.403), "brazo": 0.229, "antebrazo": 0.238, "nudillo": 0.089, "palma": 0.0185,
-             "a_plomo": True, "cintura": (0.249, -0.057, 0.06)},
-    "snow": {"barbilla": (0.008, -0.178, 0.726), "hombro": (0.2145, 0.0075, 0.5613), "brazo": 0.293, "antebrazo": 0.26, "nudillo": 0.1165, "palma": 0.0242,
-             "a_plomo": True, "cintura": (0.289, -0.08, 0.06)},
-}       # a_plomo: quien actúa tiene cadera y short de verdad, y el brazo que cuelga no le baja inclinado hacia adentro como al
-        # muñeco (`manos_lab3d.con_sus_hombros`); el muñeco solo se queda con su brazo como va, y lo que lleva, en su mano
-        # cintura: dónde descansa su muñeca izquierda con el puño en la cintura, visto desde la cadera (la raíz del muñeco).
-        # Medido el 29 dic con el short puesto (105): con el punto del muñeco, que les queda adentro, la mano de Snow
-        # llegaba a 0.262 del centro y el vestir la sacaba a 0.289 (MANO_A_BRINCOS, 14 a 19 mm), y la de Rain, a 0.249
+# Las medidas de cada quien (dónde le quedan la barbilla, el hombro y la cintura, y lo que miden su brazo y su mano), ya en
+# su talla del laboratorio. Se tomaron con la talla de producción (`talla_lab3d.MEDIDO`); desde el 30 dic quien actúa pisa
+# con su suela y mide 7 % menos (fila 105 de la lista del 28 dic), y sus medidas lo siguen (`talla_lab3d.a_su_talla`).
+CUERPO, ALTO_CABEZA = talla_lab3d.CUERPO, talla_lab3d.ALTO_CABEZA       # ALTO_CABEZA: de la barbilla a la coronilla, con pelo
 
 
 def cuerpo(p) -> dict:
@@ -1028,9 +1049,6 @@ N.cuerpo = cuerpo                         # el tenis calcula con ellas dónde ca
 C.cuerpo = cuerpo                         # y el ciclismo, cómo empuña cada quien el manubrio
 L.cuerpo = cuerpo                         # y quien lanza, dónde le queda en la mano lo que lanza
 H.cuerpo = cuerpo                         # y el portero de hockey, hasta dónde alcanza la mano que lleva el palo
-
-
-ALTO_CABEZA = {None: 0.28, "rain": 0.34, "snow": 0.38}      # de la barbilla a la coronilla (con pelo), en tamaños del personaje
 
 
 def _cabeza(p) -> tuple:
@@ -1302,11 +1320,21 @@ def _con_espacio(original, txt, pos, a, k):
     return o
 
 
+def _plantar_a_quien_actua() -> None:
+    """Quien actúa pisa el piso con su suela y a su talla (fila 105 de la lista del 28 dic): `pies_lab3d.plantar` envuelve
+    el doblaje de producción (`actor3d.Actor.doblar`, `_reposo_muneco` y `_contactos`) sin tocar su archivo. Solo con el
+    laboratorio y solo si en esta escena actúan; la producción no cambia."""
+    if os.getenv("ENTY_ACTOR_JUGADAS"):
+        from sports import actor3d
+        pies_lab3d.plantar(actor3d.Actor)
+
+
 def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
     E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = modulo
+    _plantar_a_quien_actua()
     if not hasattr(modulo.texto3d, "original"):
         modulo.texto3d = _texto_con_aire(modulo.texto3d)
     E._TEX["futbol"] = F.texturas_balon(E.TEX)[0]
@@ -1666,6 +1694,24 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             munecas.append({"actor": act.nombre, "mano": lado, "reglas": [list(m) for m in mal],
                             "flexion": round(max(m[1] for m in serie), 1), "extension": round(-min(m[1] for m in serie), 1),
                             "radial": round(max(m[2] for m in serie), 1), "cubital": round(-min(m[2] for m in serie), 1)})
+        # la suela sobre el piso que se ve, medida con la malla de su calzado (ZAPATO_BAJO_EL_PISO y ZAPATO_EN_EL_AIRE, 105)
+        pisa = pies_lab3d.suelas(act, p, vistos)
+        mal = talla_lab3d.revisar_suelas(pisa)
+        for regla, cuadro, lado, cuanto in mal:
+            print(f"   ✗ {regla} {act.nombre} pie {lado} cuadro {cuadro}: la suela queda {cuanto * 1000:.0f} mm suyos "
+                  f"{'bajo el' if regla == 'ZAPATO_BAJO_EL_PISO' else 'arriba del'} piso", flush=True)
+        if pisa and not mal:
+            hondo = max(0.0, max(z for _, _, z, _ in pisa))
+            print(f"   ✓ {act.nombre} pisa con su suela: lo más que baja del piso, {hondo * 1000:.1f} mm suyos en {len(pisa)} lecturas", flush=True)
+        # la media dentro del zapato, medida con las mallas ya dobladas (MEDIA_SOBRE_EL_ZAPATO)
+        tapa = R.media_sobre_el_zapato(act, vistos)
+        mal = talla_lab3d.revisar_media(tapa)
+        if mal:
+            print(f"   ✗ MEDIA_SOBRE_EL_ZAPATO {act.nombre} pie {mal[2]} cuadro {mal[1]}: la media tapa el cuero del zapato "
+                  f"{mal[0] * 1000:.1f} mm suyos, en {mal[3]} puntos", flush=True)
+        elif any(o.name.split(".")[0] == "medias" for o in act.mallas):
+            print(f"   ✓ {act.nombre} lleva la media dentro del zapato: lo más que lo tapa, "
+                  f"{max((x[2] for x in tapa), default=0.0) * 1000:.1f} mm suyos en {len(tapa)} lecturas", flush=True)
     poner_numero(plan)
     if bpy.data.objects.get("haz"):                       # la cámara va dentro del agua
         W.teñir(frames)
@@ -2975,6 +3021,16 @@ def revisar_escena(frames: int) -> list[dict]:
     if _telon() is not None:                          # el público que se pintó en el telón de esta escena (publico_lab3d)
         for regla, medida in U.revisar(U.ULTIMO, FESTEJO[0]):
             anota(regla, "publico", hondo=medida)
+    hay, pies = pies_lab3d.pisos(), {}                # los pies sobre el piso que se ve: ni una jugada que entierre un pie ni
+    for f in _muestras(1, frames):                    # algo grande y plano que no sea el piso y se lo alce a quien lo actúa (105)
+        sc.frame_set(f)
+        for p in P.PERSONAJES:
+            if not _oculto(p):
+                for lado, hundido in pies_lab3d.pies_del_muneco(p, hay):
+                    pies.setdefault(p.raiz.name, []).append((f, lado, hundido))
+    for nombre, lecturas in pies.items():
+        for regla, cuadro, lado, hundido in talla_lab3d.revisar_pies(lecturas):
+            anota(regla, nombre, f"pie {lado}", hondo=hundido, f=cuadro)
     for p in P.PERSONAJES:                            # lo que cuelga de una mano del muñeco y nadie marcó se escondería con él
         for o in _cuelga_de_la_mano(p):               # cuando entre quien lo actúa (el bateador sin bate, 128)
             if not o.hide_render and o.get("utileria") != p.raiz.name.removesuffix("_raiz"):

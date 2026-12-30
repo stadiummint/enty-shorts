@@ -405,17 +405,97 @@ conocido: una cámara más a la derecha del bateador y alta todavía vería el b
 izquierda con cualquier altura); la regla juzga cada escena con su cámara de verdad. El swing de golf de producción no sale en
 ninguna de las 15 escenas de golf de la cola del 29 dic (100, 112 y 138): no se tocó.
 
+Los pies de quien actúa (30 dic, fila 105 de la lista: «Los zapatos del futbolista parecen penetrar el terreno»). Medido con las
+mallas de los dos actores, cada 6 cuadros, en 15 escenas de 7 deportes: la suela bajaba del piso de 56 a 196 mm de la persona en
+todas (Pelé 84, la tenista de Roland Garros 71, el pitcher 160) y quien va en bici llevaba el zapato hundido en el pedal. Tres
+causas, las tres en el doblaje de producción (`actor3d.Actor`): `_contactos` pone el tobillo de quien actúa donde el del muñeco, a
+0.03 de su alto sobre el piso, y su zapato mide 84 mm del tobillo a la suela (76 el de Rain); el pie del actor alto no gira (`doblar`
+gira `FK-Foot`, que en su esqueleto es un hueso de ayuda; al zapato lo mueve `FK-W-Foot`), así que se le quedaba pegado a la
+espinilla; y en la «pose de reposo del muñeco» (`_reposo_muneco`) los dos quedan con la punta arriba. En el laboratorio,
+`pies_lab3d.plantar` envuelve esas tres funciones sin tocar su archivo (lo carga `escena_lab3d._plantar_a_quien_actua`):
+
+- **Su talla** (`talla_lab3d.talla`). Quien actúa mide 7 % menos (el actor alto) o 6 % menos (Rain) que en producción: lo justo para
+  que de la cadera a la suela mida lo que el muñeco de la cadera al piso. De pie la pierna le queda derecha y el tobillo sube lo
+  que mide su zapato. Todo lo que se midió sobre su cuerpo el 28 y el 29 dic (hombros, barbilla, cintura, coronilla) sigue a la
+  talla: `talla_lab3d.MEDIDO` guarda esas medidas a la talla de producción, y `CUERPO` y `ALTO_CABEZA` salen de ahí.
+- **El piso** (`pies_lab3d.piso_bajo`). Lo que hay bajo cada pie en cada cuadro, de lo grande que sale en el render y ve hacia
+  arriba: la cancha, la pista, el piso del taller, la nieve sobre el hielo. El agua no es piso, ni una franja pintada encima, ni
+  lo que se carga.
+- **Cómo pisa.** `talla_lab3d.asienta` le quita el ladeo al pie que el muñeco trae ladeado como su pierna (13 grados en el golf, 5
+  en el béisbol, 28.2 el bateador y hasta 39.2 grados en el peloteo de tenis): una persona asienta el pie plano. El pie apoyado
+  se asienta entero hasta 45 grados de ladeo (`LADEA`; censo del 30 dic con muñecos: 3,470 lecturas de pies apoyados en 88
+  escenas de 18 guiones, ninguna de más de 39.2) y cada vez menos hasta 65; en el aire, o de canto de verdad (más de 65 grados:
+  quien está tirado en el pasto), queda como viene; quien va en patines no se asienta, porque su zapato se ladea con la cuchilla. `talla_lab3d.pisa` sube el tobillo para que ni el talón (el
+  del actor alto es 3 mm más hondo que la punta: `tacon`) ni la articulación de los dedos bajen del piso; dobla los dedos del pie
+  que se para de puntas, para que la punta no se clave (34 mm en el primer ensayo), y posa en el piso el pie que flota a menos de
+  6 mm (`POSA`: el muñeco abre las piernas sin bajar la cadera y sus pies se despegan de 3 a 5 mm). Quien nada pisa descalza, con
+  las medidas de su pie.
+- **Quien dispara agachado.** El golpe bajo de producción (`batear`: quien dispara en hockey) baja la cadera 0.05 de su alto con
+  las piernas a 10 y 20 grados, abiertas 12, y no dobla el tobillo: el tobillo del muñeco queda a 0.012 de su alto del piso y no a
+  0.03, y la punta de sus pies, 6.5 cm bajo el hielo. Con quien lo actúa no se veía, porque su zapato se planta aparte; lo encontró
+  `PIE_BAJO_EL_PISO` al correr toda la cola (4 escenas: 114 escenas 1 y 2, 144 escenas 2 y 3). `escena_lab3d._con_los_pies_a_ras`
+  envuelve esa jugada solo en el laboratorio: mientras posa, las piernas se resuelven contra el piso con su misma apertura y su
+  misma cadera (`piernas_lab3d.plantada`). Medido después: el tobillo a 0.03 y la planta 5.9 mm sobre el hielo; los dos guiones de
+  hockey de la cola, 10 escenas y 0 errores en el control.
+- **La media.** La de quien actúa iba toda a 1 cm de la piel desde 3.5 cm del piso: por fuera del zapato, que quedaba tapado (el
+  tenis rojo de la tenista se veía como una bota blanca). `talla_lab3d.media` dice dónde va su cara de afuera: a la vista adelgaza
+  hacia la boca del zapato (de 10 a 2 mm en 3 cm); bajo el cuero va 1.5 mm por debajo de él, hasta abajo, y donde el cuero se mete
+  en la piel (la lengüeta del actor alto entra de 6.6 a 8.9 mm en su espinilla) va dentro del grueso del cuero. Lo que el zapato
+  tapa se mueve con el zapato y no con la piel (`talla_lab3d.prende` y `pesos_de_media`: cada punto toma los huesos del cuero que
+  lo tapa, poco a poco desde la boca), porque la piel de quien actúa se dobla con la espinilla y su zapato con el pie: con el pie
+  de puntas la lengüeta se separa de la espinilla, y bajo ella asomaban la orilla de la media y una mancha de piel. La piel de
+  junto al zapato no se dibuja (`ropa_lab3d._piel_bajo_la_media`). Dos mallas de un mismo actor se comparan en las medidas de su
+  esqueleto (`_en_su_esqueleto`): el lugar en el mundo de la que va oculta en pantalla se queda viejo. Lo que se ve de la media
+  sigue con la piel, como la dobla quien actúa, y el zapato sigue al pie: con el tobillo muy doblado el cuello del zapato se mete
+  en la pierna y la media le montaba la orilla. Lo midió la regla al correrla en más escenas que las tres poses de abajo: al
+  actor alto, hasta 16.6 mm en 18 puntos por atrás del talón en la patada de 088 (escena 1), 8.1 mm en 20 sobre la lengüeta en la
+  estirada de tenis de 119 (escena 3) y 6.7 mm en 6 en el tiro de básquet de 120 (escena 1); a la actriz chica, 14.4 mm en 21 en
+  la patada de 132 (escena 3). Ahora el cuero empuja la media en cada cuadro (`ropa_lab3d._el_zapato_empuja`: un modificador
+  lleva cada punto de la media que tiene cuero debajo, por su normal y solo hacia adentro, a 1.5 mm por debajo de él) y la malla
+  de la media es su cara de afuera, la que se ve (`_capa` con `hacia_adentro`: la tela engruesa hacia la piel). No se empuja lo
+  que va del todo con el zapato (`talla_lab3d.adentro`, grupo `adentro` de la media). El zapato de Rain trae una calceta cosida
+  en la misma malla: a su media la empuja una copia del zapato sin esa calceta (`_solo_el_cuero`), que no se dibuja y se dobla
+  igual que el zapato (0.000 mm de diferencia en tres cuadros de la patada). Con eso la regla da 0 en esas cuatro jugadas (en la
+  de tenis, una lectura de 0.2 mm). Visto el 30 dic en hojas de antes y después, con cuadros fijos de cerca de 720 px: las cuatro
+  jugadas (10 cuadros; la patada del actor alto, aclarando la imagen, porque su media y su botín son oscuros) y las tres poses
+  de siempre (quien corre de puntas, la tenista con las rodillas dobladas y Pelé de puntas; 8 cuadros, los dos actores). La
+  orilla del zapato queda por delante de la media, y las poses de siempre se ven igual que antes del empujón: la media entra al
+  zapato y la lengüeta, las agujetas y el cuello quedan encima.
+- **Reglas.** `PIE_BAJO_EL_PISO` (control, con muñecos; también corre en el pull request): ningún pie del muñeco baja del piso que
+  se ve más de 2 centésimas de su alto, así que no entra a la cola una jugada que entierre un pie ni un piso falso que se lo
+  levantaría a quien lo actúa. Al vestir, con la malla del calzado de quien actúa: `ZAPATO_BAJO_EL_PISO` (la suela baja más de
+  6 mm suyos), `ZAPATO_EN_EL_AIRE` (el pie que el muñeco tiene en el piso le queda a más de 8 mm), `TALLA_FUERA_DE_MEDIDA` y
+  `MEDIA_SOBRE_EL_ZAPATO` (`ropa_lab3d.media_sobre_el_zapato` y `talla_lab3d.revisar_media`): con las mallas ya dobladas y la
+  media ya empujada por el zapato, en 16 de los cuadros que se visten, ningún punto de la cara de afuera de la media que se ve
+  (sin cuero por fuera) tiene cuero debajo a más de 2 mm, que es su propio grueso al entrar al zapato. La calceta que el zapato
+  de Rain trae cosida va teñida como la media: es media, no cuero. No lee los puntos que van del todo con el zapato (grupo
+  `adentro`: se mueven pegados al cuero que los tapa; si al vestir no se halló el zapato, ninguno va marcado y se leen todos) ni
+  los cuadros en que quien actúa no se dibuja, que se miran uno por uno (en el tiro libre hay tomas en que no sale). Probada el
+  30 dic contra la media vieja y la corregida en tres poses (quien corre de puntas, 123; la tenista agachada, 119; Pelé de
+  puntas, 152): con la vieja marca de 38 a 59 puntos, hasta 8.4 mm; con la corregida, 0. Y contra el empujón, en las cuatro
+  jugadas de arriba: sin él marca de 12.2 a 14.4 mm en la patada de los dos actores y en la estirada de tenis; con él, 0.
+- **Lo que queda, medido.** De puntas, la punta del zapato del actor alto baja hasta 3.9 mm del piso (la regla admite 6). El pie
+  apoyado con más de 45 grados de ladeo ya no se asienta del todo (en la cola no hay ninguno de más de 39.2). Con el pie de
+  puntas, la lengüeta de jalar del talón del zapato del actor alto se mete 8 mm bajo el cuello del zapato: va tapada y es del
+  actor (esa pieza se dobla solo con el pie y el cuello, en parte con la espinilla). Con pantalón largo, al actor alto las puntas
+  de la lengüeta y de las agujetas le asoman por la tela del tobillo: falta corregirlo.
+
 Lo que `escena_lab3d.py` cambia de producción al cargarse, sin editar sus archivos (solo con el laboratorio encendido): la búsqueda
 con que el muñeco abre el brazo (`Personaje._abre_sin_choque`) y `Personaje.pose`, que además anota lo que hizo cada cuadro; `paso`
 (la zancada); `parado`, `correr`, `paso`, `festejar`, `patear` y `dominadas` (los brazos sueltos); `_piernas_plantadas` y `_entre`;
-`parado` y `festejar` (arrancan desde donde quedó el muñeco); `batear` (la espera en guardia); `tirar_canasta`, `lanzar_y_atrapar`
-y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (marcan lo que cuelgan), y `_pegar_a_mano` y
-`_entre_manos` de `escena3d` (anotan lo que cada mano lleva). Los errores que esas jugadas tienen en producción siguen en
+`parado` y `festejar` (arrancan desde donde quedó el muñeco); `batear` (la espera en guardia y los pies a ras del piso); `tirar_canasta`, `lanzar_y_atrapar`
+y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (marcan lo que cuelgan); `_pegar_a_mano` y
+`_entre_manos` de `escena3d` (anotan lo que cada mano lleva), y `doblar`, `_reposo_muneco` y `_contactos` de `actor3d.Actor` (los
+pies de quien actúa, arriba). Los errores que esas jugadas tienen en producción siguen en
 `personaje3d.py`, que es con lo que se hacen los largos de Sports que ya se publican en 3D: agachado, el muñeco flota de 4 a 5 cm;
 el festejo cae 4.3 cm en un cuadro; el tiro de básquetbol, el paso de quien corre, quien avienta la pelota y el empalme entre dos
 jugadas dan los brincos de arriba, y el swing del bateador arranca a toda velocidad, corre las manos de 2.5 en 2.5 cm, se frena en
-seco, baja el bate dando media vuelta en un cuadro y deja corta la pierna de adelante. No se tocaron: un cambio en la jugada de un
-video que ya se publica lo decide SM.
+seco, baja el bate dando media vuelta en un cuadro y deja corta la pierna de adelante; y el golpe bajo (`batear`: quien dispara en
+hockey) deja las puntas de los pies 6.5 cm bajo el piso. No se tocaron: un cambio en la jugada de un
+video que ya se publica lo decide SM. El doblaje con actores de producción (`actor3d.py`) conserva los tres errores de los pies de
+arriba. Hoy no salen en ningún video publicado, porque producción no dobla jugadas con actores (`ENTY_ACTOR_JUGADAS` va vacío en
+`sports-diario.yml`): saldrían el día que se encienda un deporte, y salen en los videos de prueba con actores y sin laboratorio.
+Tampoco se tocó.
 
 Cada escena empieza con su carpeta de texturas vacía (`escena3d.main`, 29 dic). La carpeta lleva el número del proceso
 (`/tmp/enty3d_tex_<número>`) y nadie la borraba al terminar; en una máquina que hace miles de escenas seguidas los números se
@@ -819,6 +899,15 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D: con la persona real del guion (la actúa Snow, que lleva la coronilla 0.43 más arriba que el muñeco), el número grande le pisaba el pelo en todos los cuadros (el «1958» de Pelé, 2 % del alto del cuadro, con el dedo de quien señala tocando el «5»; el «1935» del green, 2.7 %). La cámara probaba 116 tomas y ninguna quedaba limpia; en la rabona probaba las 306 y se quedaba con una que dejaba una línea de la tribuna detrás de la cabeza | Control de toda la cola con las medidas de los actores (152, 100 y 088, escena 1), 30 dic; medido cuadro por cuadro y visto en cuadros fijos antes y después | el número sube solo lo que haga falta para dejarle a quien actúa el aire que la escena le dejaba al muñeco (`lab3d.sube_el_numero`, en `reservar_etiqueta`): 8 % de aire sobre la coronilla en la escena de Pelé, toma limpia al primer intento en las tres. Con muñecos no cambia nada |
 | Laboratorio 3D, control: franja ciega en la regla del texto pegado a la cabeza. «Pegado» contaba hasta media cara por debajo de la coronilla y «cara» desde 0.85: un texto que pisaba el pelo entre una y otra no contaba, así que la cámara daba esas tomas por limpias y el control solo marcaba los cuadros de la orilla. Error de la regla del 28 dic | Las mismas escenas, 30 dic | una sola cuenta para la cámara y el control, sin franja (`lab3d.texto_en_la_cabeza`), con su prueba |
 | Laboratorio 3D, control: aviso falso de `COSA_FUERA_DE_LA_MANO` con el pitcher de los dos brazos («lo que lleva queda a 57 mm de su mano», en todos los cuadros). Vista de cerca, la pelota va en sus dedos: la regla medía desde la muñeca y la mano de quien actúa es más larga que la del muñeco (102 mm contra 61). El primer arreglo (medir todo el tramo de la muñeca a los nudillos contra la caja de la cosa) no pasó la comprobación al revés: apartando la mano 60 mm de la pelota solo lo vio hacia 2 de 6 lados | 072 escena 1, 30 dic: medidas cuadro por cuadro y tres acercamientos | la mano de quien actúa se mide del centro de la palma, donde va lo que lleva, a la superficie de la cosa (`actuacion_lab3d._a_la_superficie`). Comprobado: la palma queda a 0 mm de la pelota, la escena se viste sin avisos y, apartando la pelota 60 y 100 mm en los rumbos de la mano, la regla la ve hacia cinco de seis lados (el sexto es la pelota metida en la mano, que mide `MANO_TRASPASA`); de lado, 60 mm quedan en el límite (30.5 mm) porque la pelota, de 37 de radio, sigue tocando la mano. En ese acercamiento el antebrazo cruza el guante al juntar las manos: a la distancia de la toma no se ve (cuadros 1, 20 y 45) |
+| Laboratorio 3D (105): los zapatos de quien actúa se enterraban en el piso: la suela bajaba de 56 a 196 mm de la persona en las 15 escenas medidas (Pelé 84, la tenista 71, el pitcher 160), al actor alto el pie se le quedaba pegado a la espinilla y quien va en bici llevaba el zapato hundido en el pedal | Lista de SM del 28 dic; la malla del zapato medida cada 6 cuadros en 15 escenas de 7 deportes y 4 cuadros de cerca, 30 dic | `sports/pies_lab3d.py` (`plantar`) y `sports/talla_lab3d.py` (`talla`, `sube_el_tobillo`, `asienta`, `pisa`): quien actúa toma su talla, el tobillo sube lo que mide su zapato, el pie se asienta plano y se posa en el piso que se ve, y de puntas doblan los dedos; quien nada pisa descalza. Reglas `PIE_BAJO_EL_PISO` (control), `ZAPATO_BAJO_EL_PISO`, `ZAPATO_EN_EL_AIRE` y `TALLA_FUERA_DE_MEDIDA` (al vestir) |
+| Laboratorio 3D: con el primer arreglo de los pies, el zapato de quien juega golf quedaba sobre una orilla y de 6 a 7 mm en el aire (el muñeco abre las piernas y su pie queda ladeado 13 grados), quien espera la pelota en el béisbol flotaba 5 mm y el talón del actor alto bajaba 3 mm del pasto. Errores de esta misma tanda; no llegaron a ningún video | La misma medición, 30 dic | `talla_lab3d.asienta` (el pie en el piso pierde el ladeo; en patines no), `POSA` (el pie que flota a menos de 6 mm se posa) y `tacon` (el talón de ese zapato es 3 mm más hondo) |
+| Laboratorio 3D: con las piernas muy abiertas (el peloteo de tenis, hasta 39.2 grados de ladeo; el bateador, 28.2) el pie apoyado ya no se asentaba y el zapato quedaba sobre una orilla, de 10 a 14 mm en el aire. Error de esta misma tanda; no llegó a ningún video | `ZAPATO_EN_EL_AIRE` en el peloteo de 119 con el actor alto, 30 dic | `talla_lab3d.LADEA`: el pie apoyado se asienta entero hasta 45 grados de ladeo y cada vez menos hasta 65 (censo con muñecos: 3,470 lecturas de pies apoyados, ninguna de más de 39.2). Medido después en 6 escenas: la suela a 0.0 mm del piso en el peloteo (46 lecturas por actor) y con el bateador (56) |
+| Laboratorio 3D: quien dispara en hockey llevaba las puntas de los pies 6.5 cm bajo el hielo (el golpe bajo de producción baja la cadera sin doblar el tobillo). Con quien lo actúa no se veía: su zapato se planta aparte | La regla nueva `PIE_BAJO_EL_PISO` al correr toda la cola con Blender 4.2, 30 dic: 4 escenas de 114 y 144; medido cuadro por cuadro | `escena_lab3d._con_los_pies_a_ras` (solo en el laboratorio): las piernas de esa jugada se resuelven contra el piso. La planta queda 5.9 mm sobre el hielo; los dos guiones de hockey, 10 escenas y 0 errores. La jugada de producción no se tocó |
+| Laboratorio 3D: la media de quien actúa se dibujaba sobre el zapato: iba toda a 1 cm de la piel desde 3.5 cm del piso y tapaba el cuero (el tenis rojo de la tenista se veía como bota blanca) | Los acercamientos de la fila 105, 30 dic; la regla nueva marca con esa media de 38 a 59 puntos, hasta 8.4 mm, en tres poses | `talla_lab3d.media` (a la vista adelgaza hacia la boca; bajo el cuero va por debajo de él, hasta abajo), `talla_lab3d.prende` y `pesos_de_media` (lo tapado se mueve con el zapato) y `ropa_lab3d._piel_bajo_la_media`. Regla `MEDIA_SOBRE_EL_ZAPATO` (al vestir): 0 en las tres poses; visto en 10 cuadros fijos de cerca |
+| Laboratorio 3D: con el primer arreglo de la media, la de Rain no encontraba su zapato y quedaba peor que antes (blanca sobre todo el empeine), y con el segundo, a quien corre de puntas le asomaban bajo la lengüeta la orilla de la media (se cortaba a 2 cm de la boca) y una mancha de piel. Errores de esta misma tanda; no llegaron a ningún video | Acercamientos de 119 y de 123, 30 dic; el primero, rastreado con el lugar de las dos mallas (el cuerpo, oculto en pantalla, seguía en el origen y el zapato a 1.1 m) | `ropa_lab3d._en_su_esqueleto` (dos mallas de un actor se comparan en las medidas de su esqueleto); la media ya no se corta dentro del zapato, lo tapado va con el zapato y la piel de junto al zapato no se dibuja |
+| Laboratorio 3D, regla: aviso falso de `MEDIA_SOBRE_EL_ZAPATO` con Rain (de 5 a 11 puntos, hasta 5.2 mm, con las rodillas dobladas): contaba como cuero la calceta que su zapato trae cosida, que ya va teñida con el material de la media. Con ese aviso llegué a cambiar cómo se mueve la media junto a la orilla del zapato; al corregir la regla, el cambio no hacía falta y se quitó. Error de esta misma tanda | La regla nueva contra cinco versiones de la media en tres poses, 30 dic; rastreado punto por punto | lo que el zapato lleva del material de la media es media, no cuero (`ropa_lab3d.media_sobre_el_zapato`) |
+| Laboratorio 3D: con el tobillo muy doblado, la media de quien actúa le montaba la orilla del zapato (al actor alto, hasta 16.6 mm por atrás del talón en la patada; a la actriz chica, 14.4). Yo había anotado que la media corregida daba 0: era cierto solo en las tres poses en que la probé | La regla `MEDIA_SOBRE_EL_ZAPATO` corrida en más escenas, 30 dic: 088 (escena 1), 119 (escena 3), 120 (escena 1) y 132 (escena 3); vistas de cerca, la media tapa el cuello del zapato por un lado o por atrás | `ropa_lab3d._el_zapato_empuja` (el cuero empuja la media en cada cuadro, solo hacia adentro, hasta 1.5 mm por debajo de él), `_solo_el_cuero` (para el zapato de Rain, una copia sin su calceta cosida), `talla_lab3d.adentro` (lo que va del todo con el zapato no se empuja) y la malla de la media como su cara de afuera. Regla en 0 en las cuatro jugadas; visto en 18 cuadros fijos de cerca, antes y después |
+| Laboratorio 3D, regla: punto ciego de `MEDIA_SOBRE_EL_ZAPATO`. Miraba una sola vez, antes de recorrer los cuadros, si el zapato se dibuja; medida con la escena parada en una toma en que quien actúa no sale, no leía nada y lo daba por bueno. Al vestir no pasaba (las tomas se aplican después), pero la medida que corrí después de armar la escena decía 0 lecturas donde al vestir había marcado 14.4 mm. Error de esta misma tanda | La patada de 132 (escena 3), 30 dic: la protagonista sale del cuadro 1 al 44 y la toma siguiente es del arco; rastreado leyendo en cada cuadro si su media se dibuja | la regla mira en cada cuadro, ya evaluado, si la media y el zapato se dibujan, y solo se salta esos cuadros |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -836,9 +925,9 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
   174, 175, 177 y 178); el marcador flota sin poste (125); los otros futbolistas (127); el contacto del balón con el cuerpo y con
   los dedos (148 y 149); los números mandan sobre la acción (142 y 184); 191; 205; contexto de la escena (223 a 226: la red de
   1982 comparada con las fotos del partido sigue sin fuente). De esa lista ya quedaron en la tercera tanda, del 29 y el 30 dic (arriba,
-  cada una con su regla): las manos (7, 8, 9, 133, 145 y 146), las muñecas (4, 93 y 147), la ropa (130, 160 y 161), la piel (159) y
-  el pelo (15). Corregidos a
-  medias: 2, L7, 18, 22, 24, 89, 95, 105, 109, 110, 119, 128, 132, 143, 155, 156, 182, 192, 230 y L37. La propia lista dice que no
+  cada una con su regla): las manos (7, 8, 9, 133, 145 y 146), las muñecas (4, 93 y 147), la ropa (130, 160 y 161), la piel (159),
+  el pelo (15) y los zapatos que se enterraban (105). Corregidos a
+  medias: 2, L7, 18, 22, 24, 89, 95, 109, 110, 119, 128, 132, 143, 155, 156, 182, 192, 230 y L37. La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
   De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
   se mueve bajo los corredores y el grano tiene que ir pegado a él); en la toma a ras del piso la sombra de la portería cae hacia

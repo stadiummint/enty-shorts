@@ -249,14 +249,17 @@ def rodillas(p: dict, alto_cadera: float) -> dict:
     return sale
 
 
-def libra_la_cadera(p: dict, alto_cadera: float, punto) -> float:
+def libra_la_cadera(p: dict, alto_cadera: float, punto, talla: float = 1.0) -> float:
     """Lo que le falta a `punto` (visto desde la raíz) para tocar la cadera o un muslo de quien batea en esa `pose`, con todo
     y ropa (negativo: lo que entra). Son tres cápsulas de radio `GRUESO_DE_CADERA`: de una articulación de la cadera a la
     otra y de cada una a su rodilla (`rodillas`). El tronco del muñeco (`manos_lab3d.TRONCO`) empieza en la cintura: sin
-    esta cuenta, nada en el diseño del swing decía que una mano pasaba por dentro del pantalón."""
+    esta cuenta, nada en el diseño del swing decía que una mano pasaba por dentro del pantalón. El grueso se midió con la
+    talla de producción: con `talla` (`talla_lab3d.talla`), la cadera y los muslos son los de quien actúa a su talla del
+    laboratorio, más chicos alrededor de la articulación de la cadera."""
     r = rodillas(p, alto_cadera)
     izq, der = ((sx * piernas_lab3d.SEPARA, 0.0, -piernas_lab3d.CADERA) for sx in (1.0, -1.0))
-    return min(_a_segmento(der, izq, punto), _a_segmento(izq, r["l"], punto), _a_segmento(der, r["r"], punto)) - GRUESO_DE_CADERA
+    punto = (punto[0] / talla, punto[1] / talla, (punto[2] + piernas_lab3d.CADERA) / talla - piernas_lab3d.CADERA)
+    return (min(_a_segmento(der, izq, punto), _a_segmento(izq, r["l"], punto), _a_segmento(der, r["r"], punto)) - GRUESO_DE_CADERA) * talla
 
 
 def torso(giro: float, inclina: float) -> tuple:
