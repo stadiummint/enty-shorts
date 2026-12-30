@@ -151,8 +151,8 @@ class Laboratorio(unittest.TestCase):
         self.assertIsNone(lab3d.eventos({"lugar": "hielo", "accion": "patinar"}, "hockey", 5.0))
 
     def test_un_lugar_sin_set_no_saca_la_jugada_vieja_de_futbol(self):
-        self.assertTrue(lab3d.es_tiro({"lugar": "parque"}, "futbol"))
-        for plan, dep in (({"lugar": "parque"}, "beisbol"), ({"lugar": "imprenta"}, "futbol"), ({"lugar": "pregunta"}, "futbol"), ({}, "futbol"),
+        self.assertTrue(lab3d.es_tiro({"lugar": "museo"}, "futbol"))            # el parque ya tiene su set (29 dic)
+        for plan, dep in (({"lugar": "parque"}, "futbol"), ({"lugar": "museo"}, "beisbol"), ({"lugar": "imprenta"}, "futbol"), ({"lugar": "pregunta"}, "futbol"), ({}, "futbol"),
                           ({"lugar": "estadio", "accion": "senalar"}, "futbol")):
             self.assertFalse(lab3d.es_tiro(plan, dep), plan)
 
@@ -1069,6 +1069,50 @@ class Laboratorio(unittest.TestCase):
             self.assertIn(f'anota("{regla}"', revisa)
         self.assertIn('o.name.startswith("sombra")', control.split("\ndef _se_ve_a_traves(")[1].split("\ndef ")[0])   # no tapa a nadie
 
+    def test_lo_que_faltaba_del_29_de_diciembre_ya_se_ve(self):
+        """092, 112, 114 y 154: los duraznos, el perro del parque, quienes raspan el hielo y los otros estilos de nado."""
+        def falta(deporte, **dibujo):
+            return lab3d.faltantes(dibujo, deporte)
+        self.assertEqual(falta("basquet", lugar="gimnasio", accion="senalar", objeto="canasta_duraznos"), [])
+        self.assertNotIn("canasta_duraznos", lab3d.PARECIDOS)                       # salía la canasta de aro
+        self.assertEqual(falta("golf", lugar="parque", accion="olfatear", persona=True, objeto="pelota_golf"), [])
+        self.assertIn("campo persona", falta("futbol", lugar="estadio", persona=True))       # fuera del parque sigue pidiendo ficha
+        self.assertEqual(falta("hockey", lugar="hielo", accion="trabajar"), [])
+        self.assertNotEqual(falta("futbol", lugar="estadio", accion="trabajar"), [])
+        for estilo in ("pecho", "espalda", "mariposa"):
+            self.assertEqual(falta("natacion", lugar="alberca", estilo=estilo), [])
+        self.assertIn("estilo perrito", falta("natacion", lugar="alberca", estilo="perrito"))
+
+    def test_los_tres_estilos_van_cada_uno_en_su_carril(self):
+        sc = {"narration_es": "En los otros tres estilos hay reglas.", "dibujo": {"lugar": "alberca", "cifra": {"valor": "3", "etiqueta": "ESTILOS"}}}
+        self.assertEqual(lab3d.plan_3d(sc, 3, "natacion")["aparato"], "estilos")
+        fuente = (ROOT / "sports" / "alberca_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('("mariposa", "espalda", "pecho") if ap == "estilos"', fuente)
+        # quien va en medio nada adelante de los otros dos (que van de -2.9 a 0.3): a la par se rozaban los brazos
+        self.assertGreater(min(_constantes("alberca_lab3d.py", "TERCERO")[0]), 0.3 + 1.2)
+
+    def test_las_tomas_del_nado_no_se_repiten(self):
+        # crítica del 29 dic: tres escenas del 154 eran la misma toma de lado, con la nadadora chica y un tercio de azulejo
+        tomas = _constantes("alberca_lab3d.py", "TOMAS_DE_FRENTE")[0]
+        self.assertEqual(len({t[0] for t in tomas}), 3)
+        for a, b, _lente in tomas:
+            for x, y, _z in (a, b):
+                self.assertGreater(x, 1.5 * abs(y))                                # de frente, no de lado
+
+    def test_la_palabra_no_tapa_la_frente_de_quien_sostiene_algo(self):
+        # 092, 29 dic: «METROS» iba en 4.75 y la coronilla de Snow llega a 4.66; el control, con el muñeco, no lo veía
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        marco = fuente.split("def _marco_presenta(")[1].split("\ndef ")[0]
+        self.assertIn("CIFRA_SOBRE_OBJETO if", marco)
+
+    def test_el_gimnasio_de_1891_no_tiene_la_cancha_de_hoy(self):
+        from PIL import Image
+        from sports import sedes_lab3d
+        with tempfile.TemporaryDirectory() as d:
+            im = Image.open(sedes_lab3d.duela(Path(d) / "duela.png")).convert("L")
+            self.assertLess(im.getextrema()[1], 170)                                # sin una sola raya blanca
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('sede.get("tipo") == "springfield"', fuente)
 
 
 def _constantes(archivo: str, *nombres: str) -> list:
