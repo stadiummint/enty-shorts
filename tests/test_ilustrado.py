@@ -240,6 +240,49 @@ class Reintento3D(unittest.TestCase):
                     "x", {**plan, "cifra": {"valor": "24", "etiqueta": "SEGUNDOS"}}, "Tiró en segundos.", 3.0, 1, "es", 11, prota)}
                 self.assertFalse(malas & {"TEXTO_TAPA_PELO", "MARCA_SOBRE_TORRE"}, (prota, plan))
 
+    def test_lo_que_la_voz_explica_se_ve(self):
+        """29 dic: la media luna, el foso con agua, el pelotón y la maroma se nombraban y no salían nunca."""
+        casos = [("futbol", {"lugar": "estadio", "accion": "senalar", "porteria": True}, {"area": "media_luna"}, "La media luna solo sirve en el penal."),
+                 ("futbol", {"lugar": "estadio", "accion": "festejar"}, {"accion": "maroma"}, "Los festejaba con una maroma."),
+                 ("atletismo", {"lugar": "pista", "accion": "correr"}, {"foso": True}, "Hoy son vallas y un foso con agua."),
+                 ("ciclismo", {"lugar": "carretera"}, {"peloton": True}, "Todos ruedan muy pegados.")]
+        for deporte, plan, pide, voz in casos:
+            plan = {**plan, "_deporte": deporte}
+            self.assertIn("VOZ_SIN_DIBUJO", reglas(plan, voz), voz)
+            self.assertNotIn("VOZ_SIN_DIBUJO", reglas({**plan, **pide}, voz), voz)
+            a, b = (ilustrado.dibujar_escena(p, 1.0, 4.0, 0, 11) for p in (plan, {**plan, **pide}))
+            self.assertNotEqual(a.tobytes(), b.tobytes(), voz)
+
+    def test_las_rayas_del_area(self):
+        """29 dic: el Short de la media luna nunca enseñó el área. Antes de 1902 no había punto penal."""
+        base = {"lugar": "estadio", "accion": "senalar", "porteria": True, "noche": False}
+        W, H = ilustrado.W, ilustrado.H
+        def ve(**k):
+            return ilustrado.dibujar_escena({**base, **k}, 1.0, 4.0, 0, 11).convert("RGB")
+        def zona(img):
+            return img.crop((int(W * .46), int(H * .77), int(W * .54), int(H * .82)))
+        self.assertNotEqual(zona(ve()).tobytes(), zona(ve(area="sin_punto")).tobytes())
+        abajo = (int(W * .5), int(H * .86), int(W * .8), int(H * .95))
+        amarillos = [c for c in ve(area="media_luna").crop(abajo).getdata() if c[0] > 220 and c[1] > 180 and c[2] < 90]
+        self.assertGreater(len(amarillos), 500)
+
+    def test_las_manos_no_tapan_al_vecino_al_festejar(self):
+        """29 dic: el que festejaba junto a Hugo Sánchez le ponía la mano sobre el pelo."""
+        for n in (2, 3):
+            for ancho in (1.0, 1.1, 1.2):
+                p = ilustrado.Persona(3)
+                p.ancho = ancho
+                s, paso = ilustrado._tam_festejo(p, n), ilustrado._lugar_festejo(1, n) - ilustrado._lugar_festejo(0, n)
+                self.assertLessEqual(2 * (0.72 * ancho + 1.17) * s, paso)
+                self.assertGreater(s, 65)
+
+    def test_la_misma_ropa_en_el_taller(self):
+        """29 dic: pantalón largo en todo el Short y short frente al pizarrón; en hockey, las rodillas al aire."""
+        self.assertTrue({"taller", "hielo"} <= set(ilustrado.CON_ROPA))
+        p = ilustrado.Persona(3)
+        ilustrado.ropa_del_deporte(p, "hockey", False)
+        self.assertTrue(p.medias_altas)
+
 
 if __name__ == "__main__":
     unittest.main()
