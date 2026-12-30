@@ -2626,6 +2626,16 @@ class Laboratorio(unittest.TestCase):
         self.assertFalse(T.es_talon((0.075, 0.0, 0.05), 0.0467, 0.075))
         self.assertFalse(T.es_talon((0.11, 0.040, 0.05), 0.0467, 0.075))
 
+    def test_el_balon_bajo_el_brazo_se_arrima_a_la_cadera(self):
+        """Fila 132: entre el balón y la cadera quedaba un hueco y parecía colgado de la mano, en el aire."""
+        from sports import manos_lab3d as M
+        self.assertAlmostEqual(M.arrima(0.045), 0.045 - M.PEGADO_A_LA_CADERA)
+        self.assertEqual(M.arrima(M.PEGADO_A_LA_CADERA), 0.0)
+        self.assertEqual(M.arrima(-0.01), 0.0)                    # si ya la toca, se queda
+        self.assertEqual(M.arrima(0.5), M.ARRIMA_LO_MAS)          # un número absurdo no lo manda al otro lado del cuerpo
+        texto = open("sports/escena_lab3d.py", encoding="utf-8").read()
+        self.assertTrue("BALON_LEJOS_DE_LA_CADERA" in texto)
+
     def test_cada_deporte_tiene_su_columna(self):
         """Fila 191: el tenis y el fútbol enseñaban las cosas en la misma columna blanca con aro turquesa."""
         from sports import lab3d

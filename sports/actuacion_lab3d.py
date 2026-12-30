@@ -1648,8 +1648,27 @@ def al_costado(p, f0: int, f1: int, lado: str, radio: float, quien: dict) -> dic
         m = p.torso.matrix_world
         ruta[f] = (m @ c, m.to_3x3().normalized())
     sc.frame_set(1)
-    p.agarre = {"ruta": ruta, "r": radio, "manos": {lado: asi["mano"]}, "polos": {lado: asi["polo"]}}
+    p.agarre = {"ruta": ruta, "r": radio, "manos": {lado: asi["mano"]}, "polos": {lado: asi["polo"]}, "al_costado": lado}
     return ruta
+
+
+def arrimar(act, ag: dict, cuadros: list) -> float:
+    """Corre hacia el cuerpo de quien actúa el balón que lleva bajo el brazo (`ag`, de `al_costado`) hasta que descansa en su
+    ropa (`manos_lab3d.arrima`), junto con el objeto que lo dibuja. Regresa cuánto, en metros suyos."""
+    claro, _ = claro_a_la_ropa(act, ag["ruta"], ag["r"], cuadros)
+    va = manos_lab3d.arrima(claro) if claro is not None else 0.0
+    if va > 0.0:
+        sx = 1.0 if ag["al_costado"] == "l" else -1.0
+        antes = dict(ag["ruta"])
+        ag["ruta"] = {f: (Vector(c) - Matrix(m).col[0] * (sx * va * act.s), m) for f, (c, m) in antes.items()}
+        o = bpy.data.objects.get(ag.get("balon") or "")
+        if o:
+            sc = bpy.context.scene
+            for f, (c, _) in ag["ruta"].items():
+                o.location = c
+                o.keyframe_insert("location", frame=f)
+            sc.frame_set(sc.frame_current)
+    return va
 
 
 def llevar(o, ruta: dict, base=(0.35, 0.1, 0.2)) -> None:

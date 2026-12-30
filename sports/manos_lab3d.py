@@ -669,6 +669,17 @@ def balon_al_costado(lado: str, radio: float) -> tuple:
     return ((1.0 if lado == "l" else -1.0) * (0.165 + radio * 0.97), -0.05, 0.11)
 
 
+PEGADO_A_LA_CADERA = 0.003      # metros de quien actúa entre el balón que lleva bajo el brazo y su ropa
+ARRIMA_LO_MAS = 0.09            # y lo más que se corre hacia él
+
+
+def arrima(claro: float) -> float:
+    """Cuánto se corre hacia el cuerpo el balón que se lleva bajo el brazo para que descanse en la cadera, si su ropa le
+    queda a `claro` metros. Va donde cabe en el muñeco, y quien actúa es más angosto: con el hueco parecía colgado de la
+    mano (lista del 28 dic, 132)."""
+    return max(0.0, min(ARRIMA_LO_MAS, claro - PEGADO_A_LA_CADERA))
+
+
 def mano_al_costado(lado: str, rodea: float) -> tuple:
     """(palma, dedos) de la mano `lado` sobre el balón que lleva bajo ese brazo, vistos desde el balón: la de siempre
     (`AL_COSTADO`), recorrida `rodea` grados hacia atrás alrededor del balón, sin subir ni bajar."""

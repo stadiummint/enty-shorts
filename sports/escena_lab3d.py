@@ -1672,6 +1672,12 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         ag = getattr(p, "agarre", None)
         if ag:
             suyos = [f for f in cuadros if f in ag["ruta"]]
+            if ag.get("al_costado") and suyos:               # el balón bajo el brazo descansa en su cadera (132)
+                va = A.arrimar(act, ag, suyos)
+                claro, cuadro = A.claro_a_la_ropa(act, ag["ruta"], ag["r"], suyos)
+                if cuadro is not None:
+                    print(f"   {'✗ BALON_LEJOS_DE_LA_CADERA' if claro > 0.02 else '✓ el balón descansa en la cadera:'} {act.nombre} cuadro {cuadro}: "
+                          f"se arrimó {va * 1000:.0f} mm y queda a {claro * 1000:.0f} mm suyos de su ropa", flush=True)
             A.agarrar(act, ag["ruta"], ag["r"], ag["manos"], suyos, ag.get("polos"))
             for f in sorted({suyos[0], suyos[len(suyos) // 2], suyos[-1]} if suyos else ()):
                 sc.frame_set(f)
@@ -4330,6 +4336,7 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
         ruta = A.al_costado(p, 1, frames, otro, radio, cuerpo(p))
         o = objeto3d(plan["balon"], tuple(ruta[1][0]), radio * 2) if plan.get("balon") in GRANDES else E.balon(deporte, tuple(ruta[1][0]), radio)[0]
         o["en_mano"] = p.raiz.name.removesuffix("_raiz")
+        p.agarre["balon"] = o.name
         A.llevar(o, ruta)
     r = {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": marco, "mira_z": ((marco[0][2] if marco else 0.5) + arriba) / 2}
     if plan.get("fuera") and not en_mesa:

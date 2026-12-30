@@ -30,7 +30,7 @@ RECTA = [False]                   # gradas sin curva: el telón de la cancha de 
 
 LETREROS_PUESTOS: dict = {}       # la caja del letrero de cada estadio ya pintado, y lo que asoma del último techo, para el control
 REMATES_PUESTOS: list = []
-LETRERO_EN = (-0.9, 0.5, 1.9)        # a lo ancho del telón, para que la cámara lo encuentre hacia donde voltee
+LETRERO_EN = (-0.9, -0.2, 0.5, 1.2, 1.9)      # a lo ancho del telón: uno solo en el cuadro lo tapaba quien presenta («SHE» por ARTHUR ASHE)
 
 
 @lru_cache(maxsize=1)
