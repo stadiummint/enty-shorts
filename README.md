@@ -33,6 +33,8 @@ Los dos usan la misma voz gratis (Chatterbox), el mismo montaje con ffmpeg y el 
 4. Probar sin subir: `python -m sports --guion guiones-sports/001-el-partido-de-tres-dias.json --no-publish` (con `--voz-demo` para no cargar el modelo de voz).
 5. La marca (logo, perfil, banner, marca de agua) se genera con `python -m sports.marca`.
 
+**Laboratorio de arranque (desde el 31 dic).** Cada día la mitad de los Shorts de Sports sale como está escrito el guion y la otra mitad con la variante de la prueba de la semana (`variantes` en el guion; calendario en `data/sports/laboratorio.json`; reglas en `GUIONISTA-SPORTS.md`). No tiene flujo propio: `sports.preparar` decide a cuál mitad va cada Short según el horario que le toca (se turnan por horario y por día), graba la voz de esa versión y lo deja en `plan.json`; `sports` lo produce así y lo anota en el historial (`laboratorio`), y `sports.analisis` arma cada noche la tabla de las dos mitades dentro de `data/sports/analisis/<fecha>.json`. `python -m sports.laboratorio` dice qué prueba corre y qué guiones de la cola no traen su variante; `python -m sports --guion … --variante afirma --no-publish` produce un Short con su variante sin subirlo. Si algo del laboratorio falla, el Short sale como está escrito, a su hora.
+
 ---
 
 # Enty Stories · fábrica de Shorts de cuentos
