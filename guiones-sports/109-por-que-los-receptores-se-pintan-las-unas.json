@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Algunos receptores del béisbol se pintan las uñas para hablar con el pitcher.",
+          "narration_en": "Some baseball catchers paint their nails to talk to the pitcher."
+        }
+      }
+    }
+  }
 }

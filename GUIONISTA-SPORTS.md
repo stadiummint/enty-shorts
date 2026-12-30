@@ -4,7 +4,7 @@ Enty Sports es el canal hermano de Enty Stories: **datos e historias curiosas de
 
 Esta guía la sigue Claude en la tarea programada **«Guiones de Enty Sports»** (una vez al día): escribe los guiones de Short y de video largo que falten, los guarda en `guiones-sports/` y `largos-sports/` y los sube a `main`. Subirlos solo llena la cola: el Reloj de Enty lanza la producción en la madrugada y GitHub Actions (*Sports · Producir Shorts de Enty Sports* y *Sports · Producir video largo de Enty Sports*) los convierte en videos y los programa (8 Shorts al día: 7:00, 9:00, 11:00, 15:00, 17:00, 19:00, 21:00 y 1:00 del día siguiente, este último a prueba desde el 28 dic; 1 largo a las 13:00).
 
-**Cuánto escribir.** El canal mantiene un colchón de 30 días: **240 Shorts y 30 largos en cola**. Si la cola ya llegó a esos números, hoy no se escribe. Si no, se escriben **hasta 10 Shorts y hasta 2 largos** al día. La calidad manda sobre la cantidad: si un dato no se puede verificar bien, se escribe menos. Como un guion puede salir hasta un mes después, evita datos que caducan (rachas en curso, «el récord actual» de algo que se sigue jugando): cuenta historias cerradas o di el año.
+**Cuánto escribir.** El canal mantiene un colchón de 10 a 14 días: **de 80 a 112 Shorts y de 10 a 14 largos en cola**. SM lo bajó de un mes a dos semanas el 29 dic, mientras dure el laboratorio de arranque, para que una regla nueva llegue pronto a los videos. Si la cola ya tiene 112 Shorts, hoy no se escriben Shorts; si ya tiene 14 largos, hoy no se escriben largos. Si falta, se escribe lo que falte para llegar a esos números, **hasta 10 Shorts y hasta 2 largos** al día. La calidad manda sobre la cantidad: si un dato no se puede verificar bien, se escribe menos. Como un guion puede salir hasta dos semanas después, evita datos que caducan (rachas en curso, «el récord actual» de algo que se sigue jugando): cuenta historias cerradas o di el año.
 
 ## Antes de escribir y al terminar
 
@@ -17,12 +17,13 @@ Al terminar, registra lo nuevo en [Guiones por canal](https://claude.ai/artifact
 
 ## Pasos de la tarea diaria
 
-1. Corre `python -m enty.indice sports` y `python -m enty.indice largos-sports`: dicen cuántos guiones hay en cola y dan una línea por guion (título, deporte, tema y, en los largos, cada dato) para no repetir datos, atletas ni deportes seguidos. No abras los guiones ni los historiales uno por uno: el índice trae lo necesario. Abre un guion solo si necesitas comparar un dato concreto. Si ya hay 240 o más Shorts y 30 o más largos en cola, no escribas hoy y termina diciendo los dos números. Que no se repita el deporte en guiones seguidos (mira también el último de la cola) y reparte los deportes de esta guía.
+1. Corre `python -m enty.indice sports` y `python -m enty.indice largos-sports`: dicen cuántos guiones hay en cola y dan una línea por guion (título, deporte, tema y, en los largos, cada dato) para no repetir datos, atletas ni deportes seguidos. No abras los guiones ni los historiales uno por uno: el índice trae lo necesario. Abre un guion solo si necesitas comparar un dato concreto. Si ya hay 112 o más Shorts y 14 o más largos en cola, no escribas hoy y termina diciendo los dos números. Que no se repita el deporte en guiones seguidos (mira también el último de la cola) y reparte los deportes de esta guía.
 2. Elige un dato o historia **verificable**. Búscalo en la web y confírmalo en **al menos 2 fuentes confiables** (sitio oficial de la liga, federación o torneo, Guinness, enciclopedias, medios serios). Si las fuentes no coinciden en un número, usa el que dan las oficiales o descarta el dato. Si es una leyenda sin pruebas, no la uses (o dila claramente como leyenda). En `fuentes` van solo URL que hayas abierto en esa búsqueda, nunca de memoria.
-3. Escribe el guion y guárdalo como `guiones-sports/NNN-slug.json` (NNN = siguiente número libre).
+3. Escribe el guion y guárdalo como `guiones-sports/NNN-slug.json` (NNN = siguiente número libre). Si va a salir durante una prueba del laboratorio de arranque, lleva también su variante (abajo, «Laboratorio de arranque»).
 4. Valida: `python -m sports.guion guiones-sports/NNN-slug.json` y corrige lo que marque. Luego corre el control del 2D, `python -m sports.calidad2d guiones-sports/NNN-slug.json` (necesita `libcairo2` y `pip install cairocffi pillow numpy`): si marca un error, ajusta el texto en pantalla o el `dibujo` de esa escena hasta que salga en 0.
-5. Haz un solo commit con los guiones nuevos (Shorts y largos) y push directo a `main`, sin pull request. Si choca, `git pull --rebase`, renumera si otro subió el mismo número y reintenta. No cambies código ni otros archivos, salvo agregar fichas en `data/sports/reparto.json` y `data/sports/sedes.json` (abajo, «Personas, uniformes, trofeos y lugares reales»).
-6. Termina con una lista: título en español y deporte de cada guion nuevo, cuántos quedan en cola (Shorts y largos) y cuántos días cubren.
+5. Corre `python -m sports.laboratorio`: dice qué prueba corre, cuál sigue y qué guiones de la cola saldrán en esas fechas sin su variante. A esos escríbeles solo `variantes` (hasta 20 al día, primero los que salen antes), sin tocar nada más del guion, y valídalos como en el paso 4.
+6. Haz un solo commit con los guiones nuevos (Shorts y largos) y las variantes, y push directo a `main`, sin pull request. Si choca, `git pull --rebase`, renumera si otro subió el mismo número y reintenta. No cambies código ni otros archivos, salvo agregar fichas en `data/sports/reparto.json` y `data/sports/sedes.json` (abajo, «Personas, uniformes, trofeos y lugares reales»).
+7. Termina con una lista: título en español y deporte de cada guion nuevo, cuántos quedan en cola (Shorts y largos), cuántos días cubren y cuántos guiones de la cola siguen sin la variante de una prueba.
 
 ## Qué sí y qué no
 
@@ -43,6 +44,25 @@ Por qué (Analytics del 20 dic): la mitad del público desliza en el primer segu
 - Una sola historia por video, contada en orden.
 - **Cierre corto** (última escena): una pregunta al espectador que termine en «Comenta.» y, cuando se pueda, una frase que regrese al gancho del inicio para que el Short se vuelva a ver («…Por eso el home tiene cinco lados.»).
 - Inglés: adaptación natural, mismo largo aproximado. Los números se escriben **con palabras** en la narración ("once horas", "eleven hours") para que la voz los lea bien.
+
+## Laboratorio de arranque (desde el 31 dic)
+
+SM lo aprobó el 29 dic. Cada día la mitad de los Shorts sale como dice esta guía (control) y la otra mitad con **un solo cambio**, el de la semana (variante). Las dos mitades se turnan por horario y por día, cuatro y cuatro, y cada noche el reporte de números arma solo la tabla de cómo va cada una (está en «Laboratorio de arranque» de Análisis y plan). Así se decide con números qué apertura retiene más.
+
+- **El calendario** está en `data/sports/laboratorio.json`: qué prueba corre, de qué fecha a qué fecha (de publicación, en hora de Ciudad de México) y cuál es el cambio. `python -m sports.laboratorio` lo imprime y lista los guiones de la cola que saldrán durante una prueba sin su variante.
+- **El guion se escribe igual que siempre**, con todas las reglas de esta guía: esa versión es el control. La otra va en el mismo archivo, en `variantes`, con el nombre de la prueba y solo lo que cambia de cada escena (el número de escena empieza en 1):
+
+  ```json
+  "variantes": {"afirma": {"scenes": {"1": {"narration_es": "...", "narration_en": "..."}}}}
+  ```
+
+  De una escena se puede cambiar `narration_es`, `narration_en`, `visual`, `dibujo` y `sonido`. El título, la descripción, la miniatura y las fuentes son los mismos en las dos versiones.
+- **La variante dice lo mismo que el guion**: los mismos datos, ya verificados, y ni un dato nuevo. Y dura lo mismo: la escena cambia 3 palabras como máximo en cada idioma, para que lo único distinto sea lo que se prueba.
+- **Prueba «afirma», del 31 dic al 6 ene: apertura que afirma.** La escena 1 dice el dato más fuerte como afirmación, sin pregunta, en español y en inglés: «El penal lo inventó un portero: William McCrum, en Irlanda, hace más de un siglo.» en vez de «¿Sabías que el penal lo inventó un portero? Fue William McCrum, en Irlanda.». Si la escena 1 solo pregunta y la respuesta llega en la escena 2, la variante afirma lo curioso sin adelantar la respuesta: «Muchos nadadores olímpicos usan dos gorros, uno encima del otro.». Solo cambia la escena 1. El signo «?» del dibujo `pregunta` se quita solo cuando la voz no pregunta.
+- **Qué guiones llevan variante**: los que vayan a salir durante una prueba del calendario. La cola se publica en orden, 8 al día. A un guion que saldrá después de la última prueba del calendario no se le escribe variante.
+- El validador (`python -m sports.guion`) y el control del 2D (`python -m sports.calidad2d`, regla `VARIANTE_MAL`) revisan la variante igual que el guion. Una variante mal escrita no detiene nada: ese Short sale como está escrito y la prueba pierde un video.
+- Para ver un Short con su variante sin publicarlo: `python -m sports --guion guiones-sports/NNN-slug.json --variante afirma --no-publish`.
+- **Cortes: 10 y 21 de enero.** Con la tabla se decide qué cambio se queda como regla de esta guía: gana el que saque un Short arriba de 3,000 vistas, o el que llegue a 65 % de vistas que cuentan con 75 % del video visto. Un cambio que toca una regla de dirección de SM se vuelve regla solo con su sí. La prueba siguiente se anota en el calendario antes de que termine la que corre, con su regla en `sports/laboratorio.py` (`REGLAS`) y su explicación aquí.
 
 ## Lo que sale en pantalla
 
@@ -121,6 +141,7 @@ Si la historia necesita un lugar u objeto que no está en la lista, usa el más 
 }
 ```
 
+- `variantes` (solo si el guion sale durante una prueba): la otra versión del Short para el laboratorio de arranque. Va al final del archivo, después de `scenes` (arriba, «Laboratorio de arranque»).
 - `deporte`: futbol, basquet, beisbol, tenis, atletismo, natacion, americano, ciclismo, golf, voleibol, hockey, general. Cambia la cancha del fondo y el balón. Una escena puede poner su propio `deporte`.
 - `sonido` (opcional, al inicio de la escena): silbato, publico, golpe, whoosh, campana, redoble, punto.
 

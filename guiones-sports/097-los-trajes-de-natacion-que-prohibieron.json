@@ -88,5 +88,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Prohibieron los trajes de natación más rápidos porque caían demasiados récords.",
+          "narration_en": "The fastest swimsuits were banned because too many records were falling."
+        }
+      }
+    }
+  }
 }

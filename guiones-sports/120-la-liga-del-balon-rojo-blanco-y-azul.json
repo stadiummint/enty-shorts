@@ -88,5 +88,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Una liga profesional de básquet jugaba con un balón rojo, blanco y azul.",
+          "narration_en": "A pro league once played with a red, white and blue basketball."
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,1570 @@
+{
+  "slug": "las-silabas-ma-pa-sa-la",
+  "tema": "sílabas con M, P, S y L (ma, pa, sa, la)",
+  "title_es": "Las sílabas MA ME MI MO MU con Enty 🦋 | Ma, pa, sa y la | Aprende a leer | Video para niños",
+  "miniatura": "¡Ma me mi mo mu!",
+  "description_es": "Aprende las sílabas con Enty: ma me mi mo mu, pa pe pi po pu, sa se si so su y la le li lo lu. El niño las repite, las junta para formar palabras como mesa, pala y sapo, y juega con un cuento, movimiento y adivinanzas. Ideal para niños de 3 a 6 años.",
+  "tags": [
+    "ma me mi mo mu",
+    "las sílabas para niños",
+    "sílabas ma me mi mo mu",
+    "pa pe pi po pu",
+    "aprender a leer",
+    "lectura para niños",
+    "sa se si so su",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#MaMeMiMoMu",
+    "#AprenderALeer",
+    "#AprendeConEnty"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Ma, me, mi, mo, mu! ¿Escuchaste? ¡Son pedacitos de palabras! ¡Hola, amiguitos! Soy Enty.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "ma me mi mo mu",
+        "items": [
+          "mariposa:morado",
+          "luna"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Esos pedacitos se llaman sílabas. Cuando juntas dos sílabas, ¡pop!, aparece una palabra.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Las sílabas!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 1
+    },
+    {
+      "texto": "Hoy vamos a decir sílabas con cuatro letras: la eme, la pe, la ese y la ele.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "M P S L"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Y en el cuento, Tito manda un recado, ¡pero cada amigo se lleva solo un pedacito! ¿Qué dirá?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡El recado!",
+        "items": [
+          "hoja:verde"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "whoosh",
+      "pausa": 1
+    },
+    {
+      "texto": "Primero saludamos a las vocales, que nos van a ayudar todo el tiempo. Repite conmigo: a, e, i, o, u.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "a e i o u"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Las vocales nos ayudan",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Otra vez, abriendo muy grande la boca: ¡a! ¡e! ¡i! ¡o! ¡u! ¡Muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "a e i o u"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Empezamos con la eme. Junta tus labios y haz: mmm. ¡Como cuando algo está muy rico!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "M",
+        "color": "rojo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "ma me mi mo mu",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Ahora la eme se junta con la a. Mmm… a. Mmm, a. ¡Ma! Dilo conmigo: ¡ma!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "m + a = ma"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Ma de manzana. ¡Ma, manzana! Dale una mordida: ¡crunch!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "ma",
+        "color": "rojo",
+        "item": "manzana",
+        "sub": "Manzana"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Ma de mariposa. ¡Ma, mariposa! Mueve tus brazos como alitas, despacito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "ma",
+        "color": "rojo",
+        "item": "mariposa:morado",
+        "sub": "Mariposa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 3
+    },
+    {
+      "texto": "Y ma, dos veces, hace una palabra muy querida: ma… má. ¡Mamá!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "mamá",
+        "color": "rojo",
+        "item": "corazon"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "campanita",
+      "pausa": 2.5
+    },
+    {
+      "texto": "La eme con la e dice: ¡me! Me de mesa. Toca una mesa con tus deditos: ¡toc, toc!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "me",
+        "color": "rojo",
+        "sub": "Mesa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "tambor",
+      "pausa": 3
+    },
+    {
+      "texto": "La eme con la i dice: ¡mi! Mi de miel, la que hacen las abejas. Mmm, ¡qué dulce!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "mi",
+        "color": "rojo",
+        "item": "abeja",
+        "sub": "Miel"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "zum",
+      "pausa": 2
+    },
+    {
+      "texto": "La eme con la o dice: ¡mo! Mo de morado, como estas uvas. ¡Mo, morado!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "mo",
+        "color": "rojo",
+        "item": "uva",
+        "sub": "Morado"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Y la eme con la u dice: ¡mu! ¿Quién dice mu? ¡La vaca! ¡Muuu! Hazlo tú.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "mu",
+        "color": "rojo",
+        "sub": "¡Muuu!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Todas juntas, como una canción: ma, me, mi, mo, mu. Ahora tú: ma, me, mi, mo, mu.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "ma me mi mo mu"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "Contamos mariposas y decimos ma con cada una: ¡ma! ¡Ma! ¡Ma! ¡Ma! ¡Son cuatro!",
+      "visual": {
+        "tipo": "contar",
+        "item": "mariposa:rosa",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Pop, pop! Llega la pe. Junta tus labios y suéltalos de golpe: ¡p! Sale un soplidito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "P",
+        "color": "azul",
+        "item": "globo:azul"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "pa pe pi po pu",
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Pon tu mano frente a tu boca y di: ¡pa! ¿Sentiste el aire? ¡Es la pe que sopla!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pa",
+        "color": "azul"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Pa de pato. ¡Pa, pato! Camina como patito: ¡cuac, cuac, cuac!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pa",
+        "color": "azul",
+        "item": "pato",
+        "sub": "Pato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "boing",
+      "pausa": 3
+    },
+    {
+      "texto": "Pa, dos veces, hace otra palabra querida: pa… pá. ¡Papá!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "papá",
+        "color": "azul",
+        "item": "corazon:azul"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "campanita",
+      "pausa": 2.5
+    },
+    {
+      "texto": "La pe con la e dice: ¡pe! Pe de perro. ¡Guau, guau! Pe, perro.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pe",
+        "color": "azul",
+        "item": "perro",
+        "sub": "Perro"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "La pe con la i dice: ¡pi! Pi de piedra. Y pi, pi, pi, ¡como un carrito!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pi",
+        "color": "azul",
+        "item": "piedra",
+        "sub": "Piedra"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "La pe con la o dice: ¡po! Po de pollito. ¡Pío, pío! Po, pollito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "po",
+        "color": "azul",
+        "item": "pollito",
+        "sub": "Pollito"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Y la pe con la u dice: ¡pu! Pu de pulpo. Mueve tus brazos como un pulpo en el agua.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pu",
+        "color": "azul",
+        "sub": "Pulpo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "gota",
+      "pausa": 3
+    },
+    {
+      "texto": "¡Todas juntas! Pa, pe, pi, po, pu. Más rapidito: ¡pa, pe, pi, po, pu!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "pa pe pi po pu"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "Mira: pato, perro, pollito. ¿Con qué sílaba empieza cada uno? Pa… pe… ¡po!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pato",
+          "perro",
+          "pollito"
+        ],
+        "etiquetas": [
+          "Pato",
+          "Perro",
+          "Pollito"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Si la palabra empieza con ma, salta. ¿Listo? Mariposa… ¡salta! Perro… ¡quieto! Manzana… ¡salta otra vez!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "mariposa:morado",
+          "perro",
+          "manzana"
+        ],
+        "etiquetas": [
+          "Mariposa",
+          "Perro",
+          "Manzana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Shhh… Ahora viene la ese, que suena como el viento: sss. Junta tus dientitos y sopla: ¡sss!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "S",
+        "color": "verde"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "sa se si so su",
+      "sonido": "whoosh",
+      "pausa": 3
+    },
+    {
+      "texto": "La ese con la a dice: ¡sa! Sa de sandía, roja, fresca y jugosa. ¡Sa, sandía!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "sa",
+        "color": "verde",
+        "item": "sandia",
+        "sub": "Sandía"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "La ese con la e dice: ¡se! Se de semilla. Yo nací de una semilla. ¡Se, semilla!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "se",
+        "color": "verde",
+        "item": "semilla",
+        "sub": "Semilla"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "La ese con la i dice: ¡si! Si de silla. Y también decimos sí con la cabeza: ¡sí, sí, sí!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "si",
+        "color": "verde",
+        "sub": "Silla"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "La ese con la o dice: ¡so! So de sol. Estira tus brazos como rayitos: ¡so, sol!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "so",
+        "color": "verde",
+        "item": "sol",
+        "sub": "Sol"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 3
+    },
+    {
+      "texto": "Y la ese con la u dice: ¡su! Su de subir. ¡Sube los brazos hasta el techo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "su",
+        "color": "verde",
+        "item": "cometa:verde",
+        "sub": "Subir"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "whoosh",
+      "pausa": 3
+    },
+    {
+      "texto": "Bajito, como el viento: sa, se, si, so, su. Otra vez, suavecito: sa, se, si, so, su.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "sa se si so su"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Falta la ele! Pon tu lengua detrás de los dientes de arriba y canta: ¡lll!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "L",
+        "color": "morado"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "la le li lo lu",
+      "sonido": "campanita",
+      "pausa": 3
+    },
+    {
+      "texto": "La ele con la a dice: ¡la! La de lápiz. Con él escribimos sílabas. ¡La, lápiz!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "la",
+        "color": "morado",
+        "item": "lapiz",
+        "sub": "Lápiz"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "La ele con la e dice: ¡le! Le de león. ¿Cómo ruge el león? ¡Grrr!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "le",
+        "color": "morado",
+        "sub": "León"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "La ele con la i dice: ¡li! Li de libro. Abre tus manos como un libro. ¡Li, libro!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "li",
+        "color": "morado",
+        "item": "libro",
+        "sub": "Libro"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "La ele con la o dice: ¡lo! Lo de lobo. ¡Auuu! Canta como un lobito.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "lo",
+        "color": "morado",
+        "sub": "Lobo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Y la ele con la u dice: ¡lu! Lu de luna… ¡y Lu de Lumi, mi amiga!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "lu",
+        "color": "morado",
+        "item": "luna",
+        "sub": "Luna"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Contamos lunas y decimos lu con cada una: ¡lu! ¡Lu! ¡Lu! ¡Lu! ¡Lu! ¡Son cinco lunas!",
+      "visual": {
+        "tipo": "contar",
+        "item": "luna",
+        "n": 5
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Cántalas conmigo: la, le, li, lo, lu. ¡Parece una canción! La, le, li, lo, lu.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "la le li lo lu"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "Y ahora, la magia. Juntamos dos sílabas y… ¡aparece una palabra! ¿Listo? ¡Vamos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "sílaba + sílaba",
+        "items": [
+          "estrella:amarillo",
+          "estrella:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "¡Hacemos palabras!",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Me… sa… Me, sa. ¡Mesa! Ahí ponemos la comida. Dilo conmigo: ¡me-sa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "me + sa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Pa… la… Pa, la. ¡Pala! Con ella hacemos castillos de arena. ¡Pa-la!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "pa + la",
+        "items": [
+          "castillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Lu… pa… Lu, pa. ¡Lupa! Con una lupa todo se ve más grande. ¡Lu-pa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "lu + pa"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Ma… pa… Ma, pa. ¡Mapa! Con un mapa encontramos tesoros escondidos. ¡Ma-pa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "ma + pa",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Lo… ma… Lo, ma. ¡Loma! Es una colina chiquita, perfecta para correr hacia abajo. ¡Lo-ma!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "lo + ma"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Sa… po… Sa, po. ¡Sapo! Es el primo de la rana. ¡Croac! ¡Sa-po!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "sa + po"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¿Y si cambiamos el orden? Pa, la, es pala. La, pa, no es nada. ¡Ja, ja! ¡El orden importa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "pa-la / la-pa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Aplaude una vez con cada pedacito: ¡me-sa! ¡Pa-la! ¡Sa-po! Dos aplausos cada una.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "me-sa  pa-la  sa-po"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: El recado partido. Una tarde, Tito hizo algo rico en el bosque.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.75,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: el recado partido",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—Kiki, Lumi —dijo Tito—, avisen a todos: ¡hay sopa! Pero Kiki salió volando antes de oírlo completo.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.22,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.55,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.84,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "tito"
+      },
+      "sonido": "zum",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Kiki llegó con Nubi gritando: —¡So, so, so! —¿So? —dijo Nubi—. ¡Ha de ser el sol!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.28,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.74,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "sol",
+            "x": 0.5,
+            "lugar": "aire"
+          }
+        ],
+        "habla": "kiki"
+      },
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Lumi llegó con Enty y dijo bajito: —Pa… pa… —¿Pa? —dijo Enty—. ¡Ha de ser un pastel!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "lumi",
+            "x": 0.24,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.78,
+            "expresion": "sorpresa",
+            "accion": "saltar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [
+          {
+            "item": "pastel",
+            "x": 0.5
+          }
+        ],
+        "habla": "lumi"
+      },
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Nubi buscó el sol. Enty buscó el pastel. ¡Y nadie llegaba a casa de Tito!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "nubi",
+            "x": 0.28,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.75,
+            "expresion": "sorpresa",
+            "accion": "caminar",
+            "mirar": "derecha"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "gota",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "Entonces se encontraron los cuatro. —¡So! —dijo Kiki. —¡Pa! —dijo Lumi. ¿Qué dicen juntas? ¡Dilo tú!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.14,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.39,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.63,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.87,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "pausa": 3.5,
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡So… pa! ¡Sopa! —gritaron todos, y corrieron con Tito, muertos de risa.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.14,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.39,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.63,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.87,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "—¡Qué bueno que juntaron las dos sílabas! —dijo Tito—. La sopa sabe mejor con todos juntos. Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.2,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.8,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "tito"
+      },
+      "sonido": "campanita",
+      "pausa": 2,
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer"
+      }
+    },
+    {
+      "texto": "¿Viste? Una sílaba sola no alcanzaba. ¡Pero so y pa, juntas, hicieron una palabra! ¡So-pa!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "so + pa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Hora de moverse! De pie. Cada familia de sílabas tiene su movimiento. ¿Listos?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "estrella:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¡Ma, me, mi, mo, mu! Marcha en tu lugar, levantando mucho las rodillas.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "ma",
+        "color": "rojo",
+        "sub": "¡Marcha!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Pa, pe, pi, po, pu! Salta como palomita de maíz: ¡pop, pop, pop!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pa",
+        "color": "azul",
+        "sub": "¡Salta!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Sa, se, si, so, su! Muévete como el viento, suavecito, de un lado al otro.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "sa",
+        "color": "verde",
+        "sub": "¡Viento!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "whoosh",
+      "pausa": 4
+    },
+    {
+      "texto": "¡La, le, li, lo, lu! Gira despacio, como si bailaras con la luna.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "la",
+        "color": "morado",
+        "item": "luna",
+        "sub": "¡Gira!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 4
+    },
+    {
+      "texto": "Ahora respira hondo por la nariz… y suelta el aire haciendo sss, muy despacito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "flor:rosa"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Vamos a repasar. Con la eme: ma, me, mi, mo, mu. Ma de manzana y de mariposa.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "manzana",
+          "mariposa:morado"
+        ],
+        "etiquetas": [
+          "Manzana",
+          "Mariposa"
+        ],
+        "texto": "ma me mi mo mu"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso",
+      "sonido": "campanita",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Con la pe: pa, pe, pi, po, pu. Pa de pato, pe de perro, po de pollito.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pato",
+          "perro",
+          "pollito"
+        ],
+        "etiquetas": [
+          "Pato",
+          "Perro",
+          "Pollito"
+        ],
+        "texto": "pa pe pi po pu"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Con la ese: sa, se, si, so, su. Sa de sandía, se de semilla, so de sol.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sandia",
+          "semilla",
+          "sol"
+        ],
+        "etiquetas": [
+          "Sandía",
+          "Semilla",
+          "Sol"
+        ],
+        "texto": "sa se si so su"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Con la ele: la, le, li, lo, lu. La de lápiz, li de libro, lu de luna.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "lapiz",
+          "libro",
+          "luna"
+        ],
+        "etiquetas": [
+          "Lápiz",
+          "Libro",
+          "Luna"
+        ],
+        "texto": "la le li lo lu"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Hora de las adivinanzas! Escucha la sílaba y busca el dibujo que empieza igual.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivina!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Cuál empieza con pa? Pa… pa… ¿La luna, el pato o la manzana?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "luna",
+          "pato",
+          "manzana"
+        ],
+        "respuesta": "pato"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡El pato! Pa, pato. ¡Cuac, cuac! ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "pa",
+        "color": "azul",
+        "item": "pato",
+        "sub": "Pato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Cuál empieza con lu? Lu… lu… ¿El perro, la sandía o la luna?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "perro",
+          "sandia",
+          "luna"
+        ],
+        "respuesta": "luna"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La luna! Lu, luna. ¡Qué buen oído tienes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "lu",
+        "color": "morado",
+        "item": "luna",
+        "sub": "Luna"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "¿Cuál empieza con sa? Sa… sa… ¿La sandía, el libro o la mariposa?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "sandia",
+          "libro",
+          "mariposa:morado"
+        ],
+        "respuesta": "sandia"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La sandía! Sa, sandía. ¡Ñam, ñam!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "sa",
+        "color": "verde",
+        "item": "sandia",
+        "sub": "Sandía"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora una difícil. ¿Cuál empieza con mi? Mi… ¡Una pista! La hace un bichito que dice zum. ¿Quién es?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "pollito",
+          "abeja",
+          "pato"
+        ],
+        "respuesta": "abeja"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡La abeja, que hace la miel! Mi, miel. ¡Esa sí estaba difícil!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "mi",
+        "color": "rojo",
+        "item": "abeja",
+        "sub": "Miel"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "zum",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Y ahora adivina la palabra. Si junto me… y sa… ¿qué palabra es? ¡Dila fuerte!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "me + sa"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¡Mesa! ¡Ya sabes juntar sílabas! Eso es empezar a leer. ¡Un aplauso para ti!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Mesa!",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Hoy, con un adulto, busca en tu casa algo que empiece con ma, con pa, con sa o con la.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A buscar!",
+        "items": [
+          "lapiz",
+          "libro"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "¡Qué divertido fue jugar contigo! Mis amigos también tienen sílabas: Lu-mi, Nu-bi, Ti-to, Ki-ki.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.9,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Si hay un adulto contigo, puede suscribirse para que sigamos leyendo juntos. ¡Adiós, amiguitos! ¡Ma, me, mi, mo, mu!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.9,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    }
+  ]
+}

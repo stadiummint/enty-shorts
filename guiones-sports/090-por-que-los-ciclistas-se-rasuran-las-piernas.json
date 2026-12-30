@@ -87,5 +87,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los ciclistas se rasuran las piernas, y no es solo por velocidad.",
+          "narration_en": "Cyclists shave their legs, and it's not just about speed."
+        }
+      }
+    }
+  }
 }

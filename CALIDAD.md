@@ -70,6 +70,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `SEDE_CONTRADICE` | la `sede` no es del `lugar` de la escena (el Azteca en un campo de golf) y no se dibujaría | regla nueva, 26 dic | — |
 | `FICHA_DESCONOCIDA` | `persona`, `acompana`, `equipo`, `rival`, `sede` o `playera_XXX` sin ficha | regla nueva, 26 dic | `python -m sports.reales --validar` y `python -m sports.sedes --validar` |
 | `FICHA_MAL` | una ficha con un campo o valor que no se sabe dibujar | regla nueva, 26 dic | igual |
+| `VARIANTE_MAL` | la variante del laboratorio de arranque de un guion (`variantes`) no se puede usar: cambia un campo que no debe, una escena que no existe, rompe una regla de escena o la de su prueba (en «afirma»: pregunta, deja igual un idioma o cambia más de 3 palabras) | regla nueva, 29 dic, al crear el laboratorio de arranque | `python -m sports.guion` dice qué corregir; mientras tanto ese Short sale como está escrito |
 | `CIFRA_SIN_PALABRA` | un número en pantalla sin la palabra que dice qué cuenta | revisión del 27 dic: «6,373» de McCracken y «103,467» del Azteca | `etiqueta` siempre |
 
 ## Laboratorio 3D (sin entrar a los videos)
@@ -700,6 +701,7 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
 
+- **Laboratorio de arranque (29 dic):** en 2D, el signo «?» de la escena `pregunta` solo sale cuando la voz pregunta (`ilustrado.planes`, campo `signo`). El 3D lo dibuja siempre (`escena3d.py`, tipo `pregunta`): si el 17 de enero sigue una prueba con apertura que afirma, hay que quitarlo igual antes de encender el 3D.
 - **Personas y lugares reales (SM, 26 dic):** desde hoy el 2D dibuja a los deportistas, uniformes, trofeos y estadios de la vida real.
   El 3D tiene que mostrar lo mismo antes del 17 de enero y con las mismas fichas (`reparto.json` y `sedes.json`), no con otras. El medidor
   ya viste a las personas y los equipos (`fichas_lab3d`, 26 dic) y pone el estadio de la `sede` (`sedes_lab3d`, 27 dic: las 24 fichas; una sede

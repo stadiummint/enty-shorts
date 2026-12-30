@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Uruguay lleva cuatro estrellas, aunque solo ganó dos Mundiales.",
+          "narration_en": "Uruguay wears four stars, even though it only won two World Cups."
+        }
+      }
+    }
+  }
 }

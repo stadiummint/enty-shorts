@@ -93,5 +93,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Un penal picado al centro se llama Panenka por una apuesta.",
+          "narration_en": "A penalty chipped down the middle is called a Panenka because of a bet."
+        }
+      }
+    }
+  }
 }

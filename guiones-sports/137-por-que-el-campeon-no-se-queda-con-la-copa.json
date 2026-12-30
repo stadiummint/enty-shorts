@@ -94,5 +94,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El campeón del mundo no se queda con la copa, porque la original es de la FIFA.",
+          "narration_en": "World Cup winners don't keep the trophy, because the original belongs to FIFA."
+        }
+      }
+    }
+  }
 }

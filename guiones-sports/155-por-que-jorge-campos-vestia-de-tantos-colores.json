@@ -1,0 +1,105 @@
+{
+  "slug": "por-que-jorge-campos-vestia-de-tantos-colores",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Jorge Campos vestía de tantos colores? ⚽",
+  "title_en": "Why did Jorge Campos wear so many colors? ⚽",
+  "miniatura": "El portero que vestía de surf",
+  "description_es": "Los uniformes de Jorge Campos nacieron de su gusto por el surf de Acapulco. Los hacía con Daniel Ríos, un fabricante de su tierra, y los primeros colores neón los había rechazado otro portero.",
+  "description_en": "Jorge Campos's kits came from his love of surfing in Acapulco. He made them with Daniel Ríos, a local kit maker, and another goalkeeper had already turned the first neon colors down.",
+  "hashtags": [
+    "Futbol",
+    "JorgeCampos",
+    "Mexico",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://global.espn.com/football/story/_/id/44510563/how-mexico-goalkeeper-jorge-campos-iconic-kits-were-made",
+    "https://www.record.com.mx/historia/a-21-dias-jorge-campos-rompio-paradigmas-al-ser-el-primer-portero-en-utilizar-un-uniforme-multicolor-en-un-mundial-lo-hizo-en-ee-uu-1994-2026052104103179816",
+    "https://www.clarosports.com/futbol/mundial-2026/el-dia-que-la-fifa-obligo-a-los-arqueros-suplentes-de-mexico-a-vestirse-como-jorge-campos/"
+  ],
+  "verificado": "2026-12-30: el surf de Acapulco y el rechazo de Adrián Chávez (ESPN); los rombos de Campos y el rechazo de Chávez (ESPN y Récord); uniforme multicolor en el Mundial de 1994 (Récord) y suplentes vestidos igual (Claro Sports, contado por Félix Fernández).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Jorge Campos vestía de tantos colores? Por el surf de Acapulco.",
+      "narration_en": "Why did Jorge Campos wear so many colors? Because of the surf in Acapulco.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "persona": "jorge-campos",
+        "porteria": true
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El primer uniforme neón era para otro portero, que dijo: «Se van a reír de mí».",
+      "narration_en": "The first neon kit was for another goalkeeper, who said: «They're going to laugh at me».",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_campos-1994"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Campos lo vio en una maleta y le agregó rombos.",
+      "narration_en": "Campos spotted it in a suitcase and added diamonds.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Así salió al Mundial de mil novecientos noventa y cuatro, y sus suplentes tuvieron que vestirse igual.",
+      "narration_en": "That's how he played the nineteen ninety-four World Cup, and his backups had to dress the same.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1994",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1994",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "De la playa a la portería. ¿Tú te habrías puesto esos colores? Comenta.",
+      "narration_en": "From the beach to the goal. Would you have worn those colors? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Jorge Campos vestía de tantos colores por el surf de Acapulco.",
+          "narration_en": "Jorge Campos wore so many colors because of the surf in Acapulco."
+        }
+      }
+    }
+  }
+}

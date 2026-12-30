@@ -103,5 +103,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "La Cuauhtemiña nació con Cuauhtémoc Blanco encerrado entre dos defensas, en pleno Mundial.",
+          "narration_en": "The Cuauhteminha was born with Cuauhtémoc Blanco trapped between two defenders, right in the middle of a World Cup."
+        }
+      }
+    }
+  }
 }

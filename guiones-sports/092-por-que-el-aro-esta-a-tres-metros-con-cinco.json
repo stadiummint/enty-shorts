@@ -99,5 +99,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El aro de básquet está a tres metros con cinco por culpa de un barandal.",
+          "narration_en": "A basketball hoop is ten feet high because of a railing."
+        }
+      }
+    }
+  }
 }

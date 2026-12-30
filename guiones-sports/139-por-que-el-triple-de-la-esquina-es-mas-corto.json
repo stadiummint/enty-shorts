@@ -96,5 +96,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "El triple de la esquina es más corto en la NBA porque la línea no cabe.",
+          "narration_en": "The corner three is shorter in the NBA because the line doesn't fit."
+        }
+      }
+    }
+  }
 }

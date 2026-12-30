@@ -105,5 +105,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En atletismo puedes arrancar después del disparo y aun así hacer salida en falso.",
+          "narration_en": "In track, you can start after the gun and still get a false start."
+        }
+      }
+    }
+  }
 }

@@ -96,5 +96,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los jugadores de voleibol cambian de lugar porque la regla los obliga a rotar.",
+          "narration_en": "Volleyball players keep switching places because the rules make them rotate."
+        }
+      }
+    }
+  }
 }

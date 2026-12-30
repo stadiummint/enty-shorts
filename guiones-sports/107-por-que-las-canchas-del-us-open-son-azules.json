@@ -93,5 +93,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Las canchas del US Open son azules para que no pierdas la pelota.",
+          "narration_en": "The US Open courts are blue so you don't lose sight of the ball."
+        }
+      }
+    }
+  }
 }

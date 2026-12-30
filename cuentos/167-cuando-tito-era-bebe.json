@@ -1,0 +1,193 @@
+{
+  "slug": "cuando-tito-era-bebe",
+  "theme": "los grandes también fueron chiquitos",
+  "setting": "el jardín",
+  "moral_es": "los grandes también fueron chiquitos y sintieron lo mismo que tú",
+  "title_es": "¿Tito también fue bebé? 🐌",
+  "title_en": "Was Tito a Baby Too? 🐌",
+  "description_es": "¿Le has contado a tu peque cómo eras de chiquito? Enty descubre que Tito también lloraba y se caía. Un cuento tierno para platicar en familia.",
+  "description_en": "Have you told your little one what you were like as a child? Enty finds out that Tito cried and fell down too. A sweet story to talk about as a family.",
+  "scenes": [
+    {
+      "narration_es": "¿Sabías que Tito también fue bebé? ¡Enty no lo podía creer!",
+      "narration_en": "Did you know Tito was a baby too? Enty couldn't believe it!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—Era chiquito como una semilla y lloraba muy fuerte: ¡buaaa! —dijo Tito.",
+      "narration_en": "\"I was as tiny as a seed and I cried very loud: waaah!\" said Tito.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.34,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "semilla",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¿Y te caías? ¿Y te daban miedo los truenos? —preguntó Enty.",
+      "narration_en": "\"Did you fall down? Were you scared of thunder?\" asked Enty.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Muchísimo! Entonces mi abuelito me leía un cuento, y se me pasaba.",
+      "narration_en": "\"Very much! Then my grandpa would read me a story, and I felt better.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.32,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "libro",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Igualito que yo! —dijo Enty—. ¿Entonces también voy a ser sabio?",
+      "narration_en": "\"Just like me!\" said Enty. \"So will I be wise too?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Claro. Y yo todavía soy un poquito bebé —dijo Tito—: ¡buaaa!",
+      "narration_en": "\"Of course. And I'm still a little bit of a baby,\" said Tito. \"Waaah!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "tito"
+    }
+  ]
+}

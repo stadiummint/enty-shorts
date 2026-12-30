@@ -82,5 +82,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Alemania juega de blanco, aunque su bandera es negra, roja y amarilla.",
+          "narration_en": "Germany plays in white, even though its flag is black, red and gold."
+        }
+      }
+    }
+  }
 }

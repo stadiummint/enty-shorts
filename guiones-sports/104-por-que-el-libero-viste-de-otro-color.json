@@ -88,5 +88,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Una jugadora de voleibol viste de otro color para que el árbitro la distinga.",
+          "narration_en": "One volleyball player wears a different color so the referee never loses track of her."
+        }
+      }
+    }
+  }
 }

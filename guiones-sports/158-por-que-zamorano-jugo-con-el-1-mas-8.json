@@ -1,0 +1,111 @@
+{
+  "slug": "por-que-zamorano-jugo-con-el-1-mas-8",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Zamorano jugó con el 1+8? ⚽",
+  "title_en": "Why did Zamorano wear the number 1+8? ⚽",
+  "miniatura": "La camiseta que era una suma",
+  "description_es": "Iván Zamorano era el 9 del Inter de Milán hasta que ese número pasó a Ronaldo en 1998. El chileno tomó el 18 y le puso un signo de más: uno más ocho, nueve.",
+  "description_en": "Iván Zamorano was Inter Milan's number 9 until the shirt went to Ronaldo in 1998. The Chilean took 18 and added a plus sign: one plus eight makes nine.",
+  "hashtags": [
+    "Futbol",
+    "Zamorano",
+    "Chile",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://inter.it/en/news/2017-03-29-wisdomwednesday-ivan-zamorano",
+    "https://www.record.com.mx/historia/la-historia-detras-del-18-en-el-jersey-de-ivan-zamorano-2025101313450895256",
+    "https://www.teletica.com/bbc-news-mundo/la-historia-detras-de-los-numeros-mas-extranos-utilizados-por-los-futbolistas_149827"
+  ],
+  "verificado": "2026-12-30: el 9 pasó a Ronaldo en 1998 y el 18 con signo de más (Inter, Récord y BBC Mundo); hubo que pedir permiso (Inter y Récord). Las fuentes no coinciden en de quién fue la idea de la suma, así que no se dice. La cara de Zamorano no se pudo ver en fotos: sale solo con el uniforme.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Zamorano jugó con el uno más ocho? Porque le quitaron el nueve.",
+      "narration_en": "Why did Zamorano wear one plus eight? Because they took his number nine.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "equipo": "inter-1998",
+        "cifra": {
+          "valor": "1+8",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El chileno era el nueve del Inter de Milán, su número favorito.",
+      "narration_en": "The Chilean was Inter Milan's number nine, his favorite number.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "9"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "CHI",
+        "cifra": {
+          "valor": "9",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En mil novecientos noventa y ocho, el club se lo dio al brasileño Ronaldo.",
+      "narration_en": "In nineteen ninety-eight, the club gave it to the Brazilian Ronaldo.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1998",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "BRA",
+        "cifra": {
+          "valor": "1998",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Él tomó el dieciocho, y pidieron permiso para ponerle un signo de más.",
+      "narration_en": "He took eighteen, and they asked permission to add a plus sign.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "18",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_inter-1998",
+        "cifra": {
+          "valor": "18",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Uno más ocho, nueve. ¿Qué suma llevarías tú en la espalda? Comenta.",
+      "narration_en": "One plus eight, nine. What sum would you wear on your back? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}

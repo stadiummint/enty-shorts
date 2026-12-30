@@ -81,5 +81,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Muchos nadadores olímpicos usan dos gorros, uno encima del otro.",
+          "narration_en": "Many Olympic swimmers wear two caps, one on top of the other."
+        }
+      }
+    }
+  }
 }

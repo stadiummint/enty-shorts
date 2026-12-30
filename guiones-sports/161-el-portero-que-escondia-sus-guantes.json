@@ -1,0 +1,98 @@
+{
+  "slug": "el-portero-que-escondia-sus-guantes",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué este portero escondía sus guantes? ⚽",
+  "title_en": "Why did this goalkeeper hide his gloves? ⚽",
+  "miniatura": "Le daba pena usar guantes",
+  "description_es": "En 1957 nadie usaba guantes de portero en Argentina. Amadeo Carrizo, de River Plate, trajo un par de Italia y le daba tanta pena que los escondía hasta que empezaba el partido.",
+  "description_en": "In 1957 no goalkeeper wore gloves in Argentina. River Plate's Amadeo Carrizo brought a pair back from Italy and was so embarrassed that he hid them until the match began.",
+  "hashtags": [
+    "Futbol",
+    "Argentina",
+    "AmadeoCarrizo",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.elgrafico.com.ar/articulo/1089/4186/2012-amadeo-100x100",
+    "https://billiken.lat/interesante/cuando-empezaron-a-usar-guantes-los-arqueros-de-futbol/"
+  ],
+  "verificado": "2026-12-30: viaje a Italia en 1957, regalo del portero Viola y estreno contra Racing (El Gráfico, en palabras de Carrizo, y Billiken); los escondía en el pantalón (El Gráfico); primero en usarlos en el fútbol argentino (Billiken). La cara de Carrizo no se pudo ver en fotos: sale un portero sin cara de nadie.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué este portero escondía sus guantes? Porque en Argentina nadie los usaba.",
+      "narration_en": "Why did this goalkeeper hide his gloves? Because nobody wore them in Argentina.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true,
+        "camiseta": "verde",
+        "pelo": "corto",
+        "noche": false
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos cincuenta y siete, Amadeo Carrizo jugó en Italia y vio al portero rival con guantes.",
+      "narration_en": "In nineteen fifty-seven, Amadeo Carrizo played in Italy and saw the other goalkeeper wearing gloves.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1957",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "ITA",
+        "cifra": {
+          "valor": "1957",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Le preguntó si servían. «Buono, buono», contestó, y le regaló un par.",
+      "narration_en": "He asked if they worked. «Buono, buono», he said, and gave him a pair.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true,
+        "noche": false
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En River los guardaba en el pantalón hasta el silbatazo inicial.",
+      "narration_en": "At River Plate he kept them in his shorts until the opening whistle.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "silbato"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Le daba pena, y hoy todos usan. ¿Tú atajarías sin guantes? Comenta.",
+      "narration_en": "He was embarrassed, and today everyone wears them. Would you play in goal without gloves? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "presentar",
+        "objeto": "balon",
+        "noche": false
+      },
+      "sonido": "campana"
+    }
+  ]
+}

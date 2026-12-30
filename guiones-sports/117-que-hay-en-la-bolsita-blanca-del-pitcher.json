@@ -83,5 +83,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En la bolsita blanca que toca el pitcher hay resina de un árbol.",
+          "narration_en": "That little white bag the pitcher keeps touching holds tree resin."
+        }
+      }
+    }
+  }
 }

@@ -89,5 +89,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Los nadadores más rápidos van en el centro de la alberca porque se lo ganaron.",
+          "narration_en": "The fastest swimmers race in the middle of the pool because they earned it."
+        }
+      }
+    }
+  }
 }

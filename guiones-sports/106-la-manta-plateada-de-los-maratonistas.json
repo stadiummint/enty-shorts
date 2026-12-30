@@ -89,5 +89,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "La manta plateada con la que se tapan los maratonistas viene del espacio.",
+          "narration_en": "The silver blankets marathon runners wrap up in come from space."
+        }
+      }
+    }
+  }
 }

@@ -48,6 +48,10 @@ jobs:
         if: env.SPORTS_3D == '1'
         env:
           SPORTS_MAX_DIARIO: ${{ vars.SPORTS_MAX_DIARIO || '8' }}
+          # los mismos horarios que el paso que publica: con ellos se sabe a cuál mitad del laboratorio de arranque
+          # va cada Short antes de grabar su voz (sports/laboratorio.py)
+          SPORTS_AUTO_SCHEDULE: ${{ vars.SPORTS_AUTO_SCHEDULE || '1' }}
+          SPORTS_SCHEDULE: ${{ vars.SPORTS_SCHEDULE || '01:00,07:00,09:00,11:00,15:00,17:00,19:00,21:00' }}
         run: python -m sports.preparar
       - uses: actions/upload-artifact@v4
         if: steps.prep.outputs.hay == '1'

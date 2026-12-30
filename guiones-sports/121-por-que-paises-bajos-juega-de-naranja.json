@@ -94,5 +94,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "Países Bajos juega de naranja, aunque su bandera no tiene naranja.",
+          "narration_en": "The Netherlands play in orange, even though there's no orange in their flag."
+        }
+      }
+    }
+  }
 }

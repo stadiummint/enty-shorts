@@ -3,7 +3,7 @@ cada escena. Deja todo en out-sports/prep/<slug>/ para que muchas máquinas rend
 import json
 import os
 
-from . import config, voz
+from . import config, laboratorio, publicar, voz
 from .guion import load, load_history
 
 
@@ -24,6 +24,18 @@ def elegidos() -> list:
     return pending[: room + 1]  # uno de más por si alguno falla
 
 
+def _horarios(n: int) -> list:
+    """El horario de publicación que le tocará a cada guion elegido, en orden, si todos salen (None si no se
+    programan o no se pudo saber: entonces ese Short sale como está escrito)."""
+    if not config.AUTO_SCHEDULE:
+        return [None] * n
+    try:
+        return publicar.proximos(n, {h.get("publicar_en") for h in load_history()})
+    except Exception as exc:  # noqa: BLE001 — saber el horario antes de tiempo nunca detiene la preparación
+        print(f"   (sin horarios previstos: {str(exc)[:200]})", flush=True)
+        return [None] * n
+
+
 def main() -> None:
     import argparse
     import sys
@@ -34,8 +46,10 @@ def main() -> None:
     ap.add_argument("--guion", help="solo este guion (para pruebas)")
     a = ap.parse_args()
     listos = []
-    for path in ([config.ROOT / a.guion] if a.guion else elegidos()):
-        g = load(path)
+    rutas = [config.ROOT / a.guion] if a.guion else elegidos()
+    for path, cuando in zip(rutas, _horarios(len(rutas))):
+        # laboratorio de arranque: a la mitad de los horarios les toca el cambio de la semana, y la voz ya lo dice
+        g, marca = laboratorio.decidir(load(path), cuando)
         d = config.OUT / "prep" / g["slug"]
         d.mkdir(parents=True, exist_ok=True)
         try:
@@ -45,10 +59,12 @@ def main() -> None:
             print(f"   {path.name}: no se pudo preparar ({exc})", flush=True)
             continue
         (d / "plan.json").write_text(json.dumps({"guion": str(path.relative_to(config.ROOT)), "durs": durs,
-                                                  "voces": {k: [p.name for p in v] for k, v in voices.items()}},
+                                                  "voces": {k: [p.name for p in v] for k, v in voices.items()},
+                                                  "laboratorio": marca},
                                                  ensure_ascii=False, indent=2), encoding="utf-8")
         listos.append(g["slug"])
-        print(f"   {path.name}: {sum(durs):.1f} s listo para 3D", flush=True)
+        nota = f" · laboratorio «{marca['prueba']}»: {marca['brazo']}" if marca else ""
+        print(f"   {path.name}: {sum(durs):.1f} s listo para 3D{nota}", flush=True)
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"hay={'1' if listos else '0'}\n")

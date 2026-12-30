@@ -95,5 +95,15 @@
       },
       "sonido": "campana"
     }
-  ]
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "En el hockey sacan al portero a propósito para atacar con uno más.",
+          "narration_en": "Hockey teams pull their goalie on purpose to attack with one more player."
+        }
+      }
+    }
+  }
 }

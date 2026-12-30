@@ -1,0 +1,101 @@
+{
+  "slug": "de-donde-salio-la-mascara-del-catcher",
+  "deporte": "beisbol",
+  "tema": "inventos",
+  "title_es": "¿De dónde salió la máscara del cátcher? ⚾",
+  "title_en": "Where did the catcher's mask come from? ⚾",
+  "miniatura": "Venía de la esgrima",
+  "description_es": "La máscara del cátcher nació en la Universidad de Harvard en 1877, a partir de una careta de esgrima. Al principio se burlaron de ella: la llamaron ratonera y jaula de pájaros.",
+  "description_en": "The catcher's mask was born at Harvard University in 1877, inspired by a fencing mask. People mocked it at first: they called it a rattrap and a birdcage.",
+  "hashtags": [
+    "Beisbol",
+    "Inventos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.harvardmagazine.com/2004/07/home-plate-security.html",
+    "https://vault.si.com/vault/1971/07/19/baseballs-first-masked-man"
+  ],
+  "verificado": "2026-12-30: careta de esgrima, hojalatero de Cambridge, estreno el 12 de abril de 1877 y patente de 1878 (Harvard Magazine y Sports Illustrated); las burlas «ratonera» y «jaula» (Sports Illustrated). Otros dijeron después haber tenido la idea; se cuenta solo que nació en Harvard.",
+  "scenes": [
+    {
+      "narration_es": "¿De dónde salió la máscara del cátcher? De otro deporte: la esgrima.",
+      "narration_en": "Where did the catcher's mask come from? From another sport: fencing.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "guante_beisbol"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En Harvard, un cátcher ya tenía miedo de los pelotazos en la cara.",
+      "narration_en": "At Harvard, one catcher had grown afraid of taking balls to the face.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El mánager del equipo imitó una careta de esgrima, con alambres más separados.",
+      "narration_en": "The team's manager copied a fencing mask, with the wires set wider apart.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "taller",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "La estrenaron en mil ochocientos setenta y siete, y se burlaron: le decían ratonera.",
+      "narration_en": "It was first used in eighteen seventy-seven, and people laughed: they called it a rattrap.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1877",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "guante_beisbol",
+        "cifra": {
+          "valor": "1877",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hoy ningún cátcher juega sin ella. ¿Tú te pondrías detrás del bate? Comenta.",
+      "narration_en": "Today no catcher plays without one. Would you stand behind the bat? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ],
+  "variantes": {
+    "afirma": {
+      "scenes": {
+        "1": {
+          "narration_es": "La máscara del cátcher salió de otro deporte: la esgrima.",
+          "narration_en": "The catcher's mask didn't start in baseball: it came from fencing."
+        }
+      }
+    }
+  }
+}

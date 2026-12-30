@@ -3149,7 +3149,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
         c = plan["cifra"]
         cifra(img, str(c.get("valor", "")), _etq(str(c.get("etiqueta", "")), idioma, c.get("etiqueta_en")), t, 0.35,
               cifra_y, cifra_x)
-    if lugar == "pregunta":
+    if lugar == "pregunta" and plan.get("signo", True):
         texto_con_borde(img, "?", W * 0.72, H * 0.4, 330, (255, 205, 40), grosor=14, escala=pop(t, 0.3, 0.4))
     if plan.get("titulo"):
         texto_con_borde(img, plan["titulo"], W / 2, cifra_y, 150, (255, 255, 255), grosor=12, escala=pop(t, 0.25),
@@ -3166,6 +3166,10 @@ def planes(guion: dict) -> list[dict]:
     y `pelo`."""
     escenas, deporte = guion["scenes"], guion.get("deporte", "futbol")
     out = [{**_plan(sc, i, sc.get("deporte", deporte)), "_deporte": sc.get("deporte", deporte)} for i, sc in enumerate(escenas)]
+    # el signo «?» gigante acompaña a una voz que pregunta: si la escena afirma (laboratorio de arranque), no sale
+    for p, sc in zip(out, escenas):
+        if p.get("lugar") == "pregunta" and "?" not in sc.get("narration_es", ""):
+            p["signo"] = False
     for campo in ("camiseta", "descalzo", "pelo", "pintura_ojos"):
         valor = next((p[campo] for p in out if p.get(campo)), None)
         if valor:

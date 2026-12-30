@@ -76,6 +76,15 @@ def check(g: dict, seen: set[str] | None = None, al_escribir: bool = False) -> l
         if not es.startswith("¿") or "?" not in es or "?" not in en:
             errs.append("la escena 1 debe abrir con una pregunta que presente el tema: en español empieza con «¿» "
                         "(\"¿Te imaginas un partido de tenis que dura tres días?\") y en inglés lleva «?»")
+    if al_escribir and g.get("variantes") is not None:   # laboratorio de arranque: la otra mitad de la semana
+        from . import laboratorio
+
+        conocidas = {p.get("id") for p in laboratorio.pruebas()}
+        for pid in g["variantes"] if isinstance(g["variantes"], dict) else ["?"]:
+            if pid not in conocidas:
+                errs.append(f"la variante «{pid}» no está en el calendario del laboratorio (data/sports/laboratorio.json)")
+            else:
+                errs += [f"variante «{pid}»: {e}" for e in laboratorio.errores_variante(g, pid)]
     return errs
 
 
