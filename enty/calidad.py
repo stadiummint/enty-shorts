@@ -39,6 +39,8 @@ VOZ_HUNDE = r"\b(piedra|concha|semilla|manzana|pelota)\b[^.?]*\bse (hunde|hundi�
 VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en la pared\b"
 # La hojita de Enty se ve caída cuando la voz lo dice (27 dic, «El achís de Enty»)
 VOZ_HOJITA = r"hojita[^.,!?]*\bca[ií]d(a|ita)\b"
+# Tito metido en su concha (29 dic, «Kiki camina como Tito»): «escondió la cabecita» y la cabeza seguía de fuera
+VOZ_ESCONDIDO = r"tito[^.!?]*(escond\w+ (la|su) cabe|se meti\w+[^.!?]*(casita|concha))"
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
 VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
 VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
@@ -60,6 +62,8 @@ def revisar_voz(sc: dict) -> list[str]:
         errores.append(f"NO_SE_HUNDE la voz dice que se hunde «{hunde.group(1)}»: ponlo en `fondo`")
     if re.search(VOZ_HOJITA, voz) and not any(c.get("nombre") == "enty" and c.get("hojita") == "caida" for c in sc.get("personajes", [])):
         errores.append("VOZ_SIN_DIBUJO la voz dice que la hojita de Enty está caída: pon `\"hojita\": \"caida\"` en Enty")
+    if re.search(VOZ_ESCONDIDO, voz) and not any(c.get("nombre") == "tito" and c.get("escondido") for c in sc.get("personajes", [])):
+        errores.append("VOZ_SIN_DIBUJO la voz dice que Tito se mete en su casita: pon `\"escondido\": true` en Tito")
     if re.search(VOZ_LIBRO_CERRADO, voz) and "libro" in objetos:
         errores.append("LIBRO_ABIERTO la voz dice que el libro está cerrado y se dibuja abierto: usa `libro_cerrado`")
     if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":
@@ -115,6 +119,8 @@ def revisar_escena(sc: dict, numero: int = 0) -> list[str]:
             if min(a[2], b[2]) - max(a[0], b[0]) > OBJETO_ENCIMADO * min(a[2] - a[0], b[2] - b[0]):
                 errores.append(f"OBJETO_TAPADO {n1} y {n2} no caben juntos en el suelo: quita uno")
 
+    errores += [f"OBJETO_AIRE_TAPADO {o['nombre']} flota y un personaje lo esconde: cámbialo de `x` o quita a alguien"
+                for o in estudio.en_el_aire(sc) if o.get("_tapa", 0) > 0.35]
     return errores + revisar_voz(sc)
 
 
@@ -137,6 +143,12 @@ def revisar_largo(path: Path) -> list[str]:
     ep, errores = largo.load(path), []
     for i, p in enumerate(ep["partes"], 1):
         vis, voz = p.get("visual", {}), p.get("texto", "").lower()
+        # la nieve y los dientes salían como estrellas blancas (revisión del 29 dic, «El clima»)
+        dibujos_ = [o.get("item", "") for o in vis.get("objetos", [])] or vis.get("items") or [vis.get("item", "")]
+        for s, etq in zip(dibujos_, (vis.get("etiquetas") or []) + [""] * len(dibujos_)):
+            for patron, bueno in ((r"\b(nieve|copitos?|copos?)\b", "copo"), (r"\bdientes?\b", "diente")):
+                if s == "estrella:blanco" and re.search(patron, (etq or voz).lower()):
+                    errores.append(f"{ep['slug']} parte {i}: VOZ_SIN_DIBUJO dice «{bueno}» y se dibuja una estrella blanca: usa `{bueno}`")
         if vis.get("tipo") != "escena":
             continue
         errores += [f"{ep['slug']} parte {i}: {e}" for e in largo.gente_mal(vis)]

@@ -173,6 +173,7 @@
           "nombre": "tito",
           "x": 0.8,
           "expresion": "dormido",
+          "escondido": true,
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"
@@ -217,6 +218,7 @@
           "nombre": "tito",
           "x": 0.8,
           "expresion": "dormido",
+          "escondido": true,
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"
@@ -262,6 +264,7 @@
           "nombre": "tito",
           "x": 0.8,
           "expresion": "dormido",
+          "escondido": true,
           "accion": "quieto",
           "mirar": "izquierda",
           "tamano": "normal"

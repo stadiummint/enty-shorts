@@ -86,6 +86,52 @@ class Estudio(unittest.TestCase):
         encima, lejos = nube((100 - ox) / k, (250 - oy) / k), nube((700 - ox) / k, (250 - oy) / k)
         self.assertEqual(nubes_libres([encima, lejos], plan, 0, 4.0), [lejos])
 
+    def test_ninguna_nube_detras_de_nubi(self):
+        """29 dic: una nube blanca detrás de Nubi se confundía con su cuerpo."""
+        from enty.estudio import Capa, nubes_libres
+        from PIL import Image
+        plan = ((1.0, 1.0), estudio.BG_W / 2, (estudio.GROUND_Y - 600, estudio.GROUND_Y + 50))
+        k, ox, oy = estudio._proyecta(estudio._camara(plan, 0, 4), 0.6)
+        k1, ox1, oy1 = estudio._proyecta(estudio._camara(plan, 0, 4))
+        nube = Capa(Image.new("RGBA", (200, 90), "white"), (700 - ox) / k, (900 - oy) / k, 1.0, 0.6)
+        nubi = ((650 - ox1) / k1, (850 - oy1) / k1, (950 - ox1) / k1, (1100 - oy1) / k1)
+        self.assertEqual(nubes_libres([nube], plan, 0, 4.0), [nube])
+        self.assertEqual(nubes_libres([nube], plan, 0, 4.0, nubi), [])
+
+    def test_lo_que_flota_no_queda_detras_de_nadie(self):
+        """29 dic: el corazón del final salía escondido detrás de Lumi."""
+        for x in (.2, .5, .8):
+            sc = {"personajes": [{"nombre": "enty", "x": .3}, {"nombre": "lumi", "x": .7, "accion": "volar"}],
+                  "objetos": [{"nombre": "corazon", "x": x, "lugar": "aire"}]}
+            flota = estudio.en_el_aire(sc)
+            self.assertEqual(len(flota), 1)
+            self.assertLessEqual(flota[0]["_tapa"], .35, x)
+
+    def test_kiki_camina_por_el_suelo(self):
+        """29 dic: en «Kiki camina como Tito», Kiki movía las patas en el aire."""
+        pisa, vuela = (estudio._bases([{"nombre": "kiki", "x": .5, "accion": a}], [])[0] for a in ("caminar", "volar"))
+        self.assertGreaterEqual(pisa, estudio.GROUND_Y)
+        self.assertLess(vuela, pisa - 100)
+        self.assertFalse(estudio.camina({"nombre": "nubi", "accion": "caminar"}))
+
+    def test_la_nieve_no_es_una_estrella(self):
+        """29 dic, «El clima»: los copos salían como estrellas blancas; en la cola, también los dientes."""
+        from enty import calidad, largo
+        for voz, item in (("¡Cae la nieve! Cuenta los copitos.", "copo"), ("Los dientes se cepillan.", "diente")):
+            for s, mal in (("estrella:blanco", True), (item, False)):
+                ep = {"slug": "x", "partes": [{"texto": voz, "visual": {"tipo": "contar", "item": s, "n": 3}}]}
+                with mock.patch.object(largo, "load", return_value=ep):
+                    self.assertEqual(bool(calidad.revisar_largo(Path("x.json"))), mal, (voz, s))
+
+    def test_tito_se_mete_en_su_casita(self):
+        """29 dic: «Tito escondió la cabecita» con la cabeza de fuera."""
+        from enty import calidad
+        sc = {"narration_es": "Tito escondió la cabecita.", "lugar": "bosque", "personajes": [{"nombre": "tito", "x": .5}]}
+        regla = lambda s: [e for e in calidad.revisar_escena(s) if "casita" in e]  # noqa: E731
+        self.assertTrue(regla(sc))
+        self.assertFalse(regla({**sc, "personajes": [{"nombre": "tito", "x": .5, "escondido": True}]}))
+        self.assertNotEqual(estudio._tito_escondido(True), estudio._tito_escondido(False))
+
 
 if __name__ == "__main__":
     unittest.main()
