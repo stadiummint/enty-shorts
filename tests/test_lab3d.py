@@ -2486,6 +2486,61 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.FRANJAS, 2)                                         # dos, no las tres de una marca
         self.assertNotIn("franjas", lab3d.fichas({"equipo": "MEX"})["suyo"][0]["uniforme"])
 
+    def test_en_la_escena_del_marcador_hay_mas_futbolistas(self):
+        """Fila 127 de la lista del 28 dic: «la representación del partido carece de otros futbolistas visibles»."""
+        from sports import lab3d
+        self.assertEqual({suyo for suyo, *_ in lab3d.EN_LA_CANCHA}, {True, False})         # de los dos equipos
+        for _, a, b, tarda in lab3d.EN_LA_CANCHA:
+            self.assertGreater(math.dist(a, b) / tarda, 2.05 * 1.1)                  # llegan trotando, no parados
+            self.assertGreater(abs(b[0]), 2.8)                                       # a los lados de los de adelante…
+            self.assertTrue(0.6 < b[1] < 1.6, b)                                     # …un paso atrás y sin que los tape el marcador
+
+    def test_los_estadios_tienen_nombre_uso_y_orillas_con_piezas(self):
+        """Filas 118, 174, 175, 177 y 178 de la lista del 28 dic."""
+        from sports import detalle_lab3d as Y, sedes_lab3d as SE
+        futbol = [k for k, f in SE.sedes().items() if f["lugar"] == "estadio"]
+        self.assertEqual([k for k in futbol if k not in Y.LETREROS], [])                # cada estadio, su nombre
+        self.assertGreaterEqual(len(Y.BANDERAS["molinon-1982"]), 4)                    # España 82: las banderas de su grupo
+        for clave in ("molinon-1982", "azteca", "camp-nou"):
+            im = SE.telon(clave)
+            self.assertGreater(Y.variacion(im, SE.PISO - 50, SE.PISO - 6), Y.MURO_VIVO, clave)
+            self.assertIn(clave, SE.LETREROS_PUESTOS)
+        piezas = SE.REMATES_PUESTOS
+        self.assertGreater(len(piezas) * SE.CW / SE.W, Y.TECHO_VIVO)
+        self.assertGreater(len({que for _, que in piezas}), 3)
+        separa = [b[0] - a[0] for a, b in zip(piezas, piezas[1:])]
+        self.assertGreater(max(separa) / min(separa), 1.5)                              # sin un paso parejo
+
+    def test_el_taller_tiene_herramientas_con_forma_y_tablas_distintas(self):
+        """Filas 68 y 69 de la lista del 28 dic: herramientas de cajas y tubos, y un piso con todas las tablas iguales."""
+        from PIL import Image, ImageStat
+        from sports import detalle_lab3d as Y
+        sierra, llave, cabeza = Y.perfil_serrucho(1.1), Y.perfil_llave(1.1), Y.perfil_martillo(0.5)
+        self.assertGreater(len(sierra), 30)                                   # los dientes
+        self.assertGreater(max(z for x, z in sierra if x < 0.05) - min(z for x, z in sierra if x < 0.05),
+                           1.5 * (max(z for x, z in sierra if x > 1.0) - min(z for x, z in sierra if x > 1.0)))    # más angosto en la punta
+        self.assertGreater(len(llave), 16)                                    # la boca abierta
+        self.assertGreater(len(cabeza), 8)                                    # la uña
+        im = Y.tablas(Image, (150, 100, 62), 1024, 1024, 20)
+        w = 1024 // 20
+        tonos = [ImageStat.Stat(im.crop((int(k * 51.2) + 8, 100, int(k * 51.2) + w - 6, 170)).convert("L")).mean[0] for k in range(20)]
+        self.assertGreater(max(tonos) - min(tonos), 25)                       # tablas claras y oscuras
+        dentro = [ImageStat.Stat(im.crop((int(k * 51.2) + 8, 0, int(k * 51.2) + w - 6, 1024)).convert("L")).stddev[0] for k in range(20)]
+        self.assertGreater(min(dentro), 5)                                    # y ninguna lisa
+
+    def test_la_medida_chica_se_ve_en_la_mano_y_en_lo_que_se_mide(self):
+        """Filas 56 y 199 de la lista del 28 dic: «2 MILÍMETROS» llenaba el cuadro y nada decía qué se mide ni cuánto es."""
+        from sports import lab3d, manos_lab3d as M
+        sc = {"narration_es": "Lo rojo es ladrillo molido, y la capa mide apenas unos dos milímetros.",
+              "dibujo": {"lugar": "tenis", "accion": "senalar", "cifra": {"valor": "2", "etiqueta": "MILÍMETROS"}}}
+        plan = lab3d.plan_3d(sc, 1, "tenis")
+        self.assertEqual(plan.get("aparato"), "ladrillo")
+        self.assertTrue(lab3d.medida_chica(plan["cifra"]))
+        self.assertFalse(lab3d.medida_chica({"valor": "40", "etiqueta": "TONELADAS"}))
+        self.assertFalse(lab3d.medida_chica({"valor": "85", "etiqueta": "CENTÍMETROS"}))
+        self.assertNotIn("aparato", lab3d.plan_3d({**sc, "narration_es": "La capa mide dos milímetros."}, 1, "tenis"))
+        self.assertEqual(M.revisar(M.FORMAS["poquito"]), [])
+
     def test_el_marcador_va_parado_en_dos_postes(self):
         """Fila 125 de la lista del 28 dic: «el marcador aparece suspendido sin una integración física clara con el estadio»."""
         from sports import config, lab3d

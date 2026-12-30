@@ -19,6 +19,7 @@ from mathutils import Euler, Matrix, Vector
 import sports.personaje3d as P
 from sports import actuacion_lab3d as A
 from sports import bateo_lab3d as B
+from sports import detalle_lab3d
 from sports import brazos_lab3d
 from sports import ciclismo_lab3d as C
 from sports import tenis_lab3d as N
@@ -1107,13 +1108,14 @@ def _colgando(s: float, sx: int, t: float, fase: float = 0.0) -> dict:
 
 
 def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0, peso: int | None = None,
-            abre: float = 0.47) -> None:
+            abre: float = 0.47, muestra: str = "relajada") -> None:
     """Señala `objetivo` (en el mundo) y lo explica, de corrido: ya llega con el brazo arriba, lo estira con un pequeño rebote
     (el codo no se traba), mira lo que señala y luego a la cámara; después baja a media altura con la mano abierta hacia el
     dato, como quien dice «esto», y lo remarca con dos acentos. Antes el brazo se soltaba y volvía a subir igual cada tres
     segundos: se leía como un ciclo que se reinicia (lista del 28 dic, 248). El otro brazo cuelga relajado o, con `balon`
     (su radio), lo lleva bajo el brazo; el peso va en una pierna. `abre` dice cuánto sale hacia un lado la mano abierta: con
-    alguien parado junto, menos, para que no parezca que lo toca."""
+    alguien parado junto, menos, para que no parezca que lo toca. `muestra` es la forma de esa mano: con una medida que cabe
+    entre dos dedos, «poquito» (56 y 199)."""
     s = p.s
     base = p.raiz.location.copy()
     if lado is None:
@@ -1127,7 +1129,7 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
     explica = min(2.7, 0.46 * dura) if dura > 3.4 else 99.0        # cuándo pasa de señalar a explicar
     p.dedos_actor = {lado: "senala", otro: "relajada"}
     p.gestos = list(getattr(p, "gestos", [])) + ([(f0, f0 + int(explica * fps), {lado: "senala"}),
-                                                  (f0 + int((explica + 0.4) * fps), f1, {lado: "relajada"})] if explica < 90 else [])
+                                                  (f0 + int((explica + 0.4) * fps), f1, {lado: muestra})] if explica < 90 else [])
     # explica con cara de explicar y sonríe al cerrar: sonreía igual de principio a fin (lista del 28 dic, 28)
     ojos = {}
     p.cara_actor = "explica"
@@ -1468,8 +1470,10 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: 
                 U.pintar(d, p)
     d.rectangle((0, PISO - 128, W, PISO + 40), fill=(20, 28, 62) if noche else (44, 84, 150))      # barda de la cancha
     d.rectangle((0, PISO - 128, W, PISO - 114), fill=(30, 178, 150))
-    for x in range(0, W, 400):
-        d.rectangle((x, PISO - 114, x + 5, PISO + 40), fill=(12, 18, 44) if noche else (30, 58, 110))
+    def luz(c, k=1.0):                              # la luz de esta tribuna, para los detalles
+        return tuple(max(0, min(255, int(v * k * (0.42 if noche else 1.0)))) for v in c)
+    # el muro, con uso (era de un solo color: 177), y las bocas de la tribuna (174)
+    detalle_lab3d.muro(d, 0, W, PISO - 114, PISO + 40, (48, 66, 148) if noche else (44, 84, 150), luz, 43, 330)
     if noche:
         d.rectangle((0, techo - 34, W, techo + 10), fill=(16, 20, 44))                              # visera del techo
     else:
@@ -1478,6 +1482,7 @@ def fondo_lab(deporte: str, noche: bool = True, lamparas: bool = True, al_aire: 
             d.rectangle((x - 5, techo + 10, x + 5, PISO - 128), fill=(138, 143, 152))
         d.rectangle((0, techo - 34, W, techo + 10), fill=CUBIERTA_DE_DIA)
         d.rectangle((0, techo, W, techo + 10), fill=(96, 100, 112))                                 # y su canto en sombra
+    detalle_lab3d.remates(d, 0, W, lambda x: techo - 34, luz, 67, (104, 110, 122))              # y lo que asoma del techo (178)
     im = im.filter(ImageFilter.GaussianBlur(5))
     if noche and lamparas:
         brillo = Image.new("RGB", (W // 8, H // 8))                                                # halo de los reflectores
@@ -4193,7 +4198,24 @@ def _juntos(plan, deporte, frames, fps):
         if o:
             E.aparecer(o, int(0.2 * fps), fps)
             girar(o, frames, plano=nombre in PLANOS)
+    if con_tablero and deporte == "futbol":
+        _en_la_cancha(frames, fps)
     return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "puntos": puntos, "mira_z": (0.05 + arriba) / 2}
+
+
+def _en_la_cancha(frames: int, fps: int) -> None:
+    """El partido sigue: un compañero y un rival llegan trotando a los lados del marcador y se quedan viendo la jugada. Con solo
+    dos personas en todo el campo no se entendía que se jugaba un partido (lista del 28 dic, 127)."""
+    for i, (suyo, desde, hasta, tarda) in enumerate(lab3d.EN_LA_CANCHA):
+        a, b = Vector((*desde, 0)), Vector((*hasta, 0))
+        mira = math.atan2((b - a).y, (b - a).x) + math.pi / 2
+        p = P.Personaje(f"cancha{i}", tuple(a), 2.05, mira=mira, **(P.prota() if suyo else P.otro(1)))
+        p.de_fondo = True
+        p.dedos_actor, p.cara_actor = {"l": "relajada", "r": "relajada"}, "atento"
+        llega = min(frames, 1 + round(tarda * fps))
+        P.correr(p, 1, llega, fps, a, b, frenar=True, fase=0.9 * i)
+        if llega < frames:
+            P.parado(p, llega + 1, frames, fps, mira=mira)
 
 
 def _senala(plan, deporte, frames, fps, en_mesa=False):
@@ -4202,7 +4224,8 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
     nombre = plan.get("objeto")
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
     capas = en_mesa and plan.get("aparato") == "capas"
-    p = P.Personaje("senala", (-0.55 if capas else -1.3 if nombre else -0.7, 0.0, 0), 2.3, **P.prota())
+    ladrillo = not nombre and plan.get("aparato") == "ladrillo"
+    p = P.Personaje("senala", (-0.55 if capas else -1.3 if nombre or ladrillo else -0.7, 0.0, 0), 2.3, **P.prota())
     arriba = 4.4
     if nombre:
         chica = nombre in PELOTAS and not en_mesa
@@ -4233,6 +4256,11 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
         elif con_cifra:                # junto al pedestal: a la hondura de quien señala y con aire sobre su coronilla
             arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.8, y=0.0)
         marco = [] if en_mesa else _marco(-2.0, 2.05, 0.5, 4.4)
+    elif ladrillo and con_cifra:                   # lo que se mide, en su columna, y la medida arriba
+        pedestal(1.4, -0.4, 1.35, 0.78)
+        alto = S.ladrillo_molido(1.4, -0.4, 1.35)
+        arriba = _cifra(plan, 0.0, CIFRA_SOBRE_OBJETO, fps, maximo=3.2, y=0.0)
+        objetivo, marco = Vector((1.4, -0.4, alto + 0.1)), _marco(-2.0, 2.15, 0.5, 4.4)
     elif con_cifra:
         # con la portería al fondo la cámara se aleja para verla entera: el número sube para no quedar pegado a la cabeza
         piso = 5.7 if habla_ante_la_porteria(plan, deporte) else 5.0
@@ -4250,7 +4278,7 @@ def _senala(plan, deporte, frames, fps, en_mesa=False):
         objetivo = Vector((3.4, 0.9, 3.7))
         marco = _marco(-1.6, 1.3, 0.6, 4.6)
     radio = GRANDES.get({"futbol": "balon", "basquet": "balon_basquet", "voleibol": "balon_voleibol"}.get(deporte), 0.0) if not nombre and not en_mesa else 0.0
-    senalar(p, 1, frames, fps, objetivo, balon=radio)
+    senalar(p, 1, frames, fps, objetivo, balon=radio, muestra="poquito" if lab3d.medida_chica(plan.get("cifra")) else "relajada")
     if plan.get("lugar") == "tenis" and nombre != "raqueta":      # y quien habla de tenis, su raqueta
         con = "r" if objetivo.x > p.raiz.location.x else "l"
         N.al_lado(p, frames, con)

@@ -10,6 +10,8 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+from sports import detalle_lab3d
+
 E = None          # el módulo escena3d que corre (lo pone escena_lab3d.escena)
 PARED = 3.4       # y de la pared del fondo: los personajes quedan a 3 unidades, con aire para desenfocarla
 
@@ -35,6 +37,28 @@ def caja(nombre: str, pos, medidas, mat, bisel: float = 0.03, choca: bool = Fals
     return o
 
 
+def placa(nombre: str, contorno: list, pos, grosor: float, mat, bisel: float = 0.012, rot=(0, 0, 0)):
+    """Una pieza plana recortada con ese `contorno` (x, z), de cara al cuadro."""
+    m = bpy.data.meshes.new(nombre)
+    n, g = len(contorno), grosor / 2
+    m.from_pydata([(x, -g, z) for x, z in contorno] + [(x, g, z) for x, z in contorno], [],
+                  [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(k, k + n, (k + 1) % n + n, (k + 1) % n) for k in range(n)])
+    o = bpy.data.objects.new(nombre, m)
+    bpy.context.scene.collection.objects.link(o)
+    o.location, o.rotation_euler = pos, rot
+    _pon(o, nombre, mat)
+    import bmesh
+    b = bmesh.new()
+    b.from_mesh(m)
+    bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    b.to_mesh(m)
+    b.free()
+    if bisel:
+        v = o.modifiers.new("bisel", "BEVEL")
+        v.width, v.segments, v.limit_method = bisel, 2, "ANGLE"
+    return o
+
+
 def tubo(nombre: str, a, b, radio: float, mat, choca: bool = False):
     a, b = Vector(a), Vector(b)
     d = b - a
@@ -50,27 +74,10 @@ def tubo(nombre: str, a, b, radio: float, mat, choca: bool = False):
 # ---------------------------------------------------------------- texturas (pintadas con Pillow, sin archivos externos)
 
 def _tablas(nombre: str, base: tuple, w: int = 1536, h: int = 1536, n: int = 12) -> Path:
-    """Piso de tablas de madera: cada tabla con su tono y su veta."""
-    from PIL import Image, ImageDraw, ImageFilter
-    rnd = random.Random(3)
-    im = Image.new("RGB", (w, h))
-    d = ImageDraw.Draw(im)
-    ancho = w / n
-    for k in range(n):
-        y = -rnd.random() * h * 0.5
-        while y < h:
-            largo = h * rnd.uniform(0.2, 0.4)
-            t = rnd.uniform(0.82, 1.1)
-            col = tuple(int(min(255, c * t)) for c in base)
-            d.rectangle((k * ancho, y, (k + 1) * ancho, y + largo), fill=col)
-            for _ in range(9):
-                x = k * ancho + rnd.uniform(6, ancho - 6)
-                d.line((x, y, x + rnd.uniform(-6, 6), y + largo), fill=tuple(int(c * 0.9) for c in col), width=rnd.choice((1, 2, 3)))
-            d.line((k * ancho, y, (k + 1) * ancho, y), fill=tuple(int(c * 0.45) for c in base), width=4)
-            y += largo
-        d.line((k * ancho, 0, k * ancho, h), fill=tuple(int(c * 0.45) for c in base), width=4)
+    """Piso de tablas de madera: cada tabla con su tono, su veta y sus nudos (detalle_lab3d.tablas)."""
+    from PIL import Image
     destino = E.TEX / f"{nombre}.png"
-    im.filter(ImageFilter.GaussianBlur(0.8)).save(destino)
+    detalle_lab3d.tablas(Image, base, w, h, n).save(destino)
     return destino
 
 
@@ -249,18 +256,27 @@ def _herramientas(x: float, z: float) -> None:
     acero = E.material("lab_acero", (0.55, 0.57, 0.6), 0.3, 0.9)
     mango = [E.material(f"lab_mango{k}", c, 0.5) for k, c in enumerate(((0.75, 0.08, 0.05), (0.95, 0.5, 0.04), (0.02, 0.35, 0.55)))]
     f = y - 0.12
-    tubo("martillo_m", (x - 0.95, f, z - 0.65), (x - 0.95, f, z + 0.5), 0.055, mango[0])          # martillo
-    caja("martillo_c", (x - 0.95, f, z + 0.58), (0.5, 0.15, 0.19), acero)
-    tubo("llave_m", (x - 0.35, f, z - 0.5), (x - 0.35, f, z + 0.45), 0.055, acero)               # llave
-    for q in (-0.6, 0.55):
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.05, location=(x - 0.35, f, z + q), rotation=(math.radians(90), 0, 0))
-        _pon(bpy.context.object, "llave_a", acero)
-    for k in range(3):                                                                          # desarmadores
+    palo = E.material("lab_palo", (0.55, 0.32, 0.13), 0.5)
+    # con su forma, no cajas y tubos (lista del 28 dic, 68). El martillo: mango de madera que se ensancha abajo, y la uña
+    tubo("martillo_m", (x - 0.95, f, z - 0.6), (x - 0.95, f, z + 0.5), 0.045, palo)
+    tubo("martillo_g", (x - 0.95, f, z - 0.7), (x - 0.95, f, z - 0.25), 0.07, mango[0])
+    placa("martillo_c", detalle_lab3d.perfil_martillo(0.52), (x - 0.95, f, z + 0.6), 0.15, acero, 0.02)
+    placa("llave_m", detalle_lab3d.perfil_llave(1.1), (x - 0.35, f, z - 0.42), 0.07, acero, 0.015)                  # llave
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.05, location=(x - 0.35, f, z - 0.55), rotation=(math.radians(90), 0, 0))
+    _pon(bpy.context.object, "llave_a", acero)
+    for k in range(3):                                                    # desarmadores: mango con su anillo, casquillo y punta plana
         a = x + 0.2 + 0.36 * k
-        tubo("desarmador_m", (a, f, z + 0.25), (a, f, z + 0.7), 0.085, mango[k])
-        tubo("desarmador_p", (a, f, z - 0.3 + 0.1 * k), (a, f, z + 0.25), 0.03, acero)
-    caja("serrucho", (x + 0.55, f, z - 0.62), (1.05, 0.04, 0.24), acero, 0.01, rot=(0, math.radians(5), 0))
-    caja("serrucho_m", (x + 1.08, f, z - 0.66), (0.22, 0.09, 0.36), mango[1], 0.05)
+        tubo("desarmador_m", (a, f, z + 0.3), (a, f, z + 0.7), 0.085, mango[k])
+        tubo("desarmador_n", (a, f, z + 0.42), (a, f, z + 0.5), 0.092, E.material("lab_goma", (0.03, 0.03, 0.035), 0.7))
+        tubo("desarmador_v", (a, f, z + 0.22), (a, f, z + 0.3), 0.05, acero)
+        tubo("desarmador_p", (a, f, z - 0.22 + 0.1 * k), (a, f, z + 0.25), 0.027, acero)
+        caja("desarmador_f", (a, f, z - 0.25 + 0.1 * k), (0.075, 0.02, 0.09), acero, 0.006)
+    giro = (0, math.radians(5), 0)
+    placa("serrucho", [(-q, w) for q, w in detalle_lab3d.perfil_serrucho(1.05)], (x + 1.02, f, z - 0.8), 0.025, acero, 0.0, giro)
+    placa("serrucho_m", [(-0.1, -0.08), (0.02, -0.14), (0.16, -0.12), (0.2, 0.02), (0.15, 0.16), (0.19, 0.3), (0.06, 0.33), (-0.08, 0.27)],
+          (x + 1.05, f, z - 0.78), 0.09, palo, 0.03, giro)
+    for w in (0.04, 0.19):
+        tubo("serrucho_t", (x + 1.0, f - 0.06, z - 0.78 + w), (x + 1.0, f, z - 0.78 + w), 0.02, acero)
     gancho = E.material("lab_gancho", (0.07, 0.07, 0.08), 0.4, 0.8)       # cada una cuelga de su gancho (estaban pegadas a la madera: 204)
     for a, b in ((x - 0.95, z + 0.42), (x - 0.35, z + 0.28), (x + 0.2, z + 0.2), (x + 0.56, z + 0.2), (x + 0.92, z + 0.2), (x + 0.2, z - 0.45), (x + 0.9, z - 0.47)):
         for dx in (-0.1, 0.1):
@@ -381,6 +397,37 @@ def capas(x: float, y: float, z: float) -> float:
     for o in piezas:
         o["a_cuadro"] = "objeto"
     return z
+
+
+def ladrillo_molido(x: float, y: float, z: float) -> float:
+    """De qué está hecho lo rojo y cuánto mide: una losa de caliza blanca con su capita de ladrillo molido encima, medio
+    ladrillo roto y el montón de polvo que sale de él. El número solo no decía qué se medía (lista del 28 dic, 56 y 199).
+    Regresa la altura de lo más alto."""
+    r = random.Random(5)
+    rojo, polvo = E.material("lab_ladrillo_e", (0.5, 0.12, 0.05), 0.9), E.material("lab_ladrillo_m", (0.62, 0.13, 0.04), 0.95)
+    piezas = [caja("losa", (x, y, z + 0.13), (1.3, 1.0, 0.26), E.material("lab_caliza", (0.86, 0.85, 0.8), 0.95), 0.012),
+              caja("losa_capa", (x, y, z + 0.27), (1.3, 1.0, PIEL), polvo, 0.0)]
+    alto = z + 0.28
+    # medio ladrillo: entero por fuera y mordido por donde se rompió, con dos de sus hoyos
+    b = 0.46
+    borde = [(0.0, 0.0), (0.62, 0.0), (0.55, 0.1), (0.66, 0.19), (0.52, 0.29), (0.6, 0.37), (0.5, b), (0.0, b)]
+    piezas.append(placa("ladrillo_roto", borde, (x - 0.58, y + 0.18, alto), 0.42, rojo, 0.02, (0, 0, math.radians(-14))))
+    # el montón: un cono bajo con su falda, y granos sueltos alrededor
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.36, radius2=0.03, depth=0.27, location=(x + 0.26, y - 0.14, alto + 0.13))
+    monton = _pon(bpy.context.object, "polvo", polvo)
+    for v in monton.data.vertices:
+        v.co.x, v.co.y = v.co.x * r.uniform(0.9, 1.1), v.co.y * r.uniform(0.9, 1.1)
+    monton.modifiers.new("suave", "BEVEL").width = 0.04
+    piezas.append(monton)
+    for _ in range(70):
+        a, q = r.uniform(0, 2 * math.pi), 0.2 + 0.36 * r.random() ** 0.7
+        px, py, g = x + 0.24 + q * math.cos(a), y - 0.14 + 0.8 * q * math.sin(a), r.uniform(0.012, 0.036)
+        if abs(px - x) < 0.62 and abs(py - y) < 0.47:
+            bpy.ops.mesh.primitive_ico_sphere_add(radius=g, subdivisions=1, location=(px, py, alto + g * 0.6), rotation=(r.random() * 3, r.random() * 3, 0))
+            _pon(bpy.context.object, "grano_rojo", rojo if r.random() < 0.5 else polvo)
+    for o in piezas:
+        o["a_cuadro"] = "objeto"
+    return alto + b
 
 
 # ---------------------------------------------------------------- modelos

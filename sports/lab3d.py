@@ -435,6 +435,21 @@ def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
 
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
+# quiénes más están en la cancha en la escena del marcador: si es del equipo del protagonista, de dónde sale, a dónde llega y en
+# cuántos segundos. Llegan trotando desde fuera del cuadro a los lados, cerca: más atrás, el marcador les tapaba la cabeza
+EN_LA_CANCHA = ((True, (-8.6, 2.6), (-3.15, 1.0), 1.5), (False, (9.2, 3.0), (3.35, 1.25), 1.9))
+
+
+def medida_chica(cifra: dict | None) -> bool:
+    """¿El número es una medida que cabe entre dos dedos? Entonces quien la dice la enseña con la mano: «así de poquito»."""
+    c = cifra or {}
+    tope = {"MILIMETROS": 30, "CENTIMETROS": 4}.get(_sin_acentos(str(c.get("etiqueta", ""))).upper())
+    try:
+        return tope is not None and 0 < float(str(c.get("valor", "")).replace(",", ".")) <= tope
+    except ValueError:
+        return False
+
+
 def postes_del_marcador(ancho: float) -> tuple:
     """A dónde van los dos postes que cargan el marcador, desde su centro: adentro de sus orillas, para que se lean como
     patas de ese tablero, y separados, para que no salgan de la cabeza de nadie que esté al centro."""
@@ -574,6 +589,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["telas"] = [str(tela_equipo(local)), str(tela_equipo(visita))]
     if plan.get("lugar") == "taller" and re.search(r"\bpiedra\b.*\bcapas?\b|\bcapas?\b.*\bpiedra\b", sc.get("narration_es", "").lower()):
         plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
+    if plan.get("accion") == "senalar" and plan.get("cifra") and not plan.get("objeto") and "ladrillo molido" in sc.get("narration_es", "").lower():
+        plan["aparato"] = "ladrillo"        # «lo rojo es ladrillo molido»: ahí está, sobre la losa blanca, y se señala
     if plan.get("lugar") == "tenis" and re.search(RIEGO, sc.get("narration_es", "").lower()):
         plan["riego"] = True                # la voz dice que riegan la cancha: se ve la manguera, el agua y la arcilla mojada
     if plan.get("lugar") == "lodo" and not plan.get("cifra"):

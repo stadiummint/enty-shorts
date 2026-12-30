@@ -33,6 +33,9 @@ FORMAS = {
     # el índice derecho; los otros tres cerrados y el pulgar encima de ellos
     "senala": {"Index": (0, 4, 2, 4), "Middle": (80, 96, 62, 0), "Ring": (84, 100, 66, -2), "Pinky": (88, 102, 70, -5),
                "Thumb": (44, -14, 26, 44)},
+    # «así de poquito»: la yema del índice casi toca la del pulgar y los otros tres se recogen en abanico
+    "poquito": {"Index": (48, 46, 22, 4), "Middle": (58, 62, 34, 1), "Ring": (64, 72, 40, -3), "Pinky": (70, 80, 46, -9),
+                "Thumb": (46, 6, 16, 14)},
     # el puño: los nudillos en escalera y el pulgar cruzado sobre el índice y el medio
     "puno": {"Index": (76, 98, 60, 4), "Middle": (80, 100, 64, 1), "Ring": (84, 102, 68, -1), "Pinky": (88, 104, 72, -5),
              "Thumb": (46, -16, 28, 48)},

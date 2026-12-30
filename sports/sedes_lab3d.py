@@ -16,6 +16,7 @@ import random
 from functools import lru_cache
 from pathlib import Path
 
+from sports import config, detalle_lab3d as Y
 from sports import publico_lab3d as U
 
 W, H = 4400, 2244                 # el telón
@@ -25,6 +26,11 @@ RUTA = Path(__file__).resolve().parent.parent / "data" / "sports" / "sedes.json"
 MADERA, PIEDRA = (158, 107, 64), (204, 189, 158)
 SUPERFICIE = {"roland-garros": "arcilla", "wimbledon": "pasto"}      # la cancha de cada torneo, si el guion no la dice
 RECTA = [False]                   # gradas sin curva: el telón de la cancha de tenis va lejos y se ven varias copias (hacía olas)
+
+
+LETREROS_PUESTOS: dict = {}       # la caja del letrero de cada estadio ya pintado, y lo que asoma del último techo, para el control
+REMATES_PUESTOS: list = []
+LETRERO_EN = (-0.9, 0.5, 1.9)        # a lo ancho del telón, para que la cámara lo encuentre hacia donde voltee
 
 
 @lru_cache(maxsize=1)
@@ -93,7 +99,7 @@ class Telon:
 
     def __init__(self, noche: bool, v0: float = 0.58, festejo: bool = False):
         from PIL import ImageDraw
-        self.noche, self.v0, self.festejo = noche, v0, festejo
+        self.noche, self.v0, self.festejo, self.clave = noche, v0, festejo, ""
         self.im, self.nubes = cielo(noche)
         self.d = ImageDraw.Draw(self.im)
 
@@ -175,11 +181,10 @@ class Telon:
                 U.ULTIMO.append(persona)
 
     def barda(self, color, alto: float = 86) -> None:
-        """La barda al pie de la grada, lisa y sin anuncios."""
+        """La barda al pie de la grada, sin anuncios."""
         self.d.rectangle((0, PISO - alto, W, H), fill=self.luz(color, 0.85))
+        Y.muro(self.d, 0, W, PISO - alto + 9, PISO + 40, _k(color, 0.85), self.luz, 41)       # con uso: era de un solo color (177)
         self.d.rectangle((0, PISO - alto, W, PISO - alto + 9), fill=self.luz(color, 1.35))
-        for x in range(0, W, 260):
-            self.d.rectangle((x, PISO - alto + 9, x + 4, H), fill=self.luz(color, 0.62))
 
     def arbol(self, x, piso, r, color=(69, 143, 77)) -> None:
         self.d.rectangle((x - r * 0.11, piso - r, x + r * 0.11, piso), fill=self.luz((104, 76, 54)))
@@ -324,6 +329,8 @@ def _estadio(t: Telon, f: dict) -> None:
         t.banda(v0 - 0.008, abajo + 0.01, curva, concreto)
         t.banda(v0, v1, curva, asientos, 0.7, 0.95)
         t.gente(v0, v1, curva, colores, 11 + i, 17 - 1.6 * i, f.get("sombreros", False), bufandas=True)
+        if i:
+            Y.bocas(t.d, 0, W, lambda x, v=v0: t.yc(v, x, curva), lambda x, v=v1: t.yc(v, x, curva), t.luz, concreto, 23 + i)
         if i:                                         # la barda del balcón, y su sombra sobre el nivel de abajo
             t.banda(v1 + 0.010, abajo + 0.004, curva, (30, 30, 42), 0.9, 1.2)
             t.banda(v1 - 0.002, v1 + 0.013, curva, concreto, 1.15, 0.9)
@@ -355,6 +362,27 @@ def _estadio(t: Telon, f: dict) -> None:
                 x = t.x(0.1 + 0.2 * k)
                 t.raya([(x, t.y(v + 0.042)), (x, t.y(niveles[0][0]))], (214, 214, 209), 11, luz)
                 t.raya([(x + 4, t.y(v + 0.042)), (x + 4, t.y(niveles[0][0]))], (214, 214, 209), 3, 0.7 * luz)
+    # la orilla de arriba: era una regla (178). Encima, lo que un estadio sí tiene, las banderas y su nombre (118, 174 y 175)
+    if techo == "anillo":
+        c, v = curva * 0.9, alto - 0.096
+    elif techo:
+        c, v = 0 if techo == "recto" else curva, f["techo_y"]
+    else:
+        c, v = curva, alto - 0.008
+
+    def orilla(x):
+        return t.yc(v, x, c)
+    REMATES_PUESTOS[:] = Y.remates(t.d, 0, W, orilla, t.luz, 61, _k(concreto, 0.62))
+    paises = Y.BANDERAS.get(t.clave, ())
+    for k in range(-9, 16) if paises else ():
+        x = t.x(0.02 + 0.185 * k)
+        if any(abs(x - t.x(u)) < 230 for u in LETRERO_EN):       # la tela no va detrás del letrero
+            continue
+        Y.bandera(t.d, x, orilla(x), paises[k % len(paises)], t.luz)
+    if t.clave in Y.LETREROS:
+        for u in LETRERO_EN:
+            LETREROS_PUESTOS[t.clave] = Y.letrero(t.im, t.x(u), orilla(t.x(u)), Y.LETREROS[t.clave], t.luz, str(config.FONT),
+                                                  patas=92 if t.noche else 16)         # de noche, arriba de los reflectores
     if t.noche:
         v = f.get("techo_y", alto - 0.02) + (0.036 if techo else -0.02)
         t.brillos([(t.x(u), t.yc(v, t.x(u), curva)) for u in (0.06 + 0.11 * k for k in range(-14, 23))])
@@ -756,6 +784,7 @@ def telon(clave: str, noche: bool | None = None, festejo: bool = False):
     f = sedes()[clave]
     pinta, v0 = TIPOS[f["tipo"]] if f.get("tipo") else (_estadio, 0.58)
     t = Telon(f.get("noche", False) if noche is None else bool(noche), v0, festejo)
+    t.clave = clave
     U.ULTIMO.clear()
     pinta(t, f)
     return t.im.filter(ImageFilter.GaussianBlur(2.5))
