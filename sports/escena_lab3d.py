@@ -1541,6 +1541,12 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         piel_lab3d.acabar(act)
         for material, le_falta in piel_lab3d.de_plastico(act):
             print(f"   ✗ PIEL_DE_PLASTICO {act.nombre}: {material}, {'; '.join(le_falta)}", flush=True)
+        # el peinado de la ficha: con hebras que corren por sus mechones, no de un solo color liso y de brillo parejo (15)
+        for cosa, le_falta in K.pelo_de_una_pieza(act):
+            print(f"   ✗ PELO_DE_UNA_PIEZA {act.nombre}: {cosa}, {'; '.join(le_falta)}", flush=True)
+        # y con la cabeza entera debajo: sin la orilla del peinado al aire ni el hueco de la cabeza a la vista
+        for cosa, le_falta in K.cabeza_abierta(act):
+            print(f"   ✗ CABEZA_ABIERTA {act.nombre}: {cosa}, {'; '.join(le_falta)}", flush=True)
         if corriendo and plan.get("accion") in lab3d.JUGADA and deporte in ("atletismo", "general") and not getattr(p, "gestos", None):
             A.gestos(act, [(1, frames, {"l": "puno", "r": "puno"})])        # corría con las manos abiertas, como quien pide algo
         if plan.get("lugar") == "lodo":
@@ -2975,8 +2981,11 @@ def revisar_escena(frames: int) -> list[dict]:
                                                     [tuple(fila) for fila in visto @ giro], ag["r"] / p.s, (palma, dedos), polo)
                         serie.append((f, m["flexion"], m["desvio"], m["giro"]))
                         continue
-                    hombro, codo, mano = (p.j[f"{k}_{lado}"].matrix_world.translation for k in ("hombro", "codo", "mano"))
-                    pide = (tuple(codo - hombro), tuple(mano - codo), tuple(giro @ d), tuple(-(giro @ u)))
+                    hombro, codo, mano = (tuple(p.j[f"{k}_{lado}"].matrix_world.translation) for k in ("hombro", "codo", "mano"))
+                    # contra el brazo con que se puso lo que lleva: el de quien actúa cuelga a plomo y más abierto que el
+                    # del muñeco, y contra el antebrazo del muñeco su muñeca se leía de más (aviso falso en 119, 30 dic)
+                    alto, ante = manos_lab3d.rumbos_del_brazo(ag.get("brazos", {}).get(lado), f, hombro, codo, mano)
+                    pide = (alto, ante, tuple(giro @ d), tuple(-(giro @ u)))
                     serie.append((f, *manos_lab3d.doblez(*pide[1:], lado), manos_lab3d.giro(*pide, lado)))
                 for regla, cuadro, grados in manos_lab3d.revisar_munecas(serie):      # MUNECA_DOBLADA, MUNECA_DESVIADA, ANTEBRAZO_TORCIDO…
                     anota(regla, p.raiz.name, f"mano {lado}", hondo=grados, f=cuadro)

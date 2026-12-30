@@ -2475,6 +2475,134 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("PIEL_DE_PLASTICO", guia)
         self.assertIn("piel_lab3d", guia)
 
+    def test_el_pelo_de_las_fichas_lleva_hebras_y_no_es_una_pieza_lisa(self):
+        """Lista de SM, 15: «El cabello tiene una apariencia de pieza sólida». Los futbolistas de la lista llevan el peinado
+        de su ficha (`fichas_lab3d.peinado`): una cáscara esculpida en mechones, de un solo color liso y con el brillo
+        parejo; de cerca, los 12 peinados se veían como una pieza moldeada (30 dic). Cada peinado lleva ahora hebras pintadas
+        que corren por donde van sus mechones esculpidos (`pelo_lab3d.rumbo`), el surco entre dos mechones más oscuro y el
+        brillo repartido por hebra; los rizados y los que van al ras no tienen rumbo: van mates, con el hueco entre rizos
+        oscuro y grano fino (con hebras salían manchados). PELO_DE_UNA_PIEZA lo mide al vestir."""
+        from sports import pelo_lab3d as PL
+        # cada peinado de las fichas tiene su manera de pintarse: uno nuevo sin ella volvería a salir liso
+        for estilo in lab3d.PEINADOS | {"largo"}:
+            self.assertIn(PL.familia(estilo), PL.PINTA, estilo)
+        self.assertEqual({PL.familia(e) for e in ("corto", "raya", "peinado_atras", "entradas", "melena", "calvo", "cresta")}, {"lacio"})
+        self.assertEqual({PL.familia(e) for e in ("rizado", "rizado_largo", "afro")}, {"rizo"})
+        self.assertEqual({PL.familia(e) for e in ("rapado", "rasurado")}, {"ras"})
+        # las hebras corren por donde van los mechones esculpidos: la misma cuenta que ya daba el grueso de cada peinado
+        q = (0.031, -0.052, 0.071)                                       # un punto del cráneo, visto desde su centro (metros)
+        g = math.degrees(math.atan2(q[0], -q[1]))                        # su ángulo desde el frente
+        de_siempre = {"corto": (math.radians(g) + 5 * q[1], 9), "entradas": (math.radians(g) + 5 * q[1], 9),
+                      "melena": (math.radians(g), 15), "largo": (math.radians(g), 15), "calvo": (math.radians(g), 26),
+                      "peinado_atras": (math.atan2(q[0], q[2] + 0.03), 11), "raya": (math.atan2(q[1], q[2] + 0.04) + 0.25 * q[0] / 0.1, 10)}
+        for estilo, (s, k) in de_siempre.items():
+            self.assertAlmostEqual(PL.surco(*PL.rumbo(estilo, g, q)), abs(math.sin(k * s)) ** 0.7, places=12, msg=estilo)
+        self.assertAlmostEqual(PL.surco(*PL.rumbo("cresta", g, q)), abs(math.sin(95 * q[1])) ** 0.7, places=9)
+        for estilo in ("rizado", "rizado_largo", "afro", "rapado", "rasurado"):
+            self.assertIsNone(PL.rumbo(estilo, g, q), estilo)            # los rizos y el pelo al ras no tienen rumbo
+        # dónde lee el material la hebra de cada punto: lo mismo a lo largo de la hebra y distinto en la hebra de junto
+        arriba, abajo = PL.donde("melena", 40.0, (0.02, -0.03, 0.09)), PL.donde("melena", 40.0, (0.06, -0.07, -0.05))
+        self.assertEqual(arriba, abajo)                                  # la misma hebra, de la coronilla a la punta
+        junto = PL.donde("melena", 44.0, (0.02, -0.03, 0.09))
+        self.assertGreater(math.dist(arriba, junto), 0.05)
+        self.assertAlmostEqual(math.hypot(*arriba), 1.0, places=9)       # sobre un círculo: la cuenta no tiene costura
+        self.assertLess(math.dist(PL.donde("melena", 179.9, q), PL.donde("melena", -179.9, q)), 0.01)   # ni en la nuca
+        self.assertLess(math.dist(PL.donde("peinado_atras", 179.9, (0.0005, 0.09, -0.06)), PL.donde("peinado_atras", -179.9, (-0.0005, 0.09, -0.06))), 0.05)   # a 1 mm uno del otro
+        for a, b in zip(PL.donde("afro", 10.0, (0.01, 0.02, 0.03)), (0.1, 0.2, 0.3)):
+            self.assertAlmostEqual(a, b, places=12)                      # sin rumbo, el grano va en su lugar (decímetros)
+        # los números de la pintura
+        for fam, p in PL.PINTA.items():
+            self.assertLess(p["oscuro"], 1.0, fam)
+            self.assertGreater(p["claro"], 1.0, fam)
+            self.assertAlmostEqual((p["oscuro"] + p["claro"]) / 2, 1.0, delta=0.05, msg=fam)   # el pelo conserva el color de su ficha
+            self.assertGreaterEqual(p["claro"] / p["oscuro"], 1.4, fam)                        # una hebra se distingue de la de junto
+            self.assertGreaterEqual(min(p["aspera"]), 0.5, fam)
+            self.assertGreater(p["fina"], p["gruesa"], fam)
+        self.assertTrue(3.0 <= PL.milimetros("lacio", "fina") <= 6.0)     # más delgada parpadea con las 8 muestras de los videos
+        self.assertTrue(8.0 <= PL.milimetros("lacio", "gruesa") <= 25.0)  # más ancha vuelve a verse lisa
+        self.assertGreaterEqual(max(PL.PINTA["lacio"]["aspera"]) - min(PL.PINTA["lacio"]["aspera"]), 0.2)   # el brillo, por hebra
+        self.assertGreaterEqual(min(PL.PINTA["rizo"]["aspera"]), 0.7)     # el rizado y el pelo al ras, mates
+        self.assertGreaterEqual(min(PL.PINTA["ras"]["aspera"]), 0.7)
+        self.assertLessEqual(PL.PINTA["lacio"]["sombra"], 0.6)            # el surco entre dos mechones, más oscuro
+        self.assertLessEqual(PL.PINTA["rizo"]["sombra"], 0.5)
+        self.assertEqual(PL.PINTA["ras"]["relieve"], 0.0)                 # al ras no hay mechones que levantar
+        # la regla: como salía (un color liso, la aspereza igual en todo el pelo) y como sale
+        self.assertEqual(len(PL.falta(hebras=False, contraste=1.0, aspera=(0.55, 0.55))), 3)
+        for fam, p in PL.PINTA.items():
+            self.assertEqual(PL.falta(hebras=True, contraste=p["claro"] / p["oscuro"], aspera=p["aspera"]), [], fam)
+        self.assertEqual(len(PL.falta(hebras=True, contraste=1.1, aspera=(0.5, 0.85))), 1)      # hebras que no se distinguen
+        self.assertEqual(len(PL.falta(hebras=True, contraste=2.0, aspera=(0.55, 0.55))), 1)     # brillo parejo de plástico
+        self.assertEqual(PL.falta(hebras=True, contraste=2.0, aspera=(0.85, 0.85)), [])         # parejo pero mate: no brilla
+        self.assertNotIn("import bpy", (ROOT / "sports/pelo_lab3d.py").read_text(encoding="utf-8"))   # se prueba sin Blender
+        fichas = (ROOT / "sports/fichas_lab3d.py").read_text(encoding="utf-8")
+        peinado = fichas.split("\ndef peinado(")[1].split("\ndef ")[0]
+        self.assertIn("pelo_lab3d.rumbo(", peinado)                       # el esculpido y la pintura salen de la misma cuenta
+        self.assertIn("pelo_lab3d.donde(", peinado)
+        self.assertIn("_material_de_hebras(", peinado)
+        self.assertNotIn("_material_pelo(", peinado)                      # ningún peinado sale ya de un color liso
+        cascara = fichas.split("\ndef _cascara(")[1].split("\ndef ")[0]
+        for atributo in ('"hebra"', '"mechon"'):
+            self.assertIn(atributo, cascara)                              # cada punto de la cáscara sabe su hebra y su mechón
+        hebras = fichas.split("\ndef _material_de_hebras(")[1].split("\ndef ")[0]
+        for pieza in ("pelo_lab3d.PINTA", 'atributo("hebra")', 'atributo("mechon")', '"Base Color"', '"Roughness"'):
+            self.assertIn(pieza, hebras)
+        self.assertIn("pelo_lab3d.falta(", fichas.split("\ndef pelo_de_una_pieza(")[1].split("\ndef ")[0])
+        viste = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8").split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn("pelo_de_una_pieza(act)", viste)
+        self.assertIn("PELO_DE_UNA_PIEZA", viste)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("PELO_DE_UNA_PIEZA", guia)
+        self.assertIn("pelo_lab3d", guia)
+
+    def test_bajo_el_peinado_hay_cabeza_y_el_pelo_corto_llega_a_su_linea(self):
+        """Visto de atrás (30 dic), todo peinado corto de ficha dejaba una franja negra en la nuca y una orilla dentada
+        detrás de la oreja, y al calvo se le veía la coronilla hundida y de color de pelo. La causa, medida: el actor
+        esconde con su máscara el cuero cabelludo (194 vértices, de 1.57 m para arriba) porque su propio pelo lo tapa, y
+        el peinado de la ficha no lo tapaba entero: su cáscara bajaba 125 grados desde la coronilla y en la nuca la línea
+        del pelo se pasa a los 158.5, así que se cortaba 4.5 cm antes, con todo su grueso y a 1 cm de la cabeza. Quien
+        lleva peinado de ficha tiene ahora la cabeza entera debajo, y la cáscara de los peinados cortos baja hasta pasar
+        su línea. CABEZA_ABIERTA lo mide al vestir."""
+        from sports import pelo_lab3d as PL
+        # la cáscara baja lo que hace falta en la nuca, y no más de donde el molde de la cabeza se acaba por los lados
+        self.assertGreaterEqual(PL.NUCA, 158.5 + 0.5)
+        self.assertLess(PL.NUCA, 161.0)
+        # con el mismo paso entre anillos que siempre: lo esculpido de la coronilla para abajo no se mueve
+        self.assertEqual(PL.anillos(125.0), 90)
+        self.assertAlmostEqual((PL.NUCA - 1.0) / PL.anillos(PL.NUCA), 124.0 / 90, places=9)
+        self.assertGreater(PL.anillos(PL.NUCA), 90)
+        # la piel escondida de la cabeza es la de arriba del cuello: la de la ropa acaba en 1.43 y el cuero empieza en 1.57
+        self.assertTrue(1.44 < PL.CUERO < 1.56)
+        # la regla: como salía (la orilla a 10.4 mm de la cabeza y 194 vértices de cuero sin dibujar) y como sale
+        self.assertEqual(len(PL.abierta(orilla=0.0104, escondidos=194)), 2)
+        self.assertEqual(PL.abierta(orilla=-0.012, escondidos=0), [])
+        self.assertEqual(len(PL.abierta(orilla=0.0104, escondidos=0)), 1)         # la orilla al aire
+        self.assertEqual(len(PL.abierta(orilla=-0.012, escondidos=194)), 1)       # falta cabeza debajo
+        self.assertEqual(PL.abierta(orilla=0.0005, escondidos=0), [])              # medio milímetro no es orilla al aire
+        self.assertEqual(PL.abierta(orilla=None, escondidos=0), [])                # el pelo largo cuelga suelto
+        self.assertIn("10.4 mm", " ".join(PL.abierta(orilla=0.0104, escondidos=0)))
+        self.assertIn("194", " ".join(PL.abierta(orilla=None, escondidos=194)))
+        # el rasurado no acaba en escalón (su orilla se veía dentada): de su grueso a meterse en la cabeza va de corrido
+        self.assertAlmostEqual(PL.al_ras(0.02), 0.0025, places=6)                  # arriba de su línea, 2.5 mm de sombra de pelo
+        self.assertAlmostEqual(PL.al_ras(-0.02), -0.012, places=6)                 # abajo, metido en la cabeza
+        pasos = [PL.al_ras(a / 10000) - PL.al_ras((a - 1) / 10000) for a in range(-200, 201)]    # cada décima de milímetro
+        self.assertGreaterEqual(min(pasos), 0.0)
+        self.assertLess(max(pasos), 0.0005)                                        # antes brincaba 14.5 mm de un punto al de junto
+        fichas = (ROOT / "sports/fichas_lab3d.py").read_text(encoding="utf-8")
+        peinado = fichas.split("\ndef peinado(")[1].split("\ndef ")[0]
+        self.assertIn("pelo_lab3d.al_ras(", peinado)
+        self.assertIn("R._tapado(", peinado)                                       # la cabeza entera bajo el peinado
+        self.assertIn("pelo_lab3d.CUERO", peinado)
+        self.assertIn("pelo_lab3d.NUCA", peinado)
+        self.assertIn("pelo_lab3d.anillos(", peinado)
+        self.assertNotIn("125.0", peinado)                                         # ningún peinado corto se corta ya a los 125
+        abierta = fichas.split("\ndef cabeza_abierta(")[1].split("\ndef ")[0]
+        self.assertIn("pelo_lab3d.abierta(", abierta)
+        self.assertIn("R._escondidos(", abierta)                                   # medido en la malla como quedó
+        viste = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8").split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn("cabeza_abierta(act)", viste)
+        self.assertIn("CABEZA_ABIERTA", viste)
+        self.assertIn("CABEZA_ABIERTA", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
     def test_los_dedos_de_lo_que_se_agarra_no_cambian_donde_se_unen_los_trozos(self):
         """29 dic, al seguir cuadro por cuadro la mano de la raqueta: la forma de los dedos sobre algo delgado (la raqueta,
         el manubrio, la jabalina) se dejaba solo en el primer cuadro y en el último de los que se visten, y los de en
@@ -3781,6 +3909,36 @@ class Laboratorio(unittest.TestCase):
         viste = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
         self.assertIn("sostiene_el_cuello(", viste)
         self.assertIn("MANO_LEJOS_DE_LA_RAQUETA", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
+    def test_la_muneca_de_lo_que_se_lleva_se_mide_con_el_brazo_con_que_se_puso(self):
+        """Control de la cola con las medidas de los actores, 30 dic: MUNECA_DESVIADA en el peloteo de Roland Garros (119,
+        escena 3), 4.1 grados, del cuadro 90 al final. Aviso falso: quien actúa lleva la raqueta con su brazo, que cuelga
+        a plomo y más abierto que el del muñeco (`manos_lab3d.con_sus_hombros`), y el control medía su muñeca contra el
+        antebrazo del muñeco: leía 33 grados de extensión y 30 de desvío donde la mano va con 25 y 22 (armada como al
+        renderizar, la regla del vestir, que mide los huesos de quien actúa, no marcaba nada). La muñeca de lo que se lleva
+        se mide con los rumbos del brazo con que se puso (los `brazos` del agarre); sin ellos, con los del muñeco."""
+        from sports import manos_lab3d as M
+        puestos = {5: ((0.0, 0.0, -1.0), (0.0, -1.0, 0.0))}
+        hombro, codo, mano = (0.0, 0.0, 1.0), (0.2, 0.0, 0.7), (0.3, -0.3, 0.6)
+        self.assertEqual(M.rumbos_del_brazo(puestos, 5, hombro, codo, mano), ((0.0, 0.0, -1.0), (0.0, -1.0, 0.0)))
+        alto, ante = M.rumbos_del_brazo(puestos, 6, hombro, codo, mano)            # ese cuadro no se puso: los del muñeco
+        for medido, esperado in zip(alto + ante, (0.2, 0.0, -0.3, 0.1, -0.3, -0.1)):
+            self.assertAlmostEqual(medido, esperado, places=12)
+        self.assertEqual(M.rumbos_del_brazo(None, 5, hombro, codo, mano), M.rumbos_del_brazo({}, 5, hombro, codo, mano))
+        # por qué importa: la misma mano, medida contra un antebrazo que va 12 grados más cerrado, lee otra muñeca
+        alto, ante = (0.1, 0.0, -1.0), (0.0, -0.6, -0.8)
+        dedos, palma = M.mano_con(alto, ante, "r", 60.0, -24.6, -21.7)
+        flexion, desvio = M.doblez(ante, dedos, palma, "r")
+        self.assertAlmostEqual(flexion, -24.6, places=6)
+        self.assertAlmostEqual(desvio, -21.7, places=6)
+        self.assertEqual(M.sobra(flexion, desvio), 0.0)
+        c, s = math.cos(math.radians(12)), math.sin(math.radians(12))
+        del_muneco = (ante[0] * c + ante[2] * s, ante[1], -ante[0] * s + ante[2] * c)          # girado sobre la línea de la espalda al pecho
+        self.assertGreater(math.dist(M.doblez(del_muneco, dedos, palma, "r"), (flexion, desvio)), 5.0)
+        control = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8").split("\ndef revisar_escena(")[1]
+        self.assertIn('manos_lab3d.rumbos_del_brazo(ag.get("brazos", {}).get(lado), f, ', control)
+        self.assertNotIn("pide = (tuple(codo - hombro), tuple(mano - codo), tuple(giro @ d), tuple(-(giro @ u)))", control)
+        self.assertIn("rumbos_del_brazo", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
 
     def test_el_balon_a_dos_manos_cabe_en_la_muneca(self):
         """Lista del 28 dic, 147 («las muñecas presentan cambios angulares poco naturales», con el balón en las dos manos) y

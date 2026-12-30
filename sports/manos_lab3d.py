@@ -378,6 +378,18 @@ def brazo_con(hombro, brazo_alto, antebrazo, l_alto: float, l_ante: float) -> tu
     return _mas(_mas(hombro, _uni(brazo_alto), l_alto), _uni(antebrazo), l_ante)
 
 
+def rumbos_del_brazo(puestos, cuadro: int, hombro, codo, mano) -> tuple:
+    """(rumbo del brazo alto, rumbo del antebrazo) contra los que se mide la muñeca de la mano que lleva algo: los rumbos con
+    que se puso en ese cuadro (`puestos`: los `brazos` de su agarre) y, si no los hay, los del brazo del muñeco (`hombro`,
+    `codo`, `mano`). Quien actúa lleva lo suyo con su brazo, que cuelga a plomo y más abierto que el del muñeco
+    (`con_sus_hombros`): medida contra el antebrazo del muñeco, la muñeca que lleva la raqueta se leía 12 grados más
+    doblada de lo que va (MUNECA_DESVIADA falso en el peloteo de 119, control del 30 dic)."""
+    suyos = (puestos or {}).get(cuadro)
+    if suyos:
+        return tuple(suyos[0]), tuple(suyos[1])
+    return _mas(codo, hombro, -1.0), _mas(mano, codo, -1.0)
+
+
 def llevado(muneca, dedos, palma, largo: float, grueso: float, r: float) -> tuple:
     """El centro de lo que esa mano lleva en el puño (un mango de radio `r`): por delante de la palma, a `largo` de la
     muñeca a lo largo de la mano; `grueso` es lo que hay del hueso a la piel de la palma."""

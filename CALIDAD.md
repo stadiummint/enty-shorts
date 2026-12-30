@@ -149,8 +149,13 @@ cambia más de 28 grados la muñeca o 55 el giro). Se mide dos veces: en el cont
 distinto que el de quien lo actúa (`escena_lab3d.CUERPO`: el hombro, el brazo y la mano del muñeco, de Rain y de Snow), así que hay
 dos casos. Lo que la mano **lleva** (la raqueta, la pelota de quien lanza): el actor copia los rumbos del brazo con que se diseñó la
 jugada y la mano sale de su antebrazo con el giro y el doblez que se le dan, dentro de lo que caben; lo que lleva se pone desde el
-principio donde va a caer su puño (`PUNO_FUERA_DE_SU_LUGAR` si al vestirlo queda a más de 0.035 tamaños). Lo que la mano **va a
-buscar** (el balón a dos manos, el manubrio): el agarre se escoge con las medidas de quien actúa y el control mide lo que ese agarre le
+principio donde va a caer su puño (`PUNO_FUERA_DE_SU_LUGAR` si al vestirlo queda a más de 0.035 tamaños). El control mide esa
+muñeca contra el brazo con que se puso lo que lleva (`manos_lab3d.rumbos_del_brazo`, 30 dic), no contra el del muñeco: con las
+medidas de quien actúa, cuando la mano va baja el brazo entero se abre desde sus hombros y ya no va por donde el del muñeco. Medida
+contra el antebrazo del muñeco, la raqueta de quien gana el punto en 119 (escena 3) leía 33.1 y 29.6 grados donde la mano va con
+24.6 y 21.7, y el control marcó `MUNECA_DESVIADA` por 4.1 grados: aviso falso de la regla (armada como al renderizar, la regla que
+mide los huesos de quien actúa decía que sus muñecas cabían). Con las medidas del muñeco los números no cambian. Lo que la mano
+**va a buscar** (el balón a dos manos, el manubrio): el agarre se escoge con las medidas de quien actúa y el control mide lo que ese agarre le
 pide a él (`manos_lab3d.al_sostener`). `sostener_balon` escoge dónde va cada palma, cuánto suben los dedos, hacia dónde va el codo y
 cuánto se aleja el balón del pecho para que la muñeca quepa en `SOSTIENE` (20 de flexión, 45 de extensión, 15 y 25 de desvío) mientras
 lo mece y lo ofrece, con el codo abajo del hombro y sin que el antebrazo entre al tronco; `en_la_barra` hace lo mismo con el manubrio
@@ -198,6 +203,47 @@ antes y ninguna de las de después; en el cuadro 90 de cada una, de cerca, con l
 claro de la piel (percentil 99) pasó de 1.88 a 1.68 veces su mediana con Rain y de 1.45 a 1.40 con Snow. Es un cambio de acabado,
 no de modelado: la piel sigue lisa, sin poros ni arrugas. Se vieron cuadros fijos, no un video. Producción no cambia: `actor3d.py`
 no sabe de esto y el acabado solo se pone en `vestir_actores`, que es del laboratorio.
+
+El pelo de las fichas (lista de SM, 15; 30 dic). Los futbolistas de la lista llevan el peinado de su ficha
+(`fichas_lab3d.peinado`): una cáscara esculpida en mechones alrededor del cráneo, que salía de un solo color liso y con el brillo
+parejo. Abiertos de cerca los 12 peinados, de frente y de atrás, los 12 se veían como una pieza moldeada. Ahora cada peinado se
+pinta según su familia (`pelo_lab3d.PINTA`): los que se peinan con rumbo (corto, raya, peinado hacia atrás, entradas, melena, calvo
+y cresta) llevan hebras claras y oscuras del color de la ficha que corren por donde van sus mechones esculpidos (`pelo_lab3d.rumbo`
+es la misma cuenta para esculpir y para pintar; cada punto de la malla guarda su hebra y su mechón), el surco entre dos mechones
+más oscuro y la aspereza por hebra, para que el brillo no vaya parejo; los rizados y los que van al ras no tienen rumbo y van
+mates, con el hueco entre rizos oscuro y grano fino. `PELO_DE_UNA_PIEZA` lo mide al vestir (`fichas_lab3d.pelo_de_una_pieza`): un
+peinado sin hebras, con hebras que no se distinguen o con brillo parejo de plástico. Se probaron y no entraron: las hebras en los
+rizados y en el pelo al ras (salían como manchas), una orilla deshilachada en la frente (se probó cuando debajo no había cabeza y se
+veían huecos) y un brillo suave de pelusa en el rizado negro (casi no cambia). Comprobado el 30 dic: pintar no movió la malla de
+ninguno de los 12 (0 mm); los 12 llevan sus hebras y la regla no marca ninguno; estropeando el pelo a propósito de tres maneras
+(el color desligado, el material liso de antes, la malla sin su atributo), sí lo marca. Se abrieron los 12 de frente y de atrás, y
+siete más en rubio y en canoso, de cerca y con la luz del marcador de 111. Medido dentro del pelo, visto de atrás: la variación
+fina de la luz pasó de 6 a 11 % en los lacios (corto 6.4 a 10.9, raya 6.2 a 11.0, peinado hacia atrás 5.9 a 11.3) y los rizados
+salen la mitad de claros, porque cada rizo ya no refleja el cielo. Parpadeo: tres cuadros seguidos, enteros y con las 8 muestras de
+los videos, del marcador de 111 (escena 2) y de la pregunta de 147 (escena 0), antes y después: las hebras quedan en su lugar y el
+cambio de un cuadro al siguiente dentro de la cabeza no sube (2.6 y 2.3 % antes y después con el corto; 6.6 y 7.6 contra 6.7 y 7.8
+con la raya; con el rizado de 147 baja de 10.6 a 6.9, porque lo que bailaba era su brillo de plástico). A la distancia de esas
+tomas las hebras del pelo corto oscuro apenas se notan, y el rizado negro ya no brilla pero se lee como una masa oscura. Sigue
+siendo una cáscara esculpida: no lleva pelos sueltos. No se tocaron el pelo propio de Rain y de Snow, las cejas ni las barbas. Se
+vieron cuadros fijos, no un video.
+
+La cabeza bajo el peinado (30 dic; error que ya estaba y salió al ver el pelo de atrás). Todo peinado corto de ficha dejaba una
+franja negra en la nuca y una orilla dentada detrás de la oreja; al calvo se le veía la coronilla hundida y de color de pelo, y a
+las entradas, sus esquinas. La causa, medida: el actor esconde con su máscara el cuero cabelludo (194 vértices, de 1.57 m para
+arriba) porque su propio pelo lo tapa, y el peinado de la ficha no lo tapaba entero: su cáscara bajaba 125 grados desde la
+coronilla y, sobre el molde de la cabeza, la línea del pelo de la nuca (1.545 m) se pasa a los 158.5; se cortaba 4.5 cm antes, con
+todo su grueso y a 1 cm de la cabeza, y por debajo se veía el hueco. Ahora quien lleva peinado de ficha tiene la cabeza entera
+debajo (`peinado` destapa el cuero: `pelo_lab3d.CUERO`) y la cáscara de los peinados cortos baja hasta pasar su línea
+(`pelo_lab3d.NUCA`, con el mismo paso entre anillos, para que lo esculpido no se mueva); la orilla del rasurado, que salía en
+escalones, baja de corrido (`pelo_lab3d.al_ras`). `CABEZA_ABIERTA` lo mide al vestir (`fichas_lab3d.cabeza_abierta`): la orilla de
+un peinado corto a más de 1 mm por fuera de la cabeza, o cuero cabelludo que sigue escondido. Comprobado el 30 dic: en los 12
+peinados los anillos de antes no se movieron (0 mm; solo el rasurado, hasta 6.9 mm junto a su línea, que es el arreglo); la regla
+marca las 10 cáscaras cortas de antes (de 2.4 a 52.6 mm al aire) y ninguna de las de ahora, y marca el cuero si se vuelve a
+esconder. Se abrieron los 12 de atrás y cuatro (corto, calvo, entradas y rasurado) de frente, de lado y de atrás: ya no hay franja
+negra ni orilla dentada, y el calvo es calvo. Lo que queda: en el calvo, las entradas y el rasurado, de muy cerca (la cabeza a 440
+px) se nota una raya fina en la piel donde se juntan la malla de la cara y la del cuero cabelludo, porque la luz que pasa bajo la
+piel se corta en la orilla de cada malla; copiarle al cuero las normales de la cara no la quita. En el cuadro entero del marcador
+de 111, con las 8 muestras de los videos (la cabeza mide 170 px), no se distingue. Se vieron cuadros fijos, no un video.
 
 La mano que cuelga y el pantalón (lista de SM, 114 y L21). Producción pone la muñeca del actor donde la tiene el muñeco, que es más
 angosto, de torso más corto y sin short con vuelo. En la escena de Alemania y Austria (111) las manos que colgaban entraban de 37 a
@@ -756,6 +802,9 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D: con quien lo actúa, quien nada iba sin goggles (los del muñeco se esconden con él): 46 nadadores de la cola | Censo de la cola, 29 dic; la escena de los tres estilos de 154 armada como al renderizar, 30 dic | quien dobla a un muñeco con goggles los lleva puestos (`escena_lab3d._con_goggles`, `ropa_lab3d.ponerse_goggles`); regla `NADADOR_SIN_GOGGLES` al vestir |
 | Laboratorio 3D, control: aviso falso de `PIERNA_A_BRINCOS` en el último cuadro de una escena (un ciclista que pedalea parejo; el último cambio solo tenía un cuadro vecino y la pierna pasaba por el punto muerto) | Control de la cola, guion 148 escena 2, 30 dic; medido cuadro por cuadro | al último cambio le hace de vecino lo que el movimiento traía (`manos_lab3d.traia`); un brinco de verdad al final se sigue marcando (comprobado metiendo uno de 25 grados) |
 | Laboratorio 3D (159): la piel de quien actúa se veía de plástico: dejaba pasar de 0.37 a 0.39 de la luz que el actor trae bajo la piel (sale 2.6 veces más grande que como se hizo y esa luz se mide en unidades de la escena) y llevaba un brillo largo y parejo | Lista de SM del 28 dic; la pregunta de 119 (Rain) y la de 147 (Snow), cuadro 90 de cerca, 30 dic | `sports/piel_lab3d.py` (`acabar`): la luz bajo la piel a su tamaño, la mitad del brillo, más aspereza y vello fino; regla `PIEL_DE_PLASTICO` al vestir. Lo más claro de la piel pasó de 1.88 a 1.68 veces su mediana (Rain) y de 1.45 a 1.40 (Snow) |
+| Laboratorio 3D, control: aviso falso de `MUNECA_DESVIADA` (4.1 grados) con las medidas de quien actúa: el control medía la muñeca que lleva la raqueta contra el antebrazo del muñeco, y quien actúa la lleva con su propio brazo, que cuelga más abierto | Control de la cola con las medidas de los actores, guion 119 escena 3, 30 dic; medido cuadro por cuadro | la muñeca de lo que se lleva se mide contra el brazo con que se puso (`manos_lab3d.rumbos_del_brazo`); la escena da 0 errores con las dos medidas y con las del muñeco los números son los de antes |
+| Laboratorio 3D (15): el pelo de las fichas se veía de una pieza: una cáscara de un solo color liso y brillo parejo | Lista de SM del 28 dic; los 12 peinados de cerca, de frente y de atrás, 30 dic | `sports/pelo_lab3d.py` y `fichas_lab3d._material_de_hebras`: hebras que corren por donde van los mechones esculpidos, el surco entre mechones más oscuro y el brillo por hebra; rizados y al ras, mates y con grano; regla `PELO_DE_UNA_PIEZA` al vestir. En tres cuadros seguidos con las 8 muestras de los videos no parpadea |
+| Laboratorio 3D: bajo el peinado de la ficha no había cabeza: franja negra en la nuca de todo peinado corto (la cáscara se cortaba 4.5 cm antes de su línea, a 1 cm de la cabeza), orilla dentada detrás de la oreja, y la coronilla del calvo hundida y de color de pelo | Los 12 peinados vistos de atrás, 30 dic; medido contra el molde de la cabeza | el cuero cabelludo de quien lleva peinado de ficha se dibuja (`pelo_lab3d.CUERO`), la cáscara corta baja hasta pasar su línea (`pelo_lab3d.NUCA`) y la orilla del rasurado baja de corrido (`pelo_lab3d.al_ras`); regla `CABEZA_ABIERTA` al vestir. Queda una raya fina donde se juntan la cara y el cuero, que solo se nota de muy cerca |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -767,12 +816,14 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 - Sports (revisión del 27 dic): en voleibol, la voz habla de cuatro personas con toallas y se ve un balón, y el piso nunca sale mojado;
   los guantes de boxeo se repiten en todas las escenas; en los largos, curling, esquí y patinaje siguen sin su equipo ni su pista.
 - Laboratorio 3D, lista de SM del 28 dic: lo que **no** quedó corregido y sigue en el laboratorio (números de la lista). Modelado del
-  actor (3, 4, 7 a 15, 49 y 153; 26 y 37); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
-  va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); muñecas (59, 93 y 147); detalles del
-  taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118, 174, 175, 177 y 178); el
-  marcador flota sin poste (125); los otros futbolistas (127); 130; manos sobre el balón (133, 145, 146, 148 y 149); los números
-  mandan sobre la acción (142 y 184); piel, ropa y pelo del actor (159 a 161); 191; 205; contexto de la escena (223 a 226: la red de
-  1982 comparada con las fotos del partido sigue sin fuente). Corregidos a
+  actor (3, 10 a 14, 49 y 153; 26 y 37); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
+  va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); la muñeca de quien señala, medida con
+  quien actúa (59); detalles del taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118,
+  174, 175, 177 y 178); el marcador flota sin poste (125); los otros futbolistas (127); el contacto del balón con el cuerpo y con
+  los dedos (148 y 149); los números mandan sobre la acción (142 y 184); 191; 205; contexto de la escena (223 a 226: la red de
+  1982 comparada con las fotos del partido sigue sin fuente). De esa lista ya quedaron en la tercera tanda, del 29 y el 30 dic (arriba,
+  cada una con su regla): las manos (7, 8, 9, 133, 145 y 146), las muñecas (4, 93 y 147), la ropa (130, 160 y 161), la piel (159) y
+  el pelo (15). Corregidos a
   medias: 2, L7, 18, 22, 24, 89, 95, 105, 109, 110, 119, 128, 132, 143, 155, 156, 182, 192, 230 y L37. La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
   De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
