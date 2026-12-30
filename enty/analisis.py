@@ -80,13 +80,13 @@ def por_video(ya, ids: list[str], desde: str = "2026-12-01") -> tuple[dict, list
             try:
                 rep = ya.reports().query(ids="channel==MINE", startDate=desde, endDate=hoy, metrics=metricas,
                                          filters="video==" + ",".join(grupo), **agrupa).execute()
-            except Exception as exc:  # noqa: BLE001
+                columnas = [h["name"] for h in rep["columnHeaders"]]
+                filas = [dict(zip(columnas, fila)) for fila in rep.get("rows") or []]
+            except Exception as exc:  # noqa: BLE001 — la rechaza o contesta con otra forma
                 if str(exc)[:200] not in errores:
                     errores.append(str(exc)[:200])
                 continue
-            columnas = [h["name"] for h in rep["columnHeaders"]]
-            for fila in rep.get("rows") or []:
-                datos = dict(zip(columnas, fila))
+            for datos in filas:
                 out.setdefault(datos.pop("video", grupo[0]), {}).update(datos)
     return out, errores
 
@@ -97,13 +97,16 @@ def meta(ya, hoy: date | None = None) -> dict:
     90 días. De los videos largos y los directos, las horas vistas en los últimos 365; lo visto en Shorts no suma
     horas. El ritmo es el promedio de los 7 días que terminan en el último día con datos: YouTube los entrega con
     dos o tres días de atraso y manda en ceros los que aún no procesa."""
-    hoy = hoy or date.today()
     try:
-        rep = ya.reports().query(ids="channel==MINE", startDate=(hoy - timedelta(days=364)).isoformat(),
-                                 endDate=hoy.isoformat(), metrics="views,engagedViews,estimatedMinutesWatched",
-                                 dimensions="day,creatorContentType", sort="day").execute()
-    except Exception as exc:  # noqa: BLE001 — sin este dato el resto del reporte sale igual
-        return {"error": str(exc)[:200]}
+        return _medidor(ya, hoy or date.today())
+    except Exception as exc:  # noqa: BLE001 — sin este dato (YouTube rechaza la consulta o contesta otra cosa) el
+        return {"error": str(exc)[:200]}   # resto del reporte sale igual
+
+
+def _medidor(ya, hoy: date) -> dict:
+    rep = ya.reports().query(ids="channel==MINE", startDate=(hoy - timedelta(days=364)).isoformat(),
+                             endDate=hoy.isoformat(), metrics="views,engagedViews,estimatedMinutesWatched",
+                             dimensions="day,creatorContentType", sort="day").execute()
     cols = [h["name"] for h in rep["columnHeaders"]]
     filas = [dict(zip(cols, r)) for r in rep.get("rows", [])]
     for f in filas:   # YouTube escribe el tipo como SHORTS o shorts, VIDEO_ON_DEMAND o videoOnDemand

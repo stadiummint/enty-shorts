@@ -118,6 +118,11 @@ class Meta(unittest.TestCase):
         self.assertEqual(list(m), ["error"])
         self.assertIn("not supported", m["error"])
 
+    def test_si_youtube_contesta_algo_que_no_se_puede_sumar_lo_dice_y_no_truena(self):
+        # una celda vacía donde va un número: sin el medidor, el resto del reporte de la noche tiene que salir
+        m = analisis.meta(Analytics([["2026-12-26", "SHORTS", 7713, None, 1667]]), HOY)
+        self.assertEqual(list(m), ["error"])
+
 
 class DatosApi:
     """YouTube Data API de mentira: un canal con 56 suscriptores y los videos que se le pidan, en ceros."""
@@ -237,6 +242,18 @@ class LecturaDeYouTube(unittest.TestCase):
         yt = self._leer(AnalyticsPorVideo(rechaza="engagedViews"), ["VA"], detalle=["VA"])
         self.assertEqual(yt["_detalle"], {"VA": {"views": 3000, "averageViewDuration": 21, "averageViewPercentage": 80.0}})
         self.assertIn("engagedViews", yt["_detalle_error"])
+
+    def test_si_el_detalle_llega_con_otra_forma_lo_demas_sale_y_queda_dicho(self):
+        class SinEncabezados(AnalyticsPorVideo):
+            def execute(self):
+                if self.por_video(self.pedidos[-1]):
+                    return {"kind": "youtubeAnalytics#resultTable", "rows": [["VA", 3000, 2100]]}
+                return super().execute()
+
+        yt = self._leer(SinEncabezados(), ["VA", "VB"], detalle=["VA", "VB"])
+        self.assertEqual(yt["_detalle"], {})
+        self.assertIn("columnHeaders", yt["_detalle_error"])
+        self.assertEqual(yt["_meta"]["shorts_90"]["cuentan"], 4200)     # el medidor del canal sale igual
 
     def test_si_no_se_le_piden_videos_no_hace_consultas_de_mas(self):
         ya = AnalyticsPorVideo()
