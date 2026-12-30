@@ -609,6 +609,13 @@ def texto_en_la_cabeza(caja: tuple, cx: float, cy: float, rad: float, aire_minim
     return None
 
 
+def entran_los_textos(frames: int) -> int:
+    """El primer cuadro en que se miden el número y su palabra contra las cabezas: a la quinta parte de la escena, que es
+    cuando ya entraron. Lo usan el control (`escena_lab3d.revisar_textos`) y la cámara que escoge la toma
+    (`_malas_en_la_toma`): si cada uno contara por su lado, lo que el control mide y la cámara no vio quedaría en medio."""
+    return max(1, int(frames * 0.2))
+
+
 AIRE_DE_SOBRA = 0.8                   # con este aire sobre la coronilla de quien actúa (unidades del mundo), el número ya no sube
 
 

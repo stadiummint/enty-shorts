@@ -1614,6 +1614,11 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                 sc.frame_set(f)
                 hondo, tocan = A.hondura(act, ag["ruta"][f][0], ag["r"])
                 medido.append({"cuadro": f, "hondura": round(hondo / ag["r"], 3), "vertices_que_tocan": tocan})
+            if ag.get("al_pecho"):                           # y el que enseña, despegado de su ropa, con sus prendas ya dobladas (148)
+                claro, cuadro = A.claro_a_la_ropa(act, ag["ruta"], ag["r"], suyos)
+                if cuadro is not None:
+                    print(f"   {'✗ BALON_PEGADO_A_LA_ROPA' if claro < manos_lab3d.LEJOS_DE_LA_ROPA else '✓ el balón va despegado de la ropa:'} "
+                          f"{act.nombre} cuadro {cuadro}: lo más cerca, a {claro * 1000:.0f} mm suyos de su ropa", flush=True)
         if getattr(p, "pensativo", False):                   # el puño toca la barbilla y la otra mano sostiene el codo, medidos
             lejos = A.pensativo(act, [f for f in cuadros if p.pensativo[0] <= f < p.pensativo[1] + p.pensativo[2]], *p.pensativo[1:])
             peor = max(lejos, default=0.0)
@@ -1823,6 +1828,7 @@ def camaras(cam, r: dict, frames: int) -> None:
         X.repartir(P.PERSONAJES, FICHAS)
     quitar_lo_que_no_cabe(frames)
     despejar_marca(frames, [t[:2] for t in r.get("tomas") or [(1, frames)]])
+    _sombras_de_contacto(frames)
 
 
 def _camara_sin_freno(cam) -> None:
@@ -2424,6 +2430,15 @@ def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vecto
         for q, _quien in _raquetas():
             canto[q.name] = canto.get(q.name, 0) + (_de_cara(q, pos) < CANTO)
         out += _pelota_en_la_cara(pos, mira, lente, sc.frame_current, 12, 12)       # un bote entero alrededor de ese momento
+        if k == 0.0:
+            # los textos, además, en el primer cuadro en que los mide el control y con la cámara de ese cuadro: entre ese
+            # (el 20 % de la escena) y el cuarto de toma había un hueco, y en una toma que se aleja lo peor cae ahí (el
+            # «1935» del green le dejaba a quien actúa 3.8 % de aire sobre la coronilla, y lo menos son 4; 30 dic)
+            primero = lab3d.entran_los_textos(frames)
+            sc.frame_set(primero)
+            bpy.context.view_layer.update()
+            q = (primero - 1) / max(1, frames - 1)
+            out += _textos_malos(p0.lerp(p1, q), m0.lerp(m1, q), lente)
     # entre un momento y otro la cámara sigue en línea recta, y lo que no pide mover la escena (dónde corta el cuadro y si
     # algo se sale) se mide también ahí: una toma que bajaba de lado dejaba los pies en la orilla solo a media bajada
     for k in (i / 24 for i in range(1, 24) if i % 6):
@@ -2756,6 +2771,91 @@ def _rebote_gris(nt, a_la_vista=None) -> None:
     nt.links.new(mezcla.outputs[2], nt.nodes["Principled BSDF"].inputs["Base Color"])
 
 
+def _medidas(o) -> tuple:
+    """Lo que mide una malla en el mundo, dónde tiene el centro y a qué altura empieza y acaba, en este cuadro."""
+    esquinas = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    lo, hi = [min(e[k] for e in esquinas) for k in range(3)], [max(e[k] for e in esquinas) for k in range(3)]
+    return tuple(hi[k] - lo[k] for k in range(3)), ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2), lo[2], hi[2]
+
+
+def _translucido(o) -> bool:
+    """Si la pieza deja ver lo que tiene detrás: algún material suyo con la opacidad por debajo de 1 o conectada, con
+    transmisión, o armado a mano con un nodo transparente (la sombra pintada del aro)."""
+    for m in o.data.materials:
+        nt = m.node_tree if m else None
+        if nt is None:
+            continue
+        if any(n.type == "BSDF_TRANSPARENT" for n in nt.nodes):
+            return True
+        b = nt.nodes.get("Principled BSDF")
+        if b is None:
+            continue
+        paso = next((b.inputs[k] for k in ("Transmission Weight", "Transmission") if k in b.inputs), None)
+        if b.inputs["Alpha"].is_linked or b.inputs["Alpha"].default_value < 0.999 \
+                or (paso is not None and (paso.is_linked or paso.default_value > 0.001)):
+            return True
+    return False
+
+
+def _reciben_contacto() -> list:
+    """Lo que se oscurece junto a lo que lo toca: (pieza, material, clase de `suelo_lab3d.CONTACTO`). «piso» es lo que
+    sostiene: lo grande y tendido (`Z.sostiene`) y los apoyos (`Z.APOYOS`: el pedestal, la mesa, la repisa); «en_mano», los
+    balones y las pelotas (`Z.PELOTAS`), que se cargan y se tocan con los dedos. Se vean o no en este cuadro: un corte
+    entre tomas enseña después lo que ahora está escondido."""
+    bpy.context.view_layer.update()
+    out = []
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH":
+            continue
+        dx, dy, dz = _medidas(o)[0]
+        for m in o.data.materials:
+            if m is None or m.node_tree is None:
+                continue
+            if o.name.startswith(Z.PELOTAS):
+                out.append((o, m, "en_mano"))
+            elif m.name.startswith(Z.APOYOS) or Z.sostiene(m.name, o.name, dx, dy, dz):
+                out.append((o, m, "piso"))
+    return out
+
+
+def _oscurecen_de_mas(reciben: list, cuadros: list) -> list:
+    """Lo que le daría al piso una sombra de contacto que no es (`suelo_lab3d.oscurece_de_mas`): (pieza, por qué). Lo
+    pintado sobre lo que sostiene y lo translúcido que le queda al alcance, si los rayos de sombra todavía lo ven. Se mira
+    en varios cuadros: la onda de una gota espera bajo el piso y sube al charco cuando la gota cae."""
+    sc = bpy.context.scene
+    sostienen = list({o.name: o for o, _, que in reciben if que == "piso"}.values())
+    piezas = [(o, _translucido(o)) for o in sc.objects if o.type == "MESH" and o.visible_shadow and o.data.materials]
+    antes, out = sc.frame_current, {}
+    for f in cuadros:
+        sc.frame_set(f)
+        for o, deja_ver in piezas:
+            if o.name in out:
+                continue
+            (dx, dy, alto), (x, y), abajo, arriba = _medidas(o)
+            if not deja_ver and alto > Z.PLANA:
+                continue
+            piso = pies_lab3d.piso_bajo([q for q in sostienen if q is not o], (x, y, arriba + 0.01), ocultos=True)
+            por = Z.oscurece_de_mas(alto, min(dx, dy), None if piso is None else abajo - piso, deja_ver, o.visible_shadow)
+            if por:
+                out[o.name] = (o, por)
+    sc.frame_set(antes)
+    return list(out.values())
+
+
+def _sombras_de_contacto(frames: int) -> None:
+    """La sombra de contacto de la escena (lista del 28 dic: 157, 158 y 149; `suelo_lab3d.contacto`). Lo que sostiene y lo
+    que se carga se oscurecen junto a lo que los toca, y lo pintado sobre el piso y lo translúcido dejan de darle sombra,
+    que para el nodo sería la de algo macizo. Lo pintado es piso también: quien lo pisa le da su sombra. Va al final,
+    cuando ya está todo lo de la escena y cada material tiene armado su color."""
+    reciben = _reciben_contacto()
+    for o, por in _oscurecen_de_mas(reciben, _muestras(1, frames)):
+        o.visible_shadow = False
+        if por == "plana":
+            reciben += [(o, m, "piso") for m in o.data.materials if m is not None and m.node_tree is not None]
+    for _, m, que in reciben:
+        Z.contacto(m, que)
+
+
 def reservar_etiqueta(plan: dict, r: dict) -> None:
     """Deja el hueco de la palabra debajo del número y le pide a la cámara que lo vea. En la jugada de siempre el número
     está pegado a los atletas: ahí sube lo que ocupa el renglón. La palabra se escribe en el montaje (ES y EN)."""
@@ -2902,7 +3002,7 @@ def revisar_textos(frames: int) -> list[dict]:
         return out
     sc = bpy.context.scene
     pegados: dict = {}
-    for f in range(max(1, int(frames * 0.2)), frames + 1, 6):
+    for f in range(lab3d.entran_los_textos(frames), frames + 1, 6):
         sc.frame_set(f)
         for nombre, (a, b, c, d) in _cajas_de_textos(_ver).items():
             fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))
@@ -3072,6 +3172,17 @@ def revisar_escena(frames: int) -> list[dict]:
                     serie.append((f, *manos_lab3d.doblez(*pide[1:], lado), manos_lab3d.giro(*pide, lado)))
                 for regla, cuadro, grados in manos_lab3d.revisar_munecas(serie):      # MUNECA_DOBLADA, MUNECA_DESVIADA, ANTEBRAZO_TORCIDO…
                     anota(regla, p.raiz.name, f"mano {lado}", hondo=grados, f=cuadro)
+    for p in P.PERSONAJES:                            # el balón que alguien enseña con las dos manos va despegado de su pecho:
+        ag = getattr(p, "agarre", None)               # junto a la camiseta, de frente se veía recargado en ella (148)
+        if not (ag and ag.get("al_pecho")):
+            continue
+        lecturas = []
+        for f in sorted(ag["ruta"])[::3]:
+            sc.frame_set(f)
+            lecturas.append((f, tuple(p.torso.matrix_world.inverted() @ ag["ruta"][f][0] / p.s), ag["r"] / p.s))
+        pegado = manos_lab3d.pegado_al_pecho(lecturas)
+        if pegado:
+            anota("BALON_PEGADO_AL_PECHO", p.raiz.name, hondo=pegado[0], f=pegado[1])
     for p in P.PERSONAJES:                            # quien batea: ni el bate ni los puños junto a su cara (bateo_lab3d)
         if not getattr(p, "batea", None):
             continue
@@ -3103,6 +3214,11 @@ def revisar_escena(frames: int) -> list[dict]:
         if imagen is not None and imagen.image and Z.clase(bpy.path.abspath(imagen.image.filepath)) in Z.GRANO \
                 and not (nodos.get("grano_fino") and nodos["Principled BSDF"].inputs["Normal"].is_linked):
             anota("PISO_LISO", m.name)
+    reciben = _reciben_contacto()                     # la sombra de contacto (157, 158 y 149): la lleva lo que sostiene y lo
+    for nombre in sorted({m.name for _, m, _ in reciben if not Z.lleva_contacto(m)}):    # que se carga, y lo pintado sobre el
+        anota("SIN_SOMBRA_DE_CONTACTO", nombre)                                         # piso no le da una que no es
+    for o, por in _oscurecen_de_mas(reciben, _muestras(1, frames)):
+        anota("PIEZA_QUE_OSCURECE_EL_PISO", o.name, por)
     # el rumbo de cada brazo y de cada pierna y el giro del torso, cuadro por cuadro: ninguno cambia de golpe
     # (BRAZO_A_BRINCOS, PIERNA_A_BRINCOS y CUERPO_A_BRINCOS, 29 dic). Hay cambios que no salen en el video y no se
     # reportan: el del cuadro 0 (el de antes de abrir) al 1, el de un corte de cámara, que acomoda a quien sale en la toma

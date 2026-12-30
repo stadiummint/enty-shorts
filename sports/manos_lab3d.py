@@ -494,16 +494,79 @@ def mano_en_balon(lado: str, baja: float, sube: float) -> tuple:
     return (sx * math.cos(b), 0.0, -math.sin(b)), (arriba[0] * math.sin(a), -math.cos(a), arriba[2] * math.sin(a))
 
 
-def balon_al_pecho(t: float, radio: float) -> tuple:
-    """(centro, giro) del balón que alguien enseña con las dos manos, a los `t` segundos: visto desde su torso (+x a su
-    izquierda, -y al frente, z sobre la cadera) y en tamaños del personaje. Va a la altura del pecho, lo ofrece a la cámara
-    dos veces (lo adelanta y lo regresa) y lo mece como un volante. El giro son sus tres filas."""
-    ofrece = sum(_suave((t - t0) / 0.45) * (1 - _suave((t - t0 - 0.95) / 0.55)) for t0 in (0.9, 3.3))
-    centro = (0.012 * math.sin(1.1 * t), -(0.14 + radio) - 0.15 * ofrece - 0.008 * math.sin(1.7 * t),
+AL_PECHO = 0.22                 # del eje del cuerpo a la cara de atrás del balón que alguien enseña, en tamaños del personaje
+OFRECIDO = 0.07                 # y lo que lo adelanta al ofrecerlo: con los dos, el brazo llega a donde llegaba (0.14 y 0.15)
+DESPEGADO = 0.08                # lo menos que ese balón se separa del pecho (8 cm de una persona): más cerca, de frente se
+                                # veía recargado en la camiseta, y ni la tocaba (lista del 28 dic, 148)
+LEJOS_DE_LA_ROPA = 0.05         # y lo menos que queda de la ropa de quien lo actúa, en metros suyos (BALON_PEGADO_A_LA_ROPA)
+OFRECE = (0.9, 3.3)             # los segundos en que empieza a ofrecerlo a la cámara
+LO_ADELANTA = (0.45, 0.95, 0.55)    # lo que tarda en adelantarlo, cuándo empieza a regresarlo y lo que tarda en regresarlo
+MIRA_ANTES = 0.12               # la mirada sale antes que las manos: deja el balón, y vuelve a él, esto antes de que se mueva
+DESPEDIDA = 1.0                 # el último segundo de la escena ve a la cámara
+MIRADA_CORTA = 1.2              # de que baja la mirada al balón a que la sube, lo menos: más corta es un cabeceo
+SUBE_LA_MIRADA = 0.45           # lo que tarda en subirla para despedirse
+
+
+def ofrece_el_balon(t: float) -> float:
+    """Cuánto ofrece a la cámara el balón que enseña con las dos manos (de 0 a 1) a los `t` segundos: lo adelanta y lo
+    regresa, dos veces (`OFRECE`, `LO_ADELANTA`)."""
+    sale, vuelve, regresa = LO_ADELANTA
+    return sum(_suave((t - t0) / sale) * (1 - _suave((t - t0 - vuelve) / regresa)) for t0 in OFRECE)
+
+
+def se_despide(dura: float) -> float:
+    """El segundo en que quien enseña un balón deja de mirarlo para despedirse viendo a la cámara, en una escena que dura
+    `dura`: `DESPEDIDA` antes de que acabe. Si para entonces llevaría menos de `MIRADA_CORTA` de haber bajado la mirada
+    después de ofrecerlo, ya no la baja (sería un cabeceo): se despide desde antes de bajarla."""
+    desde = dura - DESPEDIDA
+    for t0 in OFRECE:
+        baja = t0 + LO_ADELANTA[1] - MIRA_ANTES      # cuando la mirada regresa al balón después de ofrecerlo
+        if baja - SUBE_LA_MIRADA <= desde < baja + MIRADA_CORTA:
+            return baja - SUBE_LA_MIRADA
+    return desde
+
+
+def ve_el_balon(t: float, dura: float) -> float:
+    """Cuánto mira el balón que enseña (de 0 a 1) a los `t` segundos de una escena que dura `dura`: lo mira mientras lo
+    tiene junto al pecho y lo gira; ve a la cámara cuando se lo ofrece (la mirada sale `MIRA_ANTES` de que las manos se
+    muevan) y al final, para despedirse (`se_despide`). Antes lo veía al empezar y, si la escena era larga, un momento a
+    media escena: el resto del tiempo lo giraba viendo a la cámara (lista del 28 dic: 34 y 150)."""
+    return (1.0 - ofrece_el_balon(t + MIRA_ANTES)) * (1.0 - _suave((t - se_despide(dura)) / SUBE_LA_MIRADA))
+
+
+def balon_al_pecho(t: float, radio: float, dura: float) -> tuple:
+    """(centro, giro) del balón que alguien enseña con las dos manos, a los `t` segundos de una escena que dura `dura`:
+    visto desde su torso (+x a su izquierda, -y al frente, z sobre la cadera) y en tamaños del personaje. Va a la altura del
+    pecho y despegado de él (`AL_PECHO`; `claro_al_pecho` nunca baja de `DESPEGADO`), lo ofrece a la cámara dos veces (lo
+    adelanta `OFRECIDO` y lo regresa) y lo mece como un volante mientras lo mira (`ve_el_balon`); con la mirada en la cámara
+    lo deja casi quieto, a tres décimas de lo que lo mece. El giro son sus tres filas."""
+    ofrece = ofrece_el_balon(t)
+    centro = (0.012 * math.sin(1.1 * t), -(AL_PECHO + radio) - OFRECIDO * ofrece - 0.008 * math.sin(1.7 * t),
               0.315 + 0.035 * ofrece + 0.01 * math.sin(2.2 * t))
-    mece, gira = 11 * math.sin(2.1 * t + 0.4), 8 * math.sin(1.5 * t)
+    vivo = 0.3 + 0.7 * ve_el_balon(t, dura)
+    mece, gira = 11 * vivo * math.sin(2.1 * t + 0.4), 8 * vivo * math.sin(1.5 * t)
     columnas = [_girar(_girar(e, (0.0, 0.0, 1.0), gira), (0.0, 1.0, 0.0), mece) for e in ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))]
     return centro, tuple(tuple(columnas[j][i] for j in range(3)) for i in range(3))
+
+
+def claro_al_pecho(centro, radio: float, tronco: dict | None = None) -> float:
+    """Lo que separa del pecho al balón que se sostiene al frente (`centro` visto desde el torso, en tamaños del personaje):
+    de su cara de atrás al frente del tronco (`TRONCO`), a la altura de su centro. Negativo: lo que entra."""
+    tronco = tronco or TRONCO
+    z0, z1 = tronco["z"]
+    z = min(max(centro[2], z0), z1)
+    grueso = tronco["radio"][0] + (tronco["radio"][1] - tronco["radio"][0]) * (z - z0) / (z1 - z0)
+    return -centro[1] - radio - tronco["fondo"] * grueso
+
+
+def pegado_al_pecho(lecturas: list) -> tuple | None:
+    """Lo que mide BALON_PEGADO_AL_PECHO: de `lecturas` = [(cuadro, centro, radio)] del balón que alguien enseña con las dos
+    manos (visto desde su torso, en tamaños del personaje), (lo que lo separa del pecho, cuadro) en el cuadro en que queda
+    más cerca, si es menos de `DESPEGADO`. None si va despegado de principio a fin."""
+    if not lecturas:
+        return None
+    claro, cuadro = min((claro_al_pecho(centro, radio), cuadro) for cuadro, centro, radio in lecturas)
+    return (claro, cuadro) if claro < DESPEGADO else None
 
 
 def al_sostener(quien: dict, lado: str, centro, rota, radio: float, mano, polo) -> dict:
@@ -528,7 +591,7 @@ def al_sostener(quien: dict, lado: str, centro, rota, radio: float, mano, polo) 
 BAJA = (0.0, 8.0, 16.0, 24.0)                   # la palma en el costado del balón: los grados abajo de su ecuador que se prueban
 SUBE = (-10.0, 0.0, 10.0, 20.0, 30.0)           # y los dedos, levantados del frente
 CODOS = ((0.45, 1.0, -0.6), (0.45, 0.6, -0.6), (0.75, 1.0, -1.0), (0.2, 0.25, -1.0), (0.75, 0.25, -0.6), (0.45, 0.0, -1.0))
-ADELANTA = (0.0, 0.03, 0.06)                    # lo que el balón se aleja del pecho, en tamaños del personaje
+ADELANTA = (0.0, 0.03, 0.06)                    # lo que el balón se aleja de más del pecho, en tamaños del personaje
 GIRO_COMODO = 60.0                              # lo que el antebrazo gira sin esfuerzo mientras sostiene algo
 ROZA = 0.01                                     # con su eje a menos de esto del tronco, el antebrazo ya lo toca
 

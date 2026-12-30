@@ -13,7 +13,7 @@ import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
-from sports import manos_lab3d
+from sports import manos_lab3d, ropa_lab3d
 
 ABAJO = Vector((0, 0, -1))                       # la palma en reposo (brazos en cruz) ve hacia abajo
 
@@ -527,6 +527,46 @@ def hondura(act, centro: Vector, r: float) -> tuple[float, int]:
     ev.to_mesh_clear()
     o.hide_viewport = escondida
     return peor, tocan
+
+
+def claro_a_la_ropa(act, ruta: dict, r: float, cuadros: list, muestras: int = 6) -> tuple:
+    """Lo que mide BALON_PEGADO_A_LA_ROPA: (metros de quien actúa, cuadro) de lo menos que queda entre el balón que enseña
+    con las dos manos (`ruta` = {cuadro: (centro, giro)} y radio `r`, en el mundo) y sus prendas (`ropa_lab3d._prendas`: la
+    playera, el pantalón y las mangas largas), como salen en el render: ya dobladas y con sus pliegues, sin subdividir, en
+    `muestras` de los `cuadros` que se visten y en el último. Negativo: lo que la tela entra en el balón. Sin prendas a la
+    vista o sin cuadros, (None, None). Mientras se mide, las prendas se evalúan; al terminar quedan como estaban."""
+    prendas = [o for _, o in ropa_lab3d._prendas(act)]
+    cuadros = sorted(f for f in cuadros if f in ruta)
+    if not prendas or not cuadros:
+        return None, None
+    sc = bpy.context.scene
+    antes = [(o, o.hide_viewport, [(m, m.show_viewport) for m in o.modifiers]) for o in prendas]
+    for o in prendas:
+        o.hide_viewport = False
+        for m in o.modifiers:
+            m.show_viewport = m.show_render and m.type != "SUBSURF"
+    mejor, cuadro0 = (None, None), sc.frame_current
+    try:
+        for f in sorted({*cuadros[::max(1, len(cuadros) // muestras)], cuadros[-1]}):
+            sc.frame_set(f)
+            dg = bpy.context.evaluated_depsgraph_get()
+            centro = Vector(ruta[f][0])
+            for o in prendas:
+                ev = o.evaluated_get(dg)
+                if ev.hide_render:
+                    continue                            # en este cuadro no se dibuja: hay tomas que esconden a quien actúa
+                me, mw = ev.to_mesh(), ev.matrix_world
+                cerca = (min(((mw @ v.co) - centro).length for v in me.vertices) - r) / act.s if me.vertices else None
+                ev.to_mesh_clear()
+                if cerca is not None and (mejor[0] is None or cerca < mejor[0]):
+                    mejor = (cerca, f)
+    finally:
+        for o, escondida, mods in antes:
+            o.hide_viewport = escondida
+            for m, se_ve in mods:
+                m.show_viewport = se_ve
+        sc.frame_set(cuadro0)
+    return mejor
 
 
 # ---------------------------------------------------------------- la mano suelta y la ropa
@@ -1284,13 +1324,6 @@ def _suave(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
-def _ve_el_balon(t: float, dura: float) -> float:
-    """Cuánto mira el balón que sostiene (de 0 a 1): al empezar, y otra vez a media escena, justo antes de volver a
-    ofrecerlo. Después de la primera mirada ya no lo volvía a ver (lista del 28 dic: 34 y 150)."""
-    otra = _suave((t - 2.55) / 0.3) * (1 - _suave((t - 3.15) / 0.35)) if dura > 4.2 else 0.0
-    return max(1 - _suave((t - 0.55) / 0.35), otra)
-
-
 # lo más que el blanco de los ojos se aparta del frente de la cara: el resto lo hace la cabeza. Estos actores giran los
 # ojos de más: con el blanco a 14° la pupila ya toca el párpado y a 20° el ojo queda en blanco
 OJOS = math.radians(8)
@@ -1323,11 +1356,13 @@ def ojos_a(act, blancos: dict, cuadros: list) -> None:
 
 
 def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira: float = 0.0) -> dict:
-    """De frente, con el balón entre las dos manos a la altura del pecho: lo mira, lo ofrece a la cámara (lo adelanta y lo
-    regresa, dos veces) y lo mece como un volante (balón, manos y brazos juntos: antes el balón giraba solo con las manos
-    quietas). Regresa la ruta del balón. Antes lo llevaba a la altura del cinturón, con los brazos casi estirados hacia
-    abajo y los codos hacia atrás: de frente cada brazo se veía como un tubo recto del hombro a la mano, y el balón no se
-    ofrecía (lista del 28 dic: L61, 231 y 5).
+    """De frente, con el balón entre las dos manos a la altura del pecho y despegado de él (`manos_lab3d.DESPEGADO`): lo
+    mira y lo mece como un volante (balón, manos y brazos juntos: antes el balón giraba solo con las manos quietas), y lo
+    ofrece a la cámara (lo adelanta y lo regresa, dos veces) viéndola a ella y con el balón casi quieto
+    (`manos_lab3d.ve_el_balon`). Regresa la ruta del balón. Antes lo llevaba a la altura del cinturón, con los brazos casi
+    estirados hacia abajo y los codos hacia atrás: de frente cada brazo se veía como un tubo recto del hombro a la mano, y
+    el balón no se ofrecía (lista del 28 dic: L61, 231 y 5); después, junto al pecho, a 4 cm de la camiseta, donde de
+    frente parecía recargado en ella (148), y girándolo con la mirada en la cámara (150).
 
     Cómo lo agarra se escoge con las medidas de `quien` lo va a actuar (`manos_lab3d.sostener_balon`): la palma en el
     costado del balón, los dedos hacia el frente y los codos hacia abajo, de modo que la muñeca se quede dentro de lo que
@@ -1338,7 +1373,8 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira
     s, sc = p.s, bpy.context.scene
     inc = 4.0
     cuadros = range(f0, f1 + 1)
-    pasos = [manos_lab3d.balon_al_pecho((f - f0) / fps, radio / s) for f in cuadros]
+    dura = (f1 - f0) / fps
+    pasos = [manos_lab3d.balon_al_pecho((f - f0) / fps, radio / s, dura) for f in cuadros]
     asi = manos_lab3d.sostener_balon(quien, pasos, radio / s)
     pasos = {f: ((c[0], c[1] - asi["adelanta"], c[2]), rota) for f, (c, rota) in zip(cuadros, pasos)}     # y qué tan lejos del pecho
     previo = {"l": None, "r": None}
@@ -1350,7 +1386,7 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira
             previo[lado], (kw[f"eul_hombro_{lado}"], kw[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, Vector(brazo["muneca"]) * s, previo[lado],
                                                                                          polo=asi["polos"][lado])
         t = (f - f0) / fps
-        ve = _ve_el_balon(t, (f1 - f0) / fps)                    # primero mira el balón y luego a la cámara
+        ve = manos_lab3d.ve_el_balon(t, dura)                    # mira el balón mientras lo gira; a la cámara, al ofrecerlo
         peso = math.sin(1.3 * t)
         p.pose(f, pos=Vector((pos[0] + 0.012 * s * peso, pos[1], p.alto_cadera)), mira=mira, inclina=inc, cabeza=16 * ve - 3 * (1 - ve),
                cabeza_gira=7 * ve + 3 * peso, pierna_l=2, pierna_r=2, rodilla_l=5, rodilla_r=5, abrep_l=-5, abrep_r=-5, tobillo_l=3, tobillo_r=3, **kw)
@@ -1362,8 +1398,8 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira
         c, rota = pasos[f]
         ruta[f] = (m @ (Vector(c) * s), m.to_3x3().normalized() @ Matrix(rota))
     sc.frame_set(1)
-    p.agarre = {"ruta": ruta, "r": radio, "manos": asi["manos"], "polos": asi["polos"]}
-    p.mirada = {f: (ruta[f][0], _ve_el_balon((f - f0) / fps, (f1 - f0) / fps)) for f in ruta}
+    p.agarre = {"ruta": ruta, "r": radio, "manos": asi["manos"], "polos": asi["polos"], "al_pecho": True}
+    p.mirada = {f: (ruta[f][0], manos_lab3d.ve_el_balon((f - f0) / fps, dura)) for f in ruta}
     return ruta
 
 

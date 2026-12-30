@@ -127,6 +127,11 @@ En el peloteo de tenis (`_revisar_peloteo`): `PELOTEO_EN_PENDULO`, `GOLPE_SIN_CO
 el dibujo que de verdad se ve desde la cámara (`_salto_detras`) y solo cuenta como línea lo que sigue derecho a los dos lados (`_es_linea`):
 una nube, el público o los ladrillos no. La cámara de quien habla (`dirigir`) mide cada toma con estas mismas reglas antes de elegirla
 (`_malas_en_la_toma`, en cinco momentos, y el corte del cuadro a lo largo de toda la toma) y se queda con la primera limpia.
+Los textos los mide además en el primer cuadro en que los mide el control (`lab3d.entran_los_textos`, 30 dic: a la quinta parte de
+la escena, que es cuando el número ya entró). La cámara los miraba a la cuarta parte de la toma, a la mitad, a tres cuartos y al
+final, y en una toma que se aleja lo peor cae antes: en el green de 100, con la talla nueva de quien actúa, el «1935» quedaba a 3.8 %
+del alto del cuadro de la cabeza en los cuadros 38 y 44 (lo menos son 4) y a 4.2 % ya en el 50; la cámara daba la toma por limpia y
+el control la marcaba.
 `python -m sports.lab3d --revisar --cola` tiene que dar 0 con el Blender del pull request (4.2): con el 5.2 algunas tomas cambian.
 En el pull request ese control tardó 37 minutos con las 335 escenas de la cola del 28 dic (antes de las reglas del encuadre, de 26 a
 29): el límite del trabajo `lab3d` pasó de 40 a 60 minutos. Si la cola crece, hay que partirlo en varios trabajos.
@@ -164,7 +169,16 @@ mide los huesos de quien actúa decía que sus muñecas cabían). Con las medida
 **va a buscar** (el balón a dos manos, el manubrio): el agarre se escoge con las medidas de quien actúa y el control mide lo que ese agarre le
 pide a él (`manos_lab3d.al_sostener`). `sostener_balon` escoge dónde va cada palma, cuánto suben los dedos, hacia dónde va el codo y
 cuánto se aleja el balón del pecho para que la muñeca quepa en `SOSTIENE` (20 de flexión, 45 de extensión, 15 y 25 de desvío) mientras
-lo mece y lo ofrece, con el codo abajo del hombro y sin que el antebrazo entre al tronco; `en_la_barra` hace lo mismo con el manubrio
+lo mece y lo ofrece, con el codo abajo del hombro y sin que el antebrazo entre al tronco. Ese balón va despegado del pecho de
+principio a fin (lista del 28 dic, 148: junto a la camiseta, de frente se veía recargado en ella y ni la tocaba):
+`manos_lab3d.claro_al_pecho` no baja de `DESPEGADO`, 8 cm de una persona; `balon_al_pecho` lo lleva a 0.22 del eje del cuerpo (antes
+0.14) y lo adelanta 0.07 al ofrecerlo (antes 0.15), así que el brazo llega a donde llegaba y el codo no se estira más. Y la mirada va
+con lo que hace (150): `manos_lab3d.ve_el_balon` lo mira mientras lo tiene junto al pecho y lo gira, y ve a la cámara cuando lo ofrece
+y para despedirse; con la mirada en la cámara el balón queda casi quieto, y si antes de despedirse apenas alcanzaría a bajar la
+mirada, no la baja (`se_despide`: sería un cabeceo). Reglas: `BALON_PEGADO_AL_PECHO` (control: a menos de `DESPEGADO` del tronco del
+muñeco) y, al vestir, `BALON_PEGADO_A_LA_ROPA` (a menos de 5 cm de la playera o del pantalón de quien actúa, con sus prendas ya
+dobladas: `actuacion_lab3d.claro_a_la_ropa`). El balón que se lleva bajo el brazo sí va pegado a la cadera y no se mide. `en_la_barra`
+hace lo mismo que `sostener_balon` con el manubrio
 (la palma encima y el codo donde ni la muñeca pasa de `EMPUNA` ni el antebrazo de su giro). Quien lanza: `CODO_CERRADO` (el camino de
 la mano no puede cerrar el codo a menos de 35 grados ni pasar por donde el codo da la vuelta) y la mano con la curva de
 `mano_al_lanzar`. En tenis, `MANO_LEJOS_DE_LA_RAQUETA` (en la espera la mano libre sostiene el cuello de la raqueta) y la raqueta de
@@ -480,13 +494,75 @@ espinilla; y en la «pose de reposo del muñeco» (`_reposo_muneco`) los dos que
   actor (esa pieza se dobla solo con el pie y el cuello, en parte con la espinilla). Con pantalón largo, al actor alto las puntas
   de la lengüeta y de las agujetas le asoman por la tela del tobillo: falta corregirlo.
 
+**La sombra de contacto** (30 dic; lista de SM del 28 dic, filas 157, 158 y 149: «las sombras de contacto de los zapatos son
+insuficientes», «las de los objetos pequeños pierden definición» y «falta profundidad en las sombras de contacto entre los dedos y
+el balón»). Las luces del laboratorio son anchas: su sombra es suave y no llega hasta la suela, así que el zapato, el pedestal, las
+patas de la mesa y la pelota se veían recortados sobre el piso aunque lo tocaran. Ahora lo que sostiene algo y lo que se carga se
+oscurecen junto a lo que los toca (`suelo_lab3d.contacto`): su material mide en cada punto cuánto cielo le tapa lo que tiene cerca
+(el nodo de oclusión de Cycles, 4 rayos por muestra) y con eso baja su color; la cuenta es `suelo_lab3d.tono_de_contacto`, sin
+Blender, y la leen las pruebas.
+
+- **A quién se le pone** (`escena_lab3d._reciben_contacto`). Al piso y a lo que hace de piso (`suelo_lab3d.sostiene`: lo que
+  `talla_lab3d.es_piso` cuenta como piso y es tendido; un telón con el público pintado no) y a lo que sostiene cosas sin ser piso
+  (`APOYOS`: el pedestal, la mesa y la madera del taller): lo que tape hasta 0.4 unidades, 17 cm de la persona, les quita hasta 9
+  décimas de su color, y solo en las caras que ven hacia arriba (sin esa condición, el pedestal blanco salía gris y con grano de la
+  mitad para abajo). Y a las pelotas (`PELOTAS`), en todas sus caras y con alcance corto, 0.08 unidades (3 cm): los dedos, la palma
+  y la camiseta les dejan su raya oscura, y la pelota se oscurece donde se apoya.
+- **Lo pintado sobre el piso no le hace sombra** (`suelo_lab3d.oscurece_de_mas`). Una raya de cal, la raya del putt, el aro del
+  hoyo, las rayas de los carriles y un charco son piezas delgadas puestas a ras del piso; para la oclusión tapan como cualquier
+  objeto y dejaban el piso de abajo y de junto oscurecido. Esas piezas dejan de dar sombra (a la vista no la daban: van a ras) y,
+  si son macizas, reciben la sombra de contacto como piso: un zapato sobre la raya la oscurece igual que al pasto. Lo translúcido a
+  ras del piso (las ondas y las coronas de la lluvia) también deja de darla.
+- **Solo para lo que ve la cámara** (`suelo_lab3d._solo_a_la_camara`). El material queda con dos sombreados mezclados por
+  «Is Camera Ray»: el que ve la cámara, con la sombra, y el de los rebotes, liso y con todo lo demás igual. Cycles se salta la rama que
+  pesa cero junto con lo que solo ella usa (`SVMCompiler::generate_multi_closure`, leído en el código de Blender 4.2 y 5.2), así
+  que la oclusión no se mide en cada rebote de la luz que cae en el piso, donde no se ve. La primera versión la medía en todos los
+  rayos, con 8 por muestra: a 60 % del tamaño de los videos alargaba el cuadro de 9 a 12 % y la di por buena; al tamaño de verdad
+  (1080 × 1920) eran de 25 a 49 % (dos escenas, con la máquina ocupada). Como queda, medido cuadro por cuadro a ese tamaño y con la
+  máquina libre: 2 % más en futbol de noche y cerca de 12 % en la pregunta de tenis, donde la cancha y el pedestal llenan casi
+  media imagen (cinco lecturas alternadas, 24.3 contra 21.6 segundos; entre una lectura y otra hay hasta 3 segundos de ruido).
+- **Cuándo se pone**: al final de `escena_lab3d.camaras`, que es lo último que corre igual al revisar que al renderizar: la
+  lluvia, la niebla, el marcador, la red, la bandera del hoyo, la costura de los balones y el fieltro llegan después de las luces.
+- **Reglas** (control, `revisar_escena`; corren en el pull request): `SIN_SOMBRA_DE_CONTACTO` (un material de piso, de apoyo o de
+  pelota que no la lleva, o que no la lleva solo para la cámara: `suelo_lab3d.lleva_contacto`) y `PIEZA_QUE_OSCURECE_EL_PISO` (una
+  pieza pintada o translúcida a ras del piso que todavía da sombra).
+- **Medido y visto el 30 dic.** Con la primera versión (8 rayos, en todos los rayos): control de toda la cola con el Blender
+  del pull request (4.2), 345 escenas y 0 errores; con el 5.2 y las medidas de los actores, armadas sin renderizar, 21 escenas de
+  10 deportes y de los guiones generales, 0 avisos de las dos reglas; y vistos, con y sin la sombra y con quien actúa, cuadros
+  fijos de 11 escenas a 648 × 1152: futbol de noche con el balón en la mano (152), tiro de esquina (132), la pregunta de tenis con
+  su pedestal, el taller y el riego (119), el green (100), quienes limpian el hielo (114), el tiro de básquetbol (120), el lodo
+  con lluvia (143), la pista (123) y la alberca (097). Zapatos, patas de la mesa, pedestal, pelotas, nieve, manguera y dedos
+  sobre el balón llevan su sombra pegada; las rayas, el hoyo y los charcos no oscurecen el piso; en la alberca solo cambia la raya
+  donde el piso topa con el muro. En el golfista, la orilla del zapato le quita al pasto de la cuarta a la tercera parte de su luz
+  y a poco más de medio ancho de zapato ya solo 2 %.
+  Con la versión final (4 rayos, solo para la cámara): armadas sin renderizar con el 5.2 y las medidas de los actores, cinco
+  escenas (la pregunta y el taller de 119, 152, 097 y 143), 0 errores y sus 15 materiales con la sombra solo para la cámara;
+  vistas otra vez seis de las once a 648 × 1152 (el green, el hielo, el tiro de esquina, el taller, el básquetbol y el lodo) y
+  tres al tamaño de los videos, 1080 × 1920 (la pregunta de tenis, el futbol de noche y el green). Se ve lo mismo que con la
+  primera; medido, oscurece menos: de 11 a 17 % menos en el taller y en la duela y 31 % menos en el hielo, donde el piso blanco
+  oscurecido también le quitaba luz de rebote a lo de junto. Ningún cuadro se aclara: lo más, 14 pixeles de los 2 millones del
+  cuadro quedan más claros por más de 6 de 255. El grano, al tamaño de los videos y medido en el green: lo que cada pixel de la
+  sombra se aparta de sus vecinos es 6.80 con 4 rayos, 6.79 con 8 y 6.77 con 16 (6.17 sin la sombra: lo que sube es su orilla, no
+  ruido); a 648 × 1152 y ampliada al doble se le ve un punteado que al tamaño de los videos no está. No titila: en tres cuadros
+  seguidos al tamaño de los videos y con sus 8 muestras, lo que cambia cada pixel de la sombra respecto de sus dos cuadros vecinos
+  es lo mismo con ella que sin ella (tenis: 1.02 de 255 con 8 rayos, 1.03 con 4 y 1.02 sin ella; futbol: 0.68, 0.69 y 0.70). Con
+  4 rayos en vez de 8 oscurece 8 % menos. La versión solo para la cámara salió idéntica, pixel por pixel, al prototipo con que la
+  medí. No se vio un video completo.
+- **Lo que queda.** Al medirse solo para la cámara, el piso oscurecido ya no le quita luz de rebote a lo que tiene junto: la orilla
+  de abajo del pedestal blanco queda un poco más clara que en la primera versión (se nota en la imagen de diferencias, no a simple
+  vista), y en un reflejo el piso sale sin su sombra de contacto. Junto a donde caen las gotas del riego queda una mancha muy
+  tenue. La ropa no la lleva: probada en la camiseta (el balón presentado de 111 y el balón en la cadera de 143), la dejaba
+  moteada y con grano, y la sombra que el balón le hace con las luces ya se ve sin ella.
+
 Lo que `escena_lab3d.py` cambia de producción al cargarse, sin editar sus archivos (solo con el laboratorio encendido): la búsqueda
 con que el muñeco abre el brazo (`Personaje._abre_sin_choque`) y `Personaje.pose`, que además anota lo que hizo cada cuadro; `paso`
 (la zancada); `parado`, `correr`, `paso`, `festejar`, `patear` y `dominadas` (los brazos sueltos); `_piernas_plantadas` y `_entre`;
 `parado` y `festejar` (arrancan desde donde quedó el muñeco); `batear` (la espera en guardia y los pies a ras del piso); `tirar_canasta`, `lanzar_y_atrapar`
 y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (marcan lo que cuelgan); `_pegar_a_mano` y
 `_entre_manos` de `escena3d` (anotan lo que cada mano lleva), y `doblar`, `_reposo_muneco` y `_contactos` de `actor3d.Actor` (los
-pies de quien actúa, arriba). Los errores que esas jugadas tienen en producción siguen en
+pies de quien actúa, arriba). Y al terminar de armar cada escena, la sombra de contacto les agrega nodos a los materiales que
+producción hizo para el piso, los apoyos y las pelotas (`cancha` y los demás: el sombreado liso queda como estaba para los
+rebotes), y a las piezas pintadas a ras del piso les quita el dar sombra. Los errores que esas jugadas tienen en producción siguen en
 `personaje3d.py`, que es con lo que se hacen los largos de Sports que ya se publican en 3D: agachado, el muñeco flota de 4 a 5 cm;
 el festejo cae 4.3 cm en un cuadro; el tiro de básquetbol, el paso de quien corre, quien avienta la pelota y el empalme entre dos
 jugadas dan los brincos de arriba, y el swing del bateador arranca a toda velocidad, corre las manos de 2.5 en 2.5 cm, se frena en
@@ -908,6 +984,10 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D, regla: aviso falso de `MEDIA_SOBRE_EL_ZAPATO` con Rain (de 5 a 11 puntos, hasta 5.2 mm, con las rodillas dobladas): contaba como cuero la calceta que su zapato trae cosida, que ya va teñida con el material de la media. Con ese aviso llegué a cambiar cómo se mueve la media junto a la orilla del zapato; al corregir la regla, el cambio no hacía falta y se quitó. Error de esta misma tanda | La regla nueva contra cinco versiones de la media en tres poses, 30 dic; rastreado punto por punto | lo que el zapato lleva del material de la media es media, no cuero (`ropa_lab3d.media_sobre_el_zapato`) |
 | Laboratorio 3D: con el tobillo muy doblado, la media de quien actúa le montaba la orilla del zapato (al actor alto, hasta 16.6 mm por atrás del talón en la patada; a la actriz chica, 14.4). Yo había anotado que la media corregida daba 0: era cierto solo en las tres poses en que la probé | La regla `MEDIA_SOBRE_EL_ZAPATO` corrida en más escenas, 30 dic: 088 (escena 1), 119 (escena 3), 120 (escena 1) y 132 (escena 3); vistas de cerca, la media tapa el cuello del zapato por un lado o por atrás | `ropa_lab3d._el_zapato_empuja` (el cuero empuja la media en cada cuadro, solo hacia adentro, hasta 1.5 mm por debajo de él), `_solo_el_cuero` (para el zapato de Rain, una copia sin su calceta cosida), `talla_lab3d.adentro` (lo que va del todo con el zapato no se empuja) y la malla de la media como su cara de afuera. Regla en 0 en las cuatro jugadas; visto en 18 cuadros fijos de cerca, antes y después |
 | Laboratorio 3D, regla: punto ciego de `MEDIA_SOBRE_EL_ZAPATO`. Miraba una sola vez, antes de recorrer los cuadros, si el zapato se dibuja; medida con la escena parada en una toma en que quien actúa no sale, no leía nada y lo daba por bueno. Al vestir no pasaba (las tomas se aplican después), pero la medida que corrí después de armar la escena decía 0 lecturas donde al vestir había marcado 14.4 mm. Error de esta misma tanda | La patada de 132 (escena 3), 30 dic: la protagonista sale del cuadro 1 al 44 y la toma siguiente es del arco; rastreado leyendo en cada cuadro si su media se dibuja | la regla mira en cada cuadro, ya evaluado, si la media y el zapato se dibujan, y solo se salta esos cuadros |
+| Laboratorio 3D, cámara: con la talla nueva de quien actúa (fila 105), el «1935» del green quedaba a 3.8 % del alto del cuadro de la cabeza del golfista en los cuadros 38 y 44 (lo menos son 4). Con la talla nueva el número quedó 3 milésimas del alto del cuadro más cerca de la cabeza; antes pasaba por media milésima (4.05 %). La causa: la cámara miraba los textos desde la cuarta parte de la toma (el cuadro 48 de 191) y el control desde la quinta (el 38), y los cuadros peores caían en ese hueco | Control con las medidas de los actores, guion 100 (escena 1), 30 dic; el aire entre el número y la cabeza medido cuadro por cuadro antes y después del cambio de talla | `lab3d.entran_los_textos`: una sola cuenta de desde qué cuadro se miden los textos, para la cámara (`_malas_en_la_toma`) y para el control (`revisar_textos`). La escena da 0 errores y lo menos que queda son 4.2 % |
+| Laboratorio 3D (157, 158 y 149): los zapatos, las patas de la mesa, el pedestal, las pelotas y lo que hay sobre el piso se veían recortados sobre él, sin sombra de contacto, y entre los dedos y el balón faltaba profundidad | Lista de SM del 28 dic; cuadros con y sin la sombra de 11 escenas de 9 guiones, 30 dic | `suelo_lab3d.contacto`: el piso, lo que hace de piso, los apoyos y las pelotas se oscurecen junto a lo que los toca, solo para lo que ve la cámara y con 4 rayos (de 2 a 12 % más de render por cuadro); lo pintado a ras del piso deja de dar sombra (`oscurece_de_mas`). Reglas `SIN_SOMBRA_DE_CONTACTO` y `PIEZA_QUE_OSCURECE_EL_PISO`. La ropa no la lleva: probada, moteaba la camiseta blanca |
+| Laboratorio 3D, cuatro errores míos al poner la sombra de contacto; ninguno llegó a un video. La escena de la alberca tronaba al armarse (el piso se buscaba también entre lo escondido: «Object 'Plane' has no evaluated mesh data»); los pisos del taller, que van uno sobre otro al mismo nivel, se quitaban la sombra entre sí; las gotas del riego, encogidas a cero antes de salir, contaban como pintura del piso; y el costo del render lo medí a 60 % del tamaño de los videos (de 9 a 12 % más por cuadro) y lo di por bueno: al tamaño de verdad eran de 25 a 49 % | Control de la cola y cuadros de 097, 119 y 152, 30 dic | `pies_lab3d.piso_bajo` no mira lo que no se ve; una pieza «plana» tiene que sobresalir del piso y tener ancho (`suelo_lab3d.oscurece_de_mas`); la sombra se mide solo para lo que ve la cámara (`_solo_a_la_camara`) y con 4 rayos: 2 % más en futbol de noche y cerca de 12 % en la pregunta de tenis, medido al tamaño de los videos, con la máquina libre y cinco lecturas alternadas |
+| Laboratorio 3D (148 y 150): quien enseña un balón con las dos manos lo llevaba junto al pecho, donde de frente parecía recargado en la camiseta (no la tocaba: quedaba de 36 a 46 mm de ella), y lo giraba viendo a la cámara: lo miraba al empezar y un momento a media escena | Lista de SM del 28 dic; el cierre de 111 medido con quien actúa y visto en 4 cuadros antes y 8 después, y el básquetbol de 103 y el voleibol de 104 en 3 cuadros cada uno, 30 dic | `manos_lab3d.balon_al_pecho` lo lleva despegado (`DESPEGADO`: 8 cm o más del pecho; con quien actúa queda de 82 a 93 mm de la camiseta del actor alto y de 106 a 118 del top de la actriz, y de 141 a 189 al ofrecerlo) y acorta lo que lo ofrece, para que el brazo llegue a donde llegaba; `ve_el_balon`: lo mira mientras lo gira y ve a la cámara al ofrecerlo y para despedirse, con el balón casi quieto. Reglas `BALON_PEGADO_AL_PECHO` (control; con el balón donde iba lo marca en el cuadro 85, a 3.7 cm del pecho) y `BALON_PEGADO_A_LA_ROPA` (al vestir). Probé antes ponerle sombra de contacto a la camiseta y la descarté: la moteaba. El balón bajo el brazo sigue pegado a la cadera (13 mm), sin cambio |
 
 ## Lo que sigue (para llegar a calidad de película)
 
@@ -922,11 +1002,12 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
   actor (3, 10 a 14, 49 y 153; 26 y 37); costura y acabado de los demás balones; el tercio de arriba vacío cuando la cámara de tenis
   va baja (46, L8 y 190); el gesto de «así de poquito» con los dedos para el «2» (56 y 199); la muñeca de quien señala, medida con
   quien actúa (59); detalles del taller (68 y 69); uniformes de época (112, 122, 123 y 218); 117; arquitectura de los estadios (118,
-  174, 175, 177 y 178); el marcador flota sin poste (125); los otros futbolistas (127); el contacto del balón con el cuerpo y con
-  los dedos (148 y 149); los números mandan sobre la acción (142 y 184); 191; 205; contexto de la escena (223 a 226: la red de
+  174, 175, 177 y 178); el marcador flota sin poste (125); los otros futbolistas (127); los números mandan sobre la acción (142 y
+  184); 191; 205; contexto de la escena (223 a 226: la red de
   1982 comparada con las fotos del partido sigue sin fuente). De esa lista ya quedaron en la tercera tanda, del 29 y el 30 dic (arriba,
   cada una con su regla): las manos (7, 8, 9, 133, 145 y 146), las muñecas (4, 93 y 147), la ropa (130, 160 y 161), la piel (159),
-  el pelo (15) y los zapatos que se enterraban (105). Corregidos a
+  el pelo (15), los zapatos que se enterraban (105), las sombras de contacto (157, 158 y 149), el balón junto al pecho (148) y la
+  mirada de quien lo enseña (150). Corregidos a
   medias: 2, L7, 18, 22, 24, 89, 95, 109, 110, 119, 128, 132, 143, 155, 156, 182, 192, 230 y L37. La propia lista dice que no
   pudo confirmar a 1080 px: 1, 38, 57, 91, 92, L40 y 208. Se revisaron cuadros fijos y la geometría, no un video completo ni el audio.
   De la segunda tanda (público, piso, cielo y portería) queda: la pista de atletismo y la carretera todavía no llevan grano (su piso
@@ -1005,7 +1086,8 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
   vio en el laboratorio el 24 dic. Pasar `futbol_lab3d.porteria` y `texturas_balon` a los largos es un cambio de producción.
 - Personaje con piel continua: hecho con Rain (`sports/actor3d.py`) y, en el laboratorio, con Snow. Falta: niños, y revisar en el control la malla del actor además del muñeco.
 - Expresiones de cara: hay sonrisa, alegría y asombro fijas por escena y la mirada sigue la cabeza; en el laboratorio además `amable`, `risa`,
-  parpadeo y cambios de cara durante la escena. Falta que la mirada siga al balón.
+  parpadeo y cambios de cara durante la escena, y la mirada va al balón que se enseña mientras se gira (`manos_lab3d.ve_el_balon`)
+  y a lo que se señala (`ojos_a`). Falta que la mirada siga al balón en las jugadas.
 - Texto grande que no se entiende: en la prueba de béisbol (guion 007) la escena de Costa Rica muestra «CRI». Un niño no
   lee siglas; el número grande debe ser una cifra o una palabra completa corta (o una bandera). Falta la regla que lo
   detecte en el guion antes de producirlo.

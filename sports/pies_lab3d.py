@@ -42,15 +42,17 @@ def pisos() -> list:
             if o.type == "MESH" and talla_lab3d.es_piso(o.name, o.dimensions.x, o.dimensions.y)]
 
 
-def piso_bajo(hay: list, punto) -> float | None:
+def piso_bajo(hay: list, punto, ocultos: bool = False) -> float | None:
     """La altura del piso que se ve bajo `punto` (mundo), en el cuadro en que está la escena: de lo que puede ser piso
     (`pisos`) y sale en el render, lo más alto que un rayo hacia abajo toca en una cara que ve hacia arriba. Va objeto por
     objeto: en el taller la cancha sigue ahí, oculta y a la misma altura que el piso del cuarto, y un solo rayo para toda
-    la escena se quedaba a veces en ella. None si no hay piso debajo."""
+    la escena se quedaba a veces en ella. None si no hay piso debajo. Con `ocultos` cuenta también el piso que no sale en
+    este cuadro (para lo que va pintado encima de él y sale cuando él). El que no está ni a la vista del programa (la
+    cancha de producción bajo la alberca) no tiene malla que medir: no cuenta."""
     dg = bpy.context.evaluated_depsgraph_get()
     punto, alto = Vector(punto), None
     for o in hay:
-        if o.hide_render:
+        if (o.hide_render and not ocultos) or not o.visible_get():
             continue
         al_mundo = o.matrix_world
         al_objeto = al_mundo.inverted()

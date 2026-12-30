@@ -3112,26 +3112,81 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("reposo = _parpados_de(act, f + df)", actuacion.split("def parpadear(")[1].split("\ndef ")[0])
 
     def test_los_ojos_van_a_lo_que_mira(self):
-        # sostenía el balón con la mirada en otra parte (lista del 28 dic: 34 y 150): lo mira al empezar y otra vez antes de
-        # volver a ofrecerlo, y los ojos acompañan a la cabeza sin girar de más (a 20° el ojo de estos actores queda en blanco)
+        # sostenía el balón con la mirada en otra parte (lista del 28 dic: 34 y 150). Primero se le puso una mirada al empezar
+        # y otra a media escena, si la escena era larga: a los 2.6 s, con el balón junto al pecho y girándolo, veía a la
+        # cámara (150 seguía igual). Ahora la mirada va con lo que hace: mientras lo tiene junto al pecho y lo gira, lo mira;
+        # ve a la cámara cuando se lo ofrece y para despedirse, y entonces lo deja quieto. Los ojos acompañan a la cabeza sin
+        # girar de más (a 20° el ojo de estos actores queda en blanco)
         import math
+        from sports import manos_lab3d as M
+        ve, ofrece = M.ve_el_balon, M.ofrece_el_balon
+        self.assertEqual(ve(0.0, 5.6), 1.0)
+        self.assertEqual(ve(1.5, 5.6), 0.0)                          # lo ofrece: a la cámara
+        self.assertEqual(ve(4.0, 5.6), 0.0)
+        self.assertGreater(ve(2.63, 5.6), 0.95)                      # otra vez junto al pecho: lo mira (antes, 0.18)
+        self.assertEqual(ve(3.0, 5.6), 1.0)
+        self.assertGreater(ve(2.63, 4.3), 0.95)                      # también en una escena corta (antes no lo volvía a ver)
+        for dura in (2.4, 3.5, 4.3, 5.6, 6.6):
+            for k in range(int(dura * 30) + 1):
+                t = k / 30
+                self.assertTrue(0.0 <= ve(t, dura) <= 1.0, (dura, t))
+                if ofrece(t) > 0.999:                                # ofrecido del todo: a la cámara (la mirada regresa
+                    self.assertLess(ve(t, dura), 0.15, (dura, t))    # al balón un instante antes de que las manos lo traigan)
+                if ofrece(t) == 0.0 and ofrece(t + M.MIRA_ANTES) == 0.0 and t <= M.se_despide(dura):
+                    self.assertEqual(ve(t, dura), 1.0, (dura, t))    # junto al pecho: lo mira
+            self.assertEqual(ve(dura, dura), 0.0, dura)              # y la escena termina viendo a la cámara
+            self.assertEqual(ve(dura - 0.4, dura), 0.0, dura)
+        # se despide un segundo antes de acabar; si para entonces apenas habría bajado la mirada, ya no la baja: en la escena
+        # de 5.6 s (el cierre de 111) bajaba a ver el balón a los 4.1 y la subía a los 4.6, un cabeceo
+        self.assertAlmostEqual(M.se_despide(6.6), 5.6)
+        self.assertAlmostEqual(M.se_despide(4.3), 3.3)
+        self.assertLess(M.se_despide(5.6), 3.3 + 0.95 - M.MIRA_ANTES - 0.44)
+        self.assertEqual(max(ve(k / 30, 5.6) for k in range(int(3.8 * 30), int(5.6 * 30) + 1)), 0.0)
+        self.assertEqual(ve(3.0, 3.5), 0.0)                          # en una escena corta tampoco alcanza
+        for d10 in range(20, 91):                                    # dure lo que dure: cada mirada al balón dura lo suyo
+            dura = d10 / 10
+            abajo = [ve(k / 30, dura) > 0.5 for k in range(int(dura * 30) + 1)] + [False]
+            desde = None
+            for k, lo_ve in enumerate(abajo):
+                if lo_ve and desde is None:
+                    desde = k
+                if not lo_ve and desde is not None:
+                    if desde > 0:                                    # (la primera es con la que abre la escena)
+                        self.assertGreaterEqual((k - desde) / 30, 0.8, (dura, desde / 30))
+                    desde = None
+            tope, dentro = 0.0, False
+            for v in [ve(k / 30, dura) for k in range(int(dura * 30) + 1)] + [0.0]:
+                if v > 0.0:
+                    tope, dentro = max(tope, v), True
+                elif dentro:                                         # ni una mirada a medias: si baja a verlo, lo ve
+                    self.assertGreater(tope, 0.95, dura)
+                    tope, dentro = 0.0, False
+        self.assertEqual(ofrece(0.0), 0.0)
+        self.assertEqual(ofrece(1.6), 1.0)
+        self.assertEqual(ofrece(2.6), 0.0)
+        self.assertEqual(ofrece(4.0), 1.0)
+
+        def mecido(t, dura):                                         # los grados que el balón va girado en las manos
+            giro = M.balon_al_pecho(t, 0.13, dura)[1]
+            return math.degrees(math.acos(max(-1.0, min(1.0, (giro[0][0] + giro[1][1] + giro[2][2] - 1) / 2))))
+        for dura in (4.3, 5.6, 6.6):                                 # lo gira mientras lo ve; con la mirada en la cámara, casi quieto
+            cuadros = [k / 30 for k in range(int(dura * 30) + 1)]
+            self.assertGreater(max(mecido(t, dura) for t in cuadros if ve(t, dura) == 1.0), 8.0, dura)
+            self.assertLess(max(mecido(t, dura) for t in cuadros if ve(t, dura) == 0.0), 4.5, dura)
         fuente = (ROOT / "sports" / "actuacion_lab3d.py").read_text(encoding="utf-8")
         arbol = ast.parse(fuente)
-        funciones = [n for n in arbol.body if isinstance(n, ast.FunctionDef) and n.name in ("_suave", "_ve_el_balon")]
-        mundo: dict = {}
-        exec(compile(ast.Module(funciones, []), "actuacion_lab3d", "exec"), mundo)
-        ve = mundo["_ve_el_balon"]
-        self.assertEqual(ve(0.0, 5.6), 1.0)
-        self.assertEqual(ve(1.5, 5.6), 0.0)                          # a la cámara
-        self.assertGreater(ve(3.0, 5.6), 0.9)                        # lo vuelve a ver antes de ofrecerlo otra vez (3.3 s)
-        self.assertEqual(ve(4.0, 5.6), 0.0)
-        self.assertEqual(ve(3.0, 3.5), 0.0)                          # en una escena corta no alcanza
         tope = next(n.value for n in arbol.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "OJOS")
         self.assertLessEqual(eval(compile(ast.Expression(tope), "OJOS", "eval"), {"math": math}), math.radians(10))
-        self.assertIn("p.mirada = ", fuente.split("def sostener(")[1].split("\ndef ")[0])
+        self.assertNotIn("_ve_el_balon", fuente)                     # la cuenta es una sola y vive en manos_lab3d
+        sostener = fuente.split("def sostener(")[1].split("\ndef ")[0]
+        self.assertIn("manos_lab3d.ve_el_balon(", sostener)
+        self.assertIn("p.mirada = ", sostener)
+        self.assertIn("manos_lab3d.balon_al_pecho((f - f0) / fps, radio / s, dura)", sostener)      # el balón sabe cuánto dura la escena
         escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn("p.mirada = ", escena.split("def senalar(")[1].split("\ndef ")[0])
         self.assertIn("A.ojos_a(act, p.mirada, cuadros)", escena.split("def vestir_actores(")[1].split("\ndef ")[0])
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("manos_lab3d.ve_el_balon", guia)
 
     def test_la_cabeza_se_mide_con_la_de_quien_actua(self):
         """Snow lleva la cabeza más arriba que Rain: con una sola medida, la de ella, un borde de la tribuna, un texto o la
@@ -3554,6 +3609,154 @@ class Laboratorio(unittest.TestCase):
         self.assertIn('elif m.name.startswith("lab_cal"):', luz)
         self.assertIn("Z.cal(m)", luz)
         self.assertIn('anota("PISO_LISO", m.name)', fuente.split("\ndef revisar_escena(")[1].split("\ndef ")[0])
+
+    def test_la_sombra_de_contacto_se_pega_a_lo_que_toca(self):
+        """157, 158 y 149 de la lista del 28 dic: «las sombras de contacto de los zapatos son insuficientes», «las de los
+        objetos pequeños pierden definición» y «falta profundidad en las sombras de contacto entre los dedos y el balón».
+        Las luces del estudio dan una sombra ancha y suave que no llega hasta la suela: lo que sostiene algo (el piso, un
+        pedestal, una mesa) y lo que se lleva en la mano se oscurecen junto a lo que los toca, según cuánto cielo les tapa
+        de cerca. Que el material de cada escena lo lleve de verdad lo mide `SIN_SOMBRA_DE_CONTACTO` con Blender."""
+        from sports import suelo_lab3d as Z
+        (metro,) = _constantes("futbol_lab3d.py", "METRO")
+        self.assertEqual(set(Z.CONTACTO), {"piso", "en_mano"})
+        for que, c in Z.CONTACTO.items():
+            self.assertEqual(Z.tono_de_contacto(1.0, que), 1.0, que)                # sin nada cerca, el color no cambia
+            self.assertAlmostEqual(Z.tono_de_contacto(0.0, que), 1.0 - c["fuerza"], msg=que)   # todo tapado: lo más oscuro
+            tonos = [Z.tono_de_contacto(k / 20, que) for k in range(21)]
+            self.assertEqual(tonos, sorted(tonos), que)                             # entre más tapado, más oscuro
+            self.assertGreater(Z.tono_de_contacto(0.0, que), 0.0, que)              # nunca negro del todo: no es un hoyo
+            self.assertGreaterEqual(c["muestras"], 4, que)                          # con menos, la sombra sale en granos
+            self.assertEqual(Z.tono_de_contacto(-0.3, que), Z.tono_de_contacto(0.0, que), que)
+            self.assertEqual(Z.tono_de_contacto(1.7, que), 1.0, que)
+        piso, mano = Z.CONTACTO["piso"], Z.CONTACTO["en_mano"]
+        self.assertTrue(0.10 * metro <= piso["alcance"] <= 0.25 * metro)            # de un palmo: lo que tapa un zapato
+        self.assertTrue(0.02 * metro <= mano["alcance"] <= 0.05 * metro)            # de un dedo: entre los dedos y el balón
+        # junto a la suela (un zapato tapa cosa de un tercio del cielo) el piso pierde más de la mitad de su color: eso
+        # es lo que faltaba; a un palmo (se tapa una vigésima parte) casi nada: la sombra no ensucia el piso
+        self.assertLessEqual(Z.tono_de_contacto(0.65), 0.45)
+        self.assertGreaterEqual(Z.tono_de_contacto(0.95), 0.8)
+        self.assertLessEqual(Z.tono_de_contacto(0.6, "en_mano"), 0.6)
+        lo, hi = piso["arriba"]
+        self.assertTrue(0.5 <= lo < hi <= 0.95)                                     # solo las caras que ven hacia arriba:
+        self.assertIsNone(mano["arriba"])                                           # una pared se ennegrecería junto al piso
+        fuente = (ROOT / "sports" / "suelo_lab3d.py").read_text(encoding="utf-8")
+        pone = fuente.split("\ndef contacto(")[1].split("\ndef ")[0]
+        for pieza in ('"ShaderNodeAmbientOcclusion"', '"contacto_ao"', 'c["alcance"]', 'c["muestras"]', 'operation="POWER"',
+                      'c["gama"]', '1.0 - c["fuerza"]', 'blend_type="MULTIPLY"', '"contacto"', '"Normal"',
+                      'if nt.nodes.get("contacto_ao")'):
+            self.assertIn(pieza, pone, pieza)
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        # se pone al final, cuando ya está todo en la escena (el grano del piso, la lluvia, la red, el fieltro de la pelota):
+        # `camaras` es lo último que hace el laboratorio antes de filmar o de revisar
+        ultimo = escena.split("\ndef camaras(")[1].split("\ndef ")[0]
+        self.assertTrue(ultimo.rstrip().endswith("\n    _sombras_de_contacto(frames)"), ultimo[-200:])
+        sombras = escena.split("\ndef _sombras_de_contacto(")[1].split("\ndef ")[0]
+        for pieza in ("_reciben_contacto()", "Z.contacto(m, que)"):
+            self.assertIn(pieza, sombras, pieza)
+        reciben = escena.split("\ndef _reciben_contacto(")[1].split("\ndef ")[0]
+        for pieza in ("Z.sostiene(", "Z.PELOTAS", '"en_mano"', '"piso"', "Z.APOYOS"):
+            self.assertIn(pieza, reciben, pieza)
+        self.assertEqual(set(Z.PELOTAS), {"balon", "pelota"})                       # lo que se carga y se toca con los dedos
+        control = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertIn('anota("SIN_SOMBRA_DE_CONTACTO"', control)
+        self.assertIn("_reciben_contacto()", control)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for pieza in ("SIN_SOMBRA_DE_CONTACTO", "suelo_lab3d.contacto", "tono_de_contacto"):
+            self.assertIn(pieza, guia, pieza)
+
+    def test_la_sombra_de_contacto_solo_se_mide_para_lo_que_ve_la_camara(self):
+        """Medida en todos los rayos, la sombra de contacto alargaba el render de 25 a 49 % al tamaño de los videos (30 dic,
+        dos escenas a 1080 × 1920; a 60 % de ese tamaño había medido de 9 a 12 % y lo di por bueno): el piso también se
+        sombrea cada vez que un rayo rebota en él, y ahí la sombra no se ve. El material lleva dos sombreados mezclados por
+        «Is Camera Ray»: el que ve la cámara, con la sombra, y el de los rebotes, liso, con todo lo demás igual (el dibujo,
+        el grano, el relieve, el brillo). Cycles se salta la rama que pesa cero junto con lo que solo ella usa
+        (`SVMCompiler::generate_multi_closure`, leído en el código de Blender 4.2 y 5.2), así que la oclusión solo se mide
+        en lo que se ve. Y con 4 rayos por muestra: se ve igual que con 8 y no titila más. Que el material de cada escena
+        quede así lo mide `SIN_SOMBRA_DE_CONTACTO` con Blender (`lleva_contacto`)."""
+        from sports import suelo_lab3d as Z
+        for que, c in Z.CONTACTO.items():
+            self.assertEqual(c["muestras"], 4, que)
+        fuente = (ROOT / "sports" / "suelo_lab3d.py").read_text(encoding="utf-8")
+        pone = fuente.split("\ndef contacto(")[1].split("\ndef ")[0]
+        self.assertIn("_solo_a_la_camara(nt, bsdf, mezcla)", pone)
+        solo = fuente.split("\ndef _solo_a_la_camara(")[1].split("\ndef ")[0]
+        for pieza in ('"BsdfPrincipled", "contacto_liso"', '"MixShader", "contacto_camara"', '"Is Camera Ray"',
+                      "zip(bsdf.inputs, liso.inputs)",            # el liso es el mismo sombreado, entrada por entrada,
+                      'liso.inputs["Base Color"]', "mezcla.inputs[6]",          # menos el color: el de antes de la sombra
+                      "camara.inputs[1]", "camara.inputs[2]",     # pesa cero el liso para la cámara y la sombra para lo demás
+                      "bsdf.outputs[0].links"):                   # y lo que salía del sombreado ahora sale de la mezcla
+            self.assertIn(pieza, solo, pieza)
+        self.assertLess(solo.index("liso.outputs[0], camara.inputs[1]"), solo.index("bsdf.outputs[0], camara.inputs[2]"))
+        lleva = fuente.split("\ndef lleva_contacto(")[1].split("\ndef ")[0]
+        for pieza in ('"contacto_camara"', '"contacto_liso"', '"Is Camera Ray"'):
+            self.assertIn(pieza, lleva, pieza)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("Is Camera Ray", guia)
+
+    def test_que_es_piso_para_la_sombra_de_contacto(self):
+        """Lo grande y tendido sostiene (la cancha, la pista, el piso de un cuarto, la nieve sobre el hielo); un telón, una
+        pared o unas gradas no, aunque midan lo mismo: llevan el público pintado y ocupan media imagen, y medirles la
+        sombra a cada punto costaría tiempo de render sin que se vea nada. El agua tampoco: no sostiene."""
+        from sports import suelo_lab3d as Z
+        self.assertTrue(Z.sostiene("cancha", "Plane", 47.2, 47.2, 0.0))
+        self.assertTrue(Z.sostiene("pista", "pista", 239.6, 60.0, 0.0))
+        self.assertTrue(Z.sostiene("lab_piso", "piso_cuarto", 22.0, 22.0, 0.0))
+        self.assertTrue(Z.sostiene("lab_nieve", "nieve_hielo", 26.0, 11.0, 0.0))
+        self.assertTrue(Z.sostiene("cancha", "Plane", 47.2, 47.2, 1.5))             # un montículo sigue siendo piso
+        self.assertFalse(Z.sostiene("tribuna", "Plane", 176.0, 0.0, 35.2))          # el telón, de pie
+        self.assertFalse(Z.sostiene("tribuna", "Plane", 176.0, 40.0, 0.0))          # y aunque estuviera tendido
+        self.assertFalse(Z.sostiene("gradas_lado", "tribuna_lado", 92.0, 70.0, 41.0))
+        self.assertFalse(Z.sostiene("gradas_cielo", "cielo_lab", 900.0, 0.0, 160.0))
+        self.assertFalse(Z.sostiene("lab_muro_tenis", "muro_fondo", 74.6, 0.3, 4.4))
+        self.assertFalse(Z.sostiene("agua.001", "agua", 122.6, 60.0, 0.0))
+        self.assertFalse(Z.sostiene("lab_cal", "linea", 12.0, 0.25, 0.008))         # una raya no es piso (va con lo plano)
+        self.assertFalse(Z.sostiene("lab_pedestal", "pedestal", 1.5, 1.5, 0.8))     # ni un pedestal: va con los apoyos
+        self.assertTrue(all(isinstance(n, str) and n for n in Z.APOYOS) and "lab_pedestal" in Z.APOYOS and "lab_mesa" in Z.APOYOS)
+
+    def test_lo_pintado_sobre_el_piso_no_le_hace_sombra_de_contacto(self):
+        """La sombra de contacto la da cualquier cosa que le tape el cielo de cerca al piso, y la cuenta como maciza. Una raya
+        de cal, que es una tira de 4 mm de alto puesta encima del pasto, se dibujaría una orilla oscura a los lados; y una
+        capa translúcida tendida a ras (el agua de un charco, la nieve raspada, la sombra pintada de una red) ennegrecería
+        todo el piso que tiene debajo. Lo plano tendido sobre el piso y lo translúcido no le dan sombra: se apagan para
+        los rayos de sombra, que es lo único que mira el nodo (intern/cycles/kernel/svm/ao.h: `scene_intersect_shadow`)."""
+        from sports import suelo_lab3d as Z
+        alcance = Z.CONTACTO["piso"]["alcance"]
+        # (alto de la pieza, su lado más corto, de su base al piso, si deja ver lo de atrás, si los rayos de sombra la ven)
+        self.assertEqual(Z.oscurece_de_mas(0.008, 0.25, 0.002, False, True), "plana")      # la raya de cal
+        self.assertEqual(Z.oscurece_de_mas(0.008, 0.25, -0.004, False, True), "plana")     # y si va medio metida en el pasto
+        self.assertEqual(Z.oscurece_de_mas(0.01, 0.04, 0.0, False, True), "plana")         # un guion de la línea del putt
+        self.assertEqual(Z.oscurece_de_mas(0.0, 29.4, 0.01, True, True), "translucida")    # la sombra pintada de la red
+        self.assertEqual(Z.oscurece_de_mas(0.25, 0.4, 0.1, True, True), "translucida")     # un vidrio parado cerca del piso
+        self.assertEqual(Z.oscurece_de_mas(0.0, 5.0, 0.0, True, True), "translucida")      # un charco a ras
+        self.assertIsNone(Z.oscurece_de_mas(0.008, 0.25, 0.002, False, False))             # ya apagada: no da sombra
+        self.assertIsNone(Z.oscurece_de_mas(0.0, 29.4, 0.01, True, False))
+        self.assertIsNone(Z.oscurece_de_mas(0.9, 0.9, 0.0, False, True))                   # un balón sí le da sombra al piso
+        self.assertIsNone(Z.oscurece_de_mas(0.2, 1.2, -0.03, False, True))                 # y un montón de nieve
+        # una gota que cae mide lo mismo de alto que de ancho: no es algo pintado, es una cosa chica y da su sombra
+        self.assertIsNone(Z.oscurece_de_mas(0.025, 0.025, 0.0, False, True))
+        # y la que ya cayó se queda a ras del piso encogida a nada (así la esconde el riego): no mide nada, no es una pieza
+        self.assertIsNone(Z.oscurece_de_mas(0.0, 0.0, 0.03, False, True))
+        # otro piso a la misma altura (la cancha, oculta bajo el piso del taller) no tiene orilla que dibujar; y un piso no
+        # se apaga: dejaría pasar la luz del cielo que llega de abajo
+        self.assertIsNone(Z.oscurece_de_mas(0.0, 22.0, 0.0, False, True))
+        self.assertIsNone(Z.oscurece_de_mas(0.008, 0.25, alcance + 0.5, False, True))      # una lona en alto queda fuera de alcance
+        self.assertIsNone(Z.oscurece_de_mas(0.0, 5.0, alcance + 0.5, True, True))
+        self.assertIsNone(Z.oscurece_de_mas(0.008, 0.25, None, False, True))               # sin piso debajo no hay a quién oscurecer
+        self.assertTrue(0.2 <= Z.ACHATADA <= 0.7)                                          # lo pintado es mucho más ancho que alto
+        self.assertTrue(0.01 <= Z.PLANA <= 0.06)                                    # de 4 mm a 2.5 cm de verdad: lo que es «pintado»
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        sombras = escena.split("\ndef _sombras_de_contacto(")[1].split("\ndef ")[0]
+        for pieza in ("_oscurecen_de_mas(", "o.visible_shadow = False"):
+            self.assertIn(pieza, sombras, pieza)
+        mide = escena.split("\ndef _oscurecen_de_mas(")[1].split("\ndef ")[0]
+        for pieza in ("Z.oscurece_de_mas(", "o.visible_shadow", "pies_lab3d.piso_bajo(", "_translucido("):
+            self.assertIn(pieza, mide, pieza)
+        control = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertIn('anota("PIEZA_QUE_OSCURECE_EL_PISO"', control)
+        self.assertIn("_oscurecen_de_mas(", control)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for pieza in ("PIEZA_QUE_OSCURECE_EL_PISO", "oscurece_de_mas"):
+            self.assertIn(pieza, guia, pieza)
 
     def test_la_red_de_la_porteria_cuelga_y_la_porteria_pisa_el_pasto(self):
         """141, 228, L57 y 135 de la lista del 28 dic: las mallas eran una cuadrícula tiesa, la orilla de abajo de la red se
@@ -4069,6 +4272,69 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("_a_la_superficie", guia)
         self.assertIn("centro de la palma", guia)
 
+    def test_el_balon_que_se_ensena_va_despegado_del_pecho(self):
+        """Lista del 28 dic, 148: «el balón parece apoyarse contra el abdomen sin una deformación perceptible de la camiseta».
+        Medido el 30 dic con quien actúa: no la tocaba, quedaba de 36 a 46 mm de la camiseta cuando lo tenía junto al pecho
+        (el camino lo ponía a centímetro y medio del tronco del muñeco, más lo que cada quien lo adelanta), y de frente se
+        veía recargado. Quien enseña un balón lo lleva en las manos, separado del cuerpo: ahora va a 8 cm o más, y lo que lo
+        ofrece se acorta para que el brazo no se estire más que antes."""
+        import math
+        from sports import manos_lab3d as M
+        grandes, = _constantes("escena_lab3d.py", "GRANDES")
+        s = 2.3
+        tronco = M.TRONCO
+        frente = tronco["fondo"] * (tronco["radio"][0] + (tronco["radio"][1] - tronco["radio"][0]) * (0.315 - tronco["z"][0])
+                                    / (tronco["z"][1] - tronco["z"][0]))
+        radio = grandes["balon"] / s
+        # del balón al frente del tronco, a la altura de su centro; negativo, lo que entra
+        self.assertAlmostEqual(M.claro_al_pecho((0.0, -(frente + radio + 0.05), 0.315), radio), 0.05, places=9)
+        self.assertAlmostEqual(M.claro_al_pecho((0.0, -(frente + radio - 0.02), 0.315), radio), -0.02, places=9)
+        self.assertLess(M.claro_al_pecho((0.0, -(0.14 + radio), 0.315), radio), 0.02)              # donde iba: a centímetro y medio
+        self.assertGreaterEqual(M.DESPEGADO, 0.08)
+        self.assertLessEqual(M.DESPEGADO, 0.12)
+        for nombre, radio_mundo in grandes.items():                    # todo el camino, con cada balón y lo que dure la escena
+            radio = radio_mundo / s
+            for dura in (2.4, 3.6, 4.3, 5.3, 6.6):
+                claros = [M.claro_al_pecho(M.balon_al_pecho(k / 30, radio, dura)[0], radio) for k in range(int(dura * 30) + 1)]
+                self.assertGreaterEqual(min(claros), M.DESPEGADO, (nombre, dura))
+                self.assertLess(min(claros), 0.10, (nombre, dura))     # junto al pecho, no con los brazos estirados
+                if dura > 2.0:
+                    self.assertGreater(max(claros), min(claros) + 0.06, (nombre, dura))           # y lo ofrece
+                # lo más lejos que llega no pasa de donde llegaba (0.14 + 0.15 del eje del cuerpo a su cara de atrás)
+                lejos = max(-M.balon_al_pecho(k / 30, radio, dura)[0][1] - radio for k in range(int(dura * 30) + 1))
+                self.assertLessEqual(lejos, 0.14 + 0.15 + 0.008 + 1e-9, (nombre, dura))
+        # la regla del control: del balón que alguien enseña, el cuadro en que queda más cerca del pecho, si es de menos
+        radio = grandes["balon"] / s
+        bien = [(k + 1, M.balon_al_pecho(k / 30, radio, 4.3)[0], radio) for k in range(130)]
+        self.assertIsNone(M.pegado_al_pecho(bien))
+        mal = [(f, (c[0], c[1] + 0.07 if f == 85 else c[1], c[2]), r) for f, c, r in bien]      # a los 2.8 s, junto al pecho
+        claro, cuadro = M.pegado_al_pecho(mal)
+        self.assertEqual(cuadro, 85)
+        self.assertAlmostEqual(claro, M.claro_al_pecho(mal[84][1], radio), places=9)
+        self.assertLess(claro, M.DESPEGADO)
+        self.assertIsNone(M.pegado_al_pecho([]))
+        # quien sostiene el balón deja dicho que lo lleva al pecho, y el control y el vestir lo miden
+        actuacion = (ROOT / "sports/actuacion_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn('"al_pecho": True', actuacion.split("\ndef sostener(")[1].split("\ndef ")[0])
+        self.assertNotIn('"al_pecho"', actuacion.split("\ndef al_costado(")[1].split("\ndef ")[0])     # bajo el brazo sí va pegado
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        control = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertIn('ag.get("al_pecho")', control)
+        self.assertIn("manos_lab3d.pegado_al_pecho(", control)
+        self.assertIn('anota("BALON_PEGADO_AL_PECHO", ', control)
+        vestir = escena.split("\ndef vestir_actores(")[1].split("\ndef ")[0]
+        self.assertIn('ag.get("al_pecho")', vestir)
+        self.assertIn("A.claro_a_la_ropa(act, ", vestir)
+        self.assertIn("✗ BALON_PEGADO_A_LA_ROPA", vestir)
+        self.assertIn("manos_lab3d.LEJOS_DE_LA_ROPA", vestir)
+        self.assertGreaterEqual(M.LEJOS_DE_LA_ROPA, 0.05)              # metros de quien actúa
+        mide = actuacion.split("\ndef claro_a_la_ropa(")[1].split("\ndef ")[0]
+        self.assertIn("ropa_lab3d._prendas(act)", mide)
+        self.assertIn("evaluated_get(", mide)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        for clave in ("BALON_PEGADO_AL_PECHO", "BALON_PEGADO_A_LA_ROPA", "manos_lab3d.claro_al_pecho", "DESPEGADO"):
+            self.assertIn(clave, guia)
+
     def test_el_balon_a_dos_manos_cabe_en_la_muneca(self):
         """Lista del 28 dic, 147 («las muñecas presentan cambios angulares poco naturales», con el balón en las dos manos) y
         4. El control del 29 dic lo midió en las 22 escenas de quien sostiene un balón: MUNECA_DESVIADA, de 47 a 58 grados
@@ -4101,10 +4367,10 @@ class Laboratorio(unittest.TestCase):
         self.assertLess(dedos[1], 0.0)
         # el balón de quien lo enseña: a la altura del pecho, lo adelanta hacia la cámara y lo regresa, y lo mece
         radio = grandes["balon"] / s
-        c0, g0 = M.balon_al_pecho(0.0, radio)
-        self.assertEqual(tuple(round(v, 6) for v in c0), (0.0, round(-(0.14 + radio), 6), 0.315))
-        self.assertLess(M.balon_al_pecho(1.6, radio)[0][1], c0[1] - 0.13)
-        self.assertGreater(M.balon_al_pecho(2.6, radio)[0][1], c0[1] - 0.03)
+        c0, g0 = M.balon_al_pecho(0.0, radio, 5.3)
+        self.assertEqual(tuple(round(v, 6) for v in c0), (0.0, round(-(0.22 + radio), 6), 0.315))
+        self.assertLess(M.balon_al_pecho(1.6, radio, 5.3)[0][1], c0[1] - 0.06)
+        self.assertGreater(M.balon_al_pecho(2.6, radio, 5.3)[0][1], c0[1] - 0.03)
         for a in range(3):
             for b in range(3):
                 self.assertAlmostEqual(sum(g0[a][k] * g0[b][k] for k in range(3)), 1.0 if a == b else 0.0, places=9)
@@ -4114,7 +4380,7 @@ class Laboratorio(unittest.TestCase):
         for nombre, quien in cuerpos.items():
             antes = 0.0
             for k in range(0, 160, 3):
-                centro, giro = M.balon_al_pecho(k / 30, radio)
+                centro, giro = M.balon_al_pecho(k / 30, radio, 5.3)
                 for lado, sx in (("l", 1), ("r", -1)):
                     m = M.al_sostener(quien, lado, centro, giro, radio, viejo[lado], (sx * 1.0, 0.25, -0.45))
                     antes = max(antes, M.sobra(m["flexion"], m["desvio"]))
@@ -4124,7 +4390,7 @@ class Laboratorio(unittest.TestCase):
             for radio_mundo in sorted({*grandes.values(), r_balon}):
                 for dura in (2.4, 3.6, 5.3, 6.6):
                     radio = radio_mundo / s
-                    pasos = [M.balon_al_pecho(k / 30, radio) for k in range(int(dura * 30) + 1)]
+                    pasos = [M.balon_al_pecho(k / 30, radio, dura) for k in range(int(dura * 30) + 1)]
                     asi = M.sostener_balon(quien, pasos, radio)
                     caso = (nombre, radio_mundo, dura)
                     # quien tiene la mano y el antebrazo más largos lo lleva un poco más lejos del pecho: si no, el antebrazo
@@ -4132,6 +4398,8 @@ class Laboratorio(unittest.TestCase):
                     self.assertIn(asi["adelanta"], M.ADELANTA, caso)
                     self.assertLessEqual(max(M.ADELANTA), 0.08)
                     pasos = [((c[0], c[1] - asi["adelanta"], c[2]), giro) for c, giro in pasos]
+                    for k, (centro, giro) in enumerate(pasos):                                    # despegado del pecho (148)
+                        self.assertGreaterEqual(M.claro_al_pecho(centro, radio), M.DESPEGADO, (*caso, k))
                     for lado, sx in (("l", 1), ("r", -1)):
                         palma, dedos = asi["manos"][lado]
                         self.assertGreater(sx * palma[0], math.cos(math.radians(35)), caso)      # en el costado: ni debajo ni detrás
@@ -4143,6 +4411,8 @@ class Laboratorio(unittest.TestCase):
                             self.assertEqual(m["falta"], 0.0, (*caso, lado, k))                   # la mano llega al balón
                             self.assertLess(m["codo"][2], quien["hombro"][2] - 0.05, (*caso, lado, k))      # el codo, abajo del hombro
                             self.assertLessEqual(m["hondo"], -M.ROZA, (*caso, lado, k))            # y el antebrazo, sin tocar el tronco
+                            hombro = (sx * quien["hombro"][0], quien["hombro"][1], quien["hombro"][2])
+                            self.assertLess(_angulo(hombro, m["codo"], m["muneca"]), 155.0, (*caso, lado, k))   # el codo, doblado: no un tubo (L61)
                             serie.append((k, m["flexion"], m["desvio"], m["giro"]))
                         self.assertEqual(M.revisar_munecas(serie), [], (*caso, lado))
                     (pl, dl), (pr, dr) = asi["manos"]["l"], asi["manos"]["r"]
@@ -5426,6 +5696,29 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("lab3d.sube_el_numero", guia)
         self.assertIn("lab3d.texto_en_la_cabeza", guia)
 
+    def test_la_camara_mide_los_textos_desde_donde_los_mide_el_control(self):
+        """30 dic, al repetir el control con la talla nueva de quien actúa: el «1935» del green le dejaba al golfista 3.8 %
+        del alto del cuadro de aire sobre la coronilla (lo menos son 4) en los cuadros 38 y 44 de 191, y la cámara había
+        dado la toma por limpia. El control mide los textos desde el 20 % de la escena (ahí ya entraron) y la cámara los
+        miraba en el 25, el 50, el 75 y el 100 %: en una toma que se aleja el aire crece de principio a fin (3.8, 3.8, 4.2,
+        4.5… 6.2 %) y lo peor caía justo en el hueco. Con la talla de antes daba 4.05 %: pasaba por 5 diezmilésimas. La
+        cámara mide los textos también en el primer cuadro en que los mide el control, con la cámara de ese cuadro."""
+        from sports import lab3d
+        self.assertEqual(lab3d.entran_los_textos(191), 38)
+        self.assertEqual(lab3d.entran_los_textos(150), 30)
+        self.assertEqual(lab3d.entran_los_textos(3), 1)                         # nunca antes del primer cuadro
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        control = fuente.split("\ndef revisar_textos(")[1].split("\ndef ")[0]
+        self.assertIn("for f in range(lab3d.entran_los_textos(frames), frames + 1, 6):", control)
+        self.assertNotIn("frames * 0.2", fuente)                                # un solo lugar dice desde cuándo
+        toma = fuente.split("\ndef _malas_en_la_toma(")[1].split("\ndef ")[0]
+        self.assertIn("primero = lab3d.entran_los_textos(frames)", toma)
+        self.assertIn("sc.frame_set(primero)", toma)
+        self.assertIn("(primero - 1) / max(1, frames - 1)", toma)               # la cámara de ese cuadro, no la del cuarto de toma
+        self.assertEqual(toma.count("_textos_malos("), 2)
+        guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
+        self.assertIn("lab3d.entran_los_textos", guia)
+
     def test_quien_actua_pisa_con_su_suela_y_no_con_el_tobillo_del_muneco(self):
         """30 dic, fila 105 de la lista del 28 dic («Los zapatos del futbolista parecen penetrar el terreno»). Medido con
         los dos actores, con sus mallas como se ven: producción (`actor3d.Actor._contactos`) pone el tobillo de quien actúa
@@ -6017,6 +6310,9 @@ class Laboratorio(unittest.TestCase):
         busca = fuente.split("\ndef pisos(")[1].split("\ndef ")[0] + fuente.split("\ndef piso_bajo(")[1].split("\ndef ")[0]
         self.assertIn("talla_lab3d.es_piso(o.name, o.dimensions.x, o.dimensions.y)", busca)
         self.assertIn("hide_render", busca)                         # el piso oculto no cuenta, aunque esté a la misma altura
+        # ni el que no está ni a la vista del programa (la cancha de producción bajo la alberca): no tiene malla que medir
+        # y el rayo truena («Object 'Plane' has no evaluated mesh data», 30 dic, al buscar el piso de lo que va pintado)
+        self.assertIn("not o.visible_get()", busca)
         self.assertIn(".ray_cast(", busca)
         self.assertIn("talla_lab3d.PISO_VE_ARRIBA", busca)
         self.assertNotIn("scene.ray_cast", busca)                   # objeto por objeto: el rayo de la escena se queda en el piso oculto
@@ -6098,6 +6394,14 @@ class Laboratorio(unittest.TestCase):
             self.assertLess(im.getextrema()[1], 170)                                # sin una sola raya blanca
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn('sede.get("tipo") == "springfield"', fuente)
+
+
+def _angulo(a, b, c) -> float:
+    """Los grados del ángulo en `b` entre los tramos que van a `a` y a `c` (180: en línea recta)."""
+    import math
+    u, v = [a[i] - b[i] for i in range(3)], [c[i] - b[i] for i in range(3)]
+    coseno = sum(x * y for x, y in zip(u, v)) / (math.sqrt(sum(x * x for x in u)) * math.sqrt(sum(x * x for x in v)))
+    return math.degrees(math.acos(max(-1.0, min(1.0, coseno))))
 
 
 def _cuerpos() -> dict:
