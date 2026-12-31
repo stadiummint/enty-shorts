@@ -2410,9 +2410,18 @@ def _texto_en_la_cabeza(caja: tuple, p, ver) -> tuple | None:
 TEXTO_EN_CABEZA = {"cara": "la cara", "pegado": "encima de la cabeza"}
 
 
+def _mano_en_el_texto(caja: tuple, p, ver) -> int:
+    """Cuántas manos de `p` tocan ese texto con la yema de los dedos (`lab3d.toca_el_texto`)."""
+    tocan = 0
+    for lado in "lr":
+        codo, mano = (p.j[f"{n}_{lado}"].matrix_world.translation for n in ("codo", "mano"))
+        tocan += lab3d.toca_el_texto(caja, tuple(ver(mano + (mano - codo).normalized() * 0.16 * p.s))[:2])
+    return tocan
+
+
 def _textos_malos(pos: Vector, mira: Vector, lente: float) -> list:
     """[(quién, «el número» o «la palabra», dónde)] si desde esa cámara un texto tapa una cara o queda pegado a una coronilla:
-    la misma cuenta del control (`revisar_textos`). La palabra «MILÍMETROS» quedaba a 3.7 % del alto del cuadro de la
+    la misma cuenta del control (`revisar_textos`), o si su mano lo toca (158, 30 dic). La palabra «MILÍMETROS» quedaba a 3.7 % del alto del cuadro de la
     cabeza de quien señala en una toma que el director daba por limpia."""
     def ver(q):
         return _a_cuadro(pos, mira, lente, Vector(q))
@@ -2424,6 +2433,8 @@ def _textos_malos(pos: Vector, mira: Vector, lente: float) -> list:
             mal = _texto_en_la_cabeza(caja, p, ver)
             if mal:
                 out.append((p.raiz.name, "el número" if nombre == "NUMERO" else "la palabra", TEXTO_EN_CABEZA[mal[0]]))
+            if _mano_en_el_texto(caja, p, ver):
+                out.append((p.raiz.name, "el número" if nombre == "NUMERO" else "la palabra", "la mano"))
     return out
 
 
@@ -3127,11 +3138,8 @@ def revisar_textos(frames: int) -> list[dict]:
                     # pegado a la del alemán (L45 y L51); y la yema del dedo no toca el texto (L56 y 137)
                     if mal:
                         pegados.setdefault((f"{nombre}_PEGADO_A_LA_CABEZA", nombre.lower(), p.raiz.name), []).append((f, mal[1]))
-                    for lado in "lr":
-                        codo, mano = (p.j[f"{n}_{lado}"].matrix_world.translation for n in ("codo", "mano"))
-                        mx, my = _ver(mano + (mano - codo).normalized() * 0.16 * p.s)
-                        if a - 0.012 < mx < c + 0.012 and b - 0.012 < my < d + 0.012:
-                            pegados.setdefault((f"MANO_TOCA_{nombre}", nombre.lower(), p.raiz.name), []).append((f, 0.0))
+                    for _ in range(_mano_en_el_texto((a, b, c, d), p, _ver)):
+                        pegados.setdefault((f"MANO_TOCA_{nombre}", nombre.lower(), p.raiz.name), []).append((f, 0.0))
     for (regla, a, b), fs in pegados.items():
         if len(fs) >= 2:
             out.append({"regla": regla, "cuadro": fs[0][0], "a": a, "b": b, "hondura": round(min(h for _, h in fs), 3)})

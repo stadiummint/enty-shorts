@@ -400,6 +400,20 @@ class Laboratorio(unittest.TestCase):
         self.assertNotIn("None if _oculto(p)", pasos)            # quien no se ve sigue teniendo su pose, que sirve de vecina
         self.assertIn("callados", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
 
+    def test_la_camara_ve_la_mano_que_toca_el_numero(self):
+        """30 dic, Zamorano (158, escena 2, con muñecos): el director dio por limpia una toma en la que la yema de quien señala
+        la bandera acababa encima del «1998». El control lo medía y la cámara no: los dos usan ya la misma cuenta."""
+        from sports import lab3d
+        caja = (0.3, 0.1, 0.7, 0.2)
+        self.assertTrue(lab3d.toca_el_texto(caja, (0.5, 0.15)))
+        self.assertTrue(lab3d.toca_el_texto(caja, (0.705, 0.15)))             # a un pelo de la orilla también
+        self.assertFalse(lab3d.toca_el_texto(caja, (0.72, 0.15)))
+        self.assertFalse(lab3d.toca_el_texto(caja, (0.5, 0.22)))
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        for quien in ("_textos_malos", "revisar_textos"):
+            self.assertIn("_mano_en_el_texto(", escena.split(f"\ndef {quien}(")[1].split("\ndef ")[0], quien)
+        self.assertIn("lab3d.toca_el_texto(", escena.split("\ndef _mano_en_el_texto(")[1].split("\ndef ")[0])
+
     def test_al_abrir_lo_que_ya_se_mueve_no_es_un_brinco(self):
         """30 dic, los corredores de 156 (escena 4): PIERNA_A_BRINCOS de 4.31 grados del cuadro 1 al 2. La escena abre ya
         corriendo y antes del cuadro 1 no hay pose (el cambio del 0 al 1 es cero), y justo ahí la pierna de atrás llegaba a su

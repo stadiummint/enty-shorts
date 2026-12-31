@@ -823,6 +823,12 @@ def cuadros_del_texto(frames: int) -> list:
     return list(range(entran_los_textos(frames), frames + 1, 6))
 
 
+def toca_el_texto(caja: tuple, punta: tuple) -> bool:
+    """¿La yema de una mano queda encima de un texto, o a un pelo de él? Los dos vistos en el cuadro, de 0 a 1."""
+    (a, b, c, d), (x, y) = caja, punta
+    return a - 0.012 < x < c + 0.012 and b - 0.012 < y < d + 0.012
+
+
 def entran_los_textos(frames: int) -> int:
     """El primer cuadro en que se miden el número y su palabra contra las cabezas: a la quinta parte de la escena, que es
     cuando ya entraron. Lo usan el control (`escena_lab3d.revisar_textos`) y la cámara que escoge la toma
