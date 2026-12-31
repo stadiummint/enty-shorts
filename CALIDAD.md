@@ -437,8 +437,8 @@ queda de estatua (`bateo_lab3d.asentado`: respira, pasa el peso de una pierna a 
 acabar el swing producción lo ponía a festejar con brincos y el bate colgado de una mano, `escena_lab3d._con_el_bate_en_la_mano`
 deja el `parado` de producción para todos menos para quien batea con este swing, que ya quedó posado hasta el último cuadro. Límite
 conocido: una cámara más a la derecha del bateador y alta todavía vería el bate junto a la cara (queda limpio desde 6 grados a su
-izquierda con cualquier altura); la regla juzga cada escena con su cámara de verdad. El swing de golf de producción no sale en
-ninguna de las 15 escenas de golf de la cola del 29 dic (100, 112 y 138): no se tocó.
+izquierda con cualquier altura); la regla juzga cada escena con su cámara de verdad. El swing de golf de producción se
+reemplazó el 30 dic, con el primer guion que lo pide (160): `golf_lab3d`.
 
 Los pies de quien actúa (30 dic, fila 105 de la lista: «Los zapatos del futbolista parecen penetrar el terreno»). Medido con las
 mallas de los dos actores, cada 6 cuadros, en 15 escenas de 7 deportes: la suela bajaba del piso de 56 a 196 mm de la persona en
@@ -671,7 +671,7 @@ con que el muñeco abre el brazo (`Personaje._abre_sin_choque`) y `Personaje.pos
 (la zancada); `parado`, `correr`, `paso`, `festejar`, `patear` y `dominadas` (los brazos sueltos); `_piernas_plantadas` y `_entre`;
 `parado` y `festejar` (arrancan desde donde quedó el muñeco); `batear` (la espera en guardia y los pies a ras del piso); `tirar_canasta`, `lanzar_y_atrapar`
 y `swing_bate` (reemplazadas); `bate`, `bate_beisbol`, `palo_golf` y `raqueta` (marcan lo que cuelgan); en hockey, `batear` y `bate` (reemplazadas: el
-disparo con las dos manos y su palo) y el disco de `balon` y `tiro` de `escena3d`; `_pegar_a_mano` y
+disparo con las dos manos y su palo); en golf, `palo_golf` y `swing_golf` (reemplazadas: `golf_lab3d`) y el disco de `balon` y `tiro` de `escena3d`; `_pegar_a_mano` y
 `_entre_manos` de `escena3d` (anotan lo que cada mano lleva), y `doblar`, `_reposo_muneco` y `_contactos` de `actor3d.Actor` (los
 pies de quien actúa, arriba). Y al terminar de armar cada escena, la sombra de contacto les agrega nodos a los materiales que
 producción hizo para el piso, los apoyos y las pelotas (`cancha` y los demás: el sombreado liso queda como estaba para los
@@ -1086,6 +1086,9 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Laboratorio 3D: el palo del portero de hockey quedaba a 36 mm de la mano de quien lo actúa; los dedos sobre la raqueta o el manubrio cambiaban de forma donde se unen dos pedazos del video | Reglas nuevas del vestir, 29 dic | `manos_lab3d.al_alcance`; la forma de los dedos va en cada cuadro; reglas `COSA_FUERA_DE_LA_MANO` y `DEDOS_A_BRINCOS` |
 | Laboratorio 3D: con quien lo actúa, quien nada iba sin goggles (los del muñeco se esconden con él): 46 nadadores de la cola | Censo de la cola, 29 dic; la escena de los tres estilos de 154 armada como al renderizar, 30 dic | quien dobla a un muñeco con goggles los lleva puestos (`escena_lab3d._con_goggles`, `ropa_lab3d.ponerse_goggles`); regla `NADADOR_SIN_GOGGLES` al vestir |
 | Laboratorio 3D, control: aviso falso de `PIERNA_A_BRINCOS` en el último cuadro de una escena (un ciclista que pedalea parejo; el último cambio solo tenía un cuadro vecino y la pierna pasaba por el punto muerto) | Control de la cola, guion 148 escena 2, 30 dic; medido cuadro por cuadro | al último cambio le hace de vecino lo que el movimiento traía (`manos_lab3d.traia`); un brinco de verdad al final se sigue marcando (comprobado metiendo uno de 25 grados) |
+| Laboratorio 3D: quien juega golf llevaba las manos abiertas a 41 mm del palo, el palo se le perdía detrás de la espalda en cuanto pegaba y un zapato se hundía 29 mm | Control de la cola con actores, guion 160 escena 3, 30 dic; visto en cuadros | el golpe es otro, de medio recorrido, con las dos manos cerradas en el palo y los pies plantados de principio a fin (`golf_lab3d.py`; lo posa `hockey_lab3d._con_el_palo`, el mismo del disparo de hockey). La prueba recorre cuadro por cuadro muñecas, codos y alcance de los tres cuerpos, y que el palo no entre al pasto |
+| Laboratorio 3D, control: aviso falso de `MARCA_ENCIMADA` en un campo de golf (un reflector detrás de la marca, donde el fondo son lomas y no hay ninguno) | Control de la cola, guion 160 escena 3, 30 dic | `LAMPARAS` solo queda encendida si el telón de verdad los pinta |
+| Laboratorio 3D, control: aviso falso de `PIERNA_A_BRINCOS` al abrir (quien abre la escena ya corriendo, con la pierna de atrás justo en su tope) | Control de la cola, guion 156 escena 4, 30 dic; medido cuadro por cuadro | al primer cambio que se ve le hace de vecino lo que el movimiento venía haciendo (`escena_lab3d._lo_que_venia`); un brinco de verdad al abrir se sigue marcando |
 | Laboratorio 3D (159): la piel de quien actúa se veía de plástico: dejaba pasar de 0.37 a 0.39 de la luz que el actor trae bajo la piel (sale 2.6 veces más grande que como se hizo y esa luz se mide en unidades de la escena) y llevaba un brillo largo y parejo | Lista de SM del 28 dic; la pregunta de 119 (Rain) y la de 147 (Snow), cuadro 90 de cerca, 30 dic | `sports/piel_lab3d.py` (`acabar`): la luz bajo la piel a su tamaño, la mitad del brillo, más aspereza y vello fino; regla `PIEL_DE_PLASTICO` al vestir. Lo más claro de la piel pasó de 1.88 a 1.68 veces su mediana (Rain) y de 1.45 a 1.40 (Snow) |
 | Laboratorio 3D, control: aviso falso de `MUNECA_DESVIADA` (4.1 grados) con las medidas de quien actúa: el control medía la muñeca que lleva la raqueta contra el antebrazo del muñeco, y quien actúa la lleva con su propio brazo, que cuelga más abierto | Control de la cola con las medidas de los actores, guion 119 escena 3, 30 dic; medido cuadro por cuadro | la muñeca de lo que se lleva se mide contra el brazo con que se puso (`manos_lab3d.rumbos_del_brazo`); la escena da 0 errores con las dos medidas y con las del muñeco los números son los de antes |
 | Laboratorio 3D (15): el pelo de las fichas se veía de una pieza: una cáscara de un solo color liso y brillo parejo | Lista de SM del 28 dic; los 12 peinados de cerca, de frente y de atrás, 30 dic | `sports/pelo_lab3d.py` y `fichas_lab3d._material_de_hebras`: hebras que corren por donde van los mechones esculpidos, el surco entre mechones más oscuro y el brillo por hebra; rizados y al ras, mates y con grano; regla `PELO_DE_UNA_PIEZA` al vestir. En tres cuadros seguidos con las 8 muestras de los videos no parpadea |
@@ -1159,8 +1162,9 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
   cuadros fijos con los actores (119 y 111, y un cuadro de béisbol, atletismo, golf y americano) y se midió que el grano no titila
   en dos cuadros seguidos de la cancha de arcilla (cambia 1 nivel de 255); no se vio un video completo.
   El control de toda la cola corre con muñecos, como en el pull request; con los actores solo se midieron las escenas corregidas y la
-  misma escena puede elegir otra toma (la Bota de Oro: desde arriba con muñecos, a ras del piso con actores): falta pasar la cola
-  completa con actores antes del 17 de enero.
+  misma escena puede elegir otra toma (la Bota de Oro: desde arriba con muñecos, a ras del piso con actores): la cola
+  completa se pasó con actores el 30 dic (355 escenas; 6 con avisos, corregidos y medidos otra vez uno por uno). Hay que volver a
+  pasarla antes del 17 de enero, con los guiones de entonces.
 - Laboratorio 3D, lo que dejó pendiente la crítica de diseño del 28 dic sobre las hojas corregidas (119 y 111, con actores): en el
   peloteo el «40» va al fondo a propósito (lista, 184: manda el juego), pero sobre el público claro contrasta poco (cerca de
   1.5 a 1): probarlo contra el muro verde; en la pregunta de la raqueta (142, escena 1) el signo «?» pisa la punta de la raqueta;

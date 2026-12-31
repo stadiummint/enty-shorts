@@ -400,6 +400,36 @@ class Laboratorio(unittest.TestCase):
         self.assertNotIn("None if _oculto(p)", pasos)            # quien no se ve sigue teniendo su pose, que sirve de vecina
         self.assertIn("callados", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
 
+    def test_al_abrir_lo_que_ya_se_mueve_no_es_un_brinco(self):
+        """30 dic, los corredores de 156 (escena 4): PIERNA_A_BRINCOS de 4.31 grados del cuadro 1 al 2. La escena abre ya
+        corriendo y antes del cuadro 1 no hay pose (el cambio del 0 al 1 es cero), y justo ahí la pierna de atrás llegaba a su
+        tope y regresaba. Al primer cambio que se ve le hace de vecino lo que el movimiento sigue haciendo, hacia atrás."""
+        from sports import manos_lab3d as M
+        pierna = [0.0, 4.31, 0.97, 6.57, 11.66, 15.58, 17.68]                # lo medido, sin signo: del cuadro 0 al 7
+        self.assertEqual(M.escalones(pierna, callados={0}), (4.31, 1))       # como se medía: aviso falso al abrir
+        venia = M.traia((6.57, 0.0, 0.0), (0.97, 0.0, 0.0))                  # los dos cambios que siguen, del más lejano al más cercano
+        self.assertEqual(M.escalones(pierna, callados={0}, venia=venia), (0.0, None))
+        quieto = M.traia((0.3, 0.0, 0.0), (0.3, 0.0, 0.0))
+        self.assertEqual(M.escalones([0.0, 5.0, 0.3, 0.3], callados={0}, venia=quieto), (5.0, 1))    # un brinco de verdad al abrir sí se marca
+        self.assertEqual(M.escalones([0.0, 0.3, 6.0, 0.3], callados={0}, venia=50.0), (6.0, 2))      # y solo es vecino del primero
+        self.assertEqual(M.escalones([0.0, 5.0, 0.3, 0.3], callados={0}, venia=None), (5.0, 1))
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        revisa = escena.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
+        self.assertEqual(revisa.count("venia=_lo_que_venia(serie, "), 3)
+        venia = escena.split("\ndef _lo_que_venia(")[1].split("\ndef ")[0]
+        self.assertIn("serie[3:5], serie[2:4]", venia)                       # no entra el que se juzga (del cuadro 1 al 2)
+        self.assertIn("_lo_que_venia", (ROOT / "CALIDAD.md").read_text(encoding="utf-8"))
+
+    def test_en_las_lomas_no_hay_reflectores_que_esquivar(self):
+        """30 dic, golf de 160 (escena 3): MARCA_ENCIMADA avisaba de un reflector detrás de la marca en un campo de golf, donde
+        el telón son lomas y árboles y no se pinta ninguno."""
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        prepara = escena.split("LAMPARAS[0] = not sede")[1].split("FESTEJO[0] =")[0]
+        self.assertIn("LAMPARAS[0] = LAMPARAS[0] and deporte not in AL_AIRE", prepara)
+        fondo = escena.split("\ndef fondo_lab(")[1].split("\ndef ")[0]
+        self.assertIn("if deporte in AL_AIRE or al_aire:", fondo)
+        self.assertLess(fondo.index("return im"), fondo.index("if noche and lamparas:"))      # las lomas salen antes de los reflectores
+
     def test_en_el_ultimo_cuadro_lo_que_ya_venia_moviendose_no_es_un_brinco(self):
         """30 dic, ciclistas de pista de 148 (escena 2): el control marcaba PIERNA_A_BRINCOS de 2.25 grados en el último
         cuadro (157) a un ciclista que pedalea parejo. El último cambio de la escena solo tiene un cuadro de junto, y
@@ -2636,6 +2666,53 @@ class Laboratorio(unittest.TestCase):
         texto = open("sports/escena_lab3d.py", encoding="utf-8").read()
         self.assertTrue("BALON_LEJOS_DE_LA_CADERA" in texto)
 
+    def test_quien_juega_golf_lleva_el_palo_con_las_dos_manos(self):
+        """30 dic, guion 160 (escena 3), visto en dos cuadros: quien pega iba con las manos abiertas a 41 mm del palo, el palo se
+        perdía detrás de su espalda y un zapato se hundía 29 mm. Se recorre cuadro por cuadro con las medidas de cada quien."""
+        from sports import golf_lab3d as G, manos_lab3d as M
+        angulo = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(M._uni(a), M._uni(b)))))))
+        fps, golpe = 30, 0
+        for nombre, quien in _cuerpos().items():
+            antes, cabeza, palos = None, {}, {}
+            for k in range(-28, 200):
+                p = G.pose(k / fps)
+                b = G.brazos(quien, p)
+                palos[k] = b["palo"]
+                self.assertAlmostEqual(math.dist(b["agarre"], b["talon"]), G.largo(quien), places=6)
+                for lado in "lr":
+                    m, donde = b[lado], (nombre, k, lado)
+                    self.assertLess(m["falta"], 0.008, donde)                                    # la mano alcanza el palo
+                    self.assertEqual(M.sobra(m["flexion"], m["desvio"], M.MUNECA), 0.0, donde)
+                    self.assertLess(math.hypot(m["flexion"] / 55.0, m["desvio"] / (20.0 if m["desvio"] > 0 else 32.0)), 0.85, donde)
+                    self.assertGreater(min(m["giro"] + M.GIRO["pronacion"], M.GIRO["supinacion"] - m["giro"]), 9.0, donde)
+                    self.assertGreater(180.0 - angulo(M._mas(m["codo"], m["hombro"], -1.0), M._mas(m["muneca"], m["codo"], -1.0)),
+                                       M.CODO_CERRADO, donde)
+                    if antes:
+                        self.assertLess(math.dist(m["muneca"], antes[lado]["muneca"]), 0.15, donde)
+                        self.assertLess(abs(m["giro"] - antes[lado]["giro"]), 12.0, donde)
+                cabeza[k] = (b["talon"][0] + p["raiz"], b["talon"][1], b["talon"][2] + p["alto"])      # vista desde sus pies
+                self.assertLess(b["agarre"][2] + p["alto"], 1.35, (nombre, k))                   # las manos no pasan del pecho
+                antes = b
+            for k in (-28, -24, 0):                                                              # en el pasto, junto a la pelota
+                self.assertAlmostEqual(cabeza[k][2], G.MEDIA_CABEZA, delta=0.01, msg=(nombre, k))
+            self.assertTrue(all(z >= G.MEDIA_CABEZA - 0.01 for _, _, z in cabeza.values()), nombre)
+            self.assertLess(min(x for x, _, _ in cabeza.values()), -0.8)
+            self.assertGreater(max(x for x, _, _ in cabeza.values()), 0.7)                       # y sigue hacia la bandera
+            self.assertTrue(all(y < -0.3 for _, y, _ in cabeza.values()), nombre)                # siempre a la vista, enfrente
+            ejes = G.ejes(palos, golpe)
+            self.assertLess(angulo(ejes[0][1], (1.0, 0.0, 0.0)), 25.0)                           # la cara, hacia la bandera
+            self.assertTrue(all(angulo(ejes[k][0], ejes[k - 1][0]) < 45.0 for k in ejes if k - 1 in ejes), nombre)
+            for t0 in (1.7 + 0.1 * k for k in range(40)):                                        # y no se queda de estatua
+                poses = [G.pose(t0 + 0.1 * k) for k in range(21)]
+                puntos = [[a + b for a, b in zip(G.brazos(quien, q)["agarre"], (q["raiz"], 0.0, q["alto"]))] for q in poses]
+                self.assertGreater(max(math.dist(q, puntos[0]) for q in puntos), 0.042, (nombre, t0))
+        self.assertLess(G.pose(-0.5)["ve"][2], -0.5)                                             # ve la pelota y luego la bandera
+        self.assertGreater(G.pose(1.0)["ve"][0], 0.7)
+        self.assertLess(G.pose(3.5)["ve"][1], -0.9)
+        escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("P.swing_golf = ", escena)
+        self.assertIn("P.palo_golf = ", escena)
+
     def test_quien_disparo_en_hockey_sigue_vivo(self):
         """ESCENA_QUIETA en 114 (escenas 1 y 2), 30 dic: después del disparo solo respiraba (0.067 en dos segundos)."""
         from sports import talla_lab3d, tiro_lab3d as T
@@ -2869,7 +2946,8 @@ class Laboratorio(unittest.TestCase):
         self.assertGreater(D.pose(4.0, a_camara=False)["ve"][0], 0.7)
         hockey = (ROOT / "sports/hockey_lab3d.py").read_text(encoding="utf-8")
         disparar = hockey.split("\ndef disparar(")[1].split("\ndef ")[0]
-        self.assertIn("p.agarres = ", disparar)
+        self.assertIn("_con_el_palo(", disparar)
+        self.assertIn("p.agarres = ", hockey.split("\ndef _con_el_palo(")[1].split("\ndef ")[0])
         self.assertIn("equipar(p, portero=False)", disparar)                                          # con patines, no en tenis
         escena = (ROOT / "sports/escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn("\nP.bate = H.con_su_palo(P.bate)\n", escena)
@@ -7106,13 +7184,13 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.entran_los_textos(3), 1)                         # nunca antes del primer cuadro
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         control = fuente.split("\ndef revisar_textos(")[1].split("\ndef ")[0]
-        self.assertIn("for f in range(lab3d.entran_los_textos(frames), frames + 1, 6):", control)
+        self.assertIn("for f in lab3d.cuadros_del_texto(frames):", control)
         self.assertNotIn("frames * 0.2", fuente)                                # un solo lugar dice desde cuándo
         toma = fuente.split("\ndef _malas_en_la_toma(")[1].split("\ndef ")[0]
         self.assertIn("primero = lab3d.entran_los_textos(frames)", toma)
         self.assertIn("sc.frame_set(primero)", toma)
         self.assertIn("(primero - 1) / max(1, frames - 1)", toma)               # la cámara de ese cuadro, no la del cuarto de toma
-        self.assertEqual(toma.count("_textos_malos("), 2)
+        self.assertEqual(toma.count("_textos_malos("), 3)
         guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         self.assertIn("lab3d.entran_los_textos", guia)
 

@@ -1462,7 +1462,7 @@ def traia(antes, ultimo):
     return math.sqrt(sum((2 * b - a) ** 2 for a, b in zip(antes, ultimo)))
 
 
-def escalones(cambios: list, tope: float = ESCALON, callados=(), sigue=None) -> tuple:
+def escalones(cambios: list, tope: float = ESCALON, callados=(), sigue=None, venia=None) -> tuple:
     """(el brinco más grande del brazo, en qué posición de la lista) con lo que cambió su rumbo en cada cuadro, en grados
     (BRAZO_A_BRINCOS). Brinco es un cambio de más de `tope` que es más de cuatro veces el de los cuadros de junto: un
     brazo que va aprisa cambia mucho varios cuadros seguidos y no cuenta. (0.0, None) si no hay ninguno. Las posiciones
@@ -1472,12 +1472,16 @@ def escalones(cambios: list, tope: float = ESCALON, callados=(), sigue=None) -> 
     festejo del voleibol de playa (113) y los ciclistas que pedalean parejo junto a un corte de cámara (125), 29 dic.
     El último cambio solo tiene un cuadro de junto: `sigue` (`traia`) es lo que el movimiento traía y le hace de vecino
     del lado que falta. Sin él, la pierna de quien pedalea parejo parecía brincar en el último cuadro, al pasar por el
-    punto muerto, donde su rumbo va y regresa y, medido sin signo, se ve casi quieta (148, 30 dic)."""
+    punto muerto, donde su rumbo va y regresa y, medido sin signo, se ve casi quieta (148, 30 dic). `venia` es lo mismo
+    al abrir, para el primer cambio que se ve (del cuadro 1 al 2): antes no hay pose, y la pierna de quien abre ya
+    corriendo, que ahí llegaba a su tope y regresaba, parecía arrancar de golpe (156, 30 dic)."""
     peor = (0.0, None)
     for k, c in enumerate(cambios):
         vecinos = [cambios[j] for j in (k - 1, k + 1) if 0 <= j < len(cambios)]
         if sigue is not None and k == len(cambios) - 1:
             vecinos.append(sigue)
+        if venia is not None and k == 1:
+            vecinos.append(venia)
         junto = max(vecinos + [0.2])
         if k not in callados and c > tope and c > 4 * junto and c > peor[0]:
             peor = (c, k)

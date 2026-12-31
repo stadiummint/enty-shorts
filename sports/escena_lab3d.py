@@ -443,7 +443,7 @@ def _con_el_bate_en_la_mano(parado):
     lo posó hasta el último cuadro con el bate en la mano de adelante (`_swing_del_laboratorio`): aquí no se le vuelve a
     posar. La producción no cambia: esto solo se carga con el laboratorio."""
     def con_su_bate(p, *a, **k):
-        if getattr(p, "batea", None) or getattr(p, "tira_hockey", None):
+        if getattr(p, "batea", None) or getattr(p, "con_palo", None):
             return None
         return parado(p, *a, **k)
     return con_su_bate
@@ -604,6 +604,9 @@ for _arma in UTILERIA_EN_MANO:
     setattr(P, _arma, _utileria_a_la_vista(getattr(P, _arma)))
 
 P.bate = H.con_su_palo(P.bate)
+# y quien juega golf, también con las dos manos (golf_lab3d)
+P.palo_golf = H.palo_de_golf
+P.swing_golf = H.golpe_de_golf
 
 
 def _ensenar_utileria(act, p) -> list:
@@ -1386,6 +1389,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     mojado = plan.get("lugar") == "lodo"
     LAMPARAS[0] = not sede and not mojado and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
     LAMPARAS[0] = LAMPARAS[0] and not en_cancha_de_tenis(plan, deporte)        # la tribuna del tenis va lejos, sin torres pintadas
+    LAMPARAS[0] = LAMPARAS[0] and deporte not in AL_AIRE                       # ni en las lomas: `fondo_lab` no los pinta
     en_playa = plan.get("lugar") == "playa"
     if en_playa:
         campo_png = M.arena(E.TEX / "arena.png", deporte == "voleibol")
@@ -3198,6 +3202,14 @@ def _lo_que_traia(serie: list, paso):
     return manos_lab3d.traia(*(paso(a, b) for a, b in zip(serie[-4:-2], serie[-3:-1])))
 
 
+def _lo_que_venia(serie: list, paso):
+    """Lo mismo al abrir: lo que una serie venía haciendo antes del cuadro 1, sacado de los dos cambios que siguen al
+    primero que se ve. Del cuadro 0 al 1 no hay medida: antes de abrir no hay pose (156, 30 dic)."""
+    if len(serie) < 5:
+        return None
+    return manos_lab3d.traia(*(paso(*par) for par in (serie[3:5], serie[2:4])))
+
+
 def revisar_escena(frames: int) -> list[dict]:
     """Lo que SM vio el 24 dic, medido: PORTERIA_CHICA (la real mide 1.36 veces a una persona), BALON_GRANDE, PERSONAJES_IGUALES,
     MARCA_ENCIMADA (una lámpara detrás de la marca), BRAZO_TAPA_CARA (de un compañero) y ESCENA_QUIETA (dos segundos sin que
@@ -3360,19 +3372,20 @@ def revisar_escena(frames: int) -> list[dict]:
     ocultos = {quien: {k for k, (a, b) in enumerate(zip(serie, serie[1:])) if not (a and b)} for quien, serie in vistos.items()}
     for (quien, cual, lado), serie in rumbos.items():
         cambios = [0.0 if a is None or b is None else math.degrees(a.angle(b)) for a, b in zip(serie, serie[1:])]
-        grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, _paso_de_rumbo))
+        grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, _paso_de_rumbo), venia=_lo_que_venia(serie, _paso_de_rumbo))
         if k is not None:
             anota(f"{cual.upper()}_A_BRINCOS", quien, f"{cual} {lado}", hondo=grados, f=k + 1)
     for parte, series in (("cuerpo", giros), ("cabeza", cabezas)):
         for quien, serie in series.items():           # el cuerpo entero (voltear, inclinarse o ladearse) y la cabeza sobre el torso, de un cuadro al siguiente
             cambios = [manos_lab3d.vuelta_corta(math.degrees(a.rotation_difference(b).angle)) for a, b in zip(serie, serie[1:])]
-            grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, _paso_de_giro))
+            grados, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, _paso_de_giro), venia=_lo_que_venia(serie, _paso_de_giro))
             if k is not None:
                 anota("CUERPO_A_BRINCOS", quien, parte, hondo=grados, f=k + 1)
     altos = {p.raiz.name: p.s for p in P.PERSONAJES}
     for quien, serie in lugares.items():              # ni cambia de sitio de golpe: lo que viaja la cadera en cada cuadro, en centésimas del alto del muñeco
         cambios = [100 * (b - a).length / altos[quien] for a, b in zip(serie, serie[1:])]
-        viaje, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, lambda a, b: _paso_de_lugar(a, b, altos[quien])))
+        de_lugar = lambda a, b: _paso_de_lugar(a, b, altos[quien])
+        viaje, k = manos_lab3d.escalones(cambios, callados=mudos | ocultos[quien], sigue=_lo_que_traia(serie, de_lugar), venia=_lo_que_venia(serie, de_lugar))
         if k is not None:
             anota("CUERPO_A_BRINCOS", quien, "cadera", hondo=viaje, f=k + 1)
     paso, rastro, tapa, huecos = 5, {p.raiz.name: [] for p in P.PERSONAJES}, {}, []
