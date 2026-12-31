@@ -162,6 +162,8 @@ def manejar(p, f: int, base: Vector, t: float) -> None:
 # (x, y) de cada quien: la moto adelante y los demás en fila, cada uno un poco a un lado para que se le vea la cara
 CON_MOTO = ((-1.75, -0.75), (-4.1, 0.75))
 SIN_MOTO = ((0.55, -0.85), (-1.75, 1.15), (-3.6, -1.0))
+# «muy pegados»: la rueda de cada quien a un palmo de la de adelante y los hombros casi juntos, con gente adelante, atrás y al lado
+PELOTON = ((0.30, -0.95), (1.75, 0.35), (-1.45, 0.25), (-3.15, -0.95), (0.10, 1.65))
 
 
 def _toma(c: Vector, ang0: float, ang1: float, d0: float, d1: float, alto0: float, alto1: float, f0: int, f1: int, lente: float = 30):
@@ -204,22 +206,24 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
             k.interpolation = "LINEAR"
     _cielo()
     todos = range(1, frames + 1)
-    sitios = CON_MOTO if moto is True else SIN_MOTO[:2] if moto else SIN_MOTO
+    juntos = bool(plan.get("peloton")) and not moto
+    sitios = CON_MOTO if moto is True else SIN_MOTO[:2] if moto else PELOTON if juntos else SIN_MOTO
     if moto:                                          # al apartarse la moto, los ciclistas se le van encima a la cámara
         sitios = [(x - 0.05, y) for x, y in sitios] if moto == "se aparta" else sitios
     for i, (x0, y0) in enumerate(sitios):
         p = P.Personaje(f"ciclista{i}", (x0, y0, 0), ESCALA, mira=math.pi / 2, **(P.prota() if i == 0 else P.otro(i)))
         p.casco = True
         p.cara_actor = "amable" if i == 0 else "sonrisa"
-        bici, ruedas = P.bicicleta(((0.85, 0.1, 0.1), (0.1, 0.3, 0.9), (0.95, 0.6, 0.05))[i % 3])
+        bici, ruedas = P.bicicleta(((0.85, 0.1, 0.1), (0.1, 0.3, 0.9), (0.95, 0.6, 0.05), (0.75, 0.77, 0.8), (0.05, 0.42, 0.25))[i % 5])
         _manubrio_de_ruta(bici)
         lugar = {}
         for f in todos:
             t = (f - 1) / fps
-            x = x0 + 0.13 * math.sin(0.9 * t + 2.1 * i) + 0.11 * math.sin(2.4 * t + i)       # el vaivén de cada pedalazo
+            suelto = 0.85 if juntos else 1.0           # pegados, nadie se mueve mucho: van en bloque
+            x = x0 + suelto * (0.13 * math.sin(0.9 * t + 2.1 * i) + 0.11 * math.sin(2.4 * t + i))       # el vaivén de cada pedalazo
             if moto == "se aparta":
                 x += (1.1 if i == 0 else 0.75) * _suave((t - 0.9) / (frames / fps - 0.9))
-            lugar[f] = Vector((x, y0 + 0.05 * math.sin(1.3 * t + i), 0))
+            lugar[f] = Vector((x, y0 + suelto * 0.05 * math.sin(1.3 * t + i), 0))
             P.pedalada(p, bici, ruedas, f, lugar[f], 0.0, 1.9 * i + 2 * math.pi * 1.45 * t * (ka + kb) / 2, dist[f] / P.RADIO_RUEDA, ESPALDA)
         _punos(p, lambda f, q=lugar: q[f] + Vector((P.MANUBRIO[0], 0, P.MANUBRIO[1])), AGARRE_BICI, todos)
     if moto:
@@ -246,6 +250,8 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
     if con_cifra:
         ang = 0.78
         arriba = cifra(x_c, 4.75)
+        if plan.get("de_cabeza") and str(plan["cifra"]["valor"]) == str(plan.get("dorsal")):
+            _voltear_cifra(frames, fps)
         c = Vector((x_c, 0.0, (0.05 + arriba) / 2))
         d = max(10.0 if moto else 9.0, (arriba + 1.3) / 1.2)
         return {"ancho": 3.0, "giro": ang, "cifra_lista": True, "mira_z": c.z,
@@ -258,10 +264,27 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
         return {"ancho": 3.0, "tomas": [_toma(c, 0.95, 0.8, 9.2, 8.6, 1.5, 1.9, 1, frames)]}
     corte = int(frames * 0.52)
     abierta = _toma(c, 0.98, 0.84, 9.6, 8.9, 1.3, 1.8, 1, corte) if idx % 2 == 0 else _toma(c, 0.66, 0.8, 9.8, 9.2, 3.6, 3.0, 1, corte)
+    if plan.get("dorsal"):                            # de cerca y desde atrás: el papel de la espalda se lee
+        papel = Vector((sitios[0][0] - 0.25, sitios[0][1], 2.45))
+        cerca = _toma(papel, -0.95, -0.72, 4.9, 3.9, 3.6, 3.4, corte + 1, frames, 34)
+        F.cortes([corte + 1], frames)
+        return {"ancho": 3.0, "tomas": [abierta, cerca]}
     cara = Vector((sitios[0][0] + 0.55, sitios[0][1], 2.55))          # de cerca: la protagonista, con la moto (o el rival) en cuadro
     cerca = _toma(cara, 0.72, 0.58, 5.0, 4.5, 2.7, 2.6, corte + 1, frames, 32)
     F.cortes([corte + 1], frames)
     return {"ancho": 3.0, "tomas": [abierta, cerca]}
+
+
+def _voltear_cifra(frames: int, fps: int) -> None:
+    """El número grande da media vuelta y se queda de cabeza cuando la voz lo dice."""
+    a, dura = 0.40 * frames, 0.5 * fps
+    for o in bpy.data.objects:
+        if not (o.get("texto") and o.name.startswith("numero")):
+            continue
+        for f in range(int(a), int(a + dura) + 2):
+            u = min(1.0, max(0.0, (f - a) / dura))
+            o.rotation_euler.y = math.pi * (1 - (1 - u) ** 3 * math.cos(1.5 * math.pi * u))      # se pasa un poco y regresa
+            o.keyframe_insert("rotation_euler", index=1, frame=f)
 
 
 def _cielo() -> None:
