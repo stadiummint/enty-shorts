@@ -305,5 +305,18 @@
     "miniatura_puesta": true,
     "miniatura_en": "2026-12-30T09:45:33Z",
     "en_lista": true
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "el-abecedario",
+    "title_es": "Aprende el abecedario con Enty 🔤 | Las letras de la A a la Z | Video educativo para niños",
+    "tema": "el abecedario de la A a la Z",
+    "youtube_id": "nki9n5xGXvg",
+    "publicar_en": "2026-12-31T19:00:00Z",
+    "segundos": 664.7,
+    "description_es": "Aprende las 27 letras del abecedario en español con Enty: cada letra con su nombre, un dibujo y una palabra fácil. Con un cuento, letras con el cuerpo, repaso y adivinanzas. Ideal para niños de 3 a 6 años.",
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-31T09:10:22Z"
   }
 ]
