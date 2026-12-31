@@ -1,0 +1,217 @@
+{
+  "slug": "la-manzana-del-estanque",
+  "theme": "cuidar el agua",
+  "setting": "el estanque",
+  "moral_es": "cuidar el agua es cuidar la casa de alguien",
+  "title_es": "¿Qué flota en el estanque, Tito? 🐸",
+  "title_en": "What's Floating in the Pond, Tito? 🐸",
+  "description_es": "¿Cómo explicarle a un peque por qué no se tira basura al agua? Enty descubre que el estanque es la casa de una ranita. Un cuento sobre cuidar la naturaleza.",
+  "description_en": "How do you explain to a child why we don't litter in the water? Enty finds out the pond is a little frog's home. A story about caring for nature.",
+  "scenes": [
+    {
+      "narration_es": "¡Plop! ¿Qué está flotando en el estanque? ¡Una manzana mordida!",
+      "narration_en": "Plop! What's floating in the pond? A half-eaten apple!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.25,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "agua"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "La ranita la miraba muy seria. ¡Estaba en medio de su casa!",
+      "narration_en": "The little frog looked at it very seriously. It was in the middle of her home!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.22,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "agua"
+        },
+        {
+          "nombre": "rana",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Ups. Fui yo —dijo Enty—. Pensé que una no se notaba.",
+      "narration_en": "\"Oops. That was me,\" said Enty. \"I thought just one wouldn't matter.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "agua"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Una, más otra, más otra… ¡hacen un montón! —dijo Tito.",
+      "narration_en": "\"One, plus another, plus another… makes a whole pile!\" said Tito.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "agua"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "¡Splash! Enty sacó la manzana, y el agua quedó limpiecita.",
+      "narration_en": "Splash! Enty pulled the apple out, and the water was sparkling clean.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana_mordida",
+          "x": 0.65,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¡Croac! —cantó la ranita. —Dice que pases a jugar —sonrió Tito.",
+      "narration_en": "\"Ribbit!\" sang the little frog. \"She says come in and play,\" smiled Tito.",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "rana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "tito"
+    }
+  ]
+}

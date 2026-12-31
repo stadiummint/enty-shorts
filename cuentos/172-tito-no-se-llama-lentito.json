@@ -1,0 +1,187 @@
+{
+  "slug": "tito-no-se-llama-lentito",
+  "theme": "apodos que no gustan",
+  "setting": "el bosque al atardecer",
+  "moral_es": "a cada quien se le llama como le gusta",
+  "title_es": "¡No me digas así, Kiki! 🐌",
+  "title_en": "Don't Call Me That, Kiki! 🐌",
+  "description_es": "¿A tu peque le han puesto un apodo que no le gusta? Tito le dice a Kiki cómo se siente, y ella aprende a preguntar. Un cuento sobre el respeto entre amigos.",
+  "description_en": "Has your child ever been given a nickname they don't like? Tito tells Kiki how it feels, and she learns to ask. A story about respect between friends.",
+  "scenes": [
+    {
+      "narration_es": "—¡Corre, Lentito! —gritó Kiki—. ¡Lentito, Lentito, apúrate!",
+      "narration_en": "\"Run, Slowpoke!\" shouted Kiki. \"Slowpoke, Slowpoke, hurry up!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito se quedó calladito. Ese nombre le dolía un poquito por dentro.",
+      "narration_en": "Tito went very quiet. That name hurt a little inside.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Kiki, no me gusta que me digas así —dijo Tito—. Soy Tito.",
+      "narration_en": "\"Kiki, I don't like being called that,\" said Tito. \"I'm Tito.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki bajó despacito: —Perdón. Yo creía que era un juego.",
+      "narration_en": "Kiki came down slowly. \"I'm sorry. I thought it was a game.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¿Cómo quieres que te diga? —¡Tito el Grande! —contestó él.",
+      "narration_en": "\"What should I call you?\" \"Tito the Great!\" he answered.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Corre, Tito el Grande! Y Tito corrió… bueno, caminó un poquito más.",
+      "narration_en": "\"Run, Tito the Great!\" And Tito ran… well, he walked a little more.",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "kiki"
+    }
+  ]
+}

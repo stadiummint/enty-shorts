@@ -1,0 +1,186 @@
+{
+  "slug": "lumi-todavia-no-silba",
+  "theme": "la palabra todavía",
+  "setting": "los girasoles",
+  "moral_es": "lo que hoy no te sale, todavía puede salirte",
+  "title_es": "¡A Lumi no le sale el silbido! 🎵",
+  "title_en": "Lumi Can't Whistle… Yet! 🎵",
+  "description_es": "¿Tu peque dice «no puedo»? Enty le enseña a Lumi una palabra que lo cambia todo: todavía. Un cuento sobre la paciencia de aprender algo nuevo.",
+  "description_en": "Does your little one say \"I can't\"? Enty teaches Lumi one word that changes everything: yet. A story about being patient while you learn.",
+  "scenes": [
+    {
+      "narration_es": "Fff… fff… ¡Nada! A Lumi no le sale ningún silbido.",
+      "narration_en": "Fff… fff… Nothing! Lumi can't get a single whistle out.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—No puedo —dijo Lumi bajito, y se puso muy triste.",
+      "narration_en": "\"I can't,\" Lumi said softly, feeling very sad.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Te faltó una palabra —dijo Enty—: no puedo… ¡todavía!",
+      "narration_en": "\"You forgot a word,\" said Enty. \"I can't… yet!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Fff, el lunes. Fff, el martes. Y el miércoles… ¡fiu!, un poquito.",
+      "narration_en": "Fff, on Monday. Fff, on Tuesday. And on Wednesday… tweet! Just a little.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Y una mañana, ¡fiu, fiuuu! ¡Lumi silbó y todos bailaron!",
+      "narration_en": "And one morning, tweet, tweeeet! Lumi whistled and everyone danced!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    },
+    {
+      "narration_es": "—¿Me enseñas? —pidió Kiki—. Es que yo no puedo… —¡Todavía!",
+      "narration_en": "\"Will you teach me?\" asked Kiki. \"It's just that I can't…\" \"Yet!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

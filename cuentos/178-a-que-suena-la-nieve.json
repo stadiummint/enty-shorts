@@ -1,0 +1,177 @@
+{
+  "slug": "a-que-suena-la-nieve",
+  "theme": "disfrutar el silencio",
+  "setting": "la nieve de noche",
+  "moral_es": "el silencio también se puede disfrutar",
+  "title_es": "¿A qué suena la nieve, Kiki? ❄️",
+  "title_en": "What Does Snow Sound Like, Kiki? ❄️",
+  "description_es": "¿Cuesta bajar el volumen antes de dormir? Tito invita a Kiki a escuchar cómo cae la nieve. Un cuento calladito para terminar el día.",
+  "description_en": "Is it hard to turn the volume down before bed? Tito invites Kiki to listen to the falling snow. A hushed little story to end the day.",
+  "scenes": [
+    {
+      "narration_es": "—¡Shhh! —dijo Tito—. ¿Escuchas cómo suena la nieve?",
+      "narration_en": "\"Shhh!\" said Tito. \"Can you hear what the snow sounds like?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡No oigo nada! —gritó Kiki—. ¡Nada, nada, nadita!",
+      "narration_en": "\"I can't hear anything!\" shouted Kiki. \"Nothing, nothing, nothing!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Descansa tus alas y tu voz —susurró Tito—. Ahora, espera.",
+      "narration_en": "\"Rest your wings and your voice,\" whispered Tito. \"Now, wait.\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Un copito… otro copito… Caían sin hacer ni un ruidito.",
+      "narration_en": "One snowflake… another snowflake… They fell without a single sound.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¡Ya la oí! —susurró Kiki—. ¡La nieve suena a calladito!",
+      "narration_en": "\"I heard it!\" whispered Kiki. \"Snow sounds like hush!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Y así, tan calladita como la nieve, Kiki se quedó dormida. Shhh…",
+      "narration_en": "And so, as quiet as the snow, Kiki fell asleep. Shhh…",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "noche",
+        "clima": "nieve"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "bostezo",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    }
+  ]
+}

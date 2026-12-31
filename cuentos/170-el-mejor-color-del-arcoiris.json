@@ -1,0 +1,226 @@
+{
+  "slug": "el-mejor-color-del-arcoiris",
+  "theme": "gustos distintos",
+  "setting": "el jardín",
+  "moral_es": "los gustos distintos hacen el mundo más bonito",
+  "title_es": "¿Cuál es el mejor color, Enty? 🌈",
+  "title_en": "What's the Best Color, Enty? 🌈",
+  "description_es": "¿En casa discuten por el color favorito? Enty, Kiki y Nubi defienden cada quien el suyo hasta que imaginan un arcoíris de un solo color. Un cuento sobre respetar los gustos de los demás.",
+  "description_en": "Do your kids argue over favorite colors? Enty, Kiki and Nubi each defend their own, until they imagine a rainbow with just one. A story about respecting what others like.",
+  "scenes": [
+    {
+      "narration_es": "—¡Miren, un arcoíris! —gritó Enty—. ¡Y el mejor color es el verde!",
+      "narration_en": "\"Look, a rainbow!\" shouted Enty. \"And the best color is green!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡No, el rojo! —dijo Kiki. —¡El azul! —dijo Nubi. ¡Rojo! ¡Azul! ¡Verde!",
+      "narration_en": "\"No, red!\" said Kiki. \"Blue!\" said Nubi. Red! Blue! Green!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito se acercó despacito: —¿Y si nos quedamos con uno solo?",
+      "narration_en": "Tito came over slowly. \"What if we kept only one?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Todos cerraron los ojos y lo imaginaron. ¡Ay, qué arcoíris tan flaquito!",
+      "narration_en": "They all closed their eyes and pictured it. Oh, what a skinny rainbow!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "dormido",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "dormido",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Los queremos todos! —gritó Enty, y bailaron debajo de tantos colores.",
+      "narration_en": "\"We want them all!\" shouted Enty, and they danced under all those colors.",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¿Y cuál es el mejor animal? —preguntó Kiki. ¡Ay, no! ¡Otra vez!",
+      "narration_en": "\"And what's the best animal?\" asked Kiki. Oh no! Here we go again!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.22,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

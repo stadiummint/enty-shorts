@@ -1,0 +1,222 @@
+{
+  "slug": "la-ola-y-el-castillo",
+  "theme": "volver a empezar",
+  "setting": "la playa",
+  "moral_es": "lo que se cae se puede volver a hacer, y hasta mejor",
+  "title_es": "¡Una ola va por el castillo de Enty! 🏰",
+  "title_en": "A Wave Is Coming for Enty's Castle! 🏰",
+  "description_es": "¿Tu peque se frustra cuando algo se le cae? Una ola se lleva el castillo de Enty, y Lumi le ayuda a volver a empezar. Un cuento sobre no darse por vencido.",
+  "description_en": "Does your child get upset when something falls apart? A wave takes Enty's castle, and Lumi helps start again. A story about not giving up.",
+  "scenes": [
+    {
+      "narration_es": "¡Cuidado, Enty! ¡Una ola viene derechito a tu castillo!",
+      "narration_en": "Watch out, Enty! A wave is heading straight for your castle!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "¡Splash! Ya no quedó nada. —¡Tanto trabajo! —lloró Enty.",
+      "narration_en": "Splash! Nothing was left. \"All that work!\" cried Enty.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Lumi llegó volando a su lado: —¿Qué parte te gustaba más?",
+      "narration_en": "Lumi flew over to Enty's side. \"Which part did you like most?\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—La torre alta —dijo Enty—. Y ahora le pondría… ¡una concha!",
+      "narration_en": "\"The tall tower,\" said Enty. \"And now I'd add… a seashell!\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.75,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "concha",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Palmadita, palmadita… ¡y salió un castillo todavía más bonito!",
+      "narration_en": "Pat, pat, pat… and out came an even prettier castle!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¡Splash! Otra ola se asomó. —¿Vienes a verlo? —se rió Enty.",
+      "narration_en": "Splash! Another wave peeked in. \"Come to see it?\" laughed Enty.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.82,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "castillo",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.68,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "gota",
+      "habla": "enty"
+    }
+  ]
+}
