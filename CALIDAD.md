@@ -250,6 +250,7 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | El Short del 13 de cabeza no enseñaba ningún dorsal: la voz hablaba de algo que no se veía | 162, las cinco escenas, 30 dic | `lab3d.dorsal_de_cabeza` lee la voz; `ropa_lab3d.dorsal_de_papel` lo prende en la espalda, una toma desde atrás lo enseña y el 13 grande da media vuelta cuando la voz lo dice (`ciclismo_lab3d._voltear_cifra`) |
 | «Todo el pelotón» eran tres ciclistas separados | 162 escena 1 y 148 escena 1 (`peloton`), 30 dic | `ciclismo_lab3d.PELOTON`: cinco personas distintas, pegadas |
 | En la bandera el ciclista se cambiaba a tirantes, y pedaleaban en sandalias | 162 escena 2, 30 dic | mangas también de pie, y calceta y zapato cerrado (`DE_TENIS`) |
+| El control marcaba `MARCA_ENCIMADA` por un reflector que no existe: en el golf de día no hay lámparas pintadas | 160 escena 3, 30 dic | `LAMPARAS` toma la misma hora del día que el fondo (`AL_AIRE`) |
 | La copa de hockey salía como la copa dorada de siempre | 163 escena 3, 30 dic | `trofeos_lab3d.copa_hockey`: de plata, con su barril de anillos grabados |
 | El área de 1891 salía con las rayas de hoy, y el penal se tiraba sin punto pintado | 140 escenas 1 a 4 (`area`), 30 dic | `futbol_lab3d.rayas_del_area` (`sin_punto`: la línea de doce yardas de lado a lado; `media_luna`) y `punto_penal` |
 

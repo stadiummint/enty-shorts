@@ -728,7 +728,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "lodo", *DE_CIVIL, *BAJO_TECHO}
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
     mojado = plan.get("lugar") == "lodo"
-    LAMPARAS[0] = not sede and not mojado and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
+    LAMPARAS[0] = not sede and not mojado and plan.get("noche", deporte not in AL_AIRE) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
     LAMPARAS[0] = LAMPARAS[0] and not en_cancha_de_tenis(plan, deporte)        # la tribuna del tenis va lejos, sin torres pintadas
     en_playa = plan.get("lugar") == "playa"
     if en_playa:
@@ -2054,9 +2054,10 @@ def revisar_textos(frames: int) -> list[dict]:
         sc.frame_set(f)
         cajas = _cajas_de_textos(_ver)
         if "PALABRA" in cajas:                     # la palabra no pisa al número (en el 163 «AÑO» acababa encima del 1980)
-            n, q = cajas["NUMERO"], cajas["PALABRA"]
-            pisa = min(n[3], q[3]) - max(n[1], q[1])
-            if pisa > PISA_NUMERO * (q[3] - q[1]) and min(n[2], q[2]) > max(n[0], q[0]):
+            objs, cx, cy, z0, z1 = _numero_abajo()     # a media cifra, donde va la palabra: de lado, la caja entera mide de más
+            alto, bajo, q = _ver((cx, cy, z1))[1], _ver((cx, cy, z0))[1], cajas["PALABRA"]
+            pisa = min(bajo, q[3]) - max(alto, q[1])
+            if pisa > PISA_NUMERO * (q[3] - q[1]):
                 pegados.setdefault(("PALABRA_PISA_NUMERO", "palabra", "numero"), []).append((f, pisa / (q[3] - q[1])))
         for nombre, (a, b, c, d) in cajas.items():
             fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))
@@ -2462,6 +2463,7 @@ def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = N
         _tablero(plan, fps)
     objs, _, _, abajo, arriba = _numero_abajo()
     va_arriba = bool(plan.get("palabra")) and bool(plan.get("palabra_arriba"))      # la palabra nombra al número (lab3d.palabra_arriba)
+    piso += 0.12 if va_arriba else 0.0                # con la palabra encima la cámara se aleja y el número se acercaba a la cabeza (100 y 140)
     sube = piso + (ALTO_PALABRA + AIRE if plan.get("palabra") and not va_arriba else 0.0) - abajo
     for o in objs:
         o.location.z += sube
