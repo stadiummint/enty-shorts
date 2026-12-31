@@ -55,7 +55,7 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "senalar",
+        "accion": "panenka",
         "porteria": true
       },
       "sonido": "redoble"

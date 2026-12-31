@@ -38,7 +38,8 @@ VOZ_HUNDE = r"\b(piedra|concha|semilla|manzana|pelota)\b[^.?]*\bse (hunde|hundi�
 # Una sombra que alguien ve en la pared (revisión del 25 dic, «Sombras en la cueva»): va dibujada
 VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en la pared\b"
 # La hojita de Enty se ve caída cuando la voz lo dice (27 dic, «El achís de Enty»)
-VOZ_HOJITA = r"hojita[^.,!?]*\bca[ií]d(a|ita)\b"
+# «Su hojita se cayó» y las escenas que siguen, hasta que se levanta (30 dic, «La hojita caída de Enty»)
+VOZ_HOJITA = r"\b(su|la) hojita[^.,!?]*\b(ca[ií]d(a|ita)|se (le )?cay[óo])\b|se le cay[óo] la hojita"
 # Tito metido en su concha (29 dic, «Kiki camina como Tito»): «escondió la cabecita» y la cabeza seguía de fuera
 VOZ_ESCONDIDO = r"tito[^.!?]*(escond\w+ (la|su) cabe|se meti\w+[^.!?]*(casita|concha))"
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"

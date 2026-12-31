@@ -65,8 +65,9 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "patear",
-        "numero": "11"
+        "accion": "cuauhtemina",
+        "numero": "11",
+        "rival": "KOR"
       },
       "sonido": "redoble"
     },

@@ -197,6 +197,8 @@ class VozYDibujo(unittest.TestCase):
         sc = {"narration_es": "Su hojita estaba caída.", "escenario": {"lugar": "jardin"}, "personajes": [enty]}
         self.assertTrue(any("hojita" in e for e in calidad.revisar_voz(sc)))
         self.assertFalse(any("hojita" in e for e in calidad.revisar_voz({**sc, "personajes": [{**enty, "hojita": "caida"}]})))
+        self.assertTrue(any("hojita" in e for e in calidad.revisar_voz({**sc, "narration_es": "De pronto… fiuuu. Su hojita se cayó y ya no pudo saltar."})))
+        self.assertFalse(any("hojita" in e for e in calidad.revisar_voz({**sc, "narration_es": "Una hojita del árbol se cayó al agua."})))
 
     def test_los_dibujos_del_titulo_llenan_el_cartel(self):
         """27 dic, «Los colores del arcoíris»: dibujos chiquitos en un cartel casi vacío."""
@@ -257,6 +259,11 @@ class Volumen(unittest.TestCase):
             self.assertGreater(render.pico(v), render.PICO_MAX)
             self.assertLessEqual(render.cuida_pico(v, m, 2), render.PICO_MAX)
             self.assertLessEqual(render.pico(v), render.PICO_MAX)
+            # la compilación trae el audio ya mezclado en el propio video (30 dic: -0.9 dBTP)
+            c = Path(d) / "c.mp4"
+            render._run(["-f", "lavfi", "-i", "color=c=red:s=64x64:d=2", "-i", str(m), "-c:v", "libx264", "-c:a", "aac", str(c)])
+            self.assertLessEqual(render.cuida_pico(c, c, 2), render.PICO_MAX)
+            self.assertLessEqual(render.pico(c), render.PICO_MAX)
 
 
 if __name__ == "__main__":
