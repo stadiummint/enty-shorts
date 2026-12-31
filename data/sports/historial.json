@@ -1164,5 +1164,61 @@
       "prueba": "afirma",
       "brazo": "control"
     }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "antes-del-verde-mexico-jugaba-de-guinda",
+    "title_es": "¿De qué color jugaba México antes del verde? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "dj1-fKPcj-c",
+    "publicar_en": "2026-12-31T23:00:00Z",
+    "segundos": 27.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-una-moto-guia-a-los-ciclistas",
+    "title_es": "¿Por qué una moto va delante de los ciclistas? 🚴",
+    "deporte": "ciclismo",
+    "tema": "reglas",
+    "youtube_id": "PUEquU3vdrU",
+    "publicar_en": "2027-01-01T01:00:00Z",
+    "segundos": 27.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "como-se-mide-la-velocidad-de-un-green",
+    "title_es": "¿Cómo miden qué tan rápido es un green de golf? ⛳",
+    "deporte": "golf",
+    "tema": "inventos",
+    "youtube_id": "0jHfHgUe-i0",
+    "publicar_en": "2027-01-01T03:00:00Z",
+    "segundos": 26.3,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "el-balon-de-mexico-86",
+    "title_es": "¿Qué tenía de especial el balón de México 86? ⚽",
+    "deporte": "futbol",
+    "tema": "ciencia",
+    "youtube_id": "gvmWawVH_6k",
+    "publicar_en": "2027-01-01T07:00:00Z",
+    "segundos": 27.4,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
   }
 ]
