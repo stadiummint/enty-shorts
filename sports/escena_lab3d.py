@@ -728,7 +728,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "lodo", *DE_CIVIL, *BAJO_TECHO}
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
     mojado = plan.get("lugar") == "lodo"
-    LAMPARAS[0] = not sede and not mojado and plan.get("noche", True) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
+    LAMPARAS[0] = not sede and not mojado and plan.get("noche", deporte not in AL_AIRE) and not (plan.get("cifra") or plan.get("titulo") or plan.get("marcador") or plan.get("lugar") == "pregunta")
     LAMPARAS[0] = LAMPARAS[0] and not en_cancha_de_tenis(plan, deporte)        # la tribuna del tenis va lejos, sin torres pintadas
     en_playa = plan.get("lugar") == "playa"
     if en_playa:
@@ -893,6 +893,10 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         elif getattr(p, "casco", False):
             C.casco(act, playera, E.material("lab_casco_c", (0.012, 0.013, 0.016), 0.6))
             R.mangas(act, E.material("lab_manga_" + "_".join(f"{c:.2f}" for c in playera), playera, 0.6))
+        elif deporte == "ciclismo" and not ficha:            # de pie, con la misma ropa: en la bandera salía de tirantes
+            R.mangas(act, E.material("lab_manga_" + "_".join(f"{c:.2f}" for c in playera), playera, 0.6))
+        elif deporte == "hockey" and getattr(p, "con_patines", False):
+            H.vestir(act, playera, getattr(p, "jugador_hockey", False))
         elif ficha:
             pass
         elif getattr(p, "abrigado", False):                  # en el hielo, con mangas y no de tirantes
@@ -1350,7 +1354,7 @@ def _a_la_vista(r: dict, frames: int, plano: str) -> list:
     bpy.context.view_layer.update()
     pts += [(q, "texto") for q in E._caja_textos()]
     if ETIQUETA.get("pos") is not None:
-        c, m = ETIQUETA["pos"], ETIQUETA.get("medio", 1.0)
+        c, m = _sitio_palabra(), ETIQUETA.get("medio", 1.0)
         pts += [(c + Vector((sx * m, 0, sz * ALTO_PALABRA / 2)), "texto") for sx in (-1, 1) for sz in (-1, 1)]
     sc.frame_set(1)
     return pts
@@ -1421,7 +1425,7 @@ def _tapados(pos: Vector, mira: Vector, lente: float) -> list:
     cosas = [o for o in bpy.data.objects if o.get("sin_tapar") and not o.hide_render]
     textos = E._caja_textos()
     if ETIQUETA.get("pos") is not None:
-        c, m = ETIQUETA["pos"], ETIQUETA.get("medio", 1.0)
+        c, m = _sitio_palabra(), ETIQUETA.get("medio", 1.0)
         textos += [c + Vector((sx * m, 0, sz * ALTO_PALABRA / 2)) for sx in (-1, 1) for sz in (-1, 1)]
     if not cosas or not textos:
         return []
@@ -1445,7 +1449,7 @@ def _cajas_de_textos(ver) -> dict:
     esq = [ver(Vector((x, n[2], z))) for x in (x0, x1) for z in (z0, z1)]
     cajas = {"NUMERO": (min(e[0] for e in esq), min(e[1] for e in esq), max(e[0] for e in esq), max(e[1] for e in esq))}
     if ETIQUETA.get("pos") is not None:
-        p = ETIQUETA["pos"]
+        p = _sitio_palabra()
         x, y = ver(p)[:2]
         alto = abs(ver(p + Vector((0, 0, ALTO_PALABRA / 2)))[1] - ver(p - Vector((0, 0, ALTO_PALABRA / 2)))[1])
         medio = min(0.47, 0.5 * max(cajas["NUMERO"][2] - cajas["NUMERO"][0], 6 * alto * 0.5 * 16 / 9))
@@ -1741,6 +1745,10 @@ def poner_numero(plan: dict) -> None:
     (o del muñeco) para que siga su forma."""
     for i, p in enumerate(P.PERSONAJES):
         f = getattr(getattr(p, "actor", None), "ficha", None)
+        if i == 0 and plan.get("dorsal"):         # el dorsal del ciclista: un papel en la espalda, y de cabeza si de eso trata
+            if getattr(p, "actor", None):
+                R.dorsal_de_papel(E, p.actor, str(plan["dorsal"]), bool(plan.get("de_cabeza")))
+            continue
         if f:                                    # el de su ficha, del color de su uniforme (hay equipos sin número)
             u = f["uniforme"]
             if f.get("numero") and u.get("numero") and u.get("tipo", "playera") in ("playera", "beisbol", "tirantes"):
@@ -1789,7 +1797,15 @@ def _dorsal(p, txt: str, color: tuple, grande: float = 1.0) -> None:
 # ---------------------------------------------------------------- la palabra de la cifra
 
 ALTO_PALABRA, AIRE = 0.62, 0.2        # alto del renglón y su separación del número, en unidades del mundo
+AIRE_ARRIBA = 0.42                    # la de la palabra que va encima: la cámara ve el número desde abajo y sus letras, con borde, lo pisaban
 ETIQUETA: dict = {}                   # dónde quedó el renglón: {"pos": Vector, "abajo": z}
+
+
+def _sitio_palabra() -> Vector:
+    """Dónde va el centro del renglón en el cuadro actual: si la cifra viaja con quien juega, la palabra va con ella (la de
+    «AÑO» se quedaba en su sitio y acababa encima del 1980)."""
+    guia = ETIQUETA.get("guia")
+    return ETIQUETA["pos"] + (guia[0].location - guia[1] if guia else Vector((0, 0, 0)))
 
 
 def _numero_abajo() -> tuple | None:
@@ -1937,8 +1953,8 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
     if r.get("palabra_en"):                    # en la comparación la palabra (METROS) va arriba de las dos barras
         ETIQUETA["pos"] = r["palabra_en"]
     elif plan.get("palabra") and plan.get("palabra_arriba"):      # la palabra nombra al número: «MUNDIAL» arriba de «1982»
-        ETIQUETA["pos"] = Vector((x, y, arriba + AIRE + ALTO_PALABRA / 2))
-        arriba += AIRE + ALTO_PALABRA
+        ETIQUETA["pos"] = Vector((x, y, arriba + AIRE_ARRIBA + ALTO_PALABRA / 2))
+        arriba += AIRE_ARRIBA + ALTO_PALABRA
     elif plan.get("palabra"):
         if not r.get("cifra_lista"):
             for o in objs:
@@ -1947,6 +1963,8 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
         ETIQUETA["pos"] = Vector((x, y, abajo - AIRE - ALTO_PALABRA / 2))
     if ETIQUETA and plan.get("palabra"):       # medio ancho de la palabra más larga (ES o EN), para que la cámara la vea entera
         ETIQUETA["medio"] = 0.27 * ALTO_PALABRA * max(len(str(v)) for v in plan["palabra"].values()) + 0.12
+    if ETIQUETA and r.get("cifra_viaja"):
+        ETIQUETA["guia"] = (objs[0], objs[0].location.copy())
     # el número mira siempre a la cámara: de lado se desalineaba de su palabra (192). El marcador no: es un tablero con sus
     # banderas, y al girar cada pieza por su lado quedaba chueco y con los equipos al revés
     if r.get("cerca") and r.get("toma") == 4 and not bpy.data.objects.get("tablero"):
@@ -2004,7 +2022,7 @@ def _ver(punto):
 
 def _renglon() -> tuple:
     """(x, y, alto) del renglón en el cuadro actual, de 0 a 1 desde arriba a la izquierda."""
-    p = ETIQUETA["pos"]
+    p = _sitio_palabra()
     x, y = _ver(p)
     return x, y, abs(_ver(p + Vector((0, 0, ALTO_PALABRA / 2)))[1] - _ver(p - Vector((0, 0, ALTO_PALABRA / 2)))[1])
 
@@ -2034,7 +2052,14 @@ def revisar_textos(frames: int) -> list[dict]:
     pegados: dict = {}
     for f in range(max(1, int(frames * 0.2)), frames + 1, 6):
         sc.frame_set(f)
-        for nombre, (a, b, c, d) in _cajas_de_textos(_ver).items():
+        cajas = _cajas_de_textos(_ver)
+        if "PALABRA" in cajas:                     # la palabra no pisa al número (en el 163 «AÑO» acababa encima del 1980)
+            objs, cx, cy, z0, z1 = _numero_abajo()     # a media cifra, donde va la palabra: de lado, la caja entera mide de más
+            alto, bajo, q = _ver((cx, cy, z1))[1], _ver((cx, cy, z0))[1], cajas["PALABRA"]
+            pisa = min(bajo, q[3]) - max(alto, q[1])
+            if pisa > PISA_NUMERO * (q[3] - q[1]):
+                pegados.setdefault(("PALABRA_PISA_NUMERO", "palabra", "numero"), []).append((f, pisa / (q[3] - q[1])))
+        for nombre, (a, b, c, d) in cajas.items():
             fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))
             if fuera > 0.005:
                 out.append({"regla": f"{nombre}_FUERA", "cuadro": f, "a": nombre.lower(), "b": "", "hondura": round(fuera, 3)})
@@ -2059,6 +2084,7 @@ def revisar_textos(frames: int) -> list[dict]:
     return out
 
 
+PISA_NUMERO = 0.15                    # lo más que la palabra se encima con el número, en partes de su propio alto
 AIRE_CABEZA = 0.04                    # lo menos que se separa un texto de la coronilla de alguien, en partes del alto del cuadro
 
 
@@ -2437,12 +2463,13 @@ def _cifra(plan: dict, x: float, piso: float, fps: int, maximo: float | None = N
         _tablero(plan, fps)
     objs, _, _, abajo, arriba = _numero_abajo()
     va_arriba = bool(plan.get("palabra")) and bool(plan.get("palabra_arriba"))      # la palabra nombra al número (lab3d.palabra_arriba)
+    piso += 0.12 if va_arriba else 0.0                # con la palabra encima la cámara se aleja y el número se acercaba a la cabeza (100 y 140)
     sube = piso + (ALTO_PALABRA + AIRE if plan.get("palabra") and not va_arriba else 0.0) - abajo
     for o in objs:
         o.location.z += sube
         if y is not None:
             o.location.y += y - Y_CIFRA               # el tablero va 0.2 detrás de su número: se corren juntos
-    return arriba + sube + (ALTO_PALABRA + AIRE if va_arriba else 0.0)
+    return arriba + sube + (ALTO_PALABRA + AIRE_ARRIBA if va_arriba else 0.0)
 
 
 Y_CIFRA = 0.6                         # la hondura a la que escena3d pone el número grande
@@ -2506,6 +2533,8 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     r = _escena(plan, deporte, frames, fps, modulo)
     if r is not None:
         abrir_completo(fps)
+        if deporte == "hockey" and plan.get("lugar") in ("hielo", "bandera", "pregunta") and plan.get("accion") != "trabajar":
+            H.con_patines()
     if tenis:
         if r is None:                              # la jugada de siempre juega pegada a la red
             N.RED_Y[0] = N.T.Y_RED_TENIS
@@ -2594,7 +2623,7 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
     if lugar == "carretera" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
         return C.carrera(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8))
     if habla_ante_la_porteria(plan, deporte):
-        LINEAS.extend(F.porteria_lejos(plan["porteria"] != "sin_red"))
+        LINEAS.extend(F.porteria_lejos(plan["porteria"] != "sin_red", area=plan.get("area")))
     elif plan.get("porteria") and deporte == "futbol":
         F.porteria_de_fondo(1 if accion == "senalar" else -1, plan["porteria"] != "sin_red")
     if accion == "croquet" and lugar == "golf":
@@ -2617,6 +2646,11 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _parque(plan, frames, fps)
     if lab3d.de_portero(plan):
         return H.portero(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
+    if lugar == "hielo" and accion in lab3d.JUGADA:
+        r = H.patinar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6), lambda: _numero_abajo()[0])
+        if r["corte"]:
+            F.cortes([r["corte"]], frames)
+        return r
     if lugar == "alberca" and accion in lab3d.JUGADA and bpy.data.objects.get("mundo"):
         return W.nado(plan, frames, fps, lambda x, piso, y=None: _cifra(plan, x, piso, fps, maximo=3.4, y=y))
     if lugar == "tenis" and accion in lab3d.JUGADA:

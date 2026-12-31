@@ -81,11 +81,11 @@ def de_corto(actor, deporte: str, corto: bool = False) -> None:
 HOMBRO = {"rain": {"cuello": (0.052, 1.305), "axila": (0.112, 1.17), "manga": 0.225, "brazo": (0.007, 1.247)}}
 
 
-def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0):
+def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0, base=None, afuera=None):
     """Una prenda pegada al cuerpo: la malla del cuerpo recortada con los planos `cortes` (punto, normal hacia lo que se
     queda) y `grueso(vértice)` metros por fuera de la piel. `lado` 1 o -1: solo esa mitad."""
     import bmesh
-    cuerpo = actor.malla("body")
+    cuerpo = base or actor.malla("body")
     o = cuerpo.copy()
     o.data = cuerpo.data.copy()
     o.name = nombre
@@ -96,6 +96,9 @@ def _capa(actor, nombre: str, cortes: list, grueso, mat, lado: int = 0):
     for co, no in cortes:
         bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_inner=True)
     bm.normal_update()
+    if afuera and sum(c.normal.dot(Vector(afuera)) for c in bm.faces) < 0:      # la tela del actor puede traer sus caras hacia adentro
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        bm.normal_update()
     formas = list(bm.verts.layers.shape.values())
     for v, d in [(v, v.normal * grueso(v.co)) for v in bm.verts]:
         v.co += d
@@ -151,6 +154,41 @@ def mangas(actor, mat) -> None:
     _tapado(actor.malla("body"), lambda co, ya: ya or (co.z > 1.1 and xa - 0.01 < abs(co.x) < h["manga"] - 0.04))
 
 
+def dorsal_de_papel(E, actor, numero: str, de_cabeza: bool) -> None:
+    """El dorsal de ciclista: una hoja blanca prendida a la espalda baja, con su número (de cabeza, si así se lleva). Es un
+    pedazo de la misma playera, un poco afuera: se dobla con ella."""
+    from PIL import Image, ImageDraw, ImageFont
+    alto = 1.07 if actor.nombre == "rain" else 1.20
+    mw, mh = 0.092, 0.075                                          # medio ancho y medio alto, en metros
+    im = Image.new("RGB", (int(5000 * mw), int(5000 * mh)), (244, 244, 240))
+    d = ImageDraw.Draw(im)
+    letra = ImageFont.truetype(str(E.FONT), int(im.height * 0.86))
+    d.text((im.width / 2, im.height / 2), numero, font=letra, fill=(14, 14, 18), anchor="mm")
+    for x in (0.05, 0.95):                                         # los seguros de las esquinas
+        for y in (0.07, 0.93):
+            cx, cy = x * im.width, y * im.height
+            d.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), fill=(120, 124, 130))
+    if de_cabeza:
+        im = im.rotate(180)
+    ruta = E.TEX / f"dorsal_{numero}_{int(de_cabeza)}.png"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    im.save(ruta)
+    mat = E.material("lab_dorsal_papel", (0.93, 0.93, 0.90), 0.7)
+    tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.image, tex.extension = bpy.data.images.load(str(ruta)), "EXTEND"
+    mapa = mat.node_tree.nodes.new("ShaderNodeUVMap")
+    mapa.uv_map = "dorsal"
+    mat.node_tree.links.new(mapa.outputs["UV"], tex.inputs["Vector"])
+    mat.node_tree.links.new(tex.outputs["Color"], mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    o = _capa(actor, "dorsal_papel", [((0, -0.02, 0), (0, 1, 0)), ((mw, 0, 0), (-1, 0, 0)), ((-mw, 0, 0), (1, 0, 0)),
+                                      ((0, 0, alto - mh), (0, 0, 1)), ((0, 0, alto + mh), (0, 0, -1))],
+              lambda co: 0.007, mat, base=actor.malla("playera"), afuera=(0, 1, 0))
+    capa = o.data.uv_layers.new(name="dorsal")
+    for lazo in o.data.loops:                                      # visto por detrás: la derecha de la hoja es -x
+        co = o.data.vertices[lazo.vertex_index].co
+        capa.data[lazo.index].uv = ((mw - co.x) / (2 * mw), (co.z - alto + mh) / (2 * mh))
+
+
 def medias(actor, mat, alto: float = 0.4) -> None:
     _capa(actor, "medias", [((0, 0, 0.06), (0, 0, 1)), ((0, 0, alto), (0, 0, -1)), ((0.22, 0, 0), (-1, 0, 0)), ((-0.22, 0, 0), (1, 0, 0))],
           lambda co: 0.006, mat)
@@ -180,7 +218,7 @@ def botines(actor, color, suela=(0.85, 0.85, 0.85)) -> None:
             b.inputs["Roughness"].default_value = 0.35
 
 
-DE_TENIS = {"tenis", "basquet", "voleibol", "atletismo", "beisbol", "americano", "golf"}      # se veían las sandalias del actor
+DE_TENIS = {"tenis", "basquet", "voleibol", "atletismo", "beisbol", "americano", "golf", "ciclismo"}      # se veían las sandalias del actor
 
 
 def tenis(E, actor, color, de_largo: bool = False) -> None:

@@ -1114,6 +1114,48 @@ class Laboratorio(unittest.TestCase):
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn('sede.get("tipo") == "springfield"', fuente)
 
+    # ---- crítica del 30 dic (162 y 163)
+
+    def test_el_trece_de_cabeza_se_ve_en_la_espalda(self):
+        g = {"deporte": "ciclismo", "scenes": [{"narration_es": "¿Por qué se ponen el trece de cabeza?", "dibujo": {"lugar": "carretera"}},
+                                                {"narration_es": "Es una costumbre.", "dibujo": {"lugar": "carretera"}}]}
+        self.assertEqual([(d.get("dorsal"), d.get("de_cabeza")) for d in lab3d.elenco(g)], [("13", True)] * 2)
+        otro = {**g, "scenes": [{"narration_es": "El trece ganó la etapa.", "dibujo": {"lugar": "carretera"}}]}
+        self.assertIsNone(lab3d.dorsal_de_cabeza(otro))
+        self.assertIsNone(lab3d.dorsal_de_cabeza({**g, "deporte": "futbol"}))
+
+    def test_la_copa_de_hockey_es_la_suya(self):
+        self.assertIn("copa_hockey", lab3d.OBJETOS)
+        self.assertNotIn("copa_hockey", lab3d.PARECIDOS)                            # salía la copa dorada de siempre
+
+    def test_el_area_antigua_y_el_peloton_se_muestran(self):
+        def falta(dep, **d):
+            return lab3d.faltantes(d, dep)
+        self.assertEqual(falta("futbol", lugar="estadio", accion="patear", porteria=True, area="sin_punto"), [])
+        self.assertIn("área redonda", falta("futbol", lugar="estadio", accion="patear", porteria=True, area="redonda"))
+        self.assertEqual(falta("ciclismo", lugar="carretera", peloton=True), [])
+        self.assertIn("campo peloton", falta("futbol", lugar="estadio", peloton=True))
+        self.assertEqual(len(_constantes("ciclismo_lab3d.py", "PELOTON")[0]), 5)
+        self.assertGreaterEqual(len(_constantes("reparto_lab3d.py", "ORDEN")[0]), 5)     # nadie se repite en el pelotón
+
+    def test_en_el_hielo_se_juega_con_palo_disco_y_patines(self):
+        # 163: los jugadores bateaban al aire con las manos vacías y los pies hundidos en el hielo
+        hockey = (ROOT / "sports" / "hockey_lab3d.py").read_text(encoding="utf-8")
+        jugada = hockey.split("\ndef patinar(")[1].split("\ndef ")[0]
+        for cosa in ("_palo_de_jugador(", 'E.balon("hockey"', "equipar(", ".agarres"):
+            self.assertIn(cosa, jugada)
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("H.patinar(", escena)
+        self.assertIn("H.con_patines()", escena)
+
+    def test_la_palabra_viaja_con_su_numero_y_no_lo_pisa(self):
+        aire, arriba = _constantes("escena_lab3d.py", "AIRE_ARRIBA", "PISA_NUMERO")
+        self.assertGreaterEqual(aire, 0.4)
+        self.assertLessEqual(arriba, 0.2)
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertEqual(fuente.count('ETIQUETA["pos"]'), 4)                        # se lee solo en `_sitio_palabra`; las otras lo fijan
+        self.assertIn("PALABRA_PISA_NUMERO", fuente)
+
 
 def _constantes(archivo: str, *nombres: str) -> list:
     """Constantes de un módulo que importa Blender, sin importarlo (las pruebas corren sin bpy)."""

@@ -19,8 +19,10 @@ REPARTO = {
             "rasgos": {"ancho": 1.10, "largo": 0.92, "mandibula": 0.90, "nariz": 1.35}},
     "leo": {"actor": "snow", "tinte": ((0.5, 0.8, 1.0), (0.5, 0.85, 1.75)), "pelo": "rapado",
             "rasgos": {"ancho": 0.93, "largo": 1.06, "mandibula": 1.12, "nariz": 0.8}},
+    "teo": {"actor": "snow", "tinte": ((0.5, 1.2, 0.35), (0.5, 1.1, 0.62)), "pelo": "rapado",           # el quinto del pelotón
+            "rasgos": {"ancho": 1.07, "largo": 0.95, "mandibula": 0.9, "nariz": 1.3}},
 }
-ORDEN = ("rain", "snow", "ada", "leo")           # el protagonista, y los demás en el orden en que entran a la escena
+ORDEN = ("rain", "snow", "ada", "leo", "teo")           # el protagonista, y los demás en el orden en que entran a la escena
 
 # la cabeza de cada actor en reposo (metros): barbilla, ojos, coronilla y punta de la nariz
 CABEZA = {"rain": {"barba": 1.355, "ojos": 1.475, "nariz": (-0.128, 1.435)}, "snow": {"barba": 1.475, "ojos": 1.625, "nariz": (-0.14, 1.585)}}
@@ -31,7 +33,7 @@ DEPORTE = ""
 
 
 def repartir(personajes: list, fichas: dict | None = None) -> None:
-    """A cada muñeco, su persona. Nadie se repite en la escena (hasta cuatro). Con `fichas` (lab3d.fichas), el protagonista
+    """A cada muñeco, su persona. Nadie se repite en la escena (hasta cinco). Con `fichas` (lab3d.fichas), el protagonista
     es la persona real del guion, los de su equipo llevan su uniforme y los de enfrente el del rival."""
     fichas = fichas or {}
     if fichas and personajes:
