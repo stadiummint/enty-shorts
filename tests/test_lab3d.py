@@ -4966,7 +4966,7 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("manos_lab3d.LEJOS_DE_LA_ROPA", vestir)
         self.assertGreaterEqual(M.LEJOS_DE_LA_ROPA, 0.05)              # metros de quien actúa
         mide = actuacion.split("\ndef claro_a_la_ropa(")[1].split("\ndef ")[0]
-        self.assertIn("ropa_lab3d._prendas(act)", mide)
+        self.assertIn('ropa_lab3d._prendas(act) if parte != "manga"', mide)        # el puño de la manga larga va junto a la mano que lo lleva (138 y 155)
         self.assertIn("evaluated_get(", mide)
         guia = (ROOT / "CALIDAD.md").read_text(encoding="utf-8")
         for clave in ("BALON_PEGADO_AL_PECHO", "BALON_PEGADO_A_LA_ROPA", "manos_lab3d.claro_al_pecho", "DESPEGADO"):

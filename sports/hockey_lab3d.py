@@ -11,7 +11,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import sports.personaje3d as P
-from sports import bateo_lab3d, golf_lab3d, manos_lab3d, patin_lab3d, piernas_lab3d, tiro_lab3d
+from sports import bateo_lab3d, golf_lab3d, manos_lab3d, palmas_lab3d, patin_lab3d, piernas_lab3d, tiro_lab3d
 from sports import tiempos as T
 from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
@@ -605,13 +605,17 @@ def con_patines() -> None:
 
 # ---------------------------------------------------------------- limpiar el hielo a mano
 
+LARGO_DE_LA_PALA = 1.42       # de la orilla de la hoja a la punta del mango, en tamaños de quien la lleva: más largo le tapa la boca
+R_PALA = 0.017
+
+
 def _raspador(s: float):
     """La pala ancha con la que se limpiaba el hielo a mano: hoja, travesaño y mango. Su origen es la orilla de la hoja, el mango
     va hacia +z y la hoja a lo largo de x."""
     madera, acero = E.material("lab_raspa_m", (0.55, 0.32, 0.13), 0.5), E.material("lab_raspa_h", (0.05, 0.10, 0.20), 0.35, 0.3)
     partes = [S.caja("hoja", (0, 0, 0.075 * s), (0.56 * s, 0.016 * s, 0.15 * s), acero, 0.005 * s),
               S.caja("travesano", (0, 0.004 * s, 0.16 * s), (0.34 * s, 0.032 * s, 0.036 * s), madera, 0.008 * s),
-              S.tubo("mango", (0, 0, 0.14 * s), (0, 0, 1.36 * s), 0.017 * s, madera)]
+              S.tubo("mango", (0, 0, 0.14 * s), (0, 0, LARGO_DE_LA_PALA * s), R_PALA * s, madera)]
     o = S._juntar(partes, "raspador", (0, 0, 0))
     o["sin_choque"] = 1
     return o
@@ -671,9 +675,32 @@ def _hielo_limpio():
     return m
 
 
+def _empunar_la_pala(p, pasos: dict) -> None:
+    """Los dos brazos de `p` a la pala en cada cuadro de `pasos` ({cuadro: (su torso, el paso de `palmas_lab3d.en_el_mango`)}),
+    cada mano como un agarre: quien lo actúa la empuña al vestirse y el control mide lo que le pide a sus muñecas."""
+    s, quien, cuadros = p.s, cuerpo(p), sorted(pasos)
+    algunos = [pasos[f][1] for f in cuadros[::max(1, len(cuadros) // 9)]]
+    p.agarres = []
+    for lado, asi in palmas_lab3d.en_el_mango(quien, algunos, R_PALA).items():
+        ruta, codos, previo = {}, {}, None
+        for f, m in zip(cuadros, palmas_lab3d.manos_en_el_mango(quien, [pasos[f][1] for f in cuadros], asi, lado, R_PALA)):
+            torso = pasos[f][0]
+            previo, (h, c) = P._brazo_hacia(s, 1 if lado == "l" else -1, torso.inverted() @ (Vector(m["muneca"]) * s), previo,
+                                            polo=tuple(torso.to_3x3().transposed() @ Vector(m["polo"])))
+            for q, giro in ((p.j[f"hombro_{lado}"], h), (p.j[f"codo_{lado}"], c)):
+                q.rotation_euler = giro
+                q.keyframe_insert("rotation_euler", frame=f)
+            dedos, palma = Vector(m["dedos"]), Vector(m["palma"])
+            ruta[f] = (Vector(m["centro"]) * s, Matrix((dedos, palma, dedos.cross(palma))).transposed())
+            codos[f] = m["polo"]
+        p.agarres.append({"ruta": ruta, "r": R_PALA * s, "manos": {lado: ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0))}, "codos": {lado: codos},
+                          "dedos": "manubrio"})
+
+
 def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
     """«Una limpieza más»: tres personas raspan el hielo a mano, como antes de las máquinas. Avanzan hacia la cámara en
-    diagonal, empujan la nieve con la pala y detrás de cada una queda la franja limpia."""
+    diagonal, empujan la nieve con la pala y detrás de cada una queda la franja limpia. La pala va por el mundo y cada mano la
+    empuña donde el cuerpo de quien lo actúa llega (`palmas_lab3d.en_el_mango`): iba de 9 a 14 cm de sus manos (114, 31 dic)."""
     s = 2.1
     _nevar(26.0)
     limpio = _hielo_limpio()
@@ -691,7 +718,7 @@ def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
         pala["en_mano"] = p.raiz.name.removesuffix("_raiz")
         pala.rotation_mode = "QUATERNION"
         cadencia, zancada, _ = E.T.zancada(rapidez, s)
-        fase, pr, pl = 1.7 * i, None, None
+        fase, pasos = 1.7 * i, {}
         bpy.ops.mesh.primitive_plane_add(size=1)
         franja = S._pon(bpy.context.object, "franja_limpia", limpio)
         franja.data.transform(Matrix.Translation((0, 0.5, 0)) @ Matrix.Scale(0.58 * s, 4, (1, 0, 0)))    # crece desde la hoja hacia atrás
@@ -706,16 +733,12 @@ def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
             p.cabeza.rotation_euler = (math.radians(12 - 24 * alza), 0, math.radians(5 * math.sin(0.9 * t + i)))
             bpy.context.view_layer.update()
             empuja = 0.03 * s * math.sin(2 * fase)
-            hoja = pos + Vector((0.0, -0.98 * s - empuja, 0.012))
-            puno = pos + Vector((0.02 * s, -0.36 * s - empuja * 0.5, 1.10 * s))
-            eje = (puno - hoja).normalized()
-            al_torso = p.torso.matrix_world.inverted()
-            arriba, abajo = hoja + eje * 1.25 * s, hoja + eje * 0.93 * s
-            pl, (hl, cl) = P._brazo_hacia(s, 1, al_torso @ arriba, pl, polo=(0.9, 0.35, -0.5))
-            pr, (hr, cr) = P._brazo_hacia(s, -1, al_torso @ abajo, pr, polo=(-0.9, 0.35, -0.5))
-            for lado, h, c in (("l", hl, cl), ("r", hr, cr)):
-                p.j[f"hombro_{lado}"].rotation_euler, p.j[f"codo_{lado}"].rotation_euler = h, c
-            for o in (p.torso, p.cabeza, *(p.j[f"{n}_{lado}"] for n in ("hombro", "codo") for lado in "lr")):
+            hoja = pos + Vector((0.0, -0.9 * s - empuja, 0.012))
+            eje = Vector((0.02, 0.34, 0.94)).normalized()         # parada: con el mango más tendido, las muñecas se quiebran
+            torso = p.torso.matrix_world.copy()
+            pasos[f] = (torso, ([tuple(fila) for fila in torso.to_3x3()], tuple(torso.translation / s), tuple(hoja / s),
+                                tuple((hoja + eje * LARGO_DE_LA_PALA * s) / s)))
+            for o in (p.torso, p.cabeza):
                 o.keyframe_insert("rotation_euler", frame=f)
             pala.location, pala.rotation_quaternion = hoja, Matrix((Vector((1, 0, 0)), eje.cross(Vector((1, 0, 0))), eje)).transposed().to_quaternion()
             nieve.location = hoja + Vector((0, -0.01 * s, 0))
@@ -725,6 +748,7 @@ def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
             for o, campos in ((pala, ("location", "rotation_quaternion")), (nieve, ("location", "scale")), (franja, ("location", "scale"))):
                 for c in campos:
                     o.keyframe_insert(c, frame=f)
+        _empunar_la_pala(p, pasos)
     piso = 5.0
     if (plan.get("cifra") or {}).get("valor"):
         cifra(0.0, piso)

@@ -419,7 +419,7 @@ def _medidas(act, lado: str) -> tuple:
 
 
 def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict | None = None, brazos: dict | None = None,
-            codos: dict | None = None, suelta: tuple | None = None) -> dict:
+            codos: dict | None = None, suelta: tuple | None = None, pesos: dict | None = None) -> dict:
     """Las `manos` ({"l": (hacia dónde está la palma vista desde el centro del balón, hacia dónde van los dedos)}) agarran el
     balón de radio `r` en los `cuadros`. `ruta[f]` = (centro, giro 3x3) del balón: las manos van pegadas a él.
     El codo de la mano que va a buscar algo sale hacia su polo: el de `polos` ({"l": rumbo}), uno para toda la escena y
@@ -431,7 +431,8 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
     Con `suelta` = (hasta, dura) el agarre va entero hasta el cuadro `hasta` y se suelta en los `dura` que siguen
     (`manos_lab3d.soltando`, la cuenta de `pensativo`): ahí el brazo va de como lo trae en ese cuadro, ya suelto, a este
     agarre, con lo que queda de él, y los dedos ya no se cierran aquí (`abrir`). La mano de arriba de quien batea suelta así
-    el bate: de un cuadro al siguiente, la muñeca le brincaba del mango a donde cuelga."""
+    el bate: de un cuadro al siguiente, la muñeca le brincaba del mango a donde cuelga. Con `pesos` ({cuadro: de 0 a 1}), lo
+    mismo cuadro por cuadro: la mano que solo toca una pelota llega a ella y se va (`palmas_lab3d.pesos`)."""
     sc = bpy.context.scene
     listas, movido = {}, {}
     for lado, (u, dedos) in manos.items():
@@ -445,6 +446,8 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
         if f not in ruta:
             continue
         queda = 1.0 if not suelta else manos_lab3d.soltando(f, suelta[0], suelta[1])
+        if pesos is not None:
+            queda = pesos.get(f, 0.0)
         if queda <= 0.0:
             continue
         sc.frame_set(f)
@@ -483,6 +486,52 @@ def agarrar(act, ruta: dict, r: float, manos: dict, cuadros: list, polos: dict |
                 b.rotation_euler = q.to_euler("XYZ")
                 b.keyframe_insert("rotation_euler", frame=f)
     return movido
+
+
+def amoldar(act, lado: str, r: float, suelta: str, pesos: dict, cuadros: list) -> None:
+    """Los dedos de la mano que toca una pelota de radio `r`: con la forma `suelta` cuando no la toca y amoldados a ella
+    cuando sí (`_Mano.cerrar`), según `pesos`, con clave en cada uno de los `cuadros` (como `abrir`)."""
+    m = _mano(act, lado)
+    abierta, puesta = m.forma(suelta), m.cerrar(r / act.s)
+    for nombre, q in abierta.items():
+        b = act.rig.pose.bones[nombre]
+        b.rotation_mode = "XYZ"
+        previo = None
+        for f in cuadros:
+            giro = q.slerp(puesta.get(nombre, q), pesos.get(f, 0.0))
+            previo = giro.to_euler("XYZ", previo) if previo is not None else giro.to_euler("XYZ")
+            b.rotation_euler = previo
+            b.keyframe_insert("rotation_euler", frame=f)
+
+
+ROZA = 0.02                  # de la mano de quien actúa a la pelota, en metros suyos: más cerca que esto, la toca
+
+
+def palmas_y_pelotas(act, muneco, cuadros: list) -> dict:
+    """{(lado, pelota): [(cuadro, grados)]}: en los cuadros en que una mano de quien actúa toca una pelota o un balón, medido
+    con todo ya puesto, los grados entre hacia donde ve su palma y el centro de la pelota. La toca si queda pegada a su
+    palma, a su muñeca o a sus nudillos. No cuentan las manos que hacen otra cosa con los dedos (`sin_palma`: la aguja)."""
+    from sports import pelota_lab3d
+    sc, out = bpy.context.scene, {}
+    balones = pelota_lab3d.pelotas()
+    for f in cuadros if balones else ():
+        sc.frame_set(f)
+        act._upd()
+        for lado in "lr":
+            if lado in getattr(muneco, "sin_palma", ""):
+                continue
+            m = _mano(act, lado)
+            _, _, d, n = (Vector(v) for v in brazo_y_mano(act, lado))
+            muneca = act.mundo(f"FK-Hand.{m.L}")
+            palma = muneca + d * (m.largo * act.s) + n * (m.grueso * act.s)
+            for o, r in balones:
+                if o.hide_render:
+                    continue
+                c = o.matrix_world.translation
+                hueco = min((q - c).length - r for q in (muneca, palma, muneca + d * (m.largo * act.s / manos_lab3d.PALMA)))
+                if hueco <= ROZA * act.s:
+                    out.setdefault((lado, o.name), []).append((f, math.degrees(n.angle(c - palma))))
+    return out
 
 
 def brazo_y_mano(act, lado: str) -> tuple:
@@ -732,11 +781,11 @@ def hondura(act, centro: Vector, r: float) -> tuple[float, int]:
 
 def claro_a_la_ropa(act, ruta: dict, r: float, cuadros: list, muestras: int = 6) -> tuple:
     """Lo que mide BALON_PEGADO_A_LA_ROPA: (metros de quien actúa, cuadro) de lo menos que queda entre el balón que enseña
-    con las dos manos (`ruta` = {cuadro: (centro, giro)} y radio `r`, en el mundo) y sus prendas (`ropa_lab3d._prendas`: la
-    playera, el pantalón y las mangas largas), como salen en el render: ya dobladas y con sus pliegues, sin subdividir, en
+    con las dos manos (`ruta` = {cuadro: (centro, giro)} y radio `r`, en el mundo) y su playera y su pantalón (el puño de la
+    manga larga no cuenta: va junto a la mano que lo lleva), como salen en el render: ya dobladas y con sus pliegues, sin subdividir, en
     `muestras` de los `cuadros` que se visten y en el último. Negativo: lo que la tela entra en el balón. Sin prendas a la
     vista o sin cuadros, (None, None). Mientras se mide, las prendas se evalúan; al terminar quedan como estaban."""
-    prendas = [o for _, o in ropa_lab3d._prendas(act)]
+    prendas = [o for parte, o in ropa_lab3d._prendas(act) if parte != "manga"]
     cuadros = sorted(f for f in cuadros if f in ruta)
     if not prendas or not cuadros:
         return None, None
@@ -1587,7 +1636,7 @@ def ojos_a(act, blancos: dict, cuadros: list) -> None:
         mira.keyframe_insert("location", frame=f)
 
 
-def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira: float = 0.0) -> dict:
+def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira: float = 0.0, baja: float = 0.0) -> dict:
     """De frente, con el balón entre las dos manos a la altura del pecho y despegado de él (`manos_lab3d.DESPEGADO`): lo
     mira y lo mece como un volante (balón, manos y brazos juntos: antes el balón giraba solo con las manos quietas), y lo
     ofrece a la cámara (lo adelanta y lo regresa, dos veces) viéndola a ella y con el balón casi quieto
@@ -1600,13 +1649,14 @@ def sostener(p, f0: int, f1: int, fps: int, pos, radio: float, quien: dict, mira
     costado del balón, los dedos hacia el frente y los codos hacia abajo, de modo que la muñeca se quede dentro de lo que
     una mano que sostiene puede (`manos_lab3d.SOSTIENE`). Antes era un agarre fijo, con los dedos hacia arriba y los codos
     abiertos: el antebrazo llegaba de lado y la muñeca se doblaba de 60 a 85 grados hacia el dorso (lista del 28 dic, 147;
-    MUNECA_DESVIADA en las 22 escenas de quien sostiene un balón, control del 29 dic)."""
+    MUNECA_DESVIADA en las 22 escenas de quien sostiene un balón, control del 29 dic). `baja`: lo que va más abajo que un
+    balón, en tamaños suyos (una copa alta, para que no le tape la cara)."""
     import sports.personaje3d as P
     s, sc = p.s, bpy.context.scene
     inc = 4.0
     cuadros = range(f0, f1 + 1)
     dura = (f1 - f0) / fps
-    pasos = [manos_lab3d.balon_al_pecho((f - f0) / fps, radio / s, dura) for f in cuadros]
+    pasos = [((c[0], c[1], c[2] - baja), rota) for c, rota in (manos_lab3d.balon_al_pecho((f - f0) / fps, radio / s, dura) for f in cuadros)]
     asi = manos_lab3d.sostener_balon(quien, pasos, radio / s)
     pasos = {f: ((c[0], c[1] - asi["adelanta"], c[2]), rota) for f, (c, rota) in zip(cuadros, pasos)}     # y qué tan lejos del pecho
     previo = {"l": None, "r": None}

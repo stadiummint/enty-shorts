@@ -29,6 +29,8 @@ from sports import lab3d
 from sports import lanzar_lab3d as L
 from sports import lluvia_lab3d as Q
 from sports import manos_lab3d
+from sports import palmas_lab3d
+from sports import pelota_lab3d
 from sports import piel_lab3d
 from sports import piernas_lab3d
 from sports import pies_lab3d
@@ -492,7 +494,9 @@ def _lanza_y_atrapa_sin_cortes(p, f0: int, f1: int, fps: int, pos, sueltas: list
     la cabeza sigue a la pelota con `manos_lab3d.suavizada`. La de producción abre la escena un cuadro después de una
     atrapada que no se vio (la mano daba un brinco en los cuadros 2 a 5: BRAZO_A_BRINCOS en 7 escenas), frena la mano en
     seco al soltar la pelota y al terminar de ceder con ella, y arranca y para la cabeza de golpe (136, medido el 29
-    dic). Regresa lo mismo: {cuadro: (posición de la pelota, giro de la pelota)}. Producción no cambia: este módulo solo
+    dic). Y la mano va horizontal, con la palma arriba y la pelota de su tamaño en ella (`palmas_lab3d.palma_arriba`): iba
+    de canto, con el pulgar arriba, y la pelota caía en la muñeca (SM, 31 dic: «la mano está vertical y debería estar
+    horizontal»). Regresa lo mismo: {cuadro: (posición de la pelota, giro de la pelota)}. Producción no cambia: este módulo solo
     se carga con el laboratorio."""
     s = p.s
     paso = (sueltas[1] - sueltas[0]) if len(sueltas) > 1 else int(P.T.PASO_PELOTA * fps)
@@ -501,28 +505,25 @@ def _lanza_y_atrapa_sin_cortes(p, f0: int, f1: int, fps: int, pos, sueltas: list
         sueltas.append(sueltas[-1] + paso)
     aire = max(2, int(round(P.T.AIRE_PELOTA * fps)))
     alto = P.T.G * (aire / fps) ** 2 / 8                       # lo que sube la pelota
-    reposo = Vector((-0.31 * s, -0.30 * s, 0.27 * s))          # la mano que la sostiene, en el torso (a un lado de la cara)
-    sobre = Vector((0, 0, 0.05 * s + radio * 0.9))             # el centro de la pelota, encima de la mano
+    radio = pelota_lab3d.R_BEISBOL                             # la misma que lanza el pitcher: la de producción mide 1.7 veces más
 
     def tanda(f: int) -> int:
         return max(i for i, t in enumerate(sueltas) if t <= f) if f >= sueltas[0] else 0
 
-    previo = None
+    previo, centros = None, {}
     for f in range(f0, f1 + 1):
         k = tanda(f)
         dz, flex = manos_lab3d.avienta((f - sueltas[k]) / fps, (sueltas[k + 1] - f) / fps, aire / fps, vista=sueltas[k] + aire >= f0)
-        previo, (hombro, codo) = P._brazo_hacia(s, -1, reposo + Vector((0, 0, dz * s)), previo)
+        centros[f] = palmas_lab3d.centro_al_aventar(dz, radio / s)
+        previo, (hombro, codo) = pelota_lab3d.brazo_en_la_palma(p, centros[f], radio, previo)
         vaiven = math.sin(2 * math.pi * 0.5 * (f - f0) / fps)
         p.pose(f, pos=Vector((pos[0], pos[1], p.alto_cadera - 0.012 * s * flex)), mira=mira, inclina=3,
                eul_hombro_r=hombro, eul_codo_r=codo, brazo_l=5 + 3 * vaiven, codo_l=16, abre_l=-9,
                pierna_l=3 + 5 * flex, pierna_r=3 + 5 * flex, rodilla_l=6 + 10 * flex, rodilla_r=6 + 10 * flex,
                abrep_l=-5, abrep_r=-5, tobillo_l=3 + 5 * flex, tobillo_r=3 + 5 * flex)
     sc = bpy.context.scene                                     # segunda pasada, con el brazo ya puesto: la pelota y la mirada
-    manos = {}
-    for f in range(f0, f1 + 1):
-        sc.frame_set(f)
-        bpy.context.view_layer.update()
-        manos[f] = p.j["mano_r"].matrix_world.translation.copy() + sobre
+    pelota_lab3d.en_la_palma(p, "r", centros, radio)           # la mano, palma arriba toda la escena; la pelota, en la palma
+    manos = {f: c for f, (c, _) in p.agarres[-1]["ruta"].items()}
     ruta, sube = {}, []
     for f in range(f0, f1 + 1):
         k = tanda(f)
@@ -1067,6 +1068,7 @@ def cuerpo(p) -> dict:
 
 N.cuerpo = cuerpo                         # el tenis calcula con ellas dónde cae el puño que lleva la raqueta
 C.cuerpo = cuerpo                         # y el ciclismo, cómo empuña cada quien el manubrio
+pelota_lab3d.cuerpo = cuerpo              # y quien toca una pelota, hacia dónde ve su palma
 L.cuerpo = cuerpo                         # y quien lanza, dónde le queda en la mano lo que lanza
 H.cuerpo = cuerpo                         # y el portero de hockey, hasta dónde alcanza la mano que lleva el palo
 
@@ -1264,6 +1266,7 @@ def coser(p, f0: int, f1: int, fps: int, centro: Vector, radio: float, fase: flo
         hilo = S.tubo("hilo", (0, 0, 0), (0, 0, 1), 0.012, E.material("lab_hilo", (0.75, 0.02, 0.02), 0.6))
         punta = S.tubo("aguja", (0, 0, -0.14), (0, 0, 0.14), 0.016, E.material("lab_aguja_c", PLATA, 0.2, 1.0))
     p.dedos_actor, p.cara_actor = {"l": "agarra", "r": "agarra"}, "amable"
+    p.sin_palma = "r"                                  # la derecha lleva la aguja (o pule con los dedos)
     inc = 9.0
     al_torso = Matrix.Rotation(math.radians(-inc), 3, "X")
     for f in range(f0, f1 + 1):
@@ -1579,7 +1582,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
         ocupadas = {"l": set(getattr(p, "en_el_cuello", ())), "r": set()}
         for ag in [*getattr(p, "agarres", []), *([p.agarre] if getattr(p, "agarre", None) else [])]:
             for lado in ag["manos"]:                             # la que suelta lo que lleva (quien batea): hasta que lo suelta
-                ocupadas[lado].update(f for f in ag["ruta"] if "suelta" not in ag or f <= ag["suelta"][0])
+                ocupadas[lado].update(f for f in ag["ruta"] if ("suelta" not in ag or f <= ag["suelta"][0])
+                                      and ag.get("pesos", {}).get(f, 1.0) >= 1.0)
         for lado in ocupadas:                                    # y lo que sigue a la mano del muñeco (el palo, el trofeo)
             ocupadas[lado].update(getattr(p, "lleva", {}).get(lado, ()))
             if getattr(p, "pensativo", False) and not (lado == "l" and getattr(p, "piensa_suelto", False)):
@@ -1655,12 +1659,15 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             suyos = [f for f in cuadros if f in ag["ruta"]]
             deja = ag.get("suelta")                          # (hasta qué cuadro lo lleva, en cuántos lo deja, en cuántos abre la mano)
             se_lo_lleva(ag, A.agarrar(act, ag["ruta"], ag["r"], ag["manos"], suyos, ag.get("polos"), ag.get("brazos"), ag.get("codos"),
-                                      deja and deja[:2]), act, p)
-            for lado in ag["manos"]:                         # su forma, en cada cuadro: solo en el primero y en el último de
+                                      deja and deja[:2], ag.get("pesos")), act, p)
+            for lado in ag["manos"] if not ag.get("pesos") else ():                         # su forma, en cada cuadro: solo en el primero y en el último de
                 if deja:                                     # los que se visten, los dedos brincaban donde se unen dos trozos
                     A.abrir(act, lado, ag["dedos"], pedidas.get(lado, "relajada"), cuadros, deja[0], deja[2])
                 else:
                     A.poner(act, lado, ag["dedos"], suyos)
+            if ag.get("pesos"):                              # la que solo toca una pelota: los dedos se amoldan a ella y se van
+                for lado in ag["manos"]:
+                    A.amoldar(act, lado, ag["r"], pedidas.get(lado, "relajada"), ag["pesos"], cuadros)
         if getattr(p, "soltar", None):                       # después de lanzar, la mano se abre
             A.gestos(act, [(*p.soltar, {"r": "relajada"})])
         # la mano que no lleva nada, despegada del pantalón y de la pierna: el muñeco es más angosto que quien lo actúa (114).
@@ -1768,7 +1775,8 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
                 mal = [*mal, ("MANO_A_BRINCOS", cuadro, round(cambio * 1000, 1))]
                 print(f"   ✗ MANO_A_BRINCOS {act.nombre} mano {lado} cuadro {cuadro}: el vestir le suma a su camino un quiebre de "
                       f"{cambio * 1000:.0f} mm de un cuadro al siguiente", flush=True)
-            lejos, cuadro = manos_lab3d.fuera_de_la_mano([(m[0], *m[6]) for m in serie])
+            # (la que lleva la aguja junto al balón no lo lleva a él: `sin_palma`)
+            lejos, cuadro = manos_lab3d.fuera_de_la_mano([] if lado in getattr(p, "sin_palma", "") else [(m[0], *m[6]) for m in serie])
             if cuadro is not None:                               # lo que lleva en esa mano se quedó donde va la del muñeco
                 mal = [*mal, ("COSA_FUERA_DE_LA_MANO", cuadro, round(lejos * 1000, 1))]
                 print(f"   ✗ COSA_FUERA_DE_LA_MANO {act.nombre} mano {lado} cuadro {cuadro}: lo que lleva queda a {lejos * 1000:.0f} mm "
@@ -1780,6 +1788,16 @@ def vestir_actores(plan: dict, deporte: str, cuadros: list, salida: Path) -> Non
             munecas.append({"actor": act.nombre, "mano": lado, "reglas": [list(m) for m in mal],
                             "flexion": round(max(m[1] for m in serie), 1), "extension": round(-min(m[1] for m in serie), 1),
                             "radial": round(max(m[2] for m in serie), 1), "cubital": round(-min(m[2] for m in serie), 1)})
+        # la palma ve a la pelota que toca: ni de canto ni por el dorso (PALMA_NO_VE_LA_PELOTA; SM, 31 dic, 128)
+        toques = 0
+        for (lado, cosa), serie in A.palmas_y_pelotas(act, p, vistos).items():
+            toques += len(serie)
+            grados, cuadro = palmas_lab3d.de_canto(serie)
+            if cuadro is not None:
+                print(f"   ✗ PALMA_NO_VE_LA_PELOTA {act.nombre} mano {lado} cuadro {cuadro}: la palma queda a {grados:.0f} grados de "
+                      f"{cosa}", flush=True)
+        if toques:
+            print(f"   ✓ {act.nombre} toca la pelota con la palma en {toques} lecturas", flush=True)
         # los brazos, como quedaron: el codo solo se dobla (CODO_TORCIDO), el hombro no gira más de lo que un hombro da ni
         # de golpe (HOMBRO_TORCIDO y HOMBRO_A_GIROS) y las correcciones del modelo van encendidas (CORRECCION_DORMIDA)
         codos = A.medir_codos(act, vistos)
@@ -2997,6 +3015,7 @@ def reservar_etiqueta(plan: dict, r: dict) -> None:
     """Deja el hueco de la palabra debajo del número y le pide a la cámara que lo vea. En la jugada de siempre el número
     está pegado a los atletas: ahí sube lo que ocupa el renglón. La palabra se escribe en el montaje (ES y EN)."""
     ETIQUETA.clear()
+    pelota_lab3d.a_las_manos(bpy.context.scene.frame_end, bpy.context.scene.render.fps)      # la jugada ya está armada (128)
     iluminar()
     if plan.get("niebla"):
         S.niebla(bpy.context.scene.frame_end)
@@ -3309,7 +3328,8 @@ def revisar_escena(frames: int) -> list[dict]:
                 # que miden distinto que los del muñeco: se mide lo que ese agarre le pide a él (con el muñeco, a sus medidas).
                 # Lo que se lleva en la mano (la raqueta) copia los rumbos del brazo del muñeco: ahí se miden sus brazos
                 suyo = ("polos" in ag or "codos" in ag) and "brazos" not in ag
-                for f in sorted(f for f in ag["ruta"] if "suelta" not in ag or f <= ag["suelta"][0]):      # mientras lo lleva
+                for f in sorted(f for f in ag["ruta"] if ("suelta" not in ag or f <= ag["suelta"][0])      # mientras lo lleva
+                                and ag.get("pesos", {}).get(f, 1.0) >= 1.0):
                     sc.frame_set(f)
                     giro = ag["ruta"][f][1]
                     if suyo:
@@ -3329,6 +3349,8 @@ def revisar_escena(frames: int) -> list[dict]:
                     serie.append((f, *manos_lab3d.doblez(*pide[1:], lado), manos_lab3d.giro(*pide, lado)))
                 for regla, cuadro, grados in manos_lab3d.revisar_munecas(serie):      # MUNECA_DOBLADA, MUNECA_DESVIADA, ANTEBRAZO_TORCIDO…
                     anota(regla, p.raiz.name, f"mano {lado}", hondo=grados, f=cuadro)
+    for p, lado, f, que in pelota_lab3d.sin_agarre(frames):       # una mano que toca una pelota sin que nada diga hacia dónde ve
+        anota("PELOTA_SIN_PALMA", p.raiz.name, f"mano {lado}, {que}", f=f)      # su palma: quien lo actúa la pondría de canto
     for p in P.PERSONAJES:                            # el balón que alguien enseña con las dos manos va despegado de su pecho:
         ag = getattr(p, "agarre", None)               # junto a la camiseta, de frente se veía recargado en ella (148)
         if not (ag and ag.get("al_pecho")):
@@ -3833,7 +3855,9 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     LINEAS.clear()
     if tenis:
         N.sitio(plan)
+    pelota_lab3d.DE_SIEMPRE[0] = False
     r = _escena(plan, deporte, frames, fps, modulo)
+    pelota_lab3d.DE_SIEMPRE[0] = r is None
     if r is not None:
         abrir_completo(fps)
         if deporte == "hockey" and plan.get("lugar") in ("hielo", "bandera", "pregunta") and plan.get("accion") != "trabajar":
@@ -3881,8 +3905,10 @@ def abrir_completo(fps: int) -> None:
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
     E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = modulo
+    pelota_lab3d.E = modulo
     H.disco_de_verdad(modulo)
     _anotar_lo_que_llevan(modulo)
+    pelota_lab3d.de_su_tamano(modulo)
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
     IDX[0], SLUG[0] = int(plan.get("idx") or 0), str(plan.get("slug") or "")
@@ -4516,8 +4542,7 @@ def _presenta(plan, deporte, frames, fps):
         return None
     if nombre in ("trofeo", "antorcha"):
         return _festejo({**plan, "grupo": 1, "objeto": nombre}, frames, fps)
-    chicos = ("pelota_tenis", "pelota_tenis_blanca", "pelota_tenis_negra", "pelota_golf", "pelota_beisbol", "disco")
-    radio = 0.42 if nombre in lab3d.BALONES and nombre not in chicos else 0.36 if nombre in ANCHO else 0.3 if nombre == "medalla" else 0.22
+    radio = 0.36 if nombre in ANCHO and nombre != "cronometro" else 0.3 if nombre in ("medalla", "balon_americano") else 0.25 if nombre == "cronometro" else 0.22
     sitio = (0.0, -0.2)
     p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
     if nombre in T.MANO:                       # una copa se agarra de su base o de la panza, no del centro
@@ -4530,38 +4555,40 @@ def _presenta(plan, deporte, frames, fps):
         o["en_mano"] = "presenta"
         A.llevar(o, ruta)
         return _marco_presenta(plan, fps)
-    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "amable"
-    ruta = mecer(p, P.presentar(p, 1, frames, fps, sitio, radio, mira=0.0), fps)
-    o = medalla_suelta(tuple(ruta[1][0]), radio, liston=False) if nombre == "medalla" \
-        else objeto3d(nombre, tuple(ruta[1][0]), radio * 2 / ANCHO.get(nombre, 1.0))
-    o["en_mano"] = "presenta"
-    o.rotation_mode = "XYZ"
-    gira = nombre in lab3d.BALONES and nombre != "disco"
-    for f in range(1, frames + 1):
-        o.location = ruta[f][0]
-        if gira:
-            t = (f - 1) / fps          # el ovoide se mece acostado, con las agujetas hacia la cámara
-            o.rotation_euler = (0.2 * math.sin(t * 1.3), 0.16 * math.sin(t * 0.9), 0.25 * math.sin(t * 0.7)) \
-                if nombre == "balon_americano" else ruta[f][1]
-        o.keyframe_insert("location", frame=f)
-        if gira:
+    if nombre in pelota_lab3d.EN_LA_MANO:            # la que cabe en una mano, en la palma y a la altura del pecho (SM, 31 dic)
+        radio = pelota_lab3d.EN_LA_MANO[nombre]
+        p.cara_actor = "amable"
+        ruta = pelota_lab3d.en_una_mano(p, 1, frames, fps, sitio, radio * pelota_lab3d.ACOSTADO.get(nombre, 1.0))
+        o = objeto3d(nombre, tuple(ruta[1][0]), radio * 2)
+        o["en_mano"], o.rotation_mode = "presenta", "XYZ"
+        for f in range(1, frames + 1):
+            o.location, o.rotation_euler = ruta[f]
+            if nombre in pelota_lab3d.ACOSTADO:
+                o.rotation_euler = (0.0, 0.0, o.rotation_euler.y)
+            o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
+        return _marco_presenta(plan, fps)
+    p.cara_actor = "amable"
+    o = medalla_suelta((0.0, 0.0, 0.0), radio, liston=False) if nombre == "medalla" \
+        else objeto3d(nombre, (0.0, 0.0, 0.0), radio * 2 / ANCHO.get(nombre, 1.0))
+    bpy.context.view_layer.update()
+    if nombre in POR_LA_ORILLA or nombre.startswith("playera_"):
+        pelota_lab3d.por_las_orillas(p, o, frames, fps, sitio, 0.55 * radio if nombre in REDONDAS else 0.0)
+    else:
+        pelota_lab3d.en_las_dos_manos(p, o, frames, fps, sitio)
     return _marco_presenta(plan, fps)
+
+
+POR_LA_ORILLA = {"medalla", "cronometro", "camiseta_amarilla", "camiseta_lunares", "periodico"}      # lo plano que se enseña con una mano en cada orilla
+REDONDAS = {"medalla", "cronometro"}      # y a estas, por abajo de su centro, para no taparles la cara
 
 
 def _con_copa(p, plan, nombre: str, sitio, frames: int, fps: int) -> dict:
     """La copa de verdad en las dos manos, a la altura del pecho y sin tapar la cara: se mece un poco para que el metal brille."""
-    radio, alto, sube = T.MANO[nombre]
-    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "sonrisa"
-    ruta = mecer(p, P.presentar(p, 1, frames, fps, sitio, radio, mira=0.0), fps)
-    o = objeto3d(nombre, tuple(ruta[1][0]), alto)
-    o["en_mano"] = "presenta"
-    for f in range(1, frames + 1):
-        t = (f - 1) / fps
-        o.location = Vector(ruta[f][0]) + Vector((0, 0, sube * alto))
-        o.rotation_euler = (0, 0, 0.30 * math.sin(1.3 * t))
-        o.keyframe_insert("location", frame=f)
-        o.keyframe_insert("rotation_euler", frame=f)
+    alto, sube = T.MANO[nombre]
+    alto *= pelota_lab3d.cabe(p, sube * alto, alto / 2)
+    p.cara_actor = "sonrisa"
+    pelota_lab3d.en_las_dos_manos(p, objeto3d(nombre, (0.0, 0.0, 0.0), alto), frames, fps, sitio, sube * alto, alto / 2)
     return _marco_presenta(plan, fps)
 
 
@@ -4571,34 +4598,11 @@ def _imprenta(plan, frames, fps):
     T.imprenta(frames, fps, plan.get("portada"))
     sitio, alto = (0.0, -0.5), 1.9
     p = P.Personaje("presenta", (*sitio, 0), 2.3, mira=0.0, **P.prota())
-    p.dedos_actor, p.cara_actor = {"r": "agarra", "l": "agarra"}, "amable"
-    ruta = mecer(p, P.presentar(p, 1, frames, fps, sitio, alto / 1.3 / 2 - 0.02, mira=0.0), fps)
-    o = objeto3d("periodico", tuple(ruta[1][0]), alto)
-    o["en_mano"] = "presenta"
-    lejos = Vector((0, 0.42, -0.30))                 # pegado al cuerpo y abajo de la barba
-    for f in range(1, frames + 1):
-        o.location, o.rotation_euler = Vector(ruta[f][0]) + lejos, (math.radians(-9), 0, 0.03 * math.sin(1.1 * (f - 1) / fps))
-        o.keyframe_insert("location", frame=f)
-        o.keyframe_insert("rotation_euler", frame=f)
+    p.cara_actor = "amable"
+    pelota_lab3d.por_las_orillas(p, objeto3d("periodico", (0.0, 0.0, 0.0), alto), frames, fps, sitio)
     enfocar((0.0, -1.2, 2.8))
     arriba = _cifra(plan, 0.0, 5.1, fps, maximo=3.2)
     return {**PLANO_MEDIO, "ancho": 1.4, "toma": 4, "mira_z": max(3.0, (1.35 + arriba) / 2), "puntos": _marco(-1.25, 1.25, 1.35, 4.75, -0.9)}
-
-
-def mecer(p, ruta: dict, fps: int) -> dict:
-    """Se inclina un poco hacia la cámara y regresa mientras enseña algo chico: quieto parecía una foto. Lo que lleva en
-    las manos va con el torso. Regresa la `ruta` ya movida."""
-    sc, nueva = bpy.context.scene, {}
-    for f, (punto, giro) in ruta.items():
-        sc.frame_set(f)
-        bpy.context.view_layer.update()
-        en_torso = p.torso.matrix_world.inverted() @ Vector(punto)
-        p.torso.rotation_euler.x += math.radians(3.5 * math.sin(2 * math.pi * 0.3 * (f - 1) / fps))
-        p.torso.keyframe_insert("rotation_euler", frame=f)
-        bpy.context.view_layer.update()
-        nueva[f] = (p.torso.matrix_world @ en_torso, giro)
-    sc.frame_set(1)
-    return nueva
 
 
 GRANDES = {"balon": 0.3, "balon_cafe": 0.3, "balon_azteca": 0.3, "balon_tango": 0.3, "balon_voleibol": 0.29, "balon_basquet": 0.33}     # balones de dos manos, de su tamaño

@@ -777,7 +777,7 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | La estrella de la medalla se perdía, dorado sobre dorado | 056 escena 3 | centro de esmalte azul y estrella más grande |
 | Los puños de los de atrás tapaban la cara de adelante | 056 escena 4 | cada quien festeja distinto y con su espacio. Regla `BRAZO_TAPA_CARA` |
 | Manos abiertas de maniquí y ojos que nunca parpadean | todas | `gestos`, `caras` y `parpadear` |
-| Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja; igual en `_presenta` (`mecer`) y `_croquet`. Regla `ESCENA_QUIETA` |
+| Dos segundos o más de una persona sin moverse (la escena del año, y quien piensa la pregunta) | 056 escena 1; 051, 052, 053 y 054 escena 0 | `senalar` lleva el balón bajo el brazo y cambia de gesto; `pensar` se acerca y se aleja; igual en `_presenta` (`pelota_lab3d`) y `_croquet`. Regla `ESCENA_QUIETA` |
 | En los dos goles el balón pasaba en pantalla justo por el guante del portero: parecía que lo traspasaba, aunque iba por detrás | segundo video de prueba del 24 dic, 056 escenas 0 y 2 | el portero arranca más lejos y el balón entra junto al poste. Regla `BALON_CRUZA_MANO`, que mide en el cuadro y no solo en el mundo |
 | El cierre salía sin la marca Enty Sports: se quitaba porque el cierre viejo la traía en letras grandes | mismo video, escena 4 | en el laboratorio la marca se queda todo el video |
 | El portero cambiaba al muñeco viejo a media escena, y otras tres escenas salían con muñecos | tercer video de prueba del 24 dic, 056 escenas 0, 1, 2 y 4 | 17 máquinas bajaban a los personajes a la vez, varias descargas fallaban y ese pedazo seguía con el muñeco sin avisar. Ahora se bajan una sola vez (`sports/actores.py`, trabajo `actores` de la prueba). Regla `ACTOR_FALTA`: en el laboratorio, sin su personaje el pedazo falla y el video no se arma |
@@ -1157,6 +1157,23 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Stories: la hoja que hace de gorrito flotaba sobre la cabeza | «El gorrito de Kiki» | `estudio.HOJA_PUESTA` la baja hasta la cabeza |
 | Stories: la piedra era media luna gris y plana | «El hongo rojo» y «La banda de la cueva» | `scene.piedra` con contorno irregular, luz, sombra y grieta |
 | Compilación: pico de audio de -0.9 dBTP, arriba del límite de -1 | la compilación de 18 cuentos | `compilacion.armar` pasa el video unido por `cuida_pico` |
+
+## Corregidos el 31 dic
+
+SM, sobre el video de prueba de beisbol: «la mano está vertical y debería estar horizontal y hace que se vea mal. Pero esto hay que
+corregirlo hacia todos los deportes». La causa era una sola: el muñeco no tiene muñeca, así que quien lo actúa copiaba su brazo y la mano
+quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuentas, y `sports/pelota_lab3d.py`, los agarres).
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Laboratorio 3D: quien aventaba la pelota de beisbol tenía la mano de canto y la pelota le caía en la muñeca (la palma quedaba a 119 grados de ella); la que bota el balón de básquet, a 70; las pelotas de beisbol y golf que se enseñan, de 47 a 61; la de quien cose balones en la fábrica, de 42 a 50 | 128, 120, 096, 100, 112, 117, 151, 160 y 094 (SM, 31 dic) | Regla nueva `PALMA_NO_VE_LA_PELOTA`, al vestir: mientras una mano toca una pelota, su palma la ve a 45 grados o menos (`palmas_lab3d.TOPE_PALMA`). Al aventarla la palma va hacia arriba y la recibe; al botarla, hacia abajo; la que se enseña descansa en una sola palma, a la altura del pecho |
+| Laboratorio 3D: una jugada nueva con pelota podía volver a salir con la mano de canto, porque cada una ponía sus manos por su cuenta | Revisión de los diez deportes (31 dic) | Regla nueva `PELOTA_SIN_PALMA`, en el control: ninguna mano que toca una pelota se queda sin su palma puesta. `pelota_lab3d.a_las_manos` la pone sola en cualquier jugada: busca cuándo la mano toca la pelota y la gira hacia ella, sin pasar de lo que da una muñeca |
+| Laboratorio 3D: la pelota de beisbol medía el doble de lo real junto a la mano, y los balones de básquet y voleibol iban crecidos | 128 y 120 (31 dic) | `pelota_lab3d.DE_SU_TAMANO`: con los actores cada una mide lo que mide de verdad junto a quien la lleva (beisbol 0.115, básquet 0.33, voleibol 0.29) |
+| Laboratorio 3D: en el tiro de básquet, al subir el balón las manos se le abrían a los lados y lo soltaban 12 cuadros antes de tiempo; en el remate de voleibol, el balón pasaba a unos 15 cm de la mano | 120 y una prueba del remate con el guion 146, cuadro por cuadro (31 dic) | `palmas_lab3d.entre_las_dos`: si el balón va en medio de las dos manos, lo llevan las dos hasta soltarlo. El que se golpea una vez pasa al alcance de quien lo actúa y vuelve a su camino en dos cuadros, para librar la red (`pelota_lab3d._a_su_alcance`) |
+| Laboratorio 3D: la medalla, el guante, las copas y la playera se enseñaban con los brazos estirados y las manos juntas debajo del cinturón, y las manos del periódico colgaban abiertas sobre la hoja | 096, 102, 109, 135, 137 y 138 (31 dic) | Lo plano se lleva con una mano en cada orilla, los dedos por delante y el pulgar por detrás (`pelota_lab3d.por_las_orillas`); lo demás, entre las dos palmas y cerradas a lo que mide ahí (`en_las_dos_manos`); el silbato y el disco de hockey, en una palma. Su punta queda abajo de la barba de quien lo lleva, también con Rain, que es más baja (`BAJO_LA_BARBA`, `cabe`) |
+| Laboratorio 3D: quienes limpian el hielo tenían las manos cerradas junto al palo de la pala, de 9 a 14 cm, sin agarrarlo | 114, escena 3 (31 dic) | `palmas_lab3d.en_el_mango` busca, con las medidas de cada quien, dónde cierra cada mano sin quebrarse la muñeca, y `hockey_lab3d._empunar_la_pala` lo pone. La pala va más parada y la hoja más cerca de los pies |
+| Laboratorio 3D: el guante de beisbol, más ancho del lado del pulgar, quedaba separado de una de las manos que lo enseñan | 151 y 157 (31 dic) | `pelota_lab3d._chueco`: se centra entre las dos manos |
+| Laboratorio 3D: `BALON_PEGADO_A_LA_ROPA` avisaba sin razón con manga larga: contaba el puño, que va junto a la mano que lleva el balón | 138 y 155 (31 dic) | `actuacion_lab3d.claro_a_la_ropa` mide solo la playera y el pantalón |
 
 ## Lo que sigue (para llegar a calidad de película)
 

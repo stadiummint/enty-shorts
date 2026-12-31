@@ -42,6 +42,12 @@ FORMAS = {
     # la mano recogida, como quien lleva algo redondo
     "agarra": {"Index": (22, 34, 18, 9), "Middle": (26, 38, 20, 2), "Ring": (30, 42, 22, -6), "Pinky": (34, 46, 24, -15),
                "Thumb": (34, 24, 10, 16)},
+    # palma arriba con una pelota encima: los dedos apenas hacen un cuenco, sin taparla
+    "cuenco": {"Index": (18, 20, 10, 11), "Middle": (19, 24, 12, 2), "Ring": (23, 27, 14, -5), "Pinky": (28, 31, 16, -15),
+               "Thumb": (24, 30, 8, 12)},
+    # la orilla de algo plano (la medalla, la primera plana): los dedos por delante, casi derechos, y el pulgar por detrás
+    "orilla": {"Index": (66, 14, 5, 8), "Middle": (68, 16, 6, 1), "Ring": (71, 18, 7, -4), "Pinky": (75, 22, 9, -10),
+               "Thumb": (30, 8, 10, 14)},
     # cerrada sobre algo delgado (manubrio, mango de la raqueta): el pulgar da la vuelta por el otro lado
     "manubrio": {"Index": (54, 78, 44, 5), "Middle": (60, 82, 48, 1), "Ring": (66, 86, 50, -1), "Pinky": (72, 90, 54, -6),
                  "Thumb": (44, -4, 24, 38)},
