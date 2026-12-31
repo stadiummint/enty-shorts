@@ -878,6 +878,9 @@ def _objeto(nombre: str, escala: float, hora: str, color: str | None) -> Image.I
     return dia if hora != "noche" else Image.blend(dia, prop(nombre, escala, "noche", color), .35)
 
 
+HOJA_PUESTA = 46      # lo que baja una hoja que va de sombrero, para que descanse en la cabeza
+
+
 def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
     k, ox, oy = _proyecta(cam)
     for i, o in enumerate(props):
@@ -891,6 +894,8 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
             y = GROUND_Y - (690 if o["nombre"].startswith("sombra_") else 500 + o.get("_sube", 0)) + 20 * math.sin(2 * math.pi * t / 2.4 + i)
         elif lugar == "cabeza" and cabezas:
             x, y = min(cabezas, key=lambda q: abs(q[0] - x))
+            if o["nombre"] == "hoja":        # la hoja va puesta como gorro: flotaba arriba de la cabeza de Kiki (30 dic)
+                y += HOJA_PUESTA * escala_objeto(o)
         elif lugar == "agua":
             x, y = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO), AGUA_Y + 7 * math.sin(2 * math.pi * t / 1.8 + i)
         elif lugar == "fondo":

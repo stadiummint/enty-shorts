@@ -207,7 +207,10 @@ class Persona:
             dx = 0.0
             if paso is not None:
                 dx = math.sin(paso + (0 if lado < 0 else math.pi)) * 0.45 * s
-            if p.get("patada") and lado > 0:
+            if p.get("rabona") is not None and lado < 0:      # la pierna de atrás cruza por detrás de la que apoya (30 dic)
+                k = p["rabona"]
+                pie = (x + (-1.15 + 2.35 * k) * s, piso - (0.75 - 0.45 * k) * s)
+            elif p.get("patada") and lado > 0:
                 k = p["patada"]
                 ang = -0.6 + 1.9 * k
                 pie = (hx_ + math.sin(ang) * 1.9 * s, cadera_y + math.cos(ang) * 1.9 * s)
@@ -2709,6 +2712,9 @@ def _bateo(ctx, p, plan: dict, piso: float, t: float) -> None:
 CON_ROPA = ("estadio", "pregunta", "gimnasio", "golf", "pista", "bandera", "taller", "hielo")
 
 
+DE_EQUIPO = ("estadio", "diamante", "hielo", "gimnasio", "lodo", "playa")      # donde quienes festejan juntos son compañeros
+
+
 def _lugar_festejo(i: int, n: int) -> float:
     return W * (0.5 + (i - (n - 1) / 2) * (0.36 if n == 2 else 0.29))
 
@@ -2732,6 +2738,83 @@ def _maroma(ctx, p: Persona, piso: float, t: float) -> None:
     ctx.translate(-x, -(piso - 2.4 * s))
     p.dibujar(ctx, x, piso, s, t, {"brazos": "arriba" if k in (0.0, 1.0) else "sostiene", "boca": "abierta"})
     ctx.restore()
+
+
+def _chilena(ctx, p: Persona, plan: dict, piso: float, t: float) -> None:
+    """La patada de espaldas en el aire: salta, se acuesta hacia atrás y le pega al balón por encima de su cabeza (30 dic)."""
+    ciclo = (t % 2.4) / 2.4
+    k = min(1.0, max(0.0, (ciclo - 0.10) / 0.62))
+    s, x = 112, W * 0.56
+    alto = 4 * k * (1 - k)
+    cadera, giro = piso - 2.0 * s, -math.radians(105) * ease(min(1.0, alto * 1.25))
+    ctx.save()
+    ctx.translate(x, cadera - 90 * alto)
+    ctx.rotate(giro)
+    ctx.translate(-x, -cadera)
+    p.dibujar(ctx, x, piso, s, t, {"brazos": "sostiene" if alto < 0.2 else "abajo", "boca": "abierta", "patada": ease(min(1.0, k * 2)) if k < 1 else 0})
+    ctx.restore()
+    golpe = 0.41                                          # el pie está arriba: de ahí el balón sale hacia atrás
+    pie = (x + 60, cadera - 90 - 1.9 * s - 62)
+    if ciclo < golpe:
+        u = ciclo / golpe
+        bx, by = W * 0.98 + (pie[0] - W * 0.98) * u, pie[1] + 120 * (1 - u) - 160 * 4 * u * (1 - u) * 0.5
+    else:
+        u = (ciclo - golpe) / (1 - golpe)
+        bx, by = pie[0] - W * 1.15 * u, pie[1] + 90 * u
+    objeto(ctx, plan.get("objeto", "balon"), bx, by, 58, t * 8)
+
+
+def _panenka(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
+    """El penal picado al centro: el portero se lanza a un lado y el balón entra despacio por donde estaba (30 dic)."""
+    ciclo = (t % 3.0) / 3.0
+    vuela = min(1.0, max(0.0, (ciclo - 0.30) / 0.55))
+    suelo, s = H * 0.675, 58
+    tira = ease(min(1.0, max(0.0, (ciclo - 0.30) / 0.28)))
+    gx, gy = W * (0.60 + 0.13 * tira), suelo - 2.0 * s
+    portero = gente[1]
+    if not plan.get("rival"):
+        portero.uniforme, portero.numero = {}, ""
+        portero.camiseta, portero.pantalon = CAMISETAS["amarillo"], (0.12, 0.14, 0.25)
+    ctx.save()
+    ctx.translate(gx, gy + 34 * tira)
+    ctx.rotate(math.radians(80) * tira)
+    ctx.translate(-gx, -gy)
+    portero.dibujar(ctx, gx, suelo, s, t, {"brazos": "arriba" if tira > 0.05 else "abajo", "boca": "o"})
+    ctx.restore()
+    x0, y0, x1, y1 = W * 0.45, piso - 60, W * 0.56, H * 0.60
+    balon = (x0 + (x1 - x0) * vuela, y0 + (y1 - y0) * vuela - 300 * 4 * vuela * (1 - vuela), 66 - 30 * vuela)
+    if vuela > 0.5:                                       # ya va lejos: detrás de quien cobra
+        objeto(ctx, plan.get("objeto", "balon"), *balon, t * 3)
+    gente[0].dibujar(ctx, W * 0.24, piso, 122, t, {"patada": 0.75 * ease(min(1.0, max(0.0, (ciclo - 0.12) / 0.2))), "mira": 1,
+                                                 "brazos": "abajo", "boca": "sonrisa"})
+    if vuela <= 0.5:
+        objeto(ctx, plan.get("objeto", "balon"), *balon, t * 3)
+
+
+def _cuauhtemina(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
+    """Con el balón entre los dos pies, salta en medio de dos rivales (30 dic)."""
+    ciclo = (t % 2.0) / 2.0
+    k = min(1.0, max(0.0, (ciclo - 0.2) / 0.6))
+    alto = 4 * k * (1 - k)
+    for i, x, mira in ((1, 0.17, 1), (3, 0.83, -1)):
+        gente[i].dibujar(ctx, W * x, piso - 70, 90, t + i, {"brazos": "abajo", "mira": mira, "boca": "o"})
+    s = 112
+    ctx.new_path()                                        # su sombra, que se achica al subir
+    ctx.save()
+    ctx.translate(W * 0.5, piso + 16)
+    ctx.scale(1, 0.16)
+    ctx.arc(0, 0, 130 - 50 * alto, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgba(0, 0, 0, 0.22)
+    ctx.fill()
+    sube = 170 * alto
+    gente[0].dibujar(ctx, W * 0.5, piso - sube, s, t, {"brazos": "abajo", "boca": "abierta"})
+    objeto(ctx, plan.get("objeto", "balon"), W * 0.5, piso - sube - 34, 46, t * 0.6)
+
+
+# jugadas con nombre propio: si el Short cuenta una, alguna escena la enseña (calidad2d.JUGADA_SIN_DIBUJO)
+JUGADAS = {"chilena": r"\bchilena\b|patada de espaldas", "rabona": r"\brabona\b", "panenka": r"\bpanenka\b",
+           "cuauhtemina": r"cuauhtemi(ñ|n)a", "maroma": r"\bmaroma"}
 
 
 def _festejan(ctx, gente: list, plan: dict, piso: float, t: float) -> None:
@@ -2801,6 +2884,9 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
     if plan.get("persona") or plan.get("equipo"):      # personas y uniformes de la vida real (SM, 26 dic)
         from . import reales
         reales.elenco(plan, gente, semilla, semilla if prota is None else prota)
+    elif accion == "festejar" and lugar in DE_EQUIPO:    # festejan juntos: son del mismo equipo (30 dic: «vestía igual que
+        for p in gente[1:]:                              # su equipo» con uno de naranja entre los de verde)
+            p.camiseta = cam
     real = bool(gente[0].uniforme)
     gente[0].descalzo = bool(plan.get("descalzo"))
     if not real and plan.get("_deporte") == "tenis" and plan.get("camiseta") == "blanco":
@@ -2980,7 +3066,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             for i in range(3):
                 # la cámara va con ellos: el protagonista avanza hasta quedar adelante y nunca sale del cuadro (23 dic)
                 x = W * ((0.36, 0.52, 0.44)[i] + (0.26, 0.04, 0.08)[i] * ease(t / max(dur, 0.1))) + math.sin(t * 1.3 + i * 2) * 24
-                nadador(ctx, gente[i], x, H * (0.56 + i * 0.11) + 40, 62, t + i, plan.get("objeto") == "goggles",
+                nadador(ctx, gente[i], x, H * (0.56 + (1, 0, 2)[i] * 0.11) + 40,   # el protagonista, en el carril de en medio
+                        62, t + i, plan.get("objeto") == "goggles",
                         plan.get("estilo") == "pecho", plan.get("estilo") == "espalda")
         elif lugar == "pista" and accion in ("correr", "presentar", ""):
             for y in range(6):      # la pista pasa bajo sus pies: la cámara corre con ellos
@@ -3110,6 +3197,17 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             objeto(ctx, plan.get("objeto", "balon"), bx, piso - 60 - max(0, ciclo - 0.4) * 500, 68, t * 8)
         elif accion == "maroma":
             _maroma(ctx, gente[0], piso, t)
+        elif accion == "chilena":
+            _chilena(ctx, gente[0], plan, piso, t)
+        elif accion == "panenka":
+            _panenka(ctx, gente, plan, piso, t)
+        elif accion == "cuauhtemina":
+            _cuauhtemina(ctx, gente, plan, piso, t)
+        elif accion == "rabona":
+            ciclo = (t % 2.2) / 2.2
+            gente[0].dibujar(ctx, W * 0.36, piso, 128, t, {"rabona": ease(min(1, ciclo * 2.5)), "mira": 1, "brazos": "abajo", "boca": "abierta"})
+            lejos = max(0, ciclo - 0.38)
+            objeto(ctx, plan.get("objeto", "balon"), W * 0.55 + lejos * W * 1.1, piso - 60 - lejos * 500, 66, t * 8)
         elif accion == "festejar":
             n = max(1, int(plan.get("grupo", 3)))
             for i in range(n):

@@ -382,7 +382,14 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                 + ("" if name == "cometa_sin_cola" else
                    f'<path d="M{x} {y - 60 * s} q-30 40 0 80 q30 40 0 80" stroke="{INK}" stroke-width="5" fill="none"/>'))
     if name == "piedra":
-        return f'<path d="M{x - 80 * s} {y} Q{x - 90 * s} {y - 70 * s} {x - 20 * s} {y - 90 * s} Q{x + 70 * s} {y - 100 * s} {x + 85 * s} {y} Z" fill="{t("#A8B2C8")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+        # una roca de contorno disparejo, con luz, sombra y una grieta (era media luna gris y lisa; 30 dic)
+        roca = (f'M{x - 84 * s:.1f} {y} Q{x - 96 * s:.1f} {y - 30 * s:.1f} {x - 70 * s:.1f} {y - 56 * s:.1f} Q{x - 54 * s:.1f} {y - 90 * s:.1f} {x - 16 * s:.1f} {y - 88 * s:.1f} '
+                f'Q{x + 14 * s:.1f} {y - 104 * s:.1f} {x + 42 * s:.1f} {y - 76 * s:.1f} Q{x + 80 * s:.1f} {y - 66 * s:.1f} {x + 82 * s:.1f} {y - 32 * s:.1f} Q{x + 98 * s:.1f} {y - 12 * s:.1f} {x + 84 * s:.1f} {y}Z')
+        return (f'<path d="{roca}" fill="{t("#A8B2C8")}"/>'
+                f'<path d="M{x - 84 * s:.1f} {y} Q{x - 20 * s:.1f} {y - 26 * s:.1f} {x + 30 * s:.1f} {y - 30 * s:.1f} Q{x + 58 * s:.1f} {y - 44 * s:.1f} {x + 82 * s:.1f} {y - 32 * s:.1f} Q{x + 98 * s:.1f} {y - 12 * s:.1f} {x + 84 * s:.1f} {y}Z" fill="{t("#8993AE")}"/>'
+                f'<path d="M{x - 54 * s:.1f} {y - 58 * s:.1f} Q{x - 42 * s:.1f} {y - 76 * s:.1f} {x - 16 * s:.1f} {y - 75 * s:.1f}" stroke="{t("#DCE3F0")}" stroke-width="{9 * s:.1f}" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{x + 22 * s:.1f} {y - 80 * s:.1f} L{x + 14 * s:.1f} {y - 60 * s:.1f} L{x + 28 * s:.1f} {y - 48 * s:.1f}" stroke="{INK}" stroke-width="{4 * s:.1f}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path d="{roca}" fill="none" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>')
     if name == "fresa":              # de hombros anchos y punta, con su corona de hojas y semillas (parecía un escudo; 28 dic)
         return (f'<path d="{_fresa(x, y, s)}" fill="{t("#FF2F4F")}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
                 f'<path d="M{x - 38 * s} {y - 84 * s} Q{x - 42 * s} {y - 62 * s} {x - 31 * s} {y - 44 * s}" stroke="#fff" stroke-width="{6 * s}" fill="none" stroke-linecap="round" opacity=".55"/>'

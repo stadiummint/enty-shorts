@@ -69,6 +69,8 @@ def parecido(plan: dict) -> dict:
     """El plan con lo que el 3D ya sabe hacer en lugar de lo que solo tiene el 2D. Sin esto la escena caía en la jugada
     vieja, con la portería chica y sin el número del marcador (26 dic). `faltantes` lo sigue contando como pendiente."""
     out, obj = dict(plan), str(plan.get("objeto") or "")
+    if out.get("accion") in ("chilena", "rabona", "panenka", "cuauhtemina"):      # jugadas que solo tiene el 2D (30 dic)
+        out["accion"] = "patear"
     if obj in PARECIDOS:
         out["objeto"] = PARECIDOS[obj]
     elif obj.startswith("playera_"):               # la playera de un equipo con ficha, en su color

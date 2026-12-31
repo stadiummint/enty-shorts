@@ -255,6 +255,12 @@ def _de_todo_el_guion(g: dict, nombre: str, rostros: dict) -> list[dict]:
         if not {p.get("sede") for p in todos} & set(juntas):
             errores.append({"escena": nombre, "idioma": "es", "regla": "SEDE_SIN_DIBUJO", "segundo": 0,
                             "detalle": f"la voz nombra un lugar con ficha y ninguna escena lo dibuja: pon `sede: {juntas[0]}`"})
+    # una jugada con nombre propio se tiene que ver en alguna escena (30 dic: la rabona era una patada cualquiera)
+    dicho = " ".join(sc.get("narration_es", "") for sc in g["scenes"])
+    for accion, patron in ilustrado.JUGADAS.items() if g.get("deporte", "futbol") == "futbol" else ():
+        if re.search(patron, dicho, re.I) and accion not in {p.get("accion") for p in todos}:
+            errores.append({"escena": nombre, "idioma": "es", "regla": "JUGADA_SIN_DIBUJO", "segundo": 0,
+                            "detalle": f"el Short habla de esta jugada y ninguna escena la enseña: pon `accion: {accion}` en `estadio`"})
     if len(rostros) > 1:
         detalle = "; ".join(f"escenas {sorted(v)}: {k}" for k, v in rostros.items())
         errores.append({"escena": nombre, "idioma": "es", "regla": "PROTAGONISTA_CAMBIA",
