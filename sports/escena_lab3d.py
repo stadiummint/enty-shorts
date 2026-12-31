@@ -2542,6 +2542,14 @@ def _malas_en_la_toma(frames: int, p0: Vector, p1: Vector, m0: Vector, m1: Vecto
     # botaba en el aire; control del 28 dic sobre toda la cola): la cámara busca desde dónde se le ven las cuerdas
     for nombre, veces in canto.items():
         out += [(nombre, "la raqueta", DE_CANTO)] * (veces if 2 * veces > len(momentos) else 0)
+    # la que salió limpia se mira otra vez, ahora en todos los cuadros en que el control mide los textos: la cabeza de quien
+    # actúa se mueve entre un cuarto de toma y el siguiente (140, escena 3: el «11» quedaba a 3.9 %, y lo menos son 4)
+    if not out:
+        for f in lab3d.cuadros_del_texto(frames):
+            sc.frame_set(f)
+            bpy.context.view_layer.update()
+            q = (f - 1) / max(1, frames - 1)
+            out += _textos_malos(p0.lerp(p1, q), m0.lerp(m1, q), lente)
     return out
 
 
@@ -3100,7 +3108,7 @@ def revisar_textos(frames: int) -> list[dict]:
         return out
     sc = bpy.context.scene
     pegados: dict = {}
-    for f in range(lab3d.entran_los_textos(frames), frames + 1, 6):
+    for f in lab3d.cuadros_del_texto(frames):
         sc.frame_set(f)
         for nombre, (a, b, c, d) in _cajas_de_textos(_ver).items():
             fuera = max(-b, d - 0.8, (-a if nombre == "NUMERO" else 0), (c - 1 if nombre == "NUMERO" else 0))

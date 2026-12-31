@@ -818,6 +818,11 @@ def texto_en_la_cabeza(caja: tuple, cx: float, cy: float, rad: float, aire_minim
     return None
 
 
+def cuadros_del_texto(frames: int) -> list:
+    """Los cuadros en que se mide si un texto queda pegado a una cabeza: los mismos para la cámara y para el control."""
+    return list(range(entran_los_textos(frames), frames + 1, 6))
+
+
 def entran_los_textos(frames: int) -> int:
     """El primer cuadro en que se miden el número y su palabra contra las cabezas: a la quinta parte de la escena, que es
     cuando ya entraron. Lo usan el control (`escena_lab3d.revisar_textos`) y la cámara que escoge la toma

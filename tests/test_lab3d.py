@@ -2654,6 +2654,17 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(lab3d.vacias([lab3d.MAX_ARRIBA_VACIO - 0.005] * 5), 5)      # al filo ya no la da por limpia
         self.assertEqual(lab3d.vacias([]), 0)
 
+    def test_una_toma_limpia_se_mira_en_todos_los_cuadros_del_control(self):
+        """NUMERO_PEGADO_A_LA_CABEZA en 140 (escena 3), con el actor, 30 dic: entre un cuarto de toma y el siguiente la cabeza
+        subía y el «11» quedaba a 3.9 % del alto del cuadro. La cámara la daba por limpia: no miraba esos cuadros."""
+        from sports import lab3d
+        self.assertEqual(lab3d.cuadros_del_texto(100), list(range(lab3d.entran_los_textos(100), 101, 6)))
+        texto = open("sports/escena_lab3d.py", encoding="utf-8").read()
+        toma = texto.split("\ndef _malas_en_la_toma(")[1].split("\ndef ")[0]
+        control = texto.split("\ndef revisar_textos(")[1].split("\ndef ")[0]
+        for quien in (toma, control):
+            self.assertTrue("lab3d.cuadros_del_texto(frames)" in quien)
+
     def test_la_pista_y_la_carretera_llevan_grano(self):
         """Lo que faltaba de la 162 y la 164: su piso se mueve bajo los corredores y el grano tiene que ir pegado a él."""
         from sports import suelo_lab3d as Z
