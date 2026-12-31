@@ -1108,5 +1108,61 @@
     "segundos": 28.8,
     "miniatura_en": "2026-12-31T06:25:29Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-las-pelotas-de-tenis-tienen-pelusa",
+    "title_es": "¿Por qué las pelotas de tenis tienen pelusa? 🎾",
+    "deporte": "tenis",
+    "tema": "ciencia",
+    "youtube_id": "5D_exxoTwow",
+    "publicar_en": "2026-12-31T13:00:00Z",
+    "segundos": 28.5,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-un-partido-dura-noventa-minutos",
+    "title_es": "¿Por qué un partido de fútbol dura 90 minutos? ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "uXbC_lriR-o",
+    "publicar_en": "2026-12-31T15:00:00Z",
+    "segundos": 31.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-el-ponche-se-anota-con-una-k",
+    "title_es": "¿Por qué el ponche se anota con una K? ⚾",
+    "deporte": "beisbol",
+    "tema": "orígenes",
+    "youtube_id": "OHS1p5R9oXo",
+    "publicar_en": "2026-12-31T17:00:00Z",
+    "segundos": 29.5,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "los-trajes-de-natacion-que-prohibieron",
+    "title_es": "¿Por qué prohibieron estos trajes de natación? 🏊",
+    "deporte": "natacion",
+    "tema": "reglas",
+    "youtube_id": "ngcTP8OW-Kc",
+    "publicar_en": "2026-12-31T21:00:00Z",
+    "segundos": 28.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
   }
 ]
