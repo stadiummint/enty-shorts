@@ -476,6 +476,60 @@ class CopiaARedes(unittest.TestCase):
             self.assertRegex(t, r"checkout@v4\n\s+with:\n\s+ref: main")   # en fila de espera, sin esto lee datos viejos
 
 
+class InstagramRecibe(unittest.TestCase):
+    """Cómo le llega el video a Instagram, con una Meta de mentira que responde como la de verdad."""
+
+    def _publica(self, *, enlace="FINISHED", subida=400, publicar=200):
+        """Devuelve el id publicado (o el error) y por dónde se intentó cada vez."""
+        from enty import redes as R
+        self.pasos = []
+
+        def resp(codigo, datos):
+            return mock.Mock(status_code=codigo, json=lambda: datos)
+
+        def post(url, params=None, data=None, **k):
+            if url.endswith("/media_publish"):
+                self.pasos.append("publicar")
+                return resp(publicar, {"id": "reel"} if publicar == 200 else {"error": {"message": "falla"}})
+            if url.endswith("/media"):
+                if "video_url" in data:
+                    self.pasos.append(data["video_url"])
+                    return resp(200, {"id": "por-enlace"})
+                return resp(200, {"id": "por-archivo", "uri": "https://rupload/x"})
+            self.pasos.append("archivo")
+            return resp(subida, {"success": True} if subida == 200 else {"debug_info": {"type": "ProcessingFailedError"}})
+
+        def get(url, **k):
+            return resp(200, {"status_code": enlace if url.endswith("por-enlace") else "FINISHED", "status": "x"})
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(R, "_token", return_value="t"), \
+                mock.patch.object(R.requests, "post", side_effect=post), \
+                mock.patch.object(R.requests, "get", side_effect=get), \
+                mock.patch.object(R.time, "sleep"), redirect_stdout(io.StringIO()):
+            video = Path(d) / "un-cuento.mp4"
+            video.write_bytes(b"x")
+            try:
+                return R.instagram_reel(video, "texto", 30)
+            except RuntimeError as exc:
+                return exc
+
+    ENLACE = "https://github.com/stadiummint/enty-shorts/releases/download/videos/un-cuento.mp4"
+
+    def test_instagram_baja_el_video_del_release(self):
+        # 31 dic: Meta rechazó el archivo de dos Shorts en 5 y 3 corridas seguidas y por enlace los aceptó a la primera.
+        self.assertEqual(self._publica(), "reel")
+        self.assertEqual(self.pasos, [self.ENLACE, "publicar"])
+
+    def test_si_el_enlace_falla_se_sube_el_archivo(self):
+        self.assertEqual(self._publica(enlace="ERROR", subida=200), "reel")
+        self.assertEqual(self.pasos, [self.ENLACE, self.ENLACE, "archivo", "publicar"])
+
+    def test_si_falla_al_publicar_no_se_repite(self):
+        # Repetirlo podría dejar el mismo Reel dos veces.
+        self.assertIsInstance(self._publica(publicar=500), RuntimeError)
+        self.assertEqual(self.pasos, [self.ENLACE, "publicar"])
+
+
 class Analisis(unittest.TestCase):
     def test_un_video_con_comentarios_no_pierde_sus_vistas(self):
         """27 dic: a dos Reels de Sports los comentaron, la llave no puede leer comentarios y Meta negó todo el dato."""
