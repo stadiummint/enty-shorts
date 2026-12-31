@@ -72,6 +72,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `FICHA_MAL` | una ficha con un campo o valor que no se sabe dibujar | regla nueva, 26 dic | igual |
 | `VARIANTE_MAL` | la variante del laboratorio de arranque de un guion (`variantes`) no se puede usar: cambia un campo que no debe, una escena que no existe, rompe una regla de escena o la de su prueba (en «afirma»: pregunta, deja igual un idioma o cambia más de 3 palabras) | regla nueva, 29 dic, al crear el laboratorio de arranque | `python -m sports.guion` dice qué corregir; mientras tanto ese Short sale como está escrito |
 | `CIFRA_SIN_PALABRA` | un número en pantalla sin la palabra que dice qué cuenta | revisión del 27 dic: «6,373» de McCracken y «103,467» del Azteca | `etiqueta` siempre |
+| `JUGADA_SIN_DIBUJO` | un Short de fútbol habla de una jugada con nombre (chilena, rabona, panenka, cuauhtemiña o maroma) y ninguna escena la enseña | revisión del 30 dic: «Por qué se llama rabona» enseñaba una patada cualquiera; en la cola, 118, 129 y 149 | `accion` con el nombre de la jugada en `estadio` |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -274,7 +275,7 @@ python -m enty.calidad --cola
 | `OBJETO_TAPADO` | dos objetos del suelo se esconden entre sí | revisión del 21 dic: el farol quedaba detrás de Enty justo cuando lo abraza; calabazas de adorno tapaban la piedra de Kiki | `colocar_objetos()` corre los objetos al hueco libre y los dibuja delante de los personajes; los adornos del fondo (`ocupado_suelo()`) respetan personajes, objetos y el estanque |
 | `OBJETO_TAPA_CARA` | un objeto del suelo tapa más de 5% de los ojos o la boca de Enty o Tito | revisión del 27 dic: la flor abierta sobre la mejilla de Tito («La flor de la luna») | `colocar_objetos()` lo corre o lo acerca hasta que la cara queda libre |
 | `OBJETO_EN_AGUA` | un objeto del suelo se dibuja dentro del estanque | revisión del 27 dic: la manzana parecía flotar antes de probarla y regalaba la respuesta («¿Flota o se hunde?») | en `estanque` se queda en la orilla |
-| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina, ranas, el cangrejo, una flor marchita, media fresa, una cometa sin cola, una manzana mordida, una flor todavía cerrada o una sombra en la pared de la cueva y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua`. 29 dic: también Tito metido en su casita (`escondido: true`) y, en los largos, la nieve (`copo`) y los dientes (`diente`), que salían como estrellas blancas |
+| `VOZ_SIN_DIBUJO` | la voz enseña un arcoíris, un castillo, una catarina, ranas, el cangrejo, una flor marchita, media fresa, una cometa sin cola, una manzana mordida, una flor todavía cerrada o una sombra en la pared de la cueva y la escena no los pide | revisión del 22 dic: el arcoíris de «El regalo de Nubi» y el castillo de «Lumi y los celos» nunca salieron; en la cola, la catarina de «Un bichito en la hoja» | `escenario.cielo: arcoiris`; objetos `castillo`, `catarina` y `rana`; `lugar: cabeza` y `lugar: agua`. 29 dic: también Tito metido en su casita (`escondido: true`) y, en los largos, la nieve (`copo`) y los dientes (`diente`), que salían como estrellas blancas. 30 dic: la hojita de Enty también cuando «se cayó» (`hojita: caida`) |
 | `OBJETO_AIRE_TAPADO` | un personaje esconde más de 35% de lo que flota | revisión del 29 dic: el corazón del final quedaba detrás de Lumi («Lumi se perdió en la nieve»); en la cola, siete más | `estudio.objetos_libres()` lo corre a un lado o lo sube hasta que se ve |
 | `OJOS_ABIERTOS` | la voz dice que alguien duerme, bosteza o cierra los ojos y nadie los cierra | revisión del 22 dic: «Nubi cierra los ojitos» con los ojos abiertos («¿Dónde se va el sol?») | expresiones `dormido` y `bostezo` |
 | `NO_SE_HUNDE` | la voz dice que algo se hunde en el estanque y está en el pasto o flotando | revisión del 26 dic, en la cola: «¿Flota o se hunde?» | lugar de objeto `fondo`: bajo el agua, azulado y con burbujas |
@@ -497,11 +498,29 @@ corredores de pista, números sin palabra y barras con «1/2» («11 mujeres que
 Nubi se enciman en las escenas de cuento («El clima», `largo.colocar_gente` no separa a quienes vuelan); en Shorts de Stories, lo que
 se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camisetas» sin camisetas («La camiseta azul…»).
 
+## Corregidos el 30 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| El Short explica la rabona y la patada era una cualquiera, sin cruzar la pierna | «Por qué se llama rabona»; en la cola, la Panenka (118), la chilena (129) y la Cuauhtemiña (149) | `accion: rabona`, `chilena`, `panenka` y `cuauhtemina` en `estadio`; regla `JUGADA_SIN_DIBUJO`. En el laboratorio 3D las cuatro salen todavía como `patear` |
+| «Vestía igual que su equipo» y uno de los tres iba de naranja | «Por qué el portero viste de otro color» | al festejar en un lugar de equipo, todos llevan la camiseta del protagonista (`DE_EQUIPO`); prueba en `tests/test_ilustrado.py` |
+| «Los más rápidos van en el centro» y el protagonista nadaba en el carril de la orilla | «Por qué los más rápidos nadan en el centro» | el protagonista va en el carril de en medio; prueba en `tests/test_ilustrado.py` |
+| Stories: la voz dice que la hojita se cayó y seguía arriba | «La hojita caída de Enty»: el control solo buscaba «caída» | la regla `VOZ_SIN_DIBUJO` busca también «se cayó»; prueba en `tests/test_stories.py` |
+| Stories: la hoja que hace de gorrito flotaba sobre la cabeza | «El gorrito de Kiki» | `estudio.HOJA_PUESTA` la baja hasta la cabeza |
+| Stories: la piedra era media luna gris y plana | «El hongo rojo» y «La banda de la cueva» | `scene.piedra` con contorno irregular, luz, sombra y grieta |
+| Compilación: pico de audio de -0.9 dBTP, arriba del límite de -1 | la compilación de 18 cuentos | `compilacion.armar` pasa el video unido por `cuida_pico` |
+
 ## Lo que sigue (para llegar a calidad de película)
+
+- Revisión del 30 dic, visto y sin corregir. Sports: el del ring nunca enseña el ring ni las cuerdas; en el de los ciclistas faltan la
+  caída y el masaje; «por la oscuridad» sale a pleno sol (nueve entradas); el número tapa parte de la canasta de 1891
+  (`sedes._springfield`) y Naismith sale con una segunda canasta flotando; en la alberca se ven 3 carriles aunque la voz diga 10. Largo
+  de Sports («12 porqués del fútbol»): números sin palabra, barras con años y el mismo jugador para todos. Stories: «sacó una hojita»
+  sale como hoja suelta (falta un objeto `brote`) y en el castillo de arena no se ven la gota ni el agujero que hace.
 
 - Revisión del 28 dic: en Stories, lo que la voz dice que se pega o se agarra se queda en el piso («Las manos pegajosas de Enty»: falta
   `lugar: mano`); en Sports, falta una bolsa de palos de golf y la comparación arranca un segundo sin barras.
-- Stories (revisión del 27 dic): las piedritas del camino se ven como medias lunas planas y el corazón no está hecho de piedras; Kiki
+- Stories (revisión del 27 dic): el corazón no está hecho de piedras; Kiki
   abre los dos ojos cuando la voz dice «con un ojito abierto»; el pico de Kiki roza a Lumi y a la cometa; en los largos, los «puentes»
   del arcoíris salen como corazones. La compilación usa Shorts viejos con errores ya corregidos (sol detrás de la cabeza, marca abajo).
 - Sports (revisión del 27 dic): en voleibol, la voz habla de cuatro personas con toallas y se ve un balón, y el piso nunca sale mojado;

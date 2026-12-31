@@ -42,6 +42,7 @@
       "personajes": [
         {
           "nombre": "enty",
+          "hojita": "caida",
           "x": 0.5,
           "expresion": "triste",
           "accion": "quieto",
@@ -64,6 +65,7 @@
       "personajes": [
         {
           "nombre": "enty",
+          "hojita": "caida",
           "x": 0.28,
           "expresion": "triste",
           "accion": "quieto",
@@ -94,6 +96,7 @@
       "personajes": [
         {
           "nombre": "enty",
+          "hojita": "caida",
           "x": 0.28,
           "expresion": "sorpresa",
           "accion": "quieto",

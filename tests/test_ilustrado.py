@@ -253,6 +253,40 @@ class Reintento3D(unittest.TestCase):
             a, b = (ilustrado.dibujar_escena(p, 1.0, 4.0, 0, 11) for p in (plan, {**plan, **pide}))
             self.assertNotEqual(a.tobytes(), b.tobytes(), voz)
 
+    def test_una_jugada_con_nombre_se_ve(self):
+        """30 dic: el Short de la rabona enseñaba una patada cualquiera; en la cola, la chilena, la Panenka y la Cuauhtemiña."""
+        for accion, voz in (("rabona", "Por eso se llama rabona."), ("chilena", "La gente la llamó «la chilena»."),
+                            ("panenka", "Desde entonces se llama Panenka."), ("cuauhtemina", "¿Cómo nació la Cuauhtemiña?")):
+            def guion(a):
+                return {"slug": "x", "deporte": "futbol", "scenes": [{"narration_es": voz, "visual": {"tipo": "icono"},
+                                                                        "dibujo": {"lugar": "estadio", "accion": a}}]}
+            def malas(a):
+                return {e["regla"] for e in calidad2d._de_todo_el_guion(guion(a), "x", {})}
+            self.assertIn("JUGADA_SIN_DIBUJO", malas("patear"), voz)
+            self.assertNotIn("JUGADA_SIN_DIBUJO", malas(accion), voz)
+            a, b = (ilustrado.dibujar_escena(ilustrado.planes(guion(x))[0], 1.0, 4.0, 0, 11) for x in ("patear", accion))
+            self.assertNotEqual(a.tobytes(), b.tobytes(), voz)
+
+    def test_los_del_equipo_visten_igual(self):
+        """30 dic: «vestía igual que su equipo» y uno de los tres salía de naranja."""
+        vistos = []
+        original = ilustrado.Persona.dibujar
+        with mock.patch.object(ilustrado.Persona, "dibujar", lambda p, *a, **k: (vistos.append(p.camiseta), original(p, *a, **k))[1]):
+            for lugar in ilustrado.DE_EQUIPO:
+                vistos.clear()
+                ilustrado.dibujar_escena({"lugar": lugar, "accion": "festejar", "grupo": 3, "camiseta": "rojo"}, 1.0, 4.0, 1, 11)
+                self.assertGreater(len(vistos), 1, lugar)
+                self.assertEqual({ilustrado.CAMISETAS["rojo"]}, set(vistos), lugar)
+
+    def test_el_protagonista_nada_en_el_centro(self):
+        """30 dic: «los más rápidos van en el centro» y el protagonista iba en el carril de la orilla."""
+        with mock.patch.object(ilustrado, "nadador") as n:
+            ilustrado.dibujar_escena({"lugar": "alberca", "_deporte": "natacion"}, 1.0, 4.0, 0, 11)
+        y = {bool(getattr(c.args[1], "protagonista", False)): [] for c in n.call_args_list}
+        for c in n.call_args_list:
+            y[bool(getattr(c.args[1], "protagonista", False))].append(c.args[3])
+        self.assertTrue(min(y[False]) < y[True][0] < max(y[False]))
+
     def test_las_rayas_del_area(self):
         """29 dic: el Short de la media luna nunca enseñó el área. Antes de 1902 no había punto penal."""
         base = {"lugar": "estadio", "accion": "senalar", "porteria": True, "noche": False}

@@ -108,6 +108,8 @@ def armar(sel: list[dict], titulo_portada: str, hora: str, work: Path) -> dict:
     video = work / "compilacion.mp4"
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", "-movflags", "+faststart", str(video)], check=True)
+    from .render import cuida_pico
+    cuida_pico(video, video, t)      # el audio ya viene mezclado en el propio video (30 dic: salió con un pico de -0.9 dBTP)
     thumb = miniatura(sel, titulo_portada, hora, work / "miniatura.jpg")
     return {"video": video, "thumb": thumb, "seconds": round(t, 1), "caps": caps}
 

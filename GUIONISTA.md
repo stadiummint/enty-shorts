@@ -86,7 +86,7 @@ Valores permitidos:
 - `expresion`: feliz, triste, sorpresa, risa, dormido (ojos cerrados toda la escena) y bostezo (ojos cerrados y boca abierta). Si la voz dice que alguien duerme, cierra los ojos o bosteza, úsalas: el control marca `OJOS_ABIERTOS`.
 - `accion`: quieto, saltar, caminar, volar, temblar, bailar, saludar
 - `mirar`: derecha, izquierda
-- `hojita: caida` (opcional, solo en Enty): sus dos hojitas cuelgan. Ponlo si la voz dice que la tiene caída; el control marca `VOZ_SIN_DIBUJO`.
+- `hojita: caida` (opcional, solo en Enty): sus dos hojitas cuelgan. Ponlo si la voz dice que la tiene caída o que se cayó, y en las escenas que siguen hasta que se levanta; el control marca `VOZ_SIN_DIBUJO`.
 - `escondido: true` (opcional, solo en Tito): se mete en su casita y solo se le ven los ojos en la entrada. Ponlo si la voz dice que esconde la cabecita o se mete en su casita; el control marca `VOZ_SIN_DIBUJO`.
 - `accion: caminar` en Kiki o Lumi las baja al suelo; lo que flota (`aire`) se corre solo para que nadie lo tape.
 - `tamano`: pequeno, normal, grande
