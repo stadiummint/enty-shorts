@@ -233,6 +233,7 @@ LARGO_PALO = 1.24
 ARRIBA, HOJA = Vector((0.06, -0.42, 1.00)), Vector((-0.40, -0.74, 0.035))       # la punta del mango y la hoja, vistas desde quien patina
 MANOS = {"l": 0.09, "r": 0.29}           # dónde agarra cada mano, desde la punta del mango (partes de su largo)
 R_MANGO = 0.036
+CRUZA = 40                               # grados que la mano se atraviesa en el mango
 
 
 def _palo_de_jugador(s: float):
@@ -260,6 +261,18 @@ def _pie_que_patina(u: float) -> tuple:
     k = (u - 0.76) / 0.24
     q = _suave(k)
     return 0.35 - 0.365 * q, -0.26 + 0.36 * q, 0.075 * math.sin(math.pi * k)
+
+
+def _puno(antebrazo: Vector, eje: Vector, afuera: Vector) -> tuple:
+    """(hacia dónde van los nudillos, hacia dónde la palma) de una mano cerrada en el mango: sigue a su antebrazo y se atraviesa
+    en el mango hasta `CRUZA` grados, como se agarra un palo. Con la mano a escuadra la muñeca quedaba quebrada de lado."""
+    a = antebrazo.normalized()
+    recto = (a - eje * a.dot(eje)).normalized()
+    k = math.asin(max(-1.0, min(1.0, a.dot(eje))))
+    k = max(-math.radians(CRUZA), min(math.radians(CRUZA), k))
+    dedos = recto * math.cos(k) + eje * math.sin(k)
+    palma = recto.cross(eje).normalized()
+    return dedos, palma if palma.dot(afuera) > 0 else -palma
 
 
 def _zancada(p, f: int, pos: Vector, mira: float, u: float, **a) -> None:
@@ -322,11 +335,9 @@ def patinar(plan: dict, frames: int, fps: int, cifra, numero) -> dict:
                 p.j[f"hombro_{q}"].rotation_euler, p.j[f"codo_{q}"].rotation_euler = h, k
                 for o in (p.j[f"hombro_{q}"], p.j[f"codo_{q}"]):
                     o.keyframe_insert("rotation_euler", frame=f)
-                afuera = giro @ Vector((sx, 0.25, 0.25 if sx > 0 else -0.15))           # la palma, por fuera del mango; los dedos, por delante
-                afuera = (afuera - eje * afuera.dot(eje)).normalized()
-                dedos = eje.cross(afuera).normalized()
-                dedos = dedos if dedos.dot(va) > 0 else -dedos
-                rutas[q][f] = (c, Matrix((dedos, afuera.cross(dedos), afuera)).transposed())
+                bpy.context.view_layer.update()
+                dedos, palma = _puno(c - p.j[f"codo_{q}"].matrix_world.translation, eje, giro @ Vector((sx, 0.25, 0.25 if sx > 0 else -0.15)))
+                rutas[q][f] = (c, Matrix((dedos, palma.cross(dedos), palma)).transposed())
             de_canto = giro @ Vector((1, 0, 0))
             de_canto = (de_canto - eje * de_canto.dot(eje)).normalized()
             palo.location, palo.rotation_quaternion = hoja, Matrix((de_canto, eje.cross(de_canto), eje)).transposed().to_quaternion()
