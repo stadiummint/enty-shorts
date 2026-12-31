@@ -1,0 +1,103 @@
+{
+  "slug": "por-que-sacan-amarilla-por-quitarse-la-camiseta",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué sacan amarilla por quitarse la camiseta? ⚽",
+  "title_en": "Why is taking your shirt off a yellow card? ⚽",
+  "miniatura": "Amarilla por festejar",
+  "description_es": "Desde 2004, quitarse la camiseta al festejar un gol cuesta una amarilla. En el Mundial de 2022, a un camerunés le costó la expulsión después de anotarle a Brasil.",
+  "description_en": "Since 2004, taking your shirt off to celebrate a goal earns a yellow card. At the 2022 World Cup, it got a Cameroon player sent off after scoring against Brazil.",
+  "hashtags": [
+    "Futbol",
+    "Reglas",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://thekenyatimes.com/sports/why-players-get-a-yellow-card-for-taking-off-their-shirts/",
+    "https://www.owayo.com/magazine/forbidden-taking-shirt-off-football-us.htm",
+    "https://www.si.com/soccer/what-does-a-yellow-card-mean-in-soccer"
+  ],
+  "verificado": "2026-12-31: 2004, los mensajes y anuncios (The Kenya Times y Owayo); el tiempo perdido (las tres); la segunda amarilla de Aboubakar contra Brasil en 2022 (The Kenya Times).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué te sacan amarilla por quitarte la camiseta en un gol?",
+      "narration_en": "Why do you get a yellow card for taking your shirt off after a goal?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "camiseta": "verde",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "La regla es de dos mil cuatro, y una razón es el tiempo que se pierde.",
+      "narration_en": "The rule dates from two thousand four, and one reason is the time it wastes.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2004",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro",
+        "cifra": {
+          "valor": "2004",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Otra: que nadie enseñe anuncios ni mensajes debajo.",
+      "narration_en": "Another: so nobody shows ads or messages underneath.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En el Mundial de dos mil veintidós, un camerunés le anotó a Brasil y se la quitó.",
+      "narration_en": "At the twenty twenty-two World Cup, a Cameroon player scored against Brazil and took his off.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "CMR",
+        "visitante": "BRA",
+        "goles_local": 1,
+        "goles_visitante": 0,
+        "extra": "2022"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "CMR",
+        "cifra": {
+          "valor": "2022",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Era su segunda amarilla: ganó el partido y salió expulsado. ¿Quitarías la regla? Comenta.",
+      "narration_en": "It was his second yellow: he won the game and got sent off. Would you drop the rule? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

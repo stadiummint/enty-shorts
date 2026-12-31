@@ -1,0 +1,118 @@
+{
+  "slug": "por-que-wimbledon-cambio-de-pasto",
+  "deporte": "tenis",
+  "tema": "ciencia",
+  "title_es": "¿Por qué Wimbledon ya no se juega como antes? 🎾",
+  "title_en": "Why isn't Wimbledon played like it used to be? 🎾",
+  "miniatura": "Le cambiaron el pasto",
+  "description_es": "En 2001 Wimbledon dejó la mezcla de dos pastos y sembró solo ballico, que aguanta mejor el torneo. La pelota empezó a botar un poco más alto.",
+  "description_en": "In 2001 Wimbledon dropped its mix of two grasses and planted only ryegrass, which holds up better. The ball began to bounce a little higher.",
+  "hashtags": [
+    "Tenis",
+    "Wimbledon",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.tennis.com/news/articles/how-switch-100-percent-ryegrass-wimbledon-line-contemporary-game-serve-volley",
+    "https://www.livescience.com/33354-tennis-balls-bounce-faster-wimbledon-grass.html"
+  ],
+  "verificado": "2026-12-31: 2001, la mezcla de 70 y 30 por ciento, y el bote más alto (Tennis.com y Live Science); la resistencia al torneo (Live Science); la final de 2002 entre dos jugadores de fondo (Tennis.com).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Wimbledon ya no se juega como antes? Porque le cambiaron el pasto.",
+      "narration_en": "Why isn't Wimbledon played like it used to be? Because they changed the grass.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "wimbledon",
+        "accion": "senalar",
+        "camiseta": "blanco"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Antes mezclaban dos: siete partes de uno y tres del otro.",
+      "narration_en": "It used to be a mix of two: seven parts of one and three of the other.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1",
+            "valor": 70
+          },
+          {
+            "etiqueta": "2",
+            "valor": 30
+          }
+        ],
+        "unidad": "%"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "wimbledon",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "PASTOS",
+          "etiqueta_en": "GRASSES"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En dos mil uno sembraron uno solo, el ballico, que aguanta mejor el torneo.",
+      "narration_en": "In two thousand one they planted just one, ryegrass, which holds up better.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2001",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "wimbledon",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "2001",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con él, la pelota bota un poco más alto y da tiempo de contestar.",
+      "narration_en": "On it, the ball bounces a little higher and gives you time to answer.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "wimbledon",
+        "accion": "sostiene",
+        "objeto": "pelota_tenis"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Un año después, la final fue entre dos jugadores de fondo. ¿Te gusta más así? Comenta.",
+      "narration_en": "A year later, two baseliners met in the final. Do you like it better? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "tenis",
+        "superficie": "pasto",
+        "sede": "wimbledon",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

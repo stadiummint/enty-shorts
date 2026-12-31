@@ -1,0 +1,935 @@
+{
+  "slug": "12-clubes-de-europa-y-por-que-se-llaman-asi",
+  "title_es": "¿Por qué se llaman así? 12 clubes de fútbol de Europa y su historia ⚽",
+  "title_en": "Why are they called that? 12 European football clubs and their stories ⚽",
+  "miniatura": "¿Por qué se llaman así?",
+  "description_es": "Un equipo que se llama miércoles, un caballero de Shakespeare, un palacio de cristal y un letrero en la pared. Doce clubes de Europa y la historia de su nombre.",
+  "description_en": "A team called Wednesday, a knight from Shakespeare, a palace of glass and a sign on a wall. Twelve European clubs and the story behind each name.",
+  "tags": [
+    "nombres de equipos de fútbol",
+    "curiosidades del fútbol",
+    "Real Madrid",
+    "Juventus",
+    "Borussia Dortmund",
+    "Ajax",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Europa",
+    "DatosCuriosos"
+  ],
+  "verificado": "2026-12-31: cada club con 2 fuentes o más abiertas. Donde no coinciden no se da el dato: la carta de Leverkusen tiene 170 firmas según el club y 180 según Wikipedia (se dice «más de cien»). El título de Real se quitó con la República de 1931 (Goal).",
+  "intro": [
+    {
+      "narration_es": "¿Por qué hay un equipo de fútbol que se llama miércoles?",
+      "narration_en": "Why is there a football team called Wednesday?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te contamos de dónde salió el nombre de doce clubes de Europa.",
+      "narration_en": "Today we tell you where the names of twelve European clubs came from.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un caballero de Shakespeare, un palacio de cristal, una fábrica de focos y un letrero en la pared.",
+      "narration_en": "There's a knight from Shakespeare, a palace of glass, a light bulb factory and a sign on a wall.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El equipo que se llama miércoles",
+      "capitulo_en": "The team called Wednesday",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/The_Wednesday_Cricket_Club",
+        "https://en.wikipedia.org/wiki/History_of_Sheffield_Wednesday_F.C."
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un equipo inglés se llama Sheffield Wednesday, o sea, Sheffield Miércoles? Por su día libre.",
+          "narration_en": "Why is an English team called Sheffield Wednesday? Because of its day off.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Primero fue un club de críquet, fundado en mil ochocientos veinte por seis comerciantes de la ciudad.",
+          "narration_en": "First it was a cricket club, founded in eighteen twenty by six local tradesmen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1820",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El miércoles era el día que no trabajaban, el único que tenían para jugar. Así que le pusieron El Miércoles.",
+          "narration_en": "Wednesday was the day they didn't work, the only one they had to play. So they named it The Wednesday.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En invierno no había críquet, y no querían que los socios se dispersaran ni perdieran la condición.",
+          "narration_en": "There was no cricket in winter, and they didn't want members to drift apart or get out of shape.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil ochocientos sesenta y siete se juntaron en un hotel y crearon un equipo de fútbol. ¿Qué día? Un miércoles, claro.",
+          "narration_en": "In eighteen sixty-seven they met at a hotel and started a football team. What day? A Wednesday, of course.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1867",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El nombre oficial fue solo The Wednesday hasta mil novecientos veintinueve, cuando le agregaron el de la ciudad.",
+          "narration_en": "The official name was just The Wednesday until nineteen twenty-nine, when the city was added.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1929",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El caballero del Tottenham",
+      "capitulo_en": "The knight of Tottenham",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.nbcsports.com/soccer/news/ever-wonder-why-tottenham-have-hotspur-in-their-name",
+        "https://www.goal.com/en/news/hotspur-meaning-tottenham-name-explained/blt369a1b164e89816f"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué es un Hotspur? No es una cosa: es el apodo de un caballero de la Edad Media.",
+          "narration_en": "What is a Hotspur? It's not a thing: it's the nickname of a medieval knight.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Henry Percy, y le decían así, «espuela caliente», por lo rápido que se lanzaba a la batalla.",
+          "narration_en": "His name was Henry Percy, and he got the nickname for how fast he charged into battle.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Era tan famoso que Shakespeare lo puso de personaje en una de sus obras.",
+          "narration_en": "He was so famous that Shakespeare made him a character in one of his plays.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Siglos después, su familia tenía terrenos en Tottenham, en el norte de Londres.",
+          "narration_en": "Centuries later, his family owned land in Tottenham, in north London.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ahí, en mil ochocientos ochenta y dos, unos muchachos que jugaban críquet armaron un equipo de fútbol y tomaron el apodo.",
+          "narration_en": "There, in eighteen eighty-two, some boys who played cricket started a football team and took the nickname.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1882",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Pero ya había otro Hotspur en Londres, y las cartas de uno le llegaban al otro.",
+          "narration_en": "But there was already another Hotspur in London, and one club's mail kept reaching the other.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Para acabar con el enredo, en mil ochocientos ochenta y cuatro se pusieron Tottenham Hotspur.",
+          "narration_en": "To end the mix-up, in eighteen eighty-four they became Tottenham Hotspur.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1884",
+            "contar": false
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El palacio que sí existió",
+      "capitulo_en": "The palace that really existed",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.nbcsports.com/soccer/news/ever-wonder-if-crystal-palace-are-named-after-a-palace",
+        "https://en.wikipedia.org/wiki/The_Crystal_Palace"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿El Crystal Palace se llama así por un palacio de cristal? Sí, y de verdad existió.",
+          "narration_en": "Is Crystal Palace named after a palace made of glass? Yes, and it was real.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Era un edificio enorme de hierro y vidrio, hecho en Londres para la Gran Exposición de mil ochocientos cincuenta y uno.",
+          "narration_en": "It was a huge building of iron and glass, made in London for the Great Exhibition of eighteen fifty-one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1851",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Lo diseñó Joseph Paxton, y lo inauguró la reina Victoria en Hyde Park.",
+          "narration_en": "Joseph Paxton designed it, and Queen Victoria opened it in Hyde Park.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Al terminar la feria lo desarmaron y lo volvieron a levantar en el sur de la ciudad. El barrio tomó su nombre.",
+          "narration_en": "When the fair ended, it was taken down and rebuilt in the south of the city. The area took its name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Junto al palacio nació un equipo de fútbol, y en sus terrenos se jugaron veinte finales de la Copa inglesa.",
+          "narration_en": "A football team was born beside the palace, and its grounds hosted twenty English Cup finals.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "20"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En mil novecientos treinta y seis, un incendio lo destruyó. El palacio ya no está, pero el equipo sigue llevando su nombre.",
+          "narration_en": "In nineteen thirty-six, a fire destroyed it. The palace is gone, but the team still carries its name.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1936",
+            "contar": false
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La carta que hizo Real al Madrid",
+      "capitulo_en": "The letter that made Madrid Real",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.realmadrid.com/es-ES/noticias/club/actualidad/se-cumplen-106-anos-desde-que-el-club-recibio-el-titulo-de-real-29-06-2026",
+        "https://www.record.com.mx/historia/por-que-el-real-madrid-tiene-el-mote-de-la-realeza-esta-2026012010322939214",
+        "https://www.goal.com/es/noticias/el-madrid-y-no-el-real-gano-la-liga-invicto/krzwj7w0b9qf12d7n8qoif1hh"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Desde cuándo el Real Madrid es Real? No desde el principio: se lo dieron por carta.",
+          "narration_en": "Since when has Real Madrid been Real, or royal? Not from the start: it came in a letter.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Durante sus primeros dieciocho años fue simplemente el Madrid Football Club.",
+          "narration_en": "For its first eighteen years it was simply Madrid Football Club.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "18"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos veinte, el rey Alfonso Trece le concedió el título de Real.",
+          "narration_en": "In nineteen twenty, King Alfonso the Thirteenth granted it the title of Real.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1920",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La carta le llegó al presidente del club, Pedro Parages, el veintinueve de junio.",
+          "narration_en": "The letter reached the club's president, Pedro Parages, on June twenty-ninth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Once años después, España dejó de tener rey, y todos los clubes perdieron ese título y la corona del escudo.",
+          "narration_en": "Eleven years later, Spain no longer had a king, and every club lost that title and the crown on its badge.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1931",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Con el nombre de Madrid a secas ganó la liga de mil novecientos treinta y dos, y sin perder un solo partido.",
+          "narration_en": "As plain Madrid, it won the nineteen thirty-two league without losing a single game.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "0"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Después recuperó el Real y la corona, y así lo conocemos hoy.",
+          "narration_en": "Later it got back the Real and the crown, and that's how we know it today.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La banca de la Juventus",
+      "capitulo_en": "The bench of Juventus",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.juventus.com/en/news/articles/juventus-is-born",
+        "https://en.italiani.it/1-11-1897-Juventus-was-born-from-a-school-to-the-top-of-the-world/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué quiere decir Juventus? Juventud, en latín. Y le quedaba perfecto a sus fundadores.",
+          "narration_en": "What does Juventus mean? Youth, in Latin. And it fit its founders perfectly.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Eran alumnos de una preparatoria de Turín, y el mayor de todos tenía diecisiete años.",
+          "narration_en": "They were students at a high school in Turin, and the oldest was seventeen.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "17"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se juntaban a platicar en una banca de una avenida del centro, la Corso Re Umberto.",
+          "narration_en": "They used to meet and talk on a bench on a downtown avenue, Corso Re Umberto.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Les encantaba un juego recién llegado de Inglaterra: el fútbol.",
+          "narration_en": "They loved a game that had just arrived from England: football.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El primero de noviembre de mil ochocientos noventa y siete fundaron su club, con un nombre en la lengua que estudiaban en clase.",
+          "narration_en": "On November first, eighteen ninety-seven, they founded their club, with a name in the language they studied at school.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1897",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Las primeras juntas fueron en un taller de bicicletas, y cada socio pagaba seis liras al mes.",
+          "narration_en": "The first meetings were held in a bicycle workshop, and each member paid six lire a month.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "6"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Hoy ese club tiene más de cien años, y se sigue llamando juventud.",
+          "narration_en": "Today the club is over a hundred years old, and it's still called youth.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El guerrero de Ámsterdam",
+      "capitulo_en": "The warrior of Amsterdam",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://africa.espn.com/football/story/_/id/38695939/ajax-heracles-sparta-why-many-dutch-clubs-names-greek-myth",
+        "https://www.squawka.com/en/features/ajax-club-badge-name-dutch-football-ancient-greece-explained"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un equipo de Ámsterdam se llama como un guerrero griego? Para verse culto.",
+          "narration_en": "Why is a team from Amsterdam named after a Greek warrior? To look well educated.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Áyax, o Ajax, es un héroe de la guerra de Troya: pelea junto a su primo Aquiles en la Ilíada.",
+          "narration_en": "Ajax is a hero of the Trojan War: he fights alongside his cousin Achilles in the Iliad.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El club lo fundaron tres amigos en marzo de mil novecientos, y les gustaba su historia.",
+          "narration_en": "Three friends founded the club in March of nineteen hundred, and they loved his story.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1900",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En esa época, en Países Bajos jugaba fútbol sobre todo la gente que había ido a la escuela.",
+          "narration_en": "Back then, football in the Netherlands was played mostly by people who had been to school.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Un nombre clásico lo presumía. Por eso también hay un Heracles y un Sparta.",
+          "narration_en": "A classical name showed it off. That's why there's also a Heracles and a Sparta.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y fíjate en el escudo del Ajax: la cara del guerrero está hecha con once líneas, una por cada jugador.",
+          "narration_en": "And look at Ajax's badge: the warrior's face is made of eleven lines, one for each player.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "11"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las tres letras de Eindhoven",
+      "capitulo_en": "The three letters of Eindhoven",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/PSV_Eindhoven",
+        "https://www.dutchnews.nl/dictionary/psv"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué significan las letras del PSV? La primera es el nombre de una fábrica de focos.",
+          "narration_en": "What do the letters in PSV stand for? The first one is the name of a light bulb factory.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "PSV quiere decir Philips Sport Vereniging: la asociación deportiva de Philips.",
+          "narration_en": "PSV stands for Philips Sport Vereniging: the Philips sports association.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "La empresa creó el club en mil novecientos trece para que sus trabajadores hicieran deporte.",
+          "narration_en": "The company created the club in nineteen thirteen so its workers could play sports.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1913",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Durante años, para jugar en el equipo había que trabajar en Philips.",
+          "narration_en": "For years, you had to work at Philips to play for the team.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Hasta que en mil novecientos veintiocho dejaron entrar a gente de fuera.",
+          "narration_en": "Then, in nineteen twenty-eight, they let outsiders in.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1928",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Y qué pasó? Al año siguiente ganaron su primer campeonato nacional.",
+          "narration_en": "And what happened? The next year they won their first national title.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1929",
+            "contar": false
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Su primer escudo llevaba un foco, y todavía hay quien les dice los Focos.",
+          "narration_en": "Their first badge had a light bulb on it, and some people still call them the Light Bulbs.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La carta de los obreros",
+      "capitulo_en": "The workers' letter",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.bayer04.de/en-us/news/bayer04/letter-from-27-november-1903-basis-for-foundation-of-club-in-1904",
+        "https://en.wikipedia.org/wiki/Bayer_04_Leverkusen"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el Bayer Leverkusen se llama como una marca de medicinas? Porque nació adentro de esa empresa.",
+          "narration_en": "Why does Bayer Leverkusen share its name with a medicine brand? Because it was born inside that company.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos tres, un trabajador llamado Wilhelm Hauschild le escribió una carta a sus jefes.",
+          "narration_en": "In nineteen oh three, a worker named Wilhelm Hauschild wrote a letter to his bosses.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1903",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Pedía apoyo para tener un club deportivo, y la firmaron más de cien compañeros.",
+          "narration_en": "He asked for support to have a sports club, and more than a hundred coworkers signed it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "La empresa dijo que sí, y el club nació el primero de julio de mil novecientos cuatro. De ahí viene el cero cuatro de su nombre.",
+          "narration_en": "The company said yes, and the club was born on July first, nineteen oh four. That's the zero four in its name.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1904",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Lo curioso es que la ciudad de Leverkusen todavía no existía: se formó en mil novecientos treinta, al juntar varios pueblos.",
+          "narration_en": "The funny thing is that the city of Leverkusen didn't exist yet: it was formed in nineteen thirty by merging several towns.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1930",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "O sea que el equipo es más viejo que su ciudad. Y sus aficionados le siguen diciendo el once de la fábrica.",
+          "narration_en": "So the team is older than its city. And fans still call it the factory eleven.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El letrero de la pared",
+      "capitulo_en": "The sign on the wall",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.bundesliga.com/en/bundesliga/news/what-does-borussia-mean-dortmund-monchengladbach-3337",
+        "https://bvb.de/de/en/borussia-dortmund/history/decades/1909.html"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué quiere decir Borussia, el nombre del equipo de Dortmund? Es Prusia, en latín.",
+          "narration_en": "What does Borussia, the name of Dortmund's team, mean? It's Prussia, in Latin.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Pero los fundadores no pensaban en la historia de Alemania. Lo leyeron en una pared.",
+          "narration_en": "But the founders weren't thinking about German history. They read it on a wall.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Era diciembre de mil novecientos nueve, y unos jóvenes de la parroquia querían su propio equipo.",
+          "narration_en": "It was December of nineteen oh nine, and some young men from the parish wanted their own team.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1909",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El sacerdote que los cuidaba no estaba de acuerdo, y trató de impedirlo.",
+          "narration_en": "The priest in charge of them disagreed, and tried to stop it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Se reunieron en un restaurante, y al final quedaron dieciocho decididos a fundarlo.",
+          "narration_en": "They met at a restaurant, and in the end eighteen of them were determined to found it.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "18"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Faltaba el nombre. En la pared había un letrero de una fábrica cercana: Borussia. Y con ese se quedaron.",
+          "narration_en": "They still needed a name. On the wall was a sign from a nearby company: Borussia. And that was it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "Así, un letrero cualquiera terminó en uno de los equipos más conocidos del mundo.",
+          "narration_en": "And so an ordinary sign ended up on one of the best-known teams in the world.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "campana"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El año escondido del Schalke",
+      "capitulo_en": "Schalke's hidden year",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://schalke04.de/en/uncategorized/4th-may-115-years-ago-schalke-born-westphalia",
+        "https://en.wikipedia.org/wiki/FC_Schalke_04"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué es el cero cuatro del Schalke? No es un marcador: es su año de nacimiento.",
+          "narration_en": "What is the zero four in Schalke's name? It's not a score: it's the year it was born.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El cuatro de mayo de mil novecientos cuatro, unos muchachos de catorce y quince años fundaron el equipo.",
+          "narration_en": "On May fourth, nineteen oh four, some boys aged fourteen and fifteen founded the team.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1904",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Se juntaban en un patio después de clases, en el barrio de Schalke, en Gelsenkirchen.",
+          "narration_en": "They met in a backyard after school, in the Schalke district of Gelsenkirchen.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El primer nombre fue Westfalia Schalke, por la región donde vivían.",
+          "narration_en": "The first name was Westfalia Schalke, after the region where they lived.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Veinte años después, en mil novecientos veinticuatro, se volvió Schalke cero cuatro y estrenó el azul y blanco.",
+          "narration_en": "Twenty years later, in nineteen twenty-four, it became Schalke zero four and took up blue and white.",
+          "visual": {
+            "tipo": "linea_tiempo",
+            "anios": [
+              1904,
+              1924
+            ]
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "En esa zona casi todos trabajaban en las minas de carbón, y por eso les dicen los Mineros.",
+          "narration_en": "In that area many people worked in the coal mines, and that's why they're called the Miners.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El nombre partido en dos",
+      "capitulo_en": "The name split in two",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/UC_Sampdoria",
+        "https://www.sampdoria.it/en/history-en"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué es una Sampdoria? Nada, en realidad: son dos equipos en una sola palabra.",
+          "narration_en": "What is a Sampdoria? Nothing, really: it's two teams in a single word.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En Génova, un puerto de Italia, había dos clubes: la Sampierdarenese y la Andrea Doria.",
+          "narration_en": "In Genoa, an Italian port, there were two clubs: Sampierdarenese and Andrea Doria.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "2"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El segundo llevaba el nombre de un almirante famoso de la ciudad.",
+          "narration_en": "The second was named after a famous admiral from the city.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "El doce de agosto de mil novecientos cuarenta y seis se unieron. Samp de uno, Doria del otro: Sampdoria.",
+          "narration_en": "On August twelfth, nineteen forty-six, they merged. Samp from one, Doria from the other: Sampdoria.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1946",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Con la camiseta hicieron lo mismo: el azul de la Doria, y en medio el blanco, rojo y negro de los otros.",
+          "narration_en": "They did the same with the shirt: blue from Doria, and across the middle the white, red and black of the others.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y en el escudo pusieron a un marinero de perfil, porque Génova vive del mar.",
+          "narration_en": "And on the badge they put a sailor in profile, because Genoa lives by the sea.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El bosque de Nottingham",
+      "capitulo_en": "The forest of Nottingham",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.nbcsports.com/soccer/news/ever-wonder-why-nottingham-forest-has-forest-in-their-name",
+        "https://en.wikipedia.org/wiki/History_of_Nottingham_Forest_F.C."
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿El Nottingham Forest se llama así por el bosque de Robin Hood? Casi: por un parque que fue parte de él.",
+          "narration_en": "Is Nottingham Forest named after Robin Hood's forest? Almost: after a park that was once part of it.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "El club nació en mil ochocientos sesenta y cinco, en una reunión en una posada de la ciudad.",
+          "narration_en": "The club was born in eighteen sixty-five, at a meeting in a city inn.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1865",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los que estaban ahí no jugaban fútbol: jugaban shinty, un deporte con palos parecido al hockey.",
+          "narration_en": "The people there didn't play football: they played shinty, a stick sport similar to hockey.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Uno de ellos propuso cambiar los palos por un balón, y todos aceptaron.",
+          "narration_en": "One of them suggested swapping the sticks for a ball, and everyone agreed.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon",
+            "accion": "presentar"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Esa misma noche decidieron comprar doce gorros rojos. Así escogieron su color.",
+          "narration_en": "That same night they decided to buy twelve red caps. That's how they chose their color.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "12"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Sus primeros partidos fueron en el Forest Recreation Ground, terreno que en la Edad Media era del bosque de Sherwood.",
+          "narration_en": "Their first games were at the Forest Recreation Ground, land that in medieval times was part of Sherwood Forest.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        },
+        {
+          "narration_es": "No podían cobrar la entrada, porque el parque era de todos, y tuvieron que mudarse. El nombre se fue con ellos.",
+          "narration_en": "They couldn't charge admission, because the park belonged to everyone, so they had to move. The name went with them.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "campana"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un día libre, una carta y un parque. Detrás de cada nombre había gente que solo quería jugar.",
+      "narration_en": "A day off, a letter and a park. Behind every name there were people who just wanted to play.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál historia te gustó más? ¿Y por qué se llama así tu equipo? Cuéntanos en los comentarios.",
+      "narration_en": "Which story did you like best? And why is your team called that? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

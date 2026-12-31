@@ -1,0 +1,92 @@
+{
+  "slug": "por-que-nadie-tira-los-tiros-libres-de-cuchara",
+  "deporte": "basquet",
+  "tema": "ciencia",
+  "title_es": "¿Por qué casi nadie tira los tiros libres de cuchara? 🏀",
+  "title_en": "Why does almost nobody shoot free throws underhand? 🏀",
+  "miniatura": "El tiro que da pena",
+  "description_es": "Rick Barry tiraba los tiros libres con las dos manos desde abajo y metió cerca del 90 por ciento. La física le da la razón, pero a casi todos les da pena.",
+  "description_en": "Rick Barry shot free throws underhand with both hands and made about 90 percent. Physics is on his side, but most players are embarrassed.",
+  "hashtags": [
+    "Basquetbol",
+    "NBA",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.discovermagazine.com/physics-proves-it-everyone-should-shoot-granny-style-1662",
+    "https://www.npr.org/2017/05/28/530504774/why-rick-and-canyon-barry-stay-true-to-the-granny-shot"
+  ],
+  "verificado": "2026-12-31: el arco, el ángulo y el giro (Discover); cerca del 90 % de Barry, las burlas, y la mejor temporada de Chamberlain en tiros libres, 1961-62, con lo que contó en su autobiografía (NPR). Sin fichas de Barry ni de Chamberlain: no se pudieron ver sus fotos, sale un jugador sin cara de nadie.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué casi nadie tira los tiros libres de cuchara, si funciona? Por pena.",
+      "narration_en": "Why does almost nobody shoot free throws underhand, if it works? Embarrassment.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Rick Barry lanzaba así, con dos manos desde abajo, y metía cerca del noventa por ciento.",
+      "narration_en": "Rick Barry shot that way, two hands from below, and made about ninety percent.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "90",
+        "unidad": "%"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "cifra": {
+          "valor": "90%",
+          "etiqueta": "TIROS LIBRES",
+          "etiqueta_en": "FREE THROWS"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La física ayuda: la pelota cae más derecha en el aro y gira hacia atrás.",
+      "narration_en": "Physics helps: the ball drops straighter into the rim, with backspin.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "canasta"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Wilt Chamberlain lo probó, tuvo su mejor año y lo dejó: sentía que se veía ridículo.",
+      "narration_en": "Wilt Chamberlain tried it, had his best year and quit: he felt he looked silly.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Le ganó la pena. ¿Tú tirarías de cuchara? Comenta.",
+      "narration_en": "Embarrassment won. Would you shoot underhand? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

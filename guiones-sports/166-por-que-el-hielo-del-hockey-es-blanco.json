@@ -1,0 +1,84 @@
+{
+  "slug": "por-que-el-hielo-del-hockey-es-blanco",
+  "deporte": "hockey",
+  "tema": "ciencia",
+  "title_es": "¿Por qué el hielo del hockey es blanco? 🏒",
+  "title_en": "Why is hockey ice white? 🏒",
+  "miniatura": "El hielo está pintado",
+  "description_es": "El hielo de una pista es transparente y dejaría ver el concreto. Por eso se pinta de blanco entre capa y capa, y así el disco negro resalta.",
+  "description_en": "Rink ice is clear and would show the concrete underneath. That's why it's painted white between layers, so the black puck stands out.",
+  "hashtags": [
+    "Hockey",
+    "NHL",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://entertainment.howstuffworks.com/ice-rink4.htm",
+    "https://nhl.com/predators/news/your-questions-answered-as-predators-operations-team-reinstalls-ice-at-bridgestone-arena-for-2024-25-season",
+    "https://www.pbsnc.org/blogs/science/how-a-hockey-rink-is-made/"
+  ],
+  "verificado": "2026-12-31: el contraste con el disco (HowStuffWorks y PBS North Carolina); la pintura tapa el concreto y se sella con agua (NHL.com, Nashville Predators); el orden de las capas (las tres).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el hielo del hockey es blanco? Porque lo pintan.",
+      "narration_en": "Why is hockey ice white? Because they paint it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "El hielo de la pista es transparente: sin pintura se vería el piso de concreto.",
+      "narration_en": "Rink ice is clear: without paint, you would see the concrete floor.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Primero congelan una capa delgadita de agua, y encima le rocían pintura blanca.",
+      "narration_en": "First they freeze a very thin layer of water, then they spray white paint on top.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "trabajar"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "La razón principal es el disco: negro sobre blanco, se distingue mucho mejor.",
+      "narration_en": "The main reason is the puck: black on white is much easier to see.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "disco"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Luego echan más agua, y la pintura queda bajo el hielo. ¿Lo sabías? Comenta.",
+      "narration_en": "Then they add more water, and the paint stays under the ice. Did you know? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "maquina"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

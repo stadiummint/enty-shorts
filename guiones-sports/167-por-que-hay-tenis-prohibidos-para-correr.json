@@ -1,0 +1,104 @@
+{
+  "slug": "por-que-hay-tenis-prohibidos-para-correr",
+  "deporte": "atletismo",
+  "tema": "reglas",
+  "title_es": "¿Por qué hay tenis prohibidos para correr un maratón? 🏃",
+  "title_en": "Why are some shoes banned from marathons? 🏃",
+  "miniatura": "Los tenis prohibidos",
+  "description_es": "En 2020, la federación mundial de atletismo puso un tope: suela de 40 milímetros y una sola placa rígida. Meses antes, Eliud Kipchoge había bajado de dos horas con un prototipo.",
+  "description_en": "In 2020, track's world governing body set a limit: a 40-millimeter sole and a single rigid plate. Months earlier, Eliud Kipchoge had broken two hours in a prototype.",
+  "hashtags": [
+    "Atletismo",
+    "Maraton",
+    "Running",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.npr.org/2020/01/31/801580146/amid-nike-controversy-tracks-governing-body-sets-new-rules-for-shoes",
+    "https://www.rte.ie/sport/athletics/2020/0131/1112253-new-rules-outlaw-some-of-nikes-record-breaking-shoes"
+  ],
+  "verificado": "2026-12-31: 40 milímetros, una placa y la venta al público (NPR y RTÉ); el prototipo de Kipchoge en Viena en octubre de 2019 (NPR). La carrera de Viena no fue un maratón oficial y el guion no dice que sea récord.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué hay tenis prohibidos para correr un maratón? Porque podrían ayudar demasiado.",
+      "narration_en": "Why are some shoes banned from marathons? Because they might help too much.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En dos mil diecinueve, el keniano Eliud Kipchoge bajó de dos horas con un prototipo.",
+      "narration_en": "In twenty nineteen, Kenya's Eliud Kipchoge broke two hours wearing a prototype.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2019",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "KEN",
+        "cifra": {
+          "valor": "2019",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Meses después llegó el tope: la suela no puede pasar de cuarenta milímetros.",
+      "narration_en": "Months later came the limit: the sole can't be thicker than forty millimeters.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "40",
+        "unidad": "mm"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "40",
+          "etiqueta": "MILÍMETROS",
+          "etiqueta_en": "MILLIMETERS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Adentro, una sola placa rígida. Y nada de modelos secretos: debían estar a la venta.",
+      "narration_en": "Inside, only one rigid plate. And no secret models: they had to be on sale.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1",
+          "etiqueta": "PLACA",
+          "etiqueta_en": "PLATE"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Cuatro centímetros, ni uno más. ¿Cuánto mide la suela de tus tenis? Comenta.",
+      "narration_en": "Four centimeters, not one more. How thick are your running shoes? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "campana"
+    }
+  ]
+}
