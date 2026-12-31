@@ -318,5 +318,17 @@
     "largo": true,
     "miniatura_puesta": true,
     "miniatura_en": "2026-12-31T09:10:22Z"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "compilacion-2026-12-31",
+    "title_es": "Cuentos infantiles para dormir 🌙 | 18 cuentos cortos con Enty y sus amigos",
+    "youtube_id": "8R8QnV0Ewyo",
+    "publicar_en": "2027-01-01T00:00:00Z",
+    "segundos": 658.5,
+    "description_es": "18 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
+    "compilacion": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-31T09:44:47Z"
   }
 ]
