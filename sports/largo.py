@@ -29,6 +29,7 @@ from . import config as C
 from . import graficos as G
 from . import musica
 from .guion import check_scenes
+from .pronunciacion import hablado
 
 W, H, FPS = 1920, 1080, C.FPS
 VW, VH = 2744, 1544               # lienzo virtual (los gráficos se dibujan a escala de Short y luego se reducen)
@@ -129,10 +130,10 @@ def make_voices(ep: dict, parte: int = 0, de: int = 1, demo: bool = False) -> No
     for i, sc in enumerate(scs):  # voces que se "trabaron" (duran de más): se borran y se vuelven a grabar
         for lang in ("es", "en"):
             vp = voice_path(ep, lang, i)
-            if i % de == parte and vp.exists() and duration(vp) > len(sc[f"narration_{lang}"].split()) / 1.6 + 2.5:
+            if i % de == parte and vp.exists() and duration(vp) > len(hablado(sc[f"narration_{lang}"], lang).split()) / 1.6 + 2.5:
                 print(f"   escena {i + 1} ({lang}): la voz dura de más; la vuelvo a grabar", flush=True)
                 vp.unlink()
-    jobs = [{"text": sc[f"narration_{lang}"], "lang": lang, "out": str(voice_path(ep, lang, i))}
+    jobs = [{"text": hablado(sc[f"narration_{lang}"], lang), "lang": lang, "out": str(voice_path(ep, lang, i))}
             for i, sc in enumerate(scs) for lang in ("es", "en")
             if i % de == parte and not voice_path(ep, lang, i).exists()]
     print(f"Voces por grabar en esta parte: {len(jobs)}", flush=True)

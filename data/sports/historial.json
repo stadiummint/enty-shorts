@@ -1105,6 +1105,120 @@
     "tema": "reglas",
     "youtube_id": "TkRaPouOzYg",
     "publicar_en": "2026-12-31T07:00:00Z",
-    "segundos": 28.8
+    "segundos": 28.8,
+    "miniatura_en": "2026-12-31T06:25:29Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-las-pelotas-de-tenis-tienen-pelusa",
+    "title_es": "¿Por qué las pelotas de tenis tienen pelusa? 🎾",
+    "deporte": "tenis",
+    "tema": "ciencia",
+    "youtube_id": "5D_exxoTwow",
+    "publicar_en": "2026-12-31T13:00:00Z",
+    "segundos": 28.5,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-un-partido-dura-noventa-minutos",
+    "title_es": "¿Por qué un partido de fútbol dura 90 minutos? ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "uXbC_lriR-o",
+    "publicar_en": "2026-12-31T15:00:00Z",
+    "segundos": 31.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-el-ponche-se-anota-con-una-k",
+    "title_es": "¿Por qué el ponche se anota con una K? ⚾",
+    "deporte": "beisbol",
+    "tema": "orígenes",
+    "youtube_id": "OHS1p5R9oXo",
+    "publicar_en": "2026-12-31T17:00:00Z",
+    "segundos": 29.5,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "los-trajes-de-natacion-que-prohibieron",
+    "title_es": "¿Por qué prohibieron estos trajes de natación? 🏊",
+    "deporte": "natacion",
+    "tema": "reglas",
+    "youtube_id": "ngcTP8OW-Kc",
+    "publicar_en": "2026-12-31T21:00:00Z",
+    "segundos": 28.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "antes-del-verde-mexico-jugaba-de-guinda",
+    "title_es": "¿De qué color jugaba México antes del verde? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "dj1-fKPcj-c",
+    "publicar_en": "2026-12-31T23:00:00Z",
+    "segundos": 27.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "por-que-una-moto-guia-a-los-ciclistas",
+    "title_es": "¿Por qué una moto va delante de los ciclistas? 🚴",
+    "deporte": "ciclismo",
+    "tema": "reglas",
+    "youtube_id": "PUEquU3vdrU",
+    "publicar_en": "2027-01-01T01:00:00Z",
+    "segundos": 27.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "como-se-mide-la-velocidad-de-un-green",
+    "title_es": "¿Cómo miden qué tan rápido es un green de golf? ⛳",
+    "deporte": "golf",
+    "tema": "inventos",
+    "youtube_id": "0jHfHgUe-i0",
+    "publicar_en": "2027-01-01T03:00:00Z",
+    "segundos": 26.3,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "el-balon-de-mexico-86",
+    "title_es": "¿Qué tenía de especial el balón de México 86? ⚽",
+    "deporte": "futbol",
+    "tema": "ciencia",
+    "youtube_id": "gvmWawVH_6k",
+    "publicar_en": "2027-01-01T07:00:00Z",
+    "segundos": 27.4,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
   }
 ]

@@ -1469,6 +1469,91 @@
     "segundos": 35.2,
     "miniatura_en": "2026-12-31T02:25:44Z",
     "miniatura_puesta": true,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18143500726629269"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "alto-mira-y-escucha",
+    "title_es": "¡Alto, Enty! ¡Se fue la pelota! 🔴",
+    "theme": "cruzar con cuidado",
+    "setting": "el bosque al atardecer",
+    "moral_es": "antes de cruzar: alto, mira y escucha",
+    "youtube_id": "YZppzoDPsK0",
+    "description_es": "¿Cómo enseñarle a tu peque a cruzar con cuidado? La pelota de Enty rueda al camino y Tito le enseña tres pasos: alto, mira y escucha.",
+    "publicar_en": "2026-12-31T13:00:00Z",
+    "segundos": 36.7
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "buenas-noches-estanque",
+    "title_es": "Nubi le da las buenas noches a todos 🌙",
+    "theme": "rutina para dormir",
+    "setting": "el estanque de noche",
+    "moral_es": "decir buenas noches cada día nos prepara para dormir",
+    "youtube_id": "WId9HCKVgIk",
+    "description_es": "¿Cuál es la rutina de tu peque antes de dormir? Nubi se despide de cada cosa del estanque, una por una. Un cuento muy tranquilo para cerrar el día.",
+    "publicar_en": "2026-12-31T15:00:00Z",
+    "segundos": 40.3
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "kiki-no-deja-hablar-a-lumi",
+    "title_es": "¡Kiki no deja hablar a Lumi! 🐞",
+    "theme": "dejar hablar a los demás",
+    "setting": "el bosque",
+    "moral_es": "cuando dejas hablar a los demás te enteras de cosas geniales",
+    "youtube_id": "2ldcRq-bZG8",
+    "description_es": "¿Tu peque interrumpe cuando otros hablan? Lumi tiene algo muy importante que decir y Kiki no para. Un cuento divertido para aprender a escuchar y esperar a que el otro termine.",
+    "publicar_en": "2026-12-31T17:00:00Z",
+    "segundos": 39.0
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "cuando-va-a-crecer-enty",
+    "title_es": "¿Cuándo va a crecer Enty? 🌼",
+    "theme": "crecer a tu tiempo",
+    "setting": "la colina",
+    "moral_es": "cada quien crece a su tiempo, un poquito cada día",
+    "youtube_id": "n-mB670N61Y",
+    "description_es": "¿Tu peque ya quiere ser grande? Enty se mide todos los días junto a una flor y siente que no crece nada. Un cuento tierno sobre la paciencia y crecer cada quien a su tiempo.",
+    "publicar_en": "2026-12-31T21:00:00Z",
+    "segundos": 36.0
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "quien-ronca-en-el-jardin",
+    "title_es": "¿Quién ronca en el jardín, Nubi? 😴",
+    "theme": "averiguar qué es un ruido raro",
+    "setting": "el jardín de noche",
+    "moral_es": "mirar con calma y en compañía quita el susto",
+    "youtube_id": "CK0YoqP17Ac",
+    "description_es": "¿A tu peque le asustan los ruidos de la noche? Nubi y Lumi buscan de dónde viene un ruido muy raro y se llevan una sorpresa. Un cuento gracioso para ir a dormir sin miedo.",
+    "publicar_en": "2026-12-31T23:00:00Z",
+    "segundos": 37.2
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "kiki-empujo-a-enty",
+    "title_es": "¡Kiki empujó a Enty! 🍎",
+    "theme": "usar palabras en vez de empujar",
+    "setting": "el huerto",
+    "moral_es": "las palabras consiguen más que los empujones",
+    "youtube_id": "HExQ0O2ncSM",
+    "description_es": "¿Qué hacemos cuando un niño empuja para conseguir algo? Kiki quería una manzana y se le fueron las manitas. Un cuento sobre usar las palabras y arreglar las cosas con un amigo.",
+    "publicar_en": "2027-01-01T01:00:00Z",
+    "segundos": 29.9
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "la-ranita-espera-a-su-mama",
+    "title_es": "¿Dónde está la mamá de la ranita? 🐸",
+    "theme": "mamá siempre vuelve",
+    "setting": "el estanque",
+    "moral_es": "quien te quiere siempre vuelve por ti",
+    "youtube_id": "6pH7RUcneEo",
+    "description_es": "¿A tu peque le cuesta despedirse de mamá o papá? Una ranita espera junto al estanque y Tito la acompaña hasta que vuelve su mamá. Ideal para la guardería y el kínder.",
+    "publicar_en": "2027-01-01T03:00:00Z",
+    "segundos": 35.6
   }
 ]

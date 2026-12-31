@@ -1174,6 +1174,8 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 | Laboratorio 3D: quienes limpian el hielo tenían las manos cerradas junto al palo de la pala, de 9 a 14 cm, sin agarrarlo | 114, escena 3 (31 dic) | `palmas_lab3d.en_el_mango` busca, con las medidas de cada quien, dónde cierra cada mano sin quebrarse la muñeca, y `hockey_lab3d._empunar_la_pala` lo pone. La pala va más parada y la hoja más cerca de los pies |
 | Laboratorio 3D: el guante de beisbol, más ancho del lado del pulgar, quedaba separado de una de las manos que lo enseñan | 151 y 157 (31 dic) | `pelota_lab3d._chueco`: se centra entre las dos manos |
 | Laboratorio 3D: `BALON_PEGADO_A_LA_ROPA` avisaba sin razón con manga larga: contaba el puño, que va junto a la mano que lleva el balón | 138 y 155 (31 dic) | `actuacion_lab3d.claro_a_la_ropa` mide solo la playera y el pantalón |
+| Voz: las siglas se leían como una palabra («NBA» sonaba «namba», «NFL» «laflus») | SM, 31 dic; en español y en el doblaje en inglés | `sports/pronunciacion.py` cambia el texto que se manda a la voz: letra por letra, salvo las que se leen como palabra (FIFA, NASA). Las siglas nuevas entran solas. Prueba en `tests/test_pronunciacion.py`, que revisa también los guiones en cola |
+| Voz: palabras en inglés leídas como si fueran español (strike, foul, home, out) | SM, 31 dic | lista `palabras` de `data/sports/pronunciacion.json`: cómo se le escribe cada una a la voz. El guion y los subtítulos llevan la palabra bien escrita. Una palabra nueva que suene mal se agrega ahí |
 
 ## Lo que sigue (para llegar a calidad de película)
 
