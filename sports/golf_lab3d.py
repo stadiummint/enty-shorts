@@ -89,17 +89,7 @@ def brazos(quien: dict, p: dict) -> dict:
     for lado, sx in (("l", 1.0), ("r", -1.0)):
         hombro = M._por(rota, (sx * hx, hy, hz))
         polo, centro = M._por(rota, p["codos"][lado]), M._mas(agarre, palo, -sx * media)
-        ante = M._mas(centro, hombro, -1.0)
-        for _ in range(12):                                  # la mano sigue a su antebrazo y, al girar, mueve su muñeca
-            cerrada = M.puno_en_mango(ante, palo, lado)
-            dedos, palma = (M._girar(cerrada[k], palo, VOLTEA[lado]) for k in ("dedos", "palma"))
-            muneca = M.muneca_de(centro, dedos, palma, M.PALMA * quien["nudillo"], quien["palma"], R_PALO)
-            codo, llega, falta = M.codo_de(hombro, muneca, quien["brazo"], quien["antebrazo"], polo)
-            ante = M._mas(llega, codo, -1.0)
-        flexion, desvio = M.doblez(ante, dedos, palma, lado)
-        sale[lado] = {"hombro": hombro, "codo": codo, "muneca": muneca, "dedos": dedos, "palma": palma, "centro": centro,
-                      "polo": polo, "flexion": flexion, "desvio": desvio, "falta": falta,
-                      "giro": M.giro(M._mas(codo, hombro, -1.0), ante, dedos, palma, lado)}
+        sale[lado] = M.empuna(hombro, centro, palo, lado, quien, polo, R_PALO, VOLTEA[lado])
     return sale
 
 

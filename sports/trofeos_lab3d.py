@@ -1,5 +1,5 @@
 """Las copas y premios de verdad en el laboratorio 3D (ver sports/lab3d.py): la del Mundial, la Jules Rimet, la Jarra de
-Clarete y la Bota de Oro, con la forma y las proporciones de las reales (las mismas referencias de sports/trofeos.py, que las
+Clarete, la copa del hockey y la Bota de Oro, con la forma y las proporciones de las reales (las mismas referencias de sports/trofeos.py, que las
 dibuja en 2D). Sin letreros ni marcas. También la bandera de mesa. Cada una es una sola pieza con su origen al centro.
 """
 from __future__ import annotations
@@ -15,10 +15,10 @@ from sports import lluvia_lab3d as Q
 from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
 
-OBJETOS = {"copa_mundial", "jules_rimet", "jarra_clarete", "bota_oro"}
-CHICO = {"copa_mundial": 1.5, "jules_rimet": 1.5, "jarra_clarete": 1.6, "bota_oro": 1.25}
-GRANDE = {"copa_mundial": 3.0, "jules_rimet": 3.0, "jarra_clarete": 3.1, "bota_oro": 2.5}
-MANO = {"copa_mundial": (0.25, 1.15, 0.12), "jules_rimet": (0.26, 1.15, 0.27), "jarra_clarete": (0.33, 1.35, -0.05)}      # (radio de las manos, alto, cuánto sube la pieza) al sostenerla
+OBJETOS = {"copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro"}
+CHICO = {"copa_mundial": 1.5, "jules_rimet": 1.5, "jarra_clarete": 1.6, "copa_hockey": 1.7, "bota_oro": 1.25}
+GRANDE = {"copa_mundial": 3.0, "jules_rimet": 3.0, "jarra_clarete": 3.1, "copa_hockey": 3.0, "bota_oro": 2.5}
+MANO = {"copa_mundial": (0.25, 1.15, 0.12), "jules_rimet": (0.26, 1.15, 0.27), "jarra_clarete": (0.33, 1.35, -0.05), "copa_hockey": (0.36, 1.45, 0.10)}      # (radio de las manos, alto, cuánto sube la pieza) al sostenerla
 
 
 def _oro(claro: bool = False):
@@ -220,6 +220,52 @@ def jarra_clarete(pos, h: float):
             q = (r - 0.001) * h
             piezas.append(S.caja("placa", (q * math.cos(a), q * math.sin(a), ((z0 + z1) / 2 - 0.5) * h), (0.006 * h, r * 0.40 * h, 0.05 * h), labrada, 0.002 * h, rot=(0, 0, a)))
     return S._juntar(piezas, "jarra_clarete", pos)
+
+
+# ---------------------------------------------------------------- la copa del hockey
+
+BARRIL = (0.030, 0.415)                  # de dónde a dónde van las cinco franjas anchas de abajo, en partes de `h`
+
+
+def copa_hockey(pos, h: float):
+    """La Copa Stanley: un tazón de plata sobre un cuello de anillos que se ensancha hasta el barril de cinco franjas, donde se
+    graba a cada campeón. Los nombres son renglones de rayitas grabadas: se ve que hay algo escrito y no dice nada."""
+    plata = S.E.material("lab_plata", (0.80, 0.82, 0.86), 0.2, 1.0)
+    grabado = S.E.material("lab_plata_g", (0.30, 0.32, 0.36), 0.5, 1.0)
+    z0, z1 = BARRIL
+    alto = (z1 - z0) / 5
+    piezas = [torno("pie", [(0.236, 0.0), (0.236, 0.0), (0.246, 0.006), (0.246, 0.022), (0.238, z0), (0.238, z0), (0.05, z0)], h, plata, None, 128, 4)]
+    franjas = [(z0 + k * alto, z0 + (k + 1) * alto, 0.240) for k in range(5)]
+    franjas += [(0.470, 0.535, 0.168), (0.535, 0.595, 0.154), (0.595, 0.650, 0.140), (0.650, 0.700, 0.126), (0.700, 0.742, 0.112)]        # el cuello
+    for a, b, r in franjas:                                        # cada anillo, con su cordón arriba y abajo y su orilla hundida
+        g = min(0.007, (b - a) * 0.14)
+        piezas.append(torno("anillo", [(r - 0.012, a), (r - 0.012, a), (r + 0.003, a + 0.2 * g), (r + 0.003, a + g), (r - 0.002, a + 1.5 * g), (r - 0.002, a + 1.5 * g),
+                                       (r - 0.002, b - 1.5 * g), (r - 0.002, b - 1.5 * g), (r + 0.003, b - g), (r + 0.003, b - 0.2 * g), (r - 0.012, b), (r - 0.012, b),
+                                       (0.03, b)], h, plata, None, 128, 3))
+    piezas.append(torno("hombro", [(0.236, z1 - 0.002), (0.236, z1 - 0.002), (0.232, z1 + 0.012), (0.205, z1 + 0.030), (0.176, z1 + 0.042), (0.166, 0.470), (0.166, 0.470), (0.05, 0.470)],
+                        h, plata, None, 128, 5))
+    # el tazón: la panza, el labio que se abre y el hueco de adentro
+    piezas.append(torno("tazon", [(0.110, 0.740), (0.110, 0.740), (0.088, 0.752), (0.072, 0.764), (0.070, 0.774), (0.086, 0.788), (0.124, 0.812), (0.150, 0.848), (0.160, 0.890), (0.163, 0.940),
+                                  (0.170, 0.980), (0.180, 0.996), (0.180, 1.0), (0.174, 1.0), (0.162, 0.980), (0.155, 0.940), (0.151, 0.892), (0.138, 0.852), (0.105, 0.822), (0.04, 0.806)],
+                        h, plata, None, 128, 6))
+    for z, r in ((0.774, 0.071), (0.893, 0.1605)):
+        piezas.append(torno("cordon", [(r - 0.003, z - 0.006), (r + 0.004, z), (r - 0.003, z + 0.006)], h, plata, None, 96, 4))
+    rnd, verts, caras = random.Random(1893), [], []
+    for a, b, r in franjas:                                        # lo grabado: columnas de renglones que giran con la copa
+        renglones = max(2, round((b - a) / 0.017))
+        columnas = round(2 * math.pi * r / 0.115)
+        for c in range(columnas):
+            for k in range(renglones):
+                z = a + (b - a) * (0.24 + 0.52 * (k / max(1, renglones - 1)))
+                medio = 0.036 / r * rnd.uniform(0.62, 1.0)
+                centro = 2 * math.pi * (c + 0.5) / columnas
+                q, i0 = (r - 0.0012) * h, len(verts)
+                for j in range(5):
+                    g = centro + medio * (j / 2 - 1)
+                    verts += [(q * math.cos(g), q * math.sin(g), (z + dz - 0.5) * h) for dz in (-0.0022, 0.0022)]
+                caras += [(i0 + 2 * j, i0 + 2 * j + 2, i0 + 2 * j + 3, i0 + 2 * j + 1) for j in range(4)]
+    piezas.append(_malla("grabado", verts, caras, grabado))
+    return S._juntar(piezas, "copa_hockey", pos)
 
 
 # ---------------------------------------------------------------- la Bota de Oro

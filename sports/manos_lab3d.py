@@ -169,6 +169,24 @@ def pulgar(dedos, palma, lado: str) -> tuple:
     return _cruz(dedos, palma) if lado == "r" else _cruz(palma, dedos)
 
 
+def empuna(hombro, centro, mango, lado: str, quien: dict, polo, r: float, voltea: float = 0.0, s: float = 1.0) -> dict:
+    """El brazo de `quien` (`talla_lab3d.CUERPO`, en tallas `s`) que cierra la mano en el punto `centro` de un mango de radio `r`,
+    que sale hacia `mango` por el lado de su pulgar, con el codo hacia `polo`: dónde quedan su codo, su muñeca, sus dedos y su
+    palma, y lo que eso le pide a la muñeca (`flexion` y `desvio`), al antebrazo (`giro`) y al alcance (`falta`). `voltea`: los
+    grados que el puño gira alrededor del mango, para que el antebrazo no se tuerza hasta su tope."""
+    alto, bajo = s * quien["brazo"], s * quien["antebrazo"]
+    ante = _mas(centro, hombro, -1.0)
+    for _ in range(12):                                      # la mano sigue a su antebrazo y, al girar, mueve su muñeca
+        cerrada = puno_en_mango(ante, mango, lado)
+        dedos, palma = (_girar(cerrada[k], _uni(mango), voltea) for k in ("dedos", "palma"))
+        muneca = muneca_de(centro, dedos, palma, s * PALMA * quien["nudillo"], s * quien["palma"], r)
+        codo, llega, falta = codo_de(hombro, muneca, alto, bajo, polo)
+        ante = _mas(llega, codo, -1.0)
+    flexion, desvio = doblez(ante, dedos, palma, lado)
+    return {"hombro": hombro, "codo": codo, "muneca": muneca, "dedos": dedos, "palma": palma, "centro": centro, "polo": polo,
+            "flexion": flexion, "desvio": desvio, "falta": falta, "giro": giro(_mas(codo, hombro, -1.0), ante, dedos, palma, lado)}
+
+
 def doblez(antebrazo, dedos, palma, lado: str) -> tuple:
     """(flexión, desvío) de la muñeca: flexión hacia la palma (negativa: extensión, hacia el dorso) y desvío hacia el pulgar
     (negativo: hacia el meñique). La suma de las dos, como vector, es el ángulo entre el antebrazo y la mano."""

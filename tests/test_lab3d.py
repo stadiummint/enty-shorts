@@ -2727,6 +2727,40 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("P.swing_golf = ", escena)
         self.assertIn("P.palo_golf = ", escena)
 
+    def test_quien_patina_lleva_el_palo_sin_quebrar_la_muneca(self):
+        """30 dic, control con actores de 114, 144 y 163: al juntar la jugada nueva de quien patina con el disco, sus muñecas iban
+        hasta 10.6 grados más de lado de lo que dan. El palo iba en el mismo lugar para todos los cuerpos. Se mide con el torso
+        de seis momentos de la zancada, sacados de la escena: (ejes, lugar, de qué lado va el disco, lo que sube)."""
+        from sports import patin_lab3d as S, manos_lab3d as M
+        torsos = (
+            (((0.999, 0.027, 0.019), (-0.012, 0.829, -0.559), (-0.031, 0.559, 0.829)), (0.016, 0.0, 0.8), 0.66, 0.007),
+            (((0.996, -0.001, -0.092), (-0.051, 0.83, -0.555), (0.077, 0.558, 0.827)), (-0.04, 0.0, 0.777), 0.22, -0.009),
+            (((0.992, 0.125, 0.017), (-0.094, 0.821, -0.563), (-0.085, 0.557, 0.826)), (0.044, 0.0, 0.777), -0.28, -0.009),
+            (((0.99, 0.083, -0.113), (-0.131, 0.833, -0.538), (0.05, 0.547, 0.836)), (-0.026, 0.0, 0.8), -0.71, 0.007),
+            (((0.988, 0.132, -0.078), (-0.153, 0.881, -0.447), (0.01, 0.454, 0.891)), (-0.005, 0.0, 0.806), -0.96, 0.011),
+            (((0.986, 0.167, -0.013), (-0.154, 0.876, -0.457), (-0.065, 0.453, 0.889)), (0.034, 0.0, 0.784), -0.98, -0.004))
+        for nombre, quien in _cuerpos().items():
+            como = S.de(quien)
+            self.assertAlmostEqual(math.dist(como["punta"], como["hoja"]), como["largo"], delta=0.02)          # el palo mide lo que dice
+            for k, (rota, torso, disco, sube) in enumerate(torsos):
+                b = S.brazos(quien, rota, torso, disco, sube)
+                barbilla = [sum(r * v for r, v in zip(fila, quien["barbilla"])) + d for fila, d in zip(rota, torso)]
+                for lado in "lr":
+                    m, donde = b[lado], (nombre, k, lado)
+                    self.assertLess(m["falta"], 0.008, donde)
+                    self.assertLess(math.hypot(m["flexion"] / 55.0, m["desvio"] / (20.0 if m["desvio"] > 0 else 32.0)), 0.85, donde)
+                    self.assertGreater(min(m["giro"] + M.GIRO["pronacion"], M.GIRO["supinacion"] - m["giro"]), 9.0, donde)
+                    self.assertGreater(math.dist(m["centro"], barbilla), 0.18, donde)                          # ni junto a la cara
+                    alto, ante = (M._uni(M._mas(m[b_], m[a_], -1.0)) for a_, b_ in (("hombro", "codo"), ("codo", "muneca")))
+                    self.assertLess(math.degrees(math.acos(M._punto(alto, ante))), 125.0, donde)               # ni doblado de más
+                    afuera, abajo = (1 if lado == "l" else -1) * m["polo"][0], -m["polo"][2]
+                    self.assertGreater(afuera, 0.15, donde)            # el codo sale a su lado y no sube: ni se mete al cuerpo
+                    self.assertGreater(abajo, 0.05, donde)             # ni se dobla al revés (114, con quien es más bajo)
+        hockey = (ROOT / "sports/hockey_lab3d.py").read_text(encoding="utf-8")
+        jugada = hockey.split("\ndef patinar(")[1].split("\ndef ")[0]
+        self.assertIn("patin_lab3d.brazos(cuerpo(p)", jugada)
+        self.assertNotIn("def _puno(", hockey)                     # el puño que se atravesaba sin ver la muñeca ya no está
+
     def test_quien_disparo_en_hockey_sigue_vivo(self):
         """ESCENA_QUIETA en 114 (escenas 1 y 2), 30 dic: después del disparo solo respiraba (0.067 en dos segundos)."""
         from sports import talla_lab3d, tiro_lab3d as T
@@ -7883,6 +7917,48 @@ class Laboratorio(unittest.TestCase):
             self.assertLess(im.getextrema()[1], 170)                                # sin una sola raya blanca
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         self.assertIn('sede.get("tipo") == "springfield"', fuente)
+
+    # ---- crítica del 30 dic (162 y 163)
+
+    def test_el_trece_de_cabeza_se_ve_en_la_espalda(self):
+        g = {"deporte": "ciclismo", "scenes": [{"narration_es": "¿Por qué se ponen el trece de cabeza?", "dibujo": {"lugar": "carretera"}},
+                                                {"narration_es": "Es una costumbre.", "dibujo": {"lugar": "carretera"}}]}
+        self.assertEqual([(d.get("dorsal"), d.get("de_cabeza")) for d in lab3d.elenco(g)], [("13", True)] * 2)
+        otro = {**g, "scenes": [{"narration_es": "El trece ganó la etapa.", "dibujo": {"lugar": "carretera"}}]}
+        self.assertIsNone(lab3d.dorsal_de_cabeza(otro))
+        self.assertIsNone(lab3d.dorsal_de_cabeza({**g, "deporte": "futbol"}))
+
+    def test_la_copa_de_hockey_es_la_suya(self):
+        self.assertIn("copa_hockey", lab3d.OBJETOS)
+        self.assertNotIn("copa_hockey", lab3d.PARECIDOS)                            # salía la copa dorada de siempre
+
+    def test_el_area_antigua_y_el_peloton_se_muestran(self):
+        def falta(dep, **d):
+            return lab3d.faltantes(d, dep)
+        self.assertEqual(falta("futbol", lugar="estadio", accion="patear", porteria=True, area="sin_punto"), [])
+        self.assertIn("área redonda", falta("futbol", lugar="estadio", accion="patear", porteria=True, area="redonda"))
+        self.assertEqual(falta("ciclismo", lugar="carretera", peloton=True), [])
+        self.assertIn("campo peloton", falta("futbol", lugar="estadio", peloton=True))
+        self.assertEqual(len(_constantes("ciclismo_lab3d.py", "PELOTON")[0]), 5)
+        self.assertGreaterEqual(len(_constantes("reparto_lab3d.py", "ORDEN")[0]), 5)     # nadie se repite en el pelotón
+
+    def test_en_el_hielo_se_juega_con_palo_disco_y_patines(self):
+        # 163: los jugadores bateaban al aire con las manos vacías y los pies hundidos en el hielo
+        hockey = (ROOT / "sports" / "hockey_lab3d.py").read_text(encoding="utf-8")
+        jugada = hockey.split("\ndef patinar(")[1].split("\ndef ")[0]
+        for cosa in ("_palo_de_jugador(", 'E.balon("hockey"', "equipar(", ".agarres"):
+            self.assertIn(cosa, jugada)
+        escena = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertIn("H.patinar(", escena)
+        self.assertIn("H.con_patines()", escena)
+
+    def test_la_palabra_viaja_con_su_numero_y_no_lo_pisa(self):
+        aire, arriba = _constantes("escena_lab3d.py", "AIRE_ARRIBA", "PISA_NUMERO")
+        self.assertGreaterEqual(aire, 0.4)
+        self.assertLessEqual(arriba, 0.2)
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        self.assertEqual(fuente.count('ETIQUETA["pos"]'), 4)                        # se lee solo en `_sitio_palabra`; las otras lo fijan
+        self.assertIn("PALABRA_PISA_NUMERO", fuente)
 
 
 def _angulo(a, b, c) -> float:

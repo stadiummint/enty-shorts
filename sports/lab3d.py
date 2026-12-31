@@ -144,7 +144,19 @@ def elenco(guion: dict) -> list[dict]:
         quien = se_va(sc.get("narration_es", ""), rivales)
         if quien:
             d["fuera"] = quien
+    cual = dorsal_de_cabeza(guion)
+    for d in out if cual else ():
+        d["dorsal"], d["de_cabeza"] = cual, True
     return out
+
+
+def dorsal_de_cabeza(guion: dict) -> str | None:
+    """El dorsal que el Short de ciclismo dice que se lleva de cabeza («¿por qué se ponen el trece de cabeza?»). Se ve en la
+    espalda del protagonista: el Short hablaba de un dorsal que no salía en ninguna escena (162, crítica del 30 dic)."""
+    if guion.get("deporte") != "ciclismo":
+        return None
+    voz = " ".join(sc.get("narration_es", "") for sc in guion["scenes"]).lower()
+    return "13" if "de cabeza" in voz and re.search(r"\b(trece|13)\b", voz) else None
 
 
 FUERA = r"qued[óo] fuera|quedaron fuera|qued[óo] eliminad|fue eliminad|se qued[óo] sin"
@@ -322,20 +334,21 @@ BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", 
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
                           "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "canasta_duraznos", "raqueta", "jabalina",     # tenis_lab3d y modelos_lab3d
-                          "copa_mundial", "jules_rimet", "jarra_clarete", "bota_oro", "periodico"}      # trofeos_lab3d
+                          "copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro", "periodico"}      # trofeos_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
-PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo", "copa_hockey": "trofeo",
+PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo",
              "balon_1930": "balon_cafe", "medalla_1968": "medalla",
              "banderitas": "goggles", "canasta_sin_red": "canasta"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
 SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
+AREAS = {"media_luna", "sin_punto"}    # lo que `area` pide de las rayas de la portería (sports/futbol_lab3d.py)
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
 CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador",
-          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico", "estilo"}
+          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico", "estilo", "area", "peloton"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -676,6 +689,10 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"superficie {plan['superficie']}")
     if plan.get("sede") and not (sedes_lab3d.lista(plan["sede"]) and sedes_lab3d.ficha(plan)):
         out.append(f"sede {plan['sede']}")          # sin dibujo todavía, o es de otro lugar
+    if plan.get("area") and (plan["area"] not in AREAS or not plan.get("porteria") or deporte != "futbol"):
+        out.append(f"área {plan['area']}")
+    if plan.get("peloton") and (lugar != "carretera" or plan.get("moto")):
+        out.append("campo peloton")
     out += _falta_elenco(plan, deporte)
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
         out.append(f"campo {k}")
@@ -754,6 +771,9 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     plan["slug"], plan["idx"] = slug, idx
     if re.search(r"\besquina\b|c[óo]rner", sc.get("narration_es", "").lower()) and plan.get("accion") == "patear":
         plan["desde"] = "esquina"          # la voz dice de dónde se cobra: la escena lo muestra
+    if deporte == "futbol" and plan.get("porteria") and plan.get("accion") == "patear" and "desde" not in plan \
+            and re.search(r"\bpenal(es|ti)?\b", f"{slug.replace('-', ' ')} {sc.get('narration_es', '').lower()}"):
+        plan["penal"] = True               # el Short habla del penal: el balón va sobre su punto
     if plan.get("lugar") == "carretera" and re.search(r"\bse aparta\b", sc.get("narration_es", "").lower()):
         plan["moto"] = "se aparta"         # la voz dice que la moto deja de guiar: se ve cómo sale de la fila
     return plan

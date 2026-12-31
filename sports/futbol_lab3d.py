@@ -22,6 +22,7 @@ from sports import sets_lab3d as S
 from sports import tiempos as T
 
 METRO = 2.4                                  # unidades del mundo por metro (un personaje de 1.75 m mide 4.2)
+YARDA = 0.9144 * METRO
 ANCHO, ALTO, FONDO = 7.32 * METRO, 2.44 * METRO, 1.3 * METRO
 R_BALON = 0.3                                # el reglamentario mide 0.11 m de radio (0.26): un pelo más grande para que se lea
 E = None
@@ -371,7 +372,37 @@ def banda() -> None:
     _linea((-70, 3.4), (70, 3.4))
 
 
-def porteria_lejos(con_red: bool = True, centro_x: float = 2.0, sede: str | None = None, gol: tuple | None = None) -> list:
+def rayas_del_area(centro_x: float, meta: float, area: str | None = None) -> list:
+    """El área grande, el área chica, el punto penal y la media luna frente a la línea de meta `meta`. `area` es lo que pide el
+    guion: «media_luna» la resalta en amarillo; «sin_punto» pinta la cancha de 1891 a 1902: ni punto, ni área, ni media luna,
+    solo una raya de lado a lado a 12 yardas de la portería, y se pateaba desde cualquier parte de ella."""
+    if area == "sin_punto":
+        y = meta - 12 * YARDA
+        return [_linea((-70, y), (70, y))]
+    piezas = []
+    for hondo in (5.5 * METRO, 16.5 * METRO):         # el área chica y el área grande
+        medio = ANCHO / 2 + hondo
+        piezas.append(_linea((centro_x - medio, meta - hondo), (centro_x + medio, meta - hondo)))
+        piezas += [_linea((centro_x + sx * medio, meta - hondo), (centro_x + sx * medio, meta)) for sx in (-1, 1)]
+    penal = (centro_x, meta - 11.0 * METRO)
+    piezas.append(punto_penal(*penal))
+    abre = math.acos(5.5 / 9.15)                      # la media luna: lo que queda fuera del área de un círculo de 9.15 m
+    luna = _arco(penal, 9.15 * METRO, -math.pi / 2 - abre, -math.pi / 2 + abre, 0.5 if area == "media_luna" else 0.24)
+    if area == "media_luna":
+        luna.data.materials.clear()
+        luna.data.materials.append(E.material("lab_cal_amarilla", (1.0, 0.62, 0.02), 0.8, emision=0.25))
+    return piezas + [luna]
+
+
+def punto_penal(x: float, y: float):
+    bpy.ops.mesh.primitive_circle_add(radius=0.11 * METRO, vertices=24, fill_type="NGON", location=(x, y, 0.007))
+    punto = S._pon(bpy.context.object, "punto_penal", E.material("lab_cal", (0.88, 0.9, 0.88), 0.9))
+    punto["sin_choque"] = 1
+    return punto
+
+
+def porteria_lejos(con_red: bool = True, centro_x: float = 2.0, sede: str | None = None, gol: tuple | None = None,
+                   area: str | None = None) -> list:
     """La portería detrás de quien habla del gol: completa y a su medida, lejos, sobre su línea de meta, con el área grande,
     el área chica, el punto penal y la media luna. De cerca medía más que el cuadro (se veía un poste y el travesaño le
     pasaba por detrás de la cabeza), estaba parada sobre la raya de media cancha con el círculo central delante y no tenía
@@ -384,17 +415,7 @@ def porteria_lejos(con_red: bool = True, centro_x: float = 2.0, sede: str | None
     if gol and con_red:
         gol_al_fondo(info, centro_x, *gol)
     _linea((-70, Y_META), (70, Y_META))               # la línea de meta
-    for hondo in (5.5 * METRO, 16.5 * METRO):         # el área chica y el área grande
-        medio = ANCHO / 2 + hondo
-        _linea((centro_x - medio, Y_META - hondo), (centro_x + medio, Y_META - hondo))
-        for sx in (-1, 1):
-            _linea((centro_x + sx * medio, Y_META - hondo), (centro_x + sx * medio, Y_META))
-    penal = (centro_x, Y_META - 11.0 * METRO)
-    bpy.ops.mesh.primitive_circle_add(radius=0.11 * METRO, vertices=24, fill_type="NGON", location=(*penal, 0.007))
-    punto = S._pon(bpy.context.object, "punto_penal", E.material("lab_cal", (0.88, 0.9, 0.88), 0.9))
-    punto["sin_choque"] = 1
-    abre = math.acos(5.5 / 9.15)                      # la media luna: lo que queda fuera del área de un círculo de 9.15 m
-    _arco(penal, 9.15 * METRO, -math.pi / 2 - abre, -math.pi / 2 + abre)
+    rayas_del_area(centro_x, Y_META, area)
     piso, telon = _piso(), _telon()
     if piso is not None:                              # pasto hasta la tribuna y detrás de la cámara
         piso.scale, piso.location = (130, 130, 1), (0.0, 20.0, 0.0)
@@ -657,6 +678,11 @@ def tiro(plan: dict, frames: int, fps: int, presenta) -> dict:
     v0 = d * (13.0 if esquina else 15.0) + Vector((0, 0, 7.5 if esquina else 5.0))
     volar(bola, saque, toca, min(cobro, toca + int(1.6 * fps)), fps, v0)
     lugar_a = _esquina(frames) if esquina else []
+    if plan.get("area") == "sin_punto":               # 1891: se pateaba desde cualquier parte de una raya de lado a lado
+        de_lado = Vector((-d.y, d.x, 0))
+        lugar_a = [*lugar_a, _linea((BALON_A - de_lado * 40)[:2], (BALON_A + de_lado * 40)[:2])]
+    elif plan.get("penal"):                           # el balón va sobre su punto
+        lugar_a = [*lugar_a, punto_penal(BALON_A.x, BALON_A.y)]
     if plan.get("idx", 0) % 2 == 0 and saque > 1 or not esquina:
         mira0, mira1 = Vector((-1.15, 0, 2.05)), Vector((0.0, -0.3, 2.0))
         tomas.append((saque, cobro, Vector((-0.6, -7.2, 1.5)), Vector((0.3, -6.3, 1.2)), mira0, mira1, 32))
