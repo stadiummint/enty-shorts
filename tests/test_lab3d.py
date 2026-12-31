@@ -2639,10 +2639,11 @@ class Laboratorio(unittest.TestCase):
     def test_quien_disparo_en_hockey_sigue_vivo(self):
         """ESCENA_QUIETA en 114 (escenas 1 y 2), 30 dic: después del disparo solo respiraba (0.067 en dos segundos)."""
         from sports import talla_lab3d, tiro_lab3d as T
-        quien = talla_lab3d.CUERPO[None]
-        for t0 in (1.2, 1.6, 2.4, 3.5, 5.0):
-            puntos = [T.brazos(quien, T.pose(t0 + 0.1 * k))["puno"] for k in range(21)]
-            self.assertGreater(max(math.dist(q, puntos[0]) for q in puntos), 0.035)      # la regla pide 0.03
+        for nombre, quien in talla_lab3d.CUERPO.items():             # también con los actores: su brazo es más corto
+            for t0 in (1.0 + 0.1 * k for k in range(45)):            # desde cualquier momento, no solo en unos cuantos
+                poses = [T.pose(t0 + 0.1 * k) for k in range(21)]
+                puntos = [[a + b for a, b in zip(T.brazos(quien, q)["puno"], (q["raiz"], 0.0, q["alto"]))] for q in poses]
+                self.assertGreater(max(math.dist(q, puntos[0]) for q in puntos), 0.042, (nombre, t0))      # la regla pide 0.03
 
     def test_la_camara_busca_una_toma_sin_cielo_de_sobra(self):
         """ARRIBA_VACIO en el cierre de 095 y 096 (30 dic): en plano medio, con el objeto a un lado, el ancho manda y la persona
