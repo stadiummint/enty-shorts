@@ -44,6 +44,7 @@ Por qué (Analytics del 20 dic): la mitad del público desliza en el primer segu
 - Una sola historia por video, contada en orden.
 - **Cierre corto** (última escena): una pregunta al espectador que termine en «Comenta.» y, cuando se pueda, una frase que regrese al gancho del inicio para que el Short se vuelva a ver («…Por eso el home tiene cinco lados.»).
 - Inglés: adaptación natural, mismo largo aproximado. Los números se escriben **con palabras** en la narración ("once horas", "eleven hours") para que la voz los lea bien.
+- **Siglas y palabras en inglés se escriben normal** (MLB, strike, pitcher): nunca «eme ele be» ni «estráik» en el guion, porque el subtítulo sale igual que el guion. La voz las dice bien sola (`sports/pronunciacion.py`); `python -m sports.pronunciacion "frase"` enseña cómo se le mandan. Si una palabra en inglés no está en `data/sports/pronunciacion.json`, anótala en el resumen de la tarea y la revisión de las 9:37 PM la agrega (la lista es código: va por pull request).
 
 ## Laboratorio de arranque (desde el 31 dic)
 

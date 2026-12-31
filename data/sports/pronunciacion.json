@@ -1,0 +1,63 @@
+{
+  "se_leen": ["FIFA", "UEFA", "FIBA", "NASA", "UNAM", "UNICEF", "VAR", "OTAN", "CAF", "ZA"],
+  "se_deletrean": ["ABA", "US", "USA", "UCI", "COI", "IOC", "PGA", "ATP", "ITF", "TV", "ID", "AC", "UFC"],
+  "siglas": {
+    "es": {"US": "iu es", "TV": "tele", "USA": "iu es ei", "LPGA": "ele pe ge a"},
+    "en": {}
+  },
+  "letras": {
+    "es": {"A": "a", "B": "be", "C": "ce", "D": "de", "E": "e", "F": "efe", "G": "ge", "H": "hache", "I": "i", "J": "jota",
+           "K": "ka", "L": "ele", "M": "eme", "N": "ene", "O": "o", "P": "pe", "Q": "cu", "R": "erre", "S": "ese", "T": "te",
+           "U": "u", "V": "ve", "W": "doble u", "X": "equis", "Y": "ye", "Z": "zeta"},
+    "en": {"A": "eigh", "B": "bee", "C": "see", "D": "dee", "E": "ee", "F": "eff", "G": "gee", "H": "aitch", "I": "eye", "J": "jay",
+           "K": "kay", "L": "el", "M": "em", "N": "enn", "O": "oh", "P": "pee", "Q": "cue", "R": "ar", "S": "ess", "T": "tee",
+           "U": "you", "V": "vee", "W": "double you", "X": "ex", "Y": "why", "Z": "zee"}
+  },
+  "palabras": {
+    "es": {
+      "strike": "estráik",
+      "strikes": "estráiks",
+      "foul": "fául",
+      "fouls": "fáuls",
+      "out": "áut",
+      "outs": "áuts",
+      "home": "jom",
+      "pitcher": "pícher",
+      "pitchers": "píchers",
+      "umpire": "ampáier",
+      "umpires": "ampáiers",
+      "hockey": "jóquey",
+      "puck": "pok",
+      "playoff": "pléiof",
+      "playoffs": "pléiofs",
+      "swing": "suíng",
+      "putt": "pot",
+      "green": "grin",
+      "greens": "grins",
+      "tee": "ti",
+      "birdie": "bérdi",
+      "birdies": "bérdis",
+      "eagle": "ígol",
+      "bogey": "bógui",
+      "soccer": "sóker",
+      "curling": "kérling",
+      "hat-trick": "játrik",
+      "alley oop": "áli up",
+      "alley-oop": "áli up",
+      "coach": "cóuch",
+      "coaches": "cóuches",
+      "goggles": "gógols",
+      "bobsleigh": "bóbsled",
+      "luge": "lush",
+      "US Open": "iú és oupen",
+      "The Open": "di óupen",
+      "Yankees": "yánquis",
+      "Dodgers": "dóyers",
+      "Lakers": "léikers",
+      "Knicks": "niks",
+      "Rockets": "róquets",
+      "Houston": "jiúston"
+    },
+    "en": {}
+  }
+}

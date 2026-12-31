@@ -510,6 +510,13 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Stories: la piedra era media luna gris y plana | «El hongo rojo» y «La banda de la cueva» | `scene.piedra` con contorno irregular, luz, sombra y grieta |
 | Compilación: pico de audio de -0.9 dBTP, arriba del límite de -1 | la compilación de 18 cuentos | `compilacion.armar` pasa el video unido por `cuida_pico` |
 
+## Corregidos el 31 dic
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Voz: las siglas se leían como una palabra («NBA» sonaba «namba», «NFL» «laflus») | SM, 31 dic; en español y en el doblaje en inglés | `sports/pronunciacion.py` cambia el texto que se manda a la voz: letra por letra, salvo las que se leen como palabra (FIFA, NASA). Las siglas nuevas entran solas. Prueba en `tests/test_pronunciacion.py`, que revisa también los guiones en cola |
+| Voz: palabras en inglés leídas como si fueran español (strike, foul, home, out) | SM, 31 dic | lista `palabras` de `data/sports/pronunciacion.json`: cómo se le escribe cada una a la voz. El guion y los subtítulos llevan la palabra bien escrita. Una palabra nueva que suene mal se agrega ahí |
+
 ## Lo que sigue (para llegar a calidad de película)
 
 - Revisión del 30 dic, visto y sin corregir. Sports: el del ring nunca enseña el ring ni las cuerdas; en el de los ciclistas faltan la

@@ -7,6 +7,7 @@ from pathlib import Path
 from enty.voice import _demo_tone
 
 from . import config
+from .pronunciacion import hablado
 
 
 def synthesize(guion: dict, out_dir: Path) -> dict[str, list[Path]]:
@@ -22,7 +23,7 @@ def synthesize(guion: dict, out_dir: Path) -> dict[str, list[Path]]:
     for lang in ("es", "en"):
         for i, sc in enumerate(guion["scenes"], 1):
             p = out_dir / f"voz_{lang}_{i:02d}.wav"
-            jobs.append({"text": sc[f"narration_{lang}"], "lang": lang, "out": str(p)})
+            jobs.append({"text": hablado(sc[f"narration_{lang}"], lang), "lang": lang, "out": str(p)})
             result[lang].append(p)
     jobs_file = out_dir / "voces.json"
     jobs_file.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
