@@ -60,6 +60,7 @@ Cada error que se ve en un video (lo diga SM o lo encuentre la revisión de las 
 | Código | `enty/` | `sports/` |
 | Guiones de Shorts | `cuentos/` (guía `GUIONISTA.md`) | `guiones-sports/` (guía `GUIONISTA-SPORTS.md`) |
 | Guiones de largos | `largos/` (guía `LARGOS.md`) | `largos-sports/` |
+| Cómo dice la voz las siglas y el inglés | no lleva | `data/sports/pronunciacion.json` (`sports/pronunciacion.py`) |
 | Historial de lo publicado | `data/historial.json`, `data/historial_largos.json` | `data/sports/historial.json`, `data/sports/historial_largos.json` |
 | Números de redes | `data/analisis/` | `data/sports/analisis/` |
 
