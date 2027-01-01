@@ -1356,6 +1356,38 @@ class Laboratorio(unittest.TestCase):
             self.assertIn(f"objeto {obj}", lab3d.faltantes(plan, "futbol"))      # sigue pendiente en el medidor
         self.assertEqual(lab3d.parecido({"objeto": "playera_ARG-1986-azul"})["tela_playera"]["color"], "#2450ae")
 
+    def test_las_jugadas_con_nombre_se_actuan(self):
+        """31 dic: el 3D cambiaba la Cuauhtemiña, la Panenka y la chilena por una patada cualquiera (118, 129 y 149)."""
+        for accion in lab3d.CON_NOMBRE:
+            plan = {"lugar": "estadio", "accion": accion, "porteria": True}
+            self.assertEqual(lab3d.parecido(plan)["accion"], accion)
+            self.assertEqual(lab3d.faltantes(plan, "futbol"), [])
+            self.assertEqual(lab3d.parecido({**plan, "lugar": "playa"})["accion"], "patear")
+            for dur in (3.0, 4.2, 5.6, 7.5):
+                n = int(dur * 30)
+                reloj, corte = lab3d.reloj_jugada(accion, n, 30)
+                self.assertEqual(sorted(reloj), list(range(1, n + 1)))
+                tramo = [reloj[f] for f in range(1, min(corte, n + 1))]
+                self.assertEqual(tramo, sorted(tramo))                       # el tiempo de la jugada nunca va hacia atrás
+                ev = lab3d.eventos(plan, "futbol", dur)
+                self.assertTrue(ev and all(0 <= t < dur for _, t, _ in ev), (accion, dur, ev))
+        self.assertEqual(lab3d.faltantes({"lugar": "estadio", "accion": "cuauhtemina", "rival": "KOR"}, "futbol"), [])
+        self.assertEqual(lab3d.parecido({"lugar": "estadio", "accion": "rabona"})["accion"], "patear")
+        self.assertIn("acción rabona", lab3d.faltantes({"lugar": "estadio", "accion": "rabona"}, "futbol"))
+        self.assertNotIn("red", [e[0] for e in lab3d.eventos({"lugar": "estadio", "accion": "panenka", "porteria": "sin_red"}, "futbol", 5.6)])
+
+    def test_el_hielo_muestra_de_que_habla_la_voz(self):
+        """31 dic, 166: señalaba el aire, empujaba nieve y el disco negro salía contra la tribuna oscura."""
+        for dibujo, voz, aparato in (({"lugar": "hielo", "accion": "senalar"}, "Sin pintura se vería el concreto gris.", "concreto"),
+                                     ({"lugar": "hielo", "accion": "trabajar"}, "Encima le rocían pintura blanca.", "pintura"),
+                                     ({"lugar": "hielo", "accion": "trabajar"}, "Limpian el hielo otra vez.", None),
+                                     ({"lugar": "objeto", "objeto": "disco"}, "Un disco negro se ve bien sobre hielo blanco.", "contraste"),
+                                     ({"lugar": "objeto", "objeto": "disco"}, "El disco pesa 170 gramos.", None)):
+            plan = lab3d.plan_3d({"narration_es": voz, "dibujo": dibujo}, 1, "hockey", "x")
+            self.assertEqual(plan.get("aparato"), aparato, voz)
+        self.assertEqual(lab3d.faltantes({"lugar": "hielo", "accion": "maquina"}, "hockey"), [])
+        self.assertIn("acción maquina", lab3d.faltantes({"lugar": "estadio", "accion": "maquina"}, "futbol"))
+
     def test_personas_y_equipos_reales_del_26_de_diciembre(self):
         """La persona y el uniforme salen de las mismas fichas del 2D; lo que el 3D no sabe vestir sigue pendiente."""
         f = lab3d.fichas({"lugar": "pista", "persona": "obadele-thompson"})
@@ -3651,6 +3683,31 @@ class Laboratorio(unittest.TestCase):
         src = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         vestir = src[src.index("\ndef vestir_actores("):]
         self.assertIn("A.de_espaldas(act, p, cuadros)", vestir[:vestir.index("\ndef ", 10)])
+
+    def test_el_techo_de_wimbledon_no_raya_la_cabeza(self):
+        """170, escena 3: el canto casi blanco del techo cruzaba la cabeza de quien sostiene la raqueta desde cualquier cámara
+        (un salto de 118 contra la sombra de abajo). El canto va verde gris y la sombra llega poco a poco."""
+        from sports import sedes_lab3d
+        umbral = _constantes("escena_lab3d.py", "SALTO_FONDO")[0]
+        im = sedes_lab3d.telon("wimbledon", False).convert("L")
+        y0, y1 = (int(sedes_lab3d.Telon(False).y(v)) for v in (0.224, 0.262))            # del canto a la sombra, sin lo que asoma arriba
+        for x in (int(im.width * k) for k in (0.38, 0.44, 0.555, 0.6)):                 # entre un letrero y otro
+            columna = list(im.crop((x - 12, y0, x + 12, y1)).resize((1, y1 - y0), 1).getdata())
+            self.assertLess(sedes_lab3d.salto(columna, 10), 1.5 * umbral, x)        # eran 96 a 146; en la escena se ve más lejos y suave
+
+    def test_la_camara_y_el_control_miden_las_lineas_en_los_mismos_cuadros(self):
+        """170, escena 3: la toma salía limpia en sus cinco momentos y entre dos de ellos el techo cruzaba la cabeza."""
+        self.assertEqual(lab3d.cuadros_de_las_lineas(12), [1, 6, 11, 12])
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        for quien in ("def _malas_en_la_toma(", "def _revisar_encuadre("):
+            cuerpo = fuente[fuente.index(quien):]
+            self.assertIn("lab3d.cuadros_de_las_lineas(frames)", cuerpo[:cuerpo.index("\ndef ", 10)], quien)
+
+    def test_la_palabra_de_arriba_cuenta_como_lo_primero_que_se_ve(self):
+        """171, escena 1: el control daba por vacío lo de arriba de «2004», donde va escrito «AÑO»."""
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        cuerpo = fuente[fuente.index("def _revisar_encuadre("):]
+        self.assertIn("_ver(_sitio_palabra()", cuerpo[:cuerpo.index("\ndef ", 10)])
 
     def test_el_techo_de_la_tribuna_no_es_blanco_de_dia(self):
         """Una camiseta blanca se perdía contra el canto casi blanco del techo, de los hombros para arriba (220 y 254): de

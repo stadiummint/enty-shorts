@@ -1,0 +1,119 @@
+{
+  "slug": "por-que-el-gol-de-visitante-ya-no-vale-doble",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué el gol de visitante ya no vale doble? ⚽",
+  "title_en": "Why don't away goals count double anymore? ⚽",
+  "miniatura": "El gol que valía doble",
+  "description_es": "La UEFA usó la regla del gol de visitante desde 1965 y la quitó en 2021 en todos sus torneos de clubes: en vez de animar a atacar, hacía que los locales se cuidaran.",
+  "description_en": "UEFA used the away goals rule from 1965 and scrapped it in 2021 in all its club competitions: instead of encouraging attack, it made home teams hold back.",
+  "hashtags": [
+    "Futbol",
+    "ChampionsLeague",
+    "Reglas",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.uefa.com/news/026a-1298aeb73a7a-5b64cb68d920-1000--abolition-of-the-away-goals-rule-in-all-uefa-club-competitions/",
+    "https://uk.finance.yahoo.com/news/away-goals-rule-european-football-132918279.html"
+  ],
+  "verificado": "2026-12-31: 1965, 2021, los motivos y la baja de la ventaja de local (UEFA y Yahoo). Las victorias del local bajaron de 61 a 47 por ciento desde mediados de los setenta (UEFA).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el gol de visitante ya no vale doble en Europa? Porque frenaba los partidos.",
+      "narration_en": "Why don't away goals count double in Europe anymore? Because the rule slowed games down.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Desde mil novecientos sesenta y cinco, si la serie empataba, pasaba quien metió más goles fuera.",
+      "narration_en": "From nineteen sixty-five, if a series was tied, the team with more away goals went through.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1965",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1965",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Pero los locales prefirieron cuidarse: un gol en contra les salía carísimo.",
+      "narration_en": "But home teams chose to play it safe: conceding one goal cost them dearly.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Además, ganar en casa ya no era tan fácil como en los setenta.",
+      "narration_en": "Besides, winning at home was no longer as easy as in the seventies.",
+      "visual": {
+        "tipo": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1975",
+            "valor": 61
+          },
+          {
+            "etiqueta": "2021",
+            "valor": 47
+          }
+        ],
+        "unidad": "%"
+      },
+      "dibujo": {
+        "lugar": "comparacion",
+        "items": [
+          {
+            "etiqueta": "1975",
+            "valor": 61
+          },
+          {
+            "etiqueta": "2021",
+            "valor": 47
+          }
+        ],
+        "unidad": "%"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "La UEFA lo quitó en dos mil veintiuno. ¿Fue buena idea? Comenta.",
+      "narration_en": "UEFA scrapped it in twenty twenty-one. Was it a good idea? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2,
+        "cifra": {
+          "valor": "2021",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

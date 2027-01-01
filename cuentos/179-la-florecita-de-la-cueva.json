@@ -1,0 +1,205 @@
+{
+  "slug": "la-florecita-de-la-cueva",
+  "theme": "cuidar algo cada día",
+  "setting": "la cueva",
+  "moral_es": "cuidar es dar un poquito cada día",
+  "title_es": "¡Una flor triste en la cueva, Nubi! 🌸",
+  "title_en": "A Sad Flower in the Cave, Nubi! 🌸",
+  "description_es": "¿Tu peque quiere cuidar una planta o una mascota? Nubi aprende que cuidar no es de un solo día. Un cuento sobre la constancia y el cariño.",
+  "description_en": "Does your child want to look after a plant or a pet? Nubi learns that caring isn't a one-day job. A story about love and showing up every day.",
+  "scenes": [
+    {
+      "narration_es": "¡Miren! ¿Quién está tan triste en la cueva? ¡Una florecita!",
+      "narration_en": "Look! Who's so sad inside the cave? A little flower!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor_marchita",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Nubi le dio una gotita y esperó un minuto. ¡Y nada!",
+      "narration_en": "Nubi gave it one drop and waited a minute. Nothing!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor_marchita",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "—Las flores no tienen prisa —dijo Tito—. Vuelve mañana.",
+      "narration_en": "\"Flowers aren't in a hurry,\" said Tito. \"Come back tomorrow.\"",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor_marchita",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Volvió un día. Y otro día. Plic, plic, una gotita cada vez.",
+      "narration_en": "She came back one day. And another. Drip, drip, one drop each time.",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor_cerrada",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "Y una mañana… ¡pop! ¡La florecita se abrió, rosa y contenta!",
+      "narration_en": "And one morning… pop! The little flower opened, pink and happy!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.54,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡Hasta mañana, florecita! —dijo Nubi. Porque mañana… ¡también toca!",
+      "narration_en": "\"See you tomorrow, little flower!\" said Nubi. Because tomorrow… it's time again!",
+      "escenario": {
+        "lugar": "cueva",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rosa"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "nubi"
+    }
+  ]
+}

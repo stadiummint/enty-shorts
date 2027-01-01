@@ -1,0 +1,246 @@
+{
+  "slug": "kiki-carga-demasiado",
+  "theme": "una cosa a la vez",
+  "setting": "el huerto",
+  "moral_es": "de una en una, las cosas salen mejor",
+  "title_es": "¡A Kiki se le cae todo! 🍎",
+  "title_en": "Kiki Keeps Dropping Everything! 🍎",
+  "description_es": "¿Tu peque quiere hacerlo todo de un jalón? Kiki quiere cargar todas las manzanas juntas y se le caen una y otra vez. Un cuento divertido sobre hacer las cosas de una en una.",
+  "description_en": "Does your little one want to do everything at once? Kiki tries to carry all the apples and keeps dropping them. A funny story about taking things one at a time.",
+  "scenes": [
+    {
+      "narration_es": "¡Plop, plop, plop! A Kiki se le cayeron todas las manzanas.",
+      "narration_en": "Plop, plop, plop! Kiki dropped all the apples.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Yo puedo con todas juntas! —dijo, y las volvió a cargar.",
+      "narration_en": "\"I can carry them all at once!\" she said, and picked them up again.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "aire"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "whoosh",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Una, dos, tres… ¡plop! Las manzanas rodaron otra vez por el huerto.",
+      "narration_en": "One, two, three… plop! The apples rolled across the orchard again.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.2,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "manzana",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¿Y si llevas una, y luego otra? —preguntó Tito, sin prisa.",
+      "narration_en": "\"What if you take one, and then another?\" asked Tito, in no hurry.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Una, y vuelta. Otra, y vuelta. ¡Zum! ¡No se cayó ninguna manzana!",
+      "narration_en": "One, and back. Another, and back. Zoom! Not a single apple fell!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.35,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "manzana",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "aire"
+        }
+      ],
+      "sonido": "zum"
+    },
+    {
+      "narration_es": "—¡Listo! ¡Ahora, las fresas! —dijo Kiki—. ¿Todas juntas? ¡Noooo!",
+      "narration_en": "\"Done! Now the strawberries!\" said Kiki. \"All at once? Nooo!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.76,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.45,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "fresa",
+          "x": 0.58,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "kiki"
+    }
+  ]
+}

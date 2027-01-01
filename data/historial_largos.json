@@ -317,7 +317,8 @@
     "description_es": "Aprende las 27 letras del abecedario en español con Enty: cada letra con su nombre, un dibujo y una palabra fácil. Con un cuento, letras con el cuerpo, repaso y adivinanzas. Ideal para niños de 3 a 6 años.",
     "largo": true,
     "miniatura_puesta": true,
-    "miniatura_en": "2026-12-31T09:10:22Z"
+    "miniatura_en": "2026-12-31T09:10:22Z",
+    "en_lista": true
   },
   {
     "date": "2026-12-31",
@@ -329,6 +330,7 @@
     "description_es": "18 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
     "compilacion": true,
     "miniatura_puesta": true,
-    "miniatura_en": "2026-12-31T09:44:47Z"
+    "miniatura_en": "2026-12-31T09:44:47Z",
+    "en_lista": true
   }
 ]

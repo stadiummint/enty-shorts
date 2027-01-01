@@ -348,8 +348,11 @@ def _estadio(t: Telon, f: dict) -> None:
         if i:
             Y.bocas(t.d, 0, W, lambda x, v=v0: t.yc(v, x, curva), lambda x, v=v1: t.yc(v, x, curva), t.luz, concreto, 23 + i)
         if i:                                         # la barda del balcón, y su sombra sobre el nivel de abajo
-            t.banda(v1 + 0.010, abajo + 0.004, curva, (30, 30, 42), 0.9, 1.2)
-            t.banda(v1 - 0.002, v1 + 0.013, curva, concreto, 1.15, 0.9)
+            # de día el canto va a media luz y el hueco no es negro: las franjas del Azteca, tan juntas, rayaban la cabeza de
+            # quien cobraba el tiro desde cualquier cámara (165 escena 1, 31 dic)
+            luz = 1.0 if t.noche else 0.66
+            t.banda(v1 + 0.010, abajo + 0.004, curva, (30, 30, 42) if t.noche else (74, 70, 74), 0.9, 1.2)
+            t.banda(v1 - 0.002, v1 + 0.013, curva, concreto, 1.15 * luz, 0.9 * luz)
             t.sombra(abajo, abajo + 0.045, curva, 0.5)
     if "tribuna_aguas" in f.get("hitos", ()):
         _tribuna_aguas(t)
@@ -568,6 +571,9 @@ def _ashe(t: Telon, f: dict) -> None:
     t.barda((26, 56, 112), 96)
 
 
+CANTO_WIMBLEDON = (128, 146, 134)
+
+
 def _wimbledon(t: Telon, f: dict) -> None:
     colores, verde, c = [_hx(q) for q in f["publico"]], (30, 88, 54), 0.02
     t.banda(0.27, 0.56, c, verde, 0.8, 1.0)
@@ -576,9 +582,11 @@ def _wimbledon(t: Telon, f: dict) -> None:
         t.banda(b + 0.003, b + 0.018, c, verde, 1.5, 1.2)
         if i:
             t.sombra(a, a + 0.035, c, 0.45)
-    t.sombra(0.29, 0.35, c, 0.55)
-    t.banda(0.235, 0.29, c, verde, 0.95, 0.6)
-    t.banda(0.220, 0.238, c, (237, 240, 235), 1.05, 0.9)
+    t.sombra(0.29, 0.35, c, 0.4)
+    # el canto del techo va verde gris, a medio camino entre la sombra de abajo y el cielo: casi blanco, cruzaba la cabeza de
+    # quien sostiene la raqueta desde cualquier cámara (170, escena 3)
+    t.banda(0.235, 0.29, c, verde, 1.5, 1.05)
+    t.banda(0.220, 0.238, c, CANTO_WIMBLEDON, 1.05, 0.9)
     _remata(t, lambda x: t.yc(0.220, x, c), (150, 158, 150))
     t.barda(verde, 100)
 

@@ -1,0 +1,225 @@
+{
+  "slug": "ya-casi-llegamos-kiki",
+  "theme": "disfrutar el camino",
+  "setting": "la colina al atardecer",
+  "moral_es": "el camino también es parte del paseo",
+  "title_es": "¿Ya casi llegamos, Tito? 🌄",
+  "title_en": "Are We There Yet, Tito? 🌄",
+  "description_es": "¿En los viajes preguntan «¿ya casi llegamos?» a cada rato? Enty le propone a Kiki un juego para el camino, y tú también puedes jugarlo. Un cuento sobre disfrutar el trayecto.",
+  "description_en": "Do your trips come with \"are we there yet?\" every minute? Enty shows Kiki a game for the road, and you can play it too. A story about enjoying the journey.",
+  "scenes": [
+    {
+      "narration_es": "—¿Ya casi llegamos? ¿Y ahora? ¿Y ahora? —preguntaba Kiki.",
+      "narration_en": "\"Are we there yet? How about now? And now?\" Kiki kept asking.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Falta un ratito —dijo Tito. ¡Uf! A Kiki le pareció larguísimo.",
+      "narration_en": "\"Just a little longer,\" said Tito. Phew! To Kiki it felt like forever.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Juguemos a encontrar cosas! —dijo Enty—. Yo veo una flor roja.",
+      "narration_en": "\"Let's play spotting things!\" said Enty. \"I see a red flower.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "risa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "flor",
+          "x": 0.78,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—¡Y yo, una catarina! —gritó Kiki—. ¡Y una piedra dormilona!",
+      "narration_en": "\"And I see a ladybug!\" shouted Kiki. \"And a sleepy rock!\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.3,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "catarina",
+          "x": 0.6,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Buscando y buscando, ¡zas!, llegaron hasta arriba. ¡Qué bonito se veía todo!",
+      "narration_en": "Looking and looking and, whoosh, they reached the top. Everything looked so pretty!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "—¿Ya llegamos? —dijo Kiki—. ¡Ay, no! ¿Damos otra vuelta?",
+      "narration_en": "\"We're here already?\" said Kiki. \"Oh no! Can we go around again?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

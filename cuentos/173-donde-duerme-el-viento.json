@@ -1,0 +1,168 @@
+{
+  "slug": "donde-duerme-el-viento",
+  "theme": "calmarse para dormir",
+  "setting": "la colina de noche",
+  "moral_es": "la calma de uno ayuda a calmar a los demás",
+  "title_es": "¿Dónde duerme el viento, Nubi? 🌙",
+  "title_en": "Where Does the Wind Sleep, Nubi? 🌙",
+  "description_es": "¿Tu peque da vueltas y vueltas antes de dormir? El viento también, hasta que Nubi le hace un lugarcito. Un cuento tranquilo para bajar el ritmo en la noche.",
+  "description_en": "Does your little one toss and turn at bedtime? So does the wind, until Nubi makes room for it. A gentle story for slowing down at night.",
+  "scenes": [
+    {
+      "narration_es": "Fiuuu… —¿Y tú dónde duermes, viento? —preguntó Nubi bajito.",
+      "narration_en": "Whoosh… \"And where do you sleep, wind?\" Nubi asked softly.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "El viento no contestó. Solo daba vueltas y vueltas por la colina.",
+      "narration_en": "The wind didn't answer. It just went round and round the hill.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—Da vueltas porque busca su camita —dijo Lumi, brillando.",
+      "narration_en": "\"It goes round because it's looking for its little bed,\" said Lumi, glowing.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "hojas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "Nubi se puso suave, suave: —Aquí cabes, viento. Acuéstate conmigo.",
+      "narration_en": "Nubi made herself soft, so soft. \"There's room here, wind. Lie down with me.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "hojas"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Fiuuu… fiu… fi… Todo se quedó quietecito. El viento se acostó.",
+      "narration_en": "Whoosh… whoo… wh… Everything went still. The wind lay down.",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "Ahora Nubi duerme, y sube y baja. ¿Será el viento, que está soñando?",
+      "narration_en": "Now Nubi sleeps, rising and falling. Could it be the wind, dreaming?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "noche",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.35,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

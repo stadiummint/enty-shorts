@@ -1,0 +1,116 @@
+{
+  "slug": "por-que-cruyff-jugo-con-el-14",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Cruyff jugó con el 14? ⚽",
+  "title_en": "Why did Cruyff wear number 14? ⚽",
+  "miniatura": "El 14 que sobraba",
+  "description_es": "En 1970 Johan Cruyff volvía de una lesión y su 9 lo llevaba Gerrie Mühren. Tomó el 14 de los suplentes, el Ajax ganó y se lo quedó por superstición.",
+  "description_en": "In 1970 Johan Cruyff was back from injury and Gerrie Mühren had his number 9. He took the substitutes' 14, Ajax won and he kept it out of superstition.",
+  "hashtags": [
+    "Futbol",
+    "Cruyff",
+    "Ajax",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.slate.fr/story/115895/cruyff-numero-14",
+    "https://futbolete.com/futbol-internacional/la-historia-del-14-en-la-camiseta-del-legendario-johan-cruyff/569007",
+    "https://www.amsterdam.nl/stadsarchief/1970-nummer-14"
+  ],
+  "verificado": "2026-12-31: octubre de 1970, Mühren con el 9, el 1 a 0 al PSV y la superstición (Slate y Futbolete); el 14 desde 1970 (Archivo de Ámsterdam); el 14 en el Mundial de 1974 (Slate). Una fuente dice que Cruyff le prestó el 9 y otra que Mühren ya lo llevaba: el guion solo dice que lo tenía él. La cara de Cruyff no se pudo ver en fotos: sale solo con el uniforme.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Cruyff jugó con el catorce? Porque su nueve ya tenía dueño.",
+      "narration_en": "Why did Cruyff wear fourteen? Because his number nine was already taken.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "equipo": "ajax-1970",
+        "pelo": "corto",
+        "cifra": {
+          "valor": "14",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos setenta volvía de una lesión, y Gerrie Mühren jugaba con su camiseta.",
+      "narration_en": "In nineteen seventy he was back from injury, and Gerrie Mühren was wearing his shirt.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1970",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2,
+        "cifra": {
+          "valor": "1970",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Entonces Cruyff tomó una de las que usaban los suplentes: la catorce.",
+      "narration_en": "So Cruyff picked one of the substitutes' shirts: number fourteen.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "14",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_ajax-1970",
+        "cifra": {
+          "valor": "14",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El Ajax ganó uno a cero, y él se la quedó por superstición.",
+      "narration_en": "Ajax won one to nothing, and he kept it out of superstition.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "Ajax",
+        "visitante": "PSV Eindhoven",
+        "goles_local": 1,
+        "goles_visitante": 0,
+        "extra": "1970"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Con ella jugó el Mundial de mil novecientos setenta y cuatro. ¿Cuál es tu número? Comenta.",
+      "narration_en": "He wore it at the nineteen seventy-four World Cup. What's your number? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "NED",
+        "cifra": {
+          "valor": "1974",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

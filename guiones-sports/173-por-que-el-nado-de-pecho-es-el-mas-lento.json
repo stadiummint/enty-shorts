@@ -1,0 +1,88 @@
+{
+  "slug": "por-que-el-nado-de-pecho-es-el-mas-lento",
+  "deporte": "natacion",
+  "tema": "ciencia",
+  "title_es": "¿Por qué el nado de pecho es el más lento? 🏊",
+  "title_en": "Why is breaststroke the slowest stroke? 🏊",
+  "miniatura": "El estilo más lento",
+  "description_es": "En el nado de pecho, brazos y piernas regresan por debajo del agua y el cuerpo va más inclinado. Todo eso frena, y por eso es el estilo más lento de los cuatro.",
+  "description_en": "In breaststroke, arms and legs recover under the water and the body sits at a steeper angle. All of that adds drag, which makes it the slowest of the four strokes.",
+  "hashtags": [
+    "Natacion",
+    "Ciencia",
+    "NadoDePecho",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.220triathlon.com/training/swim-training/whats-the-fastest-swimming-stroke",
+    "https://en.wikipedia.org/wiki/Breaststroke"
+  ],
+  "verificado": "2026-12-31: brazos y piernas regresan bajo el agua (220 Triathlon y Wikipedia); el cuerpo inclinado y el cruce del Canal de la Mancha de Matthew Webb en 1875 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el nado de pecho es el más lento? Porque el agua lo frena todo.",
+      "narration_en": "Why is breaststroke the slowest? Because the water slows everything down.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "pecho"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En los otros estilos, los brazos regresan por el aire.",
+      "narration_en": "In the other strokes, the arms come back through the air.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": ""
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En el de pecho regresan por debajo del agua, y las piernas también.",
+      "narration_en": "In breaststroke they come back under the water, and so do the legs.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "pecho"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Además, el cuerpo va más inclinado y empuja más agua.",
+      "narration_en": "On top of that, the body sits at a steeper angle and pushes more water.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "pecho"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Aun así, con él cruzaron nadando el Canal de la Mancha en mil ochocientos setenta y cinco. ¿Tú cómo nadas? Comenta.",
+      "narration_en": "Even so, a man used it to swim the English Channel in eighteen seventy-five. How do you swim? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "pecho",
+        "cifra": {
+          "valor": "1875",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

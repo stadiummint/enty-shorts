@@ -1,0 +1,1717 @@
+{
+  "slug": "separar-en-silabas",
+  "tema": "separar palabras en sílabas",
+  "title_es": "Aprende a separar en sílabas con Enty 👏 | Sol, luna, manzana y mariposa | Video para niños",
+  "miniatura": "¡Aplaude las sílabas!",
+  "description_es": "Aprende a separar palabras en sílabas con Enty, aplaudiendo cada pedacito: sol, lu-na, man-za-na y ma-ri-po-sa. Con un cuento, el juego de tu nombre, movimiento y adivinanzas. Un primer paso para aprender a leer, ideal para niños de 3 a 6 años.",
+  "tags": [
+    "separar en sílabas",
+    "sílabas para niños",
+    "las sílabas",
+    "aprender a leer",
+    "conciencia fonológica",
+    "palabras de dos sílabas",
+    "video educativo para niños",
+    "aprender con Enty"
+  ],
+  "hashtags": [
+    "#Sílabas",
+    "#AprenderALeer",
+    "#AprendeConEnty"
+  ],
+  "escenario": {
+    "lugar": "jardin",
+    "hora": "dia"
+  },
+  "partes": [
+    {
+      "texto": "¡Ma! ¡Ri! ¡Po! ¡Sa! ¿Qué palabra dije? ¡Mariposa! ¡Hola, amiguitos! Soy Enty.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Mariposa!",
+        "items": [
+          "mariposa:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Hola!",
+      "sonido": "tambor"
+    },
+    {
+      "texto": "Hoy vamos a partir las palabras en pedacitos, ¡con las manos! Cada pedacito es un aplauso.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Clap, clap!",
+        "items": [
+          "sol",
+          "luna",
+          "manzana"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 1
+    },
+    {
+      "texto": "Y en el cuento, Kiki descubre cuál de los amigos tiene el nombre con más aplausos. ¿Quién será?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Quién será?",
+        "items": [
+          "estrella:amarillo"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Los pedacitos de las palabras se llaman sílabas. Dilo conmigo: ¡sílabas!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Sílabas"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "capitulo": "¿Qué es una sílaba?",
+      "sonido": "campanita",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Escucha mi nombre: En… ty. ¡Dos pedacitos! Aplaude conmigo: En, ty.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "EN-TY",
+        "color": "turquesa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3
+    },
+    {
+      "texto": "Un aplauso por cada pedacito. Así sabemos cuántas sílabas tiene una palabra. ¡Prepara tus manos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Tus manos!"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Vamos a calentarlas. Frota, frota, frota… ¡y ahora, un aplauso muy, muy fuerte!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Clap!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "Empezamos con palabras chiquitas, de un solo aplauso. Mira quién salió: ¡el sol!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "SOL",
+        "color": "amarillo",
+        "item": "sol"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Un aplauso",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Sol. Un aplauso: ¡sol! No se puede partir. Es una palabra de una sílaba.",
+      "visual": {
+        "tipo": "contar",
+        "item": "circulo:amarillo",
+        "n": 1
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Otra chiquita: ¡pez! Aplaude una vez: ¡pez!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PEZ",
+        "color": "azul",
+        "item": "pez:azul"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "gota",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Haz la boquita del pez: ¡glu, glu! Y ahora dilo con un aplauso: ¡pez!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PEZ",
+        "color": "azul",
+        "item": "pez:azul"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Y una más, que huele muy rico: ¡flor! Un aplauso: ¡flor!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "FLOR",
+        "color": "rosa",
+        "item": "flor:rosa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2.5
+    },
+    {
+      "texto": "Sol, pez, flor. Las tres tienen un solo aplauso. ¡Dilas conmigo! Sol. Pez. Flor.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "pez:azul",
+          "flor:rosa"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Pez",
+          "Flor"
+        ],
+        "texto": "1 aplauso"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "¿Conoces otra palabra cortita? Piensa, piensa… Yo conozco: pan. Y también: tren. ¡Un aplauso cada una!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Pan! ¡Tren!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Ahora, palabras de dos aplausos. Mira al cielo de noche: ¡la luna!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "LU-NA",
+        "color": "celeste",
+        "item": "luna"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Dos aplausos",
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Lu… na. ¡Dos! Aplaude conmigo: lu, na.",
+      "visual": {
+        "tipo": "contar",
+        "item": "circulo:celeste",
+        "n": 2
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "¿Quién hace miau? ¡El gato! Ga… to. Dos aplausos: ga, to.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "GA-TO",
+        "color": "naranja",
+        "item": "gato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Dilo como un gatito, suavecito: ga, to. ¡Miau!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "GA-TO",
+        "color": "naranja",
+        "item": "gato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¿Quién hace cuac? ¡El pato! Pa… to. Aplaude: pa, to.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PA-TO",
+        "color": "amarillo",
+        "item": "pato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "gota",
+      "pausa": 3
+    },
+    {
+      "texto": "¡Oye! Gato y pato terminan igual: to. Ga, to. Pa, to. ¡Son palabras que riman!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "gato",
+          "pato"
+        ],
+        "etiquetas": [
+          "Ga-to",
+          "Pa-to"
+        ],
+        "texto": "¡Riman!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2.5
+    },
+    {
+      "texto": "¿Dónde vives tú? ¡En una casa! Ca… sa. Aplaude: ca, sa.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CA-SA",
+        "color": "rojo",
+        "item": "casa"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Haz un techito con tus manos sobre tu cabeza. Y ahora: ca, sa. ¡Qué bonita casa!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CA-SA",
+        "color": "rojo",
+        "item": "casa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Salta como rana: ¡ra! ¡Y otra vez: na! Rana tiene dos saltos.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "RA-NA",
+        "color": "verde",
+        "item": "rana"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 3
+    },
+    {
+      "texto": "Y esta es blandita y vuela muy alto: nu… be. Aplaude: nu, be.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "NU-BE",
+        "color": "azul",
+        "item": "nube"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Luna, gato, pato, casa. Todas de dos aplausos. Vamos despacito: lu, na. Ga, to. Pa, to. Ca, sa.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "luna",
+          "gato",
+          "pato",
+          "casa"
+        ],
+        "etiquetas": [
+          "Lu-na",
+          "Ga-to",
+          "Pa-to",
+          "Ca-sa"
+        ],
+        "texto": "2 aplausos"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "También mamá y papá tienen dos. Ma, má. Pa, pá. ¡Mándales un beso!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Ma-má  Pa-pá",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saludar"
+      },
+      "sonido": "brillo",
+      "pausa": 3
+    },
+    {
+      "texto": "¿Listos para palabras más largas? ¡Vamos con tres aplausos! Aquí viene una manzana.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "MAN-ZA-NA",
+        "color": "rojo",
+        "item": "manzana"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Tres aplausos",
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Man… za… na. ¡Uno, dos, tres! Aplaude conmigo: man, za, na.",
+      "visual": {
+        "tipo": "contar",
+        "item": "circulo:rojo",
+        "n": 3
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¿Quién come zanahorias y mueve la nariz? ¡El conejo! Co… ne… jo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CO-NE-JO",
+        "color": "gris",
+        "item": "conejo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Tres saltitos de conejo: ¡co! ¡ne! ¡jo! Otra vez: ¡co! ¡ne! ¡jo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CO-NE-JO",
+        "color": "gris",
+        "item": "conejo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 4
+    },
+    {
+      "texto": "La pelota rebota tres veces: pe… lo… ta. ¡Boing, boing, boing!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PE-LO-TA",
+        "color": "azul",
+        "item": "pelota:azul"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 3
+    },
+    {
+      "texto": "Y en el cielo brilla la es… tre… lla. Abre y cierra tus manos como una lucecita: es, tre, lla.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "ES-TRE-LLA",
+        "color": "amarillo",
+        "item": "estrella:amarillo"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¿Y Tito, qué animal es? ¡Un caracol! Ca… ra… col. Dilo lento, muy lento, como él.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CA-RA-COL",
+        "color": "verde",
+        "item": "caracol"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Man, za, na. Co, ne, jo. Pe, lo, ta. ¡Todas tienen tres!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "manzana",
+          "conejo",
+          "pelota:azul"
+        ],
+        "etiquetas": [
+          "Man-za-na",
+          "Co-ne-jo",
+          "Pe-lo-ta"
+        ],
+        "texto": "3 aplausos"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 4
+    },
+    {
+      "texto": "Y ahora, ¡las gigantes! Palabras de cuatro aplausos. ¿Te acuerdas de la primera de hoy?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡4 aplausos!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Cuatro aplausos",
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "¡Mariposa! Ma… ri… po… sa. Mueve tus alas cuatro veces: ma, ri, po, sa.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "MA-RI-PO-SA",
+        "color": "morado",
+        "item": "mariposa:morado"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Contamos los aplausos: uno, dos, tres, ¡cuatro! ¡Qué palabra tan larga!",
+      "visual": {
+        "tipo": "contar",
+        "item": "circulo:morado",
+        "n": 4
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Esta es naranja y cruje: ¡za, na, ho, ria! Muérdela cuatro veces: ¡crac, crac, crac, crac!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "ZA-NA-HO-RIA",
+        "color": "naranja",
+        "item": "zanahoria"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Y esta tiene puntitos en la espalda: ma, ri, qui, ta. ¡Mariquita! Otra de cuatro.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "MA-RI-QUI-TA",
+        "color": "rojo",
+        "item": "mariquita"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Mariposa y mariquita empiezan igualito: ma, ri. ¿Lo oíste? Ma, ri. ¡Son primas de sonido!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "mariposa:morado",
+          "mariquita"
+        ],
+        "etiquetas": [
+          "Mari-posa",
+          "Mari-quita"
+        ],
+        "texto": "¡Empiezan igual!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Una palabra puede ser chiquita y su dibujo, ¡enorme! El sol es grandísimo y solo tiene un aplauso.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "SOL",
+        "color": "amarillo",
+        "item": "sol"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Palabras cortas y largas",
+      "pausa": 2
+    },
+    {
+      "texto": "Y la mariquita es chiquitita, ¡pero su nombre tiene cuatro! ¿Verdad que es chistoso?",
+      "visual": {
+        "tipo": "grande",
+        "texto": "MA-RI-QUI-TA",
+        "color": "rojo",
+        "item": "mariquita"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "pausa": 2
+    },
+    {
+      "texto": "Sol, luna, manzana, mariposa. Uno, dos, tres y cuatro aplausos. ¡Como una escalerita!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "luna",
+          "manzana",
+          "mariposa:morado"
+        ],
+        "etiquetas": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "texto": "¡La escalerita!"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 3
+    },
+    {
+      "texto": "Subimos la escalerita: sol. Lu, na. Man, za, na. Ma, ri, po, sa. ¡Llegamos arriba!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "luna",
+          "manzana",
+          "mariposa:morado"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Lu-na",
+          "Man-za-na",
+          "Ma-ri-po-sa"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "pausa": 5
+    },
+    {
+      "texto": "Ahora vamos a buscar palabras en la cocina. ¡Mmm, qué rico huele! ¿Qué habrá en la canasta?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A la cocina!"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "capitulo": "Sílabas en la cocina",
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Una fruta verde y jugosa: pe… ra. Aplaude conmigo: pe, ra. ¿Cuántos fueron? ¡Dos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PE-RA",
+        "color": "verde",
+        "item": "pera"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Una fruta roja con puntitos: fre… sa. Aplaude: fre, sa. ¡También son dos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "FRE-SA",
+        "color": "rojo",
+        "item": "fresa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 3
+    },
+    {
+      "texto": "Una fruta amarilla que se pela: plá… ta… no. Pélala conmigo: ¡plá, ta, no! Son tres.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PLÁ-TA-NO",
+        "color": "amarillo",
+        "item": "platano"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Una fruta grandota, verde por fuera y roja por dentro: san… dí… a. ¡Tres aplausos! San, dí, a.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "SAN-DÍ-A",
+        "color": "rojo",
+        "item": "sandia"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "¿Y qué comemos en los cumpleaños? ¡Pastel! Pas… tel. Son dos aplausos. ¡Y ahora sopla la velita: ¡fuuu!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PAS-TEL",
+        "color": "rosa",
+        "item": "pastel"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "whoosh",
+      "pausa": 3
+    },
+    {
+      "texto": "Pera, fresa, plátano y sandía. ¿Cuál te gusta más? Dila con aplausos, fuerte, fuerte.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "pera",
+          "fresa",
+          "platano",
+          "sandia"
+        ],
+        "etiquetas": [
+          "Pe-ra",
+          "Fre-sa",
+          "Plá-ta-no",
+          "San-dí-a"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 5
+    },
+    {
+      "texto": "Vamos a jugar con la voz. Primero hablamos como osos, con voz grandota: ¡ca, sa! ¡Lu, na!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "O-SO",
+        "color": "cafe",
+        "item": "oso"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "Jugamos con la voz",
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Ahora como pollitos, con voz chiquitita: pío, pío. Po, lli, to. Man, za, na.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PO-LLI-TO",
+        "color": "amarillo",
+        "item": "pollito"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "pop",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Ahora como caracoles, muy, muy lento: ma… ri… po… sa. ¡Uf! ¡Casi me duermo!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CA-RA-COL",
+        "color": "verde",
+        "item": "caracol"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Y ahora como abejitas, rapidísimo: ¡mariposa, mariposa, mariposa! ¡Zum! ¿Te salió? ¡Qué lengua tan veloz!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "A-BE-JA",
+        "color": "amarillo",
+        "item": "abeja"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "zum",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Rápido o lento, fuerte o bajito, la palabra siempre tiene los mismos pedacitos. ¡Eso nunca cambia!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Siempre igual!"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Y ahora, un cuento. Se llama: El nombre más largo. Una mañana, Kiki llegó volando con una idea.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.28,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.75,
+            "expresion": "sorpresa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "Cuento: el nombre más largo",
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Juguemos a ver quién tiene el nombre más largo! ¡Seguro soy yo! Ki, ki. ¡Dos aplausos!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.3,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.75,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "sonido": "zum",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—A ver el mío —dijo Enty—. En, ty. ¡También dos! ¡Qué raro! ¡Estamos empatados!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.28,
+            "expresion": "sorpresa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.75,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "pop",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Llegó Lumi, muy bajito: —Lu, mi. ¡Dos! Llegó Nubi, flotando: —Nu, bi. ¡Dos también!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "lumi",
+            "x": 0.22,
+            "expresion": "feliz",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.5,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.8,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "lumi"
+      },
+      "sonido": "brillo",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Falta Tito! —gritó Kiki—. Él es lento. ¡Su nombre ha de ser larguísimo!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "kiki",
+            "x": 0.28,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "enty",
+            "x": 0.75,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "kiki"
+      },
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "Tito llegó, tomó aire y dijo, muy despacito: —Tiii… tooo. Y nada más.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "tito",
+            "x": 0.3,
+            "expresion": "feliz",
+            "accion": "quieto",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.76,
+            "expresion": "sorpresa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "tito"
+      },
+      "sonido": "tambor",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¡Dos! ¡Todos tenemos dos! —se rió Enty—. ¡Nadie ganó, y todos ganamos!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.16,
+            "expresion": "risa",
+            "accion": "saltar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.38,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.62,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.84,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "campanita",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "—¿Y si los juntamos? —dijo Tito. En, ty, Lu, mi, Nu, bi, Ti, to, Ki, ki. ¡Diez aplausos! Fin.",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "bailar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.9,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "tito"
+      },
+      "sonido": "brillo",
+      "pausa": 2,
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia"
+      }
+    },
+    {
+      "texto": "¿Cuántos aplausos tenía cada amigo? … ¡Dos! Y juntos hicieron diez. ¡Vamos a contarlos!",
+      "visual": {
+        "tipo": "contar",
+        "item": "corazon:rosa",
+        "n": 10
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "sonido": "pop",
+      "pausa": 2
+    },
+    {
+      "texto": "Ahora te toca a ti. ¿Cómo te llamas? Di tu nombre bien fuerte.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cómo te llamas?"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saludar"
+      },
+      "capitulo": "¡Tu nombre!",
+      "sonido": "campanita",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Qué nombre tan bonito! Dilo otra vez, despacito, y aplaude cada pedacito.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Tu nombre!"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "pausa": 5
+    },
+    {
+      "texto": "Si te llamas Ana, son dos: A, na. Si te llamas Mateo, son tres: Ma, te, o.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "A-na  Ma-te-o"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Si te llamas Sofía, son tres: So, fí, a. Y Luz tiene uno solito: ¡Luz!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "So-fí-a  Luz"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¿Cuántos aplausos tiene tu nombre? Enséñame con tus deditos… ¡Muy bien!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Cuántos?"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Y ahora, el nombre de alguien que quieres mucho. Dilo con aplausos… ¡Qué bonito sonó!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Te quiero!",
+        "items": [
+          "corazon:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 5
+    },
+    {
+      "texto": "¡Hora de moverse! De pie. Vamos a decir las sílabas con todo el cuerpo.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A movernos!",
+        "items": [
+          "estrella:rojo"
+        ]
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "capitulo": "¡A movernos!",
+      "sonido": "tambor",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Con los pies. Marcha: ga, to. ¡Pum, pum! Otra vez: ga, to.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "GA-TO",
+        "color": "naranja",
+        "item": "gato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Con la pancita. Toca tu tambor: man, za, na. ¡Pum, pum, pum!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "MAN-ZA-NA",
+        "color": "rojo",
+        "item": "manzana"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "tambor",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Con saltos. ¡Cuatro! ¡Ma! ¡Ri! ¡Po! ¡Sa! ¡Qué alto vuelas!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "MA-RI-PO-SA",
+        "color": "morado",
+        "item": "mariposa:morado"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "boing",
+      "pausa": 4
+    },
+    {
+      "texto": "Y con un solo salto, muy grande: ¡sol! Estira los brazos hasta el cielo.",
+      "visual": {
+        "tipo": "grande",
+        "texto": "SOL",
+        "color": "amarillo",
+        "item": "sol"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 3.5
+    },
+    {
+      "texto": "Ahora respira hondo… y suelta el aire muy despacito. ¡Qué bien te mueves!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Respira…",
+        "items": [
+          "nube"
+        ]
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "Vamos a repasar. Los pedacitos de las palabras se llaman… ¡sílabas! Y cada una es un aplauso.",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "Sílabas"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "quieto"
+      },
+      "capitulo": "Repaso",
+      "sonido": "campanita",
+      "pausa": 2
+    },
+    {
+      "texto": "Con un aplauso: sol, pez, flor.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "sol",
+          "pez:azul",
+          "flor:rosa"
+        ],
+        "etiquetas": [
+          "Sol",
+          "Pez",
+          "Flor"
+        ],
+        "texto": "1 aplauso"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "Con dos aplausos: lu, na. Ga, to. Nu, be.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "luna",
+          "gato",
+          "nube"
+        ],
+        "etiquetas": [
+          "Lu-na",
+          "Ga-to",
+          "Nu-be"
+        ],
+        "texto": "2 aplausos"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "Con tres aplausos: man, za, na. Es, tre, lla. Ca, ra, col.",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "manzana",
+          "estrella:amarillo",
+          "caracol"
+        ],
+        "etiquetas": [
+          "Man-za-na",
+          "Es-tre-lla",
+          "Ca-ra-col"
+        ],
+        "texto": "3 aplausos"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 3.5
+    },
+    {
+      "texto": "Y con cuatro: ma, ri, po, sa. Za, na, ho, ria. ¡Ya te las sabes todas!",
+      "visual": {
+        "tipo": "items",
+        "items": [
+          "mariposa:morado",
+          "zanahoria"
+        ],
+        "etiquetas": [
+          "Ma-ri-po-sa",
+          "Za-na-ho-ria"
+        ],
+        "texto": "4 aplausos"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 4
+    },
+    {
+      "texto": "¡Hora de las adivinanzas! Yo digo los pedacitos y tú los juntas. ¿Listos?",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡Adivina!",
+        "items": [
+          "estrella:morado"
+        ]
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "saltar"
+      },
+      "capitulo": "Adivinanzas",
+      "sonido": "campanita",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Co… ne… jo. ¿Qué palabra es? Búscala.",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "gato",
+          "conejo",
+          "pato"
+        ],
+        "respuesta": "conejo"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Conejo! ¡Juntaste los tres pedacitos!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "CONEJO",
+        "color": "gris",
+        "item": "conejo"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Pa… to. ¿Cuál es? Escucha otra vez: pa… to.",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "pato",
+          "rana",
+          "pez:azul"
+        ],
+        "respuesta": "pato"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 3
+    },
+    {
+      "texto": "¡Pato! ¡Cuac, cuac! ¡Muy bien!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "PATO",
+        "color": "amarillo",
+        "item": "pato"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Ahora sin ayuda. ¿Cuál de estas palabras tiene un solo aplauso: casa, flor o manzana?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "casa",
+          "flor:rosa",
+          "manzana"
+        ],
+        "respuesta": "flor:rosa"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Flor! Un aplauso y ya. ¡Qué buen oído tienes!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "FLOR",
+        "color": "rosa",
+        "item": "flor:rosa"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "saltar"
+      },
+      "sonido": "brillo",
+      "pausa": 1.5
+    },
+    {
+      "texto": "Última, y muy difícil. ¿Cuál tiene cuatro aplausos: luna, pelota o zanahoria?",
+      "visual": {
+        "tipo": "pregunta",
+        "items": [
+          "luna",
+          "pelota:azul",
+          "zanahoria"
+        ],
+        "respuesta": "zanahoria"
+      },
+      "enty": {
+        "expresion": "sorpresa",
+        "accion": "quieto"
+      },
+      "pausa": 4
+    },
+    {
+      "texto": "¡Za, na, ho, ria! ¡Cuatro aplausos! ¡Eres increíble!",
+      "visual": {
+        "tipo": "grande",
+        "texto": "ZA-NA-HO-RIA",
+        "color": "naranja",
+        "item": "zanahoria"
+      },
+      "enty": {
+        "expresion": "risa",
+        "accion": "bailar"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    },
+    {
+      "texto": "Hoy, a la hora de comer, aplaude el nombre de tu comida. So, pa. ¡Dos! A, rroz. ¡Dos!",
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¡A comer!"
+      },
+      "enty": {
+        "expresion": "feliz",
+        "accion": "quieto"
+      },
+      "pausa": 2.5
+    },
+    {
+      "texto": "¡Qué divertido fue aplaudir contigo! Mis amigos te mandan un saludo de dos sílabas: ¡a, diós!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.9,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "capitulo": "¡Adiós!",
+      "sonido": "campanita"
+    },
+    {
+      "texto": "Si hay un adulto contigo, puede suscribirse para que juguemos con más palabras. ¡Adiós, amiguitos! ¡Hasta mañana!",
+      "visual": {
+        "tipo": "escena",
+        "personajes": [
+          {
+            "nombre": "enty",
+            "x": 0.12,
+            "expresion": "risa",
+            "accion": "saludar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "lumi",
+            "x": 0.32,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "derecha"
+          },
+          {
+            "nombre": "nubi",
+            "x": 0.52,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "tito",
+            "x": 0.72,
+            "expresion": "risa",
+            "accion": "quieto",
+            "mirar": "izquierda"
+          },
+          {
+            "nombre": "kiki",
+            "x": 0.9,
+            "expresion": "risa",
+            "accion": "volar",
+            "mirar": "izquierda"
+          }
+        ],
+        "objetos": [],
+        "habla": "enty"
+      },
+      "sonido": "brillo",
+      "pausa": 2
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-guardan-las-pelotas-de-beisbol-en-un-cuarto-humedo",
+  "deporte": "beisbol",
+  "tema": "ciencia",
+  "title_es": "¿Por qué guardan las pelotas de béisbol en un cuarto húmedo? ⚾",
+  "title_en": "Why are baseballs kept in a humidor? ⚾",
+  "miniatura": "Pelotas en un cuarto húmedo",
+  "description_es": "En Denver, el aire seco encogía las pelotas. Un empleado de los Rockies lo sospechó al ver sus botas de cacería, y en 2002 el equipo estrenó un cuarto con humedad controlada.",
+  "description_en": "In Denver, dry air was shrinking the baseballs. A Rockies employee suspected it when he saw his hunting boots, and in 2002 the team opened a humidity-controlled room.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.mlb.com/news/rockies-humidor-stories",
+    "https://www.cbsnews.com/colorado/news/why-do-the-rockies-keep-their-baseballs-in-a-humidor",
+    "https://king5.com/article/sports/mlb-humidors-weather-impact-baseballs/281-bc328573-2988-426c-bb21-d82fd6d7345d"
+  ],
+  "verificado": "2026-12-31: las botas de Tony Cowell, 2002, 70 °F (21 °C) y 50 % de humedad (MLB.com; el año y la humedad, también CBS); los 30 estadios desde 2022 (KING 5).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué guardan las pelotas de béisbol en un cuarto húmedo? Para que no vuelen de más.",
+      "narration_en": "Why are baseballs kept in a humid room? So they don't fly too far.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "pelo": "corto"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Empezó en Denver: el aire es tan seco que las pelotas se encogían.",
+      "narration_en": "It started in Denver: the air is so dry that the balls were shrinking.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "La pista la dio un empleado: sus botas de cacería también se habían encogido.",
+      "narration_en": "An employee found the clue: his hunting boots had shrunk too.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "presentar",
+        "objeto": "pelota_beisbol"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En dos mil dos estrenaron el cuarto, con cincuenta por ciento de humedad.",
+      "narration_en": "In two thousand two they opened the room, kept at fifty percent humidity.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "50",
+        "unidad": "%"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_beisbol",
+        "cifra": {
+          "valor": "50%",
+          "etiqueta": "HUMEDAD",
+          "etiqueta_en": "HUMIDITY"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Desde dos mil veintidós lo tienen los treinta estadios. ¿Lo sabías? Comenta.",
+      "narration_en": "Since twenty twenty-two, all thirty ballparks have one. Did you know? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "festejar",
+        "grupo": 2,
+        "cifra": {
+          "valor": "30",
+          "etiqueta": "ESTADIOS",
+          "etiqueta_en": "BALLPARKS"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}

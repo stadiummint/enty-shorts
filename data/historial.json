@@ -278,7 +278,9 @@
     "description_es": "¿Tu peque necesita calmarse antes de dormir? Tito le enseña a Kiki a contar estrellas despacito, respirando tranquila. Un cuento relajante para la hora de dormir.",
     "publicar_en": "2026-12-20T01:00:00Z",
     "segundos": 34.1,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "17952756741364435",
+    "atrasado_en": "2026-12-31T16:27:13Z"
   },
   {
     "date": "2026-12-19",
@@ -291,7 +293,9 @@
     "description_es": "¿Tu peque sabe pedir y dar ayuda? Enty no alcanza la manzana más roja, pero con sus amigos forma una torre divertida. Un cuento corto sobre la cooperación.",
     "publicar_en": "2026-12-20T03:00:00Z",
     "segundos": 32.7,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18112116050358914",
+    "atrasado_en": "2027-01-01T00:03:42Z"
   },
   {
     "date": "2026-12-19",
@@ -866,10 +870,11 @@
     "description_es": "¿Sus hijos quieren llevarse todas las flores que ven? Kiki quiere arrancar una para Lumi, y Enty le enseña una idea mejor. Un cuento sobre cuidar las plantas.",
     "publicar_en": "2026-12-25T23:00:00Z",
     "segundos": 31.5,
-    "miniatura_en": "2026-12-25T22:25:25Z",
+    "miniatura_en": "2027-01-01T00:40:22Z",
     "miniatura_429_en": "2026-12-25T22:25:25Z",
     "instagram_id": "17973154632208158",
-    "en_lista": true
+    "en_lista": true,
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-25",
@@ -1482,7 +1487,11 @@
     "youtube_id": "YZppzoDPsK0",
     "description_es": "¿Cómo enseñarle a tu peque a cruzar con cuidado? La pelota de Enty rueda al camino y Tito le enseña tres pasos: alto, mira y escucha.",
     "publicar_en": "2026-12-31T13:00:00Z",
-    "segundos": 36.7
+    "segundos": 36.7,
+    "miniatura_en": "2026-12-31T12:25:29Z",
+    "miniatura_puesta": true,
+    "instagram_id": "18094084886270234",
+    "en_lista": true
   },
   {
     "date": "2026-12-31",
@@ -1494,7 +1503,11 @@
     "youtube_id": "WId9HCKVgIk",
     "description_es": "¿Cuál es la rutina de tu peque antes de dormir? Nubi se despide de cada cosa del estanque, una por una. Un cuento muy tranquilo para cerrar el día.",
     "publicar_en": "2026-12-31T15:00:00Z",
-    "segundos": 40.3
+    "segundos": 40.3,
+    "miniatura_en": "2026-12-31T14:25:31Z",
+    "miniatura_puesta": true,
+    "en_lista": true,
+    "instagram_id": "18391277851240906"
   },
   {
     "date": "2026-12-31",
@@ -1506,7 +1519,11 @@
     "youtube_id": "2ldcRq-bZG8",
     "description_es": "¿Tu peque interrumpe cuando otros hablan? Lumi tiene algo muy importante que decir y Kiki no para. Un cuento divertido para aprender a escuchar y esperar a que el otro termine.",
     "publicar_en": "2026-12-31T17:00:00Z",
-    "segundos": 39.0
+    "segundos": 39.0,
+    "miniatura_en": "2026-12-31T16:25:28Z",
+    "miniatura_puesta": true,
+    "en_lista": true,
+    "instagram_id": "17901127317427047"
   },
   {
     "date": "2026-12-31",
@@ -1518,7 +1535,11 @@
     "youtube_id": "n-mB670N61Y",
     "description_es": "¿Tu peque ya quiere ser grande? Enty se mide todos los días junto a una flor y siente que no crece nada. Un cuento tierno sobre la paciencia y crecer cada quien a su tiempo.",
     "publicar_en": "2026-12-31T21:00:00Z",
-    "segundos": 36.0
+    "segundos": 36.0,
+    "miniatura_en": "2026-12-31T20:25:26Z",
+    "miniatura_puesta": true,
+    "instagram_id": "17916545835305461",
+    "en_lista": true
   },
   {
     "date": "2026-12-31",
@@ -1530,7 +1551,12 @@
     "youtube_id": "CK0YoqP17Ac",
     "description_es": "¿A tu peque le asustan los ruidos de la noche? Nubi y Lumi buscan de dónde viene un ruido muy raro y se llevan una sorpresa. Un cuento gracioso para ir a dormir sin miedo.",
     "publicar_en": "2026-12-31T23:00:00Z",
-    "segundos": 37.2
+    "segundos": 37.2,
+    "miniatura_en": "2026-12-31T22:25:24Z",
+    "miniatura_puesta": true,
+    "facebook_id": "1202980136039676",
+    "instagram_id": "18354266509285957",
+    "en_lista": true
   },
   {
     "date": "2026-12-31",
@@ -1542,7 +1568,11 @@
     "youtube_id": "HExQ0O2ncSM",
     "description_es": "¿Qué hacemos cuando un niño empuja para conseguir algo? Kiki quería una manzana y se le fueron las manitas. Un cuento sobre usar las palabras y arreglar las cosas con un amigo.",
     "publicar_en": "2027-01-01T01:00:00Z",
-    "segundos": 29.9
+    "segundos": 29.9,
+    "miniatura_en": "2027-01-01T00:25:26Z",
+    "miniatura_puesta": true,
+    "en_lista": true,
+    "instagram_id": "18133324609678016"
   },
   {
     "date": "2026-12-31",

@@ -190,6 +190,18 @@
     "publicar_en": "2026-12-31T19:00:00Z",
     "segundos": 521.3,
     "description_es": "Por qué el pasto tiene rayas, por qué al aficionado le dicen hincha, por qué el portero no puede tomar un pase con las manos y qué tiene el espray del árbitro. Doce respuestas verificadas con dos fuentes o más.",
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2026-12-31T18:25:25Z"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "11-porques-del-beisbol",
+    "title_es": "11 porqués del béisbol que casi nadie sabe responder ⚾",
+    "youtube_id": "RWGRUtiNV4s",
+    "publicar_en": "2027-01-01T19:00:00Z",
+    "segundos": 522.9,
+    "description_es": "Por qué bajaron el montículo, por qué Boston tiene un muro gigante, por qué el mánager va uniformado y por qué todos se estiran en la séptima. Once respuestas del béisbol, verificadas con dos fuentes o más.",
     "largo": true
   }
 ]

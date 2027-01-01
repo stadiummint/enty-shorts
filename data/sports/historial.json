@@ -1121,7 +1121,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "variante"
-    }
+    },
+    "miniatura_en": "2026-12-31T12:25:29Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",
@@ -1135,7 +1137,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "control"
-    }
+    },
+    "miniatura_en": "2026-12-31T14:25:29Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",
@@ -1149,7 +1153,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "variante"
-    }
+    },
+    "miniatura_en": "2026-12-31T16:25:29Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",
@@ -1163,7 +1169,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "control"
-    }
+    },
+    "miniatura_en": "2026-12-31T20:25:45Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",
@@ -1177,7 +1185,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "variante"
-    }
+    },
+    "miniatura_en": "2026-12-31T22:25:24Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",
@@ -1191,7 +1201,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "control"
-    }
+    },
+    "miniatura_en": "2027-01-01T00:25:25Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",

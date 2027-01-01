@@ -1,0 +1,112 @@
+{
+  "slug": "por-que-ya-no-existe-el-gol-de-oro",
+  "deporte": "futbol",
+  "tema": "reglas",
+  "title_es": "¿Por qué ya no existe el gol de oro? ⚽",
+  "title_en": "Why doesn't the golden goal exist anymore? ⚽",
+  "miniatura": "El gol que acababa el partido",
+  "description_es": "Entre 1993 y 2004, el primer gol en tiempos extra terminaba el partido. Con uno así, Cuauhtémoc Blanco eliminó a Estados Unidos en el Azteca en 1999.",
+  "description_en": "Between 1993 and 2004, the first goal in extra time ended the match. That's how Cuauhtémoc Blanco knocked out the United States at the Azteca in 1999.",
+  "hashtags": [
+    "Futbol",
+    "GolDeOro",
+    "CuauhtemocBlanco",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Golden_goal",
+    "https://espndeportes.espn.com/futbol/euro/nota/_/id/13774467/gol-de-oro-regla-historica-efimera-encontro-torneo-confianza",
+    "https://www.cbsnews.com/news/usa-falls-to-mexico-in-ot-1-0/"
+  ],
+  "verificado": "2026-12-31: nació en 1993 y no logró que atacaran más (Wikipedia y ESPN); gol de Blanco a Estados Unidos en el Azteca el 1 de agosto de 1999 (CBS y Wikipedia). ESPN dice que se dejó de usar tras el Mundial de 2002; el anuncio de quitarlo del reglamento y la última Eurocopa con él son de 2004 (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué ya no existe el gol de oro? Porque daba demasiado miedo.",
+      "narration_en": "Why doesn't the golden goal exist anymore? Because it was just too scary.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "sede": "azteca",
+        "accion": "presentar",
+        "objeto": "balon",
+        "persona": "cuauhtemoc-blanco"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Nació en mil novecientos noventa y tres: en tiempos extra, quien metía gol ganaba ahí mismo.",
+      "narration_en": "It was born in nineteen ninety-three: in extra time, whoever scored won right there.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1993",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear",
+        "porteria": true,
+        "cifra": {
+          "valor": "1993",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Así, Cuauhtémoc Blanco eliminó a Estados Unidos en el Estadio Azteca, en mil novecientos noventa y nueve.",
+      "narration_en": "That's how Cuauhtémoc Blanco knocked out the United States at the Azteca Stadium in nineteen ninety-nine.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "MEX",
+        "visitante": "USA",
+        "goles_local": 1,
+        "goles_visitante": 0,
+        "extra": "1999"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "sede": "azteca",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "1999",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "La idea era que todos atacaran, pero nadie quería arriesgarse y pasó al revés.",
+      "narration_en": "The idea was to make everyone attack, but nobody wanted to take risks and it backfired.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "porteria": true
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "En dos mil cuatro lo quitaron. ¿Tú lo regresarías? Comenta.",
+      "narration_en": "In two thousand four it was dropped. Would you bring it back? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "cifra": {
+          "valor": "2004",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "campana"
+    }
+  ]
+}
