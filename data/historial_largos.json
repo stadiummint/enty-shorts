@@ -345,5 +345,17 @@
     "largo": true,
     "miniatura_puesta": true,
     "miniatura_en": "2027-01-01T09:08:10Z"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "compilacion-2027-01-01",
+    "title_es": "18 cuentos cortos para niños 🌱 | Cuentos infantiles con valores de Enty",
+    "youtube_id": "tRaIB5YmTqA",
+    "publicar_en": "2027-01-02T00:00:00Z",
+    "segundos": 658.0,
+    "description_es": "18 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
+    "compilacion": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2027-01-01T09:46:16Z"
   }
 ]
