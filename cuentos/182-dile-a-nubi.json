@@ -1,0 +1,204 @@
+{
+  "slug": "dile-a-nubi",
+  "theme": "hacer las paces",
+  "setting": "el huerto al atardecer",
+  "moral_es": "un enojo se arregla hablando de frente",
+  "title_es": "¡Kiki ya no le habla a Nubi! 😤",
+  "title_en": "Kiki Won't Talk to Nubi! 😤",
+  "description_es": "¿Tu peque se enojó con un amigo? Kiki manda recados con Tito, hasta que descubre algo más fácil. Un cuento sobre hacer las paces.",
+  "description_en": "Is your child upset with a friend? Kiki sends messages through slow Tito, until she finds an easier way. A story about making up.",
+  "scenes": [
+    {
+      "narration_es": "—¡Dile a Nubi que ya no le hablo! —gritó Kiki.",
+      "narration_en": "\"Tell Nubi I'm not talking to her!\" shouted Kiki.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Tito caminó despacito, despacito. —Nubi, Kiki ya no te habla.",
+      "narration_en": "Tito walked slowly, slowly. \"Nubi, Kiki isn't talking to you.\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—¡Pues dile que yo tampoco! Y Tito regresó, despacito, despacito.",
+      "narration_en": "\"Then tell her I'm not either!\" And Tito walked back, slowly, slowly.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "tito",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.74,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "tambor",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Ahora dile… que la extraño —dijo Kiki, muy bajito.",
+      "narration_en": "\"Now tell her… that I miss her,\" said Kiki, very softly.",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Yo también te extraño! —gritó Nubi. ¡Estaba ahí, juntito!",
+      "narration_en": "\"I miss you too!\" shouted Nubi. She was right there all along!",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "Y se abrazaron. —¡Por fin! —suspiró Tito—. ¡Ya no camino más!",
+      "narration_en": "And they hugged. \"Finally!\" sighed Tito. \"No more walking for me!\"",
+      "escenario": {
+        "lugar": "huerto",
+        "hora": "atardecer",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.46,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "tito"
+    }
+  ]
+}

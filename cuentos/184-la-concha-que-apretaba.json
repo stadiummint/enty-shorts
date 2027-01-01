@@ -1,0 +1,197 @@
+{
+  "slug": "la-concha-que-apretaba",
+  "theme": "dejar lo que ya te queda chico",
+  "setting": "la playa",
+  "moral_es": "crecer es dejar algo y encontrar algo mejor para ti",
+  "title_es": "¡Al cangrejo le aprieta su concha! 🦀",
+  "title_en": "The Crab's Shell Is Too Tight! 🦀",
+  "description_es": "¿A tu peque le cuesta dejar la ropa o los zapatos que ya no le quedan? Lumi ayuda a un cangrejito que creció. Un cuento sobre crecer.",
+  "description_en": "Is it hard for your child to let go of clothes that no longer fit? Lumi helps a little crab who has grown. A story about growing up.",
+  "scenes": [
+    {
+      "narration_es": "¡Ay, ay, ay! ¿Quién se atoró en esa concha?",
+      "narration_en": "Ouch, ouch, ouch! Who got stuck in that shell?",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "Era el cangrejito. Había crecido, ¡y su concha ya le apretaba!",
+      "narration_en": "It was the little crab. He had grown, and his shell was too tight!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ]
+    },
+    {
+      "narration_es": "Era su concha favorita. No la quería dejar. Ni tantito así.",
+      "narration_en": "It was his favorite shell. He didn't want to leave it. Not one bit.",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.3,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.7,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—Mira esta —susurró Lumi—. Aquí cabes tú, y lo que te falta crecer.",
+      "narration_en": "\"Look at this one,\" whispered Lumi. \"It fits you, with room to grow.\"",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.48,
+          "tamano": "normal",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "concha",
+          "x": 0.8,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "¡Plop! Se cambió rapidito. ¡Qué a gusto! ¡Hasta podía bailar!",
+      "narration_en": "Plop! He switched in a flash. So comfy! He could even dance!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "¿Y la conchita vieja? ¡Toc, toc! ¡Ya la quiere otro cangrejito!",
+      "narration_en": "And the old little shell? Knock, knock! Another tiny crab wants it!",
+      "escenario": {
+        "lugar": "playa",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.2,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "cangrejo",
+          "x": 0.5,
+          "tamano": "grande",
+          "lugar": "suelo"
+        },
+        {
+          "nombre": "cangrejo",
+          "x": 0.8,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo"
+    }
+  ]
+}

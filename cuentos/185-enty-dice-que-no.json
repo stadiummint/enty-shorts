@@ -1,0 +1,200 @@
+{
+  "slug": "enty-dice-que-no",
+  "theme": "decir no a todo",
+  "setting": "los girasoles",
+  "moral_es": "antes de contestar, piensa qué quieres de verdad",
+  "title_es": "¡No, no y no! dice Enty 🙅",
+  "title_en": "No, No, No! Says Enty 🙅",
+  "description_es": "¿Tu peque está en la etapa del no? A Enty se le pegó la palabra y hasta se quedó sin fresa. Un cuento sobre pensar antes de contestar.",
+  "description_en": "Is your child in the \"no\" stage? The word got stuck to Enty, who even missed out on a strawberry. A story about thinking before you answer.",
+  "scenes": [
+    {
+      "narration_es": "—¿Jugamos, Enty? —¡No! —¿Corremos? —¡No! —¿Cantamos? —¡No, no y no!",
+      "narration_en": "\"Want to play, Enty?\" \"No!\" \"Run?\" \"No!\" \"Sing?\" \"No, no, no!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "triste",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "A Enty se le pegó la palabra «no». ¡Y no se despegaba!",
+      "narration_en": "The word \"no\" was stuck to Enty. And it wouldn't come off!",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¿Quieres una fresa? —preguntó Kiki. —¡No! Ay… sí quería.",
+      "narration_en": "\"Want a strawberry?\" asked Kiki. \"No!\" Oh… Enty did want it.",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.24,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.76,
+          "expresion": "triste",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.5,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Respira y piensa —dijo Tito—. Tu sí y tu no valen mucho.",
+      "narration_en": "\"Breathe and think,\" said Tito. \"Your yes and your no both matter.\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "—Enty, ¿quieres un abrazo? —preguntó Kiki. Enty respiró. Enty pensó…",
+      "narration_en": "\"Enty, do you want a hug?\" asked Kiki. Enty breathed. Enty thought…",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Sí, sí y sí! ¡Y también quiero la fresa!",
+      "narration_en": "\"Yes, yes, yes! And I want the strawberry too!\"",
+      "escenario": {
+        "lugar": "girasoles",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.76,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "fresa",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "brillo",
+      "habla": "enty"
+    }
+  ]
+}

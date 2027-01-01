@@ -1,0 +1,185 @@
+{
+  "slug": "lumi-invento-una-palabra",
+  "theme": "inventar palabras",
+  "setting": "la nieve",
+  "moral_es": "jugar con las palabras es una forma de imaginar",
+  "title_es": "¡Lumi inventó una palabra! ❄️",
+  "title_en": "Lumi Made Up a Word! ❄️",
+  "description_es": "¿Tu peque inventa palabras? Lumi le pone nombre a algo que nadie había nombrado. Un cuento para jugar con el lenguaje y la imaginación.",
+  "description_en": "Does your child make up words? Lumi names something nobody had named before. A story about playing with language and imagination.",
+  "scenes": [
+    {
+      "narration_es": "—¡Miren, ahí va una brillilla! —gritó Lumi. ¿Una qué?",
+      "narration_en": "\"Look, there goes a twinkleflake!\" shouted Lumi. A what?",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve",
+        "sol": true
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "—Esa palabra no existe —dijo Kiki—. ¿Qué es una brillilla?",
+      "narration_en": "\"That's not a real word,\" said Kiki. \"What's a twinkleflake?\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve",
+        "sol": true
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—Es un copito que brilla con el sol —explicó Lumi, bajito.",
+      "narration_en": "\"It's a snowflake that sparkles in the sun,\" Lumi explained softly.",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve",
+        "sol": true
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "lumi"
+    },
+    {
+      "narration_es": "¡Zum! Kiki vio caer uno. —¡Es cierto! ¡Es una brillilla!",
+      "narration_en": "Zoom! Kiki saw one fall. \"It's true! It's a twinkleflake!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve",
+        "sol": true
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.4,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¡Yo inventé plonfi! —rió Enty—. ¡Es brincar en la nieve!",
+      "narration_en": "\"I made up ploofy!\" laughed Enty. \"It means jumping in the snow!\"",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve",
+        "sol": true
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "boing",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "¡Plonfi, plonfi, plonfi! Y tú, ¿qué palabra inventas hoy?",
+      "narration_en": "Ploofy, ploofy, ploofy! And you, what word will you make up today?",
+      "escenario": {
+        "lugar": "nieve",
+        "hora": "dia",
+        "clima": "nieve",
+        "sol": true
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.2,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.8,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

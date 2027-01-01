@@ -1,0 +1,199 @@
+{
+  "slug": "el-regalote-que-no-pesaba",
+  "theme": "grande no siempre pesa más",
+  "setting": "la colina",
+  "moral_es": "las cosas no siempre son como parecen",
+  "title_es": "¿Qué pesa más, Enty? 🎁",
+  "title_en": "Which One Is Heavier, Enty? 🎁",
+  "description_es": "¿Lo más grande siempre pesa más? Enty lo descubre empujando un regalote y una piedrita. Un cuento sobre la curiosidad y probar antes de decidir.",
+  "description_en": "Is the biggest thing always the heaviest? Enty finds out with a giant present and a little stone. A story about curiosity and trying before deciding.",
+  "scenes": [
+    {
+      "narration_es": "¡Uf, uf! ¿Podrá Enty cargar este regalo grandísimo?",
+      "narration_en": "Oof, oof! Can Enty carry this great big present?",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.68,
+          "tamano": "grande",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "boing"
+    },
+    {
+      "narration_es": "—¡Seguro pesa muchísimo! —dijo Enty—. Mejor me llevo esta piedrita.",
+      "narration_en": "\"It must weigh a ton!\" said Enty. \"I'll take this little stone instead.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.68,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Jaló la piedrita. Jaló otra vez. ¡Y la piedrita ni se movió!",
+      "narration_en": "Enty pulled the stone. Pulled again. And the stone didn't budge!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "temblar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "piedra",
+          "x": 0.68,
+          "tamano": "pequeno",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor"
+    },
+    {
+      "narration_es": "—Ahora prueba el regalo —dijo Tito—. Con los ojos no se pesa.",
+      "narration_en": "\"Now try the present,\" said Tito. \"You can't weigh things with your eyes.\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.78,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.51,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        }
+      ],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Enty empujó tantito y… ¡fiuuu! ¡El regalote salió volando!",
+      "narration_en": "Enty gave it a tiny push and… whoosh! The giant present flew away!",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "sorpresa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "regalo",
+          "x": 0.7,
+          "tamano": "grande",
+          "lugar": "aire",
+          "color": "rojo"
+        }
+      ],
+      "sonido": "whoosh"
+    },
+    {
+      "narration_es": "—¡Estaba lleno de aire! —rió Enty—. ¿Y tú, Nubi, pesas mucho?",
+      "narration_en": "\"It was full of air!\" laughed Enty. \"And you, Nubi, are you heavy?\"",
+      "escenario": {
+        "lugar": "colina",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "enty"
+    }
+  ]
+}

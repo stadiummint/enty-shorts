@@ -1,0 +1,160 @@
+{
+  "slug": "cual-es-lumi",
+  "theme": "reconocer a un amigo",
+  "setting": "el estanque de noche",
+  "moral_es": "quien te quiere te reconoce entre muchos",
+  "title_es": "¿Cuál de todas es Lumi? ✨",
+  "title_en": "Which One Is Lumi? ✨",
+  "description_es": "¿Tu peque se siente especial? Entre cien lucecitas, Enty encuentra a Lumi por algo que solo ella tiene. Un cuento tranquilo para dormir sintiéndose único.",
+  "description_en": "Does your child feel special? Among a hundred little lights, Enty finds Lumi by something only she has. A calm bedtime story about being one of a kind.",
+  "scenes": [
+    {
+      "narration_es": "¡Una, dos, cien lucecitas! ¿Cuál de todas es Lumi?",
+      "narration_en": "One, two, a hundred little lights! Which one is Lumi?",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo"
+    },
+    {
+      "narration_es": "Lumi jugaba a esconderse entre las luciérnagas. ¡Todas brillaban igualito!",
+      "narration_en": "Lumi was playing hide-and-seek among the fireflies. They all glowed just the same!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "lumi",
+      "personajes": [
+        {
+          "nombre": "lumi",
+          "x": 0.66,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "pequeno"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¿Eres tú? —preguntó Enty. La lucecita se fue volando. ¡No era!",
+      "narration_en": "\"Is that you?\" asked Enty. The little light flew away. It wasn't her!",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.4,
+          "expresion": "sorpresa",
+          "accion": "saludar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "whoosh",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "Entonces Enty cerró los ojos y escuchó. Ji, ji, ji…",
+      "narration_en": "Then Enty closed both eyes and listened. Hee, hee, hee…",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.5,
+          "expresion": "dormido",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¡Esa risita es de Lumi! —dijo Enty—. ¡Te encontré!",
+      "narration_en": "\"That giggle is Lumi's!\" said Enty. \"Found you!\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "saltar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.72,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita",
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—Hay cien lucecitas —susurró Enty—, pero risita como la tuya, solo una.",
+      "narration_en": "\"There are a hundred little lights,\" whispered Enty, \"but only one giggle like yours.\"",
+      "escenario": {
+        "lugar": "estanque",
+        "hora": "noche",
+        "clima": "luciernagas"
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.3,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "lumi",
+          "x": 0.7,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    }
+  ]
+}
