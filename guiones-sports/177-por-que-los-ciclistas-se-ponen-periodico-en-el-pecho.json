@@ -1,0 +1,86 @@
+{
+  "slug": "por-que-los-ciclistas-se-ponen-periodico-en-el-pecho",
+  "deporte": "ciclismo",
+  "tema": "ciencia",
+  "title_es": "¿Por qué los ciclistas se meten periódico en la camiseta? 🚴",
+  "title_en": "Why do cyclists stuff newspaper in their jerseys? 🚴",
+  "miniatura": "Periódico bajo la camiseta",
+  "description_es": "Antes de bajar una montaña, muchos ciclistas se metían periódico bajo la camiseta. Una prueba de laboratorio midió el truco: con dos periódicos, el pecho quedó unos cuatro grados más caliente.",
+  "description_en": "Before riding down a mountain, many cyclists stuffed newspaper under their jerseys. A lab test measured the trick: with two newspapers, the chest stayed about four degrees warmer.",
+  "hashtags": [
+    "Ciclismo",
+    "TourDeFrancia",
+    "Ciencia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://nrl.northumbria.ac.uk/id/eprint/44140",
+    "https://www.physoc.org/?p=81679",
+    "https://cyclingscoop.com/?p=1072"
+  ],
+  "verificado": "2027-01-01: la costumbre (Physiological Society y Cycling Scoop); con dos periódicos el pecho quedó a 28.8 grados contra 24.4 y con uno casi no hubo diferencia (Northumbria). Son pruebas de laboratorio con 8 ciclistas cada una.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué los ciclistas se meten periódico bajo la camiseta? Para no congelarse.",
+      "narration_en": "Why do cyclists stuff newspaper under their jerseys? So they don't freeze.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Suben la montaña sudando, y en la bajada el viento les pega en el pecho mojado.",
+      "narration_en": "They sweat going up the mountain, and on the way down the wind hits a wet chest.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El papel tapa ese viento. Unos científicos ingleses midieron el truco.",
+      "narration_en": "The paper blocks that wind. English scientists measured the trick.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "periodico"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Con un periódico casi nada cambió. Con dos, el pecho quedó cuatro grados más caliente.",
+      "narration_en": "One newspaper barely changed a thing. With two, the chest stayed four degrees warmer.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4"
+      },
+      "dibujo": {
+        "lugar": "carretera",
+        "cifra": {
+          "valor": "4",
+          "etiqueta": "GRADOS",
+          "etiqueta_en": "DEGREES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así que dos periódicos y para abajo. ¿Tú lo probarías en tu bici? Comenta.",
+      "narration_en": "So grab two newspapers and roll down. Would you try it on your bike? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "carretera"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

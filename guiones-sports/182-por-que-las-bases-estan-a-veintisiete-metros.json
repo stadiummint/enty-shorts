@@ -1,0 +1,94 @@
+{
+  "slug": "por-que-las-bases-estan-a-veintisiete-metros",
+  "deporte": "beisbol",
+  "tema": "orígenes",
+  "title_es": "¿Por qué las bases del béisbol están a 27 metros? ⚾",
+  "title_en": "Why are baseball's bases 90 feet apart? ⚾",
+  "miniatura": "De pasos a 27 metros",
+  "description_es": "La regla de 1845 medía el campo en pasos. En 1857, el doctor Daniel Adams la cambió por una medida exacta: 30 yardas entre base y base, que son 27.43 metros.",
+  "description_en": "The 1845 rule measured the field in paces. In 1857, doctor Daniel Adams replaced it with an exact distance: 30 yards between bases, or 90 feet.",
+  "hashtags": [
+    "Beisbol",
+    "MLB",
+    "Historia",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://sabr.org/journal/article/the-evolution-of-the-baseball-diamond-perfection-came-slowly/",
+    "https://baseballhall.org/hall-of-famers/pre-integration/adams-doc"
+  ],
+  "verificado": "2027-01-01: los 42 pasos de 1845, las 30 yardas de 1857 y que Adams llamó vaga a la palabra «paso» (SABR); Adams era médico y dijo que él fijó las 30 yardas (Salón de la Fama). 30 yardas = 27.43 m.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las bases del béisbol están a veintisiete metros? Lo decidió un doctor.",
+      "narration_en": "Why are baseball's bases ninety feet apart? A doctor decided it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "sede": "campo-1857"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil ochocientos cuarenta y cinco se medía en pasos: cuarenta y dos de home a segunda.",
+      "narration_en": "In eighteen forty-five it was measured in paces: forty-two from home to second.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "42"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "42",
+          "etiqueta": "PASOS",
+          "etiqueta_en": "PACES"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "El problema es que nadie da los pasos iguales.",
+      "narration_en": "The problem is that no two people walk with the same stride.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "home"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En mil ochocientos cincuenta y siete, el doctor Adams puso una medida exacta: treinta yardas.",
+      "narration_en": "In eighteen fifty-seven, Doctor Adams set an exact distance: thirty yards.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1857",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "cifra": {
+          "valor": "30",
+          "etiqueta": "YARDAS",
+          "etiqueta_en": "YARDS"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Son veintisiete metros con cuarenta y tres. ¿En cuántos pasos llegas tú? Comenta.",
+      "narration_en": "That's ninety feet, base to base. How many steps would you need? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "diamante",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

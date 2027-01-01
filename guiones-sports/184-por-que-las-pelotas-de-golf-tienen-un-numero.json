@@ -1,0 +1,91 @@
+{
+  "slug": "por-que-las-pelotas-de-golf-tienen-un-numero",
+  "deporte": "golf",
+  "tema": "curiosidades",
+  "title_es": "¿Por qué las pelotas de golf tienen un número? ⛳",
+  "title_en": "Why do golf balls have a number on them? ⛳",
+  "miniatura": "El número de la pelota",
+  "description_es": "El número de una pelota de golf no dice nada de su calidad: sirve para saber de quién es cuando dos jugadores usan la misma marca.",
+  "description_en": "The number on a golf ball says nothing about its quality: it tells you whose ball it is when two players use the same brand.",
+  "hashtags": [
+    "Golf",
+    "Curiosidades",
+    "Deportes",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://thegolfnewsnet.com/ryan_ballengee/2020/01/31/why-do-golf-balls-have-numbers-on-them-what-they-mean-118121/",
+    "https://www.golfcompendium.com/2024/10/what-do-numbers-on-golf-ball-mean.html"
+  ],
+  "verificado": "2027-01-01: el número es para identificar la pelota y casi siempre va del 1 al 4 (las dos fuentes); la caja de doce con paquetes de tres y que no dice nada de la pelota (Golf Compendium).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué las pelotas de golf tienen un número? Para que nadie le pegue a la ajena.",
+      "narration_en": "Why do golf balls have a number? So nobody hits someone else's.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "sostiene",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Casi siempre va del uno al cuatro, y no dice nada de su calidad.",
+      "narration_en": "It's almost always one to four, and it says nothing about quality.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_golf"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "En una caja de doce suelen venir cuatro números distintos.",
+      "narration_en": "A box of twelve usually comes with four different numbers.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "pelota_golf",
+        "cifra": {
+          "valor": "12",
+          "etiqueta": "PELOTAS",
+          "etiqueta_en": "BALLS"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Si dos amigos juegan la misma marca, uno usa la uno y otro la tres.",
+      "narration_en": "If two friends play the same brand, one just uses a one and the other a three.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "golf"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así cada quien encuentra la suya en el pasto. ¿Tú qué número escogerías? Comenta.",
+      "narration_en": "That way everyone finds their own in the grass. Which number would you pick? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "golf",
+        "accion": "senalar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

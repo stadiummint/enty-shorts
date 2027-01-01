@@ -1,0 +1,95 @@
+{
+  "slug": "por-que-un-solo-jugador-tiraba-todos-los-tiros-libres",
+  "deporte": "basquet",
+  "tema": "reglas",
+  "title_es": "¿Por qué un solo jugador tiraba todos los tiros libres? 🏀",
+  "title_en": "Why did one player shoot all the free throws? 🏀",
+  "miniatura": "Un tirador para todos",
+  "description_es": "Hasta la temporada 1923-24, un equipo podía mandar siempre a su mejor tirador a cobrar los tiros libres, sin importar quién recibía la falta. Desde entonces cada quien tira los suyos.",
+  "description_en": "Until the 1923-24 season, a team could always send its best shooter to take the free throws, no matter who was fouled. Since then, players shoot their own.",
+  "hashtags": [
+    "Basquetbol",
+    "TirosLibres",
+    "Basquet",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/m_basketball_RB/Rules_History.pdf",
+    "https://www.active.com/basketball/articles/the-history-of-the-free-throw"
+  ],
+  "verificado": "2027-01-01: la regla de 1923-24 y que antes una persona tiraba casi siempre todos (NCAA); el tirador elegido y lo que escribió Naismith (Active).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué antes un solo jugador tiraba todos los tiros libres? Porque la regla lo dejaba.",
+      "narration_en": "Why did one player once shoot all the free throws? Because the rules allowed it.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Sin importar quién recibiera la falta, iba el mejor tirador.",
+      "narration_en": "It didn't matter who got fouled: the best shooter went to the line.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "James Naismith, el inventor del básquet, escribió que se volvían expertos y fallaban poco.",
+      "narration_en": "James Naismith, who invented basketball, wrote that they became experts and rarely missed.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_basquet",
+        "persona": "james-naismith"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En mil novecientos veintitrés cambió la regla: quien recibe la falta, tira.",
+      "narration_en": "In nineteen twenty-three the rule changed: whoever gets fouled takes the shot.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1923",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "gimnasio",
+        "accion": "senalar",
+        "cifra": {
+          "valor": "1923",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Por eso hoy hasta el que falla va a la línea. ¿A quién mandarías tú? Comenta.",
+      "narration_en": "That's why even bad shooters go to the line today. Who would you send? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "canasta"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

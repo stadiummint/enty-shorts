@@ -1,0 +1,108 @@
+{
+  "slug": "por-que-messi-jugo-con-el-30",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Messi jugó con el 30 en París? ⚽",
+  "title_en": "Why did Messi wear number 30 in Paris? ⚽",
+  "miniatura": "El 30 de Messi",
+  "description_es": "Cuando llegó al PSG en 2021, Messi no quiso el 10 de Neymar. Escogió el 30, el número con el que debutó en el Barcelona en 2004.",
+  "description_en": "When he joined PSG in 2021, Messi turned down Neymar's number 10. He chose 30, the number he wore in his Barcelona debut in 2004.",
+  "hashtags": [
+    "Futbol",
+    "Messi",
+    "PSG",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://espndeportes.espn.com/futbol/francia/nota/_/id/9035877/messi-numero-30-psg-neymar-10",
+    "https://www.emol.com/noticias/Deportes/2021/08/11/1029316/razon-dorsal-messi-psg.html"
+  ],
+  "verificado": "2027-01-01: Neymar ofreció el 10, el debut con el 30 contra el Espanyol en octubre de 2004 en el minuto 82, y que el 30 era de porteros (ESPN y Emol).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Messi jugó con el treinta en París, si Neymar le ofreció el diez?",
+      "narration_en": "Why did Messi wear thirty in Paris, if Neymar offered him the ten?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "persona": "lionel-messi",
+        "equipo": "psg-2021",
+        "numero": "30"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Porque con el treinta había empezado todo, en el Barcelona, en dos mil cuatro.",
+      "narration_en": "Because thirty is where it all began, at Barcelona, in two thousand four.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2004",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_barcelona-2004",
+        "cifra": {
+          "valor": "2004",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Ese día entró al minuto ochenta y dos, en el derbi contra el Espanyol.",
+      "narration_en": "That day he came on in the eighty-second minute, in the derby against Espanyol.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "82"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "cronometro",
+        "cifra": {
+          "valor": "82",
+          "etiqueta": "MINUTO",
+          "etiqueta_en": "MINUTE"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "En Francia ese número suele ser de porteros, pero la liga no puso problema.",
+      "narration_en": "In France that number usually belongs to goalkeepers, but the league didn't mind.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "30",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_psg-2021",
+        "cifra": {
+          "valor": "30",
+          "etiqueta": "NÚMERO",
+          "etiqueta_en": "NUMBER"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así volvió al número del principio. ¿Tú habrías aceptado el diez? Comenta.",
+      "narration_en": "So he went back to his very first number. Would you have taken the ten? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "equipo": "psg-2021",
+        "numero": "30"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

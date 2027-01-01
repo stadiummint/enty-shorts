@@ -1,0 +1,98 @@
+{
+  "slug": "por-que-francia-jugo-con-la-camiseta-de-un-club-argentino",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Francia jugó con la camiseta de un club argentino? ⚽",
+  "title_en": "Why did France wear an Argentine club's shirt? ⚽",
+  "miniatura": "Francia de verde",
+  "description_es": "En el Mundial de 1978, Francia y Hungría llegaron de blanco al estadio de Mar del Plata. El club Kimberley prestó sus camisetas verdes y blancas, y Francia ganó 3 a 1.",
+  "description_en": "At the 1978 World Cup, France and Hungary both showed up in white in Mar del Plata. Local club Kimberley lent its green and white shirts, and France won 3-1.",
+  "hashtags": [
+    "Futbol",
+    "Argentina78",
+    "Mundial",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.infobae.com/2014/05/19/1565753-el-dia-que-kimberley-mar-del-plata-disputo-un-partido-un-mundial/",
+    "https://www.lacapitalmdp.com/el-dia-que-kimberley-le-salvo-la-ropa-a-francia/"
+  ],
+  "verificado": "2027-01-01: 10 de junio de 1978, los dos equipos con su uniforme blanco, las camisetas de Kimberley y el 3 a 1 (Infobae y La Capital de Mar del Plata); los 40 minutos de retraso y Platini con una de ellas (La Capital). Las fuentes no coinciden en por qué llegaron los dos de blanco: el guion no lo explica.",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Francia jugó un Mundial con la camiseta de un club argentino? Por una confusión.",
+      "narration_en": "Why did France play a World Cup game in an Argentine club's shirt? A mix-up.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "senalar",
+        "equipo": "FRA-1978-kimberley"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En mil novecientos setenta y ocho, Francia y Hungría llegaron de blanco a Mar del Plata.",
+      "narration_en": "In nineteen seventy-eight, France and Hungary both arrived in Mar del Plata wearing white.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1978",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "FRA",
+        "cifra": {
+          "valor": "1978",
+          "etiqueta": "MUNDIAL",
+          "etiqueta_en": "WORLD CUP"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Kimberley, un club de la ciudad, prestó las suyas: rayas verdes y blancas.",
+      "narration_en": "Kimberley, a local club, lent its own: green and white stripes.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "playera_FRA-1978-kimberley"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "El partido empezó cuarenta minutos tarde, y Francia ganó tres a uno.",
+      "narration_en": "The game started forty minutes late, and France won three to one.",
+      "visual": {
+        "tipo": "marcador",
+        "local": "FRA",
+        "visitante": "HUN",
+        "goles_local": 3,
+        "goles_visitante": 1,
+        "extra": "1978"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "patear"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hasta Michel Platini jugó de verde. ¿Tú prestarías tu camiseta? Comenta.",
+      "narration_en": "Even Michel Platini played in green. Would you lend your shirt? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar",
+        "grupo": 2
+      },
+      "sonido": "campana"
+    }
+  ]
+}
