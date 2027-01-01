@@ -1292,5 +1292,61 @@
       "prueba": "afirma",
       "brazo": "variante"
     }
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "la-manta-plateada-de-los-maratonistas",
+    "title_es": "¿Por qué los maratonistas se tapan con una manta plateada? 🏃",
+    "deporte": "atletismo",
+    "tema": "ciencia",
+    "youtube_id": "I-nPSqP96ao",
+    "publicar_en": "2027-01-01T23:00:00Z",
+    "segundos": 30.5,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "por-que-las-canchas-del-us-open-son-azules",
+    "title_es": "¿Por qué las canchas del US Open son azules? 🎾",
+    "deporte": "tenis",
+    "tema": "ciencia",
+    "youtube_id": "YUc06Br0fqU",
+    "publicar_en": "2027-01-02T01:00:00Z",
+    "segundos": 28.9,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "mexico-jugo-un-mundial-con-camiseta-prestada",
+    "title_es": "¿Por qué México jugó con camiseta prestada en un Mundial? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "jfeGtALb-Ss",
+    "publicar_en": "2027-01-02T03:00:00Z",
+    "segundos": 32.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "por-que-los-receptores-se-pintan-las-unas",
+    "title_es": "¿Por qué los receptores se pintan las uñas? ⚾",
+    "deporte": "beisbol",
+    "tema": "curiosidades",
+    "youtube_id": "3L2HFd_l6rw",
+    "publicar_en": "2027-01-02T07:00:00Z",
+    "segundos": 28.8,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    }
   }
 ]
