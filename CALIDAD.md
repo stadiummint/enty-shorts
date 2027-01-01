@@ -290,6 +290,8 @@ python -m enty.calidad --cola
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
 | `OBJETO_ENCIMADO` | en los cuentos de los largos, un dibujo tapa a un personaje o a otro dibujo (más de 35%) | revisión del 24 dic, «El día y la noche»: el sol en la cabeza de Lumi y una estrella detrás de Nubi | `largo.acomodar()` lo corre al hueco más cercano; en los largos en cola también se mide `OJOS_ABIERTOS` |
+| `PALABRA_SIN_DIBUJO` | en los largos, la palabra escrita tiene su dibujo y sale sin él o con otro que la voz no nombra | revisión del 31 dic, «El abecedario completo» | poner en `item` el dibujo de la palabra |
+| `CARA_DE_RANA` | la voz dice que la ranita suspira, está seria, triste o asustada y se dibuja sonriendo | revisión del 31 dic, «La ranita espera a su mamá» | `rana_seria` o `rana_asustada` |
 | `tests/test_estudio.py` | dos que vuelan se enciman; un lugar sin fondo en capas; un trazo del elenco distinto al de `cast.py`; que si la imagen nueva falla el video salga con la anterior | revisión del 24 dic, antes de publicar: Nubi tapaba media cara de Kiki (23 pares en los cuentos escritos) | `estudio._aire_libre()` los separa a los lados |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
@@ -524,9 +526,22 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 |---|---|---|
 | Voz: las siglas se leían como una palabra («NBA» sonaba «namba», «NFL» «laflus») | SM, 31 dic; en español y en el doblaje en inglés | `sports/pronunciacion.py` cambia el texto que se manda a la voz: letra por letra, salvo las que se leen como palabra (FIFA, NASA). Las siglas nuevas entran solas. Prueba en `tests/test_pronunciacion.py`, que revisa también los guiones en cola |
 | Voz: palabras en inglés leídas como si fueran español (strike, foul, home, out) | SM, 31 dic | lista `palabras` de `data/sports/pronunciacion.json`: cómo se le escribe cada una a la voz. El guion y los subtítulos llevan la palabra bien escrita. Una palabra nueva que suene mal se agrega ahí |
+| Stories, largos: la palabra escrita no tenía dibujo o salía con otro («Isla» sin nada, «Jugo» con una naranja) | revisión del 31 dic, «El abecedario completo»; en la cola, 19 partes de 018, 024, 026 y 028 | 15 dibujos nuevos en `enty/dibujos.py` (isla, jugo, nariz, tambor, tren, hormiga, jirafa, vaca, zapato, zorro, lobo, mesa, silla, pulpo, leon). Regla `PALABRA_SIN_DIBUJO` |
+| Stories: la ranita «suspiró» con una sonrisa enorme | «La ranita espera a su mamá»; en la cola, 110, 133 y 176 | objetos `rana_seria` y `rana_asustada`. Regla `CARA_DE_RANA` |
+| Stories: «una, dos, tres» hojitas se contaban como cinco, por las dos hojas de lirio del estanque | «La ranita espera a su mamá»; en la cola, 119 | con `hoja` entre los objetos el estanque sale sin hojas de lirio. Prueba en `tests/test_estudio.py` |
+| Sports 2D: el keirin salía en una carretera de campo | «¿Por qué una moto guía a los ciclistas?»; en la cola, 116 y 148 | `velodromo: true` o `"aire_libre"` en `carretera`; `solo: true` quita al grupo cuando alguien rueda solo. La voz que dice velódromo o keirin lo pide (`VOZ_SIN_DIBUJO`) |
+| Sports 2D: quien maneja la moto cambiaba de color de piel entre escenas | el mismo Short | usa la semilla del protagonista, igual en todo el Short |
+| Sports 2D: la voz explica la pelusa y la pelota de tenis salía lisa | «¿Por qué las pelotas de tenis tienen pelusa?» | la pelota lleva orilla de fieltro y pelitos desde 40 px de radio |
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- Revisión del 31 dic, visto y sin corregir. Stories: la voz dice «hasta el camino» y el bosque no tiene camino («Alto, mira y escucha»; en la
+  cola, 140 habla del «caminito» de fresas); Kiki empuja a Enty desde muy arriba y el «pedacito» que cae es una manzana entera («Kiki empujó a Enty»);
+  en la última escena de «El abecedario completo» Nubi toca el sol y se encima con Lumi; Queso, Waffle, Yoyo y Montaña siguen siendo formas de color.
+  Sports: la K del ponche nunca se ve al revés ni en las tribunas; en los trajes de natación no se ven el traje completo ni el que va de la cintura a
+  la rodilla; al golf le faltan el búnker de arena y la rampa; las poses de los largos se repiten. En «11 porqués del béisbol» los números
+  salen sin la palabra que dice qué cuentan (1.12, 4596, 24): el mismo video lleva el doblaje en inglés y `guion._neutral` no deja escribir
+  palabras en español. Ponerlas pide que SM cambie esa regla; la escena 3D ya acepta `etiqueta` y se midió que cabe.
 - Revisión del 30 dic, visto y sin corregir. Sports: el del ring nunca enseña el ring ni las cuerdas; en el de los ciclistas faltan la
   caída y el masaje; «por la oscuridad» sale a pleno sol (nueve entradas); el número tapa parte de la canasta de 1891
   (`sedes._springfield`) y Naismith sale con una segunda canasta flotando; en la alberca se ven 3 carriles aunque la voz diga 10. Largo
@@ -609,7 +624,8 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (31 dic, 100%, 365 de 365). Los guiones
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (31 dic, 100%, 365 de 365; 97.8% desde que el 2D tiene
+  `velodromo` y `solo`, que el 3D todavía no dibuja: 116 y 148). Los guiones
   nuevos lo bajan: lo que falte cada día lo dice `python -m sports.lab3d --cola`. Todavía sin dibujo si un guion lo pide: el casco de
   americano, trapear y «trabajar» fuera del hielo.
 - Laboratorio 3D, de la crítica del 31 dic, sin corregir: al presentar el balón muy cerca de la cara los ojos se cruzan y el balón tapa el

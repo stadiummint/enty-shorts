@@ -109,9 +109,11 @@ manzana, hoja, flor, regalo, cometa y pelota (el arcoíris no); con los demás e
 - **Nieve y dientes:** `copo` (copo de nieve) y `diente`; una estrella blanca en su lugar la rechaza el control
 - **Formas:** circulo, cuadrado, rectangulo, triangulo, ovalo, rombo, estrella, corazon, hexagono
 - **Naturaleza y cielo:** sol, luna, nube, gota, arcoiris, arbol, flor, hoja, hongo, piedra, concha, semilla
-- **Animales:** pez, mariposa, abeja, mariquita, caracol, pollito, rana, gato, perro, conejo, oso, pato
-- **Comida:** manzana, fresa, platano, uva, naranja, pera, sandia, zanahoria, pastel
-- **Cosas:** globo, pelota, casa, carro, lapiz, castillo, libro, regalo, cometa, farol
+- **Animales:** pez, mariposa, abeja, mariquita, caracol, pollito, rana, gato, perro, conejo, oso, pato, hormiga, jirafa, vaca, zorro, lobo, leon, pulpo, rana_seria, rana_asustada
+- **Comida:** manzana, fresa, platano, uva, naranja, pera, sandia, zanahoria, pastel, jugo
+- **Cosas:** globo, pelota, casa, carro, lapiz, castillo, libro, regalo, cometa, farol, tren, tambor, mesa, silla, zapato
+- **Otros:** isla, nariz (una carita con la nariz grande)
+- Si la palabra de `sub` o de `etiquetas` tiene su dibujo, va ese y no otro (el control marca `PALABRA_SIN_DIBUJO`)
 
 **Colores:** rojo, azul, amarillo, verde, naranja, morado, rosa, cafe, blanco, negro, gris, turquesa, celeste
 
