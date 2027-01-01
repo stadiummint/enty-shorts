@@ -27,7 +27,9 @@ from sports import lanzar_lab3d as L
 from sports import lluvia_lab3d as Q
 from sports import alberca_lab3d as W
 from sports import trofeos_lab3d as T
+from sports import hielo_lab3d as HI
 from sports import hockey_lab3d as H
+from sports import jugadas_lab3d as J
 from sports import modelos_lab3d as M
 from sports import publico_lab3d as U
 from sports import reparto_lab3d as X
@@ -499,13 +501,14 @@ def _colgando(s: float, sx: int, t: float, fase: float = 0.0) -> dict:
 
 
 def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0, peso: int | None = None,
-            abre: float = 0.47) -> None:
+            abre: float = 0.47, estira: float = 1.0) -> None:
     """Señala `objetivo` (en el mundo) y lo explica, de corrido: ya llega con el brazo arriba, lo estira con un pequeño rebote
     (el codo no se traba), mira lo que señala y luego a la cámara; después baja a media altura con la mano abierta hacia el
     dato, como quien dice «esto», y lo remarca con dos acentos. Antes el brazo se soltaba y volvía a subir igual cada tres
     segundos: se leía como un ciclo que se reinicia (lista del 28 dic, 248). El otro brazo cuelga relajado o, con `balon`
     (su radio), lo lleva bajo el brazo; el peso va en una pierna. `abre` dice cuánto sale hacia un lado la mano abierta: con
-    alguien parado junto, menos, para que no parezca que lo toca."""
+    alguien parado junto, menos, para que no parezca que lo toca. `estira`: con el dato
+    pegado, el brazo se dobla para señalarlo sin tocarlo (168)."""
     s = p.s
     base = p.raiz.location.copy()
     if lado is None:
@@ -513,7 +516,7 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
     sx = 1 if lado == "l" else -1
     otro = "r" if lado == "l" else "l"
     quien = CUERPO[_actor(p)]
-    alcance = (quien["brazo"] + quien["antebrazo"]) * 0.955        # el codo queda un poco doblado
+    alcance = (quien["brazo"] + quien["antebrazo"]) * 0.955 * estira        # el codo queda un poco doblado
     hombro = Vector((sx * quien["hombro"][0] * s, quien["hombro"][1] * s, quien["hombro"][2] * s))
     dura = (f1 - f0) / fps
     explica = min(2.7, 0.46 * dura) if dura > 3.4 else 99.0        # cuándo pasa de señalar a explicar
@@ -703,7 +706,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
-    E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = modulo
+    E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = HI.E = J.E = modulo
     if not hasattr(modulo.texto3d, "original"):
         modulo.texto3d = _texto_con_aire(modulo.texto3d)
     E._TEX["futbol"] = F.texturas_balon(E.TEX)[0]
@@ -2533,7 +2536,7 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     r = _escena(plan, deporte, frames, fps, modulo)
     if r is not None:
         abrir_completo(fps)
-        if deporte == "hockey" and plan.get("lugar") in ("hielo", "bandera", "pregunta") and plan.get("accion") != "trabajar":
+        if deporte == "hockey" and plan.get("lugar") in ("hielo", "bandera", "pregunta") and plan.get("accion") not in ("trabajar", "maquina"):
             H.con_patines()
     if tenis:
         if r is None:                              # la jugada de siempre juega pegada a la red
@@ -2575,7 +2578,7 @@ def abrir_completo(fps: int) -> None:
 
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
-    E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = modulo
+    E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = HI.E = J.E = modulo
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
     IDX[0], SLUG[0] = int(plan.get("idx") or 0), str(plan.get("slug") or "")
@@ -2595,6 +2598,8 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _bandera(plan, frames, fps)
     if lugar == "pregunta":
         return _pregunta(plan, deporte, frames, fps)
+    if lugar == "objeto" and plan.get("aparato") == "contraste":
+        return HI.disco_en_el_hielo(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if lugar == "objeto":
         if obj == "raqueta":
             return N.raquetazo(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4))
@@ -2616,6 +2621,8 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
     if plan.get("sede") == "st-andrews" and lugar == "golf":      # el puente Swilcan, de piedra y con volumen, detrás de quien habla
         sedes_lab3d.puente(E, S, 0.6, 4.4, 5.2)
         E.bandera_hoyo((-3.4, 6.8, 0))
+    if accion in lab3d.CON_NOMBRE and deporte == "futbol":
+        return J.HACE[accion](plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8), objeto3d)
     if lab3d.es_tiro(plan, deporte):
         return _tiro(plan, frames, fps)
     if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
@@ -2638,8 +2645,14 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _festejo(plan, frames, fps)
     if accion == "juntos":
         return _juntos(plan, deporte, frames, fps)
+    if plan.get("aparato") == "concreto":
+        return HI.sin_pintar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if accion == "senalar":
         return _senala(plan, deporte, frames, fps)
+    if accion == "maquina" and lugar == "hielo":
+        return HI.alisar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
+    if plan.get("aparato") == "pintura":
+        return HI.pintar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if accion == "trabajar" and lugar == "hielo":
         return H.limpiar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if lugar == "parque":
@@ -2677,7 +2690,7 @@ def _bandera(plan, frames, fps):
     abajo_tela = (6.9 if con_cifra else 6.3) - 0.1 - 3.1 * 0.66
     senalar(p, 1, frames, fps, Vector((0.9, -0.4, abajo_tela + 1.0)))
     if con_cifra:
-        _cifra(plan, 1.0, 1.75, fps, maximo=2.55)
+        _cifra(plan, 1.07, 1.75, fps, maximo=2.38)          # con aire para la mano que lo presenta (171)
     return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "mira_z": 3.4, "puntos": _marco(-2.2, -1.0, 0.05, 3.9, -0.9)}
 
 
@@ -3284,7 +3297,7 @@ def _comparacion(plan, frames, fps):
     if len(items) < 2 or max(valores) <= 0:
         return None
     ancho, tope = 1.12, 3.3
-    p = P.Personaje("compara", (-1.42, 0.0, 0), 2.1, **P.prota())
+    p = P.Personaje("compara", (-1.72, 0.0, 0), 2.1, **P.prota())
     mayor = valores.index(max(valores))
     altos = [max(0.75, tope * v / max(valores)) for v in valores]
     arriba = 0.0
@@ -3304,8 +3317,8 @@ def _comparacion(plan, frames, fps):
         arriba = max(arriba, E._caja(n)[3])
         if it.get("etiqueta"):
             _letrero(str(it["etiqueta"]), (x, 0.25 - ancho * 0.4 - 0.02, max(0.4, alto - 0.42)), 0.9, 0.5, int((0.8 + 0.25 * k) * fps), fps)
-    senalar(p, 1, frames, fps, Vector((0.12 + 1.3 * mayor, 0.0, altos[mayor] + 0.3)), lado="l")
-    r = {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": _marco(-1.95, 2.0, 0.25, 4.0), "mira_z": 2.6}
+    senalar(p, 1, frames, fps, Vector((0.12 + 1.3 * mayor, 0.0, altos[mayor] + 0.3)), lado="l", estira=0.72)
+    r = {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": _marco(-2.22, 2.0, 0.25, 4.0), "mira_z": 2.6}
     if plan.get("palabra"):
         r["palabra_en"] = Vector((0.0, 0.1, max(arriba, 4.1) + AIRE + ALTO_PALABRA / 2))
         r["puntos"].append((0.0, 0.1, r["palabra_en"].z + 0.6))

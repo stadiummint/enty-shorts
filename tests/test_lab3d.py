@@ -211,6 +211,38 @@ class Laboratorio(unittest.TestCase):
             self.assertIn(f"objeto {obj}", lab3d.faltantes(plan, "futbol"))      # sigue pendiente en el medidor
         self.assertEqual(lab3d.parecido({"objeto": "playera_ARG-1986-azul"})["tela_playera"]["color"], "#2450ae")
 
+    def test_las_jugadas_con_nombre_se_actuan(self):
+        """31 dic: el 3D cambiaba la Cuauhtemiña, la Panenka y la chilena por una patada cualquiera (118, 129 y 149)."""
+        for accion in lab3d.CON_NOMBRE:
+            plan = {"lugar": "estadio", "accion": accion, "porteria": True}
+            self.assertEqual(lab3d.parecido(plan)["accion"], accion)
+            self.assertEqual(lab3d.faltantes(plan, "futbol"), [])
+            self.assertEqual(lab3d.parecido({**plan, "lugar": "playa"})["accion"], "patear")
+            for dur in (3.0, 4.2, 5.6, 7.5):
+                n = int(dur * 30)
+                reloj, corte = lab3d.reloj_jugada(accion, n, 30)
+                self.assertEqual(sorted(reloj), list(range(1, n + 1)))
+                tramo = [reloj[f] for f in range(1, min(corte, n + 1))]
+                self.assertEqual(tramo, sorted(tramo))                       # el tiempo de la jugada nunca va hacia atrás
+                ev = lab3d.eventos(plan, "futbol", dur)
+                self.assertTrue(ev and all(0 <= t < dur for _, t, _ in ev), (accion, dur, ev))
+        self.assertEqual(lab3d.faltantes({"lugar": "estadio", "accion": "cuauhtemina", "rival": "KOR"}, "futbol"), [])
+        self.assertEqual(lab3d.parecido({"lugar": "estadio", "accion": "rabona"})["accion"], "patear")
+        self.assertIn("acción rabona", lab3d.faltantes({"lugar": "estadio", "accion": "rabona"}, "futbol"))
+        self.assertNotIn("red", [e[0] for e in lab3d.eventos({"lugar": "estadio", "accion": "panenka", "porteria": "sin_red"}, "futbol", 5.6)])
+
+    def test_el_hielo_muestra_de_que_habla_la_voz(self):
+        """31 dic, 166: señalaba el aire, empujaba nieve y el disco negro salía contra la tribuna oscura."""
+        for dibujo, voz, aparato in (({"lugar": "hielo", "accion": "senalar"}, "Sin pintura se vería el concreto gris.", "concreto"),
+                                     ({"lugar": "hielo", "accion": "trabajar"}, "Encima le rocían pintura blanca.", "pintura"),
+                                     ({"lugar": "hielo", "accion": "trabajar"}, "Limpian el hielo otra vez.", None),
+                                     ({"lugar": "objeto", "objeto": "disco"}, "Un disco negro se ve bien sobre hielo blanco.", "contraste"),
+                                     ({"lugar": "objeto", "objeto": "disco"}, "El disco pesa 170 gramos.", None)):
+            plan = lab3d.plan_3d({"narration_es": voz, "dibujo": dibujo}, 1, "hockey", "x")
+            self.assertEqual(plan.get("aparato"), aparato, voz)
+        self.assertEqual(lab3d.faltantes({"lugar": "hielo", "accion": "maquina"}, "hockey"), [])
+        self.assertIn("acción maquina", lab3d.faltantes({"lugar": "estadio", "accion": "maquina"}, "futbol"))
+
     def test_personas_y_equipos_reales_del_26_de_diciembre(self):
         """La persona y el uniforme salen de las mismas fichas del 2D; lo que el 3D no sabe vestir sigue pendiente."""
         f = lab3d.fichas({"lugar": "pista", "persona": "obadele-thompson"})
