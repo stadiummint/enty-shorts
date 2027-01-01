@@ -27,7 +27,9 @@ from sports import lanzar_lab3d as L
 from sports import lluvia_lab3d as Q
 from sports import alberca_lab3d as W
 from sports import trofeos_lab3d as T
+from sports import hielo_lab3d as HI
 from sports import hockey_lab3d as H
+from sports import jugadas_lab3d as J
 from sports import modelos_lab3d as M
 from sports import publico_lab3d as U
 from sports import reparto_lab3d as X
@@ -703,7 +705,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
-    E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = modulo
+    E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = HI.E = J.E = modulo
     if not hasattr(modulo.texto3d, "original"):
         modulo.texto3d = _texto_con_aire(modulo.texto3d)
     E._TEX["futbol"] = F.texturas_balon(E.TEX)[0]
@@ -2533,7 +2535,7 @@ def escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | No
     r = _escena(plan, deporte, frames, fps, modulo)
     if r is not None:
         abrir_completo(fps)
-        if deporte == "hockey" and plan.get("lugar") in ("hielo", "bandera", "pregunta") and plan.get("accion") != "trabajar":
+        if deporte == "hockey" and plan.get("lugar") in ("hielo", "bandera", "pregunta") and plan.get("accion") not in ("trabajar", "maquina"):
             H.con_patines()
     if tenis:
         if r is None:                              # la jugada de siempre juega pegada a la red
@@ -2575,7 +2577,7 @@ def abrir_completo(fps: int) -> None:
 
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
-    E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = modulo
+    E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = HI.E = J.E = modulo
     DEPORTE = X.DEPORTE = deporte
     FICHAS = plan.get("fichas") or {}
     IDX[0], SLUG[0] = int(plan.get("idx") or 0), str(plan.get("slug") or "")
@@ -2595,6 +2597,8 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _bandera(plan, frames, fps)
     if lugar == "pregunta":
         return _pregunta(plan, deporte, frames, fps)
+    if lugar == "objeto" and plan.get("aparato") == "contraste":
+        return HI.disco_en_el_hielo(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if lugar == "objeto":
         if obj == "raqueta":
             return N.raquetazo(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.4))
@@ -2616,6 +2620,8 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
     if plan.get("sede") == "st-andrews" and lugar == "golf":      # el puente Swilcan, de piedra y con volumen, detrás de quien habla
         sedes_lab3d.puente(E, S, 0.6, 4.4, 5.2)
         E.bandera_hoyo((-3.4, 6.8, 0))
+    if accion in lab3d.CON_NOMBRE and deporte == "futbol":
+        return J.HACE[accion](plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.8), objeto3d)
     if lab3d.es_tiro(plan, deporte):
         return _tiro(plan, frames, fps)
     if lugar not in lab3d.CANCHAS and accion not in lab3d.ACCIONES:     # playa, lodo…: sin su set, la acción en la cancha del deporte
@@ -2638,8 +2644,14 @@ def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | N
         return _festejo(plan, frames, fps)
     if accion == "juntos":
         return _juntos(plan, deporte, frames, fps)
+    if plan.get("aparato") == "concreto":
+        return HI.sin_pintar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if accion == "senalar":
         return _senala(plan, deporte, frames, fps)
+    if accion == "maquina" and lugar == "hielo":
+        return HI.alisar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
+    if plan.get("aparato") == "pintura":
+        return HI.pintar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if accion == "trabajar" and lugar == "hielo":
         return H.limpiar(plan, frames, fps, lambda x, piso: _cifra(plan, x, piso, fps, maximo=3.6))
     if lugar == "parque":

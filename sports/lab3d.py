@@ -50,8 +50,9 @@ def deporte_de(plan: dict, deporte: str) -> str:
 
 # acciones que el laboratorio actúa; None (o patear/correr/patinar…) es la jugada del deporte de siempre
 ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar", "juntos"}
-DE_UN_LUGAR = {"croquet": ("golf",), "lanzar": ("diamante", "pista", "estadio"), "trabajar": ("hielo",), "olfatear": ("parque",)}       # acciones que solo tienen sentido en su lugar
+DE_UN_LUGAR = {"croquet": ("golf",), "lanzar": ("diamante", "pista", "estadio"), "trabajar": ("hielo",), "maquina": ("hielo",), "olfatear": ("parque",)}       # acciones que solo tienen sentido en su lugar
 JUGADA = {None, "patear", "correr", "patinar"}
+CON_NOMBRE = {"cuauhtemina", "panenka", "chilena"}       # las jugadas de futbol con nombre propio que ya se ven (sports/jugadas_lab3d.py)
 ESTILOS = {"", "crol", "pecho", "espalda", "mariposa"}         # cómo se nada (sports/alberca_lab3d.py); "" es el crol de siempre
 
 
@@ -68,7 +69,7 @@ def parecido(plan: dict) -> dict:
     """El plan con lo que el 3D ya sabe hacer en lugar de lo que solo tiene el 2D. Sin esto la escena caía en la jugada
     vieja, con la portería chica y sin el número del marcador (26 dic). `faltantes` lo sigue contando como pendiente."""
     out, obj = dict(plan), str(plan.get("objeto") or "")
-    if out.get("accion") in ("chilena", "rabona", "panenka", "cuauhtemina"):      # jugadas que solo tiene el 2D (30 dic)
+    if out.get("accion") == "rabona" or out.get("accion") in CON_NOMBRE and out.get("lugar") not in ("estadio", "lodo"):      # solo la tiene el 2D
         out["accion"] = "patear"
     if obj in PARECIDOS:
         out["objeto"] = PARECIDOS[obj]
@@ -246,7 +247,7 @@ def _falta_elenco(plan: dict, deporte: str) -> list[str]:
             continue                         # `persona: true`: alguien cualquiera junto al perro
         if plan.get(campo) and cual not in f:
             out.append(f"campo {campo}")
-    if plan.get("rival") and plan.get("accion") not in ("juntos", "festejar") and not de_portero(plan):       # solo ahí se ve a los de enfrente
+    if plan.get("rival") and plan.get("accion") not in ("juntos", "festejar", "cuauhtemina") and not de_portero(plan):       # solo ahí se ve a los de enfrente
         out.append("campo rival")
     if plan.get("gorro") and plan["gorro"] not in GORROS | {"ninguno"}:
         out.append(f"gorro {plan['gorro']}")
@@ -309,6 +310,45 @@ def momentos(plan: dict, dur: float) -> dict:
     return {k: round(v, 3) for k, v in m.items()}
 
 
+# ---------------------------------------------------------------- las jugadas con nombre: su velocidad y su repetición
+
+LENTA = {"cuauhtemina": 0.32, "panenka": 0.5, "chilena": 0.30}      # a qué velocidad va la cámara lenta de cada una
+
+
+def reloj_jugada(accion: str, frames: int, fps: int) -> tuple[dict, int]:
+    """({cuadro: segundo de la jugada}, primer cuadro de la repetición). La Cuauhtemiña y la Panenka se ven enteras a su
+    velocidad y luego se repiten despacio; la chilena es una sola toma que se frena justo en el golpe (el segundo 0 es el
+    golpe). Lo leen Blender (sports/jugadas_lab3d.py) y los efectos de sonido."""
+    lenta = LENTA[accion]
+    if accion == "chilena":
+        # frena un poco antes de despegar; si la escena es corta, la cámara lenta dura menos y siempre alcanza a sentarse
+        espera, cola = 0.75, 1.9
+        despacio = min(0.58 / lenta, max(0.58, frames / fps - espera - cola))
+        tramos = [(0.0, -0.36 - espera), (espera, -0.36), (espera + despacio, 0.22), (espera + despacio + 60.0, 60.22)]
+        out = {}
+        for f in range(1, frames + 1):
+            t = (f - 1) / fps
+            a, b = next((a, b) for a, b in zip(tramos, tramos[1:]) if t <= b[0])
+            out[f] = a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0])
+        return out, frames + 1
+    entera = {"cuauhtemina": 2.05, "panenka": 2.75}[accion]
+    vuelve = {"cuauhtemina": 0.62, "panenka": 1.30}[accion]              # desde dónde se repite
+    corte = frames + 1 if frames / fps < entera + 1.2 else int(round(entera * fps)) + 1
+    return {f: (f - 1) / fps if f < corte else vuelve + (f - corte) / fps * lenta for f in range(1, frames + 1)}, corte
+
+
+def _suenan(accion: str, dur: float) -> list:
+    """Los efectos de las jugadas con nombre: el golpe la primera vez que se ve, la red y el público."""
+    fps = 30
+    reloj, corte = reloj_jugada(accion, max(2, int(round(dur * fps))), fps)
+
+    def cuando(t):
+        return next((round((f - 1) / fps, 3) for f in sorted(reloj) if f < corte and reloj[f] >= t), None)
+    pasa = {"cuauhtemina": [("toc", 0.95, 0.25), ("publico", 1.55, 0.25)], "panenka": [("patada", 1.0, 0.25), ("red", 2.4, 0.25), ("publico", 2.4, 0.25)],
+            "chilena": [("patada", 0.0, 0.35), ("publico", 0.15, 0.28)]}[accion]
+    return [(q, cuando(t), v) for q, t, v in pasa if cuando(t) is not None]
+
+
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
 VUELO_VOLEA = 0.65       # lo que tarda la pelota de una raqueta a la otra en el peloteo de voleas (los dos junto a la red)
 
@@ -346,6 +386,11 @@ def eventos(plan: dict, deporte: str, dur: float) -> list | None:
             ev += [("red", m["red"], 0.3)] if plan.get("porteria") != "sin_red" else []
             ev += [("publico", m["red"] + 0.05, 0.25)]
         return ev
+    if deporte == "futbol" and plan.get("lugar") in ("estadio", "lodo") and plan.get("accion") in CON_NOMBRE:
+        ev = _suenan(plan["accion"], dur)
+        return [e for e in ev if e[0] != "red" or plan.get("porteria") != "sin_red"]
+    if plan.get("lugar") == "hielo" and plan.get("accion") == "maquina":
+        return [("pop", 0.48, 0.3)] if (plan.get("cifra") or {}).get("valor") else []
     if es_peloteo(plan, deporte):      # cada raquetazo (el del rival suena más lejos), el bote del punto y el público
         golpes = voleas(dur)
         gana = golpes[-1][0]
@@ -376,7 +421,8 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
     lugar, accion, obj = plan.get("lugar"), plan.get("accion"), plan.get("objeto")
     if lugar not in SETS and lugar not in CANCHAS:
         out.append(f"lugar {lugar}")
-    if lugar in CANCHAS and accion not in ACCIONES and accion not in JUGADA and lugar not in DE_UN_LUGAR.get(accion, ()):
+    if lugar in CANCHAS and accion not in ACCIONES and accion not in JUGADA and lugar not in DE_UN_LUGAR.get(accion, ()) \
+            and not (accion in CON_NOMBRE and lugar in ("estadio", "lodo") and deporte == "futbol"):
         out.append(f"acción {accion}")
     if obj and obj not in OBJETOS and not _playera_lista(obj) and not bandera_suelta(obj):
         out.append(f"objeto {obj}")
@@ -420,6 +466,20 @@ def alberca(voz: str, cifra: dict) -> dict:
     return {**r, "aparato": "hondo"} if es_hondo else r
 
 
+def hielo(voz: str, plan: dict) -> str | None:
+    """De qué habla la voz en el hielo (sports/hielo_lab3d.py): el concreto que se vería si no lo pintaran, la pintura blanca
+    que le rocían o el disco negro sobre el blanco. La escena señalaba al aire, raspaba nieve y enseñaba el disco contra la
+    tribuna oscura (crítica del 31 dic, 166)."""
+    lugar, accion = plan.get("lugar"), plan.get("accion")
+    if lugar == "hielo" and accion == "senalar" and re.search(r"\btransparente\b|\bconcreto\b|\bcemento\b", voz):
+        return "concreto"
+    if lugar == "hielo" and accion == "trabajar" and re.search(r"\bpintura\b|\bpintan?\b|\broc[ií]an?\b", voz):
+        return "pintura"
+    if lugar == "objeto" and plan.get("objeto") == "disco" and re.search(r"\bnegro\b.*\bblanco\b|\bblanco\b.*\bnegro\b", voz):
+        return "contraste"
+    return None
+
+
 def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None = None) -> dict:
     """El `dibujo` resuelto igual que en el 2D (ilustrado._plan) y lo que Blender necesita y no puede hacer solo:
     la tela de la bandera se pinta aquí con el mismo dibujo del 2D (Blender no tiene cairo). `sigue` es lo que el protagonista
@@ -445,6 +505,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
     if plan.get("lugar") == "tenis" and re.search(RIEGO, sc.get("narration_es", "").lower()):
         plan["riego"] = True                # la voz dice que riegan la cancha: se ve la manguera, el agua y la arcilla mojada
+    if deporte == "hockey" and hielo(sc.get("narration_es", "").lower(), plan):
+        plan["aparato"] = hielo(sc.get("narration_es", "").lower(), plan)
     if plan.get("lugar") == "lodo" and not plan.get("cifra"):
         voz = sc.get("narration_es", "").lower()
         if re.search(r"\btacos\b", voz):
