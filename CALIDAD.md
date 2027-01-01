@@ -260,6 +260,8 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | «Un disco negro sobre hielo blanco» y el disco salía contra la tribuna oscura, redondeado como bala de cañón | 166 escena 3, 31 dic | `hielo_lab3d.disco_en_el_hielo`: caras planas y canto grabado, el mismo disco sobre el concreto y sobre el blanco |
 | La máquina del hielo no existía en 3D: salía el festejo viejo con «ENTY SPORTS» | 166 escena 4, 31 dic | `accion: maquina` (`hielo_lab3d.alisar`), sin marca, con quien la maneja, el agua que deja y su vapor |
 | Pies enterrados en el pasto al quedar sentado o tirado, y la mano de un rival dentro del cuerpo | 129 escena 1, 118 escena 2 y 149 escena 2, en la primera vuelta, 31 dic | los vieron `PIE_BAJO_EL_PISO` y `CUERPOS_SE_ATRAVIESAN`; `jugadas_lab3d._hundidos` apoya los talones |
+| Las franjas claras y negras de los balcones del Azteca rayaban la cabeza de quien cobraba el tiro, desde cualquier cámara | 165 escena 1, control del 31 dic (`LINEA_EN_COYUNTURA`) | `sedes_lab3d._estadio`: de día el canto del balcón va a media luz y su hueco no es negro |
+| La mano que presenta el dato tocaba el número, junto a la bandera y junto a la barra | 171 escena 3 y 168 escena 3, control del 31 dic (`MANO_TOCA_NUMERO`) | el número se corre un poco en `_bandera`; en `_comparacion` quien señala va más lejos y dobla el brazo (`senalar(estira=)`) |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
 

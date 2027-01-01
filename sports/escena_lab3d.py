@@ -501,13 +501,14 @@ def _colgando(s: float, sx: int, t: float, fase: float = 0.0) -> dict:
 
 
 def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = None, balon: float = 0.0, peso: int | None = None,
-            abre: float = 0.47) -> None:
+            abre: float = 0.47, estira: float = 1.0) -> None:
     """Señala `objetivo` (en el mundo) y lo explica, de corrido: ya llega con el brazo arriba, lo estira con un pequeño rebote
     (el codo no se traba), mira lo que señala y luego a la cámara; después baja a media altura con la mano abierta hacia el
     dato, como quien dice «esto», y lo remarca con dos acentos. Antes el brazo se soltaba y volvía a subir igual cada tres
     segundos: se leía como un ciclo que se reinicia (lista del 28 dic, 248). El otro brazo cuelga relajado o, con `balon`
     (su radio), lo lleva bajo el brazo; el peso va en una pierna. `abre` dice cuánto sale hacia un lado la mano abierta: con
-    alguien parado junto, menos, para que no parezca que lo toca."""
+    alguien parado junto, menos, para que no parezca que lo toca. `estira`: con el dato
+    pegado, el brazo se dobla para señalarlo sin tocarlo (168)."""
     s = p.s
     base = p.raiz.location.copy()
     if lado is None:
@@ -515,7 +516,7 @@ def senalar(p, f0: int, f1: int, fps: int, objetivo: Vector, lado: str | None = 
     sx = 1 if lado == "l" else -1
     otro = "r" if lado == "l" else "l"
     quien = CUERPO[_actor(p)]
-    alcance = (quien["brazo"] + quien["antebrazo"]) * 0.955        # el codo queda un poco doblado
+    alcance = (quien["brazo"] + quien["antebrazo"]) * 0.955 * estira        # el codo queda un poco doblado
     hombro = Vector((sx * quien["hombro"][0] * s, quien["hombro"][1] * s, quien["hombro"][2] * s))
     dura = (f1 - f0) / fps
     explica = min(2.7, 0.46 * dura) if dura > 3.4 else 99.0        # cuándo pasa de señalar a explicar
@@ -2689,7 +2690,7 @@ def _bandera(plan, frames, fps):
     abajo_tela = (6.9 if con_cifra else 6.3) - 0.1 - 3.1 * 0.66
     senalar(p, 1, frames, fps, Vector((0.9, -0.4, abajo_tela + 1.0)))
     if con_cifra:
-        _cifra(plan, 1.0, 1.75, fps, maximo=2.55)
+        _cifra(plan, 1.07, 1.75, fps, maximo=2.38)          # con aire para la mano que lo presenta (171)
     return {**PLANO_MEDIO, "ancho": 2.4, "toma": 4, "mira_z": 3.4, "puntos": _marco(-2.2, -1.0, 0.05, 3.9, -0.9)}
 
 
@@ -3296,7 +3297,7 @@ def _comparacion(plan, frames, fps):
     if len(items) < 2 or max(valores) <= 0:
         return None
     ancho, tope = 1.12, 3.3
-    p = P.Personaje("compara", (-1.42, 0.0, 0), 2.1, **P.prota())
+    p = P.Personaje("compara", (-1.72, 0.0, 0), 2.1, **P.prota())
     mayor = valores.index(max(valores))
     altos = [max(0.75, tope * v / max(valores)) for v in valores]
     arriba = 0.0
@@ -3316,8 +3317,8 @@ def _comparacion(plan, frames, fps):
         arriba = max(arriba, E._caja(n)[3])
         if it.get("etiqueta"):
             _letrero(str(it["etiqueta"]), (x, 0.25 - ancho * 0.4 - 0.02, max(0.4, alto - 0.42)), 0.9, 0.5, int((0.8 + 0.25 * k) * fps), fps)
-    senalar(p, 1, frames, fps, Vector((0.12 + 1.3 * mayor, 0.0, altos[mayor] + 0.3)), lado="l")
-    r = {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": _marco(-1.95, 2.0, 0.25, 4.0), "mira_z": 2.6}
+    senalar(p, 1, frames, fps, Vector((0.12 + 1.3 * mayor, 0.0, altos[mayor] + 0.3)), lado="l", estira=0.72)
+    r = {**PLANO_MEDIO, "ancho": 2.0, "toma": 4, "puntos": _marco(-2.22, 2.0, 0.25, 4.0), "mira_z": 2.6}
     if plan.get("palabra"):
         r["palabra_en"] = Vector((0.0, 0.1, max(arriba, 4.1) + AIRE + ALTO_PALABRA / 2))
         r["puntos"].append((0.0, 0.1, r["palabra_en"].z + 0.6))

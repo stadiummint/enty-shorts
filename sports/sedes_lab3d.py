@@ -325,8 +325,11 @@ def _estadio(t: Telon, f: dict) -> None:
         t.banda(v0, v1, curva, asientos, 0.7, 0.95)
         t.gente(v0, v1, curva, colores, 11 + i, 17 - 1.6 * i, f.get("sombreros", False), bufandas=True)
         if i:                                         # la barda del balcón, y su sombra sobre el nivel de abajo
-            t.banda(v1 + 0.010, abajo + 0.004, curva, (30, 30, 42), 0.9, 1.2)
-            t.banda(v1 - 0.002, v1 + 0.013, curva, concreto, 1.15, 0.9)
+            # de día el canto va a media luz y el hueco no es negro: las franjas del Azteca, tan juntas, rayaban la cabeza de
+            # quien cobraba el tiro desde cualquier cámara (165 escena 1, 31 dic)
+            luz = 1.0 if t.noche else 0.78
+            t.banda(v1 + 0.010, abajo + 0.004, curva, (30, 30, 42) if t.noche else (74, 70, 74), 0.9, 1.2)
+            t.banda(v1 - 0.002, v1 + 0.013, curva, concreto, 1.15 * luz, 0.9 * luz)
             t.sombra(abajo, abajo + 0.045, curva, 0.5)
     if "tribuna_aguas" in f.get("hitos", ()):
         _tribuna_aguas(t)
