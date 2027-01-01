@@ -536,13 +536,13 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- No es un error: en los largos de Sports los números salen solos, sin palabra en español, porque el mismo video lleva el doblaje en inglés
+  (SM, 1 ene). No se vuelve a marcar ni a proponer.
 - Revisión del 31 dic, visto y sin corregir. Stories: la voz dice «hasta el camino» y el bosque no tiene camino («Alto, mira y escucha»; en la
   cola, 140 habla del «caminito» de fresas); Kiki empuja a Enty desde muy arriba y el «pedacito» que cae es una manzana entera («Kiki empujó a Enty»);
   en la última escena de «El abecedario completo» Nubi toca el sol y se encima con Lumi; Queso, Waffle, Yoyo y Montaña siguen siendo formas de color.
   Sports: la K del ponche nunca se ve al revés ni en las tribunas; en los trajes de natación no se ven el traje completo ni el que va de la cintura a
-  la rodilla; al golf le faltan el búnker de arena y la rampa; las poses de los largos se repiten. En «11 porqués del béisbol» los números
-  salen sin la palabra que dice qué cuentan (1.12, 4596, 24): el mismo video lleva el doblaje en inglés y `guion._neutral` no deja escribir
-  palabras en español. Ponerlas pide que SM cambie esa regla; la escena 3D ya acepta `etiqueta` y se midió que cabe.
+  la rodilla; al golf le faltan el búnker de arena y la rampa; las poses de los largos se repiten.
 - Revisión del 30 dic, visto y sin corregir. Sports: el del ring nunca enseña el ring ni las cuerdas; en el de los ciclistas faltan la
   caída y el masaje; «por la oscuridad» sale a pleno sol (nueve entradas); el número tapa parte de la canasta de 1891
   (`sedes._springfield`) y Naismith sale con una segunda canasta flotando; en la alberca se ven 3 carriles aunque la voz diga 10. Largo
@@ -613,7 +613,7 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 - Sports 2D (revisión del 22 dic): el maratón corre en pista de estadio, no en la calle; en `alberca` casi todas las escenas
   tienen el mismo encuadre.
 - Largos de Sports (revisión del 22 dic, «9 datos de los Juegos Olímpicos»): los datos con `deporte: general` salen con balón y
-  portería de fútbol, y algunos números salen sin la palabra que dice qué son.
+  portería de fútbol.
 - Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha
   y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
 - Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano`, `balon_1930` y

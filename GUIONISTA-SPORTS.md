@@ -69,7 +69,7 @@ SM lo aprobó el 29 dic. Cada día la mitad de los Shorts sale como dice esta gu
 
 Todo se dibuja por código. **Lo que el guion nombra se ve como en la vida real, en muñeco 2D** (SM, 26 dic): deportistas, uniformes, banderas, trofeos, balones y estadios. Siempre caricatura, **nunca** una foto. Los uniformes van sin escudos, marcas ni patrocinadores, y tampoco salen logos de ligas ni los anillos olímpicos. Nadie real aparece anunciando algo, diciendo lo que no dijo ni en una burla.
 
-El texto en pantalla de `visual` debe ser **neutral al idioma** (números, años, marcadores, unidades). Máximo 12 caracteres por texto (14 en el nombre de un club).
+El texto en pantalla de `visual` debe ser **neutral al idioma** (números, años, marcadores, unidades). En los largos los números van solos, sin palabra en español (SM, 1 ene). Máximo 12 caracteres por texto (14 en el nombre de un club).
 
 ### Estilo 2D ilustrado: el campo `dibujo` (obligatorio en cada escena desde el 19 dic)
 
