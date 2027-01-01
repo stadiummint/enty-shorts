@@ -245,7 +245,8 @@ class Reintento3D(unittest.TestCase):
         casos = [("futbol", {"lugar": "estadio", "accion": "senalar", "porteria": True}, {"area": "media_luna"}, "La media luna solo sirve en el penal."),
                  ("futbol", {"lugar": "estadio", "accion": "festejar"}, {"accion": "maroma"}, "Los festejaba con una maroma."),
                  ("atletismo", {"lugar": "pista", "accion": "correr"}, {"foso": True}, "Hoy son vallas y un foso con agua."),
-                 ("ciclismo", {"lugar": "carretera"}, {"peloton": True}, "Todos ruedan muy pegados.")]
+                 ("ciclismo", {"lugar": "carretera"}, {"peloton": True}, "Todos ruedan muy pegados."),
+                 ("ciclismo", {"lugar": "carretera", "moto": True}, {"velodromo": True}, "La carrera se llama keirin.")]
         for deporte, plan, pide, voz in casos:
             plan = {**plan, "_deporte": deporte}
             self.assertIn("VOZ_SIN_DIBUJO", reglas(plan, voz), voz)

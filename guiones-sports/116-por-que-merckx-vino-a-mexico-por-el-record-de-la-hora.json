@@ -48,7 +48,9 @@
           "valor": "2000",
           "etiqueta": "METROS",
           "etiqueta_en": "METERS"
-        }
+        },
+        "velodromo": "aire_libre",
+        "solo": true
       },
       "sonido": "golpe"
     },
@@ -78,7 +80,9 @@
           "valor": "49.4",
           "etiqueta": "KILÓMETROS",
           "etiqueta_en": "KILOMETERS"
-        }
+        },
+        "velodromo": "aire_libre",
+        "solo": true
       },
       "sonido": "publico"
     },
@@ -89,7 +93,9 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "velodromo": "aire_libre",
+        "solo": true
       },
       "sonido": "campana"
     }

@@ -82,6 +82,8 @@ VOZ_PIDE = [
     # revisión del 28 dic: la voz decía «sin red» y se veía el aro con red; en la cola, 092 y 079
     (r"\bsin red\b", "basquet", "`lugar: objeto` con `objeto: canasta_sin_red`", lambda p: p.get("objeto") == "canasta_sin_red"),
     (r"durazno|canastas? con fondo|tenía fondo", "basquet", "`objeto: canasta_duraznos`", lambda p: p.get("objeto") == "canasta_duraznos"),
+    # revisión del 31 dic: el keirin y las bicis de pista salían en una carretera de campo
+    (r"vel[oó]dromo|keirin", "ciclismo", "`velodromo: true` en `carretera` (en todas las escenas de la pista)", lambda p: p.get("lugar") != "carretera" or p.get("velodromo")),
     (r"bajo los ojos", "americano", "`pintura_ojos: true`", lambda p: bool(p.get("pintura_ojos"))),
     # revisión del 29 dic: la media luna, el foso y el pelotón que la voz explica nunca salieron en pantalla
     (r"media luna", "futbol", "`porteria: true` con `area: media_luna`", lambda p: p.get("lugar") != "estadio" or (p.get("porteria") and p.get("area") == "media_luna")),

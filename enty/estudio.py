@@ -463,7 +463,8 @@ def _picos(w0, w, y, alto, paso, rnd, abajo: bool) -> str:
 
 
 @lru_cache(maxsize=4)
-def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, cielo: str, escala: float) -> dict[str, Capa]:
+def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, cielo: str, escala: float,
+           lirios: bool = True) -> dict[str, Capa]:
     rnd = random.Random(semilla)
     w0, w = -MARGEN, BG_W + 2 * MARGEN
     a, b, c = (CIELO_NUBLADO if nublado else CIELO)[hora]
@@ -627,7 +628,8 @@ def _capas(lugar: str, hora: str, semilla: int, nublado: bool, ocupado: tuple, c
         cajas.append((cx - medio, cy - 110, cx + medio, cy + 230))
         p.append(f'<ellipse cx="{cx}" cy="{cy + 8}" rx="{medio + 20}" ry="122" fill="{_mezcla(c2, INK, .35)}"/><ellipse cx="{cx}" cy="{cy}" rx="{medio}" ry="110" fill="{agua}" stroke="{INK}" stroke-width="9"/>'
                  f'<ellipse cx="{cx + 30}" cy="{cy - 26}" rx="{medio - 90}" ry="62" fill="{_mezcla(agua, c, .55)}" opacity=".6"/>')
-        for x, y, r in [(cx - 160, cy - 10, 70), (cx + 190, cy + 20, 60)]:
+        # con hojas en la escena no hay hojas de lirio: «una, dos, tres» hojitas se contaban como cinco (31 dic)
+        for x, y, r in [(cx - 160, cy - 10, 70), (cx + 190, cy + 20, 60)] if lirios else ():
             p.append(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .31:.0f}" fill="{_tono("#5CC93C", hora)}" stroke="{INK}" stroke-width="6"/>')
 
     def adorno(an, al, y0, y1, s0, s1):
@@ -933,7 +935,8 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     ocupado = ocupado_suelo(props, chars) + tuple((int(float(o["x"]) * BG_W - 330), GROUND_Y - 60, int(float(o["x"]) * BG_W + 330), GROUND_Y + 130) for o in casita)
     lienzo = Image.new("RGBA", (config.WIDTH, config.HEIGHT))
     lugar = lugar if lugar in LUGARES else "jardin"
-    capas = _capas(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""), round(max(plan[0]) * config.WIDTH / BG_W, 3))
+    capas = _capas(lugar, hora, semilla, sin_sol(esc), ocupado, esc.get("cielo", ""), round(max(plan[0]) * config.WIDTH / BG_W, 3),
+                   not any(o.get("nombre") == "hoja" for o in spec.get("objetos", [])))
     viento = 0.006 * math.sin(2 * math.pi * t / 4.2 + n)
     capas["cielo"].pegar(lienzo, cam)
     nubi = next(((float(c["x"]) * BG_W - ancho("nubi", c) / 2 - 30, b - _alto(c) * (1 - VISIBLE["nubi"][0]) - 30,

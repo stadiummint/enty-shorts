@@ -153,13 +153,17 @@ def _thing(name, c):
                 f'<path d="M140 35 Q150 10 160 35" stroke="{INK}" stroke-width="7" fill="none"/>'
                 f'<path d="M132 122 L168 122 L150 145Z" fill="#FF9F43" {S}/>' + _eyes(122, 178, 95, 11) + _cheeks(105, 195, 125, 9)
                 + f'<path d="M70 185 Q40 175 50 215" stroke="{INK}" stroke-width="8" fill="none"/>')
-    if name == "rana":
+    if name in ("rana", "rana_seria", "rana_asustada"):   # la voz decía «suspiró» y la ranita seguía sonriendo (31 dic)
         c = c or COLORES["verde"]
+        boca = {"rana": f'<path d="M80 185 Q150 240 220 185" stroke="{INK}" stroke-width="8" fill="#FF8FA3"/>',
+                "rana_seria": f'<path d="M100 212 Q150 184 200 212" stroke="{INK}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+                              f'<path d="M62 52 L120 74 M238 52 L180 74" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>',
+                "rana_asustada": f'<ellipse cx="150" cy="208" rx="30" ry="34" fill="#C2476A" {S}/>'}[name]
         return (f'<ellipse cx="150" cy="185" rx="125" ry="90" fill="{c}" {S}/>'
                 f'<circle cx="95" cy="95" r="42" fill="{c}" {S}/><circle cx="205" cy="95" r="42" fill="{c}" {S}/>'
                 f'<circle cx="95" cy="95" r="22" fill="#fff"/><circle cx="205" cy="95" r="22" fill="#fff"/>'
                 f'<circle cx="98" cy="100" r="12" fill="{INK}"/><circle cx="208" cy="100" r="12" fill="{INK}"/>'
-                f'<path d="M80 185 Q150 240 220 185" stroke="{INK}" stroke-width="8" fill="#FF8FA3"/>' + _cheeks(60, 240, 165, 12))
+                + boca + _cheeks(60, 240, 165, 12))
     if name in ("gato", "perro", "conejo", "oso"):
         base = {"gato": "#FFB86B", "perro": "#C8955F", "conejo": "#F2F2F7", "oso": "#A0703E"}[name]
         c = c or base
@@ -237,6 +241,90 @@ def _thing(name, c):
                 f'<path d="M50 175 Q75 195 100 175 Q125 195 150 175 Q175 195 200 175 Q225 195 250 175" stroke="#fff" stroke-width="14" fill="none"/>'
                 f'<rect x="140" y="80" width="20" height="60" rx="5" fill="#8FD8FF" {S}/>'
                 f'<path d="M150 40 Q165 60 150 78 Q135 60 150 40Z" fill="#FFB627" {S}/>')
+    # palabras de las letras que salían sin dibujo o con otro en su lugar (revisión del 31 dic, «El abecedario completo»)
+    if name == "isla":
+        return (f'<circle cx="150" cy="150" r="125" fill="#DDF4FF" {S}/><path d="M28 178 A125 125 0 0 0 272 178Z" fill="#4CC9F0" {S}/>'
+                f'<path d="M62 205 Q150 120 238 205 Q150 232 62 205Z" fill="{c or "#F2C572"}" {S}/>'
+                f'<path d="M142 172 Q138 120 162 84 L176 90 Q156 124 160 172Z" fill="#A0703E" {S}/>'
+                + "".join(f'<path d="M168 86 Q{a} {b} {x} {y} Q{d} {e} 168 86Z" fill="#5CC93C" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                          for a, b, x, y, d, e in ((120, 50, 88, 92, 128, 76), (140, 28, 108, 50, 148, 58), (200, 30, 228, 54, 190, 60), (222, 58, 242, 100, 206, 80)))
+                + '<path d="M70 236 q14 -12 28 0 t28 0 M170 246 q14 -12 28 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    if name == "jugo":
+        return (f'<path d="M168 110 L196 22 L232 22" stroke="{INK}" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 110 L196 22 L232 22" stroke="#FF5A5F" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path d="M70 80 L230 80 L208 280 L92 280Z" fill="#EAF8FF" {S}/><path d="M80 122 L220 122 L204 270 L97 270Z" fill="{c or "#FF9F43"}"/><path d="M70 80 L230 80 L208 280 L92 280Z" fill="none" {S}/>'
+                f'<circle cx="76" cy="84" r="44" fill="#FF9F43" {S}/><circle cx="76" cy="84" r="30" fill="#FFD9A0"/><path d="M76 56 V112 M50 70 L102 98 M102 70 L50 98" stroke="#FF9F43" stroke-width="6"/>'
+                + _eyes(128, 176, 180, 11) + _smile(152, 202, 26))
+    if name == "nariz":      # una carita con la nariz grande: sola no se entiende
+        piel = c or "#F6C59A"
+        return (f'<circle cx="150" cy="155" r="122" fill="{piel}" {S}/><path d="M44 110 Q70 20 150 24 Q232 20 256 110 Q200 58 150 66 Q98 58 44 110Z" fill="#6B4226" {S}/>'
+                + _eyes(96, 204, 128, 13) + f'<path d="M138 138 Q150 126 162 138 Q164 162 184 176 Q196 206 166 207 Q150 217 134 207 Q104 206 116 176 Q136 162 138 138Z" fill="#FF8F7A" {S}/>'
+                f'<path d="M130 196 h3 M167 196 h3" {S}/>' + _smile(150, 232, 40) + _cheeks(72, 228, 188, 11))
+    if name == "tambor":
+        a = c or COLORES["rojo"]
+        return (f'<path d="M40 30 L150 100 M260 30 L170 105" stroke="{INK}" stroke-width="22" stroke-linecap="round"/><path d="M40 30 L150 100 M260 30 L170 105" stroke="#E0A060" stroke-width="9" stroke-linecap="round"/>'
+                f'<path d="M40 130 V225 A110 46 0 0 0 260 225 V130Z" fill="{a}" {S}/><path d="M42 145 L78 258 L114 168 L150 270 L186 168 L222 258 L258 145" stroke="#FFD23F" stroke-width="9" fill="none" stroke-linejoin="round"/>'
+                f'<ellipse cx="150" cy="130" rx="110" ry="46" fill="#FFF4E0" {S}/><circle cx="152" cy="106" r="15" fill="#E0A060" {S}/><circle cx="168" cy="112" r="15" fill="#E0A060" {S}/>')
+    if name == "tren":
+        a = c or COLORES["rojo"]
+        return (f'<circle cx="92" cy="28" r="17" fill="#fff" {S}/><circle cx="52" cy="20" r="11" fill="#fff" {S}/><path d="M72 120 L64 62 H112 L104 120Z" fill="#FFD23F" {S}/>'
+                f'<rect x="38" y="112" width="140" height="100" rx="22" fill="{a}" {S}/><rect x="160" y="48" width="112" height="164" rx="12" fill="{COLORES["azul"] if a != COLORES["azul"] else COLORES["verde"]}" {S}/>'
+                f'<rect x="184" y="74" width="64" height="58" rx="8" fill="#DDF4FF" {S}/><path d="M146 42 H286" stroke="{INK}" stroke-width="18" stroke-linecap="round"/>'
+                f'<path d="M36 200 L10 240 H60Z" fill="#FFD23F" {S}/>'
+                + "".join(f'<circle cx="{x}" cy="236" r="{r}" fill="{INK}"/><circle cx="{x}" cy="236" r="{r * .45:.0f}" fill="#FFD23F"/>' for x, r in ((88, 30), (152, 30), (226, 42)))
+                + _eyes(76, 116, 152, 11) + _smile(96, 174, 24))
+    if name == "hormiga":
+        a = c or "#B5523B"
+        return (f'<path d="M150 175 L118 250 M165 178 L165 258 M180 175 L214 250" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><path d="M62 92 Q50 44 24 38 M92 86 Q98 42 122 32" stroke="{INK}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+                f'<ellipse cx="234" cy="158" rx="56" ry="46" fill="{a}" {S}/><ellipse cx="162" cy="160" rx="34" ry="28" fill="{a}" {S}/><circle cx="82" cy="138" r="58" fill="{a}" {S}/>'
+                f'<circle cx="24" cy="38" r="9" fill="{INK}"/><circle cx="122" cy="32" r="9" fill="{INK}"/>' + _eyes(60, 102, 128, 12) + _smile(80, 156, 26) + _cheeks(42, 120, 152, 8))
+    if name == "jirafa":
+        a, m = c or "#FFD166", "#B5743A"
+        return (f'<path d="M176 290 L160 120 L232 120 L262 290Z" fill="{a}" {S}/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{m}"/>' for x, y, r in ((204, 168, 13), (190, 210, 12), (228, 216, 15), (206, 258, 14), (242, 268, 11)))
+                + f'<path d="M140 52 V16 M186 46 V12" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><circle cx="140" cy="14" r="11" fill="{m}" {S}/><circle cx="186" cy="12" r="11" fill="{m}" {S}/>'
+                f'<path d="M228 74 Q270 50 282 74 Q264 102 226 96Z" fill="{a}" {S}/><path d="M110 60 Q170 20 226 62 Q250 112 206 140 Q160 160 90 158 Q44 156 42 124 Q46 96 84 94 Q96 90 110 60Z" fill="{a}" {S}/>'
+                f'<path d="M84 94 Q46 96 42 124 Q44 156 90 158 Q112 158 120 128 Q112 94 84 94Z" fill="#FFF0CC" {S}/><circle cx="64" cy="114" r="5" fill="{INK}"/><circle cx="88" cy="112" r="5" fill="{INK}"/>'
+                + _eyes(140, 190, 88, 13) + _smile(80, 134, 26) + _cheeks(168, 210, 122, 9))
+    if name == "vaca":
+        a = c or "#FFFFFF"
+        return (f'<path d="M84 66 Q60 50 66 18 Q96 26 112 52Z M216 66 Q240 50 234 18 Q204 26 188 52Z" fill="#FFF0CC" {S}/>'
+                f'<ellipse cx="42" cy="104" rx="38" ry="22" fill="{a}" {S} transform="rotate(14 42 104)"/><ellipse cx="258" cy="104" rx="38" ry="22" fill="{a}" {S} transform="rotate(-14 258 104)"/>'
+                f'<path d="M70 110 Q72 44 150 44 Q228 44 230 110 L222 210 Q150 260 78 210Z" fill="{a}" {S}/><path d="M160 48 Q224 50 226 112 L222 152 Q166 150 160 48Z" fill="#4A4E69"/><path d="M70 110 Q72 44 150 44 Q228 44 230 110 L222 210 Q150 260 78 210Z" fill="none" {S}/>'
+                f'<ellipse cx="150" cy="222" rx="92" ry="58" fill="#FFB3C6" {S}/><ellipse cx="118" cy="206" rx="9" ry="12" fill="{INK}"/><ellipse cx="182" cy="206" rx="9" ry="12" fill="{INK}"/>'
+                f'<circle cx="196" cy="128" r="22" fill="#fff"/>' + _eyes(106, 196, 128, 14) + _smile(150, 240, 50))
+    if name == "zapato":
+        a = c or COLORES["rojo"]
+        return (f'<path d="M50 70 L140 62 Q150 130 214 146 Q282 160 282 218 L282 232 L36 232 Q44 150 50 70Z" fill="{a}" {S}/><path d="M232 152 Q284 168 282 226 L222 226 Q212 182 232 152Z" fill="#fff" {S}/>'
+                f'<rect x="26" y="222" width="264" height="34" rx="17" fill="#fff" {S}/><path d="M50 70 L140 62 L142 88 L48 96Z" fill="#FFD23F" {S}/>'
+                f'<path d="M132 116 L172 100 M146 142 L188 122 M168 162 L206 142" stroke="{INK}" stroke-width="18" stroke-linecap="round"/><path d="M132 116 L172 100 M146 142 L188 122 M168 162 L206 142" stroke="#fff" stroke-width="7" stroke-linecap="round"/>')
+    if name in ("zorro", "lobo"):
+        a = c or {"zorro": "#FF8A3D", "lobo": "#8E9AB5"}[name]
+        oreja = {"zorro": "#FFF4E0", "lobo": "#5C6784"}[name]
+        return (f'<path d="M44 140 L42 18 L134 74Z M256 140 L258 18 L166 74Z" fill="{a}" {S}/><path d="M66 96 L64 54 L98 76Z M234 96 L236 54 L202 76Z" fill="{oreja}"/>'
+                f'<path d="M40 138 Q60 62 150 62 Q240 62 260 138 Q262 170 232 188 Q196 212 150 272 Q104 212 68 188 Q38 170 40 138Z" fill="{a}" {S}/>'
+                f'<path d="M48 160 Q104 150 150 204 Q196 150 252 160 Q246 180 232 188 Q196 212 150 272 Q104 212 68 188 Q54 180 48 160Z" fill="#FFF8EC"/><path d="M40 138 Q60 62 150 62 Q240 62 260 138 Q262 170 232 188 Q196 212 150 272 Q104 212 68 188 Q38 170 40 138Z" fill="none" {S}/>'
+                + _eyes(104, 196, 138, 14) + f'<ellipse cx="150" cy="252" rx="19" ry="14" fill="{INK}"/>'
+                + (f'<path d="M118 106 L84 100 M182 106 L216 100" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><ellipse cx="150" cy="222" rx="13" ry="16" fill="{INK}"/>' if name == "lobo" else _smile(150, 222, 30)) + _cheeks(74, 226, 176, 10))
+    if name == "mesa":
+        a = c or "#C98B52"
+        return (f'<path d="M62 130 L50 282 M238 130 L250 282" stroke="{INK}" stroke-width="34" stroke-linecap="round"/><path d="M62 130 L50 282 M238 130 L250 282" stroke="{a}" stroke-width="17" stroke-linecap="round"/>'
+                f'<rect x="46" y="128" width="208" height="38" fill="{a}" {S}/><rect x="14" y="92" width="272" height="42" rx="16" fill="{a}" {S}/><path d="M44 112 H150 M180 112 H220" stroke="{INK}" stroke-width="5" opacity=".35" stroke-linecap="round"/>'
+                f'<path d="M122 92 L132 44 H168 L178 92Z" fill="#8FD8FF" {S}/><path d="M150 44 Q142 18 150 6" stroke="#3E9C4A" stroke-width="9" fill="none"/><circle cx="150" cy="14" r="17" fill="#FF8FC7" {S}/>')
+    if name == "silla":
+        a = c or "#C98B52"
+        return (f'<path d="M92 190 V284 M222 190 V284" stroke="{INK}" stroke-width="32" stroke-linecap="round"/><path d="M92 190 V284 M222 190 V284" stroke="{a}" stroke-width="15" stroke-linecap="round"/>'
+                f'<path d="M84 22 V180 M196 22 V160" stroke="{INK}" stroke-width="34" stroke-linecap="round"/><path d="M84 22 V180 M196 22 V160" stroke="{a}" stroke-width="17" stroke-linecap="round"/>'
+                f'<rect x="76" y="36" width="128" height="32" rx="8" fill="{a}" {S}/><rect x="76" y="92" width="128" height="32" rx="8" fill="{a}" {S}/><path d="M70 160 H206 L246 200 H76Z" fill="#FF8FA3" {S}/><rect x="68" y="196" width="184" height="24" rx="10" fill="{a}" {S}/>')
+    if name == "pulpo":
+        a = c or "#B98CFF"
+        pies = ((70, 190, 20, 230, 44, 272), (104, 200, 76, 250, 98, 282), (150, 205, 136, 260, 154, 286), (196, 200, 224, 250, 202, 282), (230, 190, 280, 230, 256, 272))
+        d = " ".join(f"M{x1} {y1} Q{x2} {y2} {x3} {y3}" for x1, y1, x2, y2, x3, y3 in pies)
+        return (f'<path d="{d}" stroke="{INK}" stroke-width="46" fill="none" stroke-linecap="round"/><path d="{d}" stroke="{a}" stroke-width="28" fill="none" stroke-linecap="round"/>'
+                f'<path d="M44 190 Q30 24 150 24 Q270 24 256 190 Q150 236 44 190Z" fill="{a}" {S}/>' + _eyes(108, 192, 120, 16) + _smile(150, 150, 40) + _cheeks(78, 222, 156, 12))
+    if name == "leon":
+        melena = "".join(f'<circle cx="{150 + 92 * math.cos(k * math.pi / 6):.0f}" cy="{150 + 92 * math.sin(k * math.pi / 6):.0f}" r="40" fill="#C8692B" {S}/>' for k in range(12))
+        a = c or "#FFC65C"
+        return (melena + '<circle cx="150" cy="150" r="104" fill="#C8692B"/>' + f'<circle cx="92" cy="84" r="22" fill="{a}" {S}/><circle cx="208" cy="84" r="22" fill="{a}" {S}/><circle cx="150" cy="156" r="86" fill="{a}" {S}/>'
+                + _eyes(114, 186, 140, 13) + f'<ellipse cx="150" cy="196" rx="40" ry="28" fill="#FFF4E0"/><path d="M134 172 H166 L150 190Z" fill="{INK}" {S}/><path d="M150 190 V202 M124 200 Q138 216 150 202 Q162 216 176 200" stroke="{INK}" stroke-width="6" fill="none" stroke-linecap="round"/>' + _cheeks(88, 212, 178, 10))
     if name == "pelota":
         return prop_svg_inline("pelota", 150, 265, 2.0, color=c)
     return None
@@ -244,7 +332,9 @@ def _thing(name, c):
 
 THINGS = ("pelota", "globo", "sol", "luna", "nube", "gota", "arcoiris", "pez", "mariposa", "abeja", "mariquita", "caracol",
           "pollito", "rana", "gato", "perro", "conejo", "oso", "pato", "platano", "uva", "naranja", "pera", "sandia",
-          "zanahoria", "copo", "diente", "casa", "carro", "arbol", "lapiz", "pastel", "castillo")
+          "zanahoria", "copo", "diente", "casa", "carro", "arbol", "lapiz", "pastel", "castillo",
+          "isla", "jugo", "nariz", "tambor", "tren", "hormiga", "jirafa", "vaca", "zapato", "zorro", "lobo", "mesa", "silla",
+          "pulpo", "leon", "rana_seria", "rana_asustada")
 SIN_COLOR = ("arcoiris", "copo", "diente")   # piden color y no lo toman
 # Los objetos de los Shorts también sirven (manzana, fresa, estrella, flor, hongo, hoja, regalo, libro…).
 PROPS_OK = ("semilla", "manzana", "regalo", "flor", "hongo", "hoja", "cometa", "piedra", "fresa", "concha", "libro", "farol")

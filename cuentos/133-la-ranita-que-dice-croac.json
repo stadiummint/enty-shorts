@@ -95,7 +95,7 @@
       ],
       "objetos": [
         {
-          "nombre": "rana",
+          "nombre": "rana_asustada",
           "x": 0.78,
           "tamano": "normal",
           "lugar": "suelo"
