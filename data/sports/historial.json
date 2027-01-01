@@ -1313,7 +1313,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "control"
-    }
+    },
+    "miniatura_en": "2027-01-01T22:25:26Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2027-01-01",
