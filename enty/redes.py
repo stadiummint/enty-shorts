@@ -31,6 +31,7 @@ RUPLOAD = "https://rupload.facebook.com"
 PAGE_ID = os.getenv("META_PAGE_ID", "1480647461804664")
 IG_ID = os.getenv("META_IG_USER_ID", "17841422678573301")
 RELEASE_TAG = "videos"
+RELEASE_URL = f"https://github.com/{os.getenv('GITHUB_REPOSITORY', 'stadiummint/enty-shorts')}/releases/download/{RELEASE_TAG}"
 YT_CANAL = "youtube.com/@EntyStories"
 
 
@@ -204,24 +205,30 @@ def facebook_video(video: Path, title: str, text: str) -> str:
 
 
 def instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
-    """Instagram a veces falla al recibir el archivo ("ProcessingFailedError"); se reintenta con un contenedor nuevo."""
+    """Instagram baja el video del release (el repositorio es público). Subirle el archivo es solo el respaldo: Meta lo
+    rechaza seguido con "ProcessingFailedError" aunque el video esté bien (31 dic: 34 rechazos en 6 corridas)."""
     for intento in range(3):
         try:
-            return _instagram_reel(video, text, seconds)
+            return _instagram_reel(video, text, seconds, por_enlace=intento < 2)
         except RuntimeError as exc:
-            if intento == 2 or "ProcessingFailedError" not in str(exc) and "ig subir" not in str(exc):
+            # solo se repite si no recibió el video: si falló al publicar, repetir podría dejar el Reel dos veces
+            if intento == 2 or not any(m in str(exc) for m in ("[ig subir]", "no pudo procesar")):
                 raise
             print(f"   Instagram falló al recibir el video; reintento en {30 * (intento + 1)} s", flush=True)
             time.sleep(30 * (intento + 1))
 
 
-def _instagram_reel(video: Path, text: str, seconds: float | None = None) -> str:
+def _instagram_reel(video: Path, text: str, seconds: float | None, por_enlace: bool) -> str:
     tok = _token()
-    cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"},
-                                data={"media_type": "REELS", "caption": text, "access_token": tok,
-                                      # portada: la escena final, con todos los amigos juntos y felices
-                                      "thumb_offset": str(int(max(1.5, (seconds or 4) - 2.5) * 1000))},
-                                timeout=60), "ig contenedor")
+    datos = {"media_type": "REELS", "caption": text, "access_token": tok,
+             # portada: la escena final, con todos los amigos juntos y felices
+             "thumb_offset": str(int(max(1.5, (seconds or 4) - 2.5) * 1000))}
+    if por_enlace:
+        datos["video_url"] = f"{RELEASE_URL}/{video.name}"
+        cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", data=datos, timeout=60), "ig contenedor")
+        return _ig_wait_publish(cont["id"])
+    cont = _check(requests.post(f"{GRAPH}/{IG_ID}/media", params={"upload_type": "resumable"}, data=datos, timeout=60),
+                  "ig contenedor")
     cid = cont["id"]
     size = video.stat().st_size
     _check(requests.post(cont.get("uri") or f"{RUPLOAD}/ig-api-upload/v27.0/{cid}",
