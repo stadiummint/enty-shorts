@@ -1,8 +1,8 @@
 name: Stories · Prueba de Short en 3D (no publica)
 
 # Arma un cuento en 3D (voces → pedazos en varias máquinas → montaje) y lo deja en el release "pruebas-stories".
-# No sube nada a YouTube ni a Facebook y no tiene acceso a las cuentas. Se corre a mano o, en una rama de trabajo,
-# al cambiar enty/tresd/muestra.txt (la ruta del cuento que se prueba).
+# No sube nada a YouTube ni a Facebook y no tiene acceso a las cuentas. Se corre a mano, entre las 2 y las 11 PM:
+# en la madrugada y la mañana las máquinas son para los Shorts de Enty Sports.
 on:
   workflow_dispatch:
     inputs:
@@ -10,9 +10,6 @@ on:
         description: "Cuento a probar (ruta)"
         required: true
         default: cuentos/150-estatuas-kiki.json
-  push:
-    branches: ["claude/**"]
-    paths: ["enty/tresd/muestra.txt"]
 
 permissions:
   contents: write
@@ -48,7 +45,7 @@ jobs:
         env:
           PEDIDO: ${{ inputs.cuento }}
         run: |
-          c="${PEDIDO:-$(cat enty/tresd/muestra.txt)}"
+          c="$PEDIDO"
           echo "cuento=$c" >> "$GITHUB_OUTPUT"
           python -m enty.tresd.trozos preparar --cuento "$c"
       - uses: actions/upload-artifact@v4

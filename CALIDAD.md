@@ -893,6 +893,9 @@ Arma cada escena en Blender sin renderizarla y, en cuatro momentos, lanza rayos 
 Corregido al construirlo, mirando cuadros fijos: ojos cerrados que dejaban ver la pupila; quien habla triste parecía sonreír; estrellas dentro del
 hueco de la luna; el resplandor de Lumi cortado por el piso; las sombras de la cueva no se veían (les faltaba su círculo de luz).
 
+Muestra completa (cuento 150, 1 ene, sin publicar): 1,252 cuadros, 0 errores en el control, audio a -16.2 LUFS. En GitHub cada cuadro tarda 14 s
+en promedio (de 10 a 18 según la máquina): los 7 Shorts de un día son unas 37 horas de máquina, cerca de 2 horas y media con 14 a la vez.
+
 ## Programación (qué corre y a qué hora)
 
 Los horarios de GitHub están en un solo archivo, `salud/programa.py`, y el Reloj de Enty (`reloj.yml`) es el único
