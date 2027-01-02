@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -130,6 +131,13 @@ def elenco(guion: dict) -> list[dict]:
     for d, p in zip(out, planes):
         if medida and p.get("lugar") == "taller":
             d["medida"] = medida
+    # las escenas seguidas en un mismo lugar van en un mismo bloque: la cámara no brinca al otro lado de la cancha entre una y
+    # otra (la raya se inclinaba al revés de una a la siguiente: lista del 28 dic, 224)
+    bloque, donde = -1, None
+    for d, p in zip(out, planes):
+        if (p.get("lugar"), p.get("sede")) != donde:
+            bloque, donde = bloque + 1, (p.get("lugar"), p.get("sede"))
+        d["bloque"] = bloque
     # «…y Argelia quedó fuera»: el equipo que la voz deja fuera se ve irse. Es el rival del Short que lleva ese nombre
     equipo = next((p["equipo"] for p in planes if isinstance(p.get("equipo"), str) and p["equipo"]), "")
     rivales = {p["rival"] for p in planes if isinstance(p.get("rival"), str) and p["rival"]}
@@ -182,6 +190,64 @@ def short_de_epoca(equipo: str | None) -> str | None:
     return "corto" if m and SHORT_CORTO[0] <= int(m.group(1)) <= SHORT_CORTO[1] else None
 
 
+# Lo que distingue a un uniforme de su época y las fichas del 2D no traen (lista del 28 dic: 112, 117, 122, 123 y 218). Visto
+# en cuadros de Alemania-Austria y Alemania-Argelia de 1982 (YouTube, 30 dic): Alemania, franjas negras del cuello a la orilla
+# de la manga; Austria, las mismas en blanco y el puño blanco; Argelia, costados blancos con rayitas verdes en la playera y en
+# el short. Las franjas van de dos en dos: tres serían las de una marca, y las marcas quedan fuera (regla de SM)
+FRANJAS = 2
+DETALLES_DE_EPOCA = {
+    "GER-1982": {"franjas": "#16161c"},
+    "AUT-1982": {"franjas": "#f7f7f5", "puno": "#f7f7f5"},
+    "ALG-1982": {"franjas": "#127a45", "costados": "#f7f7f5", "raya_costado": "#127a45", "costado_short": "#f7f7f5"},
+}
+
+
+# la cara y el cuerpo de quien juega sin nombre: ninguno igual a otro de la misma escena (lista del 28 dic, 13 y 14). `ancho`
+# es la complexión (complexion_lab3d); `cejas`, su grosor
+SIN_NOMBRE = (
+    {"ancho": 1.0, "cara": 1.0, "nariz": 1.0, "quijada": 0.62, "cejas": 1.0},
+    {"ancho": 0.92, "cara": 0.92, "nariz": 1.35, "quijada": 0.54, "cejas": 0.8},
+    {"ancho": 1.10, "cara": 1.06, "nariz": 0.88, "quijada": 0.74, "cejas": 1.35},
+    {"ancho": 0.97, "cara": 0.97, "nariz": 1.2, "quijada": 0.70, "cejas": 1.15},
+    {"ancho": 1.13, "cara": 1.03, "nariz": 1.4, "quijada": 0.66, "cejas": 1.0},
+    {"ancho": 0.94, "cara": 1.04, "nariz": 0.92, "quijada": 0.56, "cejas": 0.9},
+    {"ancho": 1.05, "cara": 0.94, "nariz": 1.1, "quijada": 0.76, "cejas": 1.25},
+)
+
+
+# la cara a la que pasa un momento quien lleva mucho con la misma, y de la que regresa
+VECINA = {"amable": "explica", "sonrisa": "amable", "explica": "amable", "feliz": "sonrisa", "risa": "feliz"}
+MISMA_CARA = 2.8                        # segundos: lo más que alguien se queda con la misma
+
+
+def rasgos(f: dict) -> dict:
+    """Las proporciones de la ficha del 2D (cara, quijada, nariz), medidas en la cara del actor."""
+    def entre(v, lo, hi):
+        return max(lo, min(hi, v))
+    ancho = entre(1 + (f.get("cara", 1.0) - 1) * 1.2, 0.86, 1.12)
+    return {"ancho": ancho, "largo": 2 - ancho if ancho < 1 else 1.0,
+            "mandibula": entre(1 + (f.get("quijada", 0.62) - 0.62) * 1.5, 0.82, 1.25),
+            "nariz": entre(1 + (f.get("nariz", 1.0) - 1) * 0.9, 0.75, 1.45)}
+
+
+def caras_vivas(cambios: list, frames: int, fps: int) -> list:
+    """`cambios` = [(cuadro, cara)]: a quien se queda más de `MISMA_CARA` con la misma, a la mitad le cambia un momento a una
+    vecina y regresa (lista de SM del 28 dic, 154: igual en las cuatro capturas). Quien se concentra, piensa o pierde, no."""
+    out = []
+    for (a, cara), b in zip(cambios, [c[0] for c in cambios[1:]] + [frames + 1]):
+        out.append((a, cara))
+        if b - a > MISMA_CARA * fps and cara in VECINA:
+            va = a + round(0.42 * (b - a))
+            out += [(va, VECINA[cara]), (min(va + round(1.2 * fps), b - round(0.7 * fps)), cara)]
+    return out
+
+
+def exagera(alto: float) -> float:
+    """Cuánto se exagera la cara de quien sale chico: `alto` es lo que mide su cabeza en partes del alto del cuadro. De lejos
+    las cejas y la boca de siempre no se distinguen (lista de SM del 28 dic, 37)."""
+    return 1.0 + 0.7 * min(1.0, max(0.0, (0.10 - alto) / 0.06))
+
+
 def fichas(plan: dict) -> dict:
     """Quién es cada personaje de la escena, ya resuelto para Blender: `prota` y `acompana` (personas con nombre), `suyo` y
     `rival` (gente de un equipo, sin nombre). Las mismas reglas de reales.elenco."""
@@ -192,7 +258,7 @@ def fichas(plan: dict) -> dict:
 
     def de_epoca(equipo: str | None) -> dict | None:
         u = Q.get(equipo or "")
-        return {**u, "short": u.get("short") or short_de_epoca(equipo)} if u and short_de_epoca(equipo) else u
+        return {**u, **DETALLES_DE_EPOCA.get(equipo, {}), "short": u.get("short") or short_de_epoca(equipo)} if u and short_de_epoca(equipo) else u
 
     def persona(clave: str, equipo: str | None, gorro: str | None = None) -> dict:
         f = dict(P[clave])
@@ -206,12 +272,12 @@ def fichas(plan: dict) -> dict:
         f["color_gorro"] = f.get("color_gorro") or u.get("color_gorro") or u.get("color", "#1c2a55")
         return f
 
-    def jugador(equipo: str, i: int) -> dict:
-        u = de_epoca(equipo)
+    def jugador(equipo: str, i: int, lado: str = "suyo") -> dict:
+        u, otro_lado = de_epoca(equipo), 3 if lado == "rival" else 0       # el rival no repite ni peinado ni cara
         pieles, pelos = u.get("pieles") or ["#dcaa82", "#8a5a3a", "#efc3a0"], u.get("pelos") or ["#1c1511", "#3c281b"]
         return _con_gorro({"clave": f"{equipo}-{i}", "uniforme": u, "piel": pieles[i % len(pieles)], "color_pelo": pelos[i % len(pelos)],
-                           "pelo": ("corto", "raya", "rizado", "peinado_atras")[i % 4], "cara": (1.0, 0.94, 1.05)[i % 3],
-                           "nariz": (1.0, 1.25, 0.9)[i % 3], "quijada": (0.62, 0.7, 0.58)[i % 3]})
+                           "pelo": ("corto", "raya", "rizado", "peinado_atras")[(i + otro_lado) % 4],
+                           **SIN_NOMBRE[(i + otro_lado) % len(SIN_NOMBRE)]})
     quien, otro, eq, rival = (plan.get(k) if isinstance(plan.get(k), str) else None for k in ("persona", "acompana", "equipo", "rival"))
     out = {}
     if quien in P:
@@ -224,9 +290,9 @@ def fichas(plan: dict) -> dict:
     if eq in Q:
         out["suyo"] = [jugador(eq, i) for i in (1, 2, 3)]
     if rival in Q:
-        out["rival"] = [jugador(rival, i) for i in (1, 2, 3)]
+        out["rival"] = [jugador(rival, i, "rival") for i in (1, 2, 3)]
     elif plan.get("fuera") in Q:           # el equipo que la voz deja fuera, aunque esta escena no traiga `rival`
-        out["rival"] = [jugador(plan["fuera"], i) for i in (1, 2, 3)]
+        out["rival"] = [jugador(plan["fuera"], i, "rival") for i in (1, 2, 3)]
     if otro in P:
         out["acompana"] = persona(otro, rival)
     return out
@@ -316,6 +382,96 @@ def momentos(plan: dict, dur: float) -> dict:
     return {k: round(v, 3) for k, v in m.items()}
 
 
+SENA_SUBE, SENA_ARRIBA, SENA_BAJA = 0.45, 0.25, 0.5      # segundos: quien va a cobrar levanta el brazo, lo deja arriba y lo baja
+ARRANQUE = 0.33                                          # y en este último tramo de la espera pasa a la primera pose de la carrera
+
+
+def _poco_a_poco(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def sena(t: float, espera: float) -> float:
+    """Cuánto lleva levantado el brazo (0 a 1) quien espera para cobrar, a los `t` segundos de una espera de `espera`: lo
+    sube en `SENA_SUBE`, lo deja arriba y lo baja en `SENA_BAJA`, para terminar antes de arrancar (`ARRANQUE`). Si la
+    espera no da para eso, no hace la seña (0): subía y bajaba en fracciones de la espera, y con una de 20 cuadros el
+    brazo recorría 162 grados en 4 cuadros (082, 29 dic)."""
+    baja = espera - ARRANQUE - SENA_BAJA
+    if baja < SENA_SUBE + SENA_ARRIBA - 1e-9:
+        return 0.0
+    return _poco_a_poco(t / SENA_SUBE) * (1 - _poco_a_poco((t - baja) / SENA_BAJA))
+
+
+def arranque(t: float, espera: float) -> float:
+    """Cuánto ha pasado (0 a 1) quien espera de estar de pie a la primera pose de su carrera, a los `t` segundos de una
+    espera de `espera`: lo hace en el último tramo (`ARRANQUE`), o en toda la espera si dura menos. La carrera de
+    producción empieza ya en plena zancada y la espera terminaba de pie: de un cuadro al siguiente las piernas se abrían
+    18 grados y los brazos cambiaban 12 y 13 (082, 29 dic)."""
+    tramo = min(ARRANQUE, espera)
+    return _poco_a_poco((t - (espera - tramo)) / tramo) if tramo > 1e-9 else 1.0
+
+
+def sin_claves_dobles(claves: list, junto: float = 1e-9) -> list:
+    """Las claves [(segundo, pose)] de un movimiento, sin dos en el mismo instante: de las que coinciden queda la
+    última. `personaje3d._entre` pasa suave de una clave a la siguiente, pero con dos en el mismo segundo salta de una
+    a otra de un cuadro al siguiente. El festejo de producción deja así la altura de la cadera al terminar de caer de su
+    brinco (la última clave de la caída y la primera del vaivén que sigue): quien festejaba bajaba 4.3 cm reales de
+    golpe, con las rodillas de 20 a 43 grados (113, 29 dic). Las dos se suman en distinto orden, así que pueden diferir
+    en el último decimal: cuentan como el mismo instante las que distan menos de `junto` segundos."""
+    limpias: list = []
+    for clave in claves:
+        if limpias and abs(clave[0] - limpias[-1][0]) <= junto:
+            limpias[-1] = clave
+        else:
+            limpias.append(clave)
+    return limpias
+
+
+EMPALME = 0.4                         # segundos en que la jugada que entra suelta la pose en que quedó la anterior
+
+
+def empalme(k: int, cuadros: int) -> float:
+    """Cuánto queda de la pose anterior (1 a 0) en el cuadro `k` del empalme entre dos jugadas: el 0 es el último cuadro
+    de la que acaba y del 1 al `cuadros` van los primeros de la que entra. Baja poco a poco, despacio al salir y al
+    llegar. Las jugadas de producción se pegan una tras otra sin paso entre ellas y cada una arranca en su propia pose:
+    al acabar el tiro de básquetbol los brazos bajaban 154 grados de un cuadro al siguiente (120), y al acabar la patada
+    las piernas se juntaban en un cuadro (088; medidos el 29 dic)."""
+    return 1.0 - _poco_a_poco(k / (cuadros + 1))
+
+
+def empalmar(quedo: tuple, primera: tuple, entra: tuple, queda: float) -> tuple:
+    """Los giros (radianes) de una articulación en un cuadro del empalme: los que pide la jugada que entra (`entra`) más
+    lo que `queda` (`empalme`) de la diferencia entre la pose en que quedó la anterior (`quedo`) y la `primera` de la que
+    entra, por el camino corto. Si ya estaba en esa primera pose, no cambia nada."""
+    return tuple(e + ((a - b + math.pi) % (2 * math.pi) - math.pi) * queda for a, b, e in zip(quedo, primera, entra))
+
+
+def desde_quieto(t: float, tramo: float) -> float:
+    """La hora con que se lee la curva de un movimiento que arranca desde quieto, a los `t` segundos de empezar: en su
+    primer `tramo` sale sin velocidad y entrega el tramo siguiente a la velocidad de siempre, sin atrasar nada de lo que
+    viene después. `personaje3d._curva` sale de su primera clave con la velocidad de todo el tramo: quien esperaba con
+    los brazos quietos los ponía a girar 4.7 grados por cuadro desde el primer cuadro del tiro (120, 29 dic)."""
+    if tramo <= 1e-9 or t >= tramo:
+        return max(0.0, t)
+    u = max(0.0, t) / tramo
+    return tramo * u * u * (2 - u)
+
+
+ESPERA_CORTA = 0.5                    # segundos: hasta aquí, la espera con que abre quien va a disparar se hace ya en su postura de tiro
+
+
+def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
+    """Los cuadros de la espera con que abre el muñeco antes de la jugada que arranca en `f0`, del último al primero:
+    los que posó `parado` seguidos hasta `f0`, si son lo primero que hace y no duran más de `ESPERA_CORTA`. Si no,
+    ninguno. `de_jugada` dice qué jugada posó cada cuadro. Quien dispara en hockey esperaba 12 cuadros de pie y en el 13
+    aparecía agachado 40 grados en la postura del disparo, con las manos 46 cm más allá (114, 29 dic)."""
+    espera: list = []
+    while de_jugada.get(f0 - 1 - len(espera)) == "parado":
+        espera.append(f0 - 1 - len(espera))
+    corta = espera and len(espera) <= round(ESPERA_CORTA * fps) and min(de_jugada) == espera[-1]
+    return espera if corta else []
+
+
 # ---------------------------------------------------------------- las jugadas con nombre: su velocidad y su repetición
 
 LENTA = {"cuauhtemina": 0.32, "panenka": 0.5, "chilena": 0.30, "maroma": 0.34}      # a qué velocidad va la cámara lenta de cada una
@@ -357,6 +513,143 @@ def _suenan(accion: str, dur: float) -> list:
 
 
 SOL = (38.0, -32.0)                   # el giro del sol de las escenas de día (grados): de él salen las sombras
+# quiénes más están en la cancha en la escena del marcador: si es del equipo del protagonista, de dónde sale, a dónde llega y en
+# cuántos segundos. Llegan a paso vivo desde fuera del cuadro y quedan enteros en él, a los lados. Sin trotar: al frenar,
+# el muñeco cambiaba de correr a caminar en un cuadro
+EN_LA_CANCHA = ((True, (-5.2, 4.0), (-2.35, 3.2), 1.6), (False, (5.5, 3.3), (2.5, 2.6), 1.7))
+
+
+# Cuando lo que se ve cabe a lo ancho y sobra cuadro a lo alto, dónde va esa holgura (0 = toda abajo, 1 = toda arriba). Iba casi
+# dos tercios arriba y quedaba un cielo vacío de más de un quinto del cuadro, distinto en cada escena; abajo la tapan el título y
+# los botones de Shorts (lista del 28 dic: 46, 190 y L8)
+ASIENTO_ENTERO = 0.25
+MAX_ARRIBA_VACIO = 0.30              # hasta dónde puede bajar lo primero que se ve (cabeza, número u objeto), del alto del cuadro
+
+
+def arriba_vacio(altos: list) -> float:
+    """`altos`, en cada cuadro medido, dónde empieza lo primero que la escena enseña (0 = la orilla de arriba). Regresa el peor
+    si en más de media toma queda más abajo de `MAX_ARRIBA_VACIO`; 0 si pasa."""
+    mal = [a for a in altos if a > MAX_ARRIBA_VACIO]
+    return max(mal) if 2 * len(mal) > len(altos) else 0.0
+
+
+def vacias(altos: list) -> int:
+    """La misma cuenta para la cámara, antes de quedarse con una toma: en cuántos momentos le sobra cielo, con un poco menos
+    de margen que el control; 0 si no es más de media toma."""
+    n = sum(a > MAX_ARRIBA_VACIO - 0.015 for a in altos)
+    return n if 2 * n > len(altos) else 0
+
+
+# Lo más alto que mide el número grande (en unidades: una persona mide de 4 a 4.6). Producción agranda los cortos hasta 1.45 veces
+# para llenar el ancho: el «10» y el «2» salían más altos que «1982» y mandaban sobre la persona y la jugada (lista del 28 dic,
+# 142 y 184). Sigue siendo lo más grande después de la gente (regla de SM: cifras grandes con su etiqueta), más chico en la jugada
+ALTO_NUMERO, ALTO_NUMERO_JUGADA = 1.9, 1.6
+GRUESO_NUMERO = 0.7                  # y su fondo, contra el de producción: «1982» se veía demasiado hondo (119)
+
+
+QUIETA = {"pensar", "senalar", "presentar", "sostiene", "juntos"}      # quien habla; en lo demás hay una jugada que mirar
+
+
+ALTO_NUMERO_LEJOS = 2.4              # el que va al fondo, sobre la tribuna: allá, el de una jugada medía el 6 % del cuadro
+
+
+def talla_del_numero(alto: float, accion: str | None, al_fondo: bool = False) -> float:
+    """Por cuánto se achica un número que mide `alto`; nunca lo agranda. `al_fondo`: va lejos, sobre la tribuna."""
+    tope = ALTO_NUMERO_LEJOS if al_fondo else ALTO_NUMERO if accion in QUIETA else ALTO_NUMERO_JUGADA
+    return min(1.0, tope / max(alto, 1e-6))
+
+
+# Cómo piensa quien pregunta: «cruzado» (el puño en la barbilla y la otra mano bajo ese codo) o «suelto» (la otra cuelga). El
+# tenista y el futbolista pensaban igual (lista del 28 dic, 22)
+PIENSA_SUELTO = {"tenis", "beisbol", "natacion", "hockey", "ciclismo"}
+
+
+def como_piensa(deporte: str) -> str:
+    return "suelto" if deporte in PIENSA_SUELTO else "cruzado"
+
+
+# La columna en que cada deporte enseña sus cosas: (la columna, su aro). Era la misma, blanca con aro turquesa, y el tenis y el
+# futbol se veían iguales (lista del 28 dic, 191)
+COLUMNA = ((0.9, 0.9, 0.93), (0.05, 0.62, 0.62))
+COLUMNAS = {"futbol": ((0.9, 0.9, 0.93), (0.03, 0.03, 0.035)), "tenis": ((0.05, 0.22, 0.13), (0.92, 0.92, 0.88)),
+            "basquet": ((0.55, 0.33, 0.16), (0.85, 0.28, 0.05)), "beisbol": ((0.86, 0.8, 0.68), (0.65, 0.05, 0.05)),
+            "golf": ((0.88, 0.9, 0.86), (0.1, 0.4, 0.16)), "voleibol": ((0.93, 0.78, 0.3), (0.08, 0.2, 0.55)),
+            "natacion": ((0.88, 0.93, 0.97), (0.04, 0.3, 0.7)), "hockey": ((0.8, 0.9, 0.97), (0.7, 0.06, 0.08)),
+            "atletismo": ((0.62, 0.2, 0.12), (0.93, 0.93, 0.93)), "ciclismo": ((0.9, 0.9, 0.93), (0.95, 0.72, 0.05))}
+
+
+def columna(deporte: str) -> tuple:
+    return COLUMNAS.get(deporte, COLUMNA)
+
+
+SE_PESA = {"TONELADAS": "TONS", "KILOS": "KILOS", "GRAMOS": "GRAMS", "LITROS": "LITERS"}
+CUANTAS = {"dos": ("two", 2), "tres": ("three", 3), "cuatro": ("four", 4), "diez": ("ten", 10), "doce": ("twelve", 12), "veinte": ("twenty", 20)}
+
+
+def de_que_son(palabra: dict, sc: dict) -> dict:
+    """La palabra de un peso o un volumen, completa con lo que dice la voz: «40 TONELADAS» no decía de qué (lista del 28 dic,
+    205). Solo si las dos voces lo dicen; en lo demás, la palabra como viene."""
+    es, en = palabra["es"], palabra["en"]
+    if es not in SE_PESA:
+        return palabra
+    a = re.search(rf"\b{es.lower()} de (\w+)", sc.get("narration_es", "").lower())
+    b = re.search(rf"\b{en.lower()} of (\w+)", sc.get("narration_en", "").lower())
+    return {"es": f"{es} DE {a[1].upper()}", "en": f"{en} OF {b[1].upper()}"} if a and b else palabra
+
+
+def para_cuantas(sc: dict) -> dict | None:
+    """«Para sus veinte canchas»: para cuántas alcanza lo que cuenta el número, en un segundo renglón más chico."""
+    m = re.search(r"\bpara (?:sus|las) (\w+) canchas\b", sc.get("narration_es", "").lower())
+    n = CUANTAS.get(m[1]) if m else None
+    if not n or not re.search(rf"\b{n[0]} courts\b", sc.get("narration_en", "").lower()):
+        return None
+    return {"es": f"PARA {n[1]} CANCHAS", "en": f"FOR {n[1]} COURTS"}
+
+
+def medida_chica(cifra: dict | None) -> bool:
+    """¿El número es una medida que cabe entre dos dedos? Entonces quien la dice la enseña con la mano: «así de poquito»."""
+    c = cifra or {}
+    tope = {"MILIMETROS": 30, "CENTIMETROS": 4}.get(_sin_acentos(str(c.get("etiqueta", ""))).upper())
+    try:
+        return tope is not None and 0 < float(str(c.get("valor", "")).replace(",", ".")) <= tope
+    except ValueError:
+        return False
+
+
+# La red de cada estadio de época: cuánto mide su techo (contra lo hondo que es en el piso) y si lleva una cuerda a media altura.
+# El Molinón, 1982: en el cuadro del festejo de Argelia contra Alemania (YouTube J1XjrS68EXY, visto el 30 dic) el techo son unas
+# cuantas hiladas y la red cae hacia afuera, sin marco de caja; la cuerda la cuenta «The 50 Greatest Goal Posts of All-Time»
+RED_DE_HOY = {"techo": 1.0, "cuerda": False}
+REDES = {"molinon-1982": {"techo": 0.42, "cuerda": True}}
+
+
+def red_de(sede: str | None) -> dict:
+    return REDES.get(sede or "", RED_DE_HOY)
+
+
+def hondo_de_red(red: dict, alto: float) -> float:
+    """Qué tan atrás va el fondo de la red a esa altura (0 = el piso, 1 = el travesaño), contra lo hondo que es en el piso."""
+    return 1.0 + (red["techo"] - 1.0) * max(0.0, min(1.0, alto))
+
+
+# El gol de Alemania a Austria en El Molinón (111), visto desde atrás de quien lo cuenta. Según la DFB, Littbarski centró desde la
+# izquierda y Hrubesch la empujó con cabeza y rodilla (dfb.de, «Sieg gegen Österreich…», leída el 30 dic). De dónde sale el balón,
+# dónde lo remata y por dónde cruza la línea: a lo ancho desde el centro de la portería, a lo hondo desde la línea de meta y alto.
+# Al segundo poste: el primero lo tapa quien lo cuenta
+CENTRO_Y_REMATE = ((-17.0, -9.0, 0.3), (4.2, -4.2, 3.75), (6.4, 0.0, 1.3))
+DE_CENTRO_Y_REMATE = {"molinon-1982"}        # solo donde se sabe cómo fue: de otro gol no se inventa la jugada
+
+
+def postes_del_marcador(ancho: float) -> tuple:
+    """A dónde van los dos postes que cargan el marcador, desde su centro: adentro de sus orillas, para que se lean como
+    patas de ese tablero, y separados, para que no salgan de la cabeza de nadie que esté al centro."""
+    return -0.36 * ancho, 0.36 * ancho
+
+
+# la mezcla de día: el sol, cuánto queda de las lámparas del estudio y cuánto rellena el cielo. Con el sol a 4.2, las lámparas
+# a 0.3 y el cielo a 0.7, la cara salía casi pareja aunque la sombra del piso fuera dura (lista del 28 dic, 156), y en lo blanco
+# no se veía la forma (155): la lámpara principal queda del lado contrario al sol y le borraba la sombra
+MEZCLA_DE_DIA = {"sol": 6.0, "lamparas": 0.105, "cielo": 0.56}
 VUELO_VOLEA = 0.65       # lo que tarda la pelota de una raqueta a la otra en el peloteo de voleas (los dos junto a la red)
 
 
@@ -526,6 +819,10 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["telas"] = [str(tela_equipo(local)), str(tela_equipo(visita))]
     if plan.get("lugar") == "taller" and re.search(r"\bpiedra\b.*\bcapas?\b|\bcapas?\b.*\bpiedra\b", sc.get("narration_es", "").lower()):
         plan["aparato"] = "capas"           # la voz cuenta qué hay debajo de la cancha: se ve el corte, capa por capa
+    if plan.get("porteria") and plan.get("sede") in DE_CENTRO_Y_REMATE and re.search(r"\bel gol (cay[óo]|lleg[óo])\b", sc.get("narration_es", "").lower()):
+        plan["gol"] = True                  # la voz cuenta el gol: se ve al fondo, en la portería (225)
+    if plan.get("accion") == "senalar" and plan.get("cifra") and not plan.get("objeto") and "ladrillo molido" in sc.get("narration_es", "").lower():
+        plan["aparato"] = "ladrillo"        # «lo rojo es ladrillo molido»: ahí está, sobre la losa blanca, y se señala
     if plan.get("lugar") == "tenis" and re.search(RIEGO, sc.get("narration_es", "").lower()):
         plan["riego"] = True                # la voz dice que riegan la cancha: se ve la manguera, el agua y la arcilla mojada
     if deporte == "hockey" and hielo(sc.get("narration_es", "").lower(), plan):
@@ -546,7 +843,10 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     if c.get("etiqueta"):         # la palabra de la cifra en los dos idiomas, igual que la escribe el 2D
         plan["palabra"] = {"es": c["etiqueta"].upper(),
                            "en": ilustrado._etq(c["etiqueta"], "en", c.get("etiqueta_en")).upper()}
+        plan["palabra"] = de_que_son(plan["palabra"], sc)
         plan["palabra_arriba"] = palabra_arriba(c)
+        if plan["palabra"]["es"] != c["etiqueta"].upper() and para_cuantas(sc):
+            plan["detalle"] = para_cuantas(sc)
     elif plan.get("lugar") == "comparacion" and plan.get("unidad"):
         plan["palabra"] = {i: ilustrado._etq(plan["unidad"], i, plan.get("unidad_en")).upper() for i in ("es", "en")}
     if plan.get("objeto") and bandera_suelta(plan["objeto"]):
@@ -602,6 +902,71 @@ def errores_del_rotulo(plan: dict) -> list[dict]:
     if rotulo_en_singular(c):
         return [{"regla": "PALABRA_EN_SINGULAR", "a": str(c.get("valor")), "b": str(c.get("etiqueta")), "desde": 1, "hasta": 1, "hondura": 0.0, "peor": 1}]
     return []
+
+
+def texto_en_la_cabeza(caja: tuple, cx: float, cy: float, rad: float, aire_minimo: float) -> tuple | None:
+    """¿Un texto estorba a una cabeza? Todo en el cuadro, de 0 a 1 desde arriba a la izquierda: `caja` es la del texto
+    (izquierda, arriba, derecha, abajo); (cx, cy), el centro de la cara, y `rad`, media cara de alto. La coronilla, con
+    pelo, queda 1.75 medias caras arriba del centro. Regresa («cara», qué parte de ella tapa), («pegado», el aire que deja
+    sobre la coronilla: negativo cuando le pisa el pelo) o None si no estorba: deja `aire_minimo` o más, va a un lado o
+    queda debajo de la barbilla.
+
+    «Pegado» solo contaba hasta media `rad` por debajo de la coronilla y «cara» empieza en 0.85: en medio había una franja
+    ciega. El «1935» del green y el «1958» de Pelé le pisaban el pelo a Snow en todos los cuadros (hasta 2.7 % del alto
+    del cuadro) y la cámara daba esas tomas por limpias (control de toda la cola con las medidas de los actores, 30 dic)."""
+    a, b, c, d = caja
+    if min(c, cx + rad * 9 / 8) - max(a, cx - rad * 9 / 8) <= 0:        # la cabeza es más angosta que alta
+        return None
+    alto = min(d, cy + rad) - max(b, cy - rad)
+    if alto > 0.1 * rad:
+        return "cara", alto / (2 * rad)
+    aire = (cy - 1.75 * rad) - d
+    if aire < aire_minimo and b < cy - rad:                             # llega desde arriba: en el aire o sobre el pelo
+        return "pegado", aire
+    return None
+
+
+def cuadros_del_texto(frames: int) -> list:
+    """Los cuadros en que se mide si un texto queda pegado a una cabeza: los mismos para la cámara y para el control."""
+    return list(range(entran_los_textos(frames), frames + 1, 6))
+
+
+def cuadros_de_las_lineas(frames: int) -> list:
+    """Los cuadros en que se mide si una línea del lugar cruza a alguien: los mismos para la cámara y para el control."""
+    return sorted({*range(1, frames + 1, 5), frames})
+
+
+def toca_el_texto(caja: tuple, punta: tuple) -> bool:
+    """¿La yema de una mano queda encima de un texto, o a un pelo de él? Los dos vistos en el cuadro, de 0 a 1."""
+    (a, b, c, d), (x, y) = caja, punta
+    return a - 0.012 < x < c + 0.012 and b - 0.012 < y < d + 0.012
+
+
+def entran_los_textos(frames: int) -> int:
+    """El primer cuadro en que se miden el número y su palabra contra las cabezas: a la quinta parte de la escena, que es
+    cuando ya entraron. Lo usan el control (`escena_lab3d.revisar_textos`) y la cámara que escoge la toma
+    (`_malas_en_la_toma`): si cada uno contara por su lado, lo que el control mide y la cámara no vio quedaría en medio."""
+    return max(1, int(frames * 0.2))
+
+
+AIRE_DE_SOBRA = 0.8                   # con este aire sobre la coronilla de quien actúa (unidades del mundo), el número ya no sube
+
+
+def sube_el_numero(fondo: float, cabezas: list, de_sobra: float = AIRE_DE_SOBRA) -> float:
+    """Lo que tiene que subir el número grande (con su palabra y su tablero) para dejarle a quien actúa el aire que la
+    escena le dejaba al muñeco. `fondo` es la orilla de abajo de esos textos y `cabezas`, de cada quien parado debajo, (la
+    altura de la coronilla del muñeco, lo que la de quien lo actúa queda más arriba), todo en unidades del mundo.
+
+    Cada escena pone su número a una altura fija, medida con el muñeco: 4.4 en el green, 5.0 con quien señala. Rain mide
+    lo que el muñeco, pero Snow (todas las personas reales del guion) lleva la coronilla 0.43 más arriba: el número le
+    pisaba el pelo. Nunca baja, no toca el número que va a un lado de la persona (por debajo de su coronilla) y deja de
+    subir cuando a quien actúa ya le sobran `de_sobra` de aire: las escenas que ya lo llevan alto se quedan como están."""
+    sube = 0.0
+    for del_muneco, extra in cabezas:
+        aire = fondo - del_muneco                 # el que la escena le dejó al muñeco
+        if extra > 0 and aire > 0:
+            sube = max(sube, del_muneco + extra + min(aire, de_sobra) - fondo)
+    return sube
 
 
 def tela_bandera(pais: str) -> Path:
@@ -726,6 +1091,10 @@ def poner_etiqueta(img, datos: dict, t: float, idioma: str = "es"):
     ilustrado.texto_con_borde(capa, datos["palabra"][idioma], x * config.WIDTH, y * config.HEIGHT,
                               int(max(64, min(118, alto * config.HEIGHT))), (255, 255, 255), grosor=9, escala=k,
                               tipo="etiqueta")
+    if datos.get("detalle"):                          # el segundo renglón (205)
+        tam = max(64, min(118, alto * config.HEIGHT))
+        ilustrado.texto_con_borde(capa, datos["detalle"][idioma], x * config.WIDTH, y * config.HEIGHT + 0.95 * tam, int(0.72 * tam),
+                                  (255, 255, 255), grosor=7, escala=k, tipo="etiqueta")
     base = img.convert("RGBA")
     return Image.alpha_composite(base, capa if capa.size == base.size else capa.resize(base.size, Image.LANCZOS))
 

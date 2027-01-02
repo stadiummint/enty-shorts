@@ -13,11 +13,14 @@ import bpy
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
+from sports import lab3d, pelo_lab3d
 from sports import ropa_lab3d as R
 
 CENTRO = Vector((0, 0.0, 1.66))                   # el centro del cráneo de Snow en reposo (metros)
 MANGA = 0.163                                     # de aquí hacia afuera, la playera es manga
 CINTURA = 0.93
+COSTADO = 0.098                                   # de aquí a la manga, el costado de la playera
+FRANJA = (0.004, 0.011, 1.345, lab3d.FRANJAS)     # las del hombro: dónde empieza la primera (hacia la espalda), su ancho, de qué altura para arriba y cuántas
 
 
 def lineal(c: str) -> tuple:
@@ -225,6 +228,17 @@ def _pintar_playera(m, u: dict) -> None:
         col = N.pinta(col, c2, donde)
     if u.get("manga"):
         col = N.pinta(col, lineal(u["manga"]), N.mayor(ax, MANGA))
+    if u.get("costados"):                         # los paneles de los costados, de la axila a la cintura, con sus rayitas
+        lado = N.y(tronco, N.mayor(ax, COSTADO))
+        col = N.pinta(col, lineal(u["costados"]), lado)
+        if u.get("raya_costado"):
+            for a in (COSTADO + 0.009, COSTADO + 0.019):
+                col = N.pinta(col, lineal(u["raya_costado"]), N.y(tronco, franja(ax, a, a + 0.004)))
+    if u.get("franjas"):                          # las franjas del hombro: por arriba, del cuello a la orilla de la manga
+        arriba = N.y(N.mayor(ax, 0.075), N.mayor(z, FRANJA[2]))
+        for k in range(FRANJA[3]):
+            a = FRANJA[0] + k * FRANJA[1] * 2
+            col = N.pinta(col, lineal(u["franjas"]), N.y(arriba, franja(y, a, a + FRANJA[1])))
     frente = N.menor(y, 0.0)
     if tipo == "beisbol":                         # abierta al frente: el vivo a los lados del cierre y los botones
         vivo = lineal(u.get("cuello") or "#16161c")
@@ -253,7 +267,9 @@ def _pintar_playera(m, u: dict) -> None:
     if tipo == "tirantes":
         nt.links.new(N.menor(N.atributo("fuera").outputs["Fac"], 0.0), b.inputs["Alpha"])
     if u.get("puno"):
-        col = N.pinta(col, lineal(u["puno"]), N.menor(N.atributo("d_puno").outputs["Fac"], 0.014))
+        # por lo que falta para la punta de la manga: la orilla abierta de la tela queda doblada por dentro, más arriba, y medido
+        # desde ahí el puño salía como una mancha a media manga
+        col = N.pinta(col, lineal(u["puno"]), N.mayor(ax, u.get("punta_manga", 0.3) - 0.016))
     entra = b.inputs["Base Color"]
     for enlace in list(entra.links):
         nt.links.remove(enlace)
@@ -348,7 +364,7 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
             d = camisa.modifiers.new("tirante", "DISPLACE")
             d.vertex_group, d.mid_level, d.strength = "tirante", 0.0, 0.009
         _medidas(camisa, cuello, punos)
-        _pintar_playera(_propio(camisa, 0), u)
+        _pintar_playera(_propio(camisa, 0), {**u, "punta_manga": max(abs(v.co.x) for v in camisa.data.vertices)})
     if u.get("manga_larga") and tipo not in ("torso", "bano", "tirantes"):
         tela = _liso(E, "manga", lineal(u.get("manga") or u["color"]), 0.8)
         for lado in (1, -1):
@@ -372,12 +388,32 @@ def uniforme(E, act, u: dict, deporte: str) -> None:
                 media = _oscuro(media, 0.55)
             alto = 0.2 if tipo == "tirantes" else 0.54 if deporte == "hockey" else 0.45          # en hockey la media sube hasta el pantalón
             R.medias(act, _liso(E, "media", media, 0.8), alto)
+    if u.get("costado_short"):
+        _raya_del_short(pantalon, lineal(u["costado_short"]))
     for o in act.mallas:
         if "shoes" in o.name and "deformer" not in o.name:
             for i, slot in enumerate(o.material_slots):
                 if slot.material and slot.material.node_tree:
                     _de_un_color(o, i, suela if "bottom" in o.name else zapato, 0.4)
+    # el botín de futbol lleva la suela oscura, un tono más clara que el cuero; los tenis, blanca (o negra si son blancos)
+    R.suela_aparte(act, (0.26, 0.26, 0.27) if deporte == "futbol" and sum(zapato) < 0.6 else suela)
     act.uniforme = u
+
+
+def _raya_del_short(pantalon, color: tuple) -> None:
+    """La franja de los costados del short, de la cintura a la orilla. Va con el short ya cortado: se lee dónde quedó cada punto."""
+    me = pantalon.data
+    a = me.attributes.get("reposo") or me.attributes.new("reposo", "FLOAT_VECTOR", "POINT")
+    a.data.foreach_set("vector", [v for p in me.vertices for v in p.co])
+    for slot in pantalon.material_slots:
+        nt, b = slot.material.node_tree, _bsdf(slot.material)
+        N = _Nodos(nt)
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(N.atributo("reposo").outputs["Vector"], sep.inputs[0])
+        x, y, _ = sep.outputs
+        donde = N.y(N.mayor(N.cuenta("ABSOLUTE", x), 0.115), N.mayor(y, -0.034), N.menor(y, 0.020))
+        entra = b.inputs["Base Color"]
+        nt.links.new(N.pinta(tuple(entra.default_value)[:3], color, donde), entra)
 
 
 def faldon(act, mat) -> None:
@@ -409,6 +445,8 @@ def faldon(act, mat) -> None:
 
 # ---------------------------------------------------------------- pelo y gorras: una cáscara alrededor del cráneo
 
+VUELTA = 160                                      # los puntos de cada anillo de una cáscara (el último anillo es su orilla)
+
 def _craneo(act):
     mallas = [o for o in act.mallas if o.name.startswith("GEO-snow_head_helper")]
     return BVHTree.FromPolygons([v.co for v in mallas[0].data.vertices], [p.vertices for p in mallas[0].data.polygons])
@@ -423,12 +461,15 @@ def _interpola(tabla: list, x: float) -> float:
     return tabla[-1][1]
 
 
-def _cascara(act, nombre: str, mat, grueso, largo: float = 150.0, minimo=None):
+def _cascara(act, nombre: str, mat, grueso, largo: float = 150.0, minimo=None, pinta=None, anillos: int = 90):
     """Una malla que envuelve la cabeza: `grueso(ángulo, punto del cráneo)` metros por fuera (negativo = adentro, no se ve).
-    El ángulo va de 0 (al frente) a ±180 (la nuca). `minimo(ángulo, z)`: qué tan lejos del eje cae el pelo largo."""
+    El ángulo va de 0 (al frente) a ±180 (la nuca). Baja `largo` grados desde la coronilla, en `anillos` anillos de VUELTA
+    puntos. `minimo(ángulo, z)`: qué tan lejos del eje cae el pelo largo. `pinta(ángulo, punto del cráneo)`: dónde lee el
+    material la hebra de ese punto y qué tan en el lomo de su mechón está (`pelo_lab3d`); quedan en la malla, en los
+    atributos "hebra" y "mechon"."""
     arbol = _craneo(act)
-    nf, nt = 160, 90
-    verts, caras = [], []
+    nf, nt = VUELTA, anillos
+    verts, caras, pintado = [], [], []
     for i in range(nt + 1):
         th = math.radians(1.0 + (largo - 1.0) * i / nt)
         for k in range(nf):
@@ -439,13 +480,21 @@ def _cascara(act, nombre: str, mat, grueso, largo: float = 150.0, minimo=None):
             v = p + d * grueso(grados, p)
             if minimo:
                 v = minimo(grados, p, v)
+            if pinta:
+                pintado.append(pinta(grados, p))
             verts.append(v)
     for i in range(nt):
         for k in range(nf):
             a, b = i * nf + k, i * nf + (k + 1) % nf
             caras.append((a, a + nf, b + nf, b))
     caras.append(tuple(range(nf)))
-    return _a_la_cabeza(act, R._objeto(nombre, [(verts, caras, mat)]))
+    o = _a_la_cabeza(act, R._objeto(nombre, [(verts, caras, mat)]))
+    if pinta and len(o.data.vertices) == len(pintado):      # si la malla cambió al armarse, PELO_DE_UNA_PIEZA lo dice
+        hebra = o.data.attributes.new("hebra", "FLOAT_VECTOR", "POINT")
+        hebra.data.foreach_set("vector", [c for lugar, _ in pintado for c in lugar])
+        mechon = o.data.attributes.new("mechon", "FLOAT", "POINT")
+        mechon.data.foreach_set("value", [lomo for _, lomo in pintado])
+    return o
 
 
 def _a_la_cabeza(act, o):
@@ -468,20 +517,146 @@ def _material_pelo(E, nombre: str, color: tuple, rough: float = 0.55):
     return _liso(E, f"pelo_{nombre}", tuple(max(0.006, c) for c in color), rough)
 
 
+def _material_de_hebras(E, estilo: str, color: tuple):
+    """El material de un peinado (lista de SM, 15: se veía de una pieza): hebras claras y oscuras del color de la ficha, que
+    el material lee de la malla (atributo "hebra": lo mismo a lo largo de cada hebra), el surco entre dos mechones más
+    oscuro (atributo "mechon") y la aspereza por hebra, para que el brillo no vaya parejo. Los números, por familia de
+    peinados, en `pelo_lab3d.PINTA`."""
+    p = pelo_lab3d.PINTA[pelo_lab3d.familia(estilo)]
+    color = tuple(max(0.006, c) for c in color)
+    m = E.material(f"ficha_pelo_{estilo}_" + "_".join(f"{c:.3f}" for c in color), color, max(p["aspera"]))
+    nt = m.node_tree
+    n, bsdf = _Nodos(nt), _bsdf(m)
+    lugar, lomo = n.atributo("hebra").outputs["Vector"], n.atributo("mechon").outputs["Fac"]
+
+    def ruido(escala: float, detalle: float):
+        t = nt.nodes.new("ShaderNodeTexNoise")
+        t.noise_dimensions = "3D"
+        t.inputs["Scale"].default_value, t.inputs["Detail"].default_value = escala, detalle
+        nt.links.new(lugar, t.inputs["Vector"])
+        return t.outputs[0]
+    revuelto = n.cuenta("ADD", n.cuenta("MULTIPLY", ruido(p["gruesa"], 1.0), 0.5), n.cuenta("MULTIPLY", ruido(p["fina"], 2.0), 0.5))
+    corte = nt.nodes.new("ShaderNodeMapRange")           # de la mancha suave del ruido a hebras que se distinguen
+    corte.interpolation_type = "SMOOTHSTEP"
+    nt.links.new(revuelto, corte.inputs[0])
+    corte.inputs[1].default_value, corte.inputs[2].default_value = 0.35, 0.65
+    hebra = corte.outputs[0]
+    pintado = n.pinta(tuple(c * p["oscuro"] for c in color), tuple(min(0.95, c * p["claro"]) for c in color), hebra)
+    pintado.node.name = "hebras_color"
+    hondo = nt.nodes.new("ShaderNodeVectorMath")         # el fondo del surco, más oscuro
+    hondo.operation = "SCALE"
+    nt.links.new(pintado, hondo.inputs[0])
+    nt.links.new(n.cuenta("ADD", n.cuenta("MULTIPLY", lomo, 1 - p["sombra"]), p["sombra"]), hondo.inputs["Scale"])
+    nt.links.new(hondo.outputs["Vector"], bsdf.inputs["Base Color"])
+    aspera = nt.nodes.new("ShaderNodeMapRange")          # la hebra clara brilla más que la oscura
+    aspera.name = "hebras_aspera"
+    nt.links.new(hebra, aspera.inputs[0])
+    aspera.inputs[3].default_value, aspera.inputs[4].default_value = p["aspera"][1], p["aspera"][0]
+    nt.links.new(aspera.outputs[0], bsdf.inputs["Roughness"])
+    bsdf.inputs["Specular IOR Level"].default_value = p["brillo"]
+    if p["relieve"]:
+        alza = nt.nodes.new("ShaderNodeBump")
+        alza.inputs["Strength"].default_value, alza.inputs["Distance"].default_value = p["relieve"], 0.003
+        nt.links.new(revuelto, alza.inputs["Height"])
+        nt.links.new(alza.outputs[0], bsdf.inputs["Normal"])
+    return m
+
+
+def _viene_de(entrada, nombre: str) -> bool:
+    """Si a esa entrada de un material le llega, por donde sea, lo que lee el atributo `nombre` de la malla."""
+    vistos, cola = set(), [entrada]
+    while cola:
+        for liga in cola.pop().links:
+            nodo = liga.from_node
+            if nodo.as_pointer() in vistos:
+                continue
+            vistos.add(nodo.as_pointer())
+            if nodo.type == "ATTRIBUTE" and nodo.attribute_name == nombre:
+                return True
+            cola += list(nodo.inputs)
+    return False
+
+
+def pelo_de_una_pieza(act) -> list:
+    """`[(peinado, lo que le falta)]` de los peinados de ficha que lleva el actor y se ven de una pieza (PELO_DE_UNA_PIEZA),
+    leído de la malla y del material como quedaron, no de lo que se pidió."""
+    out = []
+    for o in getattr(act, "puesto", []):
+        if not o.name.startswith("pelo_ficha"):
+            continue
+        dato = o.data.attributes.get("hebra")
+        m = o.data.materials[0] if o.data.materials else None
+        bsdf = _bsdf(m) if m is not None and m.node_tree else None
+        hebras, contraste, aspera = False, 1.0, (0.0, 0.0)
+        if bsdf is not None:
+            lugares = {tuple(round(c, 3) for c in dato.data[i].vector) for i in range(0, len(dato.data), 97)} if dato else set()
+            hebras = len(lugares) > 1 and _viene_de(bsdf.inputs["Base Color"], "hebra")
+            mezcla = m.node_tree.nodes.get("hebras_color")
+            if mezcla is not None and hebras:
+                oscuro, claro = (sum(mezcla.inputs[i].default_value[:3]) for i in (6, 7))
+                contraste = claro / max(oscuro, 1e-9)
+            entra = bsdf.inputs["Roughness"]
+            rango = entra.links[0].from_node if entra.links else None
+            aspera = (rango.inputs[4].default_value, rango.inputs[3].default_value) if rango is not None and rango.type == "MAP_RANGE" \
+                else (entra.default_value, entra.default_value)
+        le_falta = pelo_lab3d.falta(hebras, contraste, aspera)
+        if le_falta:
+            out.append((o.name, le_falta))
+    return out
+
+
+def cabeza_abierta(act) -> list:
+    """`[(peinado, lo que le falta)]` de los peinados de ficha que dejan la cabeza abierta (CABEZA_ABIERTA): la orilla de un
+    peinado corto al aire, en vez de meterse en la cabeza al pasar su línea de pelo, o cuero cabelludo que el actor sigue
+    escondiendo debajo. Medido en las mallas como quedaron (en reposo), no en lo que se pidió."""
+    cascaras = [o for o in getattr(act, "puesto", []) if o.name.startswith("pelo_ficha")]
+    if not cascaras:
+        return []
+    cuerpo = act.malla("body")
+    escondidos = sum(1 for i in R._escondidos(cuerpo) if cuerpo.data.vertices[i].co.z > pelo_lab3d.CUERO)
+    arbol, out = _craneo(act), []
+    for o in cascaras:
+        orilla = None
+        if not o.get("suelto"):
+            orilla = -1.0
+            for v in list(o.data.vertices)[-VUELTA:]:
+                p, n, _, d = arbol.find_nearest(v.co)
+                orilla = max(orilla, d if (v.co - p).dot(n) > 0 else -d)
+        le_falta = pelo_lab3d.abierta(orilla, escondidos)
+        if le_falta:
+            out.append((o.name, le_falta))
+    return out
+
+
 def peinado(E, act, estilo: str, color: tuple, bajo_gorra: float | None = None) -> None:
-    """El peinado de la ficha (los mismos nombres del 2D), esculpido en mechones como el pelo de los actores."""
+    """El peinado de la ficha (los mismos nombres del 2D), esculpido en mechones como el pelo de los actores y pintado con
+    hebras que corren por donde van esos mechones (`pelo_lab3d.rumbo`, la misma cuenta para esculpir y para pintar)."""
     for o in act.mallas:
         if o.name.startswith("GEO-snow-hair"):
             o.hide_render = True
+    # la cabeza entera debajo del peinado: el actor esconde el cuero cabelludo porque su propio pelo lo tapa; con el de la
+    # ficha, por donde no lo tapaba (la nuca de los cortos, la coronilla del calvo, las entradas) se veía el hueco
+    R._tapado(act.malla("body"), lambda co, ya: ya and co.z < pelo_lab3d.CUERO)
+    corta = pelo_lab3d.anillos(pelo_lab3d.NUCA)          # la cáscara de un peinado corto baja hasta pasar su línea en la nuca
+    rizos = estilo in pelo_lab3d.RIZOS
+
+    def rizo(q: Vector) -> float:                        # el lomo de cada rizo: 1 arriba, 0 en el hueco entre dos
+        n = noise.voronoi((q.normalized() * (4.3 if estilo != "afro" else 5)), distance_metric="DISTANCE")[0][0]
+        return 1 - min(1.0, n * 1.5) ** 2
+
+    def mechon(g: float, q: Vector) -> float:            # mechones: lomos redondos con su hendidura, por donde corre la hebra
+        return pelo_lab3d.surco(*pelo_lab3d.rumbo(estilo, g, tuple(q)))
+
+    def pinta(g: float, p: Vector) -> tuple:
+        q = p - CENTRO
+        lomo = rizo(q) if rizos else 1.0 if estilo in pelo_lab3d.AL_RAS else mechon(g, q)
+        return pelo_lab3d.donde(estilo, g, tuple(q)), lomo
     if estilo == "rasurado":                      # al ras: la sombra del pelo sobre el cráneo
-        _cascara(act, "pelo_ficha", _material_pelo(E, "ras", color, 0.6), lambda g, p: 0.0025 if p.z > _interpola(LINEA["corto"], abs(g)) else -0.012, 125.0)
+        _cascara(act, "pelo_ficha", _material_de_hebras(E, estilo, color), lambda g, p: pelo_lab3d.al_ras(p.z - _interpola(LINEA["corto"], abs(g))),
+                 pelo_lab3d.NUCA, None, pinta, corta)
         return
     largo = estilo in ("melena", "rizado_largo", "largo")
     linea = LINEA["largo" if largo else "entradas" if estilo in ("entradas", "calvo") else "corto"]
-    rizos = estilo in ("rizado", "rizado_largo", "afro")
-
-    def surco(v: float, k: float) -> float:              # mechones: lomos redondos con su hendidura
-        return abs(math.sin(k * v)) ** 0.7
 
     def grueso(g: float, p: Vector) -> float:
         a = abs(g)
@@ -490,30 +665,29 @@ def peinado(E, act, estilo: str, color: tuple, bajo_gorra: float | None = None) 
             alto = min(alto, 1.735 - p.z + 0.012 * math.sin(a / 14))
         borde = _suave((alto + 0.002) / 0.02)
         if alto < -0.004:
-            return -0.012
+            return -0.012 + (0.0 if largo else pelo_lab3d.hondo(alto))
         arriba = _suave((p.z - 1.68) / 0.08)
         q = p - CENTRO
         if estilo == "rapado":
             t = 0.0035
         elif estilo == "calvo":
-            t = 0.010 + 0.002 * surco(math.radians(g), 26)
+            t = 0.010 + 0.002 * mechon(g, q)
         elif rizos:
-            n = noise.voronoi((q.normalized() * (4.3 if estilo != "afro" else 5)), distance_metric="DISTANCE")[0][0]
             base = {"rizado": 0.014, "rizado_largo": 0.024, "afro": 0.05}[estilo]
-            t = base * (0.75 + 0.5 * arriba) + 0.020 * (1 - min(1.0, n * 1.5) ** 2)
+            t = base * (0.75 + 0.5 * arriba) + 0.020 * rizo(q)
         elif estilo == "peinado_atras":
-            t = 0.007 + 0.014 * arriba + 0.0035 * surco(math.atan2(q.x, q.z + 0.03), 11) * arriba
+            t = 0.007 + 0.014 * arriba + 0.0035 * mechon(g, q) * arriba
         elif estilo == "raya":
             corte = math.atan2(q.x - 0.045, q.z + 0.03)                # la raya, a su izquierda
-            t = 0.007 + 0.017 * arriba * _suave(0.15 + abs(corte) / 0.22) + 0.0035 * surco(math.atan2(q.y, q.z + 0.04) + 0.25 * q.x / 0.1, 10) * arriba
+            t = 0.007 + 0.017 * arriba * _suave(0.15 + abs(corte) / 0.22) + 0.0035 * mechon(g, q) * arriba
             t -= 0.012 * arriba * math.exp(-(corte / 0.05) ** 2)
         elif estilo == "cresta":
             centro = _suave(1.25 - abs(p.x) / 0.05) * arriba
-            t = 0.004 + centro * (0.024 + 0.012 * noise.noise(q * 60) + 0.008 * surco(q.y, 95))
+            t = 0.004 + centro * (0.024 + 0.012 * noise.noise(q * 60) + 0.008 * mechon(g, q))
         elif estilo in ("melena", "largo"):
-            t = 0.016 + 0.008 * arriba + 0.004 * surco(math.radians(g), 15)
+            t = 0.016 + 0.008 * arriba + 0.004 * mechon(g, q)
         else:                                                              # corto, entradas
-            t = 0.008 + 0.009 * arriba + 0.0035 * surco(math.radians(g) + 5 * q.y, 9)
+            t = 0.008 + 0.009 * arriba + 0.0035 * mechon(g, q)
         if bajo_gorra is not None and p.z > bajo_gorra - 0.012:
             t = min(t, 0.004)
         return t * borde - 0.012 * (1 - borde)
@@ -527,14 +701,14 @@ def peinado(E, act, estilo: str, color: tuple, bajo_gorra: float | None = None) 
         eje = Vector((v.x, v.y - 0.0, 0))
         radio = {"rizado_largo": 0.150}.get(estilo, 0.128 if bajo_gorra is None else 0.121)
         punta = _suave((v.z - 1.44) / 0.05)
-        rizo = 0.010 * noise.noise(v * 34) * punta if rizos else 0.004 * surco(math.radians(g), 15)
-        r = max(eje.length, (radio + rizo) * (0.72 + 0.28 * punta))
+        onda = 0.010 * noise.noise(v * 34) * punta if rizos else 0.004 * pelo_lab3d.surco(math.radians(g), 15)
+        r = max(eje.length, (radio + onda) * (0.72 + 0.28 * punta))
         w = baja * _suave((1.70 - p.z) / 0.03)
         nuevo = eje.normalized() * (eje.length * (1 - w) + r * w)
         return Vector((nuevo.x, nuevo.y, v.z))
-    tosco = estilo == "rapado"
-    _cascara(act, "pelo_ficha", _material_pelo(E, "lacio" if not rizos else "rizo", color, 0.8 if tosco else 0.55), grueso,
-             128.0 if largo else 125.0, cae if largo else None)
+    o = _cascara(act, "pelo_ficha", _material_de_hebras(E, estilo, color), grueso, 128.0 if largo else pelo_lab3d.NUCA, cae if largo else None,
+                 pinta, 90 if largo else corta)
+    o["suelto"] = bool(largo)                            # el pelo largo cuelga suelto: su orilla no se mete en la cabeza
 
 
 def cejas(E, act, color: tuple, grosor: float) -> None:
@@ -810,13 +984,6 @@ def _visera(E, act, color: tuple, medio: float, sale: float, z: float, cae: floa
 
 
 # ---------------------------------------------------------------- la persona completa
-
-def rasgos(f: dict) -> dict:
-    """Las proporciones de la ficha del 2D (cara, quijada, nariz), medidas en la cara del actor."""
-    ancho = 1 + (f.get("cara", 1.0) - 1) * 0.9
-    return {"ancho": ancho, "largo": 2 - ancho if ancho < 1 else 1.0, "mandibula": 1 + (f.get("quijada", 0.62) - 0.62) * 1.1,
-            "nariz": 1 + (f.get("nariz", 1.0) - 1) * 0.55}
-
 
 def caracterizar(E, act, f: dict) -> None:
     """Snow se vuelve la persona (o el jugador sin nombre) de la ficha. Va después de deformar la cara (reparto_lab3d.rasgos)."""

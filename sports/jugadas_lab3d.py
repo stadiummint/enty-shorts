@@ -289,6 +289,12 @@ def _plano(t: float, p) -> dict:
         (0.78, acostado), (1.02, acostado), (1.55, sentado), (6.0, sentado)], t)
 
 
+def _planta(p) -> float:
+    """La altura de lo más bajo de sus pies (punta o talón) sobre el pasto en la pose de ahora; negativa si se hunden."""
+    bpy.context.view_layer.update()
+    return min((p.j[f"tobillo_{lado}"].matrix_world @ Vector((0, y * p.s, -0.035 * p.s))).z for lado in "lr" for y in (-0.15, 0.05))
+
+
 def _hundidos(p) -> list:
     """Los lados cuyo pie (la punta o el talón) queda debajo del pasto en la pose de ahora."""
     bpy.context.view_layer.update()
@@ -436,7 +442,9 @@ def maroma(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
         atras, giro = 0.0, 0.0
         if k < 0:
             baja = _suave((t - 0.18) / 0.34) * (1 - _suave((t - 0.56) / (BRINCA - 0.56)))
-            z = p.alto_cadera - (0.012 + 0.17 * baja) * s + 0.035 * s * _suave((t - 0.66) / (BRINCA - 0.66))
+            # se estira hasta la altura con que despega: le faltaba 0.012, y en cámara lenta la cadera daba un brinco (176)
+            estira = _suave((t - 0.66) / (BRINCA - 0.66))
+            z = p.alto_cadera - (0.012 * (1 - estira) + 0.17 * baja) * s + 0.035 * s * estira
             a.update(P._piernas_plantadas(p, min(z, p.alto_cadera - 0.004 * s)))
             punta = 38 * _suave((t - 0.66) / (BRINCA - 0.66))           # al final empuja con la punta
             a["tobillo_l"] -= punta
@@ -444,22 +452,24 @@ def maroma(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
             giro = -4 * _suave((t - 0.62) / (BRINCA - 0.62))
         elif k <= 1:
             z = T.balistica((0, 0, sale), (0, 0, llega), k * VUELTA, VUELTA)[2]
-            a.update(_maroma_piernas(k))
+            # ya abierto, las piernas buscan la pose con que pisan: si la tomaban hasta tocar el pasto, daban un brinco de 11
+            # grados en un cuadro (176, escenas 0 y 3, 1 ene)
+            aire, pisa, j = _maroma_piernas(k), P._piernas_plantadas(p, llega), _suave((k - 0.72) / 0.28)
+            a.update({n: v + (pisa.get(n, v) - v) * j for n, v in aire.items()})
             giro, atras = _vuelta(k), 0.55 * k
         else:
             u = t - CAYO
             hondo = 0.10 + 0.09 * math.sin(math.pi * min(1.0, u / 0.24)) if u < 0.12 else 0.19 * (1 - _suave((u - 0.12) / 0.42))
             z = p.alto_cadera - (0.012 + hondo * (1 - 0.012 / 0.19)) * s + 0.006 * s * vivo
-            plantadas, aire = P._piernas_plantadas(p, min(z, p.alto_cadera - 0.004 * s)), _maroma_piernas(1.0)
-            j = _suave(u / 0.07)
-            a.update({n: aire.get(n, v) + (v - aire.get(n, v)) * j for n, v in plantadas.items()})
+            a.update(P._piernas_plantadas(p, min(z, p.alto_cadera - 0.004 * s)))
             a["abrep_l"] = a["abrep_r"] = -5
             giro, atras = -352 - 8 * _suave(u / 0.16), 0.55
-        for _ in range(40):                                              # los pies nunca entran en el pasto
+        for _ in range(4):                       # los pies nunca entran en el pasto: sube justo lo que falta, sin escalones
             p.pose(f, pos=sitio - frente * atras + Vector((0, 0, z)), mira=mira, acostado=giro, **a)
-            if not _hundidos(p):
+            falta = -_planta(p)
+            if falta <= 1e-4 * s:
                 break
-            z += 0.006 * s
+            z += falta
 
     for f in range(1, frames + 1):
         pon(f, reloj[f])

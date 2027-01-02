@@ -18,7 +18,7 @@ from sports import sets_lab3d as S
 OBJETOS = {"copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro"}
 CHICO = {"copa_mundial": 1.5, "jules_rimet": 1.5, "jarra_clarete": 1.6, "copa_hockey": 1.7, "bota_oro": 1.25}
 GRANDE = {"copa_mundial": 3.0, "jules_rimet": 3.0, "jarra_clarete": 3.1, "copa_hockey": 3.0, "bota_oro": 2.5}
-MANO = {"copa_mundial": (0.25, 1.15, 0.12), "jules_rimet": (0.26, 1.15, 0.27), "jarra_clarete": (0.33, 1.35, -0.05), "copa_hockey": (0.36, 1.45, 0.10)}      # (radio de las manos, alto, cuánto sube la pieza) al sostenerla
+MANO = {"copa_mundial": (1.15, 0.12), "jules_rimet": (1.15, 0.27), "jarra_clarete": (1.35, -0.05), "copa_hockey": (1.45, -0.18)}      # (alto, cuánto queda su centro arriba de las manos, por su alto) al sostenerla
 
 
 def _oro(claro: bool = False):

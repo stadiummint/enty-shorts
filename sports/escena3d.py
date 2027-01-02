@@ -20,6 +20,7 @@ import json
 import math
 import os
 import random
+import shutil
 import sys
 from pathlib import Path
 
@@ -2207,6 +2208,9 @@ def _portada_toma(cam, cabeza: Vector, vertical: bool, salida: Path, actor: bool
 
 
 def main() -> None:
+    # la carpeta de texturas lleva el número del proceso, y otro proceso con ese número pudo dejar ahí las suyas: las que se
+    # reutilizan si su archivo ya existe (el telón ampliado, el atardecer, los mosaicos) salían de otra escena
+    shutil.rmtree(TEX, ignore_errors=True)
     ap = argparse.ArgumentParser(prog="sports.escena3d")
     ap.add_argument("visual", help="JSON del visual de la escena")
     ap.add_argument("--deporte", default="futbol")
