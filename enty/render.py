@@ -156,7 +156,9 @@ def render(story: dict, images: list[Path] | None, voices: dict[str, list[Path]]
     total = sum(durs)
     silent = work / "video_mudo.mp4"
     if images is None:
-        from .animate import mouth_track, render_scenes
+        from .animate import FADE_S, mouth_track, render_scenes
+        if config.TRESD and _en_3d(slug, durs, silent, FADE_S):
+            return {**_finish(silent, voices, durs, total, work, final_dir, slug, story), "estilo": "3d"}
         if config.ESTUDIO:
             from .estudio import boca as mouth_track
         mouths = [mouth_track(v, 0.3 if i == 0 else 0.0, int(round(d * config.FPS)), config.FPS)
@@ -166,6 +168,23 @@ def render(story: dict, images: list[Path] | None, voices: dict[str, list[Path]]
     else:
         _ken_burns(images, durs, work, silent)
     return _finish(silent, voices, durs, total, work, final_dir, slug, story)
+
+
+def _en_3d(slug: str, durs: list[float], silent: Path, fundido: float) -> bool:
+    """Arma la imagen con los pedazos 3D ya renderizados. Si falta uno o algo sale mal, el video sale en 2D."""
+    try:
+        from .tresd import trozos
+        falta = trozos.listo(slug, durs)
+        if not falta:
+            trozos.montar(slug, silent, fundido)
+            print("   imagen en 3D", flush=True)
+            return True
+    except Exception as e:  # noqa: BLE001
+        falta = f"{type(e).__name__}: {e}"
+    if config.TRESD_OBLIGADO:
+        raise RuntimeError(f"La prueba en 3D no se arma: {falta}")
+    print(f"   sin 3D ({falta}); este video sale en 2D", flush=True)
+    return False
 
 
 def _ken_burns(images: list[Path], durs: list[float], work: Path, silent: Path) -> None:

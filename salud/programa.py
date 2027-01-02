@@ -56,6 +56,10 @@ PRODUCCION = [
 PRODUCCION_DE_DIA = [
     ("10:50", "sports-largo.yml", "Largo de Sports",
      "Produce 1 video largo en 3D (unas 6 horas, sin acaparar las máquinas) para la 1 PM del siguiente día libre"),
+    ("17:30", "stories-3d.yml", "Shorts de Stories en 3D",
+     "Graba y renderiza en 3D los 7 cuentos de mañana, unas 3 horas; no publica"),
+    ("23:20", "stories-3d.yml", "Repaso del 3D de Stories",
+     "Repite solo los cuentos que se corrigieron en la tarde y los pedazos que hayan faltado"),
 ]
 
 # ---------------------------------------------------------------- compilación de Stories
@@ -272,7 +276,8 @@ def errores() -> list[str]:
     if not any(LISTO_DESDE <= h < HORAS_SHORTS[0] for h, _ in SALUD):
         err.append("Falta un chequeo de salud entre el fin de la producción y el primer Short del día.")
     # 6. ni el largo ni los Shorts de Sports acaparan las máquinas (GitHub da 20 a la vez para todo el repositorio)
-    for nombre, tope in (("sports-largo.yml", MAX_MAQUINAS_LARGO), ("sports-diario.yml", MAX_MAQUINAS_SHORTS)):
+    for nombre, tope in (("sports-largo.yml", MAX_MAQUINAS_LARGO), ("sports-diario.yml", MAX_MAQUINAS_SHORTS),
+                         ("stories-3d.yml", MAX_MAQUINAS_LARGO)):
         ruta = FLUJOS / nombre
         if not ruta.exists():
             continue

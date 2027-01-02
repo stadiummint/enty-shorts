@@ -49,12 +49,23 @@ def main() -> None:
         imgs = images.demo_scene_images(st, work) if args.demo else images.generate_scene_images(st, work)
 
     print("3/5 Grabando voces ES/EN…")
-    voices = voice.synthesize(st, work)
+    voices = None
+    if config.TRESD:                       # el 3D ya se midió con estas voces: no se graban otras
+        from .tresd import trozos
+        voices = trozos.voces_listas(st)
+    voices = voices or voice.synthesize(st, work)
 
     print("4/5 Montando el video…")
     result = render.render(st, imgs, voices, work, final, st["slug"])
     notes = publish.notes_file(st, result, final / f"{st['slug']}_textos.txt")
     print(f"   {result['video']} ({result['seconds']} s)")
+    estilo = result.get("estilo", "2d")
+    if estilo == "3d":
+        from .portada import portada_3d
+        try:
+            portada_3d(st, final / f"{st['slug']}_miniatura.jpg")
+        except Exception as e:  # noqa: BLE001 — sin ella, enty/portada.py dibuja la miniatura en 2D
+            print(f"   la miniatura en 3D no salió: {e}")
 
     if args.demo or args.no_publish:
         print("5/5 Sin publicar (modo prueba).")
@@ -76,7 +87,7 @@ def main() -> None:
         if os.getenv("GOOGLE_REFRESH_TOKEN"):
             vid = link.split("/video/")[1].split("/")[0] if "/video/" in link else None
             story_mod.save_to_history(st, youtube_id=vid, description_es=st.get("description_es", ""),
-                                    publicar_en=when, segundos=result["seconds"])  # sin entrega real, se vuelve a intentar en la siguiente corrida
+                                    publicar_en=when, segundos=result["seconds"], estilo=estilo)  # sin entrega real, se vuelve a intentar en la siguiente corrida
         summary = config.OUT / "ultimo.txt"
         summary.write_text(f"{st['title_es']}\n{link}\n", encoding="utf-8")
 

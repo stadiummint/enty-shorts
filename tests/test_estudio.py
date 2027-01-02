@@ -17,7 +17,7 @@ class Estudio(unittest.TestCase):
     def test_encendida_solo_en_los_shorts(self):
         """SM la aprobó para los Shorts (24 dic); los largos siguen con su imagen."""
         con = {f.name for f in (RAIZ / ".github" / "workflows").glob("*.yml") if "ENTY_ESTUDIO" in f.read_text(encoding="utf-8")}
-        self.assertEqual(con, {"short-diario.yml"})
+        self.assertEqual(con - {"stories-3d.yml"}, {"short-diario.yml"})   # el 3D usa la misma puesta en escena
 
     def test_todos_los_lugares_tienen_fondo(self):
         self.assertEqual(set(estudio.LUGARES), set(PLACES))

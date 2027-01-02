@@ -834,9 +834,9 @@ def _pon(lienzo: Image.Image, img: Image.Image, x: float, y: float) -> None:
     lienzo.paste(img, (round(x), round(y)), img)
 
 
-def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[float, float]:
+def actua(c: dict, base: float, t: float, dur: float, i: int, voz: float, objetivo: float | None) -> dict:
+    """Dónde está y cómo actúa un personaje en el instante `t` (px del fondo y grados). Lo usan el 2D y el 3D."""
     nombre, accion, expr = c["nombre"], c.get("accion", "quieto"), c.get("expresion", "feliz")
-    k, ox, oy = _proyecta(cam)
     dx, dy, giro, s = _movimiento(nombre, accion, c, t, dur, i)
     antes = _movimiento(nombre, accion, c, max(0, t - 0.1), dur, i)       # lo suelto (hojas, antenas) llega tarde
     x, y, h = float(c["x"]) * BG_W + dx, base + dy, _alto(c)
@@ -844,7 +844,7 @@ def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[floa
     voltea = izquierda != (nombre in MIRAN_IZQUIERDA)
     signo = -1 if voltea else 1
     arrastre = max(-13, min(13, -(dx - antes[0]) * .35 * signo - (giro - antes[2]) * 1.6 * signo))
-    pose = {"ojos": round(_parpadeo(t, i), 1), "voz": round(voz, 1),
+    pose = {"ojos": _parpadeo(t, i), "voz": voz,
             "vaiven": 3.4 * math.sin(2 * math.pi * t / 2.4 + i) + arrastre,
             "hoja": 2.5 * math.sin(2 * math.pi * t / 1.7 + i) + max(-15, min(15, (dy - antes[1]) * .28)),
             "hombros": 3 * math.sin(2 * math.pi * t / 2.1 + i) + (14 if accion == "saltar" and dy < -20 else 0),
@@ -860,6 +860,15 @@ def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[floa
         pose["brazo"] = (4 if expr in ("risa", "sorpresa") else 62) + 18 * math.sin(2 * math.pi * t / .55)
     if objetivo is not None and abs(objetivo - x) > 60:
         pose["mirada"] = round(5 * (1 if objetivo > x else -1) * signo * _suave(t / .4), 1)
+    return {"x": x, "y": y, "h": h, "giro": giro, "s": s, "signo": signo, "pose": pose}
+
+
+def _pon_personaje(lienzo, c, base, t, dur, i, cam, voz, objetivo) -> tuple[float, float]:
+    nombre, expr = c["nombre"], c.get("expresion", "feliz")
+    k, ox, oy = _proyecta(cam)
+    a = actua(c, base, t, dur, i, voz, objetivo)
+    x, y, h, giro, s, signo, pose = (a[q] for q in ("x", "y", "h", "giro", "s", "signo", "pose"))
+    pose["ojos"], pose["voz"] = round(pose["ojos"], 1), round(pose["voz"], 1)
     # caja con lugar para antenas, alas y brazos en movimiento; el dibujo se apoya en (x, y)
     m, e = 70, h * k / 420
     px, py = x * k + ox, y * k + oy
