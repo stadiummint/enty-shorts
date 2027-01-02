@@ -46,6 +46,9 @@ def produce(g: dict, work, final) -> dict:
     total = sum(durs)
     print(f"2/4 Animando {len(durs)} escenas ({total:.1f} s)…", flush=True)
     silent = work / "video_mudo.mp4"
+    if lab3d.ACTIVO and config.ESTILO != "ilustrado" and not graficos.completo_en_3d(g, durs):
+        print("   Este Short sale en 2D ilustrado: no está completo en 3D.", flush=True)
+        config.ESTILO = "ilustrado"                # cada Short se produce en su propio proceso (sports/pendientes.py)
     if config.ESTILO == "ilustrado":   # 2D ilustrado: cada escena dibuja lo que dice la voz
         from . import ilustrado
         ilustrado.render_video(g, durs, silent)
@@ -53,6 +56,13 @@ def produce(g: dict, work, final) -> dict:
         ilustrado.arte_portada(g, graficos.ruta_arte_portada(config.OUT / "prep" / g["slug"]))   # miniatura 2D
     else:
         en_3d = graficos.render_video(g, durs, silent)
+        if lab3d.ACTIVO:              # la miniatura es un cuadro del propio video; sports-miniaturas lo toma del release
+            from . import portada
+            final.mkdir(parents=True, exist_ok=True)
+            arte, aqui = final / portada.nombre_arte(g["slug"]), graficos.ruta_arte_portada(config.OUT / "prep" / g["slug"])
+            if portada.arte_del_video(silent, arte):
+                aqui.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(arte, aqui)
     print("3/4 Música, efectos y mezcla…", flush=True)
     music = musica.music(g["slug"], total + 1, work / "musica.wav")
     # los efectos de la acción 3D (patada, red, golpe, textos) caen en el cuadro exacto en que pasan
@@ -88,7 +98,7 @@ def produce(g: dict, work, final) -> dict:
               "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
               "-r", str(config.FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
               str(video_en)])
-    elif lab3d.ACTIVO:    # laboratorio 3D (nunca en producción): la palabra de la cifra también va en inglés
+    elif lab3d.ACTIVO:    # 3D de los Shorts: la palabra de la cifra también va en inglés
         silent_en = work / "video_mudo_en.mp4"
         graficos.render_video(g, durs, silent_en, idioma="en")
         _run(["-i", str(silent_en), "-i", str(config.WATERMARK_IMAGE), "-i", str(mixes["en"]), "-filter_complex", fc,
@@ -161,6 +171,7 @@ def main() -> None:
         print(f"   (sin miniatura: {str(exc)[:200]})")
     if marca:      # de aquí sale la tabla de cada noche (sports/laboratorio.py)
         extra["laboratorio"] = marca
+    extra["estilo"] = "2d" if config.ESTILO == "ilustrado" else "3d"      # para comparar cómo les va (Shorts en 3D desde el 2 ene)
     guion_mod.save_to_history(g, youtube_id=vid, publicar_en=when, segundos=res["seconds"], **extra)
     print(f"   Listo para aprobar: {link}")
     shutil.copy(notes, config.OUT / "ultimo.txt")

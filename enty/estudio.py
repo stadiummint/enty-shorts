@@ -892,7 +892,27 @@ def _objeto(nombre: str, escala: float, hora: str, color: str | None) -> Image.I
 HOJA_PUESTA = 46      # lo que baja una hoja que va de sombrero, para que descanse en la cabeza
 
 
-def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
+def _mueve(o: dict, t: float, dur: float) -> tuple[float, float, float]:
+    """Cuánto se corre un objeto (x, y) y cuánto crece según su campo `mueve`. La voz decía «subió, subió y subió» o «la
+    estrella crece y se achica» y el objeto estaba quieto (revisión del 1 ene). Al final queda en su lugar de siempre, así
+    que ni tapa los subtítulos ni se sale del cuadro."""
+    modo, u = o.get("mueve"), min(1.0, max(0.0, t / max(.1, dur)))
+    if modo == "sube":                       # del suelo a lo alto, meciéndose
+        return 16 * math.sin(2 * math.pi * t / 1.9), 330 * (1 - min(1.0, u / .8)) ** 1.6, 1.0
+    if modo == "respira":                    # crece al meter aire y se achica al sacarlo
+        return 0.0, 0.0, 1 + .24 * math.sin(2 * math.pi * t / 4.0)
+    if modo == "salta":
+        return 0.0, -120 * abs(math.sin(math.pi * t / .8)), 1.0
+    if modo == "se_va":                      # se aleja despacito por el agua, hacia la orilla que le queda más lejos
+        lado = -1 if float(o.get("x", .5)) >= .5 else 1
+        return lado * 210 * u, 0.0, 1 - .30 * u
+    if modo == "cruza":                      # cruza el cielo en diagonal y se queda brillando
+        v = 1 - (1 - min(1.0, u / .55)) ** 2
+        return (-430 if float(o.get("x", .5)) >= .5 else 430) * (1 - v), -110 * (1 - v), 1.0
+    return 0.0, 0.0, 1.0
+
+
+def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=(), dur=4.0):
     k, ox, oy = _proyecta(cam)
     for i, o in enumerate(props):
         if o["nombre"] == "casita_hojas" or en_aire(o) != aire:
@@ -908,11 +928,15 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
             if o["nombre"] == "hoja":        # la hoja va puesta como gorro: flotaba arriba de la cabeza de Kiki (30 dic)
                 y += HOJA_PUESTA * escala_objeto(o)
         elif lugar == "agua":
+            x = x + _mueve(o, t, dur)[0]
             x, y = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO), AGUA_Y + 7 * math.sin(2 * math.pi * t / 1.8 + i)
         elif lugar == "fondo":
             x, y = min(max(x, BG_W / 2 - AGUA_MEDIO), BG_W / 2 + AGUA_MEDIO), AGUA_Y + FONDO_AGUA
         else:
             _pon_sombra(lienzo, x * k + ox, y * k + oy - 2, _medio_objeto(o) * 2.2, k, .9)
+        mx, my, crece = _mueve(o, t, dur)
+        if lugar not in ("agua", "fondo", "cabeza"):
+            x, y = x + mx, y + my
         e = escala_objeto(o)
         img = _objeto(o["nombre"], e * ZOOM_MAX, hora, COLORES.get(o.get("color")))
         if lugar == "fondo":                 # bajo el agua: azulado y con burbujas que suben
@@ -923,8 +947,10 @@ def _pon_objetos(lienzo, props, t, hora, cam, aire, cabezas=()):
                 u = (t / 1.6 + j / 3) % 1
                 r, bx, by = (7 + 3 * j) * k, (x - 34 + 34 * j) * k + ox, (y - 70 - 80 * u) * k + oy
                 ImageDraw.Draw(lienzo, "RGBA").ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255, int(230 * (1 - u))), width=max(2, int(3 * k)))
-        img = img.resize((round(img.width * k / ZOOM_MAX), round(img.height * k / ZOOM_MAX)), Image.BILINEAR)
-        _pon(lienzo, img, x * k + ox - img.width / 2, y * k + oy - img.height + 20 * k / ZOOM_MAX)
+        antes = img.height * k / ZOOM_MAX
+        img = img.resize((round(img.width * k * crece / ZOOM_MAX), round(img.height * k * crece / ZOOM_MAX)), Image.BILINEAR)
+        baja = (img.height - antes) / 2 if aire else 0        # lo que flota crece desde su centro; lo demás, desde el suelo
+        _pon(lienzo, img, x * k + ox - img.width / 2, y * k + oy - img.height + baja + 20 * k / ZOOM_MAX)
 
 
 def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerca: bool = True) -> Image.Image:
@@ -967,7 +993,7 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
         _pon_sombra(lienzo, x * k + ox, (GROUND_Y + 66) * k + oy, 700, r, .9)
         _pon(lienzo, img, x * k + ox - img.width / 2, (GROUND_Y + 90) * k + oy - img.height)
     _clima(lienzo, clima, t, semilla + n * 13, delante=False)
-    _pon_objetos(lienzo, props, t, hora, cam, aire=True)
+    _pon_objetos(lienzo, props, t, hora, cam, aire=True, dur=dur)
     for i, c in enumerate(chars):
         dx, dy, _, _ = _movimiento(c["nombre"], c.get("accion", "quieto"), c, t, dur, i)
         alto = max(0.0, -dy) / 300 if c["nombre"] not in FLYERS or camina(c) else .62
@@ -979,7 +1005,7 @@ def scene_frame(spec: dict, t: float, dur: float, n: int, voz: float = 0.0, cerc
     xs = {c["nombre"]: float(c["x"]) * BG_W for c in chars}
     cabezas = [_pon_personaje(lienzo, c, bases[i], t, dur, i, cam, voz if c["nombre"] == habla else 0.0,
                               xs.get(foco) if c["nombre"] != foco else None) for i, c in enumerate(chars)]
-    _pon_objetos(lienzo, props, t, hora, cam, aire=False, cabezas=cabezas)
+    _pon_objetos(lienzo, props, t, hora, cam, aire=False, cabezas=cabezas, dur=dur)
     _clima(lienzo, clima, t, semilla + n * 13, delante=True)
     if cerca:                                   # las hojas cercanas nunca se despegan de la orilla del cuadro
         z = max(1.0, cam[2])

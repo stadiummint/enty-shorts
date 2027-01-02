@@ -219,9 +219,7 @@
       "visual": {
         "tipo": "titulo",
         "texto": "1 2 3 4 5",
-        "items": [
-          "estrella:amarillo"
-        ]
+        "items": ["mano"]
       },
       "enty": {
         "expresion": "risa",
@@ -499,9 +497,7 @@
       "visual": {
         "tipo": "titulo",
         "texto": "5 4 3 2 1",
-        "items": [
-          "corazon:rojo"
-        ]
+        "items": ["mano"]
       },
       "enty": {
         "expresion": "risa",

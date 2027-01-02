@@ -42,7 +42,16 @@ VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en l
 # «Su hojita se cayó» y las escenas que siguen, hasta que se levanta (30 dic, «La hojita caída de Enty»)
 VOZ_HOJITA = r"\b(su|la) hojita[^.,!?]*\b(ca[ií]d(a|ita)|se (le )?cay[óo])\b|se le cay[óo] la hojita"
 # Tito metido en su concha (29 dic, «Kiki camina como Tito»): «escondió la cabecita» y la cabeza seguía de fuera
-VOZ_ESCONDIDO = r"tito[^.!?]*(escond\w+ (la|su) cabe|se meti\w+[^.!?]*(casita|concha))"
+# y el que habla «desde su casita» (1 ene, «Tito no quiere despertar»: lo decía con la cabeza de fuera)
+VOZ_ESCONDIDO = r"tito[^.!?]*(escond\w+ (la|su) cabe|se meti\w+[^.!?]*(casita|concha))|\bdesde (dentro de |adentro de )?su (casita|concha)\b"
+# Lo que la voz dice que se mueve y el objeto estaba quieto (1 ene: la hoja que «subió, subió y subió» no subía y la
+# estrella que «crece y se achica» no cambiaba de tamaño): (voz, objetos, `mueve`)
+VOZ_MUEVE = [(r"\b(cometa|hoja|hojita|globo)\b[^.!?]*\bsub(e|ió)\b", ("cometa", "hoja"), "sube"),
+             (r"\bestrella\b[^.!?]*\b(crec\w+|respira\w*|se achica)|¿ves esa estrella\?[^!]*respirando", ("estrella",), "respira"),
+             (r"\bestrella (fugaz )?(cruz[aóo]|pas[oó] volando)", ("estrella",), "cruza"),
+             (r"\b(hoja|hojita|barquito)\b[^.!?]* se (fue|va|alej\w+)\b", ("hoja",), "se_va"),
+             (r"¡boing", ("pelota",), "salta"),
+             (r"\bran(a|ita)\b[^.!?]*\b(dio|da|pegó) [^.!?]*\bsalto", ("rana", "rana_seria"), "salta")]
 # Las caras de la ranita (31 dic, «La ranita espera a su mamá»: la voz decía «suspiró» y seguía sonriendo)
 VOZ_RANA = {"rana_seria": r"ranita?[^.!?]*(\bseri[ao]\b|\btriste|suspir|enoj|extrañ)", "rana_asustada": r"ranita?[^.!?]*(asust|\bmiedo\b)"}
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
@@ -73,6 +82,11 @@ def revisar_voz(sc: dict) -> list[str]:
         errores.append("VOZ_SIN_DIBUJO la voz dice que la hojita de Enty está caída: pon `\"hojita\": \"caida\"` en Enty")
     if re.search(VOZ_ESCONDIDO, voz) and not any(c.get("nombre") == "tito" and c.get("escondido") for c in sc.get("personajes", [])):
         errores.append("VOZ_SIN_DIBUJO la voz dice que Tito se mete en su casita: pon `\"escondido\": true` en Tito")
+    errores += [f"SE_QUEDA_QUIETO la voz dice que «{o['nombre']}» se mueve y está quieto: pon `\"mueve\": \"{modo}\"` en ese objeto"
+                for patron, cuales, modo in VOZ_MUEVE if re.search(patron, voz)
+                for o in sc.get("objetos", []) if o.get("nombre") in cuales and not o.get("mueve") and o.get("lugar") != "cabeza"]
+    if re.search(r"mitad para (ti|mí|cada)", voz) and objetos & {"manzana", "manzana_mordida"}:
+        errores.append("VOZ_SIN_DIBUJO la voz reparte mitades y la manzana está entera: usa dos `media_manzana`")
     if re.search(VOZ_LIBRO_CERRADO, voz) and "libro" in objetos:
         errores.append("LIBRO_ABIERTO la voz dice que el libro está cerrado y se dibuja abierto: usa `libro_cerrado`")
     if re.search(VOZ_ARCOIRIS, voz) and esc.get("cielo") != "arcoiris":
@@ -149,6 +163,9 @@ def _sin_acentos(t: str) -> str:
     return unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode().strip("! ?.")
 
 
+RELLENO = {r"\bmanos?\b|\bded(o|it)": "mano", r"\bpies?\b": "pie", r"\bboca\b": "boca", r"\bojos?\b": "ojo", r"\bsopa\b": "sopa", r"\btomates?\b": "tomate"}
+
+
 def _palabra_sin_dibujo(vis: dict, voz: str) -> list[str]:
     """La palabra escrita tiene su propio dibujo y sale sin él o con otro (31 dic, «El abecedario completo»: «Isla» sin
     dibujo y «Jugo» con una naranja). Vale otro dibujo si la voz lo nombra («su dibujo es una naranja»); los nombres
@@ -159,6 +176,12 @@ def _palabra_sin_dibujo(vis: dict, voz: str) -> list[str]:
     else:
         pares = list(zip(vis.get("etiquetas") or [], vis.get("items") or []))
     errores = []
+    # el cuerpo y la comida que dan título a una parte, con una estrella de relleno (1 ene: «¡Manos!» y «¡Sopa!»)
+    titulo = _sin_acentos(vis.get("texto") or "") if vis.get("tipo") == "titulo" else ""
+    for patron, bueno in (RELLENO if titulo else {}).items():
+        items = [str(i).partition(":")[0] for i in vis.get("items") or []]
+        if re.search(patron, titulo) and bueno not in items and items and not any(re.search(rf"\b{i}", titulo) for i in items):
+            errores.append(f"PALABRA_SIN_DIBUJO el título dice «{vis['texto']}» y se dibuja «{items[0]}»: usa `{bueno}`")
     for palabra, item in pares:
         p, dibujo = _sin_acentos(palabra), item.partition(":")[0]
         if p not in TODOS or p in COLORES or p == dibujo or (dibujo and re.search(rf"\b{dibujo}s?\b", _sin_acentos(voz))):

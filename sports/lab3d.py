@@ -1,9 +1,8 @@
-"""Laboratorio 3D de Enty Sports: el 3D que lee el `dibujo` de cada escena, sin entrar a los videos.
+"""El 3D de los Shorts de Enty Sports: lee el `dibujo` de cada escena y lo actúa.
 
-Pedido de SM (21 dic): «sigue mejorando el 3D sin ponerlo en los videos, para en un futuro dar el salto cuando esté
-100% listo». Los Shorts salen en 2D ilustrado y los largos en el 3D de siempre; nada de este laboratorio corre en
-producción. Solo se activa con ENTY_3D_LAB=1, que ningún flujo diario pone (solo la prueba manual
-`sports-prueba-3d.yml`, que no publica).
+Nació como laboratorio y SM lo pasó a los videos el 2 de enero de 2027 («a partir de mañana se suban los videos en 3D»).
+Se activa con ENTY_3D_LAB=1, que solo ponen `sports-diario.yml` (los Shorts que se publican) y las pruebas que no
+publican. Los largos siguen en su 3D de siempre, sin este módulo. Un Short que no quede completo en 3D sale en 2D.
 
   python -m sports.lab3d --cola                    # qué tan listo está el 3D: escenas de la cola que ya muestra igual que el 2D
   python -m sports.lab3d --muestra guiones-sports/040-*.json --escala 40     # una hoja por guion, 4 cuadros por escena (JPEG)
@@ -331,22 +330,27 @@ def _falta_elenco(plan: dict, deporte: str) -> list[str]:
 
 
 # objetos que ya tienen modelo 3D (los balones y pelotas son los de cada deporte, con su textura)
-BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", "balon_tango": "futbol", "balon_basquet": "basquet", "balon_voleibol": "voleibol",
+BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", "balon_tango": "futbol", "balon_basquet": "basquet", "balon_tricolor": "basquet", "balon_voleibol": "voleibol",
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
                           "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "canasta_duraznos", "raqueta", "jabalina",     # tenis_lab3d y modelos_lab3d
-                          "copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro", "periodico"}      # trofeos_lab3d
+                          "copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro", "periodico",      # trofeos_lab3d
+                          "bolsa_brea", "gorros_natacion", "sena_uno", "sena_dos", "mano_unas"}      # utiles_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo",
              "balon_1930": "balon_cafe", "medalla_1968": "medalla",
-             "banderitas": "goggles", "canasta_sin_red": "canasta"}
+             "banderitas": "goggles", "canasta_sin_red": "canasta",
+             # los de sports/utiles.py (1 ene)
+             "mascara_catcher": "guante_beisbol", "bate": "pelota_beisbol",
+             "bates_madera_aluminio": "pelota_beisbol", "lata_pelotas": "pelota_tenis", "guantes_portero": "balon", "zapato_tacos": "balon_cafe", "tarjeta_amarilla": "silbato",
+             "palo_hockey": "disco"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
-SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
+SUPERFICIES = {"dura_verde": ((41, 128, 97), (30, 98, 74)), "pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 AREAS = {"media_luna", "sin_punto"}    # lo que `area` pide de las rayas de la portería (sports/futbol_lab3d.py)
 VELODROMOS = (True, "aire_libre")      # la pista de madera, bajo techo o con cielo (sports/velodromo_lab3d.py)
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
@@ -798,6 +802,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     from . import ilustrado
     plan = {**(sigue or {}), **ilustrado._plan(sc, idx, deporte)}
     plan["fichas"] = fichas(plan)
+    if plan.get("lugar") == "pregunta" and "?" not in sc.get("narration_es", ""):
+        plan["signo"] = False              # la escena afirma (laboratorio de arranque): sin el «?» gigante, igual que en el 2D
     f = sedes_lab3d.ficha(plan)
     if f:                              # de día o de noche y la cancha, como son ahí, si el guion no lo dice
         if plan.get("noche") is None:
@@ -1095,6 +1101,18 @@ def poner_etiqueta(img, datos: dict, t: float, idioma: str = "es"):
 
 
 # ---------------------------------------------------------------- medidor: qué tan listo está el 3D
+
+def le_falta(g: dict) -> list[str]:
+    """Lo que el 3D todavía no sabe mostrar de un guion completo. Si algo le falta, ese Short sale en 2D ilustrado: el 2D sí
+    lo dibuja, y una escena genérica no mostraría lo que dice la voz."""
+    from . import ilustrado
+    out = []
+    for i, (sc, sigue) in enumerate(zip(g["scenes"], elenco(g))):
+        dep = sc.get("deporte", g.get("deporte", "general"))
+        quien = {k: v for k, v in sigue.items() if k in ("persona", "equipo")}
+        out += [f"escena {i + 1}: {f}" for f in faltantes({**quien, **ilustrado._plan(sc, i, dep)}, dep)]
+    return out
+
 
 def _cola() -> list[Path]:
     from .guion import load_history

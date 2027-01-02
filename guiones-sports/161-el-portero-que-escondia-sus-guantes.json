@@ -31,7 +31,8 @@
         "porteria": true,
         "camiseta": "verde",
         "pelo": "corto",
-        "noche": false
+        "noche": false,
+        "objeto": "guantes_portero"
       },
       "sonido": "silbato"
     },
@@ -64,7 +65,8 @@
         "lugar": "estadio",
         "accion": "senalar",
         "porteria": true,
-        "noche": false
+        "noche": false,
+        "objeto": "guantes_portero"
       },
       "sonido": "redoble"
     },
@@ -89,7 +91,7 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "presentar",
-        "objeto": "balon",
+        "objeto": "guantes_portero",
         "noche": false
       },
       "sonido": "campana"

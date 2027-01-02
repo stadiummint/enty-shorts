@@ -101,6 +101,7 @@ def _char_layer(canvas: Image.Image, ch: dict, t: float, dur: float, idx: int, f
 
 
 # dónde puede ir un objeto del cuento; «cielo» lo usan los guiones para lo que está arriba (antes caía al suelo)
+MUEVES = ("sube", "respira", "salta", "se_va", "cruza")      # campo `mueve` de un objeto (estudio._mueve)
 LUGARES_OBJETO = {"suelo": "suelo", "aire": "aire", "cielo": "aire", "arriba": "aire", "arbol": "aire",
                   "cabeza": "cabeza",   # sobre la cabeza del personaje más cercano, y se mueve con él
                   "agua": "agua",       # flota en el estanque
@@ -120,7 +121,7 @@ CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), 
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
                "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "libro_cerrado": (88, 62), "farol": (60, 185), "corazon": (76, 142),
                "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "rana_seria": (72, 125), "rana_asustada": (72, 125), "casita_hojas": (150, 250),
-               "cangrejo": (176, 199), "flor_marchita": (112, 184), "flor_cerrada": (50, 215), "manzana_mordida": (60, 142), "media_fresa": (54, 130), "cometa_sin_cola": (74, 264),
+               "cangrejo": (176, 199), "flor_marchita": (112, 184), "flor_cerrada": (50, 215), "manzana_mordida": (60, 142), "media_manzana": (58, 142), "media_fresa": (54, 130), "cometa_sin_cola": (74, 264),
                **{f"sombra_{n}": (170, 300) for n in ("conejo", "mariposa", "enty", "lumi", "nubi", "tito", "kiki")}}   # con su luz
 
 

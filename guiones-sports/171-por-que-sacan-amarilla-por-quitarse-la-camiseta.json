@@ -95,7 +95,8 @@
       },
       "dibujo": {
         "lugar": "estadio",
-        "accion": "festejar"
+        "accion": "senalar",
+        "objeto": "tarjeta_amarilla"
       },
       "sonido": "campana"
     }

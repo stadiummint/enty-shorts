@@ -151,7 +151,8 @@
           "nombre": "rana",
           "x": 0.7,
           "tamano": "normal",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "salta"
         }
       ],
       "sonido": "boing"

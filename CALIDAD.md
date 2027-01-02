@@ -73,11 +73,12 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `VARIANTE_MAL` | la variante del laboratorio de arranque de un guion (`variantes`) no se puede usar: cambia un campo que no debe, una escena que no existe, rompe una regla de escena o la de su prueba (en «afirma»: pregunta, deja igual un idioma o cambia más de 3 palabras) | regla nueva, 29 dic, al crear el laboratorio de arranque | `python -m sports.guion` dice qué corregir; mientras tanto ese Short sale como está escrito |
 | `CIFRA_SIN_PALABRA` | un número en pantalla sin la palabra que dice qué cuenta | revisión del 27 dic: «6,373» de McCracken y «103,467» del Azteca | `etiqueta` siempre |
 | `JUGADA_SIN_DIBUJO` | un Short de fútbol habla de una jugada con nombre (chilena, rabona, panenka, cuauhtemiña o maroma) y ninguna escena la enseña | revisión del 30 dic: «Por qué se llama rabona» enseñaba una patada cualquiera; en la cola, 118, 129 y 149 | `accion` con el nombre de la jugada en `estadio` |
+| `TEMA_SIN_DIBUJO` | el Short habla de una cosa que tiene dibujo propio (las uñas pintadas, la manta plateada, la clavada, el líbero, la bolsa de brea, la lata de pelotas…) y ninguna escena la enseña | revisión del 1 ene: cuatro Shorts del día con ese error; en la cola, catorce | lista `TEMAS` de `sports/calidad2d.py`: dice qué `objeto`, `accion` o campo poner; un tema nuevo se agrega ahí con su dibujo en `sports/utiles.py` |
 
-## Laboratorio 3D (sin entrar a los videos)
+## Laboratorio 3D (el 3D de los Shorts de Sports desde el 2 de enero)
 
-Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para dar el salto cuando esté 100% listo. El salto es el
-17 de enero de 2027 (SM, 25 dic; calendario abajo).
+SM (1 ene): «vamos a aprobar que a partir de mañana se suban los videos en 3D». Desde el 2 de enero de 2027 todos los Shorts nuevos de
+Sports salen con este 3D; lo que se fusiona antes de las 12:30 AM sale en los videos de ese día. Los largos siguen en su 3D de siempre.
 `sports/lab3d.py`, `sports/escena_lab3d.py`, `sports/sets_lab3d.py` y `sports/modelos_lab3d.py` (cuartos, modelos y la playa), `sports/ropa_lab3d.py` (uniformes, gorra, goggles y pelo),
 `sports/futbol_lab3d.py` (portería, balón, tomas y el tiro), `sports/ciclismo_lab3d.py` (la moto, los cascos y las tomas de carretera),
 `sports/tenis_lab3d.py` (la raqueta y la pelota a su tamaño, botarla y pegarle), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) y
@@ -708,32 +709,27 @@ La tarea diaria «Laboratorio 3D de Enty Sports» (5:43 PM) hace la hoja de mues
 escena para ver cómo se mueve), la critica con la skill `design-critique` (pedido de SM del 21 dic: «hasta llegar a un nivel
 profesional»), corrige lo que salga y avanza la etapa del calendario en la que esté.
 
-### Camino al 17 de enero: los Shorts de Sports pasan a 3D
+### Cómo salen los Shorts de Sports en 3D (desde el 2 de enero)
 
-SM (25 dic): «vamos a dejar que corra un mes de los videos 2D desde que empezó el canal, por mientras sigue puliendo los detalles
-para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de diciembre de 2026: hasta el 16 de enero todos los Shorts salen en
-2D y ningún 3D del laboratorio entra a los videos.
-
-| Fechas | Qué se hace | Está listo cuando |
-|---|---|---|
-| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335; esa noche la revisión diaria sumó al dibujo `pintura_ojos` y `canasta_duraznos` y quedó en 98.8%, 331 de 335; 29 dic: de 98.6% a 100%, 345 de 345; 30 dic: de 98.6% a 100%, 355 de 355; 31 dic: de 98.9% a 100%, 365 de 365; 1 ene: de 97.3% a 100%, 375 de 375) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
-| 3 al 9 ene | Que cada deporte se juegue como ya se juega el fútbol: tomas con corte, manos y objeto que se tocan, uniforme completo. Orden: básquet, béisbol, tenis, atletismo, natación y los demás según cuántos guiones tengan en la cola | cada deporte de la cola tiene su jugada, y un video de prueba completo de tres deportes que no sean fútbol pasa la crítica |
-| 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
-| 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
-
-- **Laboratorio de arranque (29 dic):** en 2D, el signo «?» de la escena `pregunta` solo sale cuando la voz pregunta (`ilustrado.planes`, campo `signo`). El 3D lo dibuja siempre (`escena3d.py`, tipo `pregunta`): si el 17 de enero sigue una prueba con apertura que afirma, hay que quitarlo igual antes de encender el 3D.
-- **Personas y lugares reales (SM, 26 dic):** desde hoy el 2D dibuja a los deportistas, uniformes, trofeos y estadios de la vida real.
-  El 3D tiene que mostrar lo mismo antes del 17 de enero y con las mismas fichas (`reparto.json` y `sedes.json`), no con otras. El medidor
-  ya viste a las personas y los equipos (`fichas_lab3d`, 26 dic) y pone el estadio de la `sede` (`sedes_lab3d`, 27 dic: las 24 fichas; una sede
-  nueva sin dibujo la detecta `tests/test_lab3d.py`). La máscara de portero y el rival que tira ya se ven (`hockey_lab3d`, 28 dic). Cuenta como faltante lo que todavía no sabe: el casco de americano y el rival en una jugada que no sea `juntos`, la `cuauhtemina` ni las del hockey. La estatura de la ficha no se aplica.
-- **Tiempo de máquina:** el Short de prueba del 24 dic (27.8 s) usó 6.7 horas de máquina repartidas en 20. Siete Shorts son unas 47
-  horas: cerca de 2 horas y media con las 20 máquinas libres, y a las 3:30 AM empieza el largo. Si el ensayo no cabe, se baja el tiempo por pedazo
-  o se produce un día antes; no se quita calidad ni se atrasa un video.
-- **Lo que falta en tenis (25 dic, 059):** las manecillas del cronómetro no se mueven en 5 segundos (tampoco en el 111). Ya hay peloteo entre dos
-  (27 dic, `tenis_lab3d.peloteo`), raqueta y pelota a escala, alguien que la bota en las cuerdas y el raquetazo de cerca. Lo mismo se busca en los demás deportes.
-- **Al encender el 3D** se cambian el mismo día la prueba que prohíbe el laboratorio en los flujos que publican (`tests/test_lab3d.py`), `SPORTS_ESTILO`
-  en `sports-diario.yml`, «Volumen y estilo actuales» de `CLAUDE.md`, `GUIONISTA-SPORTS.md`, la tarea diaria del laboratorio y los documentos.
-- **Los largos** siguen en su 3D de siempre; pasarles la portería y el balón nuevos espera la decisión de SM.
+- **Producción:** `sports-diario.yml` graba las voces, reparte el 3D de los 4 Shorts de la tanda en 40 pedazos de trabajo (17 máquinas a la
+  vez) y los arma. Los 10 videos de prueba del 30 y 31 dic ocuparon de 7 a 19 horas de máquina cada uno: una tanda tarda unas 3 horas y media. La primera
+  arranca a la 1:10 AM y la segunda espera a que acabe; el largo, que sale al día siguiente, se produce a las 10:50 AM.
+- **Respaldo:** un Short va entero en 3D o entero en 2D ilustrado, nunca mezclado. Va en 2D si falta un pedazo (`graficos.completo_en_3d`), si no
+  bajaron los personajes o si trae algo que el 3D no sabe mostrar (`lab3d.le_falta`). El historial guarda `estilo` (`3d` o `2d`) para compararlos.
+- **Regresar al 2D:** en `sports-diario.yml`, `SPORTS_ESTILO: "ilustrado"` y quitar `ENTY_3D_LAB`.
+- **Guiones nuevos:** el medidor (`python -m sports.lab3d --cola`) tiene que volver a 100 % el mismo día en que se escriben, o ese Short sale en 2D.
+- **Lo que el 2D aprendió el 1 de enero y al 3D le falta** (pull request 105). Ya están en 3D los gorros de natación, las señas del voleibol, la
+  bolsa de brea, las uñas del cátcher y el balón tricolor (`sports/utiles_lab3d.py`). Faltan, en el orden en que salen: la línea azul del maratón
+  (`linea`, guion 127) y el árbitro que señala (`arbitro`, 132), los dos el 4 de enero; luego `bate` y `bates_madera_aluminio` (136), `zapato_tacos`
+  (143), `lata_pelotas` (150), `mascara_catcher` (157), `guantes_portero` (161), `tarjeta_amarilla` (171) y `palo_hockey` (180). El que llegue sin su modelo sale en 2D.
+- **Laboratorio de arranque:** las dos mitades salen en 3D, así que se siguen comparando entre sí. El «?» gigante solo sale si la voz pregunta, igual
+  que en el 2D (`plan_3d`, campo `signo`).
+- **Miniatura:** es un cuadro de la primera escena del propio video (`portada.arte_del_video`), que queda junto al video en el release; si no está, va la 2D.
+- **No hubo ensayo de un día completo** antes de encenderlo: estaba en el plan del 10 al 14 de enero y SM adelantó el cambio. La madrugada del 2 de
+  enero es la primera vez que corre completo; hay que medir cuánto tarda cada tanda y cuántos Shorts cayeron al 2D.
+- **Personas y lugares reales (SM, 26 dic):** el 3D usa las mismas fichas que el 2D (`reparto.json` y `sedes.json`). Falta: el casco de
+  americano y el rival en una jugada que no sea `juntos`, la `cuauhtemina` ni las del hockey. La estatura de la ficha no se aplica.
+- **Los largos** siguen en su 3D de siempre; pasarles este 3D espera la decisión de SM.
 
 | Error | Visto en | Corrección |
 |---|---|---|
@@ -862,6 +858,7 @@ python -m enty.calidad --cola
 | `NO_SE_HUNDE` | la voz dice que algo se hunde en el estanque y está en el pasto o flotando | revisión del 26 dic, en la cola: «¿Flota o se hunde?» | lugar de objeto `fondo`: bajo el agua, azulado y con burbujas |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
+| `SE_QUEDA_QUIETO` | la voz dice que un objeto sube, salta, se va, cruza el cielo o respira y está quieto | revisión del 1 ene: la hoja que «subió, subió y subió» y «La estrella que respira»; en la cola, 119, 125, 129, 133 y 141 | campo `mueve` del objeto: `sube`, `respira`, `salta`, `se_va` o `cruza` |
 | `OBJETO_ENCIMADO` | en los cuentos de los largos, un dibujo tapa a un personaje o a otro dibujo (más de 35%) | revisión del 24 dic, «El día y la noche»: el sol en la cabeza de Lumi y una estrella detrás de Nubi | `largo.acomodar()` lo corre al hueco más cercano; en los largos en cola también se mide `OJOS_ABIERTOS` |
 | `PALABRA_SIN_DIBUJO` | en los largos, la palabra escrita tiene su dibujo y sale sin él o con otro que la voz no nombra | revisión del 31 dic, «El abecedario completo» | poner en `item` el dibujo de la palabra |
 | `CARA_DE_RANA` | la voz dice que la ranita suspira, está seria, triste o asustada y se dibuja sonriendo | revisión del 31 dic, «La ranita espera a su mamá» | `rana_seria` o `rana_asustada` |
@@ -919,6 +916,8 @@ python -m salud.programa --tabla         # la programación del día
 | Las horas de publicación no coinciden entre `salud/programa.py`, `enty/config.py`, `sports/config.py`, los largos, `sports-diario.yml` y `salud/chequeo.py` | Cambio a 7 Shorts (18 dic): las horas estaban copiadas en 6 archivos y en el comentario del Reloj | La regla compara todos contra `salud/programa.py` |
 | Dos horarios del Reloj a menos de 5 minutos | Riesgo: el Reloj tarda en relanzarse y se saltaría el segundo | Regla de 5 minutos y marca del último horario lanzado (`--desde`): si la corrida nueva tarda hasta 20 minutos, lanza lo que pasó |
 | El chequeo de salud exige los videos de hoy antes de que termine la producción, o no hay chequeo antes del primer Short | 19 dic: Shorts de Sports producidos a las 4:20 y 7:30 AM; el de las 7:00 AM no tenía margen | Shorts primero (1:00, 1:10 y 3:00 AM), largos después; chequeo a las 4:50 AM con 2 horas de margen |
+| Los Shorts en 3D y el largo de Sports piden juntos más de las 20 máquinas de GitHub | 1 ene, al pasar los Shorts a 3D: cada uno ocupa de 7 a 19 horas de máquina (unas 43 por tanda) y el largo arrancaba a las 3:30 AM | El largo, que sale al día siguiente, se produce a las 10:50 AM; los Shorts usan 17 máquinas a lo más (`MAX_MAQUINAS_SHORTS`) |
+| La segunda tanda de Shorts de Sports prepara otra vez los de la primera | 1 ene, revisado antes de que pasara: con el 3D la primera tanda acaba después de las 3 AM, y la segunda, que espera en la cola, elegía con el historial de cuando la lanzaron; habría renderizado los 4 Shorts equivocados y los suyos habrían salido en 2D | `sports/preparar.py` trae el historial de `main` antes de elegir (prueba `SegundaTanda`) |
 | El largo de Sports usa más de 14 máquinas a la vez | 19 dic: sus 40 partes en 3D dejaron a un largo de Stories una hora esperando máquina (GitHub da 20 a la vez) | `max-parallel: 14` en `sports-largo.yml` |
 | Se sigue produciendo después de que YouTube rechazó una subida por el límite diario | 19 dic, Sports, dos veces en la madrugada: cada intento producía un video entero y fallaba al subirlo | `salud/limites.py`: al primer rechazo se anota, la corrida se detiene y hay 3 horas de pausa; el chequeo no relanza durante la pausa (pruebas `Limites`, `Pendientes`) |
 | La copia a redes falla video por video cuando la llave de Meta no puede publicar | 17 a 19 dic: 64 corridas en rojo al día y un aviso por cada video | `redes.bloqueo()`: una línea y termina bien; el chequeo avisa una vez por canal y no relanza (pruebas `Redes`, `Chequeo`) |
@@ -1229,10 +1228,26 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 | Sports 2D: quien maneja la moto cambiaba de color de piel entre escenas | el mismo Short | usa la semilla del protagonista, igual en todo el Short |
 | Sports 2D: la voz explica la pelusa y la pelota de tenis salía lisa | «¿Por qué las pelotas de tenis tienen pelusa?» | la pelota lleva orilla de fieltro y pelitos desde 40 px de radio |
 
+## Corregidos el 1 ene
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Sports 2D: el Short trata de algo que nunca sale en pantalla (las uñas pintadas del receptor, la manta plateada, la clavada, la cancha dura verde) | «Por qué los receptores se pintan las uñas», «La manta plateada», «Cuando estuvo prohibido clavar» y «Por qué las canchas del US Open son azules»; en la cola, 110, 113, 117, 120, 126, 127, 132, 136, 143, 145, 150, 157, 161, 171 y 180 | 14 objetos en `sports/utiles.py`, `accion: clavar`, `manta`, `linea: azul` o `verde` en `pista`, `arbitro` con el brazo en alto, `superficie: dura_verde` y `estrellas` en la ficha de un equipo. Regla `TEMA_SIN_DIBUJO` |
+| Sports 2D: el líbero «viste de otro color» y vestía igual que los demás | «Por qué el líbero viste de otro color» | `libero: true` con `accion: festejar`; misma regla. Si la voz dice «jugadora», el guion pone `pelo: coleta` |
+| Stories: la voz dice que algo sube, salta, se va o respira y el objeto está quieto | «Un abrazo en una hoja», «La estrella que respira» y «¿Cómo se llama la ranita?»; en la cola, 119, 125, 129, 133 y 141 | campo `mueve` (`estudio._mueve`). Regla `SE_QUEDA_QUIETO` |
+| Stories: «mitad para ti, mitad para mí» con la manzana entera | «Tito esconde una manzana» | objeto `media_manzana`; regla `VOZ_SIN_DIBUJO` |
+| Stories: «dijo desde su casita» con la cabeza de fuera | «Tito no quiere despertar» | la regla de `escondido` busca también «desde su casita» |
+| Largos de Stories: «¡Manos!», «¡Pies y panza!» y «¡Sopa!» con una estrella o un corazón de relleno | «Las letras M, P, S y L»; en la cola, 9 partes de 018, 019, 025 y una de 031 | dibujos `mano`, `pie`, `boca`, `ojo`, `sopa` y `tomate`; `PALABRA_SIN_DIBUJO` revisa también los títulos |
+
 ## Lo que sigue (para llegar a calidad de película)
 
 - No es un error: en los largos de Sports los números salen solos, sin palabra en español, porque el mismo video lleva el doblaje en inglés
   (SM, 1 ene). No se vuelve a marcar ni a proponer.
+- Señas con la mano en el laboratorio 3D (`sena_uno`, `sena_dos`): no se cambian por un balón parecido; la escena va sin objeto hasta que
+  existan en 3D. Con el balón, la cámara dejaba una línea del fondo cruzando la cabeza (guion 113, `LINEA_EN_COYUNTURA`).
+- Revisión del 1 ene, visto y sin corregir. Stories: Enty «no quiere bañarse» y no se le ve lodo, y la lluvia cae en toda la escena en vez de
+  salir de Nubi; Kiki se duerme en el aire; «se estiró largo, larguísimo» es un baile. Sports: la jabalina sale en dos escenas y no se ve caer de plano ni de punta;  Largo «12 apodos del fútbol»: el mismo jugador de verde agua enseña el balón en casi todas las escenas
+  aunque la voz hable de un tren, un globo o un águila; hacen falta objetos 3D propios para los largos.
 - Revisión del 31 dic, visto y sin corregir. Stories: la voz dice «hasta el camino» y el bosque no tiene camino («Alto, mira y escucha»; en la
   cola, 140 habla del «caminito» de fresas); Kiki empuja a Enty desde muy arriba y el «pedacito» que cae es una manzana entera («Kiki empujó a Enty»);
   en la última escena de «El abecedario completo» Nubi toca el sol y se encima con Lumi; Queso, Waffle, Yoyo y Montaña siguen siendo formas de color.
@@ -1264,8 +1279,8 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
   en dos cuadros seguidos de la cancha de arcilla (cambia 1 nivel de 255); no se vio un video completo.
   El control de toda la cola corre con muñecos, como en el pull request; con los actores solo se midieron las escenas corregidas y la
   misma escena puede elegir otra toma (la Bota de Oro: desde arriba con muñecos, a ras del piso con actores): la cola
-  completa se pasó con actores el 30 dic (355 escenas; 6 con avisos, corregidos y medidos otra vez uno por uno). Hay que volver a
-  pasarla antes del 17 de enero, con los guiones de entonces.
+  completa se pasó con actores el 30 dic (355 escenas; 6 con avisos, corregidos y medidos otra vez uno por uno). El 1 ene se volvió a
+  pasar (365 escenas) y quedó sin avisos.
 - Laboratorio 3D, lo que dejó pendiente la crítica de diseño del 28 dic sobre las hojas corregidas (119 y 111, con actores): en el
   peloteo el «40» va al fondo a propósito (lista, 184: manda el juego), pero sobre el público claro contrasta poco (cerca de
   1.5 a 1): probarlo contra el muro verde; en la pregunta de la raqueta (142, escena 1) el signo «?» pisa la punta de la raqueta;

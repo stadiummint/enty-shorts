@@ -155,9 +155,7 @@
    "visual": {
     "tipo": "titulo",
     "texto": "¡Boca y brazos!",
-    "items": [
-     "estrella:azul"
-    ]
+    "items": ["boca"]
    },
    "enty": {
     "expresion": "risa",
@@ -532,7 +530,7 @@
    "texto": "D de dos. Levanta dos deditos. ¡Dos! Dos ojos, dos manos, dos pies.",
    "visual": {
     "tipo": "contar",
-    "item": "estrella:verde",
+    "item": "mano",
     "n": 2
    },
    "enty": {
@@ -546,9 +544,7 @@
    "visual": {
     "tipo": "titulo",
     "texto": "¡Diez dedos!",
-    "items": [
-     "estrella:verde"
-    ]
+    "items": ["mano", "mano"]
    },
    "enty": {
     "expresion": "sorpresa",
@@ -1159,9 +1155,7 @@
    "visual": {
     "tipo": "titulo",
     "texto": "¡Boca!",
-    "items": [
-     "estrella:azul"
-    ]
+    "items": ["boca"]
    },
    "enty": {
     "expresion": "risa",
@@ -1187,9 +1181,7 @@
    "visual": {
     "tipo": "titulo",
     "texto": "¡Dedo!",
-    "items": [
-     "estrella:verde"
-    ]
+    "items": ["mano"]
    },
    "enty": {
     "expresion": "risa",

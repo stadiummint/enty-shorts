@@ -716,7 +716,9 @@ def playa(con_red: bool) -> None:
     bpy.context.object.data.energy, bpy.context.object.data.angle = 2.2, math.radians(2)
     bpy.context.object.data.color = (1.0, 0.93, 0.8)
     if con_red:
-        y, z0, z1, medio = 4.4, 3.3, 5.6, 5.2
+        # la altura de la red femenil (2.24 m) junto a una persona; más atrás y un poco más baja, su orilla de abajo ya no cruza
+        # la cabeza de quien señala (113, LINEA_EN_COYUNTURA)
+        y, z0, z1, medio = 5.5, 3.1, 5.4, 5.2
         negro, blanco = E.material("lab_red_p", (0.03, 0.05, 0.09), 0.8), E.material("lab_red_b", (0.95, 0.72, 0.03), 0.6)
         paso = 0.23
         partes = [S.tubo("hilo", (-medio + paso * k, y, z0), (-medio + paso * k, y, z1), 0.013, negro) for k in range(int(2 * medio / paso) + 1)]

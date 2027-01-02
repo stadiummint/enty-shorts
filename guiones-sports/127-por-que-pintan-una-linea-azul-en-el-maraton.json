@@ -27,7 +27,8 @@
       },
       "dibujo": {
         "lugar": "pista",
-        "accion": "correr"
+        "accion": "correr",
+        "linea": "azul"
       },
       "sonido": "silbato"
     },
@@ -39,7 +40,8 @@
       },
       "dibujo": {
         "lugar": "pista",
-        "accion": "correr"
+        "accion": "correr",
+        "linea": "azul"
       },
       "sonido": "golpe"
     },
@@ -58,7 +60,8 @@
           "valor": "1956",
           "etiqueta": "AÑO",
           "etiqueta_en": "YEAR"
-        }
+        },
+        "linea": "verde"
       },
       "sonido": "redoble"
     },
@@ -70,7 +73,8 @@
       },
       "dibujo": {
         "lugar": "pista",
-        "accion": "senalar"
+        "accion": "senalar",
+        "linea": "azul"
       },
       "sonido": "publico"
     },
@@ -83,7 +87,8 @@
       "dibujo": {
         "lugar": "pista",
         "accion": "festejar",
-        "grupo": 3
+        "grupo": 3,
+        "linea": "azul"
       },
       "sonido": "campana"
     }

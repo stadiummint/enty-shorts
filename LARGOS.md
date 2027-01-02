@@ -110,9 +110,10 @@ manzana, hoja, flor, regalo, cometa y pelota (el arcoíris no); con los demás e
 - **Formas:** circulo, cuadrado, rectangulo, triangulo, ovalo, rombo, estrella, corazon, hexagono
 - **Naturaleza y cielo:** sol, luna, nube, gota, arcoiris, arbol, flor, hoja, hongo, piedra, concha, semilla
 - **Animales:** pez, mariposa, abeja, mariquita, caracol, pollito, rana, gato, perro, conejo, oso, pato, hormiga, jirafa, vaca, zorro, lobo, leon, pulpo, rana_seria, rana_asustada
-- **Comida:** manzana, fresa, platano, uva, naranja, pera, sandia, zanahoria, pastel, jugo
+- **Cuerpo:** mano, pie, boca, ojo, nariz (una carita con la nariz grande), diente (si el título dice «¡Manos!» va la mano, no una estrella)
+- **Comida:** manzana, fresa, platano, uva, naranja, pera, sandia, zanahoria, pastel, jugo, sopa, tomate
 - **Cosas:** globo, pelota, casa, carro, lapiz, castillo, libro, regalo, cometa, farol, tren, tambor, mesa, silla, zapato
-- **Otros:** isla, nariz (una carita con la nariz grande)
+- **Otros:** isla
 - Si la palabra de `sub` o de `etiquetas` tiene su dibujo, va ese y no otro (el control marca `PALABRA_SIN_DIBUJO`)
 
 **Colores:** rojo, azul, amarillo, verde, naranja, morado, rosa, cafe, blanco, negro, gris, turquesa, celeste

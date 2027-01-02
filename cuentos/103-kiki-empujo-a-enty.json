@@ -215,7 +215,8 @@
           "x": 0.5,
           "tamano": "normal",
           "lugar": "suelo",
-          "color": "rojo"
+          "color": "rojo",
+          "mueve": "salta"
         }
       ],
       "sonido": "boing"

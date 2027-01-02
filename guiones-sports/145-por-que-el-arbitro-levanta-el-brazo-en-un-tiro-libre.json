@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "senalar",
-        "porteria": true
+        "porteria": true,
+        "arbitro": true
       },
       "sonido": "silbato"
     },
@@ -54,7 +55,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "senalar",
-        "porteria": true
+        "porteria": true,
+        "arbitro": true
       },
       "sonido": "redoble"
     },
@@ -80,7 +82,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "senalar",
-        "porteria": true
+        "porteria": true,
+        "arbitro": true
       },
       "sonido": "campana"
     }
