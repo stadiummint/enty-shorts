@@ -86,6 +86,25 @@ def manzana(nombre, c, g):
     _rabito(g, 1.0)
 
 
+@objeto("media_manzana")
+def media_manzana(nombre, c, g):
+    """Partida a lo largo y vista por dentro: cáscara, pulpa clara y el corazón con sus dos semillas."""
+    col = c or "#FF4A50"
+    per = _perfil_manzana()
+    v, n, m = [], 29, len(per)
+    for i in range(n):
+        a = math.pi * i / (n - 1)
+        v += [(r * math.cos(a), r * math.sin(a), z) for r, z in per]
+    pon(malla(v, [q[::-1] for q in rejilla(n, m)], piel(col, rugoso=.22, oscuro=(mezcla(col, "#8E1030", .35), .0, .6))), g)
+    cont = [(r, z) for r, z in per[1:-1]] + [(-r, z) for r, z in per[1:-1][::-1]]
+    pon(losa(cont, .10, material(col, .3), .03), g, (0, -.03, 0))
+    pon(losa([(x * .88, .55 + (z - .55) * .88) for x, z in cont], .05, material("#FFF1CF", .55, piel=.2), .015), g, (0, -.085, 0))
+    pon(losa([(x * .36, .55 + (z - .55) * .42) for x, z in cont], .03, material("#F3D99B", .55), .01), g, (0, -.115, 0))
+    for s in (-1, 1):
+        pon(esfera(.05, material("#6B3A1E", .35, capa=.4), 16, .03, .085), g, (s * .085, -.14, .55), (0, s * .25, 0))
+    _rabito(g, 1.0)
+
+
 def _fresa_cuerpo(mat):
     p = []
     for k in range(33):
@@ -693,7 +712,7 @@ def sombra(nombre, g, k):
                 o.data.materials.append(oscura)
 
 
-def crear(nombre: str, color: str | None):
+def crear(nombre: str, color: str | None, en_piso: bool = False):
     """(vacío, alto) del objeto, apoyado en z=0."""
     g = vacio()
     if nombre.startswith("sombra_"):
@@ -706,7 +725,7 @@ def crear(nombre: str, color: str | None):
         if o.type == "MESH":
             m = np.array(o.matrix_world)
             bajo = min(bajo, float((copia_pos(o.data) @ m[2, :3] + m[2, 3]).min()))
-    if nombre not in ("cometa",) and bajo < 1e8 and abs(bajo) > .005:
+    if (en_piso or nombre != "cometa") and bajo < 1e8 and abs(bajo) > .005:
         for o in g.children:
             o.location.z -= bajo
     return g

@@ -97,6 +97,16 @@ class Pedazos(unittest.TestCase):
         self.assertIsNone(trozos.voces_listas({"slug": "otro", "scenes": [1]}))
 
 
+class Cola(unittest.TestCase):
+    def test_los_de_hoy_son_los_primeros_de_la_cola(self):
+        from enty import pendientes
+        cola = pendientes.en_cola()
+        with mock.patch.object(pendientes.limites, "en_pausa", return_value=False), mock.patch.object(pendientes, "cupo", return_value=3):
+            self.assertEqual(pendientes.de_hoy(), cola[:3])
+        with mock.patch.object(pendientes.limites, "en_pausa", return_value=True):
+            self.assertEqual(pendientes.de_hoy(), [])
+
+
 class Flujo(unittest.TestCase):
     def test_la_prueba_no_publica_ni_toca_cuentas(self):
         txt = FLUJO.read_text(encoding="utf-8")

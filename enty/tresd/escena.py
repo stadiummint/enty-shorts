@@ -64,7 +64,7 @@ class Escena:
                     q.halo = h
         self.cosas = []
         for o in plano["objetos"]:
-            g = objetos.crear(o["nombre"], o["color"])
+            g = objetos.crear(o["nombre"], o["color"], o["modo"] == "suelo")
             k = o["escala"]
             if o["nombre"] == "farol" and plano["hora"] == "dia" and plano["lugar"] != "cueva":
                 for h in objetos._hijos(g):
@@ -135,7 +135,14 @@ class Escena:
                 u = max(.01, 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2)
             if "late" in g:
                 u *= 1 + .045 * max(0, math.sin(2 * math.pi * t / .95)) ** 3
-            if u != 1.0 or "late" in g or o.get("aparece"):
+            if o.get("mueve"):
+                mx, mz, crece = o["mueve"][f]
+                if o["modo"] not in ("aire", "agua"):
+                    g.location = (o["x"], o["y"], o["z"])
+                g.location.x = o["x"] + mx
+                g.location.z += mz - (.55 * k * (crece - 1) if o["modo"] == "aire" else 0)      # en el aire crece desde su centro
+                u *= crece
+            if u != 1.0 or "late" in g or o.get("mueve") or o.get("aparece"):
                 g.scale = (k * u,) * 3
         lugares.mover(self.vivo, p, f, self.cam)
 

@@ -182,6 +182,11 @@ def escena(spec: dict, dur: float, n: int, voces: list[float] | None = None, fps
             p = profundidad(yp, zoom)
             xx, f = acerca((x - BG_W / 2) / 100, p, cx, zoom)
             d.update(x=_u(xx), y=_u(-p), z=0.0, f=_u(f))
+        if o.get("mueve") and modo != "cabeza":             # lo que la voz dice que se mueve: la misma cuenta que el 2D
+            pasos = [estudio._mueve(o, f / fps, dur) for f in range(total)]
+            tope = (AGUA_MEDIO - 40) / 100 if modo == "agua" else 99
+            d["mueve"] = [[_u(max(-tope, min(tope, d["x"] + a / 100 * d["f"])) - d["x"]), _u(-b / 100 * d["f"]) if modo not in ("agua", "fondo") else 0.0, _u(k)]
+                          for a, b, k in pasos]
         cosas.append(d)
     for o in casita:
         cosas.append({"nombre": "casita_hojas", "modo": "casita", "color": None, "i": 9, "escala": 1.0, "x": _u((float(o["x"]) * BG_W - BG_W / 2) / 100 * 1.15),

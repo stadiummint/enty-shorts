@@ -21,21 +21,30 @@ def _ya_subido(path) -> bool:
     return any(h.get("slug") == slug and h.get("youtube_id") for h in load_history())
 
 
+def en_cola() -> list:
+    """Los cuentos que todavía no salen, en orden."""
+    done = {h["slug"] for h in load_history()}
+    pares = [(p, json.loads(p.read_text(encoding="utf-8")).get("slug")) for p in sorted((config.ROOT / "cuentos").glob("*.json"))]
+    return [p for p, slug in pares if slug and slug not in done]
+
+
+def cupo() -> int:
+    """Cuántos Shorts se pueden subir todavía hoy."""
+    today = date.today().isoformat()
+    return max(0, int(os.getenv("ENTY_MAX_DIARIO", "7")) - sum(1 for h in load_history() if h.get("date") == today and h.get("youtube_id")))
+
+
+def de_hoy() -> list:
+    """Los que se van a subir en la corrida de hoy (para renderizar antes su 3D)."""
+    return [] if limites.en_pausa("stories", fresco=True) else en_cola()[:cupo()]
+
+
 def main() -> None:
     al_dia(config.HISTORY_FILE)  # otra corrida pudo subir videos mientras esta esperaba en la cola
     if limites.en_pausa("stories", fresco=True):
         print(limites.texto_pausa("stories"))
         return
-    hist = load_history()
-    done = {h["slug"] for h in hist}
-    cap = int(os.getenv("ENTY_MAX_DIARIO", "7"))
-    today = date.today().isoformat()
-    room = max(0, cap - sum(1 for h in hist if h.get("date") == today and h.get("youtube_id")))
-    pending = []
-    for path in sorted((config.ROOT / "cuentos").glob("*.json")):
-        slug = json.loads(path.read_text(encoding="utf-8")).get("slug")
-        if slug and slug not in done:
-            pending.append(path)
+    room, pending = cupo(), en_cola()
     print(f"Cuentos pendientes: {len(pending)} · hoy se pueden subir {room} más")
     # Si un cuento falla se reintenta una vez y, si vuelve a fallar, se pasa al siguiente para no dejar
     # vacío su horario (el que falló se vuelve a intentar mañana).

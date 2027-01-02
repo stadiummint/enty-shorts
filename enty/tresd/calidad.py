@@ -168,15 +168,17 @@ def revisar_plano(plano: dict) -> list[str]:
                 continue
             pp = px(pts)
             dentro = ((pp[:, 0] > 0) & (pp[:, 0] < ANCHO) & (pp[:, 1] > 0) & (pp[:, 1] < ALTO)).mean()
-            if dentro < .94:
+            if dentro < .94 and not (u < .3 and o.get("mueve")):          # lo que cruza o sube puede entrar desde la orilla
                 anota(f"OBJETO_CORTADO {n}: {dentro:.0%} dentro del cuadro")
             tam = (pp.max(0) - pp.min(0)).max()
             if tam < CHICO and n != "semilla":
                 anota(f"OBJETO_CHICO {n}: {tam:.0f} px")
             v = _visibles(sc, dg, ojo, pts, mios, transp)
+            if o.get("mueve") and u < .3:
+                continue
             if v < (OBJETO if o["modo"] not in ("agua", "fondo") else .40):
                 anota(f"OBJETO_TAPADO {n}: se ve {v:.0%}")
-            if o["modo"] in ("suelo", "casita") and n not in ("cangrejo",):
+            if o["modo"] in ("suelo", "casita") and n not in ("cangrejo",) and not o.get("mueve"):
                 z = pts[:, 2].min() - lugares.altura(o["x"], o["y"], plano)
                 if not -.30 < z < .10:
                     anota(f"OBJETO_FLOTA {n}: a {z:.2f} del piso")
