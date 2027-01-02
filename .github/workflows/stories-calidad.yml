@@ -48,7 +48,7 @@ jobs:
         run: |
           { echo '### Control de calidad de Stories'; echo '```'; tail -60 calidad.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-  # El 3D (enty/tresd/, apagado hasta que SM apruebe la muestra) se arma en Blender sin renderizar: unos 3 minutos.
+  # El 3D (enty/tresd/) se arma en Blender sin renderizar: unos 3 minutos.
   tresd:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest

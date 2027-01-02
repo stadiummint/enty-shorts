@@ -865,12 +865,12 @@ python -m enty.calidad --cola
 | `tests/test_estudio.py` | dos que vuelan se enciman; un lugar sin fondo en capas; un trazo del elenco distinto al de `cast.py`; que si la imagen nueva falla el video salga con la anterior | revisión del 24 dic, antes de publicar: Nubi tapaba media cara de Kiki (23 pares en los cuentos escritos) | `estudio._aire_libre()` los separa a los lados |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
-## Reglas del 3D de Stories (en prueba, no se publica todavía)
+## Reglas del 3D de Stories
 
 SM, 1 ene: «empecemos el 3D en stories también», «igual de exigente que en el de sports no quiero ni un solo fallo». El 3D de los Shorts de
 Stories vive en `enty/tresd/` y sale de la misma puesta en escena del 2D (`enty/estudio.py`): mismos lugares, tamaños, movimientos y cámara.
-Está **apagado** (`ENTY_3D=0`): se enciende cuando SM apruebe la muestra. Con él encendido, si a un cuento le falta un solo pedazo 3D, ese video
-sale con la imagen 2D de siempre y a su hora.
+SM aprobó la muestra el 1 ene. Se renderiza la tarde anterior (`stories-3d.yml`) y se enciende con `ENTY_3D` en `short-diario.yml`. Si a un
+cuento le falta un solo pedazo, el control le encuentra una falla o el guion cambió después, ese video sale con la imagen 2D y a su hora.
 
 ```bash
 python -m enty.tresd.calidad --cola       # con Python 3.13 y bpy==5.2.6; unos 2 a 3 minutos, el PR lo corre solo
@@ -888,6 +888,7 @@ Arma cada escena en Blender sin renderizarla y, en cuatro momentos, lanza rayos 
 | `OBJETO_TAPADO`, `OBJETO_CORTADO`, `OBJETO_CHICO`, `OBJETO_VACIO` | lo que nombra la voz se ve: 62% a la vista (40% en el agua), dentro del cuadro y de 46 px o más | la concha del fondo del estanque quedaba detrás de la orilla; flores y calabazas de adorno tapaban pies y fresas | la concha va más atrás; `lugares._tapa()` no pone adornos delante de nadie ni del estanque |
 | `SIN_CARA`, `NO_SE_ARMA` | falta la cara, un modelo o la escena no se puede armar | | |
 | `trozos._apagado()`, `trozos.listo()` | un cuadro negro o liso, un pedazo con cuadros de menos o voces distintas a las medidas | | el pedazo se repite una vez; si no sale, el video va en 2D |
+| `trozos.huella()` | el cuento se corrigió después de renderizarlo | posible desde que se renderiza la tarde anterior | no se usa lo viejo: el repaso de las 11:20 PM lo repite; si no alcanza, sale en 2D |
 | `tests/test_stories_3d.py` | la cámara 3D encuadra lo mismo que la 2D; todo objeto de los cuentos tiene modelo; los pedazos cubren cada cuadro; sin pedazos sale en 2D; la prueba no publica | | |
 
 Corregido al construirlo, mirando cuadros fijos: ojos cerrados que dejaban ver la pupila; quien habla triste parecía sonreír; estrellas dentro del

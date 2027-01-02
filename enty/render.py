@@ -158,7 +158,7 @@ def render(story: dict, images: list[Path] | None, voices: dict[str, list[Path]]
     if images is None:
         from .animate import FADE_S, mouth_track, render_scenes
         if config.TRESD and _en_3d(slug, durs, silent, FADE_S):
-            return _finish(silent, voices, durs, total, work, final_dir, slug, story)
+            return {**_finish(silent, voices, durs, total, work, final_dir, slug, story), "estilo": "3d"}
         if config.ESTUDIO:
             from .estudio import boca as mouth_track
         mouths = [mouth_track(v, 0.3 if i == 0 else 0.0, int(round(d * config.FPS)), config.FPS)

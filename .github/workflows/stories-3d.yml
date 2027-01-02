@@ -1,0 +1,220 @@
+name: Stories · Renderizar en 3D los Shorts de mañana
+
+# Graba las voces y renderiza en 3D los cuentos que salen en la siguiente producción, y los deja guardados en GitHub. NO
+# publica ni toca las cuentas: short-diario.yml, a la 1 AM, baja lo que quedó aquí y arma cada video; el cuento que no
+# esté completo sale en 2D a su hora.
+# Lo lanza el Reloj a las horas de salud/programa.py: en la tarde, cuando Sports ya soltó las máquinas, y otra vez en la
+# noche para repetir solo los cuentos que se corrigieron después y los pedazos que hayan faltado.
+# A mano: «cuentos» prueba los que se pidan y «ensayo» arma además los videos en el release "pruebas-stories".
+on:
+  workflow_dispatch:
+    inputs:
+      cuentos:
+        description: "Cuentos a renderizar (rutas separadas por espacios); vacío = los de mañana"
+        default: ""
+      ensayo:
+        description: "Armar también los videos, sin publicarlos"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: enty-stories-3d
+
+jobs:
+  elegir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      faltan: ${{ steps.cual.outputs.faltan }}
+      partes: ${{ steps.cual.outputs.partes }}
+      de: ${{ steps.cual.outputs.de }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # los cuentos de este momento, no los de cuando se lanzó
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install requests pillow numpy
+      - name: Traer lo que ya está hecho
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m enty.tresd.trozos traer
+      - id: cual
+        env:
+          PEDIDOS: ${{ inputs.cuentos }}
+        run: python -m enty.tresd.trozos elegir --cuentos "$PEDIDOS" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep-previo
+          path: |
+            out/prep/
+            !out/prep/*/trozos/**
+          if-no-files-found: ignore
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piezas-previo
+          path: out/prep/*/trozos/*.mp4
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 2
+
+  # Un cuento por máquina. Después de grabar se arma cada escena en Blender sin renderizarla y se miden las fallas del
+  # catálogo: el cuento que tenga una queda apartado y sale en 2D.
+  voces:
+    needs: elegir
+    if: needs.elegir.outputs.faltan != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        cual: ${{ fromJSON(needs.elegir.outputs.faltan) }}
+    env:
+      ENTY_CINE: "1"
+      ENTY_ESTUDIO: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: py313
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          pip install -r requirements.txt
+          "${{ steps.py313.outputs.python-path }}" -m pip install bpy==5.2.6 numpy pillow cairosvg requests
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-v1
+      - name: Voces y planos
+        env:
+          CUENTO: ${{ matrix.cual.cuento }}
+        run: python -m enty.tresd.trozos preparar --cuento "$CUENTO"
+      - name: Control de fallas del 3D
+        run: >-
+          "${{ steps.py313.outputs.python-path }}" -m enty.tresd.calidad --planos out/prep --apartar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep-${{ matrix.cual.slug }}
+          path: |
+            out/prep/
+            !out/prep/*/tmp/**
+          retention-days: 2
+
+  tresd:
+    needs: [elegir, voces]
+    if: ${{ !cancelled() && needs.elegir.result == 'success' && needs.elegir.outputs.partes != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      # GitHub da 20 máquinas a la vez para todo el repositorio. Los 7 cuentos son unas 31 horas de máquina: 2 horas y media.
+      max-parallel: 14
+      matrix:
+        parte: ${{ fromJSON(needs.elegir.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          pip install bpy==5.2.6 numpy pillow cairosvg requests
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prep-*
+          path: out/prep
+          merge-multiple: true
+      - run: python -m enty.tresd.trozos hacer --parte ${{ matrix.parte }} --de ${{ needs.elegir.outputs.de }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piezas-${{ matrix.parte }}
+          path: out/nuevos/*/trozos/*.mp4
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 2
+
+  juntar:
+    needs: [elegir, voces, tresd]
+    if: ${{ !cancelled() && needs.elegir.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install requests pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prep-*
+          path: out/prep
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: piezas-*
+          path: out/prep
+          merge-multiple: true
+      - run: |
+          mkdir -p out/prep
+          { echo '### Cuentos en 3D para la siguiente producción'; python -m enty.tresd.trozos resumen; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stories-3d-listo      # lo baja short-diario.yml con «trozos traer»
+          path: out/prep/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 4
+
+  ensayo:
+    needs: juntar
+    if: ${{ inputs.ensayo && !cancelled() && needs.juntar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      ENTY_3D: "1"
+      ENTY_3D_OBLIGADO: "1"        # si falta un pedazo el ensayo lo dice, en vez de armar el video en 2D
+      ENTY_CINE: "1"
+      ENTY_ESTUDIO: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 && pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: stories-3d-listo
+          path: out/prep
+      - name: Armar los videos sin publicarlos
+        run: |
+          mal=0
+          for c in $(python -c "import json,glob; print(*sorted(json.load(open(f))['cuento'] for f in glob.glob('out/prep/*/plan.json')))"); do
+            python -m enty --cuento "$c" --no-publish || mal=1
+          done
+          exit $mal
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view pruebas-stories >/dev/null 2>&1 || gh release create pruebas-stories --title "Pruebas de Enty Stories" --notes "Videos de prueba (no publicados)." --prerelease
+          for f in out/2*/final/*.mp4 out/2*/final/*_miniatura.jpg; do if [ -e "$f" ]; then n="/tmp/3d-$(basename "$f")"; cp "$f" "$n"; gh release upload pruebas-stories "$n" --clobber; fi; done

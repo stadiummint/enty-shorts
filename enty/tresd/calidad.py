@@ -208,6 +208,7 @@ def main() -> None:
     ap.add_argument("--cola", action="store_true")
     ap.add_argument("--planos", help="carpeta con <slug>/planos/*.json")
     ap.add_argument("--cada", type=int, default=1, help="revisa una de cada N escenas (prueba corta)")
+    ap.add_argument("--apartar", action="store_true", help="con --planos: el cuento que tenga un error queda apartado y sale en 2D")
     a = ap.parse_args()
     tareas = []
     if a.planos:
@@ -222,6 +223,10 @@ def main() -> None:
     for t in malas:
         print(t)
     print(f"{len(tareas)} escenas revisadas en 3D · {len(malas)} errores")
+    if a.planos and a.apartar:
+        for slug in sorted({t.split(" escena ")[0] for t in malas}):
+            (Path(a.planos) / slug / "apartado.txt").write_text("\n".join(t for t in malas if t.startswith(f"{slug} escena ")), encoding="utf-8")
+        sys.exit(0)
     sys.exit(1 if malas else 0)
 
 

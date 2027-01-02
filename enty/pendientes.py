@@ -34,9 +34,9 @@ def cupo() -> int:
     return max(0, int(os.getenv("ENTY_MAX_DIARIO", "7")) - sum(1 for h in load_history() if h.get("date") == today and h.get("youtube_id")))
 
 
-def de_hoy() -> list:
-    """Los que se van a subir en la corrida de hoy (para renderizar antes su 3D)."""
-    return [] if limites.en_pausa("stories", fresco=True) else en_cola()[:cupo()]
+def de_manana() -> list:
+    """Los que salen en la siguiente producción (la 1 AM): su 3D se renderiza la tarde anterior, cuando los de hoy ya se subieron."""
+    return en_cola()[:int(os.getenv("ENTY_MAX_DIARIO", "7"))]
 
 
 def main() -> None:

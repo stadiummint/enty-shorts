@@ -3,7 +3,8 @@
   python -m enty.portada                    pone UNA: la del video que está por salir o, si no hay, una atrasada
   python -m enty.portada --muestra cuentos/052-*.json --salida /tmp/portadas   solo las dibuja
 
-La miniatura de un Short es una escena del propio cuento con el título encima. La de los largos y las compilaciones
+La miniatura de un Short es una escena del propio cuento con el título encima; la de un Short en 3D sale de su propio
+video y se hace al producirlo (`portada_3d`, guardada en el release `videos`). La de los largos y las compilaciones
 es la que se hizo al producirlos, guardada en el release `videos`.
 
 YouTube limita cuántas miniaturas acepta al día por canal: no publica el número, y a Stories le respondió 429
@@ -83,14 +84,21 @@ def elegir_escena(story: dict, alto_titulo: float) -> int:
     return max(range(max(1, len(story["scenes"]) - 1)), key=nota)
 
 
-def portada_short(story: dict, out: Path) -> Path:
+def portada_3d(story: dict, out: Path) -> Path:
+    """La de un Short en 3D: la escena elegida, tomada de los pedazos con los que se armó el video."""
+    from .tresd import trozos
+
+    return portada_short(story, out, lambda i: trozos.cuadro(story["slug"], i, 1.0))
+
+
+def portada_short(story: dict, out: Path, escena=None) -> Path:
     from .estudio import scene_frame
 
     sprites = _renglones(titulo(story))
     alto = TITULO_Y + sum(s.height - 22 for s in sprites) + TITULO_AIRE
     i = elegir_escena(story, alto)
     sc = story["scenes"][i]
-    im = scene_frame(sc, 1.0, 4.0, i, cerca=False)      # la misma imagen que llevan hoy los videos, sin las hojas de la orilla
+    im = escena(i) if escena else scene_frame(sc, 1.0, 4.0, i, cerca=False)      # la misma imagen que llevan hoy los videos, sin las hojas de la orilla
     baja = int(max(0, min(BAJAR_MAX, alto - _arriba(sc, i))))
     if baja:    # la escena baja para dejar libre el título; arriba sigue el cielo con el color de su borde
         borde = sorted(im.getpixel((x, 0)) for x in range(0, W, 8))
@@ -153,13 +161,14 @@ def imagen(h: dict) -> Path:
     tmp = Path("/tmp/miniaturas")
     tmp.mkdir(exist_ok=True)
     out = tmp / f"{h['slug']}_miniatura.jpg"
-    if h.get("largo") or h.get("compilacion"):
+    if h.get("largo") or h.get("compilacion") or h.get("estilo") == "3d":
         r = subprocess.run(["gh", "release", "download", "videos", "-p", out.name, "-D", str(tmp), "--clobber"],
                            capture_output=True, text=True)
         if r.returncode == 0 and out.exists():
             return out
         if h.get("compilacion"):
             raise RuntimeError(f"no está {out.name} en el release videos")
+    if h.get("largo"):
         from .largo import LARGOS, load, miniatura
         return miniatura(next(e for e in map(load, LARGOS.glob("*.json")) if e["slug"] == h["slug"]), out)
     for p in (config.ROOT / "cuentos").glob("*.json"):

@@ -92,7 +92,7 @@ class Programa(unittest.TestCase):
     def test_se_produce_antes_de_publicar_y_despues_del_cierre_de_fusiones(self):
         # el largo de Sports sale al día siguiente: se produce de día, cuando los Shorts en 3D ya soltaron las máquinas
         horas = [h for h, *_ in programa.PRODUCCION]
-        self.assertEqual([f for _, f, *_ in programa.PRODUCCION_DE_DIA], ["sports-largo.yml"])
+        self.assertEqual([f for _, f, *_ in programa.PRODUCCION_DE_DIA], ["sports-largo.yml", "stories-3d.yml", "stories-3d.yml"])
         self.assertGreater(min(h for h, *_ in programa.PRODUCCION_DE_DIA), programa.HORAS_SHORTS[1])
         self.assertGreater(min(horas), programa.CIERRE_DE_FUSIONES)
         self.assertLess(max(horas), programa.LISTO_DESDE)
@@ -733,7 +733,8 @@ class Chequeo(unittest.TestCase):
     def test_cada_flujo_de_produccion_tiene_quien_lo_retome(self):
         """Un flujo que la pausa de YouTube (o un fallo) deja sin hacer lo vuelve a lanzar el chequeo de salud."""
         retoma = {linea["flujo"] for linea in chequeo.LINEAS} | {chequeo.COMPILACION["flujo"]}
-        self.assertEqual({flujo for _, flujo, *_ in programa.PRODUCCION + programa.PRODUCCION_DE_DIA} - retoma, set())
+        # el 3D de Stories no publica: lo retoma su repaso de las 11:20 PM y, si aun así falta, el cuento sale en 2D
+        self.assertEqual({flujo for _, flujo, *_ in programa.PRODUCCION + programa.PRODUCCION_DE_DIA} - retoma, {"stories-3d.yml"})
 
 
 if __name__ == "__main__":

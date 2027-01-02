@@ -74,9 +74,11 @@ python -m enty.validar cuentos/001-kiki-fresa.json
 python -m enty --cuento cuentos/001-kiki-fresa.json --no-publish
 ```
 
-### Shorts en 3D (en prueba, apagado)
+### Shorts en 3D
 
-`enty/tresd/` dibuja en Blender la misma puesta en escena del 2D (`enty/estudio.py`). `preparar` graba las voces y escribe el plano de cada escena, `hacer` renderiza un pedazo (en GitHub, varias máquinas a la vez) y al montar el video se usan los pedazos solo si están todos; si no, sale en 2D. Se enciende con `ENTY_3D=1`. El flujo «Stories · Prueba de Short en 3D» (`stories-prueba-3d.yml`) arma un cuento completo sin publicarlo y lo deja en el release `pruebas-stories`. El control de fallas es `python -m enty.tresd.calidad --cola` (Python 3.13 y `bpy==5.2.6`); el catálogo está en «Reglas del 3D de Stories» de `CALIDAD.md`.
+`enty/tresd/` dibuja en Blender la misma puesta en escena del 2D (`enty/estudio.py`). La tarde anterior, `stories-3d.yml` toma los cuentos que salen mañana, graba sus voces, mide las fallas (el que tenga una sale en 2D) y reparte el render entre 14 máquinas; en la noche repite solo los cuentos que se corrigieron después y los pedazos que faltaron. Lo hecho queda en GitHub (artefacto `stories-3d-listo`). A la 1 AM `short-diario.yml` lo baja y arma cada video: con `ENTY_3D=1` usa el 3D solo si están todos los pedazos y el cuento no cambió; si no, sale en 2D. La miniatura de un Short en 3D sale de su propio video, y el historial dice cómo salió cada uno (`estilo`: `3d` o `2d`).
+
+Para probar sin publicar: Actions → «Stories · Renderizar en 3D los Shorts de mañana» → Run workflow, con «ensayo» marcado; los videos quedan en el release `pruebas-stories`. El control de fallas es `python -m enty.tresd.calidad --cola` (Python 3.13 y `bpy==5.2.6`); el catálogo está en «Reglas del 3D de Stories» de `CALIDAD.md`.
 
 ## Conexión con YouTube (una sola vez)
 
