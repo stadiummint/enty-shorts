@@ -1395,7 +1395,9 @@
       "prueba": "afirma",
       "brazo": "control"
     },
-    "estilo": "3d"
+    "estilo": "3d",
+    "miniatura_en": "2027-01-02T14:25:28Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2027-01-02",
