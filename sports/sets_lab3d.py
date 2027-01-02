@@ -184,6 +184,16 @@ def _pizarron(objeto: str | None, medida: str | None = None) -> Path:
         d.ellipse((cx - 175, cy - 70, cx + 175, cy + 220), fill=(30, 70, 60), outline=gis, width=9)
         d.ellipse((cx - 85, cy - 5, cx + 85, cy + 140), outline=tenue, width=7)
         flecha(cx - 230, cy + 285, cx + 230, cy + 285)
+    elif objeto == "bolsa_brea":                           # de dónde sale la brea: el abeto y la gota de resina de su tronco
+        for ancho, arriba, abajo in ((120, -250, -95), (180, -150, 35), (235, -35, 165)):
+            d.polygon([(cx, cy + arriba), (cx + ancho, cy + abajo), (cx - ancho, cy + abajo)], fill=(30, 70, 60))
+            d.line([(cx, cy + arriba), (cx + ancho, cy + abajo), (cx - ancho, cy + abajo), (cx, cy + arriba)], fill=gis, width=9, joint="curve")
+        d.rectangle((cx - 38, cy + 165, cx + 38, cy + 265), outline=gis, width=9)
+        gx, gy = cx + 205, cy + 262
+        d.ellipse((gx - 30, gy - 30, gx + 30, gy + 30), outline=gis, width=8)
+        d.polygon([(gx - 24, gy - 16), (gx, gy - 78), (gx + 24, gy - 16)], fill=(30, 70, 60))
+        d.line([(gx - 27, gy - 14), (gx, gy - 78), (gx + 27, gy - 14)], fill=gis, width=8, joint="curve")
+        flecha(cx + 52, cy + 225, gx - 48, cy + 250)
     else:
         d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=gis, width=9)
         if objeto in ("balon", "balon_cafe"):

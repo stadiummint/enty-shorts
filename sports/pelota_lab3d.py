@@ -26,7 +26,7 @@ DE_SU_TAMANO = {"basquet": (0.42, 0.33), "voleibol": (0.42, 0.29), "beisbol": (0
 # las que se enseñan en una mano. La de golf de verdad mide 0.05 en esta escala y en el teléfono se perdía: va al doble, como la
 # de tenis en juego (tenis_lab3d.R_PELOTA)
 EN_LA_MANO = {"pelota_beisbol": R_BEISBOL, "pelota_golf": 0.09, "pelota_tenis": 0.115, "pelota_tenis_blanca": 0.115,
-              "pelota_tenis_negra": 0.115, "disco": 0.13, "silbato": 0.15}
+              "pelota_tenis_negra": 0.115, "disco": 0.13, "silbato": 0.15, "bolsa_brea": 0.15}
 ACOSTADO = {"disco": 0.3}             # el disco de hockey va acostado en la palma: lo que hay de su centro a la palma, por su radio
 
 

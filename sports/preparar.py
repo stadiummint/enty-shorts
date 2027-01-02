@@ -8,8 +8,10 @@ from .guion import load, load_history
 
 
 def elegidos() -> list:
-    from salud import limites
+    from salud import limites, refrescar
 
+    # la segunda tanda espera en la cola a que acabe la primera, con el historial de cuando la lanzaron
+    refrescar.al_dia(config.HISTORY_FILE)
     if limites.en_pausa("sports", fresco=True):   # YouTube ya no deja subir hoy: no se graban voces en vano
         print(limites.texto_pausa("sports"))
         return []

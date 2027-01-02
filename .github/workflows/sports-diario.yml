@@ -15,9 +15,12 @@ concurrency: enty-sports
 
 env:
   SPORTS_3D: "1"   # "1" = voces preparadas en su propio trabajo (y escenas 3D si el estilo no es ilustrado)
-  # "ilustrado" = 2D ilustrado (pedido de SM, 18 dic): cada escena dibuja lo que dice la voz, sin las 20 máquinas
-  # de Blender. Vacío = 3D con físicas.
-  SPORTS_ESTILO: "ilustrado"
+  # "3d" = los Shorts salen en 3D desde el 2 de enero de 2027 (SM, 1 ene): cada escena actúa lo que dice la voz
+  # (sports/escena_lab3d.py, que se enciende con ENTY_3D_LAB). El que no quede completo en 3D sale en 2D ilustrado a su
+  # hora. Para regresar todo al 2D: SPORTS_ESTILO "ilustrado" y quitar ENTY_3D_LAB.
+  SPORTS_ESTILO: "3d"
+  ENTY_3D_LAB: "1"
+  SPORTS_3D_RESPALDO: "ilustrado"
 
 jobs:
   preparar:
@@ -60,57 +63,76 @@ jobs:
           path: out-sports/prep/
           retention-days: 2
 
-  tresd:
+  # Los personajes se bajan una sola vez y todas las máquinas reciben esa copia (24 dic: cada una los pedía por su cuenta y
+  # varias descargas fallaron). Sin ellos no hay 3D y los Shorts salen en 2D ilustrado.
+  actores:
     needs: preparar
     if: needs.preparar.outputs.hay == '1' && needs.preparar.outputs.estilo != 'ilustrado'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/enty-actores
+          key: enty-actores-rain-snow-v3
+      - run: python3 -m sports.actores
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actores-shorts
+          path: ~/.cache/enty-actores/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+
+  tresd:
+    needs: [preparar, actores]
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      # GitHub da 20 máquinas a la vez para todo el repositorio: con 17 quedan libres para el Reloj, el chequeo, las
+      # miniaturas y la copia a redes. Una tanda de 4 Shorts son unas 43 horas de máquina: cerca de 3 horas.
+      max-parallel: 17
       matrix:
-        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+                20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     steps:
       - uses: actions/checkout@v4
-      - id: py311
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Blender (bpy)
-        run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
-          ${{ steps.py311.outputs.python-path }} -m pip install bpy==4.2.0 pillow numpy
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
       - id: py313
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Blender 5.2 y actor de la miniatura
-        run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/enty-actores
-          key: enty-actores-rain-v1
+      - name: Blender 5.2 (el de los personajes)
+        run: ${{ steps.py313.outputs.python-path }} -m pip install bpy==5.2.6 pillow numpy requests cairocffi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow numpy requests
+      - run: pip install pillow numpy requests cairocffi
       - uses: actions/download-artifact@v4
         with:
           name: prep-sports
           path: out-sports/prep
+      - uses: actions/download-artifact@v4
+        with:
+          name: actores-shorts
+          path: ~/.cache/enty-actores
       - name: Escenas 3D de esta parte
         env:
-          # Blender 5.2 en todas las escenas: así actúa el personaje profesional (Rain) en los deportes de
-          # ENTY_ACTOR_JUGADAS; en los demás sigue el muñeco. Se agregan deportes uno a la vez, con prueba.
           ENTY_BLENDER_PYTHON: ${{ steps.py313.outputs.python-path }}
           ENTY_BLENDER_PYTHON_PORTADA: ${{ steps.py313.outputs.python-path }}
-          ENTY_ACTOR_JUGADAS: ""
-        run: python -m sports.tresd --parte ${{ matrix.parte }} --de 20
+          ENTY_ACTOR_JUGADAS: "todos"
+        run: python -m sports.tresd --parte ${{ matrix.parte }} --de 40
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: tresd-shorts-${{ matrix.parte }}
           path: |
             out-sports/prep/*/3d/*/trozos/*.mp4
             out-sports/prep/*/3d/*/trozos/*.png
+            out-sports/prep/*/3d/*/trozos/*.json
           if-no-files-found: ignore
           retention-days: 2
 
@@ -169,7 +191,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view videos-sports >/dev/null 2>&1 || gh release create videos-sports --title "Videos de Enty Sports" --notes "Videos producidos de Enty Sports."
-          for f in out-sports/*/final/*.mp4; do if [ -e "$f" ]; then for i in 1 2 3 4; do gh release upload videos-sports "$f" --clobber && break; echo "reintento subir $f"; sleep $((i * 15)); done; fi; done
+          for f in out-sports/*/final/*.mp4 out-sports/*/final/*_portada.jpg; do if [ -e "$f" ]; then for i in 1 2 3 4; do gh release upload videos-sports "$f" --clobber && break; echo "reintento subir $f"; sleep $((i * 15)); done; fi; done
       - name: Copia de respaldo de los videos
         if: always()
         uses: actions/upload-artifact@v4

@@ -94,6 +94,50 @@ def componer(arte: Image.Image, titulo: str, vertical: bool, numero: str | None 
     return im.convert("RGB")
 
 
+BAJA = 0.17                              # cuánto baja el cuadro del video para dejarle su lugar al título (partes del alto)
+
+
+def nombre_arte(slug: str) -> str:
+    """El arte de la miniatura de un Short en 3D, junto a su video en el release «videos-sports»."""
+    return f"{slug}_portada.jpg"
+
+
+def arte_del_video(mudo: Path, out: Path, segundo: float = 1.2) -> bool:
+    """El arte de la miniatura de un Short en 3D es un cuadro de su primera escena, sin letras ni marca y un poco más abajo:
+    el título va arriba y tapaba la cara. Así la miniatura enseña el mismo video que se abre."""
+    import subprocess
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".cuadro.png")
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", str(segundo), "-i", str(mudo), "-frames:v", "1", str(tmp)], check=True)
+        im = Image.open(tmp).convert("RGB")
+        W, H = im.size
+        baja = int(H * BAJA)
+        lienzo = Image.new("RGB", (W, H))
+        lienzo.paste(im.crop((0, 0, W, 8)).resize((W, baja + 2)), (0, 0))
+        lienzo.paste(im, (0, baja))
+        lienzo.save(out, format="JPEG", quality=95)
+        tmp.unlink(missing_ok=True)
+        return True
+    except Exception as exc:  # noqa: BLE001 — la miniatura nunca detiene un video
+        print(f"   (sin arte 3D de la miniatura: {str(exc)[:160]})", flush=True)
+        return False
+
+
+def _baja_arte(slug: str) -> bool:
+    """Trae del release el arte que dejó la producción de un Short en 3D; si no está, la miniatura lleva el arte 2D."""
+    import subprocess
+    arte = G.ruta_arte_portada(C.OUT / "prep" / slug)
+    arte.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["gh", "release", "download", "videos-sports", "-p", nombre_arte(slug), "-O", str(arte), "--clobber"],
+                       cwd=str(C.ROOT), capture_output=True, text=True)
+    if r.returncode or not arte.exists():
+        arte.unlink(missing_ok=True)
+        print(f"   (no está el arte 3D de {slug}, va el 2D: {r.stderr.strip()[:160]})")
+        return False
+    return True
+
+
 def portada(titulo: str, deporte: str, out: Path, arte: Path | None = None) -> Path:
     W, H = 1080, 1920
     if arte and arte.exists():
@@ -227,7 +271,9 @@ def pendientes() -> None:
     yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
     fallos = 0
     slug = None
-    if C.ESTILO == "ilustrado":         # el mismo arte 2D que habría puesto la producción
+    if h.get("estilo") == "3d" and _baja_arte(h["slug"]):        # un cuadro de su propio video
+        slug = h["slug"]
+    elif C.ESTILO == "ilustrado":       # el mismo arte 2D que habría puesto la producción
         gp = next((q for q in C.GUIONES.glob("*.json")
                    if json.loads(q.read_text(encoding="utf-8")).get("slug") == h["slug"]), None)
         if gp:
