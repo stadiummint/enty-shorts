@@ -34,6 +34,10 @@ CINE = os.getenv("ENTY_CINE", "0") == "1"
 # Imagen «estudio» (enty/estudio.py): personajes que actúan, fondos en capas y encuadre más cercano, con el mismo elenco,
 # colores y trazo. SM la aprobó el 24 dic; la enciende el flujo de los Shorts. Con 0, o si falla, sale la de antes.
 ESTUDIO = os.getenv("ENTY_ESTUDIO", "0") == "1"
+# Imagen en 3D (enty/tresd/). Apagada mientras SM no apruebe la muestra; con 1, cada Short usa sus pedazos 3D si están
+# completos y si no sale en 2D. OBLIGADO es solo para la prueba manual: si falta un pedazo, el video no se arma.
+TRESD = os.getenv("ENTY_3D", "0") == "1"
+TRESD_OBLIGADO = os.getenv("ENTY_3D_OBLIGADO", "0") == "1"
 MUSIC_VOLUME_CINE = 0.20  # base de la música cuando baja sola al hablar
 
 # Entrega: "drive" (mientras YouTube audita la app) o "youtube" (subida directa como privado)

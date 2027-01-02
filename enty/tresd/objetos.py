@@ -72,7 +72,7 @@ def manzana(nombre, c, g):
         o = pon(cuerpo, g)
         pulpa = material("#FFF1CF", .55, piel=.2)
         cuerpo.materials.append(pulpa)
-        corte = une([(.62, -.26, .78, .25), (.66, -.30, .52, .25), (.60, -.24, .27, .23), (.78, -.45, .55, .34)], pulpa, .035, 1)
+        corte = une([(.44, -.50, .80, .24), (.50, -.54, .52, .25), (.42, -.50, .25, .22), (.62, -.72, .53, .36)], pulpa, .035, 1)
         q = pon(corte)
         m = o.modifiers.new("b", "BOOLEAN")
         m.object, m.operation, m.solver, m.material_mode = q, "DIFFERENCE", "EXACT", "TRANSFER"
@@ -203,7 +203,7 @@ def cometa(nombre, c, g):
                 f.append((idx[p, q], idx[p + 1, q], idx[p, q + 1]))
                 if p + q < n - 1:
                     f.append((idx[p + 1, q], idx[p + 1, q + 1], idx[p, q + 1]))
-        o = pon(malla(v, f, material(tonos[i], .55, piel=.1)), e)
+        o = pon(malla(v, f, material(tonos[i], .55, piel=.1, emite=.28)), e)
         o.modifiers.new("g", "SOLIDIFY").thickness = .025
     palo = material("#8A5A34", .6)
     pon(tubo([(0, -.03, 2.66), (0, -.03, 1.6), (0, -.03, .54)], .032, palo, 10), e)
@@ -483,7 +483,7 @@ def libro_cerrado(nombre, c, g):
 def farol(nombre, c, g):
     rojo = plastico("#E4572E", .3)
     pon(revolucion([(.001, .26), (.44, .26), (.50, .20), (.50, .05), (.46, 0), (.001, 0)], rojo, 1, 36), g)
-    vidrio = material("#FFF0B0", .05, alfa=.16, capa=1, emite=.2)
+    vidrio = material("#FFF0B0", .05, alfa=.10, capa=1, emite=.1)
     o = pon(revolucion([(.33, 1.12), (.36, .9), (.39, .6), (.41, .24)], vidrio, 1, 36), g)
     o.visible_shadow = False
     for i in range(4):
@@ -494,9 +494,9 @@ def farol(nombre, c, g):
     fl = vacio(g, (0, 0, .28))
     g["flama"] = 1
     fl["flama"] = 1
-    fuego = [(.17 * math.sin(math.pi * u ** .62) + .001, .62 * (1 - u)) for u in np.linspace(0, 1, 20)]
-    pon(revolucion(fuego, material("#FF7A10", .5, emite=1.5), 1, 24), fl)
-    pon(revolucion([(r * .55, z * .58 + .02) for r, z in fuego], material("#FFE14D", .5, emite=2.2), 1, 20), fl, (0, -.10, 0))
+    fuego = [(.22 * math.sin(math.pi * u ** .62) + .001, .62 * (1 - u)) for u in np.linspace(0, 1, 20)]
+    pon(revolucion(fuego, material("#FF8A10", .5, emite=2.0), 1, 24), fl)
+    pon(revolucion([(r * .55, z * .58 + .02) for r, z in fuego], material("#FFF0A0", .5, emite=3.2), 1, 20), fl, (0, -.10, 0))
     bpy.ops.object.light_add(type="POINT")
     l = bpy.context.object
     l.parent, l.location = g, (0, -.9, .8)
@@ -657,7 +657,9 @@ SOMBRA_MAT = "#16143A"
 def sombra(nombre, g, k):
     """La sombra que alguien ve en la pared: silueta plana, con un círculo de luz cálida detrás."""
     from .personajes import CLASES
+    from .lugares import _brillo_plano, disco, solo_camara
     oscura = material(SOMBRA_MAT, 1.0)
+    solo_camara(pon(disco(_brillo_plano("#FFC26B", 1.6, 1.0)), g, (0, .35, 1.1), (math.pi / 2, 0, 0), 2.15))
     q = nombre.split("_")[1]
     if q == "conejo":
         pon(losa([(.62 * math.cos(a), .62 + .56 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)], .03, oscura, .01), g)

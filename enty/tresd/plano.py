@@ -51,6 +51,72 @@ def _nubes(semilla: int, plan, n: int, dur: float, nubi, cielo: str, hora: str) 
     return out
 
 
+# Lo que ocupa cada modelo viendo a la derecha, con brazos y alas abiertos: izquierda, derecha, abajo y arriba (unidades a 420 px de alto)
+BULTO = {"enty": (-1.95, 2.28, .05, 4.15), "lumi": (-2.0, 1.78, .2, 4.1), "nubi": (-1.8, 1.8, 1.2, 3.2), "tito": (-1.82, 1.80, 0, 3.45), "kiki": (-1.72, 1.85, -.08, 3.5)}
+AIRE_LADO = .22                     # aire entre un personaje y la orilla del cuadro
+
+
+def _bulto(g: dict, f: int) -> tuple[float, float, float, float]:
+    q = g["cuadros"][f]
+    a, b, c, d = BULTO[g["nombre"]]
+    if g["nombre"] == "enty" and g["accion"] == "saludar":
+        a = -b
+    elif q["lado"] < 0:
+        a, b = -b, -a
+    k, t = q["h"] / 420, abs(math.sin(math.radians(q["giro"]))) * 3.2
+    return q["x"] + (a - t) * k, q["x"] + (b + t) * k, q["z"] + c * k, q["z"] + d * k
+
+
+def _acomoda(gente: list[dict], camaras: list, astro) -> None:
+    """Lo que en 3D ocupa más que en el dibujo: nadie toca la orilla ni el sol, y quien vuela junto a otro pasa por delante."""
+    cam = [((c[0] - BG_W / 2) / 100, (PISO - c[1]) / 100, c[2]) for c in camaras]
+    for g in gente:
+        izq = der = baja = 0.0
+        for f, (cx, cz, zoom) in enumerate(cam):
+            a, b, _, d = _bulto(g, f)
+            medio = BG_W / 200 / zoom - AIRE_LADO
+            izq, der = max(izq, cx - medio - a), max(der, b - cx - medio)
+            if astro and g["vuela"]:                      # el sol está en el fondo: se ve siempre en el mismo lugar del cuadro
+                sx, sy = cx + (astro[0] - BG_W / 2) / 100 / zoom, cz + (BG_H / 2 - astro[1]) / 100 / zoom
+                if a < sx + 1.05 and b > sx - 1.05:
+                    baja = max(baja, d - (sy - 1.35))
+        mueve = izq - der if min(izq, der) <= 0 else (izq - der) / 2       # si no cabe, queda centrado
+        for q in g["cuadros"]:
+            q["x"], q["z"], q["y"] = _u(q["x"] + mueve), _u(q["z"] - min(baja, 1.2)), 0.0
+    for g in gente:                                       # quien camina hacia otro se detiene antes de taparle la cara
+        if g["nombre"] not in FLYERS or g["vuela"]:
+            continue
+        for o in gente:
+            if o is g:
+                continue
+            x0, lado = g["cuadros"][0]["x"], 1 if g["cuadros"][0]["x"] > o["cuadros"][0]["x"] else -1
+            junto = 2.2 * o["cuadros"][0]["h"] / 420
+            va = max(-lado * (q["x"] - x0) for q in g["cuadros"])
+            libre = max(0.0, lado * (x0 - o["cuadros"][0]["x"]) - junto)
+            if va > libre:
+                for q in g["cuadros"]:
+                    q["x"] = _u(x0 + (q["x"] - x0) * libre / va)
+    for g in gente:
+        if g["nombre"] not in FLYERS:                     # también cuando se posa junto a alguien
+            continue
+        cerca = False
+        for o in gente:
+            if o is g or o.get("delante"):
+                continue
+            for f in range(0, len(cam), 6):
+                a, b = _bulto(g, f), _bulto(o, f)
+                if min(a[1], b[1]) - max(a[0], b[0]) > -.1 and min(a[3], b[3]) - max(a[2], b[2]) > -.1:
+                    cerca = True
+        if cerca:
+            g["delante"] = True
+            for q, (cx, _cz, zoom) in zip(g["cuadros"], cam):
+                q["x"], k = acerca(q["x"], DELANTE, cx, zoom)
+                q.update(x=_u(q["x"]), y=-DELANTE, z=_u(ALTURA + (q["z"] - ALTURA) * k) if g["vuela"] else q["z"], h=_u(q["h"] * k))
+
+
+DELANTE = 2.1
+
+
 def escena(spec: dict, dur: float, n: int, voces: list[float] | None = None, fps: int = 30) -> dict:
     """El plano de la escena `n`. `voces`: cuánto abre la boca en cada cuadro quien está en `habla`."""
     esc = spec.get("escenario", {})
@@ -82,11 +148,16 @@ def escena(spec: dict, dur: float, n: int, voces: list[float] | None = None, fps
             voz += (pide - voz) * (.75 if pide > voz else .5)            # la boca abre rápido y cierra suave
             a = estudio.actua(c, base, f / fps, dur, i, voz, xs.get(foco) if c["nombre"] != foco else None)
             p = a["pose"]
+            if c["nombre"] not in FLYERS:
+                a["y"] += PISO - base - (4 if c["nombre"] == "tito" else 0)      # en 3D todos pisan el mismo piso
             cuadros.append({"x": _u((a["x"] - BG_W / 2) / 100), "z": _u((PISO - a["y"]) / 100), "h": _u(a["h"]), "giro": _u(a["giro"]),
                             "s": _u(a["s"]), "signo": a["signo"], "lado": -1 if c.get("mirar", "derecha") == "izquierda" else 1,
                             **{k: _u(p.get(k, 0.0)) for k in ("ojos", "voz", "vaiven", "hoja", "hombros", "brazo", "ala", "brillo", "gota", "mirada")}})
         gente.append({"nombre": c["nombre"], "expresion": c.get("expresion", "feliz"), "accion": c.get("accion", "quieto"),
                       "escondido": bool(c.get("escondido")), "vuela": c["nombre"] in FLYERS and not estudio.camina(c), "cuadros": cuadros})
+    sx, sy = sol(hora)
+    con_astro = not (sin_sol(esc) or esc.get("cielo") == "sin_luna" or lugar == "cueva")
+    _acomoda(gente, camaras, (sx, sy) if con_astro else None)
     cosas = []
     for i, o in enumerate(props):
         modo = LUGARES_OBJETO.get(o.get("lugar", "suelo"), "suelo")
@@ -115,9 +186,8 @@ def escena(spec: dict, dur: float, n: int, voces: list[float] | None = None, fps
     for o in casita:
         cosas.append({"nombre": "casita_hojas", "modo": "casita", "color": None, "i": 9, "escala": 1.0, "x": _u((float(o["x"]) * BG_W - BG_W / 2) / 100 * 1.15),
                       "y": 3.6, "z": 0.0, "f": 1.15, "aparece": bool(o.get("aparece"))})
-    sx, sy = sol(hora)
     plano = {"lugar": lugar, "hora": hora, "clima": esc.get("clima", "despejado"), "cielo": esc.get("cielo", ""), "nublado": sin_sol(esc),
-             "astro": None if sin_sol(esc) or esc.get("cielo") == "sin_luna" or lugar == "cueva" else [sx, sy], "semilla": semilla, "n": n, "fps": fps,
+             "astro": [sx, sy] if con_astro else None, "semilla": semilla, "n": n, "fps": fps,
              "total": total, "zoom": _u(zoom), "cx": _u(cx), "personajes": gente, "objetos": cosas,
              "nubes": [] if lugar == "cueva" else _nubes(semilla, plan, n, dur, nubi, esc.get("cielo", ""), hora),
              "camara": [[_u((a - BG_W / 2) / 100), _u((PISO - b) / 100), _u(z)] for a, b, z in camaras]}

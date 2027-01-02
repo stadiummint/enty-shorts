@@ -112,7 +112,10 @@ class Escena:
             c = d["cuadros"][f]
             q.posar(c)
             # el ángulo desde el que lo ve la cámara no cambia la pose: se descuenta
-            q.giro.rotation_euler.z -= math.atan2(c["x"] - cx, DIST / zoom) * (1 if d["nombre"] != "tito" or c["lado"] < 0 else -1)
+            q.giro.rotation_euler.z -= math.atan2(c["x"] - cx, DIST / zoom + c.get("y", 0)) * (1 if d["nombre"] != "tito" or c["lado"] < 0 else -1)
+            if hasattr(q, "halo"):                    # el resplandor no se corta con el piso
+                r = max(.9, min(2.5, c["z"] / (c["h"] / 420) + personajes.Z(300) + .15))
+                q.halo.scale = (r, r, r)
         for g, o, k in self.cosas:
             i, u = o["i"], 1.0
             objetos.anima(g, t, i)
@@ -123,7 +126,7 @@ class Escena:
                 g.location.z = -.20 + .035 * math.sin(2 * math.pi * t / 1.8 + i)
                 g.rotation_euler = (.05 * math.sin(t * 2.1 + i), .05 * math.sin(t * 1.7 + i), 0)
             elif o["modo"] == "fondo":
-                g.location.z = -1.0
+                g.location = (o["x"], o["y"] + .75, -.66)          # más atrás: si no, la orilla lo tapa
             elif o["nombre"] == "cangrejo":
                 g.location.x = o["x"] + .26 * math.sin(2 * math.pi * t / 3.6)
                 g.location.z = .05 * abs(math.sin(2 * math.pi * t / .45))

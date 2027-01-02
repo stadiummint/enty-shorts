@@ -49,7 +49,11 @@ def main() -> None:
         imgs = images.demo_scene_images(st, work) if args.demo else images.generate_scene_images(st, work)
 
     print("3/5 Grabando voces ES/EN…")
-    voices = voice.synthesize(st, work)
+    voices = None
+    if config.TRESD:                       # el 3D ya se midió con estas voces: no se graban otras
+        from .tresd import trozos
+        voices = trozos.voces_listas(st)
+    voices = voices or voice.synthesize(st, work)
 
     print("4/5 Montando el video…")
     result = render.render(st, imgs, voices, work, final, st["slug"])

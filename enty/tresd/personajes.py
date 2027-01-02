@@ -60,6 +60,8 @@ class Ojo:
         self.nu, self.nv = 29, 15
         self.parpado = malla([(0, 0, 0)] * (self.nu * self.nv), rejilla(self.nu, self.nv), mat_parpado)
         self.op = pon(self.parpado, self.e)
+        self.bajo = malla([(0, 0, 0)] * (self.nu * self.nv), rejilla(self.nu, self.nv), mat_parpado)     # el de abajo sube a encontrarlo
+        self.ob = pon(self.bajo, self.e)
         v, c = tubo_datos([(k, 0, 0) for k in range(self.nu)], .02, 8)
         self.pestana = malla(v, c, material(TINTA, .5))
         self.oq = pon(self.pestana, self.e)
@@ -85,19 +87,20 @@ class Ojo:
             y = self._sobre(p[:, 0], p[:, 1], alza)
             pon_pos(me, np.stack([p[:, 0], y, p[:, 1]], 1))
         ver = abre < .97
-        for o in (self.op, self.oq):
+        for o in (self.op, self.oq, self.ob):
             o.hide_render = o.hide_viewport = not ver
         if ver:
             # el filo baja desde arriba (82°) hasta cerrar un poco por debajo de la mitad (-34°)
             filo = math.radians(82 - 116 * (1 - max(0.0, abre)))
             u = np.linspace(-1, 1, self.nu)
             ang = np.linspace(math.radians(128), filo, self.nv)
-            f = 1.05
+            f, dd = 1.05, self.d * 1.05 + .035          # por encima de los brillos: cerrado no asoma nada
             s = np.sqrt(np.clip(1 - u ** 2, 0, 1))
-            pts = np.stack([np.repeat(u * self.rx * f, self.nv), (-self.d * f * s[:, None] * np.cos(ang)[None] - .012 * 0).ravel(),
-                            (self.ry * f * s[:, None] * np.sin(ang)[None]).ravel()], 1)
-            pon_pos(self.parpado, pts)
-            borde = np.stack([u * self.rx * f, -self.d * f * s * math.cos(filo) - .006, self.ry * f * s * math.sin(filo)], 1)[1:-1]
+            sube = math.radians(-112 + 78.5 * (1 - min(1.0, max(0.0, abre) / .55)))
+            for me, an in ((self.parpado, ang), (self.bajo, np.linspace(sube, math.radians(-132), self.nv))):
+                pon_pos(me, np.stack([np.repeat(u * self.rx * f, self.nv), (-dd * s[:, None] * np.cos(an)[None]).ravel(),
+                                      (self.ry * f * s[:, None] * np.sin(an)[None]).ravel()], 1))
+            borde = np.stack([u * self.rx * f, -dd * s * math.cos(filo) - .006, self.ry * f * s * math.sin(filo)], 1)[1:-1]
             v, _ = tubo_datos(np.vstack([borde[:1], borde, borde[-1:]]) + np.array([[-.004, 0, 0]] + [[0, 0, 0]] * len(borde) + [[.004, 0, 0]]),
                               [.022 + .016 * math.sin(math.pi * i / (self.nu - 1)) for i in range(self.nu)], 8)
             pon_pos(self.pestana, v)
@@ -140,7 +143,7 @@ class Boca:
         self.cx, self.cz, self.w, self.mapa, self.expr = X(cx), Z(cy), w, mapa, expr
         self.a = np.stack(_curvas_boca(expr, w))
         b = np.stack(_curvas_boca("hablar", w))
-        self.b = b if expr != "triste" else np.stack([b[0] * .8, b[1] + 2, b[2] * .72])
+        self.b = b if expr != "triste" else np.stack([b[0] * .74, -8 - b[2] * .62, -8 - 5 * (1 - np.linspace(-1, 1, NX) ** 2) * -1.0])     # triste: abre hacia arriba, nunca sonríe
         self.m = malla([(0, 0, 0)] * (NX * NZ), rejilla(NX, NZ), None)
         self.m.materials.append(self._mat())
         self.col = self.m.color_attributes.new("c", "FLOAT_COLOR", "POINT")
@@ -236,12 +239,12 @@ class Personaje:
         """`p`: lo que calcula plano.py para este cuadro."""
         k = p["h"] / 420
         sx, sz, lado = 1 - p["s"] * .6, 1 + p["s"], p["lado"]
-        self.raiz.location = (p["x"], 0, p["z"])
+        self.raiz.location = (p["x"], p.get("y", 0), p["z"])
         self.raiz.rotation_euler = (0, math.radians(p["giro"]), 0)
         espejo = -1 if self.nombre == "tito" and lado > 0 else 1        # Tito está modelado viendo a la izquierda
         self.raiz.scale = (k * sx * espejo, k * sx, k * sz)
         self.giro.rotation_euler = (0, 0, math.radians(GIRO_CARA[self.nombre]) * lado)
-        mir = p["mirada"] * (lado if self.nombre != "tito" else 1)
+        mir = 1.5 * p["mirada"] * (lado if self.nombre != "tito" else 1)
         abre = 0.0 if self.expr in ("dormido", "bostezo") else p["ojos"]
         for i, o in enumerate(self.ojos):
             o.posar(abre, mir / 100, p.get("mirada_z", 0) / 100)
@@ -458,7 +461,7 @@ class Tito(Personaje):
             return
         # cabeza y cuello en una pieza
         zs = np.concatenate([np.linspace(Z(385), Z(215), 30), Z(215) + (Z(166) - Z(215)) * np.sin(np.linspace(0, math.pi / 2, 14))[1:]])
-        perfil = [(.64 * math.sqrt(max(0, 1 - max(0, (z - Z(228)) / (Z(165) - Z(228))) ** 2)) + .001 if z > Z(228) else .64 + .03 * ((Z(228) - z) / 1.44) ** 2 + .34 * max(0, (.72 - z) / .42) ** 2.2, z) for z in zs]
+        perfil = [(.64 * math.sqrt(max(0, 1 - max(0, (z - Z(228)) / (Z(165) - Z(228))) ** 2)) + .001 if z > Z(228) else .64 + .03 * ((Z(228) - z) / 1.44) ** 2 + .21 * max(0, (.72 - z) / .42) ** 2.2, z) for z in zs]
         cabeza = revolucion(perfil[::-1], mat, .80, 56)
         from mathutils import Matrix
         cabeza.transform(Matrix.Translation((X(112), 0, 0)))

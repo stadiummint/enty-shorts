@@ -109,11 +109,11 @@ def cielo(plano: dict, cam) -> None:
     nt = w.node_tree
     bg = nt.nodes["Background"]
     # la luz que da el cielo es pareja; el degradado solo lo ve la cámara
-    amb = {"dia": ("#CFE8FF", .78), "atardecer": ("#FFD9C4", .62), "noche": ("#8E9CF0", .42)}[hora]
+    amb = {"dia": ("#CFE8FF", .78), "atardecer": ("#FFE8DC", .74), "noche": ("#93A2F4", .66)}[hora]
     if plano["nublado"]:
-        amb = {"dia": ("#DCE6F0", .95), "atardecer": ("#E9D3CF", .8), "noche": ("#8E9CF0", .42)}[hora]
+        amb = {"dia": ("#DCE6F0", .95), "atardecer": ("#E9D3CF", .8), "noche": ("#93A2F4", .66)}[hora]
     if lugar == "cueva":
-        amb = ("#9C86DC", .42)
+        amb = ("#A792E6", .72)
     bg.inputs[0].default_value = (*lineal(amb[0]), 1)
     bg.inputs[1].default_value = amb[1]
     ve = _nodo(nt, "ShaderNodeBackground")
@@ -142,20 +142,20 @@ def luces(plano: dict) -> None:
     """Luz principal del lado del sol (arriba a la derecha y al frente), relleno suave y contraluz que despega del fondo."""
     hora = plano["hora"]
     if plano["lugar"] == "cueva":
-        _luz_sol((42, 0, 26), 1.5, "#F3E6FF", 30)
+        _luz_sol((42, 0, 26), 1.9, "#F3E6FF", 30)
         _luz_sol((-62, 0, -28), 1.5, "#9AF0FF", 20)
     elif hora == "noche":
-        _luz_sol((44, 0, 30), 1.35, "#DCE4FF", 18)
+        _luz_sol((44, 0, 30), 2.1, "#E6EAFF", 18)
         _luz_sol((-58, 0, -32), 1.5, "#A9BCFF", 14)
     elif plano["nublado"]:
         _luz_sol((38, 0, 24), 1.5, "#F4F7FF", 50)
         _luz_sol((-60, 0, -30), .7, "#E6EEFF", 30)
     elif hora == "atardecer":
-        _luz_sol((50, 0, 36), 2.5, "#FFD3A0", 9)
-        _luz_sol((-64, 0, -26), 2.4, "#FF9E6E", 9)
+        _luz_sol((50, 0, 36), 2.7, "#FFE6CC", 9)
+        _luz_sol((-64, 0, -26), 1.3, "#FFB48C", 30)
     else:
         _luz_sol((46, 0, 32), 3.0, "#FFF0D6", 7)
-        _luz_sol((-60, 0, -28), 1.5, "#FFE9C0", 10)
+        _luz_sol((-60, 0, -28), 1.2, "#FFE9C0", 25)
 
 
 class Lejano:
@@ -235,6 +235,8 @@ def astros(plano: dict, cam) -> list:
         ms = []
         for _ in range(130):
             x, y, r = rnd.uniform(-MARGEN_E, 1188 + MARGEN_E), rnd.uniform(-60, 1180), rnd.choice([1.8, 2.3, 3.0, 4.0])
+            if plano["astro"] and math.hypot(x - plano["astro"][0], y - plano["astro"][1]) < 165:
+                continue                                                 # ninguna estrella dentro del hueco de la luna
             ms.append(matriz((x - 594) / 100, (1056 - y) / 100, 0, r / 100))
         o = solo_camara(siembra(punto, np.array(ms)))
         o.parent = g
@@ -252,7 +254,7 @@ def astros(plano: dict, cam) -> list:
             a1, a2 = math.atan2(h, a), math.atan2(h, a - d)
             fuera = [(r1 * math.cos(base + t), r1 * math.sin(base + t)) for t in np.linspace(a1, 2 * math.pi - a1, 60)]
             dentro = [(dx + r2 * math.cos(base + t), dz + r2 * math.sin(base + t)) for t in np.linspace(2 * math.pi - a2, a2, 44)]
-            me = losa(fuera + dentro[1:-1], .34, material("#FFF0B8", .5, emite=.72), .10)
+            me = losa(fuera + dentro[1:-1], .20, material("#FFF0B8", .5, emite=.72), .03)
             me.transform(Matrix.Rotation(-math.pi / 2, 4, "X"))
             solo_camara(pon(me, g))
         else:
@@ -331,12 +333,15 @@ def _mat_suelo(plano: dict):
     if lugar == "huerto":
         base = _mix(nt, ruido(5, 4), base, _mezcla(c2, INK, .28), .50, .72)
     if lugar == "cueva":
-        base = _mix(nt, ruido(1.3, 4), base, _mezcla(c2, INK, .45), .45, .75)
+        base = _mix(nt, ruido(1.3, 4), base, _mezcla(c2, INK, .30), .45, .75)
     if lugar == "playa":                                   # arena mojada junto al agua
         base = _mix(nt, sep.outputs[1], base, _mezcla(c2, INK, .28), 3.2, 4.8)
     if plano.get("estanque"):
         base = _mix(nt, sep.outputs[2], _tono("#4E86A8", hora), base, -.45, -.08)
     nt.links.new(base, b.inputs["Base Color"])
+    if lugar == "cueva" or hora == "noche":
+        nt.links.new(base, b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = .28 if lugar == "cueva" else .14
     _relieve(nt, grano, b, fuerza)
     return m
 
@@ -359,6 +364,20 @@ def _libre(plano: dict, x: float, y: float, r: float, frente=True) -> bool:
     return True
 
 
+def _tapa(plano: dict, x: float, y: float, alto: float, ancho: float) -> bool:
+    """¿Un adorno de este alto, puesto delante, taparía en la pantalla los pies de alguien o un objeto del cuento?"""
+    if y > 0:
+        return False
+    k = 24 / (24 + y)
+    punta, px = 4.3 - (4.3 - alto) * k, x * k
+    for a, b, c, _ in plano["_ocupado"]:
+        base = c + 1.3                                     # el borde de enfrente de sus pies
+        q = 24 / (24 + base)
+        if a * q - ancho < px < b * q + ancho and punta > 4.3 - 4.3 * q - .12:
+            return True
+    return False
+
+
 def ocupado(plano: dict) -> list:
     """Rectángulos del piso (x0, x1, y0, y1) donde no crece nada alto: los pies de todos y los objetos."""
     out = []
@@ -371,6 +390,9 @@ def ocupado(plano: dict) -> list:
         if o["modo"] in ("suelo", "casita"):
             m = 3.6 if o["modo"] == "casita" else 1.15 * o["escala"]
             out.append((o["x"] - m, o["x"] + m, o["y"] - 2.4, o["y"] + (3.4 if o["modo"] == "casita" else 1.0)))
+    e = plano.get("estanque")
+    if e:
+        out.append((e["x"] - e["rx"], e["x"] + e["rx"], e["y"] - e["ry"] - 1.6, e["y"]))
     return out
 
 
@@ -380,7 +402,7 @@ def pasto(plano: dict, rnd) -> None:
     c1, c2 = (_tono(q, hora) for q in PASTO[lugar])
     if lugar == "huerto":
         c1, c2 = _tono("#8BD862", hora), _tono("#4FA63E", hora)
-    m = mat_isla(_mezcla(c2, INK, .10), _mezcla(c1, "#FFF6B0", .12))
+    m = mat_isla(_mezcla(c2, INK, .10), _mezcla(c1, "#FFF6B0", .12), emite=.14 if hora == "noche" else 0.0)
     protos = []
     for k in range(4):
         r = random.Random(k)
@@ -637,9 +659,9 @@ def colinas(plano: dict, rnd) -> None:
         hojas = _mezcla(col, INK, .15)
         mats = []
         if lugar == "nieve":
-            t = _mezcla(_mezcla(_tono("#3C8A72", hora), c, lejos * .8), "#FFFFFF", .10)
+            t = _mezcla(_mezcla("#3C8A72" if hora == "atardecer" else _tono("#3C8A72", hora), c, lejos * .7), "#FFFFFF", .10)
             proto = junta([(revolucion([(.001, 2.2), (.28, 1.3), (.55, .0)], material(t, .9, grad=(t, 1.0, 1.05) if 0 else None), 1, 12), Matrix.Identity(4)),
-                           (revolucion([(.001, 2.26), (.27, 1.42), (.31, 1.28), (.25, 1.3)], material(_mezcla(col, "#FFFFFF", .55), .9), 1, 12), Matrix.Identity(4))])
+                           (revolucion([(.001, 2.28), (.33, 1.30), (.40, 1.02), (.30, 1.06)], material(_mezcla(col, "#FFFFFF", .75), .9), 1, 12), Matrix.Identity(4))])
         else:
             proto = junta([(esfera(.62, material(hojas, 1.0, grano=.9, grano_tam=5, emite=.06), 16, None, .86), Matrix.Translation((0, 0, 1.15))),
                            (revolucion([(.07, .6), (.09, -.3)], material(_mezcla(hojas, INK, .2), 1.0), 1, 8), Matrix.Identity(4))])
@@ -680,7 +702,7 @@ def _mat_agua(color, hondo, claro_, alfa=1.0, y0=0.0, y1=30.0):
 def estanque(plano: dict) -> list:
     e, hora = plano["estanque"], plano["hora"]
     agua = _tono("#62CDF5", hora)
-    m = _mat_agua(agua, _mezcla(agua, "#FFFFFF", .25), _mezcla(agua, "#2A78B8", .25), .66, e["y"] - e["ry"], e["y"] + e["ry"])
+    m = _mat_agua(agua, _mezcla(agua, "#FFFFFF", .25), _mezcla(agua, "#2A78B8", .25), .50, e["y"] - e["ry"], e["y"] + e["ry"])
     o = pon(disco(m, 72), None, (0, 0, -.13))
     o.data.transform(Matrix.Translation((e["x"], e["y"], 0)) @ Matrix.Diagonal((e["rx"] * 1.06, e["ry"] * 1.06, 1, 1)))
     o.visible_shadow = False
@@ -764,8 +786,8 @@ def cueva(plano: dict, rnd) -> None:
             z = -1 + 27 * j / (nv - 1)
             r = 13.0 + 1.6 * noise.noise((a * 2.2, z * .22, 5)) + .7 * noise.noise((a * 6, z * .6, 1)) - .05 * max(0, z - 9) ** 1.65
             v.append((r * math.sin(a) * 1.05, r * math.cos(a) * 1.0 + .5, z))
-    pon(malla(v, rejilla(nu, nv), material(roca(.28), .9, color2=roca(.62), grano=.9, grano_tam=1.6)))
-    m1, m2 = material(roca(.38), .85, grano=.8, grano_tam=2.2, color2=roca(.6)), material(roca(.62), .9, grano=.8, grano_tam=2.2)
+    pon(malla(v, rejilla(nu, nv), material(roca(.12), .9, color2=roca(.45), grano=.9, grano_tam=1.6, emite=.22)))
+    m1, m2 = material(roca(.15), .85, grano=.8, grano_tam=2.2, color2=roca(.4), emite=.2), material(roca(.35), .9, grano=.8, grano_tam=2.2, emite=.15)
 
     def pico(al, r, mat, sem):
         q = random.Random(sem)
@@ -815,6 +837,7 @@ def armar(plano: dict, cam) -> dict:
     cielo(plano, cam)
     luces(plano)
     vivo = {"cielo": astros(plano, cam)}
+    vivo["sol"] = vivo["cielo"][1 if hora == "noche" else 0][0] if plano["astro"] else None
     suelo(plano)
     z = lambda x, y: altura(x, y, plano)  # noqa: E731
     casa = any(o["modo"] == "casita" for o in plano["objetos"])
@@ -868,13 +891,14 @@ def armar(plano: dict, cam) -> dict:
                   "cristal": lambda: [cristal(c, hora) for c in CRISTALES], "flor": lambda: [florecita(c, hora) for c in ("#FF8FA3", "#FFD166", "#C77DFF", "#FFFFFF", "#4CC9F0")]}[que[0]]()
         ms = [[] for _ in protos]
         sep = {"flor": .9, "estrella": 1.6}.get(que[0], 2.3)
-        for _ in range(700):
+        alto = {"flor": 1.05, "calabaza": 1.3, "hongo": 1.0, "cristal": .95, "estrella": .2}[que[0]]
+        for _ in range(900):
             if len(puestos) >= que[1]:
                 break
             atras = rnd.random() < (.5 if que[0] in ("flor", "calabaza", "hongo") else .0)
             y = rnd.uniform(2.6, 7) if atras else rnd.uniform(-8.6, -2.6)
             x = rnd.uniform(-1, 1) * (5.9 + (y if y > 0 else y * .55))
-            if _libre(plano, x, y, .75 if que[0] != "flor" else .45) and all(math.hypot(x - a, y - b) > sep for a, b in puestos):
+            if _libre(plano, x, y, .75 if que[0] != "flor" else .45) and not _tapa(plano, x, y, alto, .5) and all(math.hypot(x - a, y - b) > sep for a, b in puestos):
                 puestos.append((x, y))
                 i = rnd.randrange(len(protos))
                 ms[i].append(matriz(x, y, z(x, y) - .02, que[2] * rnd.uniform(.8, 1.15), rnd.uniform(-.6, .6) if que[0] != "estrella" else rnd.uniform(0, 6)))
