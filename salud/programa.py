@@ -43,15 +43,19 @@ PRODUCCION = [
     ("01:00", "short-diario.yml", "Shorts de Stories",
      "Produce hasta 7 cuentos y los programa en los siguientes horarios libres"),
     ("01:10", "sports-diario.yml", "Shorts de Sports, tanda 1",
-     "Produce 4 Shorts (7, 9 y 11 AM y 3 PM)"),
+     "Produce 4 Shorts en 3D (7, 9 y 11 AM y 3 PM), unas 3 horas y media"),
     ("02:40", "largo-diario.yml", "Largo de Stories",
      "Produce 1 video largo y lo programa a la 1 PM del siguiente día libre"),
     ("03:00", "sports-diario.yml", "Shorts de Sports, tanda 2",
-     "Produce los 4 que faltan (5, 7 y 9 PM y 1 AM del día siguiente); también repite la tanda 1 si falló"),
-    ("03:30", "sports-largo.yml", "Largo de Sports",
-     "Produce 1 video largo en 3D (unas 6 horas, sin acaparar las máquinas) para la 1 PM del siguiente día libre"),
+     "Espera a que acabe la tanda 1 y produce los 4 que faltan (5, 7 y 9 PM y 1 AM del día siguiente)"),
     ("03:40", "compilacion.yml", "Compilación de Stories",
      "Junta Shorts ya publicados en un video para las 6 PM (con 10 o más)"),
+]
+# El largo de Sports sale al día siguiente, así que no compite de madrugada con los Shorts en 3D de ese mismo día (SM, 1 ene:
+# Shorts en 3D desde el 2 de enero): entre los dos piden más de las 20 máquinas que da GitHub.
+PRODUCCION_DE_DIA = [
+    ("10:50", "sports-largo.yml", "Largo de Sports",
+     "Produce 1 video largo en 3D (unas 6 horas, sin acaparar las máquinas) para la 1 PM del siguiente día libre"),
 ]
 
 # ---------------------------------------------------------------- compilación de Stories
@@ -105,7 +109,7 @@ def turno_facebook(now: datetime) -> str:
 
 def entradas() -> list[tuple[str, str, str, str]]:
     """Todo lo que lanza el Reloj en un día: (hora, flujo, nombre, qué hace), ordenado por hora."""
-    out = list(PRODUCCION)
+    out = PRODUCCION + PRODUCCION_DE_DIA
     out += [(h, "salud.yml", "Chequeo de salud", que) for h, que in SALUD]
     for h in HORAS_SHORTS + [HORA_LARGO]:
         cual = "el largo" if h == HORA_LARGO else "el Short"
@@ -191,6 +195,7 @@ def tabla() -> str:
 # ---------------------------------------------------------------- reglas (para que un error no regrese)
 
 MAX_MAQUINAS_LARGO = 14
+MAX_MAQUINAS_SHORTS = 17
 CON_HORARIO_PROPIO = {"reloj.yml": "respaldo de cada hora: si la cadena del Reloj se rompe, la vuelve a arrancar",
                       "salud.yml": "vigilante independiente: si el Reloj falla, el chequeo todavía corre y lo repara"}
 CON_PUSH = {"reloj.yml": "se relanza cuando cambia su propio archivo",
@@ -266,12 +271,14 @@ def errores() -> list[str]:
     # 5. hay chequeo después de producir y antes del primer Short
     if not any(LISTO_DESDE <= h < HORAS_SHORTS[0] for h, _ in SALUD):
         err.append("Falta un chequeo de salud entre el fin de la producción y el primer Short del día.")
-    # 6. el largo de Sports no acapara las máquinas (GitHub da 20 a la vez para todo el repositorio)
-    largo = FLUJOS / "sports-largo.yml"
-    if largo.exists():
-        m = re.search(r"^\s+max-parallel:\s*(\d+)", largo.read_text(encoding="utf-8"), re.M)
-        if not m or int(m.group(1)) > MAX_MAQUINAS_LARGO:
-            err.append(f"«sports-largo.yml» debe renderizar con `max-parallel` de {MAX_MAQUINAS_LARGO} o menos: con más, "
+    # 6. ni el largo ni los Shorts de Sports acaparan las máquinas (GitHub da 20 a la vez para todo el repositorio)
+    for nombre, tope in (("sports-largo.yml", MAX_MAQUINAS_LARGO), ("sports-diario.yml", MAX_MAQUINAS_SHORTS)):
+        ruta = FLUJOS / nombre
+        if not ruta.exists():
+            continue
+        m = re.search(r"^\s+max-parallel:\s*(\d+)", ruta.read_text(encoding="utf-8"), re.M)
+        if not m or int(m.group(1)) > tope:
+            err.append(f"«{nombre}» debe renderizar con `max-parallel` de {tope} o menos: con más, "
                        "los Shorts, el chequeo y la copia a redes se quedan esperando máquina.")
     return err
 

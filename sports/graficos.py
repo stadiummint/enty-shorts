@@ -875,6 +875,18 @@ def escena_3d(visual: dict, deporte: str, dur: float, idx: int, carpeta: Path, s
     return e if e.files else None
 
 
+def completo_en_3d(guion: dict, durs: list[float]) -> bool:
+    """¿Están todas las escenas del Short en 3D, con todos sus cuadros? Si falta una sola, el Short sale entero en 2D
+    ilustrado: mezclar los dos estilos en un video se vería como un error."""
+    for idx, (sc, dur) in enumerate(zip(guion["scenes"], durs)):
+        e = escena_3d(sc.get("visual", {}), sc.get("deporte", guion.get("deporte", "general")), dur, idx, carpeta_3d(guion["slug"], idx),
+                      (W, H), solo_existente=True)
+        if e is None or len(e.files) < cuadros_3d(dur):
+            print(f"   (la escena {idx + 1} no está completa en 3D)", flush=True)
+            return False
+    return True
+
+
 def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es") -> list[bool]:
     """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido)."""
     deporte = guion.get("deporte", "general")
@@ -897,7 +909,7 @@ def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es") 
                         solo_existente=os.getenv("SPORTS_3D_LOCAL", "0") != "1") if USAR_3D else None
         en_3d.append(e3d is not None)
         etiqueta = None
-        if e3d is not None and lab3d.ACTIVO:       # laboratorio: la palabra de la cifra, en el idioma del video
+        if e3d is not None and lab3d.ACTIVO:       # los Shorts en 3D: la palabra de la cifra, en el idioma del video
             etiqueta = lab3d.leer_etiqueta(carpeta_3d(guion["slug"], idx))
         last = None
         for f in range(frames):

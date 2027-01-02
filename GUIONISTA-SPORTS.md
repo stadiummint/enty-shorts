@@ -67,13 +67,14 @@ SM lo aprobó el 29 dic. Cada día la mitad de los Shorts sale como dice esta gu
 
 ## Lo que sale en pantalla
 
-Todo se dibuja por código. **Lo que el guion nombra se ve como en la vida real, en muñeco 2D** (SM, 26 dic): deportistas, uniformes, banderas, trofeos, balones y estadios. Siempre caricatura, **nunca** una foto. Los uniformes van sin escudos, marcas ni patrocinadores, y tampoco salen logos de ligas ni los anillos olímpicos. Nadie real aparece anunciando algo, diciendo lo que no dijo ni en una burla.
+Todo se dibuja por código. **Lo que el guion nombra se ve como en la vida real, en muñeco** (SM, 26 dic): deportistas, uniformes, banderas, trofeos, balones y estadios. Siempre caricatura, **nunca** una foto. Los uniformes van sin escudos, marcas ni patrocinadores, y tampoco salen logos de ligas ni los anillos olímpicos. Nadie real aparece anunciando algo, diciendo lo que no dijo ni en una burla.
 
 El texto en pantalla de `visual` debe ser **neutral al idioma** (números, años, marcadores, unidades). En los largos los números van solos, sin palabra en español (SM, 1 ene). Máximo 12 caracteres por texto (14 en el nombre de un club).
 
-### Estilo 2D ilustrado: el campo `dibujo` (obligatorio en cada escena desde el 19 dic)
+### El campo `dibujo` (obligatorio en cada escena): lo actúan el 3D y el 2D de respaldo
 
-Desde el 18 dic los Shorts de Sports salen en 2D ilustrado (pedido de SM): **cada escena dibuja lo que dice la voz**.
+Desde el 2 de enero de 2027 los Shorts de Sports salen en 3D (pedido de SM): **cada escena actúa lo que dice la voz**. Un `dibujo` que el 3D
+todavía no sabe mostrar manda el Short completo al 2D ilustrado: corre `python -m sports.lab3d --cola` y usa valores que salgan en 100 %.
 Cada escena lleva, además de `visual`, un `dibujo` que dice dónde pasa y qué se ve. Si falta, se arma uno genérico
 con `visual` (sale peor). Los subtítulos y la versión en inglés se hacen solos.
 

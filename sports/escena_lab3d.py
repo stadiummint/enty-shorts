@@ -1,6 +1,6 @@
 """Escenas 3D del laboratorio (ver sports/lab3d.py): actúan el `dibujo` de la escena en vez de la jugada genérica.
 
-Solo corre si la escena trae `visual["dibujo"]` y ENTY_3D_LAB=1; la producción no pasa ninguna de las dos cosas.
+Solo corre si la escena trae `visual["dibujo"]` y ENTY_3D_LAB=1: los Shorts de Sports desde el 2 de enero, no los largos.
 Regresa lo mismo que escena3d.accion ({"ancho", "puntos", …}) o None si el dibujo pide algo que el laboratorio
 todavía no sabe hacer: entonces la escena sale con la jugada de siempre.
 """
@@ -4071,8 +4071,8 @@ def _pregunta(plan, deporte, frames, fps):
     p.dedos_actor = {"r": "puno", "l": "relajada"}
     pensar(p, 1, frames, fps)
     antes = 1 - int(0.8 * fps) if IDX[0] == 0 else int(0.3 * fps)
-    signo = E._texto_pop("?", (1.25, 0.8, 5.2), 4.2, E.YELLOW, antes, fps, "pregunta")
-    _dorar(signo)
+    if plan.get("signo", True):            # si la voz afirma (laboratorio de arranque), no sale
+        _dorar(E._texto_pop("?", (1.25, 0.8, 5.2), 4.2, E.YELLOW, antes, fps, "pregunta"))
     nombre = plan.get("objeto")
     puntos = []
     if nombre:

@@ -1,9 +1,8 @@
-"""Laboratorio 3D de Enty Sports: el 3D que lee el `dibujo` de cada escena, sin entrar a los videos.
+"""El 3D de los Shorts de Enty Sports: lee el `dibujo` de cada escena y lo actúa.
 
-Pedido de SM (21 dic): «sigue mejorando el 3D sin ponerlo en los videos, para en un futuro dar el salto cuando esté
-100% listo». Los Shorts salen en 2D ilustrado y los largos en el 3D de siempre; nada de este laboratorio corre en
-producción. Solo se activa con ENTY_3D_LAB=1, que ningún flujo diario pone (solo la prueba manual
-`sports-prueba-3d.yml`, que no publica).
+Nació como laboratorio y SM lo pasó a los videos el 2 de enero de 2027 («a partir de mañana se suban los videos en 3D»).
+Se activa con ENTY_3D_LAB=1, que solo ponen `sports-diario.yml` (los Shorts que se publican) y las pruebas que no
+publican. Los largos siguen en su 3D de siempre, sin este módulo. Un Short que no quede completo en 3D sale en 2D.
 
   python -m sports.lab3d --cola                    # qué tan listo está el 3D: escenas de la cola que ya muestra igual que el 2D
   python -m sports.lab3d --muestra guiones-sports/040-*.json --escala 40     # una hoja por guion, 4 cuadros por escena (JPEG)
@@ -798,6 +797,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
     from . import ilustrado
     plan = {**(sigue or {}), **ilustrado._plan(sc, idx, deporte)}
     plan["fichas"] = fichas(plan)
+    if plan.get("lugar") == "pregunta" and "?" not in sc.get("narration_es", ""):
+        plan["signo"] = False              # la escena afirma (laboratorio de arranque): sin el «?» gigante, igual que en el 2D
     f = sedes_lab3d.ficha(plan)
     if f:                              # de día o de noche y la cancha, como son ahí, si el guion no lo dice
         if plan.get("noche") is None:
@@ -1095,6 +1096,18 @@ def poner_etiqueta(img, datos: dict, t: float, idioma: str = "es"):
 
 
 # ---------------------------------------------------------------- medidor: qué tan listo está el 3D
+
+def le_falta(g: dict) -> list[str]:
+    """Lo que el 3D todavía no sabe mostrar de un guion completo. Si algo le falta, ese Short sale en 2D ilustrado: el 2D sí
+    lo dibuja, y una escena genérica no mostraría lo que dice la voz."""
+    from . import ilustrado
+    out = []
+    for i, (sc, sigue) in enumerate(zip(g["scenes"], elenco(g))):
+        dep = sc.get("deporte", g.get("deporte", "general"))
+        quien = {k: v for k, v in sigue.items() if k in ("persona", "equipo")}
+        out += [f"escena {i + 1}: {f}" for f in faltantes({**quien, **ilustrado._plan(sc, i, dep)}, dep)]
+    return out
+
 
 def _cola() -> list[Path]:
     from .guion import load_history

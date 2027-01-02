@@ -18,10 +18,17 @@ FLUJOS = ROOT / ".github" / "workflows"
 
 
 class Laboratorio(unittest.TestCase):
-    def test_ningun_flujo_que_publica_enciende_el_laboratorio(self):
-        """SM (21 dic): «sin ponerlo en los videos». Solo la prueba manual que no publica puede poner ENTY_3D_LAB."""
+    def test_solo_los_shorts_de_sports_publican_con_este_3d(self):
+        """SM (1 ene): «a partir de mañana se suban los videos en 3D». Son los Shorts de Sports; los largos y Stories siguen igual."""
+        diario = (FLUJOS / "sports-diario.yml").read_text(encoding="utf-8")
+        for linea in ('SPORTS_ESTILO: "3d"', 'ENTY_3D_LAB: "1"', 'SPORTS_3D_RESPALDO: "ilustrado"', 'ENTY_ACTOR_JUGADAS: "todos"'):
+            self.assertEqual(diario.count(linea), 1, linea)
+        self.assertIn("python3 -m sports.actores", diario)
+        self.assertIn("trozos/*.json", diario)                       # dónde va la palabra de cada número
+        sube = diario[diario.index("- name: Escenas 3D de esta parte"):diario.index("name: tresd-shorts-")]
+        self.assertIn("if: always()", sube)                          # lo que sí salió de una máquina no se pierde
         for f in FLUJOS.glob("*.yml"):
-            if f.name in ("sports-prueba-3d.yml", "sports-calidad.yml"):
+            if f.name in ("sports-prueba-3d.yml", "sports-calidad.yml", "sports-diario.yml"):
                 continue
             self.assertNotIn("ENTY_3D_LAB", f.read_text(encoding="utf-8"), f"{f.name} enciende el laboratorio 3D")
 
@@ -3691,6 +3698,16 @@ class Laboratorio(unittest.TestCase):
         aire = cuerpo[cuerpo.index("elif k <= 1:"):cuerpo.index("u = t - CAYO")]
         self.assertIn("P._piernas_plantadas(p, llega)", aire)                 # ya en el aire buscan la pose con que pisan
         self.assertIn("falta = -_planta(p)", cuerpo)
+
+    def test_el_signo_solo_sale_si_la_voz_pregunta(self):
+        """Laboratorio de arranque: si la escena afirma, el «?» gigante no sale, igual que en el 2D."""
+        escena = {"dibujo": {"lugar": "pregunta", "accion": "pensar", "objeto": "cronometro"}}
+        for voz, sale in (("¿Por qué el hockey tiene tres tiempos?", True), ("El hockey tiene tres tiempos.", False)):
+            plan = lab3d.plan_3d({**escena, "narration_es": voz}, 0, "hockey")
+            self.assertEqual(plan.get("signo", True), sale, voz)
+        fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
+        cuerpo = fuente[fuente.index("def _pregunta("):]
+        self.assertIn('if plan.get("signo", True):', cuerpo[:cuerpo.index("\ndef ", 10)])
 
     def test_el_techo_de_wimbledon_no_raya_la_cabeza(self):
         """170, escena 3: el canto casi blanco del techo cruzaba la cabeza de quien sostiene la raqueta desde cualquier cámara
