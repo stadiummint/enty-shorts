@@ -32,7 +32,8 @@
           "nombre": "estrella",
           "x": 0.68,
           "tamano": "normal",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "respira"
         }
       ],
       "sonido": "brillo"
@@ -159,7 +160,8 @@
           "nombre": "estrella",
           "x": 0.68,
           "tamano": "grande",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "respira"
         }
       ]
     },
@@ -187,7 +189,8 @@
           "nombre": "estrella",
           "x": 0.68,
           "tamano": "normal",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "respira"
         }
       ]
     }

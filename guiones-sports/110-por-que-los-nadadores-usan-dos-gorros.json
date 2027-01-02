@@ -25,12 +25,9 @@
         "tipo": "pregunta"
       },
       "dibujo": {
-        "lugar": "alberca",
-        "cifra": {
-          "valor": "2",
-          "etiqueta": "GORROS",
-          "etiqueta_en": "CAPS"
-        }
+        "lugar": "pregunta",
+        "accion": "pensar",
+        "objeto": "gorros_natacion"
       },
       "sonido": "silbato"
     },
@@ -41,7 +38,13 @@
         "tipo": "icono"
       },
       "dibujo": {
-        "lugar": "alberca"
+        "lugar": "objeto",
+        "objeto": "gorros_natacion",
+        "cifra": {
+          "valor": "2",
+          "etiqueta": "GORROS",
+          "etiqueta_en": "CAPS"
+        }
       },
       "sonido": "golpe"
     },

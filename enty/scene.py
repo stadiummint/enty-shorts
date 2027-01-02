@@ -17,7 +17,7 @@ TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
          "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "rana_seria", "rana_asustada", "casita_hojas",
-         "cangrejo", "flor_marchita", "flor_cerrada", "manzana_mordida", "media_fresa", "cometa_sin_cola", "sombra_conejo", "sombra_mariposa",
+         "cangrejo", "flor_marchita", "flor_cerrada", "manzana_mordida", "media_manzana", "media_fresa", "cometa_sin_cola", "sombra_conejo", "sombra_mariposa",
          "sombra_enty", "sombra_lumi", "sombra_nubi", "sombra_tito", "sombra_kiki")
 SOMBRA, LUZ = (22, 20, 52, 235), (255, 214, 130, 150)   # sombras en la pared y la luz que las recorta
 # Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
@@ -321,7 +321,7 @@ def background(place: str, time: str, seed: int, nublado: bool = False,
 
 # ---------- objetos que pueden aparecer en la historia ----------
 
-CON_COLOR = ("manzana", "manzana_mordida", "hoja", "flor", "flor_cerrada", "regalo", "cometa", "cometa_sin_cola", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
+CON_COLOR = ("manzana", "manzana_mordida", "media_manzana", "hoja", "flor", "flor_cerrada", "regalo", "cometa", "cometa_sin_cola", "pelota", "concha")   # objetos que aceptan color («manzana:verde»)
 
 
 def prop_svg_inline(name, x, y, s, time="dia", color=None):
@@ -352,6 +352,17 @@ def prop_svg_inline(name, x, y, s, time="dia", color=None):
                 f'<path d="M{x} {y - 108 * s} q4 -24 16 -30" stroke="{INK}" stroke-width="8" fill="none"/>'
                 f'<path d="M{x + 6 * s} {y - 118 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="{t("#7ED957")}" stroke="{INK}" stroke-width="6"/>'
                 f'<circle cx="{x - 22 * s}" cy="{y - 74 * s}" r="{12 * s}" fill="#fff" opacity=".5"/>')
+    if name == "media_manzana":      # partida a lo largo: cáscara, pulpa clara y el corazón con sus dos semillas
+        cy = y - 52 * s
+        media = lambda r: (f'M{x} {cy - .78 * r * s:.1f} C{x + .55 * r * s:.1f} {cy - 1.25 * r * s:.1f} {x + 1.3 * r * s:.1f} {cy - .55 * r * s:.1f} {x + .98 * r * s:.1f} {cy + .25 * r * s:.1f} '
+                           f'C{x + .75 * r * s:.1f} {cy + .95 * r * s:.1f} {x + .35 * r * s:.1f} {cy + 1.05 * r * s:.1f} {x} {cy + .86 * r * s:.1f} '
+                           f'C{x - .35 * r * s:.1f} {cy + 1.05 * r * s:.1f} {x - .75 * r * s:.1f} {cy + .95 * r * s:.1f} {x - .98 * r * s:.1f} {cy + .25 * r * s:.1f} '
+                           f'C{x - 1.3 * r * s:.1f} {cy - .55 * r * s:.1f} {x - .55 * r * s:.1f} {cy - 1.25 * r * s:.1f} {x} {cy - .78 * r * s:.1f}Z')
+        return (f'<path d="{media(50)}" fill="{t(color or "#FF5A5F")}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/><path d="{media(39)}" fill="{t("#FFF3D6")}"/>'
+                f'<path d="M{x} {cy - 24 * s} Q{x + 22 * s} {cy} {x} {cy + 24 * s} Q{x - 22 * s} {cy} {x} {cy - 24 * s}Z" fill="{t("#F2DDAA")}"/>'
+                + "".join(f'<ellipse cx="{x + dx * s}" cy="{cy}" rx="{4 * s}" ry="{8 * s}" fill="{t("#7A4A2B")}"/>' for dx in (-7, 7))
+                + f'<path d="M{x} {cy - 38 * s} q2 -24 14 -32" stroke="{INK}" stroke-width="8" fill="none"/>'
+                f'<path d="M{x + 6 * s} {cy - 60 * s} q30 -26 50 -4 q-26 22 -50 4Z" fill="{t("#7ED957")}" stroke="{INK}" stroke-width="6"/>')
     if name == "flor_cerrada":       # el botón de la flor antes de abrirse: mismo tallo y mismo alto que `flor`
         k, col, cy = 1.6 * s, t(color or "#FF8FA3"), y - 92 * 1.6 * s
         tallo = f'M{x} {y} Q{x + 8 * k} {y - 45 * k} {x} {cy + 20 * k}'

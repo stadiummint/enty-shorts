@@ -167,7 +167,8 @@
           "x": 0.82,
           "tamano": "normal",
           "lugar": "aire",
-          "color": "verde"
+          "color": "verde",
+          "mueve": "sube"
         }
       ],
       "sonido": "whoosh"

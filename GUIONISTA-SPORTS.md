@@ -101,6 +101,13 @@ El protagonista (quien señala, presenta o piensa) es el mismo en todo el Short:
 | `gorro` | cambia la gorra o el casco en esa escena (`mascara_portero`, `ninguno`…) |
 | `estilo: pecho` o `espalda` | en `alberca` (también con `vista: fondo`), nado de pecho o de espalda en vez de crol. Si la voz dice «nada de espalda», va siempre |
 | `banderitas: true` | en `alberca`, la cuerda de banderines que cruza a cinco metros de la pared. Para la pregunta, `objeto: banderitas` |
+| `objeto` del tema | si el Short trata de una cosa, al menos una escena la enseña, mejor la primera (si no, el control marca `TEMA_SIN_DIBUJO`): `bolsa_brea`, `mano_unas` (uñas pintadas), `mascara_catcher`, `bate`, `bates_madera_aluminio`, `gorros_natacion`, `sena_uno` y `sena_dos` (las señas del voleibol de playa), `balon_tricolor` (ABA), `lata_pelotas`, `guantes_portero`, `zapato_tacos`, `tarjeta_amarilla`, `palo_hockey` |
+| `linea: azul` o `verde` | en `pista`, la calle del maratón con la línea pintada |
+| `manta: true` | la manta plateada del maratón sobre los hombros del protagonista |
+| `accion: clavar` | en `gimnasio`, el protagonista salta y clava el balón |
+| `libero: true` | en `gimnasio` con `accion: festejar` y `grupo: 3`: el protagonista de un color y sus compañeros de otro. Si la voz dice «jugadora», agrega `pelo: coleta` |
+| `arbitro: true` | en `estadio` con `accion: senalar`: el árbitro de negro, con un brazo en alto, junto al protagonista |
+| `superficie: dura_verde` | en `tenis`, la cancha dura verde de antes de 2005 (`pasto` es otra cosa) |
 | `objeto` | trofeos: `copa_mundial` (desde 1974), `jules_rimet` (1930 a 1970), `trofeo_nba`, `jarra_clarete`, `copa_wimbledon`, `bota_oro`, `placa_pitcher` (Cy Young), `medalla_1968`. Balones: `balon_1930`, `balon_tango` (1978 y 1982), `balon_azteca` (1986). La playera sola de un equipo: `playera_BRA-1950` |
 
 Para que una escena no lleve lo que sigue del resto, pon el campo vacío (`"persona": ""`). Las claves están en `data/sports/reparto.json` (`personas` y `equipos`) y `data/sports/sedes.json`; se ven dibujadas con `python -m sports.reales --hoja x.png` y `python -m sports.sedes --hoja x.png`.

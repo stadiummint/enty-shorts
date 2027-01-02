@@ -254,6 +254,32 @@ def _thing(name, c):
                 f'<path d="M70 80 L230 80 L208 280 L92 280Z" fill="#EAF8FF" {S}/><path d="M80 122 L220 122 L204 270 L97 270Z" fill="{c or "#FF9F43"}"/><path d="M70 80 L230 80 L208 280 L92 280Z" fill="none" {S}/>'
                 f'<circle cx="76" cy="84" r="44" fill="#FF9F43" {S}/><circle cx="76" cy="84" r="30" fill="#FFD9A0"/><path d="M76 56 V112 M50 70 L102 98 M102 70 L50 98" stroke="#FF9F43" stroke-width="6"/>'
                 + _eyes(128, 176, 180, 11) + _smile(152, 202, 26))
+    if name == "mano":       # la palma abierta con sus cinco dedos (1 ene: «¡Manos!» salía con una estrella)
+        piel, dedos = c or "#F6C59A", ((88, 72, 108, 160), (128, 46, 134, 150), (168, 44, 160, 150), (206, 68, 186, 160), (250, 152, 196, 202))
+        linea = lambda color, w: "".join(f'<path d="M{a} {b} L{d} {e}" stroke="{color}" stroke-width="{w}" fill="none" stroke-linecap="round"/>' for a, b, d, e in dedos)
+        palma = '<path d="M94 150 Q148 130 204 156 Q214 214 186 262 Q148 280 112 262 Q86 214 94 150Z" '
+        return linea(INK, 46) + f'{palma}fill="{piel}" {S}/>' + linea(piel, 29) + (f'{palma}fill="{piel}" stroke="none"/>'
+                f'<path d="M116 196 Q150 178 184 194 M122 226 Q150 214 178 224" stroke="{INK}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".45"/>')
+    if name == "pie":        # los dos piecitos vistos desde arriba, con sus dedos
+        piel = c or "#F6C59A"
+        uno = (f'<path d="M-34 -40 Q-44 30 -24 96 Q0 122 24 96 Q40 30 36 -36 Q2 -58 -34 -40Z" fill="{piel}" {S}/>'
+               + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{piel}" stroke="{INK}" stroke-width="7"/>' for x, y, r in ((-30, -66, 19), (-4, -80, 14), (18, -76, 12), (35, -64, 11), (47, -48, 9))))
+        return f'<g transform="translate(88 168) scale(-1 1) rotate(-6)">{uno}</g><g transform="translate(212 168) rotate(-6)">{uno}</g>'
+    if name == "boca":       # una sonrisa abierta con dientes y lengua
+        return (f'<path d="M36 112 Q150 62 264 112 Q246 244 150 250 Q54 244 36 112Z" fill="{c or "#E8505B"}" {S}/><path d="M62 124 Q150 92 238 124 Q222 220 150 226 Q78 220 62 124Z" fill="#7A2233"/>'
+                f'<path d="M62 124 Q150 92 238 124 Q236 142 230 152 Q150 132 70 152 Q64 142 62 124Z" fill="#fff"/><path d="M96 200 Q150 158 204 200 Q184 224 150 226 Q116 224 96 200Z" fill="#FF9BAA"/>')
+    if name == "ojo":        # los dos ojos bien abiertos
+        return "".join(f'<ellipse cx="{x}" cy="150" rx="60" ry="74" fill="#fff" {S}/><circle cx="{x + d}" cy="156" r="38" fill="{c or "#4C8BF5"}"/><circle cx="{x + d}" cy="156" r="21" fill="{INK}"/><circle cx="{x + d + 11}" cy="141" r="10" fill="#fff"/>'
+                       f'<path d="M{x - 52} 56 Q{x} 26 {x + 52} 56" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round"/>' for x, d in ((82, 8), (218, -8)))
+    if name == "sopa":       # el plato hondo que humea, con su cuchara
+        return ("".join(f'<path d="M{x} 92 q-16 -20 0 -38 q16 -18 0 -36" stroke="#B8C4D6" stroke-width="10" fill="none" stroke-linecap="round"/>' for x in (106, 148, 190))
+                + f'<path d="M214 136 L272 62" stroke="{INK}" stroke-width="24" stroke-linecap="round"/><path d="M214 136 L272 62" stroke="#C9D3E2" stroke-width="10" stroke-linecap="round"/>'
+                f'<path d="M30 140 Q40 262 150 266 Q260 262 270 140Z" fill="#4CC9F0" {S}/><ellipse cx="150" cy="140" rx="120" ry="34" fill="#EAF8FF" {S}/><ellipse cx="150" cy="142" rx="98" ry="23" fill="{c or "#FF9F43"}"/>'
+                f'<circle cx="112" cy="140" r="10" fill="#FF6B35"/><circle cx="164" cy="148" r="10" fill="#7ED957"/><circle cx="194" cy="137" r="8" fill="#FF6B35"/>')
+    if name == "tomate":
+        return (f'<path d="M150 88 Q232 62 264 140 Q276 236 196 264 Q150 276 104 264 Q24 236 36 140 Q68 62 150 88Z" fill="{c or "#FF4B3E"}" {S}/><path d="M62 150 Q64 118 92 106" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".6"/>'
+                f'<path d="M150 92 Q118 74 84 96 Q112 108 120 124 Q138 108 150 132 Q162 108 180 124 Q188 108 216 96 Q182 74 150 92Z" fill="#5CC93C" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/><path d="M150 92 Q148 62 164 46" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+                + _eyes(112, 188, 176, 12) + _smile(150, 204, 30))
     if name == "nariz":      # una carita con la nariz grande: sola no se entiende
         piel = c or "#F6C59A"
         return (f'<circle cx="150" cy="155" r="122" fill="{piel}" {S}/><path d="M44 110 Q70 20 150 24 Q232 20 256 110 Q200 58 150 66 Q98 58 44 110Z" fill="#6B4226" {S}/>'
@@ -334,7 +360,7 @@ THINGS = ("pelota", "globo", "sol", "luna", "nube", "gota", "arcoiris", "pez", "
           "pollito", "rana", "gato", "perro", "conejo", "oso", "pato", "platano", "uva", "naranja", "pera", "sandia",
           "zanahoria", "copo", "diente", "casa", "carro", "arbol", "lapiz", "pastel", "castillo",
           "isla", "jugo", "nariz", "tambor", "tren", "hormiga", "jirafa", "vaca", "zapato", "zorro", "lobo", "mesa", "silla",
-          "pulpo", "leon", "rana_seria", "rana_asustada")
+          "pulpo", "leon", "rana_seria", "rana_asustada", "mano", "pie", "boca", "ojo", "sopa", "tomate")
 SIN_COLOR = ("arcoiris", "copo", "diente")   # piden color y no lo toman
 # Los objetos de los Shorts también sirven (manzana, fresa, estrella, flor, hongo, hoja, regalo, libro…).
 PROPS_OK = ("semilla", "manzana", "regalo", "flor", "hongo", "hoja", "cometa", "piedra", "fresa", "concha", "libro", "farol")

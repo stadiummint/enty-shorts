@@ -29,7 +29,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "pelota_beisbol"
+        "objeto": "bolsa_brea"
       },
       "sonido": "silbato"
     },
@@ -41,7 +41,7 @@
       },
       "dibujo": {
         "lugar": "taller",
-        "objeto": "pelota_beisbol"
+        "objeto": "bolsa_brea"
       },
       "sonido": "golpe"
     },
@@ -68,7 +68,7 @@
       "dibujo": {
         "lugar": "diamante",
         "accion": "presentar",
-        "objeto": "pelota_beisbol"
+        "objeto": "bolsa_brea"
       },
       "sonido": "publico"
     },

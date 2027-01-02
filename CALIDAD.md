@@ -73,6 +73,7 @@ python -m sports.calidad2d --matriz --cola    # unos 2 minutos; el PR lo corre s
 | `VARIANTE_MAL` | la variante del laboratorio de arranque de un guion (`variantes`) no se puede usar: cambia un campo que no debe, una escena que no existe, rompe una regla de escena o la de su prueba (en «afirma»: pregunta, deja igual un idioma o cambia más de 3 palabras) | regla nueva, 29 dic, al crear el laboratorio de arranque | `python -m sports.guion` dice qué corregir; mientras tanto ese Short sale como está escrito |
 | `CIFRA_SIN_PALABRA` | un número en pantalla sin la palabra que dice qué cuenta | revisión del 27 dic: «6,373» de McCracken y «103,467» del Azteca | `etiqueta` siempre |
 | `JUGADA_SIN_DIBUJO` | un Short de fútbol habla de una jugada con nombre (chilena, rabona, panenka, cuauhtemiña o maroma) y ninguna escena la enseña | revisión del 30 dic: «Por qué se llama rabona» enseñaba una patada cualquiera; en la cola, 118, 129 y 149 | `accion` con el nombre de la jugada en `estadio` |
+| `TEMA_SIN_DIBUJO` | el Short habla de una cosa que tiene dibujo propio (las uñas pintadas, la manta plateada, la clavada, el líbero, la bolsa de brea, la lata de pelotas…) y ninguna escena la enseña | revisión del 1 ene: cuatro Shorts del día con ese error; en la cola, catorce | lista `TEMAS` de `sports/calidad2d.py`: dice qué `objeto`, `accion` o campo poner; un tema nuevo se agrega ahí con su dibujo en `sports/utiles.py` |
 
 ## Laboratorio 3D (sin entrar a los videos)
 
@@ -293,6 +294,7 @@ python -m enty.calidad --cola
 | `NO_SE_HUNDE` | la voz dice que algo se hunde en el estanque y está en el pasto o flotando | revisión del 26 dic, en la cola: «¿Flota o se hunde?» | lugar de objeto `fondo`: bajo el agua, azulado y con burbujas |
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
+| `SE_QUEDA_QUIETO` | la voz dice que un objeto sube, salta, se va, cruza el cielo o respira y está quieto | revisión del 1 ene: la hoja que «subió, subió y subió» y «La estrella que respira»; en la cola, 119, 125, 129, 133 y 141 | campo `mueve` del objeto: `sube`, `respira`, `salta`, `se_va` o `cruza` |
 | `OBJETO_ENCIMADO` | en los cuentos de los largos, un dibujo tapa a un personaje o a otro dibujo (más de 35%) | revisión del 24 dic, «El día y la noche»: el sol en la cabeza de Lumi y una estrella detrás de Nubi | `largo.acomodar()` lo corre al hueco más cercano; en los largos en cola también se mide `OJOS_ABIERTOS` |
 | `PALABRA_SIN_DIBUJO` | en los largos, la palabra escrita tiene su dibujo y sale sin él o con otro que la voz no nombra | revisión del 31 dic, «El abecedario completo» | poner en `item` el dibujo de la palabra |
 | `CARA_DE_RANA` | la voz dice que la ranita suspira, está seria, triste o asustada y se dibuja sonriendo | revisión del 31 dic, «La ranita espera a su mamá» | `rana_seria` o `rana_asustada` |
@@ -538,10 +540,24 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 | Sports 2D: quien maneja la moto cambiaba de color de piel entre escenas | el mismo Short | usa la semilla del protagonista, igual en todo el Short |
 | Sports 2D: la voz explica la pelusa y la pelota de tenis salía lisa | «¿Por qué las pelotas de tenis tienen pelusa?» | la pelota lleva orilla de fieltro y pelitos desde 40 px de radio |
 
+## Corregidos el 1 ene
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Sports 2D: el Short trata de algo que nunca sale en pantalla (las uñas pintadas del receptor, la manta plateada, la clavada, la cancha dura verde) | «Por qué los receptores se pintan las uñas», «La manta plateada», «Cuando estuvo prohibido clavar» y «Por qué las canchas del US Open son azules»; en la cola, 110, 113, 117, 120, 126, 127, 132, 136, 143, 145, 150, 157, 161, 171 y 180 | 14 objetos en `sports/utiles.py`, `accion: clavar`, `manta`, `linea: azul` o `verde` en `pista`, `arbitro` con el brazo en alto, `superficie: dura_verde` y `estrellas` en la ficha de un equipo. Regla `TEMA_SIN_DIBUJO` |
+| Sports 2D: el líbero «viste de otro color» y vestía igual que los demás | «Por qué el líbero viste de otro color» | `libero: true` con `accion: festejar`; misma regla. Si la voz dice «jugadora», el guion pone `pelo: coleta` |
+| Stories: la voz dice que algo sube, salta, se va o respira y el objeto está quieto | «Un abrazo en una hoja», «La estrella que respira» y «¿Cómo se llama la ranita?»; en la cola, 119, 125, 129, 133 y 141 | campo `mueve` (`estudio._mueve`). Regla `SE_QUEDA_QUIETO` |
+| Stories: «mitad para ti, mitad para mí» con la manzana entera | «Tito esconde una manzana» | objeto `media_manzana`; regla `VOZ_SIN_DIBUJO` |
+| Stories: «dijo desde su casita» con la cabeza de fuera | «Tito no quiere despertar» | la regla de `escondido` busca también «desde su casita» |
+| Largos de Stories: «¡Manos!», «¡Pies y panza!» y «¡Sopa!» con una estrella o un corazón de relleno | «Las letras M, P, S y L»; en la cola, 9 partes de 018, 019, 025 y una de 031 | dibujos `mano`, `pie`, `boca`, `ojo`, `sopa` y `tomate`; `PALABRA_SIN_DIBUJO` revisa también los títulos |
+
 ## Lo que sigue (para llegar a calidad de película)
 
 - No es un error: en los largos de Sports los números salen solos, sin palabra en español, porque el mismo video lleva el doblaje en inglés
   (SM, 1 ene). No se vuelve a marcar ni a proponer.
+- Revisión del 1 ene, visto y sin corregir. Stories: Enty «no quiere bañarse» y no se le ve lodo, y la lluvia cae en toda la escena en vez de
+  salir de Nubi; Kiki se duerme en el aire; «se estiró largo, larguísimo» es un baile. Sports: la jabalina sale en dos escenas y no se ve caer de plano ni de punta;  Largo «12 apodos del fútbol»: el mismo jugador de verde agua enseña el balón en casi todas las escenas
+  aunque la voz hable de un tren, un globo o un águila; hacen falta objetos 3D propios para los largos.
 - Revisión del 31 dic, visto y sin corregir. Stories: la voz dice «hasta el camino» y el bosque no tiene camino («Alto, mira y escucha»; en la
   cola, 140 habla del «caminito» de fresas); Kiki empuja a Enty desde muy arriba y el «pedacito» que cae es una manzana entera («Kiki empujó a Enty»);
   en la última escena de «El abecedario completo» Nubi toca el sol y se encima con Lumi; Queso, Waffle, Yoyo y Montaña siguen siendo formas de color.

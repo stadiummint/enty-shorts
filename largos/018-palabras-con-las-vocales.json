@@ -182,9 +182,7 @@
    "visual": {
     "tipo": "titulo",
     "texto": "¡Cara y manos!",
-    "items": [
-     "estrella:rojo"
-    ]
+    "items": ["mano"]
    },
    "enty": {
     "expresion": "risa",
@@ -584,10 +582,7 @@
    "visual": {
     "tipo": "titulo",
     "texto": "¡Ojos!",
-    "items": [
-     "circulo:naranja",
-     "circulo:naranja"
-    ]
+    "items": ["ojo"]
    },
    "enty": {
     "expresion": "sorpresa",

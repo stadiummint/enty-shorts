@@ -200,7 +200,8 @@
           "x": 0.5,
           "tamano": "normal",
           "lugar": "aire",
-          "color": "azul"
+          "color": "azul",
+          "mueve": "sube"
         }
       ],
       "sonido": "whoosh"
