@@ -1364,5 +1364,65 @@
     },
     "miniatura_en": "2027-01-02T06:25:23Z",
     "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-los-nadadores-usan-dos-gorros",
+    "title_es": "¿Por qué los nadadores usan dos gorros? 🏊",
+    "deporte": "natacion",
+    "tema": "ciencia",
+    "youtube_id": "Bw_Lrzqv2UA",
+    "publicar_en": "2027-01-02T13:00:00Z",
+    "segundos": 26.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-los-ultimos-partidos-son-a-la-misma-hora",
+    "title_es": "¿Por qué los últimos partidos del grupo son a la misma hora? ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "DimH8Gx5kzU",
+    "publicar_en": "2027-01-02T15:00:00Z",
+    "segundos": 26.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "el-campo-de-golf-que-cierra-los-domingos",
+    "title_es": "¿Por qué el campo de golf más famoso cierra los domingos? ⛳",
+    "deporte": "golf",
+    "tema": "tradiciones",
+    "youtube_id": "BmC8tkY1Mt0",
+    "publicar_en": "2027-01-02T17:00:00Z",
+    "segundos": 29.3,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "las-senas-en-la-espalda-del-voleibol-de-playa",
+    "title_es": "¿Qué significan las señas en la espalda del voleibol de playa? 🏐",
+    "deporte": "voleibol",
+    "tema": "curiosidades",
+    "youtube_id": "Z7o9n04Xufs",
+    "publicar_en": "2027-01-02T21:00:00Z",
+    "segundos": 26.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "estilo": "3d"
   }
 ]
