@@ -1995,6 +1995,13 @@ def _lo_que_se_ve(f: int) -> tuple:
     return alto, bajos, medio
 
 
+ALEJADO: list = []                      # (desde, hasta, k) de cada toma: cuánto se abrió el lente para dejarles lugar
+
+
+def _alejado(f: int) -> float:
+    return next((k for f0, f1, k in ALEJADO if f0 <= f <= f1), 1.0)
+
+
 def lugar_para_subtitulos(cam, frames: int, tomas: list) -> None:
     """Deja libre la franja de arriba, donde van los subtítulos que siguen la voz (`lab3d.hueco`). La cámara se queda donde
     está: se abre el lente y se corre el cuadro, así que lo que tapa a qué, las líneas y las miradas siguen igual."""
@@ -2006,6 +2013,7 @@ def lugar_para_subtitulos(cam, frames: int, tomas: list) -> None:
         alto = min(a for a, _, _ in vistos)
         bajos = [b for _, bs, _ in vistos for b in bs]
         ajustes.append((f0, f1, *lab3d.hueco(alto, bajos, 2 * sum(m for _, _, m in vistos) > len(vistos))))
+    ALEJADO[:] = [(f0, f1, k) for f0, f1, k, _ in ajustes]
     if all(k == 1.0 and baja == 0.0 for _, _, k, baja in ajustes):
         sc.frame_set(1)
         return
@@ -2498,14 +2506,15 @@ def _cajas_de_textos(ver) -> dict:
     return cajas
 
 
-def _texto_en_la_cabeza(caja: tuple, p, ver) -> tuple | None:
+def _texto_en_la_cabeza(caja: tuple, p, ver, k: float = 1.0) -> tuple | None:
     """(«cara», qué parte de ella tapa) si la caja de un texto cae sobre la cara de `p`; («pegado», el aire que deja) si
     queda a menos de AIRE_CABEZA de su coronilla o le pisa el pelo; None si no estorba. La cabeza es la de quien lo actúa
-    (`_sube_cabeza`) y la cuenta, la de `lab3d.texto_en_la_cabeza`."""
+    (`_sube_cabeza`) y la cuenta, la de `lab3d.texto_en_la_cabeza`. `k`, lo que se abrió el lente después de escoger la toma
+    (`lugar_para_subtitulos`): todo el cuadro se encoge por igual, y el aire también."""
     centro = p.cabeza.matrix_world @ Vector((0, 0, 0.1 * p.s)) + _sube_cabeza(p)
     cx, cy = ver(centro)[:2]
     rad = abs(ver(centro + Vector((0, 0, 0.13 * p.s)))[1] - cy)
-    return lab3d.texto_en_la_cabeza(caja, cx, cy, rad, AIRE_CABEZA)
+    return lab3d.texto_en_la_cabeza(caja, cx, cy, rad, AIRE_CABEZA * k)
 
 
 TEXTO_EN_CABEZA = {"cara": "la cara", "pegado": "encima de la cabeza"}
@@ -3260,7 +3269,7 @@ def revisar_textos(frames: int) -> list[dict]:
             if fuera > 0.005:
                 out.append({"regla": f"{nombre}_FUERA", "cuadro": f, "a": nombre.lower(), "b": "", "hondura": round(fuera, 3)})
             for p in P.PERSONAJES:
-                mal = _texto_en_la_cabeza((a, b, c, d), p, _ver)
+                mal = _texto_en_la_cabeza((a, b, c, d), p, _ver, _alejado(f))
                 if mal and mal[0] == "cara":
                     out.append({"regla": f"{nombre}_TAPA_CARA", "cuadro": f, "a": nombre.lower(), "b": p.raiz.name, "hondura": round(mal[1], 3)})
                 elif DIRIGIDA[0] and not _oculto(p) and not getattr(p, "de_fondo", False):
