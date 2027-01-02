@@ -2010,13 +2010,18 @@ def lugar_para_subtitulos(cam, frames: int, tomas: list) -> None:
     sc, ajustes = bpy.context.scene, []
     for f0, f1 in tomas:
         vistos = [_lo_que_se_ve(f) for f in _muestras(f0, f1)]
-        alto = min(a for a, _, _ in vistos)
+        altos = sorted(a for a, _, _ in vistos)
+        alto = altos[len(altos) // 7]                        # de paso (un salto, un brazo en alto) sí puede asomarse
         bajos = [b for _, bs, _ in vistos for b in bs]
+        if os.getenv("ENTY_LAB_TECHO"):
+            print("   arriba en la toma:", [round(a, 3) for a, _, _ in vistos], flush=True)
         ajustes.append((f0, f1, *lab3d.hueco(alto, bajos, 2 * sum(m for _, _, m in vistos) > len(vistos))))
     ALEJADO[:] = [(f0, f1, k) for f0, f1, k, _ in ajustes]
     if all(k == 1.0 and baja == 0.0 for _, _, k, baja in ajustes):
         sc.frame_set(1)
         return
+    grada = next((o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render and any(m and m.name == "gradas" for m in o.data.materials)), None)
+    N._cielo(_telon() or grada)                              # el cuadro bajó: que arriba siga habiendo cielo (123, 2 ene)
     lentes = {}
     for f0, f1, k, baja in ajustes:
         for f in {f0, f1}:
@@ -3748,7 +3753,7 @@ def _revisar_encuadre(anota, frames: int) -> None:
                 veces.setdefault(("LINEA_EN_LA_ORILLA", "una raya del piso", "la orilla de abajo"), []).append((f, 0.0))
             for nombre, _que, _donde in _pelota_en_la_cara(cam.matrix_world.translation, mira.matrix_world.translation, cam.data.lens, f, 2, 2):
                 veces.setdefault(("PELOTA_TAPA_LA_CARA", nombre, ""), []).append((f, 0.0))
-    vacio = lab3d.arriba_vacio([max(0.0, y) for _, y in sorted(techo.items())])
+    vacio = lab3d.arriba_vacio([max(0.0, y) for _, y in sorted(techo.items())], lab3d.MAX_CON_SUBTITULOS)
     if vacio:                                               # cielo de sobra arriba (lista del 28 dic: 46, 190 y L8)
         anota("ARRIBA_VACIO", "la orilla de arriba", hondo=vacio, f=1)
     if os.getenv("ENTY_LAB_TECHO") and techo:

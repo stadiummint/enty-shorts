@@ -525,10 +525,13 @@ ASIENTO_ENTERO = 0.25
 MAX_ARRIBA_VACIO = 0.30              # hasta dónde puede bajar lo primero que se ve (cabeza, número u objeto), del alto del cuadro
 
 
-def arriba_vacio(altos: list) -> float:
+MAX_CON_SUBTITULOS = 0.345           # y en el cuadro ya corrido, donde los subtítulos llenan esa franja: poco más abajo de ellos
+
+
+def arriba_vacio(altos: list, tope: float = MAX_ARRIBA_VACIO) -> float:
     """`altos`, en cada cuadro medido, dónde empieza lo primero que la escena enseña (0 = la orilla de arriba). Regresa el peor
-    si en más de media toma queda más abajo de `MAX_ARRIBA_VACIO`; 0 si pasa."""
-    mal = [a for a in altos if a > MAX_ARRIBA_VACIO]
+    si en más de media toma queda más abajo de `tope`; 0 si pasa."""
+    mal = [a for a in altos if a > tope]
     return max(mal) if 2 * len(mal) > len(altos) else 0.0
 
 
