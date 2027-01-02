@@ -3624,7 +3624,7 @@ def _revisar_cabeza(anota, frames: int) -> None:
     parte de la escena (en una carrera, los rivales sí entran y salen). Esas escenas no se medían y la del taller del 116
     salió con media cara fuera (2 ene)."""
     gente = [q for q in P.PERSONAJES if not _oculto(q) and not getattr(q, "de_fondo", False)]
-    if not gente or bpy.context.scene.get("sin_cara"):      # la toma que se acerca a los discos de la corchera (133)
+    if not gente or bpy.context.scene.get("sin_cara"):      # la toma va a otra cosa: los discos de la corchera (133), los pies (143)
         return
     sc, mal, cuadros = bpy.context.scene, [], lab3d.cuadros_de_las_lineas(frames)
     for f in cuadros:
@@ -4649,6 +4649,7 @@ def _pies_y_balon(plan, deporte, frames, fps):
     o["en_mano"] = "presenta"
     A.llevar(o, ruta)
     F.solo_en([o], corte + 1, frames)
+    bpy.context.scene["sin_cara"] = 1                        # la primera mitad son los pies, a propósito
     pies, c = Vector((0.0, -0.45, 0.5)), Vector((0.0, -0.2, 3.0))
     return {**_marco_presenta(plan, fps), "tomas": [
         (1, corte, pies + Vector((1.5, -3.6, 0.0)), pies + Vector((0.7, -3.3, -0.15)), pies, pies + Vector((0, 0, 0.05)), 62),
