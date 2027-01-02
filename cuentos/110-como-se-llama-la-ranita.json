@@ -59,7 +59,7 @@
       ],
       "objetos": [
         {
-          "nombre": "rana",
+          "nombre": "rana_seria",
           "x": 0.72,
           "tamano": "normal",
           "lugar": "suelo"

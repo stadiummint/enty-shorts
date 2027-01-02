@@ -1,0 +1,185 @@
+{
+  "slug": "nubi-llora-de-alegria",
+  "theme": "llorar de alegría",
+  "setting": "el jardín con lluvia y sol",
+  "moral_es": "la alegría también puede salir en gotitas",
+  "title_es": "¿Por qué llora Nubi si está feliz? 🌈",
+  "title_en": "Why Is Nubi Crying Happy Tears? 🌈",
+  "description_es": "¿Sabías que también se llora de alegría? Nubi se lo explica a Enty con una lluvia muy especial. Un cuento para ponerle nombre a las emociones.",
+  "description_en": "Did you know people cry when they are happy too? Nubi shows Enty with a very special rain. A story about naming big feelings.",
+  "scenes": [
+    {
+      "narration_es": "¡Plic, plic, ploc! ¿Por qué llueve si Nubi está sonriendo?",
+      "narration_en": "Drip, drip, drop! Why is it raining if Nubi is smiling?",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia",
+        "sol": true
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "gota"
+    },
+    {
+      "narration_es": "—¡Nubi! ¿Estás triste? —corrió Enty—. ¿Te duele algo?",
+      "narration_en": "\"Nubi! Are you sad?\" Enty came running. \"Does something hurt?\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia",
+        "sol": true
+      },
+      "protagonista": "enty",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "caminar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "feliz",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "enty"
+    },
+    {
+      "narration_es": "—No —dijo Nubi—. Kiki me dijo que le encanta ser mi amiga.",
+      "narration_en": "\"No,\" said Nubi. \"Kiki told me she loves being my friend.\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia",
+        "sol": true
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "enty",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "quieto",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "nubi",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Y la alegría ya no me cupo. ¡Se me salió en gotitas!",
+      "narration_en": "\"And all that joy didn't fit inside. It came out in little drops!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia",
+        "sol": true
+      },
+      "protagonista": "nubi",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.5,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "pop",
+      "habla": "nubi"
+    },
+    {
+      "narration_es": "—Son lágrimas felices —dijo Tito—. Y miren lo que hacen. ¡Un arcoíris!",
+      "narration_en": "\"Those are happy tears,\" said Tito. \"And look what they make. A rainbow!\"",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "lluvia",
+        "sol": true,
+        "cielo": "arcoiris"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "brillo",
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki lo vio, tan bonito… ¡y también soltó una gotita feliz!",
+      "narration_en": "Kiki saw it, so pretty… and a happy little drop fell from her too!",
+      "escenario": {
+        "lugar": "jardin",
+        "hora": "dia",
+        "clima": "despejado",
+        "cielo": "arcoiris"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "nubi",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "kiki",
+          "x": 0.72,
+          "expresion": "risa",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "campanita"
+    }
+  ]
+}

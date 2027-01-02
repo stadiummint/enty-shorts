@@ -1,4 +1,5 @@
-"""Las jugadas de futbol con nombre propio del laboratorio 3D (ver sports/lab3d.py): la chilena, la Panenka y la Cuauhtemiña.
+"""Las jugadas de futbol con nombre propio del laboratorio 3D (ver sports/lab3d.py): la chilena, la Panenka, la Cuauhtemiña y
+la maroma con la que se festejaba.
 
 El 2D ya las dibuja (30 dic) y el 3D las cambiaba por una patada cualquiera: el Short contaba la chilena y se veía un tiro.
 Cada una se cuenta como en una transmisión: la jugada a su velocidad y la repetición en cámara lenta. El cuerpo, el balón y
@@ -288,6 +289,12 @@ def _plano(t: float, p) -> dict:
         (0.78, acostado), (1.02, acostado), (1.55, sentado), (6.0, sentado)], t)
 
 
+def _planta(p) -> float:
+    """La altura de lo más bajo de sus pies (punta o talón) sobre el pasto en la pose de ahora; negativa si se hunden."""
+    bpy.context.view_layer.update()
+    return min((p.j[f"tobillo_{lado}"].matrix_world @ Vector((0, y * p.s, -0.035 * p.s))).z for lado in "lr" for y in (-0.15, 0.05))
+
+
 def _hundidos(p) -> list:
     """Los lados cuyo pie (la punta o el talón) queda debajo del pasto en la pose de ahora."""
     bpy.context.view_layer.update()
@@ -373,4 +380,116 @@ def chilena(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
     return {"tomas": tomas, "ancho": 2.6, "toma": 4, "mira_z": z, "cifra_lista": True, "puntos": []}
 
 
-HACE = {"cuauhtemina": cuauhtemina, "panenka": panenka, "chilena": chilena}
+# ---------------------------------------------------------------- la maroma (el festejo de Hugo Sánchez)
+
+BRINCA, VUELTA = 0.78, 0.70            # segundo en que despega y lo que dura en el aire
+CAYO = BRINCA + VUELTA
+PUNO = CAYO + 0.62                     # segundo en que ya está de pie, con el puño al aire
+
+
+def _maroma_pose(t: float) -> dict:
+    """La pose en el segundo `t`, sin las piernas de cuando está en el piso: brazos atrás, arriba con el salto, encogido a
+    media vuelta, abierto para caer y el puño al aire."""
+    firme = dict(inclina=3, cabeza=-4, brazo_l=10, brazo_r=10, abre_l=-20, abre_r=-20, codo_l=24, codo_r=24)
+    bajo = dict(inclina=34, cabeza=-22, brazo_l=-52, brazo_r=-52, abre_l=-14, abre_r=-14, codo_l=10, codo_r=10)
+    arriba = dict(inclina=-4, cabeza=-10, brazo_l=168, brazo_r=168, abre_l=8, abre_r=8, codo_l=12, codo_r=12)
+    bola = dict(inclina=40, cabeza=26, brazo_l=62, brazo_r=62, abre_l=-20, abre_r=-20, codo_l=36, codo_r=36)
+    abre = dict(inclina=16, cabeza=8, brazo_l=72, brazo_r=72, abre_l=-34, abre_r=-34, codo_l=14, codo_r=14)
+    cae = dict(inclina=34, cabeza=-16, brazo_l=70, brazo_r=70, abre_l=-32, abre_r=-32, codo_l=22, codo_r=22)
+    puno = dict(inclina=-3, cabeza=-10, brazo_l=14, brazo_r=160, abre_l=-22, abre_r=24, codo_l=46, codo_r=16)
+    dobla = {**puno, "brazo_r": 126, "abre_r": 12, "codo_r": 74}
+    return P._entre([(0.0, firme), (0.18, firme), (0.52, bajo), (BRINCA, arriba), (BRINCA + 0.34 * VUELTA, bola), (BRINCA + 0.66 * VUELTA, bola),
+                     (BRINCA + 0.90 * VUELTA, abre), (CAYO + 0.13, cae), (CAYO + 0.44, {**dobla, "brazo_r": 70}), (PUNO, puno),
+                     (PUNO + 0.24, dobla), (PUNO + 0.46, puno), (PUNO + 0.72, dobla), (PUNO + 0.94, puno), (PUNO + 9.0, puno)], t)
+
+
+def _maroma_piernas(k: float) -> dict:
+    """Las piernas en el aire (`k` de 0 a 1): estiradas al salir, al pecho en la vuelta y buscando el piso al final."""
+    estira = dict(pierna_l=-4, pierna_r=-4, rodilla_l=6, rodilla_r=6, tobillo_l=-38, tobillo_r=-38, abrep_l=-3, abrep_r=-3)
+    bola = dict(pierna_l=112, pierna_r=108, rodilla_l=122, rodilla_r=118, tobillo_l=-22, tobillo_r=-22, abrep_l=-7, abrep_r=-7)
+    busca = dict(pierna_l=34, pierna_r=32, rodilla_l=30, rodilla_r=28, tobillo_l=-4, tobillo_r=-4, abrep_l=-5, abrep_r=-5)
+    return P._entre([(0.0, estira), (0.14, estira), (0.36, bola), (0.66, bola), (0.90, busca), (1.0, busca)], k)
+
+
+def _vuelta(k: float) -> float:
+    """Cuánto ha girado (grados, hacia atrás): despacio al salir y al caer, rápido mientras va encogido."""
+    return -4 - 348 * (k - 0.48 * math.sin(2 * math.pi * k) / (2 * math.pi))
+
+
+def maroma(plan: dict, frames: int, fps: int, cifra, objeto3d) -> dict:
+    """El gol ya cayó: el balón está en la red. Se agacha, salta girando hacia atrás, cae con las rodillas dobladas y levanta
+    el puño; luego, la misma vuelta en cámara lenta y de perfil."""
+    s = 2.2
+    reloj, corte = lab3d.reloj_jugada("maroma", frames, fps)
+    con_red = plan.get("porteria") != "sin_red"
+    F.porteria_de_fondo(1, con_red)
+    mira = 0.62
+    frente = Vector((math.sin(mira), -math.cos(mira), 0))
+    sitio = frente * 0.35
+    p = P.Personaje("prota", tuple(sitio), s, mira=mira, **P.prota())
+    cierra = lambda a: next((f for f in range(1, frames + 1) if reloj[f] >= a), frames)      # noqa: E731
+    puno = cierra(CAYO + 0.25)
+    p.gestos = [(1, max(1, puno - 1), {"l": "relajada", "r": "relajada"}), (puno, max(puno, min(frames, corte - 1)), {"l": "puno", "r": "puno"})]
+    if corte <= frames:
+        p.gestos.append((corte, frames, {"l": "relajada", "r": "relajada"}))
+    p.caras = [(1, "amable"), (cierra(CAYO + 0.1), "risa")]
+    sale, llega = p.alto_cadera + 0.035 * s, p.alto_cadera - 0.10 * s
+
+    def pon(f: int, t: float) -> None:
+        a = _maroma_pose(t)
+        k = (t - BRINCA) / VUELTA
+        vivo = math.sin(2 * math.pi * 0.6 * t)
+        atras, giro = 0.0, 0.0
+        if k < 0:
+            baja = _suave((t - 0.18) / 0.34) * (1 - _suave((t - 0.56) / (BRINCA - 0.56)))
+            # se estira hasta la altura con que despega: le faltaba 0.012, y en cámara lenta la cadera daba un brinco (176)
+            estira = _suave((t - 0.66) / (BRINCA - 0.66))
+            z = p.alto_cadera - (0.012 * (1 - estira) + 0.17 * baja) * s + 0.035 * s * estira
+            a.update(P._piernas_plantadas(p, min(z, p.alto_cadera - 0.004 * s)))
+            punta = 38 * _suave((t - 0.66) / (BRINCA - 0.66))           # al final empuja con la punta
+            a["tobillo_l"] -= punta
+            a["tobillo_r"] -= punta
+            giro = -4 * _suave((t - 0.62) / (BRINCA - 0.62))
+        elif k <= 1:
+            z = T.balistica((0, 0, sale), (0, 0, llega), k * VUELTA, VUELTA)[2]
+            # ya abierto, las piernas buscan la pose con que pisan: si la tomaban hasta tocar el pasto, daban un brinco de 11
+            # grados en un cuadro (176, escenas 0 y 3, 1 ene)
+            aire, pisa, j = _maroma_piernas(k), P._piernas_plantadas(p, llega), _suave((k - 0.72) / 0.28)
+            a.update({n: v + (pisa.get(n, v) - v) * j for n, v in aire.items()})
+            giro, atras = _vuelta(k), 0.55 * k
+        else:
+            u = t - CAYO
+            hondo = 0.10 + 0.09 * math.sin(math.pi * min(1.0, u / 0.24)) if u < 0.12 else 0.19 * (1 - _suave((u - 0.12) / 0.42))
+            z = p.alto_cadera - (0.012 + hondo * (1 - 0.012 / 0.19)) * s + 0.006 * s * vivo
+            a.update(P._piernas_plantadas(p, min(z, p.alto_cadera - 0.004 * s)))
+            a["abrep_l"] = a["abrep_r"] = -5
+            giro, atras = -352 - 8 * _suave(u / 0.16), 0.55
+        for _ in range(4):                       # los pies nunca entran en el pasto: sube justo lo que falta, sin escalones
+            p.pose(f, pos=sitio - frente * atras + Vector((0, 0, z)), mira=mira, acostado=giro, **a)
+            falta = -_planta(p)
+            if falta <= 1e-4 * s:
+                break
+            z += falta
+
+    for f in range(1, frames + 1):
+        pon(f, reloj[f])
+    o = _balon(plan, objeto3d, "balon_en_la_red")
+    o.location, o.rotation_euler = (1.5, 6.3, R), (0.4, 0.2, 0.5)
+    grande = bool((plan.get("cifra") or {}).get("valor"))
+    if grande:
+        cifra(0.0, 6.9)
+    alto = 2.95 if not grande else 3.8
+    c = sitio - frente * 0.3
+    d = 7.5 if not grande else 11.0
+    perfil = c - Vector((math.cos(mira), math.sin(mira), 0)) * (d - 0.3)      # de perfil: la cámara queda a la derecha de quien salta
+    fin = min(frames, corte - 1)
+    tomas = [(1, fin, Vector((c.x - 0.7, c.y - d, 1.5)), Vector((c.x - 0.2, c.y - d + 0.7, 1.35)), Vector((c.x, 0, alto)), Vector((c.x, 0, alto - 0.35)), 32)]
+    if corte <= frames:
+        frente_cam = (perfil - c).normalized()
+        perfil = c + (frente_cam + Vector((0, -0.9, 0))).normalized() * d
+        tomas.append((corte, frames, perfil + Vector((0, 0, 1.0)), perfil + Vector((0.5, 0, 1.2)), Vector((c.x, c.y, alto)), Vector((c.x, c.y, alto)), 32))
+        F.cortes([corte], frames)
+    return {"tomas": tomas, "ancho": 2.6, "toma": 4, "mira_z": alto, "cifra_lista": True, "puntos": []}
+
+
+HACE = {"cuauhtemina": cuauhtemina, "panenka": panenka, "chilena": chilena, "maroma": maroma}

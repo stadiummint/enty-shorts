@@ -332,5 +332,33 @@
     "miniatura_puesta": true,
     "miniatura_en": "2026-12-31T09:44:47Z",
     "en_lista": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "las-letras-m-p-s-l",
+    "title_es": "Las letras M, P, S y L con Enty 🦋 | Mamá, papá, sol y luna | Aprende a leer | Video para niños",
+    "tema": "las letras M, P, S y L con palabras",
+    "youtube_id": "vhAwliK-16g",
+    "publicar_en": "2027-01-01T19:00:00Z",
+    "segundos": 676.2,
+    "description_es": "Aprende las letras M, P, S y L con Enty: cómo suenan, cómo se dibujan y palabras fáciles como mamá, papá, sol y luna. Con sílabas (ma, me, mi, mo, mu), un cuento, baile y adivinanzas. Ideal para niños de 3 a 6 años.",
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2027-01-01T09:08:10Z",
+    "facebook_id": "2079903519366038",
+    "en_lista": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "compilacion-2027-01-01",
+    "title_es": "18 cuentos cortos para niños 🌱 | Cuentos infantiles con valores de Enty",
+    "youtube_id": "tRaIB5YmTqA",
+    "publicar_en": "2027-01-02T00:00:00Z",
+    "segundos": 658.0,
+    "description_es": "18 cuentos cortos y originales de Enty y sus amigos, uno tras otro, para ver en familia o antes de dormir. Cada cuento deja un valor: compartir, ser paciente, pedir ayuda y cuidar a los demás.",
+    "compilacion": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2027-01-01T09:46:16Z",
+    "en_lista": true
   }
 ]

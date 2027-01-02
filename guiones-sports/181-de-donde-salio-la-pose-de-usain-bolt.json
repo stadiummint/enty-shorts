@@ -1,0 +1,93 @@
+{
+  "slug": "de-donde-salio-la-pose-de-usain-bolt",
+  "deporte": "atletismo",
+  "tema": "curiosidades",
+  "title_es": "¿De dónde salió la pose del rayo de Usain Bolt? 🏃",
+  "title_en": "Where did Usain Bolt's lightning pose come from? 🏃",
+  "miniatura": "El rayo era un baile",
+  "description_es": "La pose más famosa del atletismo viene de un paso de baile jamaicano que estaba de moda en 2008, el año de los Juegos Olímpicos de Pekín.",
+  "description_en": "The most famous pose in track comes from a Jamaican dance move that was popular in 2008, the year of the Beijing Olympics.",
+  "hashtags": [
+    "Atletismo",
+    "UsainBolt",
+    "Jamaica",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.ajc.com/news/national/here-the-origin-usain-bolt-signature-victory-pose/8vEQdtxOa3e3XZAn6aq8YP",
+    "https://dancehallmag.com/?p=58791"
+  ],
+  "verificado": "2027-01-01: el paso de baile jamaicano de 2008 y Pekín (AJC y DancehallMag); la idea del arquero y apuntar al cielo, contada por Bolt (DancehallMag). Nadie sabe quién inventó el paso: el guion no lo dice.",
+  "scenes": [
+    {
+      "narration_es": "¿De dónde salió la pose del rayo de Usain Bolt? De un baile.",
+      "narration_en": "Where did Usain Bolt's lightning pose come from? A dance.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar",
+        "persona": "usain-bolt"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En dos mil ocho, ese paso estaba de moda en las fiestas de Jamaica.",
+      "narration_en": "In two thousand eight, that move was all the rage at parties in Jamaica.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "2008",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "JAM",
+        "cifra": {
+          "valor": "2008",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Ese año, Bolt ganó en los Juegos Olímpicos de Pekín y lo hizo ahí.",
+      "narration_en": "That same year, Bolt won at the Beijing Olympics and did it there.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "correr"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Contó que primero pensó en un arquero, y que después prefirió apuntar al cielo.",
+      "narration_en": "He said he first pictured an archer, and then chose to aim at the sky.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "senalar"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Así que el rayo más famoso es un paso de baile. ¿Te sale? Comenta.",
+      "narration_en": "So the most famous lightning bolt is a dance move. Can you do it? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "pista",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

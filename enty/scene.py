@@ -16,12 +16,13 @@ PLACES = ("jardin", "bosque", "estanque", "playa", "nieve", "girasoles", "cueva"
 TIMES = ("dia", "atardecer", "noche")
 WEATHER = ("despejado", "lluvia", "nieve", "hojas", "luciernagas", "burbujas")
 PROPS = ("semilla", "manzana", "pelota", "regalo", "estrella", "flor", "hongo", "hoja", "cometa", "piedra",
-         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "casita_hojas",
+         "fresa", "concha", "libro", "libro_cerrado", "farol", "corazon", "castillo", "catarina", "rana", "rana_seria", "rana_asustada", "casita_hojas",
          "cangrejo", "flor_marchita", "flor_cerrada", "manzana_mordida", "media_fresa", "cometa_sin_cola", "sombra_conejo", "sombra_mariposa",
          "sombra_enty", "sombra_lumi", "sombra_nubi", "sombra_tito", "sombra_kiki")
 SOMBRA, LUZ = (22, 20, 52, 235), (255, 214, 130, 150)   # sombras en la pared y la luz que las recorta
 # Objetos que se toman de los dibujos de los videos largos: nombre en enty/dibujos.py y lado a escala 1 (px del fondo).
-DE_DIBUJOS = {"castillo": ("castillo", 300), "catarina": ("mariquita", 105), "rana": ("rana", 165)}
+DE_DIBUJOS = {"castillo": ("castillo", 300), "catarina": ("mariquita", 105), "rana": ("rana", 165),
+              "rana_seria": ("rana_seria", 165), "rana_asustada": ("rana_asustada", 165)}
 CIELOS = ("", "arcoiris", "sin_luna")   # `escenario.cielo`: lo que la voz dice que hay (o que falta) en el cielo
 
 SKIES = {

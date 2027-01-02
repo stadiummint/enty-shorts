@@ -153,6 +153,7 @@
         "tipo": "grande",
         "texto": "N",
         "color": "azul",
+        "item": "nariz",
         "sub": "Nariz"
       },
       "enty": {
@@ -262,6 +263,7 @@
         "tipo": "grande",
         "texto": "T",
         "color": "rojo",
+        "item": "tambor",
         "sub": "Tambor"
       },
       "enty": {
@@ -307,6 +309,7 @@
         "tipo": "grande",
         "texto": "T",
         "color": "rojo",
+        "item": "tren",
         "sub": "Tren"
       },
       "enty": {

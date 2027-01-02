@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 from . import config, estudio
@@ -42,6 +43,8 @@ VOZ_SOMBRA = r"\bsombra (gigante|enorme|grande)|propia sombra|a las sombras|en l
 VOZ_HOJITA = r"\b(su|la) hojita[^.,!?]*\b(ca[ií]d(a|ita)|se (le )?cay[óo])\b|se le cay[óo] la hojita"
 # Tito metido en su concha (29 dic, «Kiki camina como Tito»): «escondió la cabecita» y la cabeza seguía de fuera
 VOZ_ESCONDIDO = r"tito[^.!?]*(escond\w+ (la|su) cabe|se meti\w+[^.!?]*(casita|concha))"
+# Las caras de la ranita (31 dic, «La ranita espera a su mamá»: la voz decía «suspiró» y seguía sonriendo)
+VOZ_RANA = {"rana_seria": r"ranita?[^.!?]*(\bseri[ao]\b|\btriste|suspir|enoj|extrañ)", "rana_asustada": r"ranita?[^.!?]*(asust|\bmiedo\b)"}
 VOZ_LIBRO_CERRADO = r"cerr(ó|ado|adito|aron|ar) (el|su) (libro|cuento)|libro,? (ya )?cerrad"
 VOZ_ARCOIRIS = r"\b(aparec\w*|sale|salió|hay|mir\w*|pint\w*)\b[^.!?]*\barco ?[ií]ris"
 VOZ_SIN_LUNA = r"dónde está la luna|luna[^.!?]*no se ve|no se ve[^.!?]*luna"
@@ -54,10 +57,15 @@ def revisar_voz(sc: dict) -> list[str]:
     """Compara lo que dice la voz con lo que pide el dibujo de la escena."""
     voz, esc = sc.get("narration_es", "").lower(), sc.get("escenario", {})
     objetos = {o.get("nombre") for o in sc.get("objetos", [])}
+    ranas = {o for o in objetos if str(o).startswith("rana")}
+    if ranas:                            # cualquiera de sus caras es la ranita
+        objetos.add("rana")
     errores = [f"VOZ_SIN_DIBUJO la voz nombra «{o}» y no está en `objetos`"
                for patron, o in VOZ_OBJETO.items() if re.search(patron, voz) and o not in objetos]
     if re.search(VOZ_SOMBRA, voz) and esc.get("lugar") == "cueva" and not any(str(o).startswith("sombra_") for o in objetos):
         errores.append("VOZ_SIN_DIBUJO la voz habla de una sombra en la pared: pon `sombra_conejo`, `sombra_mariposa` o `sombra_` y el nombre del personaje, en `aire`")
+    errores += [f"CARA_DE_RANA la voz dice cómo se siente la ranita y se dibuja sonriendo: usa `{cara}`"
+                for cara, patron in VOZ_RANA.items() if ranas and re.search(patron, voz) and cara not in ranas]
     hunde = re.search(VOZ_HUNDE, voz)
     if hunde and esc.get("lugar") == "estanque" and not any(o.get("lugar") == "fondo" for o in sc.get("objetos", []) if o.get("nombre") == hunde.group(1)):
         errores.append(f"NO_SE_HUNDE la voz dice que se hunde «{hunde.group(1)}»: ponlo en `fondo`")
@@ -137,6 +145,28 @@ def _cola() -> list[Path]:
             if json.loads(p.read_text(encoding="utf-8")).get("slug") not in hechos]
 
 
+def _sin_acentos(t: str) -> str:
+    return unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode().strip("! ?.")
+
+
+def _palabra_sin_dibujo(vis: dict, voz: str) -> list[str]:
+    """La palabra escrita tiene su propio dibujo y sale sin él o con otro (31 dic, «El abecedario completo»: «Isla» sin
+    dibujo y «Jugo» con una naranja). Vale otro dibujo si la voz lo nombra («su dibujo es una naranja»); los nombres
+    de color no cuentan, porque ahí manda el color."""
+    from .dibujos import COLORES, TODOS
+    if vis.get("tipo") == "grande":
+        pares = [(vis.get("sub") or "", vis.get("item") or "")]
+    else:
+        pares = list(zip(vis.get("etiquetas") or [], vis.get("items") or []))
+    errores = []
+    for palabra, item in pares:
+        p, dibujo = _sin_acentos(palabra), item.partition(":")[0]
+        if p not in TODOS or p in COLORES or p == dibujo or (dibujo and re.search(rf"\b{dibujo}s?\b", _sin_acentos(voz))):
+            continue
+        errores.append(f"PALABRA_SIN_DIBUJO dice «{palabra}» y se dibuja {f'«{dibujo}»' if dibujo else 'nada'}: usa `{p}`")
+    return errores
+
+
 def revisar_largo(path: Path) -> list[str]:
     """Las escenas de cuento de un video largo: dibujos encima de un personaje y ojos abiertos cuando la voz dice que
     duermen (revisión del 24 dic, «El día y la noche»)."""
@@ -150,6 +180,7 @@ def revisar_largo(path: Path) -> list[str]:
             for patron, bueno in ((r"\b(nieve|copitos?|copos?)\b", "copo"), (r"\bdientes?\b", "diente")):
                 if s == "estrella:blanco" and re.search(patron, (etq or voz).lower()):
                     errores.append(f"{ep['slug']} parte {i}: VOZ_SIN_DIBUJO dice «{bueno}» y se dibuja una estrella blanca: usa `{bueno}`")
+        errores += [f"{ep['slug']} parte {i}: {e}" for e in _palabra_sin_dibujo(vis, voz)]
         if vis.get("tipo") != "escena":
             continue
         errores += [f"{ep['slug']} parte {i}: {e}" for e in largo.gente_mal(vis)]

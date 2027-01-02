@@ -1,0 +1,93 @@
+{
+  "slug": "por-que-hugo-sanchez-festejaba-con-una-maroma",
+  "deporte": "futbol",
+  "tema": "historia",
+  "title_es": "¿Por qué Hugo Sánchez festejaba con una maroma? ⚽",
+  "title_en": "Why did Hugo Sánchez celebrate with a somersault? ⚽",
+  "miniatura": "La maroma de Hugo",
+  "description_es": "La maroma con la que Hugo Sánchez festejaba sus goles se la enseñó su hermana Herlinda, gimnasta. Los dos estuvieron en los Juegos Olímpicos de Montreal 1976.",
+  "description_en": "The somersault Hugo Sánchez did after his goals was taught to him by his sister Herlinda, a gymnast. Both were at the Montreal 1976 Olympics.",
+  "hashtags": [
+    "Futbol",
+    "HugoSanchez",
+    "Mexico",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.biografiasyvidas.com/biografia/s/sanchez_hugo.htm",
+    "https://en.wikipedia.org/wiki/Hugo_S%C3%A1nchez"
+  ],
+  "verificado": "2027-01-01: su hermana gimnasta le enseñó la maroma y coincidieron en Montreal 1976 (Biografías y Vidas); Herlinda Sánchez y el puño al aire después de la maroma (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué Hugo Sánchez festejaba sus goles con una maroma? Se la enseñó su hermana.",
+      "narration_en": "Why did Hugo Sánchez celebrate goals with a somersault? His sister taught him.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "maroma",
+        "persona": "hugo-sanchez"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Herlinda Sánchez era gimnasta y llegó a unos Juegos Olímpicos.",
+      "narration_en": "Herlinda Sánchez was a gymnast who made it to the Olympics.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "medalla"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "medalla"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Fue en Montreal, en mil novecientos setenta y seis. Hugo también estuvo ahí, con México.",
+      "narration_en": "It was in Montreal, in nineteen seventy-six. Hugo was there too, with Mexico.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1976",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "bandera",
+        "pais": "CAN",
+        "cifra": {
+          "valor": "1976",
+          "etiqueta": "AÑO",
+          "etiqueta_en": "YEAR"
+        }
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Años después, en el Real Madrid, cada gol terminaba igual: maroma y puño al aire.",
+      "narration_en": "Years later, at Real Madrid, every goal ended the same way: a somersault and a fist pump.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "maroma"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Del gimnasio de su hermana a los estadios. ¿Cuál es tu festejo favorito? Comenta.",
+      "narration_en": "From his sister's gym to the stadiums. What's your favorite celebration? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "estadio",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

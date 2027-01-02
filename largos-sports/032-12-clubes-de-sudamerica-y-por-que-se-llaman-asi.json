@@ -1,0 +1,867 @@
+{
+  "slug": "12-clubes-de-sudamerica-y-por-que-se-llaman-asi",
+  "title_es": "¿Por qué se llaman así? 12 clubes de Sudamérica y su historia ⚽",
+  "title_en": "Why are they called that? 12 South American clubs and their stories ⚽",
+  "miniatura": "¿Por qué se llaman así?",
+  "description_es": "Un jefe mapuche, una compañía de luz, un establo de caballos y una burla de los periódicos. Doce clubes de Sudamérica y la historia de su nombre.",
+  "description_en": "A Mapuche chief, a power company, a horse stable and a newspaper joke. Twelve South American clubs and the story behind each name.",
+  "tags": [
+    "nombres de equipos de fútbol",
+    "curiosidades del fútbol",
+    "fútbol sudamericano",
+    "Colo-Colo",
+    "Peñarol",
+    "Corinthians",
+    "Millonarios",
+    "Alianza Lima",
+    "enty sports"
+  ],
+  "hashtags": [
+    "Futbol",
+    "Sudamerica",
+    "DatosCuriosos"
+  ],
+  "verificado": "2027-01-01: cada club con 2 fuentes abiertas. Donde no coinciden no se da el dato: quién escogió el nombre de Colo-Colo (Arellano o Contreras) y desde qué año le decían «millonarios» a Municipal. Lo de Emelec: las fuentes dicen que el club nació en la Empresa Eléctrica del Ecuador y lleva su nombre.",
+  "intro": [
+    {
+      "narration_es": "¿Por qué hay un equipo de fútbol que lleva el nombre de una compañía de luz?",
+      "narration_en": "Why is there a football team named after a power company?",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Hoy te contamos de dónde salió el nombre de doce clubes de Sudamérica.",
+      "narration_en": "Today we tell you where the names of twelve South American clubs came from.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "12"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Hay un jefe mapuche, un establo de caballos, una burla de los periódicos y una abuela con muy buenas ideas.",
+      "narration_en": "There's a Mapuche chief, a horse stable, a newspaper joke and a grandmother with very good ideas.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "whoosh"
+    }
+  ],
+  "datos": [
+    {
+      "capitulo_es": "El cacique de Colo-Colo",
+      "capitulo_en": "The chief behind Colo-Colo",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.alairelibre.cl/futbol/cuando-se-fundo-colo-colo-y-por-que-lleva-ese-nombre-historia-y-origen-del-club-mas-popular-de-chile/",
+        "https://en.wikipedia.org/wiki/Colo-Colo"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué el club más popular de Chile repite su nombre: Colo-Colo? Porque así se llamaba un jefe mapuche.",
+          "narration_en": "Why does Chile's most popular club have a double name, Colo-Colo? Because that was the name of a Mapuche chief.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Vivió en el siglo dieciséis y dirigió a su pueblo en la guerra contra los conquistadores españoles.",
+          "narration_en": "He lived in the sixteenth century and led his people in the war against the Spanish conquerors.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos veinticinco, un grupo de jugadores jóvenes se peleó con los directivos de su equipo, el Magallanes, y se fue.",
+          "narration_en": "In nineteen twenty-five, a group of young players fell out with the directors of their team, Magallanes, and walked away.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1925",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los encabezaba David Arellano, un jugador muy joven que quería hacer las cosas de otra manera.",
+          "narration_en": "They were led by David Arellano, a very young player who wanted to do things differently.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Para un equipo de rebeldes, el nombre de un guerrero quedaba perfecto.",
+          "narration_en": "For a team of rebels, the name of a warrior was a perfect fit.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Por eso a Colo-Colo todavía le dicen el Cacique, más de cien años después de aquella pelea.",
+          "narration_en": "That's why Colo-Colo is still called the Chief, more than a century after that argument.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "100"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El tendero de Peñarol",
+      "capitulo_en": "The shopkeeper behind Peñarol",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Pe%C3%B1arol,_Montevideo",
+        "https://en.wikipedia.org/wiki/Pe%C3%B1arol"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿De dónde sale la palabra Peñarol? De un pueblo de Italia que en Montevideo terminó con otro nombre.",
+          "narration_en": "Where does the word Peñarol come from? From an Italian town whose name got twisted in Montevideo.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil setecientos setenta y seis, un inmigrante llamado Juan Bautista Crosa abrió una tienda en las afueras de la ciudad.",
+          "narration_en": "In seventeen seventy-six, an immigrant named Giovanni Battista Crosa opened a shop outside the city.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1776",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Él venía de Pinerolo, en el norte de Italia, y le puso a la zona el nombre de su tierra.",
+          "narration_en": "He came from Pinerolo, in northern Italy, and he named the area after his hometown.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "De boca en boca, Pinerolo se fue convirtiendo en Peñarol. Y así se quedó el barrio.",
+          "narration_en": "As people repeated it, Pinerolo slowly turned into Peñarol. And the name stuck to the neighborhood.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Ahí trabajaba la gente del ferrocarril, casi todos británicos, que en mil ochocientos noventa y uno fundaron un club de críquet.",
+          "narration_en": "That's where the railway people worked, most of them British, and in eighteen ninety-one they founded a cricket club.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1891",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El club tomó después el nombre del barrio. Y su amarillo y negro recuerda a una locomotora famosa, la Rocket.",
+          "narration_en": "The club later took the neighborhood's name. And its yellow and black recall a famous locomotive, the Rocket.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El equipo inglés de Corinthians",
+      "capitulo_en": "The English team behind Corinthians",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.lance.com.br/corinthians/nome-corinthians-historia-origem.html",
+        "https://en.wikipedia.org/wiki/SC_Corinthians_Paulista"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué uno de los clubes más grandes de Brasil tiene un nombre en inglés? Por unos visitantes.",
+          "narration_en": "Why does one of Brazil's biggest clubs have an English name? Because of some visitors.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos diez, el Corinthian, un equipo de aficionados de Londres, viajó a Brasil para jugar varios partidos.",
+          "narration_en": "In nineteen ten, Corinthian, an amateur team from London, traveled to Brazil to play several games.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1910",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El treinta y uno de agosto, cinco trabajadores de São Paulo fueron a verlos jugar y salieron encantados.",
+          "narration_en": "On August thirty-first, five workers from São Paulo went to watch them play and came away delighted.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "5"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Entre ellos había dos pintores de paredes, un zapatero y un chofer.",
+          "narration_en": "Among them were two house painters, a shoemaker and a driver.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Al día siguiente, el primero de septiembre, fundaron su propio club en el barrio de Bom Retiro.",
+          "narration_en": "The very next day, September first, they founded their own club in the Bom Retiro neighborhood.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Entonces el fútbol era cosa de ricos, y ellos querían un equipo para los obreros. Le pusieron Corinthians, como los ingleses.",
+          "narration_en": "Football was for the rich back then, and they wanted a team for workers. They named it Corinthians, after the English side.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Las letras de Emelec",
+      "capitulo_en": "The letters in Emelec",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Club_Sport_Emelec",
+        "https://www.eluniverso.com/deportes/2014/04/27/nota/2861056/85-anos-exitos-electricos/"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué quiere decir Emelec? No es un apellido ni un lugar: es una compañía de luz.",
+          "narration_en": "What does Emelec mean? It's not a surname or a place: it's a power company.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Viene de la Empresa Eléctrica del Ecuador, en la ciudad de Guayaquil. Junta las primeras letras y lo vas a escuchar.",
+          "narration_en": "It comes from Empresa Eléctrica del Ecuador, in the city of Guayaquil. Blend those first letters and you'll hear it.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos veintinueve, los empleados hicieron una asamblea y decidieron tener su propio club deportivo.",
+          "narration_en": "In nineteen twenty-nine, the employees held a meeting and decided to have their own sports club.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1929",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Los dirigía George Capwell, un estadounidense que nadaba, jugaba básquet y era receptor de béisbol.",
+          "narration_en": "They were led by George Capwell, an American who swam, played basketball and was a baseball catcher.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Lo curioso es que a Capwell no le gustaba mucho el fútbol, aunque hoy el estadio del club lleva su nombre.",
+          "narration_en": "The funny thing is that Capwell wasn't a big football fan, even though the club's stadium is named after him.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "¿Y el apodo del equipo? El Bombillo, claro. No podía ser otro.",
+          "narration_en": "And the team's nickname? The Light Bulb, of course. It couldn't be anything else.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El otro Barcelona",
+      "capitulo_en": "The other Barcelona",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://primicias.ec/deportes/barcelona-centenario-100anos/fundacion-equipo-historia-origen-cataluna-94178",
+        "https://en.wikipedia.org/wiki/Barcelona_S.C."
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué hay un Barcelona en Ecuador? Por un señor que venía de la otra ciudad.",
+          "narration_en": "Why is there a Barcelona in Ecuador? Because of a man who came from the other city.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Se llamaba Eutimio Pérez, era catalán y vivía en Guayaquil, del otro lado del océano.",
+          "narration_en": "His name was Eutimio Pérez, he was Catalan and he lived in Guayaquil, across the ocean.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El primero de mayo de mil novecientos veinticinco, un grupo de jóvenes españoles y guayaquileños se reunió en su casa para fundar un club.",
+          "narration_en": "On May first, nineteen twenty-five, a group of young people from Spain and Guayaquil met at his house to start a club.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1925",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le pusieron Barcelona, y su primer escudo fue una versión del escudo de aquella ciudad.",
+          "narration_en": "They called it Barcelona, and its first crest was a version of that city's coat of arms.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Con los años cambió de colores y se quedó con el amarillo, muy lejos del azul y el rojo de España.",
+          "narration_en": "Over the years the team changed colors and settled on yellow, nothing like the blue and red of the Spanish club.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "El escudo de hoy, en cambio, sí se parece mucho al del Barcelona europeo. Búscalos y compáralos.",
+          "narration_en": "Today's crest, on the other hand, does look a lot like the one in Europe. Look them up and compare.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El más fuerte de Bolivia",
+      "capitulo_en": "The strongest in Bolivia",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/The_Strongest",
+        "https://www.pressreader.com/uk/the-sunday-post-inverness/20191229/282484300677713"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Te imaginas ponerle a tu equipo «El más fuerte»? En Bolivia lo hicieron, y en inglés: The Strongest.",
+          "narration_en": "Can you imagine naming your team The Strongest? In Bolivia they did, and they did it in English.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Lo fundaron doce estudiantes de La Paz, en abril de mil novecientos ocho. Primero fue The Strong, el fuerte.",
+          "narration_en": "Twelve students from La Paz founded it in April, nineteen oh eight. At first it was The Strong.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1908",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Después el nombre creció, y quedó The Strongest: el más fuerte de todos.",
+          "narration_en": "Later it grew into The Strongest: the strongest of them all.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Su amarillo y negro también tiene historia. A los fundadores les llegó una camiseta de rayas desde Alemania.",
+          "narration_en": "Its yellow and black has a story too. The founders received a striped shirt from Germany.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Uno de ellos notó que se parecía a un pajarito de la región, la chayñita, y el club se quedó con esos colores.",
+          "narration_en": "One of them noticed it looked like a little local bird, the chayñita, and the club kept those colors.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Es uno de los nombres más seguros de sí mismos de todo el fútbol.",
+          "narration_en": "It's one of the most confident names in all of football.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El equipo que nació de una cerveza",
+      "capitulo_en": "The team born from a brewery",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://en.wikipedia.org/wiki/Sporting_Cristal",
+        "https://rpp.pe/futbol/descentralizado/sporting-cristal-cumple-63-anos-repasa-sus-mejores-momentos-de-su-historia-futbol-peruano-noticia-1169269"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué tienen en común un equipo de Perú y una fábrica de bebidas? El nombre completo.",
+          "narration_en": "What do a team from Peru and a drinks factory have in common? The name.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En el barrio limeño del Rímac había un club llamado Sporting Tabaco, de la gente del tabaco, y andaba muy mal de dinero.",
+          "narration_en": "In Lima's Rímac district there was a club called Sporting Tabaco, run by tobacco people, and it was very short of money.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "En mil novecientos cincuenta y cinco lo rescataron Ricardo Bentín y su esposa, Esther Grande, socios de una cervecería del mismo barrio.",
+          "narration_en": "In nineteen fifty-five it was rescued by Ricardo Bentín and his wife, Esther Grande, shareholders of a brewery in the same district.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1955",
+            "contar": false
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Le cambiaron el Tabaco por Cristal, que era la marca más conocida de la fábrica.",
+          "narration_en": "They swapped Tabaco for Cristal, the factory's best-known brand.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Y empezó como en los cuentos: al año siguiente jugó su primera temporada y fue campeón.",
+          "narration_en": "And it started like a fairy tale: the next year it played its first season and won the title.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1956",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Desde entonces dicen que es el club que nació campeón.",
+          "narration_en": "Ever since, people have called it the club that was born a champion.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "Los caballos de Alianza Lima",
+      "capitulo_en": "The horses behind Alianza Lima",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.americatv.com.pe/noticias/deportes/por-su-aniversario-sepa-el-por-que-del-nombre-de-alianza-lima-y-la-camiseta-blanquiazul-n101931",
+        "https://en.wikipedia.org/wiki/Alianza_Lima"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Con quién se alió Alianza Lima? Con nadie: el nombre viene de una caballeriza.",
+          "narration_en": "Who was Alianza Lima's alliance with? Nobody: the name comes from a horse stable.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En mil novecientos uno, unos jóvenes de un barrio trabajador de Lima jugaban fútbol en un lugar donde cuidaban caballos de carreras.",
+          "narration_en": "In nineteen oh one, some young men from a working-class part of Lima played football at a place that kept racehorses.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1901",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "El establo se llamaba Alianza, estaba en la calle Cotabambas y era de Augusto Leguía, que después fue presidente del Perú.",
+          "narration_en": "The stable was called Alianza, it was on Cotabambas street and it belonged to Augusto Leguía, later president of Peru.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Ellos llamaron a su equipo Sport Alianza, y de los colores del establo salieron el azul y el blanco.",
+          "narration_en": "They called their team Sport Alianza, and its blue and white came from the stable's colors.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Pero hay un mes en que cambia todo. Cada octubre, Alianza juega de morado.",
+          "narration_en": "But one month a year everything changes. Every October, Alianza plays in purple.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Lo hace en honor al Señor de los Milagros, el patrono del club y una de las grandes devociones de Lima.",
+          "narration_en": "It's a tribute to the Lord of Miracles, the club's patron and one of Lima's great devotions.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El cerro de Cerro Porteño",
+      "capitulo_en": "The hill behind Cerro Porteño",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.abc.com.py/edicion-impresa/deportes/nacimiento-vida-y-pasion-azulgranas-455458.html",
+        "https://en.wikipedia.org/wiki/Cerro_Porte%C3%B1o"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un club de Paraguay se llama Porteño, como la gente de Buenos Aires? Por una batalla de hace dos siglos.",
+          "narration_en": "Why is a club from Paraguay called Porteño, like the people of Buenos Aires? Because of a battle two centuries ago.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En enero de mil ochocientos once, tropas de Buenos Aires llegaron a Paraguay al mando de Manuel Belgrano.",
+          "narration_en": "In January eighteen eleven, troops from Buenos Aires marched into Paraguay under Manuel Belgrano.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1811",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Los paraguayos las detuvieron junto a un cerro, y desde ese día la gente le dijo Cerro Porteño.",
+          "narration_en": "The Paraguayans stopped them by a hill, and from then on people called it Cerro Porteño.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Un siglo después, en mil novecientos doce, Susana Núñez y un grupo de jóvenes fundaron el club en su casa y le pusieron ese nombre.",
+          "narration_en": "A century later, in nineteen twelve, Susana Núñez and a group of young people founded the club at her house and chose that name.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1912",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "También escogieron el rojo y el azul, los colores de dos partidos que no se llevaban, como señal de unión.",
+          "narration_en": "They also chose red and blue, the colors of two rival parties, as a sign of unity.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Y el pantalón blanco completa los tres colores de la bandera de Paraguay.",
+          "narration_en": "And the white shorts complete the three colors of Paraguay's flag.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "3"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "La burla de Millonarios",
+      "capitulo_en": "The joke behind Millonarios",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.publimetro.co/deportes/2023/06/23/que-tan-hincha-es-conozca-cual-es-la-historia-que-esconde-el-nombre-millonarios/",
+        "https://en.wikipedia.org/wiki/Millonarios_F.C."
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Quién le pone Millonarios a su equipo? En Bogotá, fue una burla de los periódicos.",
+          "narration_en": "Who names their team Millonarios, the millionaires? In Bogotá, it was a joke from the newspapers.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Antes el club se llamaba Municipal, y le dio por contratar jugadores argentinos, algo muy raro en la Colombia de entonces.",
+          "narration_en": "The club used to be called Municipal, and it started signing Argentine players, something very rare in Colombia back then.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Un periodista empezó a decirles los millonarios, y no lo decía como elogio.",
+          "narration_en": "One journalist began calling them the millionaires, and he didn't mean it as praise.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Pero a la gente le gustó, y el apodo se fue pegando en los periódicos y en la tribuna.",
+          "narration_en": "But people liked it, and the nickname stuck in the papers and in the stands.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "En mil novecientos cuarenta y seis, el club se registró con ese nombre. La burla ya era oficial.",
+          "narration_en": "In nineteen forty-six, the club registered under that name. The joke was now official.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1946",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Tres años después llegó Alfredo Di Stéfano, y aquel equipo jugaba tan bonito que le decían el Ballet Azul.",
+          "narration_en": "Three years later Alfredo Di Stéfano arrived, and that team played so beautifully that it was called the Blue Ballet.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El cañonero de Botafogo",
+      "capitulo_en": "The gunner behind Botafogo",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.lance.com.br/futebol-nacional/nome-botafogo-historia-origem.html",
+        "https://en.wikipedia.org/wiki/History_of_Botafogo_FR",
+        "https://en.wikipedia.org/wiki/Botafogo_(galleon)"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Qué quiere decir Botafogo? Algo así como echa fuego, y tiene que ver con cañones.",
+          "narration_en": "What does Botafogo mean? Something like spit fire, and it has to do with cannons.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "En el siglo dieciséis, el portugués João Pereira de Sousa era el encargado de los cañones en los barcos, y por eso le decían Botafogo.",
+          "narration_en": "In the sixteenth century, the Portuguese João Pereira de Sousa was in charge of ships' cannons, so people called him Botafogo.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Le dieron tierras en lo que hoy es Río de Janeiro, y el barrio que creció ahí se quedó con su apodo.",
+          "narration_en": "He was given land in what is now Rio de Janeiro, and the neighborhood that grew there kept his nickname.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "En mil novecientos cuatro, dos compañeros de escuela de unos quince años fundaron un equipo y le pusieron Electro Club.",
+          "narration_en": "In nineteen oh four, two schoolmates of about fifteen founded a team and called it Electro Club.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1904",
+            "contar": false
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "Duró poco más de un mes. La abuela de uno de ellos sugirió algo mejor: el nombre del barrio.",
+          "narration_en": "It lasted a little over a month. The grandmother of one of them suggested something better: the neighborhood's name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Así que Botafogo se llama así por un cañonero y por una abuela con buen oído.",
+          "narration_en": "So Botafogo owes its name to a gunner and to a grandmother with a good ear.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "punto"
+        }
+      ]
+    },
+    {
+      "capitulo_es": "El navegante de Vasco da Gama",
+      "capitulo_en": "The navigator behind Vasco da Gama",
+      "deporte": "futbol",
+      "fuentes": [
+        "https://www.lance.com.br/vasco/nome-vasco-historia-origem.html",
+        "https://en.wikipedia.org/wiki/History_of_CR_Vasco_da_Gama"
+      ],
+      "scenes": [
+        {
+          "narration_es": "¿Por qué un equipo de fútbol de Brasil se llama como un navegante? Porque al principio lo suyo eran los barcos.",
+          "narration_en": "Why is a Brazilian football team named after a navigator? Because at first it was all about boats.",
+          "visual": {
+            "tipo": "pregunta"
+          },
+          "sonido": "silbato"
+        },
+        {
+          "narration_es": "Nació en Río de Janeiro en mil ochocientos noventa y ocho como club de remo, y muchos de sus fundadores eran portugueses.",
+          "narration_en": "It was born in Rio de Janeiro in eighteen ninety-eight as a rowing club, and many of its founders were Portuguese.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1898",
+            "contar": false
+          },
+          "sonido": "publico"
+        },
+        {
+          "narration_es": "Ese año se cumplían cuatro siglos del viaje de Vasco da Gama, el primer europeo que llegó por mar a la India.",
+          "narration_en": "That year marked four centuries since the voyage of Vasco da Gama, the first European to reach India by sea.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "400"
+          },
+          "sonido": "whoosh"
+        },
+        {
+          "narration_es": "Para un club de remeros portugueses no había mejor nombre.",
+          "narration_en": "For a club of Portuguese rowers, there was no better name.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "balon"
+          },
+          "sonido": "redoble"
+        },
+        {
+          "narration_es": "El fútbol llegó hasta mil novecientos quince, y su primer partido de campeonato fue un desastre: perdieron diez a uno.",
+          "narration_en": "Football only arrived in nineteen fifteen, and their first league match was a disaster: they lost ten to one.",
+          "visual": {
+            "tipo": "numero",
+            "valor": "1915",
+            "contar": false
+          },
+          "sonido": "golpe"
+        },
+        {
+          "narration_es": "Siete años después de esa goleada, en mil novecientos veintitrés, ya eran campeones de Río.",
+          "narration_en": "Seven years after that thrashing, in nineteen twenty-three, they were champions of Rio.",
+          "visual": {
+            "tipo": "icono",
+            "objeto": "trofeo"
+          },
+          "sonido": "punto"
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "narration_es": "Un cacique, un tendero y un cañonero. Detrás de cada escudo hay alguien que casi nadie recuerda.",
+      "narration_en": "A chief, a shopkeeper and a gunner. Behind every crest there's someone almost nobody remembers.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "balon"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "¿Cuál historia te gustó más? ¿Y por qué se llama así tu equipo? Cuéntanos en los comentarios.",
+      "narration_en": "Which story did you like best? And why is your team called that? Tell us in the comments.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Suscríbete a Enty Sports, que mañana hay más historias del deporte. ¡Nos vemos!",
+      "narration_en": "Subscribe to Enty Sports, because there are more sports stories tomorrow. See you!",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "sonido": "whoosh"
+    }
+  ]
+}

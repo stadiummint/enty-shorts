@@ -1,0 +1,90 @@
+{
+  "slug": "por-que-el-relevo-combinado-empieza-de-espalda",
+  "deporte": "natacion",
+  "tema": "reglas",
+  "title_es": "¿Por qué el relevo combinado empieza de espalda? 🏊",
+  "title_en": "Why does the medley relay start with backstroke? 🏊",
+  "miniatura": "El relevo que empieza en el agua",
+  "description_es": "En el relevo combinado el primero nada de espalda porque sale desde el agua: si fuera otro turno, estorbaría al compañero que llega. En la prueba individual el orden es distinto.",
+  "description_en": "In the medley relay the first swimmer does backstroke because it starts in the water: in any other turn they would block the teammate coming in. In the individual medley the order is different.",
+  "hashtags": [
+    "Natacion",
+    "Relevos",
+    "Olimpicos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Medley_swimming",
+    "https://www.swimoutlet.com/blogs/guides/swimming-rules-regulations"
+  ],
+  "verificado": "2027-01-01: el orden del relevo y del combinado individual, y la salida de espalda desde el agua (las dos fuentes); el choque con el compañero que llega y el orden por velocidad (Wikipedia).",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el relevo combinado empieza con el nado de espalda? Para que nadie choque.",
+      "narration_en": "Why does the medley relay start with backstroke? So nobody crashes.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "espalda"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "Los demás estilos salen de clavado. La espalda sale desde el agua.",
+      "narration_en": "In the other strokes you dive from above. In backstroke you start in the water.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "espalda",
+        "vista": "fondo"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Si fuera el segundo turno, taparía la pared justo cuando llega su compañero.",
+      "narration_en": "If it came second, that swimmer would block the wall just as a teammate arrives.",
+      "visual": {
+        "tipo": "icono",
+        "objeto": "cronometro"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "espalda"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Por eso va primero. Después siguen pecho, mariposa y libre, del más lento al más rápido.",
+      "narration_en": "So it goes first. Then come breaststroke, butterfly and freestyle, from slowest to fastest.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4"
+      },
+      "dibujo": {
+        "lugar": "alberca",
+        "estilo": "pecho",
+        "cifra": {
+          "valor": "4",
+          "etiqueta": "ESTILOS",
+          "etiqueta_en": "STROKES"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Cuando uno solo nada los cuatro, abre la mariposa. ¿Cuál te sale mejor? Comenta.",
+      "narration_en": "When one swimmer does all four, butterfly opens. Which one is your best? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "alberca"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

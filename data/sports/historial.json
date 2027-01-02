@@ -1217,7 +1217,9 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "variante"
-    }
+    },
+    "miniatura_en": "2027-01-01T02:25:24Z",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-31",
@@ -1231,6 +1233,134 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "variante"
+    },
+    "miniatura_en": "2027-01-01T06:25:23Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "por-que-cambiaron-la-jabalina",
+    "title_es": "¿Por qué cambiaron la jabalina en 1986? 🏃",
+    "deporte": "atletismo",
+    "tema": "reglas",
+    "youtube_id": "C8T_qTmUrnk",
+    "publicar_en": "2027-01-01T13:00:00Z",
+    "segundos": 29.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "miniatura_en": "2027-01-01T12:25:23Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "cuando-estuvo-prohibido-clavar",
+    "title_es": "¿Por qué estuvo prohibido clavar el balón? 🏀",
+    "deporte": "basquet",
+    "tema": "reglas",
+    "youtube_id": "tHVJQR5Nx-Q",
+    "publicar_en": "2027-01-01T15:00:00Z",
+    "segundos": 31.1,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "miniatura_en": "2027-01-01T14:25:22Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "por-que-el-libero-viste-de-otro-color",
+    "title_es": "¿Por qué una jugadora de voleibol viste de otro color? 🏐",
+    "deporte": "voleibol",
+    "tema": "reglas",
+    "youtube_id": "ijSvFL4Xz4Q",
+    "publicar_en": "2027-01-01T17:00:00Z",
+    "segundos": 29.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "miniatura_en": "2027-01-01T16:25:25Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "el-mediocampista-que-jugo-con-el-1",
+    "title_es": "¿Por qué un mediocampista jugó un Mundial con el 1? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "USFNKZUPRmA",
+    "publicar_en": "2027-01-01T21:00:00Z",
+    "segundos": 27.7,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "miniatura_en": "2027-01-01T20:25:49Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "la-manta-plateada-de-los-maratonistas",
+    "title_es": "¿Por qué los maratonistas se tapan con una manta plateada? 🏃",
+    "deporte": "atletismo",
+    "tema": "ciencia",
+    "youtube_id": "I-nPSqP96ao",
+    "publicar_en": "2027-01-01T23:00:00Z",
+    "segundos": 30.5,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "miniatura_en": "2027-01-01T22:25:26Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "por-que-las-canchas-del-us-open-son-azules",
+    "title_es": "¿Por qué las canchas del US Open son azules? 🎾",
+    "deporte": "tenis",
+    "tema": "ciencia",
+    "youtube_id": "YUc06Br0fqU",
+    "publicar_en": "2027-01-02T01:00:00Z",
+    "segundos": 28.9,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "miniatura_en": "2027-01-02T00:25:21Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "mexico-jugo-un-mundial-con-camiseta-prestada",
+    "title_es": "¿Por qué México jugó con camiseta prestada en un Mundial? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "jfeGtALb-Ss",
+    "publicar_en": "2027-01-02T03:00:00Z",
+    "segundos": 32.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "miniatura_en": "2027-01-02T02:25:52Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "por-que-los-receptores-se-pintan-las-unas",
+    "title_es": "¿Por qué los receptores se pintan las uñas? ⚾",
+    "deporte": "beisbol",
+    "tema": "curiosidades",
+    "youtube_id": "3L2HFd_l6rw",
+    "publicar_en": "2027-01-02T07:00:00Z",
+    "segundos": 28.8,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
     }
   }
 ]

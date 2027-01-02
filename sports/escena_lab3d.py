@@ -22,6 +22,7 @@ from sports import bateo_lab3d as B
 from sports import detalle_lab3d
 from sports import brazos_lab3d
 from sports import ciclismo_lab3d as C
+from sports import velodromo_lab3d as V
 from sports import tenis_lab3d as N
 from sports import fichas_lab3d as K
 from sports import futbol_lab3d as F
@@ -1367,7 +1368,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     """Lo que el dibujo cambia antes de armar la escena: el color de la playera del protagonista, la superficie de la
     cancha de tenis y el fondo. Regresa la imagen de la cancha (la misma, u otra repintada)."""
     global E
-    E = S.E = F.E = C.E = N.E = Q.E = W.E = H.E = HI.E = J.E = modulo
+    E = S.E = F.E = C.E = V.E = N.E = Q.E = W.E = H.E = HI.E = J.E = modulo
     _plantar_a_quien_actua()
     if not hasattr(modulo.texto3d, "original"):
         modulo.texto3d = _texto_con_aire(modulo.texto3d)
@@ -1389,7 +1390,7 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     sede = sedes_lab3d.ficha(plan)
     if campo_png and sede and sede.get("tipo") == "springfield":
         campo_png = sedes_lab3d.duela(E.TEX / "duela_1891.png")
-    dentro = sede and (sede["lugar"] in BAJO_TECHO)
+    dentro = sede and (sede["lugar"] in BAJO_TECHO) or plan.get("velodromo") is True
     DE_DIA[0] = plan.get("noche", deporte not in AL_AIRE) is False and not dentro and plan.get("lugar") not in {"playa", "lodo", *DE_CIVIL, *BAJO_TECHO}
     # detrás del número (o del signo de pregunta) no va ningún reflector: brillaba más que el dato y se le encimaba
     mojado = plan.get("lugar") == "lodo"
@@ -1402,12 +1403,13 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     if mojado and campo_png:
         campo_png = Q.cancha(campo_png, E.TEX)
     sedes_lab3d.RECTA[0] = en_cancha_de_tenis(plan, deporte)
-    LAMPARAS[0] = LAMPARAS[0] and not bandera_al_aire(plan, deporte)
+    LAMPARAS[0] = LAMPARAS[0] and not bandera_al_aire(plan, deporte) and plan.get("accion") != "maroma"     # en el aire, quien salta se cruzaba con uno
     # en el festejo el público festeja (lista del 28 dic, 100): es la misma gente, con los brazos arriba o de pie
-    FESTEJO[0] = plan.get("accion") == "festejar"
+    FESTEJO[0] = plan.get("accion") in ("festejar", "maroma")
     U.ULTIMO.clear()
     fondo = M.fondo_playa(PISO) if en_playa else Q.nublar(fondo_lab("futbol", False, festejo=FESTEJO[0])) if mojado \
         else sedes_lab3d.telon(plan["sede"], plan.get("noche"), FESTEJO[0]) if sede \
+        else V.fondo(fondo_lab("futbol", not DE_DIA[0], False, festejo=FESTEJO[0]), bool(dentro), PISO, TECHO_LAB) if plan.get("velodromo") \
         else fondo_lab(deporte, plan.get("noche", deporte not in AL_AIRE), LAMPARAS[0], bandera_al_aire(plan, deporte), FESTEJO[0])
     fondo.save(E.TEX / f"tribuna_{deporte}.png")
     # las carreras se filman con gradas en tira: el mismo fondo y su espejo, para que al repetirse no haya costura
@@ -1419,6 +1421,8 @@ def preparar(plan: dict, deporte: str, campo_png, modulo):
     tira.paste(ImageOps.mirror(pedazo), (w, 0))
     for k in range(3):
         tira.save(E.TEX / f"gradas_{deporte}_{k}.png")
+    if plan.get("velodromo"):                      # la madera, en lugar de la carretera (la sube velodromo_lab3d.pista)
+        V.madera(E.TEX / "mosaico_ciclismo.png")
     if campo_png and en_cancha_de_tenis(plan, deporte):
         # la cancha del laboratorio va a escala y sin la red pintada en el piso (sin red en 3D, las líneas se leían como una
         # cruz que llegaba hasta el muro); la red, con su caída y su banda de verdad, la pone tenis_lab3d.montar
@@ -3917,7 +3921,7 @@ def abrir_completo(fps: int) -> None:
 
 def _escena(plan: dict, deporte: str, frames: int, fps: int, modulo) -> dict | None:
     global E, DEPORTE, FICHAS
-    E = S.E = F.E = C.E = N.E = X.E = L.E = Q.E = W.E = H.E = HI.E = J.E = modulo
+    E = S.E = F.E = C.E = V.E = N.E = X.E = L.E = Q.E = W.E = H.E = HI.E = J.E = modulo
     pelota_lab3d.E = modulo
     H.disco_de_verdad(modulo)
     _anotar_lo_que_llevan(modulo)

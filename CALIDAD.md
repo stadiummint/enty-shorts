@@ -86,7 +86,7 @@ Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para da
 `sports/pliegues_lab3d.py` (dónde se pliega la tela de cada prenda, cuánto según la pose y cómo cuelga: sin Blender, lo leen las pruebas y el vestuario),
 `sports/piernas_lab3d.py` (las piernas de quien brinca, se agacha, corre o se lanza, con los pies en el piso) y `sports/bateo_lab3d.py` (el swing del bateador, pose por pose), los dos sin Blender,
 `sports/lluvia_lab3d.py` (la cancha con lodo, la lluvia y el zapato de tacos), `sports/alberca_lab3d.py` (la alberca con fondo y los cuatro estilos de nado), `sports/trofeos_lab3d.py` (las copas
-de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (quien patina con el disco, su uniforme y sus patines, el portero y quienes limpian el hielo), `sports/hielo_lab3d.py` (de qué está hecha la pista: el concreto sin pintar, la pintura, el disco negro sobre el blanco y la máquina que alisa), `sports/jugadas_lab3d.py` (la Cuauhtemiña, la Panenka y la chilena, a su velocidad y en cámara lenta), `sports/publico_lab3d.py` (el público de las tribunas: a quién sienta, cómo lo viste y
+de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (quien patina con el disco, su uniforme y sus patines, el portero y quienes limpian el hielo), `sports/hielo_lab3d.py` (de qué está hecha la pista: el concreto sin pintar, la pintura, el disco negro sobre el blanco y la máquina que alisa), `sports/jugadas_lab3d.py` (la Cuauhtemiña, la Panenka, la chilena y la maroma, a su velocidad y en cámara lenta), `sports/velodromo_lab3d.py` (la pista de madera con su peralte y sus líneas, la bici fija y sus tomas de cerca), `sports/publico_lab3d.py` (el público de las tribunas: a quién sienta, cómo lo viste y
 las reglas que lo miden), `sports/suelo_lab3d.py` (el grano de la arcilla y del pasto y las rayas gastadas) y
 `sports/fichas_lab3d.py` (las personas y uniformes reales de `data/sports/reparto.json`: piel, cara, peinado, barba, lentes, gorro y ropa sobre el actor Snow) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
@@ -716,7 +716,7 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 
 | Fechas | Qué se hace | Está listo cuando |
 |---|---|---|
-| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335; esa noche la revisión diaria sumó al dibujo `pintura_ojos` y `canasta_duraznos` y quedó en 98.8%, 331 de 335; 29 dic: de 98.6% a 100%, 345 de 345; 30 dic: de 98.6% a 100%, 355 de 355; 31 dic: de 98.9% a 100%, 365 de 365) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
+| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335; esa noche la revisión diaria sumó al dibujo `pintura_ojos` y `canasta_duraznos` y quedó en 98.8%, 331 de 335; 29 dic: de 98.6% a 100%, 345 de 345; 30 dic: de 98.6% a 100%, 355 de 355; 31 dic: de 98.9% a 100%, 365 de 365; 1 ene: de 97.3% a 100%, 375 de 375) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
 | 3 al 9 ene | Que cada deporte se juegue como ya se juega el fútbol: tomas con corte, manos y objeto que se tocan, uniforme completo. Orden: básquet, béisbol, tenis, atletismo, natación y los demás según cuántos guiones tengan en la cola | cada deporte de la cola tiene su jugada, y un video de prueba completo de tres deportes que no sean fútbol pasa la crítica |
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
@@ -829,6 +829,11 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | Las franjas claras y negras de los balcones del Azteca rayaban la cabeza de quien cobraba el tiro, desde cualquier cámara | 165 escena 1, control del 31 dic (`LINEA_EN_COYUNTURA`) | `sedes_lab3d._estadio`: de día el canto del balcón va a media luz y su hueco no es negro (del 31 dic por la noche, más apagado: 0.66, porque con actores todavía la rayaba) |
 | El canto casi blanco del techo de Wimbledon cruzaba la cabeza de quien sostiene la raqueta, desde cualquier cámara | 170 escena 3, control del 31 dic (`LINEA_EN_COYUNTURA`) | `sedes_lab3d._wimbledon`: el canto va verde gris (`CANTO_WIMBLEDON`) y la sombra de abajo llega poco a poco; la cámara mide las líneas en los mismos cuadros que el control (`lab3d.cuadros_de_las_lineas`), no solo en cinco momentos |
 | El control avisaba que sobraba cielo arriba de «2004» y ahí va escrito «AÑO» | 171 escena 1, control del 31 dic (`ARRIBA_VACIO`, aviso falso) | `_revisar_encuadre` cuenta también la palabra que va arriba del número |
+| El Short de las bicis de velódromo salía en una carretera de campo, y las bicis «sin frenos» traían sus palancas de freno | 148, las cinco escenas, y 116 (`velodromo`, `solo`), 1 ene | `sports/velodromo_lab3d.py`: madera que sube en el peralte, líneas negra, roja y azul a su medida, barda y público, bajo techo o con cielo; manubrio de pista sin palancas, rueda lenticular y cadena. `solo` quita a los demás. Prueba en `tests/test_lab3d.py` |
+| La voz explica «si la rueda gira, los pedales también» y «aguantan con las piernas», y se veía la misma carrera | 148 escenas 0, 2 y 3, 1 ene | `lab3d.velodromo` lee la voz (`aparato`: `sin_frenos`, `pedales`, `piernas`): toma de cerca del manubrio, de la cadena y de las piernas. Los pedales van amarrados a la rueda (`RELACION`) y al frenar bajan de velocidad juntos |
+| En el pelotón, a quien va adelante lo cortaba la orilla del cuadro | 148 escena 1, 1 ene | en el velódromo la toma abierta se aleja y caben los cinco (en la carretera sigue igual) |
+| «Festejaba con una maroma» y nadie daba la maroma: pensaba junto a un «?» o hacía dominadas | 176 escenas 0 y 3, 1 ene | `jugadas_lab3d.maroma`: se agacha, gira hacia atrás encogido, cae con las rodillas dobladas y levanta el puño, con el balón en la red; luego se repite en cámara lenta y de perfil |
+| En la maroma, las piernas daban un brinco de 11 grados al tocar el pasto, y en cámara lenta la cadera brincaba al despegar | 176 escenas 0 y 3, control con actores del 1 ene (`PIERNA_A_BRINCOS`, `CUERPO_A_BRINCOS`) | `jugadas_lab3d.maroma`: las piernas buscan desde el aire la pose con que pisan, y la cadera sube justo lo que les falta a los pies (`_planta`), sin escalones |
 | La mano que presenta el dato tocaba el número, junto a la bandera y junto a la barra | 171 escena 3 y 168 escena 3, control del 31 dic (`MANO_TOCA_NUMERO`) | el número se corre un poco en `_bandera`; en `_comparacion` quien señala va más lejos y dobla el brazo (`senalar(estira=)`) |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
@@ -858,6 +863,8 @@ python -m enty.calidad --cola
 | `LUNA_VISIBLE` | la voz dice que la luna no está y se ve en el cielo | revisión del 22 dic, en la cola: «¡Se perdió la luna!» | `escenario.cielo: sin_luna` la tapa con una nube |
 | `LIBRO_ABIERTO` | la voz dice que el libro o el cuento se cierra y se dibuja abierto | revisión del 23 dic, en la cola: «Un cuento más, Tito» | objeto `libro_cerrado` |
 | `OBJETO_ENCIMADO` | en los cuentos de los largos, un dibujo tapa a un personaje o a otro dibujo (más de 35%) | revisión del 24 dic, «El día y la noche»: el sol en la cabeza de Lumi y una estrella detrás de Nubi | `largo.acomodar()` lo corre al hueco más cercano; en los largos en cola también se mide `OJOS_ABIERTOS` |
+| `PALABRA_SIN_DIBUJO` | en los largos, la palabra escrita tiene su dibujo y sale sin él o con otro que la voz no nombra | revisión del 31 dic, «El abecedario completo» | poner en `item` el dibujo de la palabra |
+| `CARA_DE_RANA` | la voz dice que la ranita suspira, está seria, triste o asustada y se dibuja sonriendo | revisión del 31 dic, «La ranita espera a su mamá» | `rana_seria` o `rana_asustada` |
 | `tests/test_estudio.py` | dos que vuelan se enciman; un lugar sin fondo en capas; un trazo del elenco distinto al de `cast.py`; que si la imagen nueva falla el video salga con la anterior | revisión del 24 dic, antes de publicar: Nubi tapaba media cara de Kiki (23 pares en los cuentos escritos) | `estudio._aire_libre()` los separa a los lados |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
@@ -893,6 +900,7 @@ python -m salud.programa --tabla         # la programación del día
 | La copia a redes suelta de golpe lo que se juntó, Facebook frena la página (código 368) y se sigue insistiendo | 24 dic, al volver la llave de Meta: 14 videos por página en una tarde, casi todos en media hora; desde las 7:01 PM rechazó todo y cada corrida (también las que relanzaba el chequeo) volvía a intentar con cada video, primero los largos atrasados | A Facebook van 4 videos al día por canal, solo los nuevos de las 9 AM, 1, 5 y 9 PM (SM, 29 dic; `HORAS_FACEBOOK` en `salud/programa.py`): lo atrasado se queda en YouTube y una corrida de más no sube otro. Antes frenó con 2 por corrida (26 dic: 5 y 6 en dos horas) y con uno cada 2 horas (28 dic: Stories, tras el quinto del día). Al primer rechazo se anota en `salud/limites.py` y ese canal espera 6, 12 o 24 h sin tocar Instagram ni YouTube; el chequeo no relanza por Facebook (pruebas `CopiaARedes`, `Chequeo`) |
 | La pausa de Facebook se come un horario de más | 25 dic: la pausa de 6 h acababa a las 9:01:19 PM, la copia de las 9 arrancó unos segundos antes y no se probó hasta las 11:30 PM | La pausa termina 10 minutos antes de las 6, 12 o 24 h justas (prueba `test_la_pausa_termina_antes_del_horario_en_que_empezo`) |
 | El análisis pierde las vistas de Facebook de los videos que alguien comentó | 27 a 29 dic: dos Reels de Sports con 6,400 y 7,400 vistas salían sin dato («(#200) Missing Permissions»: la llave no puede leer comentarios de otros y Meta niega toda la consulta) | `facebook()` en `enty/analisis.py` vuelve a pedir el dato sin comentarios (prueba `test_un_video_con_comentarios_no_pierde_sus_vistas`) |
+| Instagram rechaza el archivo de Shorts que están bien («ProcessingFailedError») y salen horas tarde | Del 25 al 30 dic entraron cerca de 3 de cada 10 intentos; el 31 dic, 2 de 36: «Nubi le da las buenas noches a todos» falló en 5 corridas y «¡Kiki no deja hablar a Lumi!» en 3 | Instagram baja el video del release con su enlace en vez de recibir el archivo, que queda de respaldo. Probado el 31 dic con esos dos Shorts, sin publicar: por enlace 4 de 4, por archivo 0 de 2 (pruebas `InstagramRecibe`) |
 | La copia insiste con cada Short aunque Meta no deje usar la cuenta de Instagram | 25 dic desde las 9:06 AM: «Object with ID … does not exist» (código 100, subcódigo 33) al crear cada Reel | Al primer error de cuenta, Instagram se deja para la siguiente corrida: un intento en vez de uno por Short (prueba `test_si_la_cuenta_de_instagram_no_responde_se_intenta_una_vez_por_corrida`) |
 
 ## Errores que se corrigieron y todavía no tienen regla automática
@@ -1186,9 +1194,22 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 | Laboratorio 3D: `BALON_PEGADO_A_LA_ROPA` avisaba sin razón con manga larga: contaba el puño, que va junto a la mano que lleva el balón | 138 y 155 (31 dic) | `actuacion_lab3d.claro_a_la_ropa` mide solo la playera y el pantalón |
 | Voz: las siglas se leían como una palabra («NBA» sonaba «namba», «NFL» «laflus») | SM, 31 dic; en español y en el doblaje en inglés | `sports/pronunciacion.py` cambia el texto que se manda a la voz: letra por letra, salvo las que se leen como palabra (FIFA, NASA). Las siglas nuevas entran solas. Prueba en `tests/test_pronunciacion.py`, que revisa también los guiones en cola |
 | Voz: palabras en inglés leídas como si fueran español (strike, foul, home, out) | SM, 31 dic | lista `palabras` de `data/sports/pronunciacion.json`: cómo se le escribe cada una a la voz. El guion y los subtítulos llevan la palabra bien escrita. Una palabra nueva que suene mal se agrega ahí |
+| Stories, largos: la palabra escrita no tenía dibujo o salía con otro («Isla» sin nada, «Jugo» con una naranja) | revisión del 31 dic, «El abecedario completo»; en la cola, 19 partes de 018, 024, 026 y 028 | 15 dibujos nuevos en `enty/dibujos.py` (isla, jugo, nariz, tambor, tren, hormiga, jirafa, vaca, zapato, zorro, lobo, mesa, silla, pulpo, leon). Regla `PALABRA_SIN_DIBUJO` |
+| Stories: la ranita «suspiró» con una sonrisa enorme | «La ranita espera a su mamá»; en la cola, 110, 133 y 176 | objetos `rana_seria` y `rana_asustada`. Regla `CARA_DE_RANA` |
+| Stories: «una, dos, tres» hojitas se contaban como cinco, por las dos hojas de lirio del estanque | «La ranita espera a su mamá»; en la cola, 119 | con `hoja` entre los objetos el estanque sale sin hojas de lirio. Prueba en `tests/test_estudio.py` |
+| Sports 2D: el keirin salía en una carretera de campo | «¿Por qué una moto guía a los ciclistas?»; en la cola, 116 y 148 | `velodromo: true` o `"aire_libre"` en `carretera`; `solo: true` quita al grupo cuando alguien rueda solo. La voz que dice velódromo o keirin lo pide (`VOZ_SIN_DIBUJO`) |
+| Sports 2D: quien maneja la moto cambiaba de color de piel entre escenas | el mismo Short | usa la semilla del protagonista, igual en todo el Short |
+| Sports 2D: la voz explica la pelusa y la pelota de tenis salía lisa | «¿Por qué las pelotas de tenis tienen pelusa?» | la pelota lleva orilla de fieltro y pelitos desde 40 px de radio |
 
 ## Lo que sigue (para llegar a calidad de película)
 
+- No es un error: en los largos de Sports los números salen solos, sin palabra en español, porque el mismo video lleva el doblaje en inglés
+  (SM, 1 ene). No se vuelve a marcar ni a proponer.
+- Revisión del 31 dic, visto y sin corregir. Stories: la voz dice «hasta el camino» y el bosque no tiene camino («Alto, mira y escucha»; en la
+  cola, 140 habla del «caminito» de fresas); Kiki empuja a Enty desde muy arriba y el «pedacito» que cae es una manzana entera («Kiki empujó a Enty»);
+  en la última escena de «El abecedario completo» Nubi toca el sol y se encima con Lumi; Queso, Waffle, Yoyo y Montaña siguen siendo formas de color.
+  Sports: la K del ponche nunca se ve al revés ni en las tribunas; en los trajes de natación no se ven el traje completo ni el que va de la cintura a
+  la rodilla; al golf le faltan el búnker de arena y la rampa; las poses de los largos se repiten.
 - Revisión del 30 dic, visto y sin corregir. Sports: el del ring nunca enseña el ring ni las cuerdas; en el de los ciclistas faltan la
   caída y el masaje; «por la oscuridad» sale a pleno sol (nueve entradas); el número tapa parte de la canasta de 1891
   (`sedes._springfield`) y Naismith sale con una segunda canasta flotando; en la alberca se ven 3 carriles aunque la voz diga 10. Largo
@@ -1257,7 +1278,7 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 - Sports 2D (revisión del 22 dic): el maratón corre en pista de estadio, no en la calle; en `alberca` casi todas las escenas
   tienen el mismo encuadre.
 - Largos de Sports (revisión del 22 dic, «9 datos de los Juegos Olímpicos»): los datos con `deporte: general` salen con balón y
-  portería de fútbol, y algunos números salen sin la palabra que dice qué son.
+  portería de fútbol.
 - Sports 2D (revisión del 21 dic): el festejo sale aunque la voz diga que nadie anotó; faltan buzo, espejo de la antorcha
   y portería con cinta. Ningún control avisa si un Short pasa de 30 s («La primera bici»: 34.8 s).
 - Laboratorio 3D: faltan los modelos de `tee`, `monton_arena`, `trofeo_americano`, `balon_1930` y
@@ -1269,9 +1290,13 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (31 dic, 100%, 365 de 365). Los guiones
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (1 ene, 100%, 375 de 375). Los guiones
   nuevos lo bajan: lo que falte cada día lo dice `python -m sports.lab3d --cola`. Todavía sin dibujo si un guion lo pide: el casco de
   americano, trapear y «trabajar» fuera del hielo.
+- Laboratorio 3D, de la crítica del 1 ene, sin corregir: en la bandera de noche (176 escena 2) el cielo sale vacío, el «1976» queda a la altura de
+  las piernas y quien la señala va pegado a la orilla y toca el asta; la voz habla de una gimnasta y solo se ve la medalla (176 escena 1); en el
+  velódromo todos ruedan en la recta: no hay curva ni nadie que se caiga al frenar; quien va adelante en un `peloton` de carretera sigue cortado; quien
+  habla de pie (`accion: senalar`) junto a la pista no tiene velódromo y cuenta como faltante.
 - Laboratorio 3D, de la crítica del 31 dic, sin corregir: al presentar el balón muy cerca de la cara los ojos se cruzan y el balón tapa el
   dorsal (149 escenas 0 y 4); la `melena` vista desde atrás parece un gorro tejido (118 escena 2); la cola de caballo se levanta al manejar la
   máquina (166 escena 4); la `rabona` sigue sin jugada en 3D (ningún guion de la cola la pide).

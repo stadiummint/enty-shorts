@@ -202,6 +202,18 @@
     "publicar_en": "2027-01-01T19:00:00Z",
     "segundos": 522.9,
     "description_es": "Por qué bajaron el montículo, por qué Boston tiene un muro gigante, por qué el mánager va uniformado y por qué todos se estiran en la séptima. Once respuestas del béisbol, verificadas con dos fuentes o más.",
+    "largo": true,
+    "miniatura_puesta": true,
+    "miniatura_en": "2027-01-01T18:25:24Z"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "12-apodos-del-futbol-de-mexico-y-argentina",
+    "title_es": "¿Por qué les dicen así? 12 apodos del fútbol de México y Argentina ⚽",
+    "youtube_id": "QddLEgsiA74",
+    "publicar_en": "2027-01-02T19:00:00Z",
+    "segundos": 554.1,
+    "description_es": "Chivas, Millonarios, Xeneizes, Águilas, La Academia, La Máquina, Pumas, Cuervos y más: de dónde salió el apodo de doce equipos de México y Argentina, con dos fuentes o más por cada uno.",
     "largo": true
   }
 ]

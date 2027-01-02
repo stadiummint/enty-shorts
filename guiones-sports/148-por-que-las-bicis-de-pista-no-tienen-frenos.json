@@ -26,7 +26,8 @@
         "tipo": "pregunta"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "velodromo": true
       },
       "sonido": "silbato"
     },
@@ -38,7 +39,8 @@
       },
       "dibujo": {
         "lugar": "carretera",
-        "peloton": true
+        "peloton": true,
+        "velodromo": true
       },
       "sonido": "golpe"
     },
@@ -49,7 +51,8 @@
         "tipo": "icono"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "velodromo": true
       },
       "sonido": "redoble"
     },
@@ -60,7 +63,8 @@
         "tipo": "icono"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "velodromo": true
       },
       "sonido": "publico"
     },
@@ -71,7 +75,8 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "carretera"
+        "lugar": "carretera",
+        "velodromo": true
       },
       "sonido": "campana"
     }

@@ -1,0 +1,92 @@
+{
+  "slug": "por-que-el-palo-de-hockey-es-curvo",
+  "deporte": "hockey",
+  "tema": "inventos",
+  "title_es": "¿Por qué el palo de hockey es curvo? 🏒",
+  "title_en": "Why is a hockey stick curved? 🏒",
+  "miniatura": "El palo que se dobló",
+  "description_es": "Cuentan que Stan Mikita, de Chicago, descubrió la curva cuando se le dobló el palo en los años sesenta. Otros jugadores dijeron que ya lo hacían antes. La NHL terminó por ponerle un límite.",
+  "description_en": "The story goes that Chicago's Stan Mikita discovered the curve when his stick bent in the 1960s. Other players said they had done it before. The NHL ended up setting a limit.",
+  "hashtags": [
+    "Hockey",
+    "NHL",
+    "Inventos",
+    "DatosCuriosos"
+  ],
+  "fuentes": [
+    "https://www.nhl.com/news/sticking-to-the-story-312628480",
+    "https://www.prostockhockey.com/sticks/who-made-the-first-curved-hockey-stick",
+    "https://en.wikipedia.org/wiki/Stan_Mikita"
+  ],
+  "verificado": "2027-01-01: la historia del palo dañado de Mikita en los años sesenta, el tiro más rápido y más alto, y que Andy Bathgate la discute (NHL y Pro Stock Hockey); el límite de media pulgada en 1970 (Wikipedia y Pro Stock Hockey). Las fuentes cuentan distinto cómo se dañó: el guion dice «cuentan» y solo «se le dobló».",
+  "scenes": [
+    {
+      "narration_es": "¿Por qué el palo de hockey es curvo? Cuentan que todo empezó por accidente.",
+      "narration_en": "Why is a hockey stick curved? The story goes that it began by accident.",
+      "visual": {
+        "tipo": "pregunta"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "equipo": "blackhawks-1962"
+      },
+      "sonido": "silbato"
+    },
+    {
+      "narration_es": "En los años sesenta, a Stan Mikita, de Chicago, se le dobló el palo.",
+      "narration_en": "In the nineteen sixties, Chicago's Stan Mikita bent his stick.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "narration_es": "Tiró así, y el disco salió más rápido y más alto.",
+      "narration_en": "He shot with it anyway, and the puck flew faster and higher.",
+      "visual": {
+        "tipo": "icono"
+      },
+      "dibujo": {
+        "lugar": "objeto",
+        "objeto": "disco"
+      },
+      "sonido": "redoble"
+    },
+    {
+      "narration_es": "Él y Bobby Hull empezaron a doblarlos a propósito, hasta que la liga puso un límite.",
+      "narration_en": "He and Bobby Hull started bending them on purpose, until the league set a limit.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1970",
+        "contar": false
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "patinar",
+        "cifra": {
+          "valor": "1970",
+          "etiqueta": "LÍMITE",
+          "etiqueta_en": "LIMIT"
+        }
+      },
+      "sonido": "publico"
+    },
+    {
+      "narration_es": "Otros juraron que ya lo hacían antes. ¿Tú le crees a Mikita? Comenta.",
+      "narration_en": "Others swore they had done it before. Do you believe Mikita? Comment below.",
+      "visual": {
+        "tipo": "cierre"
+      },
+      "dibujo": {
+        "lugar": "hielo",
+        "accion": "festejar"
+      },
+      "sonido": "campana"
+    }
+  ]
+}

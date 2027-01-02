@@ -154,6 +154,7 @@
         "tipo": "grande",
         "texto": "H",
         "color": "morado",
+        "item": "hormiga",
         "sub": "Hormiga"
       },
       "enty": {
@@ -262,7 +263,7 @@
         "tipo": "grande",
         "texto": "J",
         "color": "naranja",
-        "item": "naranja",
+        "item": "jugo",
         "sub": "Jugo"
       },
       "enty": {
@@ -294,6 +295,7 @@
         "tipo": "grande",
         "texto": "J",
         "color": "naranja",
+        "item": "jirafa",
         "sub": "Jirafa"
       },
       "enty": {
@@ -348,7 +350,7 @@
       "visual": {
         "tipo": "items",
         "items": [
-          "naranja",
+          "jugo",
           "flor:rosa"
         ],
         "etiquetas": [
@@ -473,6 +475,7 @@
         "tipo": "grande",
         "texto": "V",
         "color": "verde",
+        "item": "vaca",
         "sub": "Vaca"
       },
       "enty": {
@@ -587,6 +590,7 @@
         "tipo": "grande",
         "texto": "Z",
         "color": "rojo",
+        "item": "zapato",
         "sub": "Zapato"
       },
       "enty": {
@@ -602,6 +606,7 @@
         "tipo": "grande",
         "texto": "Z",
         "color": "rojo",
+        "item": "zorro",
         "sub": "Zorro"
       },
       "enty": {
@@ -1173,7 +1178,7 @@
       "visual": {
         "tipo": "items",
         "items": [
-          "naranja",
+          "jugo",
           "flor:rosa",
           "pelota:azul"
         ],
@@ -1346,7 +1351,7 @@
         "tipo": "grande",
         "texto": "J",
         "color": "naranja",
-        "item": "naranja",
+        "item": "jugo",
         "sub": "Jugo"
       },
       "enty": {

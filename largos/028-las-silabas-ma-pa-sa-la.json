@@ -190,6 +190,7 @@
         "tipo": "grande",
         "texto": "me",
         "color": "rojo",
+        "item": "mesa",
         "sub": "Mesa"
       },
       "enty": {
@@ -237,6 +238,7 @@
         "tipo": "grande",
         "texto": "mu",
         "color": "rojo",
+        "item": "vaca",
         "sub": "¡Muuu!"
       },
       "enty": {
@@ -386,6 +388,7 @@
         "tipo": "grande",
         "texto": "pu",
         "color": "azul",
+        "item": "pulpo",
         "sub": "Pulpo"
       },
       "enty": {
@@ -504,6 +507,7 @@
         "tipo": "grande",
         "texto": "si",
         "color": "verde",
+        "item": "silla",
         "sub": "Silla"
       },
       "enty": {
@@ -593,6 +597,7 @@
         "tipo": "grande",
         "texto": "le",
         "color": "morado",
+        "item": "leon",
         "sub": "León"
       },
       "enty": {
@@ -623,6 +628,7 @@
         "tipo": "grande",
         "texto": "lo",
         "color": "morado",
+        "item": "lobo",
         "sub": "Lobo"
       },
       "enty": {

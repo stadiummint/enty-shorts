@@ -123,6 +123,38 @@ class Estudio(unittest.TestCase):
                 with mock.patch.object(largo, "load", return_value=ep):
                     self.assertEqual(bool(calidad.revisar_largo(Path("x.json"))), mal, (voz, s))
 
+    def test_la_palabra_lleva_su_dibujo(self):
+        """31 dic, «El abecedario completo»: «Isla» sin dibujo y «Jugo» con una naranja."""
+        from enty import calidad, dibujos, largo
+        casos = [({"tipo": "grande", "sub": "Isla"}, "I de isla.", True), ({"tipo": "grande", "sub": "Isla", "item": "isla"}, "I de isla.", False),
+                 ({"tipo": "items", "items": ["naranja"], "etiquetas": ["Jugo"]}, "Jota de jugo.", True),
+                 ({"tipo": "grande", "sub": "Jugo", "item": "naranja"}, "Su dibujo es una naranja para hacer jugo.", False),
+                 ({"tipo": "grande", "sub": "Naranja", "item": "globo:naranja"}, "El color naranja.", False),
+                 ({"tipo": "grande", "sub": "León", "item": "leon"}, "Le de león.", False)]
+        for vis, voz, mal in casos:
+            with mock.patch.object(largo, "load", return_value={"slug": "x", "partes": [{"texto": voz, "visual": vis}]}):
+                self.assertEqual(bool(calidad.revisar_largo(Path("x.json"))), mal, vis)
+        for n in dibujos.THINGS:
+            self.assertGreater(dibujos.imagen(n, 60).getbbox()[2], 20, n)
+
+    def test_la_cara_de_la_ranita(self):
+        """31 dic, «La ranita espera a su mamá»: «suspiró» con una sonrisa enorme."""
+        from enty import calidad
+        for voz, cara in (("La ranita suspiró.", "rana_seria"), ("¡Uy! La ranita se asustó.", "rana_asustada"), ("La ranita saltó.", "rana")):
+            for n in ("rana", "rana_seria", "rana_asustada"):
+                mal = [e for e in calidad.revisar_voz({"narration_es": voz, "objetos": [{"nombre": n, "x": .7}]}) if "RANA" in e or "rana" in e]
+                self.assertEqual(bool(mal), cara != "rana" and n != cara, (voz, n))
+
+    def test_las_hojitas_se_pueden_contar(self):
+        """31 dic: las dos hojas de lirio del estanque se sumaban a las hojitas del cuento."""
+        args = ("estanque", "dia", 7, False, (), "", .2)
+        self.assertNotEqual(estudio._capas(*args)["suelo"].img.tobytes(), estudio._capas(*args, False)["suelo"].img.tobytes())
+        with mock.patch.object(estudio, "_capas", wraps=estudio._capas) as capas:
+            for objeto, lirios in (("hoja", False), ("pelota", True)):
+                estudio.scene_frame({"escenario": {"lugar": "estanque"}, "personajes": [{"nombre": "lumi", "x": .3}],
+                                     "objetos": [{"nombre": objeto, "x": .7, "lugar": "suelo"}]}, 1.0, 3.0, 0)
+                self.assertEqual(capas.call_args.args[7], lirios, objeto)
+
     def test_tito_se_mete_en_su_casita(self):
         """29 dic: «Tito escondió la cabecita» con la cabeza de fuera."""
         from enty import calidad

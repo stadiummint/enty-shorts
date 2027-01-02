@@ -100,7 +100,8 @@ Todo va programado: cada Short recibe un horario libre (7:00, 9:00, 11:00, 15:00
 programado a esa hora y se guarda como `publicar_en` en `data/historial.json`. El flujo **"Copiar a Facebook e Instagram"**
 (`.github/workflows/redes.yml`) corre un minuto después y sube como Reel a Instagram el que
 acaba de salir (`python -m enty.redes`). A Facebook van 4 videos al día por canal, solo los nuevos de las 9 AM, 1, 5 y 9 PM
-(`HORAS_FACEBOOK` en `salud/programa.py`): con más, Facebook frena la página. Los .mp4 se guardan en el release `videos` del repositorio.
+(`HORAS_FACEBOOK` en `salud/programa.py`): con más, Facebook frena la página. Los .mp4 se guardan en el release `videos` del repositorio, y de ahí
+los baja Instagram con su enlace público; si falla, se le sube el archivo.
 Para volver a la aprobación manual: variable de Actions `ENTY_AUTO_SCHEDULE=0`.
 
 Necesita el secreto `META_PAGE_TOKEN` (token de página que no caduca, sacado del Explorador de la API Graph).

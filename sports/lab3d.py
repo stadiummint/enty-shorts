@@ -53,7 +53,7 @@ def deporte_de(plan: dict, deporte: str) -> str:
 ACCIONES = {"pensar", "senalar", "presentar", "sostiene", "festejar", "juntos"}
 DE_UN_LUGAR = {"croquet": ("golf",), "lanzar": ("diamante", "pista", "estadio"), "trabajar": ("hielo",), "maquina": ("hielo",), "olfatear": ("parque",)}       # acciones que solo tienen sentido en su lugar
 JUGADA = {None, "patear", "correr", "patinar"}
-CON_NOMBRE = {"cuauhtemina", "panenka", "chilena"}       # las jugadas de futbol con nombre propio que ya se ven (sports/jugadas_lab3d.py)
+CON_NOMBRE = {"cuauhtemina", "panenka", "chilena", "maroma"}       # las jugadas de futbol con nombre propio que ya se ven (sports/jugadas_lab3d.py)
 ESTILOS = {"", "crol", "pecho", "espalda", "mariposa"}         # cómo se nada (sports/alberca_lab3d.py); "" es el crol de siempre
 
 
@@ -348,10 +348,11 @@ PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
 SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 AREAS = {"media_luna", "sin_punto"}    # lo que `area` pide de las rayas de la portería (sports/futbol_lab3d.py)
+VELODROMOS = (True, "aire_libre")      # la pista de madera, bajo techo o con cielo (sports/velodromo_lab3d.py)
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)
 # campos del dibujo que el laboratorio ya respeta
 CAMPOS = {"lugar", "accion", "objeto", "cifra", "grupo", "pais", "noche", "camiseta", "superficie", "numero", "arco", "pelo", "niebla", "items", "unidad", "porteria", "moto", "titulo", "marcador",
-          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico", "estilo", "area", "peloton"}
+          "persona", "acompana", "equipo", "rival", "gorro", "sede", "vista", "titulo_periodico", "estilo", "area", "peloton", "velodromo", "solo"}
 
 
 # ---------------------------------------------------------------- el tiro de fútbol, en segundos
@@ -468,7 +469,7 @@ def espera_antes(de_jugada: dict, f0: int, fps: int) -> list:
 
 # ---------------------------------------------------------------- las jugadas con nombre: su velocidad y su repetición
 
-LENTA = {"cuauhtemina": 0.32, "panenka": 0.5, "chilena": 0.30}      # a qué velocidad va la cámara lenta de cada una
+LENTA = {"cuauhtemina": 0.32, "panenka": 0.5, "chilena": 0.30, "maroma": 0.34}      # a qué velocidad va la cámara lenta de cada una
 
 
 def reloj_jugada(accion: str, frames: int, fps: int) -> tuple[dict, int]:
@@ -487,8 +488,8 @@ def reloj_jugada(accion: str, frames: int, fps: int) -> tuple[dict, int]:
             a, b = next((a, b) for a, b in zip(tramos, tramos[1:]) if t <= b[0])
             out[f] = a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0])
         return out, frames + 1
-    entera = {"cuauhtemina": 2.05, "panenka": 2.75}[accion]
-    vuelve = {"cuauhtemina": 0.62, "panenka": 1.30}[accion]              # desde dónde se repite
+    entera = {"cuauhtemina": 2.05, "panenka": 2.75, "maroma": 2.75}[accion]
+    vuelve = {"cuauhtemina": 0.62, "panenka": 1.30, "maroma": 0.55}[accion]              # desde dónde se repite
     corte = frames + 1 if frames / fps < entera + 1.2 else int(round(entera * fps)) + 1
     return {f: (f - 1) / fps if f < corte else vuelve + (f - corte) / fps * lenta for f in range(1, frames + 1)}, corte
 
@@ -501,7 +502,8 @@ def _suenan(accion: str, dur: float) -> list:
     def cuando(t):
         return next((round((f - 1) / fps, 3) for f in sorted(reloj) if f < corte and reloj[f] >= t), None)
     pasa = {"cuauhtemina": [("toc", 0.95, 0.25), ("publico", 1.55, 0.25)], "panenka": [("patada", 1.0, 0.25), ("red", 2.4, 0.25), ("publico", 2.4, 0.25)],
-            "chilena": [("patada", 0.0, 0.35), ("publico", 0.15, 0.28)]}[accion]
+            "chilena": [("patada", 0.0, 0.35), ("publico", 0.15, 0.28)],
+            "maroma": [("publico", 0.05, 0.25), ("toc", 1.48, 0.3)]}[accion]
     return [(q, cuando(t), v) for q, t, v in pasa if cuando(t) is not None]
 
 
@@ -740,6 +742,10 @@ def faltantes(plan: dict, deporte: str) -> list[str]:
         out.append(f"área {plan['area']}")
     if plan.get("peloton") and (lugar != "carretera" or plan.get("moto")):
         out.append("campo peloton")
+    if plan.get("velodromo") and (lugar != "carretera" or plan["velodromo"] not in VELODROMOS or plan.get("arco") or accion not in JUGADA):
+        out.append("campo velodromo")
+    if plan.get("solo") and (lugar != "carretera" or plan.get("moto") or plan.get("peloton")):
+        out.append("campo solo")
     out += _falta_elenco(plan, deporte)
     for k in sorted(set(plan) - CAMPOS - {"cifra"}):
         out.append(f"campo {k}")
@@ -770,6 +776,18 @@ def hielo(voz: str, plan: dict) -> str | None:
         return "pintura"
     if lugar == "objeto" and plan.get("objeto") == "disco" and re.search(r"\bnegro\b.*\bblanco\b|\bblanco\b.*\bnegro\b", voz):
         return "contraste"
+    return None
+
+
+def velodromo(voz: str) -> str | None:
+    """De qué habla la voz en el velódromo (sports/velodromo_lab3d.py): el manubrio sin frenos, los pedales que giran con la
+    rueda o las piernas que la detienen. Salía la misma carrera en las cinco escenas (crítica del 1 ene, 148)."""
+    if re.search(r"\bpiernas\b.*\bpedales\b|\bbajar la velocidad\b", voz):
+        return "piernas"
+    if re.search(r"\bpedal(?:es|ear)\b.*\brueda\b|\brueda\b.*\bpedal(?:es|ear)\b|\bpiñ[óo]n fijo\b", voz):
+        return "pedales"
+    if re.search(r"\b(?:no tienen|sin|no llevan) frenos?\b", voz):
+        return "sin_frenos"
     return None
 
 
@@ -804,6 +822,8 @@ def plan_3d(sc: dict, idx: int, deporte: str, slug: str = "", sigue: dict | None
         plan["riego"] = True                # la voz dice que riegan la cancha: se ve la manguera, el agua y la arcilla mojada
     if deporte == "hockey" and hielo(sc.get("narration_es", "").lower(), plan):
         plan["aparato"] = hielo(sc.get("narration_es", "").lower(), plan)
+    if plan.get("lugar") == "carretera" and plan.get("velodromo") and not plan.get("cifra") and velodromo(sc.get("narration_es", "").lower()):
+        plan["aparato"] = velodromo(sc.get("narration_es", "").lower())
     if plan.get("lugar") == "lodo" and not plan.get("cifra"):
         voz = sc.get("narration_es", "").lower()
         if re.search(r"\btacos\b", voz):

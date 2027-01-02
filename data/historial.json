@@ -308,7 +308,9 @@
     "description_es": "¿Tu peque se preocupa cuando las cosas cambian? Nubi cree que el árbol está triste porque se le caen las hojas, y descubre la magia del otoño. Un cuento corto sobre los cambios.",
     "publicar_en": "2026-12-20T13:00:00Z",
     "segundos": 35.0,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "17881827117582039",
+    "atrasado_en": "2027-01-01T16:25:45Z"
   },
   {
     "date": "2026-12-19",
@@ -321,7 +323,9 @@
     "description_es": "¿Cómo terminar el día con calma? Enty da las buenas noches a cada amigo y agradece lo bonito del día. Un cuento tranquilo para antes de dormir.",
     "publicar_en": "2026-12-20T15:00:00Z",
     "segundos": 31.6,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18051539315839172",
+    "atrasado_en": "2027-01-01T23:03:21Z"
   },
   {
     "date": "2026-12-19",
@@ -838,10 +842,11 @@
     "description_es": "¿Cómo acompañamos a alguien que está triste? Nubi no sabe qué decirle a Tito, así que se queda cerquita. Un cuento tierno sobre la empatía.",
     "publicar_en": "2026-12-25T17:00:00Z",
     "segundos": 37.5,
-    "miniatura_en": "2026-12-25T16:25:50Z",
+    "miniatura_en": "2027-01-02T02:40:20Z",
     "miniatura_429_en": "2026-12-25T16:25:50Z",
     "en_lista": true,
-    "instagram_id": "17928750012449636"
+    "instagram_id": "17928750012449636",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-25",
@@ -854,10 +859,11 @@
     "description_es": "¿En su casa también piden «uno más» a la hora de dormir? Enty quiere otro cuento y Tito le enseña que los cuentos esperan hasta mañana. Ideal para leer antes de dormir.",
     "publicar_en": "2026-12-25T21:00:00Z",
     "segundos": 36.3,
-    "miniatura_en": "2026-12-25T20:25:21Z",
+    "miniatura_en": "2027-01-01T12:40:24Z",
     "miniatura_429_en": "2026-12-25T20:25:21Z",
     "en_lista": true,
-    "instagram_id": "17992978158092105"
+    "instagram_id": "17992978158092105",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-25",
@@ -1584,6 +1590,126 @@
     "youtube_id": "6pH7RUcneEo",
     "description_es": "¿A tu peque le cuesta despedirse de mamá o papá? Una ranita espera junto al estanque y Tito la acompaña hasta que vuelve su mamá. Ideal para la guardería y el kínder.",
     "publicar_en": "2027-01-01T03:00:00Z",
-    "segundos": 35.6
+    "segundos": 35.6,
+    "miniatura_en": "2027-01-01T02:25:24Z",
+    "miniatura_puesta": true,
+    "facebook_id": "1012862661903979",
+    "en_lista": true,
+    "instagram_id": "18113374511457659"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "nubi-no-sabe-cual-escoger",
+    "title_es": "¿La concha rosa o la azul, Nubi? 🐚",
+    "theme": "escoger con calma",
+    "setting": "la playa",
+    "moral_es": "escoger es más fácil cuando escuchas lo que te hace sonreír",
+    "youtube_id": "J-KS5yz-Ajg",
+    "description_es": "¿A tu peque le cuesta decidirse? Nubi encontró dos conchas preciosas y solo se lleva una. Un cuento para aprender a escoger con calma y quedarse contento.",
+    "publicar_en": "2027-01-01T13:00:00Z",
+    "segundos": 43.2,
+    "miniatura_en": "2027-01-01T12:25:27Z",
+    "miniatura_puesta": true,
+    "en_lista": true,
+    "instagram_id": "18124623950102785"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "la-estrella-que-respira",
+    "title_es": "La estrella que respira con Enty ⭐",
+    "theme": "respirar para dormir",
+    "setting": "el bosque de noche",
+    "moral_es": "respirar despacito llama al sueño",
+    "youtube_id": "8Mv1viqaPuU",
+    "description_es": "¿A tu peque le cuesta calmarse en la noche? Enty y Lumi respiran junto a una estrella, adentro y afuera, hasta que llega el sueño. Un cuento tranquilo para hacerlo juntos en la cama.",
+    "publicar_en": "2027-01-01T15:00:00Z",
+    "segundos": 42.2,
+    "miniatura_en": "2027-01-01T14:25:24Z",
+    "miniatura_puesta": true,
+    "facebook_id": "1837973423948382",
+    "en_lista": true,
+    "instagram_id": "18231601339337734"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "tito-esconde-una-manzana",
+    "title_es": "¿Por qué Tito esconde una manzana? 🍎",
+    "theme": "guardar para después",
+    "setting": "la nieve",
+    "moral_es": "guardar un poquito hoy ayuda más tarde",
+    "youtube_id": "YsX6zxFfidU",
+    "description_es": "¿Tu peque quiere todo ahorita? Tito guarda su manzana para después y Kiki no entiende por qué. Un cuento gracioso sobre guardar un poquito y compartirlo en el momento justo.",
+    "publicar_en": "2027-01-01T17:00:00Z",
+    "segundos": 38.1,
+    "miniatura_en": "2027-01-01T16:25:24Z",
+    "miniatura_puesta": true,
+    "instagram_id": "17920395666581551",
+    "en_lista": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "un-abrazo-en-una-hoja",
+    "title_es": "¡Lumi manda un abrazo por el aire! 🍃",
+    "theme": "mandar cariño de lejos",
+    "setting": "la colina al atardecer",
+    "moral_es": "el cariño llega aunque estemos lejos",
+    "youtube_id": "7hcXspkS0L8",
+    "description_es": "¿Tu peque extraña a los abuelitos que viven lejos? Lumi quiere mandarle un abrazo a su abuelita y sus amigos le ayudan. Un cuento lleno de cariño para verlo en familia.",
+    "publicar_en": "2027-01-01T21:00:00Z",
+    "segundos": 31.0,
+    "miniatura_en": "2027-01-01T20:25:23Z",
+    "miniatura_puesta": true,
+    "instagram_id": "18142907987503399",
+    "en_lista": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "tito-no-quiere-despertar",
+    "title_es": "¡Tito no se quiere despertar! 🌻",
+    "theme": "despertar con calma",
+    "setting": "los girasoles",
+    "moral_es": "despertar poquito a poquito empieza bien el día",
+    "youtube_id": "FSujZOa_A_k",
+    "description_es": "¿En tu casa cuesta trabajo despertar por las mañanas? Kiki quiere que Tito se levante ya, y Enty conoce un truco más suavecito. Un cuento para empezar el día con una risa.",
+    "publicar_en": "2027-01-01T23:00:00Z",
+    "segundos": 35.0,
+    "miniatura_en": "2027-01-01T22:25:23Z",
+    "miniatura_puesta": true,
+    "facebook_id": "3031605240534856",
+    "instagram_id": "18152236624589200",
+    "en_lista": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "como-se-llama-la-ranita",
+    "title_es": "¿Cómo se llama la ranita, Kiki? 🐸",
+    "theme": "aprender el nombre de alguien",
+    "setting": "el estanque",
+    "moral_es": "llamar a alguien por su nombre lo hace sentir especial",
+    "youtube_id": "588S28zmb1s",
+    "description_es": "¿A tu peque le cuesta acercarse a alguien nuevo? Kiki le grita «¡oye, tú!» a una ranita, hasta que descubre una pregunta muy sencilla. Un cuento sobre el respeto y los nombres.",
+    "publicar_en": "2027-01-02T01:00:00Z",
+    "segundos": 37.3,
+    "miniatura_en": "2027-01-02T00:25:30Z",
+    "miniatura_puesta": true,
+    "instagram_id": "18126760913074087",
+    "en_lista": true
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "enty-no-quiere-banarse",
+    "title_es": "¡Enty no quiere bañarse! 🛁",
+    "theme": "la hora del baño",
+    "setting": "el jardín al atardecer",
+    "moral_es": "bañarse puede ser la parte más divertida del día",
+    "youtube_id": "Hrwa5F8Tn7g",
+    "description_es": "¿En tu casa la hora del baño es una batalla? Enty dice que no, que no y que no, hasta que Nubi convierte el baño en juego. Un cuento con burbujas para cuidar nuestro cuerpo.",
+    "publicar_en": "2027-01-02T03:00:00Z",
+    "segundos": 38.6,
+    "miniatura_en": "2027-01-02T02:25:21Z",
+    "miniatura_puesta": true,
+    "facebook_id": "1541821761378982",
+    "instagram_id": "18126630593075729",
+    "en_lista": true
   }
 ]

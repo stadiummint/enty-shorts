@@ -1259,6 +1259,17 @@ def objeto(ctx, nombre: str, x, y, tam, t, titulo: str = ""):
     elif nombre.startswith("pelota_tenis"):   # pelota_tenis (amarilla), pelota_tenis_blanca, pelota_tenis_negra
         color = COLOR_TENIS.get(nombre.rsplit("_", 1)[-1], COLOR_TENIS["tenis"])
         circulo(ctx, x, y, tam, color, max(4, tam * 0.07))
+        # la pelusa: orilla de fieltro y pelitos adentro (31 dic, «¿Por qué tienen pelusa?»)
+        pelos = [k * 2 * math.pi / 72 for k in range(72 if tam >= 40 else 0)]
+        for desde, hasta, ancho, tono in ((0.99, 1.085, 0.075, TINTA), (0.90, 1.035, 0.040, color)):
+            for k, g in enumerate(pelos):
+                fin = hasta + 0.025 * (k % 3)
+                miembro(ctx, x + math.cos(g) * tam * desde, y + math.sin(g) * tam * desde,
+                        x + math.cos(g + 0.07) * tam * fin, y + math.sin(g + 0.07) * tam * fin, tam * ancho, tono, 0)
+        for k in range(26 if pelos else 0):
+            g, d = k * 2.4, tam * 0.80 * math.sqrt((k + 0.5) / 26)
+            px, py = x + math.cos(g) * d, y + math.sin(g) * d
+            miembro(ctx, px, py, px + tam * 0.05, py - tam * 0.07, tam * 0.022, tuple(c * 0.80 for c in color), 0)
         for lado in (-1, 1):
             ctx.new_path()
             ctx.arc(x + lado * tam * 1.3, y, tam * 0.95, math.pi * (0.7 if lado > 0 else -0.3), math.pi * (1.3 if lado > 0 else 0.3))
@@ -2073,6 +2084,53 @@ def fondo_carretera(ctx, t):
         ctx.rectangle(k * 200 - off, H * 0.8 - 6, 110, 12)
         ctx.set_source_rgb(1, 1, 1)
         ctx.fill()
+
+
+def fondo_velodromo(ctx, t, al_aire_libre: bool = False):
+    """La pista de madera, bajo techo o al aire libre (la de Ciudad de México en 1972): el keirin y las bicis sin frenos salían en una carretera de campo (31 dic)."""
+    arriba = ((0.42, 0.74, 0.96), (0.80, 0.93, 0.99)) if al_aire_libre else ((0.20, 0.30, 0.52), (0.36, 0.50, 0.74))
+    gradiente_v(ctx, 0, 0, W, H * 0.5, *arriba)
+    for k in range(0 if al_aire_libre else 4):             # lámparas del techo
+        ctx.new_path()
+        rect_r(ctx, 70 + k * 260, H * 0.245, 160, 20, 10)
+        relleno(ctx, (1.0, 0.97, 0.80), 5)
+    r = random.Random(8)
+    for fila in range(3):                                  # gradas con público, quietas al fondo
+        y = H * (0.445 + 0.042 * fila)
+        ctx.rectangle(0, y, W, H * 0.045)
+        ctx.set_source_rgb(0.24 + 0.05 * fila, 0.30 + 0.05 * fila, 0.48 + 0.05 * fila)
+        ctx.fill()
+        for k in range(15):
+            x = 10 + k * 76 + 38 * (fila % 2)
+            circulo(ctx, x, y + 26 + math.sin(t * 5 + k * 1.7 + fila) * 4, 21, r.choice(PIELES), 4)
+    ctx.rectangle(0, H * 0.565, W, H * 0.03)
+    ctx.set_source_rgb(0.34, 0.40, 0.58)
+    ctx.fill()
+    ctx.new_path()                                         # la pista sube al fondo: es la curva con peralte
+    ctx.move_to(-20, H * 0.585)
+    ctx.curve_to(W * 0.3, H * 0.572, W * 0.7, H * 0.572, W + 20, H * 0.585)
+    ctx.line_to(W + 20, H * 0.925)
+    ctx.line_to(-20, H * 0.925)
+    ctx.close_path()
+    relleno(ctx, (0.89, 0.70, 0.44), 7)
+    off = (t * 700) % 190                                  # las tablas pasan: se ve que van rápido
+    for k in range(-1, W // 190 + 3):
+        for j, y in enumerate((0.605, 0.66, 0.72, 0.785, 0.85)):
+            x = k * 190 - off + 80 * (j % 2)
+            ctx.move_to(x, H * y)
+            ctx.line_to(x + 105, H * y)
+            ctx.set_source_rgba(0.60, 0.42, 0.22, 0.45)
+            ctx.set_line_width(5)
+            ctx.stroke()
+    for y, color, grosor in ((0.69, (0.16, 0.36, 0.78), 12), (0.872, (0.82, 0.16, 0.18), 12), (0.902, (0.10, 0.10, 0.14), 12)):
+        ctx.move_to(0, H * y)                              # línea azul, roja (sprint) y negra (la que mide la vuelta)
+        ctx.line_to(W, H * y)
+        ctx.set_source_rgb(*color)
+        ctx.set_line_width(grosor)
+        ctx.stroke()
+    ctx.rectangle(0, H * 0.925, W, H * 0.03)               # la franja azul de la orilla
+    relleno(ctx, (0.30, 0.66, 0.92), 6)
+    gradiente_v(ctx, 0, H * 0.958, W, H * 0.042, (0.62, 0.66, 0.74), (0.52, 0.56, 0.64))
 
 
 def arco_triunfo(ctx, x, piso, w):
@@ -2979,7 +3037,10 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                 if i == 0:
                     objeto(ctx, "disco", px + lado * 100, py + 6, 30, t)
     elif lugar == "carretera":
-        fondo_carretera(ctx, t)
+        if plan.get("velodromo") and not lugar_real():
+            fondo_velodromo(ctx, t, plan["velodromo"] == "aire_libre")
+        else:
+            fondo_carretera(ctx, t)
         if not lugar_real() and plan.get("arco"):
             arco_triunfo(ctx, W * 0.5, H * 0.7, 430)
         # el protagonista del Short: de amarillo, o con la camiseta que diga el guion (`lunares`: el mejor escalador)
@@ -2996,7 +3057,7 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
                 g = Persona(semilla + 200 + i, CAMISETAS[otras[i % 3]])
                 ciclista(ctx, g, W * (0.02 + 0.215 * (i % 5) + 0.10 * fila) + math.sin(t * 1.5 + i) * 8,
                          H * (0.745 + 0.05 * fila), 56 + 5 * fila, t + i * 0.3, list(CAMISETAS.values())[i % 7])
-        for i, dx in enumerate((-0.55, 0.15, -0.2) if not plan.get("peloton") else ()):   # el grupo atrás y el de amarillo adelante
+        for i, dx in enumerate((-0.55, 0.15, -0.2) if not (plan.get("peloton") or plan.get("solo")) else ()):   # el grupo atrás y el de amarillo adelante
             x = W * (0.5 + dx) + math.sin(t * 1.5 + i) * 20
             if plan.get("acompana") and i == 1:            # el rival con nombre se dibuja aparte, más cerca
                 continue
@@ -3009,7 +3070,8 @@ def dibujar_escena(plan: dict, t: float, dur: float, idx: int, semilla: int, idi
             ciclista(ctx, gente[1], W * 0.29 + math.sin(t * 1.3) * 18, H * 0.84, 72, t + 0.4, (0.2, 0.35, 0.8))
         ciclista(ctx, lider, W * (0.30 if moto else 0.46 if plan.get("peloton") else 0.68) + math.sin(t) * (12 if moto else 25), H * 0.9, 78, t)
         if moto:
-            ciclista(ctx, Persona(semilla + 50, CAMISETAS["naranja"], ""), W * 0.74 + math.sin(t * 0.8) * 12, H * 0.9, 74, t, moto=True)
+            # quien maneja la moto es la misma persona en todo el Short (31 dic: cambiaba de piel de una escena a otra)
+            ciclista(ctx, Persona((semilla if prota is None else prota) + 50, CAMISETAS["naranja"], ""), W * 0.74 + math.sin(t * 0.8) * 12, H * 0.9, 74, t, moto=True)
     elif lugar == "fabrica":
         fondo_fabrica(ctx, t)
         n = int(plan.get("grupo", 3))

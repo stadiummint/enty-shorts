@@ -1,0 +1,204 @@
+{
+  "slug": "kiki-esta-aburrida",
+  "theme": "aburrirse y tener ideas",
+  "setting": "el bosque",
+  "moral_es": "del aburrimiento nacen ideas divertidas",
+  "title_es": "¡Qué aburrimiento, Kiki! 🥱",
+  "title_en": "Kiki Is So Bored! 🥱",
+  "description_es": "¿Tu peque dice «estoy aburrido»? Kiki descubre que después del aburrimiento llega una idea. Un cuento sobre imaginar con lo que tienes a la mano.",
+  "description_en": "Does your child ever say \"I'm bored\"? Kiki discovers that right after boredom comes an idea. A story about playing with whatever is around you.",
+  "scenes": [
+    {
+      "narration_es": "—¡Qué aburrimiento! —gritó Kiki—. ¡No hay nada, nada que hacer!",
+      "narration_en": "\"I'm so bored!\" shouted Kiki. \"There's nothing, nothing to do!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "sonido": "zum",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "Ya había volado. Ya había cantado. ¡Y apenas era de mañana!",
+      "narration_en": "She had already flown. She had already sung. And it was still morning!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.5,
+          "expresion": "triste",
+          "accion": "volar",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": []
+    },
+    {
+      "narration_es": "—¡Qué suerte! —dijo Tito—. Cuando te aburres, viene una idea. Espérala.",
+      "narration_en": "\"Lucky you!\" said Tito. \"When you're bored, an idea is on its way. Wait for it.\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "tito",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.26,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "tito",
+          "x": 0.74,
+          "expresion": "feliz",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [],
+      "habla": "tito"
+    },
+    {
+      "narration_es": "Kiki esperó. Miró una hoja. Miró una piedra. Y de pronto… ¡pop!",
+      "narration_en": "Kiki waited. She looked at a leaf. She looked at a stone. And then… pop!",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.24,
+          "expresion": "sorpresa",
+          "accion": "volar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.56,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "verde"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.8,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "pop"
+    },
+    {
+      "narration_es": "—¡La hoja es mi sombrero y la piedra, mi tambor! ¡Tan, tan!",
+      "narration_en": "\"The leaf is my hat and the stone is my drum! Rum-pum-pum!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.34,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.34,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.72,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "tambor",
+      "habla": "kiki"
+    },
+    {
+      "narration_es": "—¿Jugamos, Kiki? —preguntó Enty. —¡Espera! ¡Ahora estoy ocupadísima!",
+      "narration_en": "\"Want to play, Kiki?\" asked Enty. \"Hold on! Now I'm super busy!\"",
+      "escenario": {
+        "lugar": "bosque",
+        "hora": "dia",
+        "clima": "despejado"
+      },
+      "protagonista": "kiki",
+      "personajes": [
+        {
+          "nombre": "kiki",
+          "x": 0.28,
+          "expresion": "risa",
+          "accion": "bailar",
+          "mirar": "derecha",
+          "tamano": "normal"
+        },
+        {
+          "nombre": "enty",
+          "x": 0.76,
+          "expresion": "risa",
+          "accion": "quieto",
+          "mirar": "izquierda",
+          "tamano": "normal"
+        }
+      ],
+      "objetos": [
+        {
+          "nombre": "hoja",
+          "x": 0.28,
+          "tamano": "normal",
+          "lugar": "cabeza",
+          "color": "verde"
+        },
+        {
+          "nombre": "piedra",
+          "x": 0.52,
+          "tamano": "normal",
+          "lugar": "suelo"
+        }
+      ],
+      "sonido": "boing",
+      "habla": "kiki"
+    }
+  ]
+}

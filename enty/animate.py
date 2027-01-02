@@ -119,7 +119,7 @@ PISO_OBJETO = GROUND_Y + 210   # donde se apoya un objeto: un poco más cerca qu
 CAJA_OBJETO = {"semilla": (45, 106), "manzana": (60, 142), "pelota": (64, 124), "regalo": (64, 165), "estrella": (62, 134),
                "flor": (64, 210), "hongo": (100, 146), "hoja": (72, 122), "cometa": (74, 264), "piedra": (90, 100),
                "fresa": (54, 130), "concha": (54, 62), "libro": (84, 114), "libro_cerrado": (88, 62), "farol": (60, 185), "corazon": (76, 142),
-               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "casita_hojas": (150, 250),
+               "castillo": (150, 280), "catarina": (45, 92), "rana": (72, 125), "rana_seria": (72, 125), "rana_asustada": (72, 125), "casita_hojas": (150, 250),
                "cangrejo": (176, 199), "flor_marchita": (112, 184), "flor_cerrada": (50, 215), "manzana_mordida": (60, 142), "media_fresa": (54, 130), "cometa_sin_cola": (74, 264),
                **{f"sombra_{n}": (170, 300) for n in ("conejo", "mariposa", "enty", "lumi", "nubi", "tito", "kiki")}}   # con su luz
 
