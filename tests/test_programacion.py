@@ -223,7 +223,8 @@ class Pendientes(unittest.TestCase):
 
     def test_sports_no_graba_voces(self):
         from sports import preparar
-        with mock.patch.object(limites, "hasta", return_value=datetime.now(UTC) + timedelta(hours=2)), \
+        from salud import refrescar
+        with mock.patch.object(refrescar, "al_dia"), mock.patch.object(limites, "hasta", return_value=datetime.now(UTC) + timedelta(hours=2)), \
                 redirect_stdout(io.StringIO()):
             self.assertEqual(preparar.elegidos(), [])
 

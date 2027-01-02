@@ -51,6 +51,26 @@ class Reparto(EnCarpeta):
         self.assertEqual(self._elegidos(guiones, True), ["bueno"])
 
 
+class SegundaTanda(EnCarpeta):
+    def test_elige_con_el_historial_de_main_y_no_con_el_de_cuando_la_lanzaron(self):
+        """La tanda de las 3 AM espera a que acabe la primera, pero su copia del repositorio es de las 3 AM: sin traer el historial
+        volvía a preparar y renderizar los Shorts de la primera, y los suyos salían en 2D."""
+        from sports import preparar
+        guiones = self.out / "guiones"
+        guiones.mkdir()
+        for n in range(110, 120):
+            (guiones / f"{n}-x.json").write_text(json.dumps({"slug": f"s{n}"}), encoding="utf-8")
+        historial = self.out / "historial.json"
+        historial.write_text("[]", encoding="utf-8")
+
+        def de_main(ruta):                    # lo que subió la primera tanda mientras esta esperaba
+            ruta.write_text(json.dumps([{"slug": f"s{n}", "youtube_id": "x", "date": "2027-01-01"} for n in range(110, 114)]), encoding="utf-8")
+        from salud import limites, refrescar
+        with mock.patch.object(config, "GUIONES", guiones), mock.patch.object(config, "HISTORY_FILE", historial), \
+                mock.patch.object(limites, "en_pausa", return_value=False), mock.patch.object(refrescar, "al_dia", de_main):
+            self.assertEqual([p.name[:3] for p in preparar.elegidos()], ["114", "115", "116", "117", "118"])
+
+
 class Respaldo(EnCarpeta):
     def _trozos(self, slug: str, cuadros: list[int]) -> None:
         d = graficos.carpeta_3d(slug, 0) / "trozos"
