@@ -74,6 +74,10 @@ python -m enty.validar cuentos/001-kiki-fresa.json
 python -m enty --cuento cuentos/001-kiki-fresa.json --no-publish
 ```
 
+### Shorts en 3D (en prueba, apagado)
+
+`enty/tresd/` dibuja en Blender la misma puesta en escena del 2D (`enty/estudio.py`). `preparar` graba las voces y escribe el plano de cada escena, `hacer` renderiza un pedazo (en GitHub, varias máquinas a la vez) y al montar el video se usan los pedazos solo si están todos; si no, sale en 2D. Se enciende con `ENTY_3D=1`. El flujo «Stories · Prueba de Short en 3D» (`stories-prueba-3d.yml`) arma un cuento completo sin publicarlo y lo deja en el release `pruebas-stories`. El control de fallas es `python -m enty.tresd.calidad --cola` (Python 3.13 y `bpy==5.2.6`); el catálogo está en «Reglas del 3D de Stories» de `CALIDAD.md`.
+
 ## Conexión con YouTube (una sola vez)
 
 1. console.cloud.google.com con la cuenta del canal → nuevo proyecto "Enty Shorts".
