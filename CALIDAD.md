@@ -1214,6 +1214,8 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 
 - No es un error: en los largos de Sports los números salen solos, sin palabra en español, porque el mismo video lleva el doblaje en inglés
   (SM, 1 ene). No se vuelve a marcar ni a proponer.
+- Señas con la mano en el laboratorio 3D (`sena_uno`, `sena_dos`): no se cambian por un balón parecido; la escena va sin objeto hasta que
+  existan en 3D. Con el balón, la cámara dejaba una línea del fondo cruzando la cabeza (guion 113, `LINEA_EN_COYUNTURA`).
 - Revisión del 1 ene, visto y sin corregir. Stories: Enty «no quiere bañarse» y no se le ve lodo, y la lluvia cae en toda la escena en vez de
   salir de Nubi; Kiki se duerme en el aire; «se estiró largo, larguísimo» es un baile. Sports: la jabalina sale en dos escenas y no se ve caer de plano ni de punta;  Largo «12 apodos del fútbol»: el mismo jugador de verde agua enseña el balón en casi todas las escenas
   aunque la voz hable de un tren, un globo o un águila; hacen falta objetos 3D propios para los largos.
