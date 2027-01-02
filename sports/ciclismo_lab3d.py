@@ -13,12 +13,14 @@ from mathutils import Matrix, Vector
 
 import sports.personaje3d as P
 from sports import futbol_lab3d as F
+from sports import manos_lab3d
 from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
 from sports import tiempos as T
 from sports import velodromo_lab3d as V
 
 E = None                                 # el módulo escena3d que corre (lo pone escena_lab3d.escena)
+cuerpo = None                            # las medidas de quien va a actuar a cada muñeco (lo pone escena_lab3d)
 ESCALA = 2.0
 RADIO_MOTO = 0.64                        # llanta de la moto
 EJES = (-1.4, 1.5)
@@ -132,10 +134,24 @@ def motocicleta():
 
 def _punos(p, bar, cada_lado: float, cuadros) -> None:
     """Las dos manos cierran el puño alrededor del manubrio: se guarda por dónde va cada uno (`bar(f)` = su centro) y el
-    actor las pone al final (actuacion_lab3d.agarrar)."""
-    p.agarres = [{"ruta": {f: (bar(f) + Vector((0, sx * cada_lado, 0)), Matrix.Identity(3)) for f in cuadros}, "r": MANGO,
-                  "manos": {lado: ((-0.42, 0, 0.9), (0.9, 0, 0.42))}, "polos": {lado: (sx * 0.55, 0.35, -0.75)}, "dedos": "manubrio"}
-                 for lado, sx in (("l", 1), ("r", -1))]
+    actor las pone al final (actuacion_lab3d.agarrar). Cómo lo empuña (dónde va la palma y hacia dónde el codo) se escoge
+    con las medidas de quien lo va a actuar (`manos_lab3d.en_la_barra`), viendo el manubrio desde su torso: antes era un
+    solo agarre para todos, con los dedos levantados, y a quien actúa la muñeca le quedaba de 58 a 67 grados hacia el
+    dorso (lista del 28 dic, 4; control del 29 dic)."""
+    sc = bpy.context.scene
+    rutas = {lado: {f: (bar(f) + Vector((0, sx * cada_lado, 0)), Matrix.Identity(3)) for f in cuadros} for lado, sx in (("l", 1), ("r", -1))}
+    pasos = {"l": [], "r": []}
+    for f in list(cuadros)[::6]:
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        al_torso = p.torso.matrix_world.inverted()
+        visto = [tuple(fila) for fila in al_torso.to_3x3().normalized()]
+        for lado in "lr":
+            pasos[lado].append((tuple(al_torso @ rutas[lado][f][0] / p.s), visto))
+    sc.frame_set(1)
+    asi = manos_lab3d.en_la_barra(cuerpo(p), pasos, MANGO / p.s)
+    p.agarres = [{"ruta": rutas[lado], "r": MANGO, "manos": {lado: asi["manos"][lado]}, "polos": {lado: asi["polos"][lado]}, "dedos": "manubrio"}
+                 for lado in "lr"]
 
 
 def manejar(p, f: int, base: Vector, t: float) -> None:

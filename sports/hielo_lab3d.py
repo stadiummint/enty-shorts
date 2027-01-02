@@ -108,9 +108,10 @@ def _rocio(s: float):
 
 def _barra(s: float):
     """La barra de boquillas con la que se pinta: mide y se agarra igual que la pala de limpiar (hockey_lab3d._raspador)."""
+    from sports import hockey_lab3d as H
     acero, negro = E.material("lab_barra_a", (0.55, 0.58, 0.62), 0.3, 0.9), E.material("lab_barra_n", (0.02, 0.025, 0.03), 0.5)
     alto = 0.17 * s
-    partes = [S.tubo("barra", (-0.28 * s, 0, alto), (0.28 * s, 0, alto), 0.018 * s, acero), S.tubo("mango", (0, 0, alto), (0, 0, 1.36 * s), 0.017 * s, negro)]
+    partes = [S.tubo("barra", (-0.28 * s, 0, alto), (0.28 * s, 0, alto), 0.018 * s, acero), S.tubo("mango", (0, 0, alto), (0, 0, H.LARGO_DE_LA_PALA * s), H.R_PALA * s, negro)]
     for k in range(5):
         x = (-0.24 + 0.12 * k) * s
         partes.append(S.tubo("boquilla", (x, 0, alto - 0.045 * s), (x, 0, alto), 0.014 * s, negro))

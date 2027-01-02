@@ -11,10 +11,13 @@ import bpy
 from mathutils import Matrix, Vector
 
 import sports.personaje3d as P
+from sports import bateo_lab3d, golf_lab3d, manos_lab3d, palmas_lab3d, patin_lab3d, piernas_lab3d, tiro_lab3d
+from sports import tiempos as T
 from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
 
 E = None                                 # el módulo escena3d que corre (lo pone escena_lab3d)
+cuerpo = None                            # las medidas de quien actúa a cada muñeco (lo pone escena_lab3d)
 RADIO = 0.13
 CUCHILLA = 0.050                         # lo que miden las cuchillas de los patines, en partes de la escala del personaje
 
@@ -33,8 +36,13 @@ def calzar(p) -> None:
 
 def _seguir(cosas: list) -> None:
     """Cada cosa va con su articulación, cuadro por cuadro: (objeto, vacío, dónde va en sus coordenadas). No cuelga del muñeco
-    porque lo que cuelga de él se esconde cuando entra el actor."""
+    porque lo que cuelga de él se esconde cuando entra el actor. Lo que va con una mano queda anotado en `lleva`: quien
+    actúa al muñeco deja esa mano donde va la del muñeco (actuacion_lab3d.con_sus_rumbos), o el palo se quedaría flotando."""
     sc = bpy.context.scene
+    for q in P.PERSONAJES:
+        for lado in "lr":
+            if any(j is q.j[f"mano_{lado}"] for _, j, _ in cosas):
+                q.__dict__.setdefault("lleva", {"l": set(), "r": set()})[lado].update(range(1, sc.frame_end + 1))
     for f in range(1, sc.frame_end + 1):
         sc.frame_set(f)
         bpy.context.view_layer.update()
@@ -97,6 +105,173 @@ def _palo(s: float):
     return o
 
 
+def _palo_de_tiro(p, suyo: dict):
+    """El palo de quien dispara: más largo y delgado que el del portero, con la hoja al ángulo con que pega plana en el hielo
+    (`tiro_lab3d.acuesta`). Su origen es el talón de la hoja, el mango va hacia +z y la punta de la hoja hacia +x."""
+    s, acuesta, mide = p.s, math.radians(tiro_lab3d.acuesta(suyo)), tiro_lab3d.largo(suyo) + tiro_lab3d.ASOMA
+    madera, cinta = E.material("lab_palo", (0.62, 0.38, 0.16), 0.5), E.material("lab_palo_c", (0.02, 0.02, 0.022), 0.8)
+    r, (a, b, c) = tiro_lab3d.R_PALO, tiro_lab3d.HOJA
+    medio = 0.42 * a
+    o = S._juntar([S.caja("mango", (0, 0, 0.5 * mide * s), (1.9 * r * s, 1.5 * r * s, mide * s), madera, 0.005 * s),
+                   S.caja("hoja", (medio * math.cos(acuesta) * s, 0, -medio * math.sin(acuesta) * s), (a * s, b * s, c * s), cinta, 0.008 * s,
+                          rot=(0, acuesta, 0)),
+                   S.caja("puno", (0, 0, (mide - 0.07) * s), (2.1 * r * s, 1.7 * r * s, 0.14 * s), cinta, 0.006 * s)], "palo", (0, 0, 0))
+    o["sin_choque"] = 1
+    o.rotation_mode = "QUATERNION"
+    return o
+
+
+def con_su_palo(bate):
+    """`personaje3d.bate` de producción, menos el palo de hockey: el del laboratorio no cuelga de una muñeca del muñeco, va por
+    el mundo entre las dos manos (`disparar`). Regresa lo mismo: dónde
+    queda el disco al pegarle, pegado a la cara de la hoja. La producción no cambia."""
+    def armado(p, *a, **k):
+        if not k.get("hockey"):
+            return bate(p, *a, **k)
+        s, nombre = p.s, p.raiz.name.removesuffix("_raiz")
+        suyo = cuerpo(p)
+        palo = p.palo_de_tiro = _palo_de_tiro(p, suyo)
+        palo["utileria"] = palo["en_mano"] = nombre
+        if not getattr(p, "con_patines", False):
+            calzar(p)
+        p.abrigado = True                                                 # en el hielo, con mangas y no de tirantes
+        acuesta, lejos = math.radians(tiro_lab3d.acuesta(suyo)), 0.55 * tiro_lab3d.HOJA[0]
+        return P._vacio("punto_dulce", palo, (lejos * math.cos(acuesta) * s,
+                                                0.5 * tiro_lab3d.HOJA[1] * s + E.RADIO_BALON["hockey"], -lejos * math.sin(acuesta) * s))
+    return armado
+
+
+def con_las_dos_manos(batear):
+    """`personaje3d.batear` de producción, menos para quien lleva el palo de hockey del laboratorio (`disparar`)."""
+    def tira(p, f0, fps, pos, mira, *a, **k):
+        if getattr(p, "palo_de_tiro", None) is None:
+            return batear(p, f0, fps, pos, mira, *a, **k)
+        return disparar(p, f0, fps, pos, mira)
+    return tira
+
+
+def disparar(p, f0: int, fps: int, pos, mira: float) -> int:
+    """El disparo de `tiro_lab3d` en lugar del golpe bajo de producción, con sus mismos cuadros y regresando lo mismo: el
+    cuadro del golpe. Las muñecas del muñeco van a donde van las de quien lo actúa, con sus propios brazos."""
+    golpe = f0 + int(0.55 * fps)
+    # los patines lo suben: la hoja baja eso más para quedar en el hielo
+    patin = CUCHILLA if getattr(p, "con_patines", False) else 0.0
+    _con_el_palo(p, f0, golpe, fps, pos, mira, tiro_lab3d, p.palo_de_tiro, lambda palos: {f: tiro_lab3d.ejes(d) for f, d in palos.items()}, patin)
+    p.cara_actor = "atento"
+    p.caras = [(1, "atento"), (golpe + int(0.9 * fps), "feliz")]
+    equipar(p, portero=False)
+    return golpe
+
+
+def _con_el_palo(p, f0: int, golpe: int, fps: int, pos, mira: float, jugada, palo, ejes, sube: float = 0.0) -> None:
+    """Posa al muñeco en `jugada` (`tiro_lab3d` o `golf_lab3d`), que lleva el `palo` con las dos manos. Queda posado de su primer
+    cuadro al último de la escena (`con_palo`: ninguna otra jugada lo vuelve a posar), con los pies en el piso. El palo va por
+    el mundo y cada mano es un agarre (`agarres`), como el bate (`escena_lab3d._swing_del_laboratorio`): quien lo actúa lo
+    empuña al vestirse y el control mide lo que le pide a sus muñecas. `ejes`, de {cuadro: hacia dónde va el palo} a {cuadro:
+    sus tres ejes}, todo visto desde la raíz. `sube`: lo que el calzado lo levanta del piso."""
+    sc, s, suyo = bpy.context.scene, p.s, cuerpo(p)
+    mio = {"hombro": (0.22, 0.0, 0.47), "brazo": 0.28, "antebrazo": 0.29}
+    p.torso.rotation_mode = "ZYX"                                         # primero gira y luego se inclina (`bateo_lab3d.torso`)
+    al_mundo = Matrix.Rotation(mira, 3, "Z")
+    rutas, codos, previo, giro_previo = {"l": {}, "r": {}}, {"l": {}, "r": {}}, {}, None
+    poses = {f: jugada.pose((f - golpe) / fps, not getattr(p, "ve_la_porteria", False))
+             for f in range(min([f0, *p.__dict__.get("puestas", ())]), sc.frame_end + 1)}
+    brazos = {f: jugada.brazos(suyo, dict(q, alto=q["alto"] + sube)) for f, q in poses.items()}
+    ejes = ejes({f: b["palo"] for f, b in brazos.items()})
+    for f, q in poses.items():
+        rota, b = bateo_lab3d.torso(q["giro"], q["inclina"]), brazos[f]
+        cadera, piernas = q["alto"] - piernas_lab3d.CADERA - piernas_lab3d.TOBILLO, {}
+        for lado, sx in (("l", 1.0), ("r", -1.0)):                        # cada pie se queda en su sitio
+            abre = math.degrees(math.atan2(jugada.ABRE_PIES - sx * q["raiz"] - piernas_lab3d.SEPARA, cadera))
+            una = piernas_lab3d.plantada(cadera * s, p.muslo_l, p.pierna_l, 0.0, abre=abre)
+            piernas.update({f"{n}_{lado}": una[n] for n in ("pierna", "rodilla", "tobillo")}, **{f"abrep_{lado}": -abre})
+        al_torso, eul = tuple(zip(*rota)), {}
+        for lado, sx in (("l", 1.0), ("r", -1.0)):
+            hombro = (sx * mio["hombro"][0], mio["hombro"][1], mio["hombro"][2])
+            codo, llega, _ = manos_lab3d.codo_de(hombro, manos_lab3d._por(al_torso, b[lado]["muneca"]), mio["brazo"], mio["antebrazo"],
+                                                 manos_lab3d._por(al_torso, b[lado]["polo"]))
+            ang = previo[lado] = P._angulos_brazo((Vector(codo) - Vector(hombro)).normalized(), (Vector(llega) - Vector(codo)).normalized(),
+                                                  previo.get(lado))
+            eul[lado] = ((ang[0], 0.0, ang[1]), (-ang[2], 0.0, ang[3]))
+        raiz = Vector((pos[0], pos[1], p.base.z + (q["alto"] + sube) * s)) + al_mundo @ Vector((q["raiz"] * s, 0.0, 0.0))
+        cabeza, cabeza_gira = tiro_lab3d.mirada(rota, q["ve"])
+        p.pose(f, pos=raiz, mira=mira, inclina=q["inclina"], gira=q["giro"], cabeza=cabeza, cabeza_gira=cabeza_gira,
+               eul_hombro_l=eul["l"][0], eul_codo_l=eul["l"][1], eul_hombro_r=eul["r"][0], eul_codo_r=eul["r"][1], **piernas)
+        giro = (al_mundo @ Matrix(ejes[f]).transposed()).to_quaternion()
+        if giro_previo is not None and giro_previo.dot(giro) < 0:
+            giro.negate()
+        giro_previo = giro.copy()
+        palo.location, palo.rotation_quaternion = raiz + al_mundo @ (Vector(b["talon"]) * s), giro
+        palo.keyframe_insert("location", frame=f)
+        palo.keyframe_insert("rotation_quaternion", frame=f)
+        for lado in "lr":
+            dedos, palma = al_mundo @ Vector(b[lado]["dedos"]), al_mundo @ Vector(b[lado]["palma"])
+            rutas[lado][f] = (raiz + al_mundo @ (Vector(b[lado]["centro"]) * s), Matrix((dedos, palma, dedos.cross(palma))).transposed())
+            codos[lado][f] = tuple(al_mundo @ Vector(b[lado]["polo"]))
+    p.agarres = [{"ruta": rutas[lado], "r": jugada.R_PALO * s, "manos": {lado: ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0))},
+                  "codos": {lado: codos[lado]}, "dedos": "manubrio"} for lado in "lr"]
+    p.lleva = {"l": set(), "r": set()}                                    # ninguna mano sigue a la del muñeco: van al palo
+    p.con_palo = True
+
+
+def palo_de_golf(p):
+    """El palo de golf del laboratorio, en lugar del de producción, y regresando lo mismo: el palo y dónde queda la pelota al
+    pegarle, pegada a su cara. Va por el mundo entre las dos manos (`golf_lab3d`), no colgado de una muñeca. Su origen es
+    donde la vara entra a la cabeza, el mango va hacia +z y la punta de la cabeza hacia +x."""
+    G, s, suyo, nombre = golf_lab3d, p.s, cuerpo(p), p.raiz.name.removesuffix("_raiz")
+    acuesta, mide, (a, b, c) = math.radians(G.acuesta(suyo)), G.largo(suyo) + G.ASOMA, G.CABEZA
+    acero, negro = E.material("lab_palo_g", (0.62, 0.65, 0.70), 0.28), E.material("lab_palo_c", (0.02, 0.02, 0.022), 0.8)
+    medio, mango = 0.38 * a, 0.42
+    o = S._juntar([S.caja("vara", (0, 0, 0.5 * (mide - 0.3) * s), (0.017 * s, 0.017 * s, (mide - 0.3) * s), acero, 0.006 * s),
+                   S.caja("cabeza", (medio * math.cos(acuesta) * s, 0, -medio * math.sin(acuesta) * s), (a * s, b * s, c * s), acero, 0.016 * s,
+                          rot=(0, acuesta, 0)),
+                   S.caja("mango", (0, 0, (mide - 0.5 * mango) * s), (2.0 * G.R_PALO * s, 2.0 * G.R_PALO * s, mango * s), negro, 0.008 * s)],
+                  "palo", (0, 0, 0))
+    o["sin_choque"], o["utileria"], o["en_mano"] = 1, nombre, nombre
+    o.rotation_mode = "QUATERNION"
+    return o, P._vacio("punto_dulce", o, (medio * math.cos(acuesta) * s, 0.5 * b * s + E.RADIO_BALON["golf"], -medio * math.sin(acuesta) * s))
+
+
+def golpe_de_golf(p, f0: int, fps: int, pos, mira: float, palo) -> int:
+    """El golpe de `golf_lab3d` en lugar del swing de producción, con sus mismos cuadros y regresando lo mismo: el del golpe."""
+    golpe = T.f_swing(fps, f0)[1]
+    _con_el_palo(p, f0, golpe, fps, pos, mira, golf_lab3d, palo, lambda palos: golf_lab3d.ejes(palos, golpe))
+    p.cara_actor = "atento"
+    p.caras = [(1, "atento"), (golpe + int(0.9 * fps), "feliz")]
+    return golpe
+
+
+def disco_de_verdad(modulo) -> None:
+    """El disco de producción, que se leía como una bola negra: es un cilindro, pero todo él con el sombreado redondeado y
+    girado al azar sobre el hielo. Aquí sus dos caras van planas, con la orilla apenas matada, descansa acostado y sale girando
+    sobre sí mismo, no dando tumbos. La producción no cambia: `modulo` es el escena3d que corre el laboratorio."""
+    if getattr(modulo.balon, "disco", False):
+        return
+    balon, tiro = modulo.balon, modulo.tiro
+
+    def con_canto(tipo, *a, **k):
+        o, forma = balon(tipo, *a, **k)
+        if tipo == "hockey":
+            for q in o.data.polygons:
+                q.use_smooth = False
+            b = o.modifiers.new("canto", "BEVEL")
+            b.width, b.segments, b.limit_method, b.angle_limit = 0.09 * max(o.dimensions.x, o.dimensions.y), 3, "ANGLE", math.radians(40)
+            o.rotation_euler = (0.0, 0.0, 0.0)
+            o["disco"] = 1
+        return o, forma
+
+    def raso(o, forma, desde, hasta, f0, vuelo, fps, *a, **k):
+        f1 = tiro(o, forma, desde, hasta, f0, vuelo, fps, *a, **k)
+        if o.get("disco"):
+            for f in range(f0, f1 + 1):
+                o.rotation_euler = (0.0, 0.0, 14.0 * (f - f0) / fps)
+                o.keyframe_insert("rotation_euler", frame=f)
+        return f1
+
+    con_canto.disco = True
+    modulo.balon, modulo.tiro = con_canto, raso
+
+
 def _baja(p, f: int, pos, hondo: float, **a) -> None:
     """En cuclillas de portero, con los pies planos en el hielo; `hondo` de 0 (de pie) a 1."""
     m, k, ab = 8 + 34 * hondo, 14 + 52 * hondo, 7 + 11 * hondo
@@ -122,23 +297,22 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
     # el que tira, de espaldas a la cámara
     va = Vector((1.9, -3.1, 0))
     q = P.Personaje("rival", tuple(va), s, mira=math.radians(112), **P.otro(1))
-    q.dedos_actor = {"r": "puno", "l": "puno"}
-    calzar(q)
+    q.ve_la_porteria = True                                              # de espaldas a la cámara: no voltea a verla
     dulce = P.bate(q, golf=True, hockey=True)
-    suyo = _palo(s)
-    suyo.data.transform(Matrix.Translation((0, 0, -0.79 * s)))           # en las coordenadas de la mano: la hoja, hasta abajo
     ini = max(1, golpe - int(0.55 * fps))
     P.parado(q, 1, ini, fps, mira=math.radians(112))
     P.batear(q, ini, fps, tuple(va)[:2], math.radians(112), golf=True)
-    if ini + int(1.4 * fps) < frames:
-        P.parado(q, ini + int(1.4 * fps), frames, fps, mira=math.radians(180))
     sc = bpy.context.scene
     sc.frame_set(golpe)
     bpy.context.view_layer.update()
     sale = dulce.matrix_world.translation.copy()
-    sale += Vector((-0.05, 0.28, 0))
+    sale -= Matrix.Rotation(math.radians(112), 3, "Z") @ Vector((E.RADIO_BALON["hockey"] - RADIO, 0, 0))     # este disco es más chico
     sale.z = 0.05
     pr = pl = None
+    quien = cuerpo(p) if cuerpo else {"hombro": (0.22, 0.0, 0.47), "brazo": 0.28, "antebrazo": 0.29}
+    hombros = {sx: Vector((sx * quien["hombro"][0], quien["hombro"][1], quien["hombro"][2])) * s for sx in (1, -1)}     # en su torso
+    brazo = (quien["brazo"] + quien["antebrazo"]) * s
+    p.lleva = {"l": set(), "r": set(range(1, frames + 1))}                # la mano del palo no va suelta nunca: lo lleva
     for f in range(1, frames + 1):
         t, u = (f - 1) / fps, (f - llega) / fps
         vaiven = math.sin(2 * math.pi * 0.55 * t)
@@ -161,7 +335,11 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
             pide = pide.lerp(Vector((0.10, -0.24, 0.62)) * s, _suave((u - 0.12) / 0.30))
         if u > 0.5:                                                       # respira: ni un momento congelado
             pide = pide + Vector((0.012 * vaiven, 0, 0.035 * math.sin(2 * math.pi * 0.7 * t))) * s
-        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector((-0.30, -0.36, 0.02 + 0.035 * vaiven)) * s, pr, polo=(-0.7, 0.3, -0.4))
+        # las dos manos, a donde alcanza quien lo actúa: el actor alto tiene los hombros más arriba y no llegaba al punto del
+        # palo, junto a la rodilla (le faltaban 7 cm): el palo se quedaba donde va la mano del muñeco, a 36 mm de la suya
+        palo_en = manos_lab3d.al_alcance(tuple(Vector((-0.30, -0.36, 0.02 + 0.035 * vaiven)) * s), tuple(hombros[-1]), brazo)
+        pide = Vector(manos_lab3d.al_alcance(tuple(pide), tuple(hombros[1]), brazo))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, Vector(palo_en), pr, polo=(-0.7, 0.3, -0.4))
         pl, (hl, cl) = P._brazo_hacia(s, 1, pide, pl, polo=(0.7, 0.3, -0.5))
         _baja(p, f, sitio + Vector((0.05 * vaiven, 0, 0)), hondo, inclina=inclina, ladea=ladea, cabeza=cab, cabeza_gira=gira,
               eul_hombro_r=hr, eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cl)
@@ -208,9 +386,6 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
         for k in c.keyframe_points:
             k.interpolation = "LINEAR"
     equipar(p)
-    equipar(q, portero=False)
-    suyo["en_mano"] = "rival"
-    _seguir([(suyo, q.j["mano_r"], (0, 0, 0))])
     piso = 4.8
     if con_cifra:
         cifra(0.0, piso)
@@ -229,18 +404,13 @@ def portero(plan: dict, frames: int, fps: int, cifra) -> dict:
 
 CADERA = 0.74                            # a qué altura va la cadera de quien patina (de pie son 0.94), en partes de la escala
 ZANCADA = 1.30                           # segundos de una zancada completa: empuja con una pierna y luego con la otra
-LARGO_PALO = 1.24
-ARRIBA, HOJA = Vector((0.06, -0.42, 1.00)), Vector((-0.40, -0.74, 0.035))       # la punta del mango y la hoja, vistas desde quien patina
-MANOS = {"l": 0.09, "r": 0.29}           # dónde agarra cada mano, desde la punta del mango (partes de su largo)
-R_MANGO = 0.036
-CRUZA = 40                               # grados que la mano se atraviesa en el mango
 
 
-def _palo_de_jugador(s: float):
+def _palo_de_jugador(s: float, mide: float):
     """El palo de un jugador: mango delgado con su cinta y la hoja curva. Su origen es el talón de la hoja; el mango va hacia +z
     y la hoja hacia -y."""
     madera, cinta = E.material("lab_palo_j", (0.70, 0.45, 0.20), 0.45), E.material("lab_palo_c", (0.02, 0.02, 0.022), 0.8)
-    largo = LARGO_PALO * s
+    largo = mide * s
     hoja = [S.caja("hoja", (0.010 * s * k * k * 0.25, -(0.03 + 0.055 * k) * s, 0.012 * s), (0.016 * s, 0.062 * s, 0.075 * s), cinta, 0.005 * s, rot=(0, 0, 0.07 * k)) for k in range(5)]
     o = S._juntar([S.caja("mango", (0, 0, 0.5 * largo), (0.024 * s, 0.032 * s, largo), madera, 0.006 * s),
                    S.caja("puno", (0, 0, 0.93 * largo), (0.030 * s, 0.038 * s, 0.15 * largo), cinta, 0.007 * s), *hoja], "palo_j", (0, 0, 0))
@@ -261,18 +431,6 @@ def _pie_que_patina(u: float) -> tuple:
     k = (u - 0.76) / 0.24
     q = _suave(k)
     return 0.35 - 0.365 * q, -0.26 + 0.36 * q, 0.075 * math.sin(math.pi * k)
-
-
-def _puno(antebrazo: Vector, eje: Vector, afuera: Vector) -> tuple:
-    """(hacia dónde van los nudillos, hacia dónde la palma) de una mano cerrada en el mango: sigue a su antebrazo y se atraviesa
-    en el mango hasta `CRUZA` grados, como se agarra un palo. Con la mano a escuadra la muñeca quedaba quebrada de lado."""
-    a = antebrazo.normalized()
-    recto = (a - eje * a.dot(eje)).normalized()
-    k = math.asin(max(-1.0, min(1.0, a.dot(eje))))
-    k = max(-math.radians(CRUZA), min(math.radians(CRUZA), k))
-    dedos = recto * math.cos(k) + eje * math.sin(k)
-    palma = recto.cross(eje).normalized()
-    return dedos, palma if palma.dot(afuera) > 0 else -palma
 
 
 def _zancada(p, f: int, pos: Vector, mira: float, u: float, **a) -> None:
@@ -308,13 +466,14 @@ def patinar(plan: dict, frames: int, fps: int, cifra, numero) -> dict:
         p.jugador_hockey, p.cara_actor, p.de_fondo = True, "amable" if not i else "seria", bool(i)
         p.dedos_actor = {"r": "puno", "l": "puno"}
         p.con_patines = True
-        palo = _palo_de_jugador(s)
+        suyo = cuerpo(p)
+        palo = _palo_de_jugador(s, patin_lab3d.de(suyo)["largo"])
         palo["en_mano"], palo.rotation_mode = p.raiz.name.removesuffix("_raiz"), "QUATERNION"
         disco = None
         if not i:
             disco, _ = E.balon("hockey", tuple(lugar[1]), RADIO)
             disco["en_mano"], disco.rotation_mode = "prota", "XYZ"
-        rutas, previo = {"l": {}, "r": {}}, {"l": None, "r": None}
+        rutas, codos, previo = {"l": {}, "r": {}}, {"l": {}, "r": {}}, {"l": None, "r": None}
         giro = Matrix.Rotation(mira, 3, "Z")
         for f in range(1, frames + 1):
             t = (f - 1) / fps
@@ -324,20 +483,23 @@ def patinar(plan: dict, frames: int, fps: int, cifra, numero) -> dict:
             _zancada(p, f, lugar[f], mira, u, inclina=34 - 7 * ve, ladea=5 * math.sin(2 * math.pi * (u - 0.02)), gira=-4 + 5 * lleva,
                      cabeza=-20 - 6 * ve + 8 * (1 - ve) * max(0.0, -lleva), cabeza_gira=(-math.degrees(mira) * 0.8) * ve + 4 * math.sin(1.7 * t))
             bpy.context.view_layer.update()
-            alto = Vector((0.0, 0.0, 0.012 * math.cos(4 * math.pi * u)))
-            punta = lugar[f] + giro @ ((ARRIBA + alto + Vector((0.02 * lleva, 0, 0))) * s)
-            hoja = lugar[f] + giro @ ((HOJA + Vector((0.13 * lleva, 0.02 * abs(lleva), 0))) * s)
-            eje = (punta - hoja).normalized()
-            al_torso = p.torso.matrix_world.inverted()
+            # el palo va donde las manos de quien lo actúa lo empuñan sin quebrarse (patin_lab3d), visto desde quien patina
+            torso = p.torso.matrix_world
+            lugar_torso = giro.transposed() @ (torso.translation - lugar[f]) / s
+            b = patin_lab3d.brazos(cuerpo(p), [tuple(fila) for fila in giro.transposed() @ torso.to_3x3()], tuple(lugar_torso), lleva,
+                                   0.012 * math.cos(4 * math.pi * u))
+            hoja, eje = lugar[f] + giro @ (Vector(b["hoja"]) * s), giro @ Vector(b["palo"])
+            al_torso = torso.inverted()
             for q, sx in (("l", 1), ("r", -1)):
-                c = hoja + eje * LARGO_PALO * s * (1 - MANOS[q])
-                previo[q], (h, k) = P._brazo_hacia(s, sx, al_torso @ c, previo[q], polo=(sx * 0.9, 0.35, -0.5))
+                m = b[q]
+                previo[q], (h, k) = P._brazo_hacia(s, sx, al_torso @ (lugar[f] + giro @ (Vector(m["muneca"]) * s)), previo[q],
+                                                   polo=tuple(torso.to_3x3().transposed() @ (giro @ Vector(m["polo"]))))
                 p.j[f"hombro_{q}"].rotation_euler, p.j[f"codo_{q}"].rotation_euler = h, k
                 for o in (p.j[f"hombro_{q}"], p.j[f"codo_{q}"]):
                     o.keyframe_insert("rotation_euler", frame=f)
-                bpy.context.view_layer.update()
-                dedos, palma = _puno(c - p.j[f"codo_{q}"].matrix_world.translation, eje, giro @ Vector((sx, 0.25, 0.25 if sx > 0 else -0.15)))
-                rutas[q][f] = (c, Matrix((dedos, palma.cross(dedos), palma)).transposed())
+                dedos, palma = giro @ Vector(m["dedos"]), giro @ Vector(m["palma"])
+                rutas[q][f] = (lugar[f] + giro @ (Vector(m["centro"]) * s), Matrix((dedos, palma, dedos.cross(palma))).transposed())
+                codos[q][f] = tuple(giro @ Vector(m["polo"]))
             de_canto = giro @ Vector((1, 0, 0))
             de_canto = (de_canto - eje * de_canto.dot(eje)).normalized()
             palo.location, palo.rotation_quaternion = hoja, Matrix((de_canto, eje.cross(de_canto), eje)).transposed().to_quaternion()
@@ -348,8 +510,8 @@ def patinar(plan: dict, frames: int, fps: int, cifra, numero) -> dict:
                 disco.rotation_euler = (0, 0, 1.4 * t)
                 disco.keyframe_insert("location", frame=f)
                 disco.keyframe_insert("rotation_euler", frame=f)
-        p.agarres = [{"ruta": rutas[q], "r": R_MANGO, "manos": {q: ((0, 0, 1), (1, 0, 0))}, "polos": {q: (sx * 0.8, 0.3, -0.5)}, "dedos": "manubrio"}
-                     for q, sx in (("l", 1), ("r", -1))]
+        p.agarres = [{"ruta": rutas[q], "r": patin_lab3d.R_MANGO * s, "manos": {q: ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0))},
+                      "codos": {q: codos[q]}, "dedos": "manubrio"} for q in "lr"]
         equipar(p, portero=False)
     if con_cifra:
         cifra(donde[1].x, 5.0)
@@ -443,13 +605,17 @@ def con_patines() -> None:
 
 # ---------------------------------------------------------------- limpiar el hielo a mano
 
+LARGO_DE_LA_PALA = 1.42       # de la orilla de la hoja a la punta del mango, en tamaños de quien la lleva: más largo le tapa la boca
+R_PALA = 0.017
+
+
 def _raspador(s: float):
     """La pala ancha con la que se limpiaba el hielo a mano: hoja, travesaño y mango. Su origen es la orilla de la hoja, el mango
     va hacia +z y la hoja a lo largo de x."""
     madera, acero = E.material("lab_raspa_m", (0.55, 0.32, 0.13), 0.5), E.material("lab_raspa_h", (0.05, 0.10, 0.20), 0.35, 0.3)
     partes = [S.caja("hoja", (0, 0, 0.075 * s), (0.56 * s, 0.016 * s, 0.15 * s), acero, 0.005 * s),
               S.caja("travesano", (0, 0.004 * s, 0.16 * s), (0.34 * s, 0.032 * s, 0.036 * s), madera, 0.008 * s),
-              S.tubo("mango", (0, 0, 0.14 * s), (0, 0, 1.36 * s), 0.017 * s, madera)]
+              S.tubo("mango", (0, 0, 0.14 * s), (0, 0, LARGO_DE_LA_PALA * s), R_PALA * s, madera)]
     o = S._juntar(partes, "raspador", (0, 0, 0))
     o["sin_choque"] = 1
     return o
@@ -509,9 +675,32 @@ def _hielo_limpio():
     return m
 
 
+def _empunar_la_pala(p, pasos: dict) -> None:
+    """Los dos brazos de `p` a la pala en cada cuadro de `pasos` ({cuadro: (su torso, el paso de `palmas_lab3d.en_el_mango`)}),
+    cada mano como un agarre: quien lo actúa la empuña al vestirse y el control mide lo que le pide a sus muñecas."""
+    s, quien, cuadros = p.s, cuerpo(p), sorted(pasos)
+    algunos = [pasos[f][1] for f in cuadros[::max(1, len(cuadros) // 9)]]
+    p.agarres = []
+    for lado, asi in palmas_lab3d.en_el_mango(quien, algunos, R_PALA).items():
+        ruta, codos, previo = {}, {}, None
+        for f, m in zip(cuadros, palmas_lab3d.manos_en_el_mango(quien, [pasos[f][1] for f in cuadros], asi, lado, R_PALA)):
+            torso = pasos[f][0]
+            previo, (h, c) = P._brazo_hacia(s, 1 if lado == "l" else -1, torso.inverted() @ (Vector(m["muneca"]) * s), previo,
+                                            polo=tuple(torso.to_3x3().transposed() @ Vector(m["polo"])))
+            for q, giro in ((p.j[f"hombro_{lado}"], h), (p.j[f"codo_{lado}"], c)):
+                q.rotation_euler = giro
+                q.keyframe_insert("rotation_euler", frame=f)
+            dedos, palma = Vector(m["dedos"]), Vector(m["palma"])
+            ruta[f] = (Vector(m["centro"]) * s, Matrix((dedos, palma, dedos.cross(palma))).transposed())
+            codos[f] = m["polo"]
+        p.agarres.append({"ruta": ruta, "r": R_PALA * s, "manos": {lado: ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0))}, "codos": {lado: codos},
+                          "dedos": "manubrio"})
+
+
 def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
     """«Una limpieza más»: tres personas raspan el hielo a mano, como antes de las máquinas. Avanzan hacia la cámara en
-    diagonal, empujan la nieve con la pala y detrás de cada una queda la franja limpia."""
+    diagonal, empujan la nieve con la pala y detrás de cada una queda la franja limpia. La pala va por el mundo y cada mano la
+    empuña donde el cuerpo de quien lo actúa llega (`palmas_lab3d.en_el_mango`): iba de 9 a 14 cm de sus manos (114, 31 dic)."""
     s = 2.1
     _nevar(26.0)
     limpio = _hielo_limpio()
@@ -529,7 +718,7 @@ def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
         pala["en_mano"] = p.raiz.name.removesuffix("_raiz")
         pala.rotation_mode = "QUATERNION"
         cadencia, zancada, _ = E.T.zancada(rapidez, s)
-        fase, pr, pl = 1.7 * i, None, None
+        fase, pasos = 1.7 * i, {}
         bpy.ops.mesh.primitive_plane_add(size=1)
         franja = S._pon(bpy.context.object, "franja_limpia", limpio)
         franja.data.transform(Matrix.Translation((0, 0.5, 0)) @ Matrix.Scale(0.58 * s, 4, (1, 0, 0)))    # crece desde la hoja hacia atrás
@@ -544,16 +733,12 @@ def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
             p.cabeza.rotation_euler = (math.radians(12 - 24 * alza), 0, math.radians(5 * math.sin(0.9 * t + i)))
             bpy.context.view_layer.update()
             empuja = 0.03 * s * math.sin(2 * fase)
-            hoja = pos + Vector((0.0, -0.98 * s - empuja, 0.012))
-            puno = pos + Vector((0.02 * s, -0.36 * s - empuja * 0.5, 1.10 * s))
-            eje = (puno - hoja).normalized()
-            al_torso = p.torso.matrix_world.inverted()
-            arriba, abajo = hoja + eje * 1.25 * s, hoja + eje * 0.93 * s
-            pl, (hl, cl) = P._brazo_hacia(s, 1, al_torso @ arriba, pl, polo=(0.9, 0.35, -0.5))
-            pr, (hr, cr) = P._brazo_hacia(s, -1, al_torso @ abajo, pr, polo=(-0.9, 0.35, -0.5))
-            for lado, h, c in (("l", hl, cl), ("r", hr, cr)):
-                p.j[f"hombro_{lado}"].rotation_euler, p.j[f"codo_{lado}"].rotation_euler = h, c
-            for o in (p.torso, p.cabeza, *(p.j[f"{n}_{lado}"] for n in ("hombro", "codo") for lado in "lr")):
+            hoja = pos + Vector((0.0, -0.9 * s - empuja, 0.012))
+            eje = Vector((0.02, 0.34, 0.94)).normalized()         # parada: con el mango más tendido, las muñecas se quiebran
+            torso = p.torso.matrix_world.copy()
+            pasos[f] = (torso, ([tuple(fila) for fila in torso.to_3x3()], tuple(torso.translation / s), tuple(hoja / s),
+                                tuple((hoja + eje * LARGO_DE_LA_PALA * s) / s)))
+            for o in (p.torso, p.cabeza):
                 o.keyframe_insert("rotation_euler", frame=f)
             pala.location, pala.rotation_quaternion = hoja, Matrix((Vector((1, 0, 0)), eje.cross(Vector((1, 0, 0))), eje)).transposed().to_quaternion()
             nieve.location = hoja + Vector((0, -0.01 * s, 0))
@@ -563,6 +748,7 @@ def limpiar(plan: dict, frames: int, fps: int, cifra) -> dict:
             for o, campos in ((pala, ("location", "rotation_quaternion")), (nieve, ("location", "scale")), (franja, ("location", "scale"))):
                 for c in campos:
                     o.keyframe_insert(c, frame=f)
+        _empunar_la_pala(p, pasos)
     piso = 5.0
     if (plan.get("cifra") or {}).get("valor"):
         cifra(0.0, piso)
