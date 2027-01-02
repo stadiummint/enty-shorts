@@ -342,11 +342,16 @@ OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbat
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo",
              "balon_1930": "balon_cafe", "medalla_1968": "medalla",
-             "banderitas": "goggles", "canasta_sin_red": "canasta"}
+             "banderitas": "goggles", "canasta_sin_red": "canasta",
+             # los de sports/utiles.py (1 ene)
+             "bolsa_brea": "pelota_beisbol", "mano_unas": "guante_beisbol", "mascara_catcher": "guante_beisbol", "bate": "pelota_beisbol",
+             "bates_madera_aluminio": "pelota_beisbol", "gorros_natacion": "goggles", "balon_tricolor": "balon_basquet",
+             "lata_pelotas": "pelota_tenis", "guantes_portero": "balon", "zapato_tacos": "balon_cafe", "tarjeta_amarilla": "silbato",
+             "palo_hockey": "disco", "sena_uno": "", "sena_dos": ""}                # una seña con la mano no se cambia por un balón: la escena va sin objeto
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
-SUPERFICIES = {"pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
+SUPERFICIES = {"dura_verde": ((41, 128, 97), (30, 98, 74)), "pasto": ((58, 134, 58), (40, 104, 46)), "arcilla": ((196, 98, 56), (160, 74, 42))}   # cancha, alrededor
 AREAS = {"media_luna", "sin_punto"}    # lo que `area` pide de las rayas de la portería (sports/futbol_lab3d.py)
 VELODROMOS = (True, "aire_libre")      # la pista de madera, bajo techo o con cielo (sports/velodromo_lab3d.py)
 PELOS = {"corto", "coleta"}            # peinados del protagonista que ya se ven en 3D (sports/ropa_lab3d.py)

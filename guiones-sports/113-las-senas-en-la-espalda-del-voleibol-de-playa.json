@@ -26,7 +26,8 @@
       },
       "dibujo": {
         "lugar": "playa",
-        "accion": "senalar"
+        "accion": "senalar",
+        "objeto": "sena_dos"
       },
       "sonido": "silbato"
     },
@@ -58,7 +59,8 @@
           "valor": "1",
           "etiqueta": "UN DEDO",
           "etiqueta_en": "ONE FINGER"
-        }
+        },
+        "objeto": "sena_uno"
       },
       "sonido": "redoble"
     },
@@ -77,7 +79,8 @@
           "valor": "2",
           "etiqueta": "DEDOS",
           "etiqueta_en": "FINGERS"
-        }
+        },
+        "objeto": "sena_dos"
       },
       "sonido": "publico"
     },

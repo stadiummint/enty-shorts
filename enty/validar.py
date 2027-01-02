@@ -4,7 +4,7 @@ import sys
 
 from .audio_gen import SFX
 from .cast import DRAW, EXPRESSIONS
-from .animate import LUGARES_OBJETO
+from .animate import LUGARES_OBJETO, MUEVES
 from .dibujos import COLORES
 from .scene import CIELOS, CON_COLOR, PLACES, PROPS, TIMES, WEATHER
 from .story import load_history
@@ -67,6 +67,8 @@ def check(path: str, seen: set[str]) -> list[str]:
                 errs.append(f"escena {i}: objeto «{o.get('nombre')}» no existe")
             if o.get("lugar", "suelo") not in LUGARES_OBJETO:
                 errs.append(f"escena {i}: lugar de objeto «{o.get('lugar')}» no existe")
+            if o.get("mueve") and o["mueve"] not in MUEVES:
+                errs.append(f"escena {i}: mueve «{o['mueve']}» no existe (usa {', '.join(MUEVES)})")
             if o.get("lugar") in ("agua", "fondo") and esc.get("lugar") != "estanque":
                 errs.append(f"escena {i}: «agua» solo sirve en el estanque")
             if o.get("color") and (o["color"] not in COLORES or o.get("nombre") not in CON_COLOR):

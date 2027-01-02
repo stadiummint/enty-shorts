@@ -182,7 +182,8 @@
           "nombre": "cometa",
           "x": 0.55,
           "tamano": "normal",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "sube"
         }
       ],
       "sonido": "whoosh"

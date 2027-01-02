@@ -169,7 +169,8 @@
           "x": 0.8,
           "tamano": "normal",
           "lugar": "agua",
-          "color": "verde"
+          "color": "verde",
+          "mueve": "se_va"
         }
       ],
       "sonido": "brillo"

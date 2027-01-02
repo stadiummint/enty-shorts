@@ -35,7 +35,7 @@ TIPOS = {"playera", "tirantes", "saco", "beisbol", "bano", "sueter", "torso"}
 CAMPOS_PERSONA = {"nombre", "alias", "piel", "pelo", "color_pelo", "barba", "color_barba", "lentes", "cejas", "ojos",
                   "nariz", "cara", "quijada", "ancho", "alto", "gorro", "color_gorro", "color_visera", "equipo",
                   "numero", "manga_larga", "referencia", "arrugas"}
-CAMPOS_EQUIPO = {"nombre", "tipo", "color", "color2", "patron", "rayas", "manga", "cuello", "puno", "pantalon", "largo",
+CAMPOS_EQUIPO = {"estrellas", "nombre", "tipo", "color", "color2", "patron", "rayas", "manga", "cuello", "puno", "pantalon", "largo",
                  "calceta", "zapato", "numero", "color_gorro", "gorro", "manga_larga", "hombrera", "pieles", "pelos", "referencia"}
 
 
@@ -179,10 +179,26 @@ def tela(ctx, p, x, hombro_y, cadera_y, s) -> None:
         ctx.set_source_rgb(*cuello)
         ctx.set_line_width(0.13 * s)
         ctx.stroke()
+    n = int(u.get("estrellas", 0))   # las de campeón, en fila del lado del corazón (1 ene: «cuatro estrellas» y no salía ninguna)
+    for k in range(n):
+        _estrella(ctx, x + (0.36 + (k - (n - 1) / 2) * 0.21) * a * s, hombro_y + (0.34 - 0.03 * (1.5 - abs(k - (n - 1) / 2))) * s, 0.125 * s)
     ctx.restore()
     p._silueta(ctx, x, hombro_y, cadera_y, s)      # el contorno, que el dibujo pudo tapar
     ctx.set_source_rgb(*il.TINTA)
     ctx.set_line_width(6)
+    ctx.stroke()
+
+
+def _estrella(ctx, x, y, r):
+    ctx.new_path()
+    for k in range(10):
+        g, d = -math.pi / 2 + k * math.pi / 5, r if k % 2 == 0 else r * 0.45
+        ctx.line_to(x + math.cos(g) * d, y + math.sin(g) * d)
+    ctx.close_path()
+    ctx.set_source_rgb(0.99, 0.80, 0.16)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*il.TINTA)
+    ctx.set_line_width(max(1.5, r * 0.16))
     ctx.stroke()
 
 

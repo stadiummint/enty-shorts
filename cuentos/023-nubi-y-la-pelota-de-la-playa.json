@@ -40,7 +40,8 @@
           "nombre": "pelota",
           "x": 0.5,
           "tamano": "normal",
-          "lugar": "cielo"
+          "lugar": "cielo",
+          "mueve": "salta"
         }
       ],
       "sonido": "boing"
@@ -217,7 +218,8 @@
           "nombre": "pelota",
           "x": 0.6,
           "tamano": "normal",
-          "lugar": "cielo"
+          "lugar": "cielo",
+          "mueve": "salta"
         }
       ],
       "sonido": "boing"
