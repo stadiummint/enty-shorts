@@ -16,6 +16,7 @@ from sports import futbol_lab3d as F
 from sports import modelos_lab3d as M
 from sports import sets_lab3d as S
 from sports import tiempos as T
+from sports import velodromo_lab3d as V
 
 E = None                                 # el módulo escena3d que corre (lo pone escena_lab3d.escena)
 ESCALA = 2.0
@@ -162,6 +163,7 @@ def manejar(p, f: int, base: Vector, t: float) -> None:
 # (x, y) de cada quien: la moto adelante y los demás en fila, cada uno un poco a un lado para que se le vea la cara
 CON_MOTO = ((-1.75, -0.75), (-4.1, 0.75))
 SIN_MOTO = ((0.55, -0.85), (-1.75, 1.15), (-3.6, -1.0))
+SOLO = ((-0.35, -0.85),)
 # «muy pegados»: la rueda de cada quien a un palmo de la de adelante y los hombros casi juntos, con gente adelante, atrás y al lado
 PELOTON = ((0.30, -0.95), (1.75, 0.35), (-1.45, 0.25), (-3.15, -0.95), (0.10, 1.65))
 
@@ -194,7 +196,8 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
     moto = plan.get("moto")
     mundo = bpy.data.objects["mundo"]
     v0 = T.VEL_REAL["ciclismo"] * ESCALA
-    ka, kb = ritmo(plan)
+    en_pista = plan.get("velodromo")
+    ka, kb = V.ritmo(plan) if en_pista and not moto else ritmo(plan)
     dist = [0.0, 0.0]
     for f in range(2, frames + 1):
         dist.append(dist[-1] + v0 * (ka + (kb - ka) * _suave(f / frames)) / fps)
@@ -204,10 +207,12 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
     for c in E.curvas(mundo):
         for k in c.keyframe_points:
             k.interpolation = "LINEAR"
+    if en_pista:
+        V.pista(en_pista == "aire_libre")
     _cielo()
     todos = range(1, frames + 1)
     juntos = bool(plan.get("peloton")) and not moto
-    sitios = CON_MOTO if moto is True else SIN_MOTO[:2] if moto else PELOTON if juntos else SIN_MOTO
+    sitios = CON_MOTO if moto is True else SIN_MOTO[:2] if moto else PELOTON if juntos else SOLO if plan.get("solo") else SIN_MOTO
     if moto:                                          # al apartarse la moto, los ciclistas se le van encima a la cámara
         sitios = [(x - 0.05, y) for x, y in sitios] if moto == "se aparta" else sitios
     for i, (x0, y0) in enumerate(sitios):
@@ -215,7 +220,11 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
         p.casco = True
         p.cara_actor = "amable" if i == 0 else "sonrisa"
         bici, ruedas = P.bicicleta(((0.85, 0.1, 0.1), (0.1, 0.3, 0.9), (0.95, 0.6, 0.05), (0.75, 0.77, 0.8), (0.05, 0.42, 0.25))[i % 5])
-        _manubrio_de_ruta(bici)
+        if en_pista:
+            V.manubrio(bici)
+            V.bici_fija(bici, ruedas)
+        else:
+            _manubrio_de_ruta(bici)
         lugar = {}
         for f in todos:
             t = (f - 1) / fps
@@ -224,7 +233,8 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
             if moto == "se aparta":
                 x += (1.1 if i == 0 else 0.75) * _suave((t - 0.9) / (frames / fps - 0.9))
             lugar[f] = Vector((x, y0 + suelto * 0.05 * math.sin(1.3 * t + i), 0))
-            P.pedalada(p, bici, ruedas, f, lugar[f], 0.0, 1.9 * i + 2 * math.pi * 1.45 * t * (ka + kb) / 2, dist[f] / P.RADIO_RUEDA, ESPALDA)
+            P.pedalada(p, bici, ruedas, f, lugar[f], 0.0, 1.9 * i + (dist[f] / P.RADIO_RUEDA / V.RELACION if en_pista else 2 * math.pi * 1.45 * t * (ka + kb) / 2),
+                       dist[f] / P.RADIO_RUEDA, ESPALDA)
         _punos(p, lambda f, q=lugar: q[f] + Vector((P.MANUBRIO[0], 0, P.MANUBRIO[1])), AGARRE_BICI, todos)
     if moto:
         p = P.Personaje("guia", (1.9, 0, 0), ESCALA, mira=math.pi / 2, **P.otro(2))
@@ -246,7 +256,7 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
             manejar(p, f, q, t)
         _punos(p, lambda f, q=lugar: q[f] + Vector((MANUBRIO_MOTO[0], 0, MANUBRIO_MOTO[1])), AGARRE_MOTO, todos)
     con_cifra = bool((plan.get("cifra") or {}).get("valor"))
-    x_c = 0.45 if moto is True else 0.7 if moto else -0.7
+    x_c = 0.45 if moto is True else 0.7 if moto else sitios[0][0] if plan.get("solo") else -0.7
     if con_cifra:
         ang = 0.78
         arriba = cifra(x_c, 4.75)
@@ -269,6 +279,17 @@ def carrera(plan: dict, frames: int, fps: int, cifra) -> dict:
         cerca = _toma(papel, -0.95, -0.72, 4.9, 3.9, 3.6, 3.4, corte + 1, frames, 34)
         F.cortes([corte + 1], frames)
         return {"ancho": 3.0, "tomas": [abierta, cerca]}
+    if en_pista and not moto:
+        cara = Vector((sitios[0][0] + 0.55, sitios[0][1], 2.5))
+        k = 0.8 if plan.get("solo") else 1.22 if juntos else 1.0       # los cinco del grupo caben en la toma abierta
+        c = c + Vector((0.35, 0, 0.65)) if juntos else c
+        baja = c + Vector((0, 0, 0.35))                  # desde más arriba: más madera y menos techo vacío
+        tomas, otra = V.tomas(_toma, plan, sitios[0], frames, fps,
+                              lambda a, b: _toma(baja, 0.92, 0.78, 8.9 * k, 8.3 * k, 2.9, 2.6, a, b) if idx % 2 == 0 else _toma(c, 0.60, 0.76, 9.8 * k, 9.2 * k, 3.2, 2.7, a, b),
+                              lambda a, b: _toma(cara, 0.72, 0.58, 5.0, 4.5, 2.7, 2.6, a, b, 32))
+        if otra:
+            F.cortes([otra], frames)
+        return {"ancho": 3.0, "tomas": tomas}
     cara = Vector((sitios[0][0] + 0.55, sitios[0][1], 2.55))          # de cerca: la protagonista, con la moto (o el rival) en cuadro
     cerca = _toma(cara, 0.72, 0.58, 5.0, 4.5, 2.7, 2.6, corte + 1, frames, 32)
     F.cortes([corte + 1], frames)
