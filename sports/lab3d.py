@@ -532,6 +532,28 @@ def arriba_vacio(altos: list) -> float:
     return max(mal) if 2 * len(mal) > len(altos) else 0.0
 
 
+# Los subtítulos que siguen la voz van arriba (regla de SM, 18 dic), también en 3D. El 2 de enero los primeros cuatro Shorts en
+# 3D salieron sin ellos, y arriba tampoco había lugar: ahí van la cabeza y el número. Cada toma deja libre esa franja
+SUBT_Y = 240                         # dónde empiezan, en puntos: debajo de la marca
+HUECO_SUBTITULOS = 0.225             # hasta dónde llegan sus dos renglones, del alto del cuadro
+LEJOS_MINIMO = 0.62                  # lo más que se aleja una toma por dejarles lugar
+
+
+def hueco(alto: float, bajos: list, medio: bool) -> tuple:
+    """Cuánto se aleja y cuánto baja el cuadro de una toma para que lo primero que se ve (`alto`, de 0 a 1 desde arriba) quede
+    debajo de los subtítulos. `bajos` son (dónde acaba algo, hasta dónde puede llegar); `medio`, si el cuadro corta a alguien:
+    entonces la orilla de abajo no se mueve y el corte pasa por el mismo lugar. Regresa (k, baja): un punto en `y` queda en
+    0.5 + k * (y - 0.5) + baja. La cámara no cambia de lugar: lo que tapa a qué, tampoco."""
+    if alto >= HUECO_SUBTITULOS:
+        return 1.0, 0.0
+    if medio:
+        k = max(LEJOS_MINIMO, (1 - HUECO_SUBTITULOS) / (1 - alto))
+        return k, 0.5 * (1 - k)
+    k = min([1.0] + [(max(tope, b) - HUECO_SUBTITULOS) / (b - alto) for b, tope in bajos if b > alto])
+    k = max(LEJOS_MINIMO, k)
+    return k, HUECO_SUBTITULOS - 0.5 - k * (alto - 0.5)
+
+
 def vacias(altos: list) -> int:
     """La misma cuenta para la cámara, antes de quedarse con una toma: en cuántos momentos le sobra cielo, con un poco menos
     de margen que el control; 0 si no es más de media toma."""

@@ -1955,9 +1955,75 @@ def camaras(cam, r: dict, frames: int) -> None:
     N.fieltro(E.TEX)
     if P.ROPA != "natacion":                     # los nadadores (gorra, goggles, sin tenis) solo están hechos con Rain
         X.repartir(P.PERSONAJES, FICHAS)
+    tomas = [t[:2] for t in r.get("tomas") or [(1, frames)]]
+    lugar_para_subtitulos(cam, frames, tomas)
     quitar_lo_que_no_cabe(frames)
-    despejar_marca(frames, [t[:2] for t in r.get("tomas") or [(1, frames)]])
+    despejar_marca(frames, tomas)
     _sombras_de_contacto(frames)
+
+
+def _lo_que_se_ve(f: int) -> tuple:
+    """(dónde empieza lo primero que la escena enseña, [(dónde acaba cada cosa, hasta dónde puede llegar)], si el cuadro corta a
+    alguien) en el cuadro `f`, de 0 a 1 desde arriba. Cuentan quien actúa (no quien pasa al fondo), lo que lleva en la mano, lo
+    que la escena enseña, el número y su palabra."""
+    sc = bpy.context.scene
+    sc.frame_set(f)
+    bpy.context.view_layer.update()
+    alto, bajos, medio = 1.0, [], False
+    for p in P.PERSONAJES:
+        if _oculto(p) or getattr(p, "de_fondo", False):
+            continue
+        x, y = _ver(p.cabeza.matrix_world @ Vector((0, 0, 0.3 * p.s)) + _sube_cabeza(p))
+        if not (-0.05 <= x <= 1.05 and -0.3 <= y <= 1.0):
+            continue                                        # fuera de esta toma
+        pies = max(_ver((p.pie(lado).x, p.pie(lado).y, p.base.z))[1] for lado in "lr")
+        alto = min(alto, y)
+        bajos.append((pies, ZONAS["pie"][3]))
+        medio = medio or pies > 1.0
+    for o in bpy.data.objects:
+        if o.hide_render or not (o.get("a_cuadro") or o.get("texto") or _en_la_mano(o, f)):
+            continue
+        vistas = [(x, y) for x, y in map(_ver, _esquinas(o)) if 0 <= x <= 1 and y <= 1.0]
+        if vistas:
+            alto = min(alto, max(0.0, min(y for _, y in vistas)))
+            zona = "texto" if o.get("texto") else o.get("a_cuadro") if o.get("a_cuadro") in ZONAS else "objeto" if o.get("a_cuadro") else "mano"
+            bajos.append((max(y for _, y in vistas), ZONAS[zona][3]))
+    if ETIQUETA.get("pos") is not None:
+        mitad = Vector((0, 0, ALTO_PALABRA / 2))
+        alto = min(alto, _ver(_sitio_palabra() + mitad)[1])
+        bajos.append((_ver(_sitio_palabra() - mitad)[1], ZONAS["texto"][3]))
+    return alto, bajos, medio
+
+
+def lugar_para_subtitulos(cam, frames: int, tomas: list) -> None:
+    """Deja libre la franja de arriba, donde van los subtítulos que siguen la voz (`lab3d.hueco`). La cámara se queda donde
+    está: se abre el lente y se corre el cuadro, así que lo que tapa a qué, las líneas y las miradas siguen igual."""
+    if not E.VERTICAL:
+        return
+    sc, ajustes = bpy.context.scene, []
+    for f0, f1 in tomas:
+        vistos = [_lo_que_se_ve(f) for f in _muestras(f0, f1)]
+        alto = min(a for a, _, _ in vistos)
+        bajos = [b for _, bs, _ in vistos for b in bs]
+        ajustes.append((f0, f1, *lab3d.hueco(alto, bajos, 2 * sum(m for _, _, m in vistos) > len(vistos))))
+    if all(k == 1.0 and baja == 0.0 for _, _, k, baja in ajustes):
+        sc.frame_set(1)
+        return
+    lentes = {}
+    for f0, f1, k, baja in ajustes:
+        for f in {f0, f1}:
+            sc.frame_set(f)
+            lentes[f] = (cam.data.lens * k, baja)
+    for f, (lente, baja) in sorted(lentes.items()):
+        cam.data.lens, cam.data.shift_y = lente, baja
+        cam.data.keyframe_insert("lens", frame=f)
+        cam.data.keyframe_insert("shift_y", frame=f)
+    for c in E.curvas(cam.data):
+        for q in c.keyframe_points:
+            q.interpolation = "LINEAR"
+    sc.frame_set(1)
+    if os.getenv("ENTY_LAB_TECHO"):
+        print("   lugar para subtítulos:", [(f0, f1, round(k, 3), round(b, 3)) for f0, f1, k, b in ajustes], flush=True)
 
 
 def _camara_sin_freno(cam) -> None:
@@ -2234,7 +2300,7 @@ def _raya_en_la_orilla(pos: Vector, mira: Vector, lente: float, tramo: float | N
 
     def piso(x: float, y: float) -> float | None:
         """El tono del piso pintado que se ve por ese punto del cuadro; None si ahí no hay piso pintado."""
-        rumbo = (adelante + derecha * (x - 0.5) * 2 * 18.0 / lente * 9 / 16 + arriba * (0.5 - y) * 2 * 18.0 / lente).normalized()
+        rumbo = (adelante + derecha * (x - 0.5) * 2 * 18.0 / lente * 9 / 16 + arriba * (0.5 - y + sc.camera.data.shift_y) * 2 * 18.0 / lente).normalized()
         desde = pos + rumbo * 0.2
         for _ in range(10):
             ok, donde, _n, _i, o, _m = sc.ray_cast(dg, desde, rumbo)
@@ -3519,10 +3585,22 @@ def revisar_escena(frames: int) -> list[dict]:
                 anota("ESCENA_QUIETA", p.raiz.name, hondo=mueve, f=1 + i * paso)
                 break
     _revisar_peloteo(anota)
+    _revisar_subtitulos(anota, frames)
     if DIRIGIDA[0]:
         _revisar_encuadre(anota, frames)
     sc.frame_set(1)
     return out
+
+
+def _revisar_subtitulos(anota, frames: int) -> None:
+    """SUBTITULO_TAPA: la cabeza, el número o lo que la escena enseña se mete en la franja de arriba, donde van los subtítulos
+    que siguen la voz. De paso (un salto, una mano arriba) no cuenta: una quinta parte de la escena, sí."""
+    if not E.VERTICAL:
+        return
+    cuadros = lab3d.cuadros_de_las_lineas(frames)
+    mal = [(f, lab3d.HUECO_SUBTITULOS - alto) for f, alto in ((f, _lo_que_se_ve(f)[0]) for f in cuadros) if alto < lab3d.HUECO_SUBTITULOS - 0.02]
+    if len(mal) >= max(2, 0.2 * len(cuadros)):
+        anota("SUBTITULO_TAPA", "la franja de los subtítulos", hondo=max(h for _, h in mal), f=mal[0][0])
 
 
 def _dentro(q: tuple, aire: float = 0.0) -> bool:

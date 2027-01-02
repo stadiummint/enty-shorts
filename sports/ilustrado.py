@@ -861,7 +861,7 @@ def _silabas(p: str) -> int:
     return max(1, len(re.findall(r"[aeiouáéíóúü]+", p.lower())))
 
 
-def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: float = 0.0):
+def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: float = 0.0, arriba: int = SUBT_Y):
     """Subtítulos arriba que siguen la voz: grupos de 4 palabras, la palabra que se dice va resaltada.
     El tiempo de cada palabra se reparte por sílabas a lo largo de lo que dura la voz (`habla`)."""
     palabras = frase.split()
@@ -889,7 +889,7 @@ def subtitulos(img: Image.Image, frase: str, t: float, habla: float, inicio: flo
         ren.append(i)
         ancho += a + (espacio if len(ren) > 1 else 0)
     renglones.append(ren)
-    y = SUBT_Y
+    y = arriba
     for ren in renglones:
         tot = sum(anchos[i] for i in ren) + espacio * (len(ren) - 1)
         x = W / 2 - tot / 2

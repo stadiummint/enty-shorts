@@ -716,6 +716,9 @@ profesional»), corrige lo que salga y avanza la etapa del calendario en la que 
   arranca a la 1:10 AM y la segunda espera a que acabe; el largo, que sale al día siguiente, se produce a las 10:50 AM.
 - **Respaldo:** un Short va entero en 3D o entero en 2D ilustrado, nunca mezclado. Va en 2D si falta un pedazo (`graficos.completo_en_3d`), si no
   bajaron los personajes o si trae algo que el 3D no sabe mostrar (`lab3d.le_falta`). El historial guarda `estilo` (`3d` o `2d`) para compararlos.
+- **Subtítulos:** los que siguen la voz van arriba (regla de SM del 18 dic), dibujados en el montaje (`graficos.render_video`), en el idioma
+  de cada video. Cada toma les deja libre el 22.5 % de arriba: el cuadro baja o el lente se abre lo justo (`lab3d.hueco`,
+  `escena_lab3d.lugar_para_subtitulos`), sin mover la cámara. La miniatura sale de un cuadro sin ellos. Los largos no llevan.
 - **Regresar al 2D:** en `sports-diario.yml`, `SPORTS_ESTILO: "ilustrado"` y quitar `ENTY_3D_LAB`.
 - **Guiones nuevos:** el medidor (`python -m sports.lab3d --cola`) tiene que volver a 100 % el mismo día en que se escriben, o ese Short sale en 2D.
 - **Lo que el 2D aprendió el 1 de enero y al 3D le falta** (pull request 105). Ya están en 3D los gorros de natación, las señas del voleibol, la
@@ -1210,6 +1213,13 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 | Stories: «mitad para ti, mitad para mí» con la manzana entera | «Tito esconde una manzana» | objeto `media_manzana`; regla `VOZ_SIN_DIBUJO` |
 | Stories: «dijo desde su casita» con la cabeza de fuera | «Tito no quiere despertar» | la regla de `escondido` busca también «desde su casita» |
 | Largos de Stories: «¡Manos!», «¡Pies y panza!» y «¡Sopa!» con una estrella o un corazón de relleno | «Las letras M, P, S y L»; en la cola, 9 partes de 018, 019, 025 y una de 031 | dibujos `mano`, `pie`, `boca`, `ojo`, `sopa` y `tomate`; `PALABRA_SIN_DIBUJO` revisa también los títulos |
+
+## Corregidos el 2 ene
+
+| Error | Visto en | Corrección |
+|---|---|---|
+| Shorts de Sports en 3D sin los subtítulos que siguen la voz | Los 8 primeros en 3D (110 a 117), 2 ene; el 2D sí los llevaba y el cambio a 3D no los pasó | van en el montaje de los dos idiomas (`graficos.render_video`); pruebas `Subtitulos` en `tests/test_shorts3d.py` |
+| No había lugar para ellos: la cabeza, el número o el marcador empezaban al 7 a 13 % del alto del cuadro | Los mismos 8 | `escena_lab3d.lugar_para_subtitulos` en todas las tomas de los Shorts. Regla `SUBTITULO_TAPA` en `python -m sports.lab3d --revisar`: algo de la escena dentro de esa franja durante una quinta parte de la escena |
 
 ## Lo que sigue (para llegar a calidad de película)
 
