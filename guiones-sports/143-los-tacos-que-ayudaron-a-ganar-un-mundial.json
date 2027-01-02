@@ -34,7 +34,8 @@
           "valor": "1954",
           "etiqueta": "AÑO",
           "etiqueta_en": "YEAR"
-        }
+        },
+        "objeto": "zapato_tacos"
       },
       "sonido": "silbato"
     },
@@ -68,8 +69,8 @@
         "tipo": "icono"
       },
       "dibujo": {
-        "lugar": "lodo",
-        "accion": "senalar"
+        "lugar": "objeto",
+        "objeto": "zapato_tacos"
       },
       "sonido": "redoble"
     },
@@ -82,7 +83,7 @@
       "dibujo": {
         "lugar": "lodo",
         "accion": "sostiene",
-        "objeto": "balon_cafe"
+        "objeto": "zapato_tacos"
       },
       "sonido": "publico"
     },

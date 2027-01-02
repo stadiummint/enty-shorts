@@ -162,7 +162,8 @@
           "nombre": "pelota",
           "x": 0.52,
           "tamano": "normal",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "salta"
         },
         {
           "nombre": "rana",

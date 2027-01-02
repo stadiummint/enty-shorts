@@ -32,7 +32,8 @@
           "nombre": "estrella",
           "x": 0.7,
           "tamano": "normal",
-          "lugar": "aire"
+          "lugar": "aire",
+          "mueve": "cruza"
         }
       ],
       "sonido": "brillo"

@@ -268,6 +268,34 @@ class Reintento3D(unittest.TestCase):
             a, b = (ilustrado.dibujar_escena(ilustrado.planes(guion(x))[0], 1.0, 4.0, 0, 11) for x in ("patear", accion))
             self.assertNotEqual(a.tobytes(), b.tobytes(), voz)
 
+    def test_el_tema_del_short_se_ve(self):
+        """1 ene: las uñas pintadas, la manta plateada, la clavada y el líbero daban título al Short y no salían nunca."""
+        pide = {
+            "bolsita blanca": {"lugar": "objeto", "objeto": "bolsa_brea"}, "usan dos gorros": {"lugar": "objeto", "objeto": "gorros_natacion"},
+            "Un dedo: la línea": {"lugar": "playa", "objeto": "sena_uno"}, "Dos dedos: la diagonal": {"lugar": "playa", "objeto": "sena_dos"},
+            "se pintan las uñas": {"lugar": "objeto", "objeto": "mano_unas"}, "balón rojo, blanco y azul": {"lugar": "objeto", "objeto": "balon_tricolor"},
+            "vienen en una lata": {"lugar": "objeto", "objeto": "lata_pelotas"}, "la máscara del cátcher": {"lugar": "taller", "objeto": "mascara_catcher"},
+            "los bates son de madera": {"lugar": "objeto", "objeto": "bate"}, "escondía sus guantes": {"lugar": "objeto", "objeto": "guantes_portero"},
+            "unos tacos de fútbol": {"lugar": "objeto", "objeto": "zapato_tacos"}, "te sacan amarilla": {"lugar": "objeto", "objeto": "tarjeta_amarilla"},
+            "el palo de hockey": {"lugar": "objeto", "objeto": "palo_hockey"}, "la línea azul": {"lugar": "pista", "accion": "correr", "linea": "azul"},
+            "una manta plateada": {"lugar": "pista", "accion": "senalar", "manta": True}, "estuvo prohibido clavar": {"lugar": "gimnasio", "accion": "clavar"},
+            "el líbero viste distinto": {"lugar": "gimnasio", "accion": "festejar", "grupo": 3, "libero": True},
+            "El árbitro deja un brazo en alto": {"lugar": "estadio", "accion": "senalar", "arbitro": True},
+            "lleva cuatro estrellas": {"lugar": "objeto", "objeto": "playera_URU"}, "antes eran verdes": {"lugar": "tenis", "accion": "senalar", "superficie": "dura_verde"}}
+        self.assertEqual(len(pide), len(calidad2d.TEMAS))
+        for (voz, bien), (_, deporte, _, _) in zip(pide.items(), calidad2d.TEMAS):
+            def malas(dibujo):
+                g = {"slug": "x", "deporte": deporte, "scenes": [{"narration_es": voz, "visual": {"tipo": "icono"}, "dibujo": dibujo}]}
+                return {e["regla"] for e in calidad2d._de_todo_el_guion(g, "x", {})}
+            self.assertIn("TEMA_SIN_DIBUJO", malas({"lugar": "bandera", "pais": "MEX"}), voz)
+            self.assertNotIn("TEMA_SIN_DIBUJO", malas(bien), voz)
+            self.assertEqual(reglas({**bien, "_deporte": deporte}, "Así es."), set(), voz)
+
+    def test_el_libero_va_de_otro_color(self):
+        plan = {"lugar": "gimnasio", "accion": "festejar", "grupo": 3, "_deporte": "voleibol"}
+        a, b = (ilustrado.dibujar_escena(p, 1.0, 4.0, 0, 11) for p in (plan, {**plan, "libero": True}))
+        self.assertNotEqual(a.tobytes(), b.tobytes())
+
     def test_los_del_equipo_visten_igual(self):
         """30 dic: «vestía igual que su equipo» y uno de los tres salía de naranja."""
         vistos = []

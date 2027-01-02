@@ -174,8 +174,15 @@
       ],
       "objetos": [
         {
-          "nombre": "manzana",
-          "x": 0.52,
+          "nombre": "media_manzana",
+          "x": 0.46,
+          "tamano": "normal",
+          "lugar": "suelo",
+          "color": "rojo"
+        },
+        {
+          "nombre": "media_manzana",
+          "x": 0.6,
           "tamano": "normal",
           "lugar": "suelo",
           "color": "rojo"

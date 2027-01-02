@@ -14,6 +14,47 @@ def tapa(a, b) -> float:
     return max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
 
 
+class Movimiento(unittest.TestCase):
+    """1 ene: la hoja que «subió, subió y subió» no subía y la estrella que respira no cambiaba de tamaño."""
+
+    def test_lo_que_se_mueve_se_mueve(self):
+        casos = (("La hoja subió, subió y subió.", "hoja", "sube"), ("La estrella crece: adentro.", "estrella", "respira"),
+                 ("¡Una estrella cruzó el cielo!", "estrella", "cruza"), ("La hojita se fue despacito.", "hoja", "se_va"),
+                 ("¡Boing! La ranita se la devolvió.", "pelota", "salta"), ("La ranita dio su salto más alto.", "rana", "salta"))
+        for voz, objeto, mueve in casos:
+            def mal(**extra):
+                sc = {"narration_es": voz, "escenario": {"lugar": "jardin"}, "objetos": [{"nombre": objeto, **extra}]}
+                return any("SE_QUEDA_QUIETO" in e for e in calidad.revisar_voz(sc))
+            self.assertTrue(mal(), voz)
+            self.assertFalse(mal(mueve=mueve), voz)
+            self.assertIn(mueve, animate.MUEVES)
+
+    @unittest.skipUnless(CAIRO, "sin cairosvg")
+    def test_al_final_queda_en_su_lugar(self):
+        from enty import estudio
+        for modo in ("sube", "cruza"):
+            x, y, k = estudio._mueve({"mueve": modo, "x": .6}, 4.9, 5.0)
+            self.assertLess(abs(x) + abs(y), 20, modo)
+            self.assertNotEqual(estudio._mueve({"mueve": modo, "x": .6}, .2, 5.0), (x, y, k))
+        self.assertEqual(estudio._mueve({"x": .5}, 1.0, 5.0), (0.0, 0.0, 1.0))
+
+    def test_mitades_y_casita(self):
+        def voz(texto, **sc):
+            return " ".join(calidad.revisar_voz({"narration_es": texto, "escenario": {"lugar": "nieve"}, **sc}))
+        self.assertIn("media_manzana", voz("Mitad para ti, mitad para mí.", objetos=[{"nombre": "manzana"}]))
+        self.assertEqual(voz("Mitad para ti, mitad para mí.", objetos=[{"nombre": "media_manzana"}]), "")
+        dijo = "Cinco minutitos más —dijo desde su casita."
+        self.assertIn("escondido", voz(dijo, personajes=[{"nombre": "tito"}]))
+        self.assertEqual(voz(dijo, personajes=[{"nombre": "tito", "escondido": True}]), "")
+
+    def test_el_cuerpo_no_es_una_estrella(self):
+        for texto, bueno in (("¡Manos!", "mano"), ("¡Pies y panza!", "pie"), ("¡Boca!", "boca"), ("¡Ojos!", "ojo"), ("¡Sopa!", "sopa"), ("¡Tomate!", "tomate")):
+            self.assertTrue(calidad._palabra_sin_dibujo({"tipo": "titulo", "texto": texto, "items": ["estrella:rojo"]}, ""), texto)
+            self.assertFalse(calidad._palabra_sin_dibujo({"tipo": "titulo", "texto": texto, "items": [bueno]}, ""), texto)
+            self.assertTrue(dibujos.valido(bueno), bueno)
+        self.assertFalse(calidad._palabra_sin_dibujo({"tipo": "titulo", "texto": "¡Mano de estrella!", "items": ["estrella"]}, ""))
+
+
 class Composicion(unittest.TestCase):
     def test_lluvia_sin_sol_salvo_que_el_guion_lo_pida(self):
         self.assertTrue(animate.sin_sol({"clima": "lluvia"}))

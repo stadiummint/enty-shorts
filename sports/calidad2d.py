@@ -24,7 +24,7 @@ from pathlib import Path
 
 from PIL import ImageStat
 
-from . import config, ilustrado, reales, sedes, trofeos
+from . import config, ilustrado, reales, sedes, trofeos, utiles
 from .calidad import DEPORTES
 
 W, H = ilustrado.W, ilustrado.H
@@ -93,12 +93,43 @@ VOZ_PIDE = [
     (r"\b(maroma|voltereta)", "futbol", "`accion: maroma` en `estadio`", lambda p: p.get("lugar") != "estadio" or p.get("accion") == "maroma"),
     (r"\bmoto\b", "ciclismo", "`lugar: carretera` con `moto: true`", lambda p: bool(p.get("moto"))),
 ]
+# aquello de lo que trata el Short: con que una escena lo enseñe basta, pero alguna tiene que enseñarlo (revisión del 1
+# ene: las uñas pintadas, la manta plateada, la clavada y el líbero dieron título a un Short y no salieron nunca)
+
+
+def _obj(*nombres):
+    return lambda p: p.get("objeto") in nombres
+
+
+TEMAS = [
+    (r"bolsita blanca|\bbrea\b", "beisbol", "`objeto: bolsa_brea`", _obj("bolsa_brea")),
+    (r"\b(dos|ambos) gorros", "natacion", "`objeto: gorros_natacion`", _obj("gorros_natacion")),
+    (r"\bun dedo\b", "voleibol", "`objeto: sena_uno`", _obj("sena_uno")),
+    (r"\bdos dedos\b", "voleibol", "`objeto: sena_dos`", _obj("sena_dos")),
+    (r"\buñas\b", "beisbol", "`objeto: mano_unas`", _obj("mano_unas")),
+    (r"rojo, blanco y azul", "basquet", "`objeto: balon_tricolor`", _obj("balon_tricolor")),
+    (r"\blatas?\b", "tenis", "`objeto: lata_pelotas`", _obj("lata_pelotas")),
+    (r"(máscara|careta) (del|de) (cátcher|receptor|esgrima)", "beisbol", "`objeto: mascara_catcher`", _obj("mascara_catcher")),
+    (r"\b(bates?|metal)\b.*\b(madera|aluminio)\b", "beisbol", "`objeto: bate` o `bates_madera_aluminio`", _obj("bate", "bates_madera_aluminio")),
+    (r"\bguantes\b", "futbol", "`objeto: guantes_portero`", _obj("guantes_portero")),
+    (r"\btacos\b", "futbol", "`objeto: zapato_tacos`", _obj("zapato_tacos")),
+    (r"(tarjeta|segunda|sacan|saca) amarilla", "futbol", "`objeto: tarjeta_amarilla`", _obj("tarjeta_amarilla")),
+    (r"\bpalos? (de hockey|curv\w+)|dobl\w+ el palo", "hockey", "`objeto: palo_hockey`", _obj("palo_hockey")),
+    (r"línea azul", "atletismo", "`linea: azul` en `pista`", lambda p: p.get("lugar") == "pista" and p.get("linea") == "azul"),
+    (r"(manta|cobija)s? (platead|de alumin|metálic)", "atletismo", "`manta: true`", lambda p: bool(p.get("manta"))),
+    (r"\bclav(ar|aba|aban|an|ó|ada|adas)\b", "basquet", "`accion: clavar` en `gimnasio`", lambda p: p.get("lugar") == "gimnasio" and p.get("accion") == "clavar"),
+    (r"\blíbero", "voleibol", "`accion: festejar`, `grupo: 3` y `libero: true` en `gimnasio`", lambda p: bool(p.get("libero")) and p.get("accion") == "festejar"),
+    (r"árbitro[^.?!]*(brazo|dedos|mano)", "futbol", "`arbitro: true` con `accion: senalar` en `estadio`", lambda p: p.get("lugar") == "estadio" and p.get("accion") == "senalar" and bool(p.get("arbitro"))),
+    (r"(una|dos|tres|cuatro|cinco) estrellas", "futbol", "un `equipo` u `objeto: playera_XXX` cuya ficha lleve `estrellas`",
+     lambda p: any(reales.equipos().get(k, {}).get("estrellas") for k in (str(p.get("equipo")), str(p.get("objeto"))[8:]))),
+    (r"antes (eran|eran todas|fueron) verdes", "tenis", "`superficie: dura_verde`", lambda p: p.get("superficie") == "dura_verde"),
+]
 # el dibujo hace otra cosa que la voz (revisión del 25 dic): un pitcher bateando, un pase pateado
 QUIETO = ("lanzar", "presentar", "festejar", "senalar")
 VOZ_LANZA = [("beisbol", "diamante", r"\bpitcher|\blanzador|\blanz(a|ó|an|aba|ar|ará)\b"),
              ("americano", "estadio", r"\bpases?\b|\blanz\w+")]
 LUGARES_VOZ = ("alberca", "pregunta", "pista", "gimnasio", "objeto", "taller", "carretera", "tenis", "estadio")
-OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto))) | trofeos.OBJETOS   # los que se saben dibujar
+OBJETOS = set(re.findall(r'"([a-z_]+)"', inspect.getsource(ilustrado.objeto))) | trofeos.OBJETOS | utiles.OBJETOS   # los que se saben dibujar
 # lugares donde se ve de cerca a una persona: si la voz la nombra, tiene que ser ella
 CON_PERSONA = ("estadio", "diamante", "hielo", "carretera", "pista", "tenis", "golf", "gimnasio", "alberca", "playa",
                "pregunta", "taller", "bandera", "imprenta")
@@ -263,6 +294,11 @@ def _de_todo_el_guion(g: dict, nombre: str, rostros: dict) -> list[dict]:
         if re.search(patron, dicho, re.I) and accion not in {p.get("accion") for p in todos}:
             errores.append({"escena": nombre, "idioma": "es", "regla": "JUGADA_SIN_DIBUJO", "segundo": 0,
                             "detalle": f"el Short habla de esta jugada y ninguna escena la enseña: pon `accion: {accion}` en `estadio`"})
+    for patron, deporte, pide, cumple in TEMAS:
+        m = re.search(patron, dicho, re.I) if g.get("deporte", "futbol") == deporte else None
+        if m and not any(cumple(p) for p in todos):
+            errores.append({"escena": nombre, "idioma": "es", "regla": "TEMA_SIN_DIBUJO", "segundo": 0,
+                            "detalle": f"el Short habla de «{m.group(0)}» y ninguna escena lo enseña: pon {pide}"})
     if len(rostros) > 1:
         detalle = "; ".join(f"escenas {sorted(v)}: {k}" for k, v in rostros.items())
         errores.append({"escena": nombre, "idioma": "es", "regla": "PROTAGONISTA_CAMBIA",

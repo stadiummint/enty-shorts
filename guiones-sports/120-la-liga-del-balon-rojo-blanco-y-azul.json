@@ -29,7 +29,7 @@
       "dibujo": {
         "lugar": "pregunta",
         "accion": "pensar",
-        "objeto": "bandera_USA",
+        "objeto": "balon_tricolor",
         "persona": "george-mikan"
       },
       "sonido": "silbato"
@@ -84,7 +84,9 @@
         "tipo": "cierre"
       },
       "dibujo": {
-        "lugar": "gimnasio"
+        "lugar": "gimnasio",
+        "accion": "sostiene",
+        "objeto": "balon_tricolor"
       },
       "sonido": "campana"
     }

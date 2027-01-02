@@ -28,7 +28,8 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "senalar",
-        "porteria": true
+        "porteria": true,
+        "arbitro": true
       },
       "sonido": "silbato"
     },
@@ -48,7 +49,8 @@
           "valor": "8",
           "etiqueta": "SEGUNDOS",
           "etiqueta_en": "SECONDS"
-        }
+        },
+        "arbitro": true
       },
       "sonido": "golpe"
     },
@@ -68,7 +70,8 @@
           "valor": "5",
           "etiqueta": "SEGUNDOS",
           "etiqueta_en": "SECONDS"
-        }
+        },
+        "arbitro": true
       },
       "sonido": "redoble"
     },
@@ -93,7 +96,7 @@
       "dibujo": {
         "lugar": "estadio",
         "accion": "senalar",
-        "objeto": "silbato"
+        "arbitro": true
       },
       "sonido": "campana"
     }

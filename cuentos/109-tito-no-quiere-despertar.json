@@ -55,7 +55,8 @@
           "expresion": "dormido",
           "accion": "quieto",
           "mirar": "derecha",
-          "tamano": "normal"
+          "tamano": "normal",
+          "escondido": true
         },
         {
           "nombre": "kiki",
