@@ -1220,6 +1220,8 @@ quedaba de canto. Todo es del laboratorio 3D (`sports/palmas_lab3d.py`, las cuen
 |---|---|---|
 | Shorts de Sports en 3D sin los subtítulos que siguen la voz | Los 8 primeros en 3D (110 a 117), 2 ene; el 2D sí los llevaba y el cambio a 3D no los pasó | van en el montaje de los dos idiomas (`graficos.render_video`); pruebas `Subtitulos` en `tests/test_shorts3d.py` |
 | No había lugar para ellos: la cabeza, el número o el marcador empezaban al 7 a 13 % del alto del cuadro | Los mismos 8 | `escena_lab3d.lugar_para_subtitulos` en todas las tomas de los Shorts. Regla `SUBTITULO_TAPA` en `python -m sports.lab3d --revisar`: algo de la escena dentro de esa franja durante una quinta parte de la escena |
+| En el taller, la cara del ciclista medio fuera del cuadro, el cronómetro cortado y el piso negro | 116, escena 3 (2 ene, 7 PM). En ciclismo, atletismo y natación, toda escena salvo la pregunta se armaba con el piso de las carreras, que tapaba el del cuarto y apagaba la cámara que encuadra; y como esa cámara no estaba, el control tampoco la medía | `lab3d.viaja`: en un cuarto, con un objeto o ante una bandera no hay carrera; prueba `LugarQuieto`. La regla `CABEZA_CORTADA` mide ya también las escenas que no encuadra `dirigir` |
+| Arriba de la grada se veía el vacío al bajar el cuadro para los subtítulos | 123, escenas 2 y 4 (control con actores antes de producirlas) | el cielo de sobra (`_cielo`) va también en las carreras, sobre la grada |
 
 ## Lo que sigue (para llegar a calidad de película)
 

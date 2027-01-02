@@ -56,6 +56,13 @@ CON_NOMBRE = {"cuauhtemina", "panenka", "chilena", "maroma"}       # las jugadas
 ESTILOS = {"", "crol", "pecho", "espalda", "mariposa"}         # cómo se nada (sports/alberca_lab3d.py); "" es el crol de siempre
 
 
+def viaja(v: dict, deporte: str) -> bool:
+    """¿La escena se filma siguiendo a quien corre, pedalea o nada? En un cuarto, ante una bandera o con un objeto, no: el piso
+    que se mueve salía encima del suelo del taller, negro, y la escena se quedaba sin la cámara que encuadra (116, 2 ene)."""
+    from . import tiempos
+    return tiempos.es_travelling(v, deporte) and (v.get("dibujo") or {}).get("lugar") not in SETS
+
+
 PATRONES = {"", "rayas", "aros", "mitades", "franja_pecho"}      # los dibujos de playera que sabe pintar sets_lab3d._tela_camiseta
 
 

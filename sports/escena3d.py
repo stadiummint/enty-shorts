@@ -1937,7 +1937,11 @@ def render(v: dict, deporte: str, segundos: float, salida: Path, idx: int = 0, v
     if v.get("dibujo") and os.getenv("ENTY_3D_LAB") == "1":    # laboratorio: tribuna, playera y superficie del dibujo
         from sports import escena_lab3d as lab
         campo_png = lab.preparar(v["dibujo"], deporte, campo_png, sys.modules[__name__])
-    viaje = T.es_travelling(v, deporte)
+    if lab:
+        from sports import lab3d
+        viaje = lab3d.viaja(v, deporte)
+    else:
+        viaje = T.es_travelling(v, deporte)
     dep_viaje = deporte if deporte in T.TRAVELLING else "atletismo"
     avance = T.VEL_REAL[dep_viaje] * ESCALA_ATLETA[dep_viaje] * segundos if viaje else None
     cam = escenario(dep_viaje if viaje else deporte, campo_png, vertical, idx, movil=avance,

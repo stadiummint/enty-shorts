@@ -168,5 +168,21 @@ class HuecoDeSubtitulos(unittest.TestCase):
         self.assertGreater(k, 0.9)
 
 
+
+class LugarQuieto(unittest.TestCase):
+    """En un cuarto o ante una bandera nadie corre, aunque el deporte sea de carrera: con el piso que se mueve, el taller del
+    guion 116 salía con el piso negro y sin la cámara que encuadra (2 ene)."""
+
+    def test_en_un_cuarto_no_se_viaja(self):
+        for deporte in ("ciclismo", "atletismo", "natacion"):
+            for lugar in lab3d.SETS:
+                self.assertFalse(lab3d.viaja({"tipo": "icono", "dibujo": {"lugar": lugar}}, deporte), (deporte, lugar))
+
+    def test_en_la_carretera_si(self):
+        self.assertTrue(lab3d.viaja({"tipo": "icono", "dibujo": {"lugar": "carretera"}}, "ciclismo"))
+        self.assertTrue(lab3d.viaja({"tipo": "numero"}, "natacion"))
+        self.assertFalse(lab3d.viaja({"tipo": "icono", "dibujo": {"lugar": "estadio"}}, "futbol"))
+
+
 if __name__ == "__main__":
     unittest.main()

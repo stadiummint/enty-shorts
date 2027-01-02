@@ -610,6 +610,7 @@ def nado(plan: dict, frames: int, fps: int, cifra) -> dict:
         r["tomas"] = [(1, frames, a, b, Vector((0.9, y, 0)), Vector((1.7, y, 0)), 30)]
         return r
     if ap == "discos":
+        bpy.context.scene["sin_cara"] = 1                         # lo que se ve es la corchera: quien nada pasa por la orilla
         yc = E.CARRILES[0] + 1.1
         c = Vector((1.45, yc, AGUA + 0.05))                       # adelante de quien nada: viene hacia la cámara y no la tapa
         r["tomas"] = [(1, frames, c + Vector((2.5, -0.75, 1.25)), c + Vector((1.9, -1.0, 0.8)), c + Vector((-0.8, 0.1, 0)), c + Vector((-0.6, 0.1, 0)), 32)]

@@ -3602,6 +3602,8 @@ def revisar_escena(frames: int) -> list[dict]:
     _revisar_subtitulos(anota, frames)
     if DIRIGIDA[0]:
         _revisar_encuadre(anota, frames)
+    else:
+        _revisar_cabeza(anota, frames)
     sc.frame_set(1)
     return out
 
@@ -3615,6 +3617,23 @@ def _revisar_subtitulos(anota, frames: int) -> None:
     mal = [(f, lab3d.HUECO_SUBTITULOS - alto) for f, alto in ((f, _lo_que_se_ve(f)[0]) for f in cuadros) if alto < lab3d.HUECO_SUBTITULOS - 0.02]
     if len(mal) >= max(2, 0.2 * len(cuadros)):
         anota("SUBTITULO_TAPA", "la franja de los subtítulos", hondo=max(h for _, h in mal), f=mal[0][0])
+
+
+def _revisar_cabeza(anota, frames: int) -> None:
+    """CABEZA_CORTADA también donde no encuadra `dirigir`: que ninguna cabeza esté completa en el cuadro no pasa de una quinta
+    parte de la escena (en una carrera, los rivales sí entran y salen). Esas escenas no se medían y la del taller del 116
+    salió con media cara fuera (2 ene)."""
+    gente = [q for q in P.PERSONAJES if not _oculto(q) and not getattr(q, "de_fondo", False)]
+    if not gente or bpy.context.scene.get("sin_cara"):      # la toma que se acerca a los discos de la corchera (133)
+        return
+    sc, mal, cuadros = bpy.context.scene, [], lab3d.cuadros_de_las_lineas(frames)
+    for f in cuadros:
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        if not any(_dentro(_ver(p.cabeza.matrix_world @ Vector((0, 0, 0.3 * p.s)) + _sube_cabeza(p)), 0.01) for p in gente):
+            mal.append(f)
+    if len(mal) >= max(2, 0.2 * len(cuadros)):
+        anota("CABEZA_CORTADA", gente[0].raiz.name, hondo=len(mal) / len(cuadros), f=mal[0])
 
 
 def _dentro(q: tuple, aire: float = 0.0) -> bool:
