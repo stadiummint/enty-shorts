@@ -55,12 +55,13 @@ def produce(g: dict, work, final) -> dict:
         en_3d = [False] * len(durs)
         ilustrado.arte_portada(g, graficos.ruta_arte_portada(config.OUT / "prep" / g["slug"]))   # miniatura 2D
     else:
-        en_3d = graficos.render_video(g, durs, silent)
+        cuadro = work / "cuadro_miniatura.png"
+        en_3d = graficos.render_video(g, durs, silent, arte=cuadro)
         if lab3d.ACTIVO:              # la miniatura es un cuadro del propio video; sports-miniaturas lo toma del release
             from . import portada
             final.mkdir(parents=True, exist_ok=True)
             arte, aqui = final / portada.nombre_arte(g["slug"]), graficos.ruta_arte_portada(config.OUT / "prep" / g["slug"])
-            if portada.arte_del_video(silent, arte):
+            if portada.arte_del_video(cuadro, arte):
                 aqui.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(arte, aqui)
     print("3/4 Música, efectos y mezcla…", flush=True)

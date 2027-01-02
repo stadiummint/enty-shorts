@@ -96,12 +96,92 @@ class Respaldo(EnCarpeta):
 
 class Miniatura(EnCarpeta):
     def test_es_un_cuadro_del_video_con_lugar_para_el_titulo(self):
-        video, arte = self.out / "mudo.mp4", self.out / "x" / portada.nombre_arte("a")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=red:s=108x192:r=30", "-frames:v", "60",
-                        "-pix_fmt", "yuv420p", str(video)], check=True)
-        self.assertTrue(portada.arte_del_video(video, arte))
+        cuadro, arte = self.out / "cuadro.png", self.out / "x" / portada.nombre_arte("a")
+        Image.new("RGB", (108, 192), (200, 0, 0)).save(cuadro)
+        self.assertTrue(portada.arte_del_video(cuadro, arte))
         self.assertEqual(Image.open(arte).size, (108, 192))
-        self.assertFalse(portada.arte_del_video(self.out / "no-existe.mp4", self.out / "otro.jpg"))
+        self.assertFalse(portada.arte_del_video(self.out / "no-existe.png", self.out / "otro.jpg"))
+
+
+class Subtitulos(EnCarpeta):
+    """El 2 de enero los primeros Shorts en 3D salieron sin los subtítulos que siguen la voz (regla de SM del 18 dic)."""
+
+    class _Escena:
+        def frame(self, t):
+            return Image.new("RGB", (config.WIDTH, config.HEIGHT), (40, 90, 200))
+
+    def _cuadro(self, video: Path, t: float) -> Image.Image:
+        png = self.out / "cuadro.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", str(video), "-frames:v", "1", str(png)], check=True)
+        return Image.open(png).convert("RGB")
+
+    def _amarillo(self, im: Image.Image) -> int:
+        """Cuántos puntos hay del amarillo de la palabra que se está diciendo, en la franja de los subtítulos."""
+        franja = im.crop((0, lab3d.SUBT_Y - 20, config.WIDTH, int(config.HEIGHT * lab3d.HUECO_SUBTITULOS))).resize((270, 54))
+        return sum(r > 200 and v > 150 and b < 110 for r, v, b in franja.getdata())
+
+    def test_el_short_en_3d_lleva_los_subtitulos_en_su_idioma_y_la_miniatura_no(self):
+        g = {"slug": "x", "deporte": "hockey", "scenes": [{"narration_es": "El hockey tiene tres tiempos.", "narration_en": "Hockey.", "visual": {}}]}
+        arte = self.out / "arte.png"
+        with mock.patch.object(lab3d, "ACTIVO", True), mock.patch.object(graficos, "USAR_3D", True), \
+                mock.patch.object(graficos, "escena_3d", lambda *a, **k: self._Escena()):
+            graficos.render_video(g, [2.0], self.out / "v.mp4", arte=arte)
+        self.assertGreater(self._amarillo(self._cuadro(self.out / "v.mp4", 1.0)), 100)
+        self.assertEqual(self._amarillo(Image.open(arte).convert("RGB")), 0)
+
+    def test_los_largos_siguen_sin_subtitulos(self):
+        g = {"slug": "x", "deporte": "hockey", "scenes": [{"narration_es": "El hockey tiene tres tiempos.", "visual": {}}]}
+        with mock.patch.object(lab3d, "ACTIVO", False), mock.patch.object(graficos, "USAR_3D", True), \
+                mock.patch.object(graficos, "escena_3d", lambda *a, **k: self._Escena()):
+            graficos.render_video(g, [1.0], self.out / "v.mp4")
+        self.assertEqual(self._amarillo(self._cuadro(self.out / "v.mp4", 0.5)), 0)
+
+
+class HuecoDeSubtitulos(unittest.TestCase):
+    """La escena deja libre la franja de los subtítulos: lo primero que se ve (cabeza, número u objeto) empieza debajo."""
+
+    def _queda(self, y, k, baja):
+        return 0.5 + k * (y - 0.5) + baja
+
+    def test_si_sobra_piso_la_escena_solo_baja(self):
+        k, baja = lab3d.hueco(0.13, [(0.62, 0.958)], False)
+        self.assertEqual(k, 1.0)
+        self.assertAlmostEqual(self._queda(0.13, k, baja), lab3d.HUECO_SUBTITULOS)
+
+    def test_si_no_cabe_se_aleja_lo_justo_y_los_pies_siguen_adentro(self):
+        k, baja = lab3d.hueco(0.10, [(0.95, 0.958)], False)
+        self.assertLess(k, 1.0)
+        self.assertAlmostEqual(self._queda(0.10, k, baja), lab3d.HUECO_SUBTITULOS)
+        self.assertAlmostEqual(self._queda(0.95, k, baja), 0.958)
+
+    def test_el_plano_medio_corta_por_el_mismo_lugar(self):
+        k, baja = lab3d.hueco(0.10, [], True)
+        self.assertAlmostEqual(self._queda(0.10, k, baja), lab3d.HUECO_SUBTITULOS)
+        self.assertAlmostEqual(self._queda(1.0, k, baja), 1.0)
+
+    def test_si_ya_hay_lugar_no_se_mueve(self):
+        self.assertEqual(lab3d.hueco(0.26, [(0.9, 0.958)], False), (1.0, 0.0))
+
+    def test_lo_que_ya_estaba_mas_abajo_de_su_limite_no_obliga_a_alejarse_de_mas(self):
+        k, baja = lab3d.hueco(0.20, [(0.90, 0.82)], False)
+        self.assertLessEqual(self._queda(0.90, k, baja), 0.9001)
+        self.assertGreater(k, 0.9)
+
+
+
+class LugarQuieto(unittest.TestCase):
+    """En un cuarto o ante una bandera nadie corre, aunque el deporte sea de carrera: con el piso que se mueve, el taller del
+    guion 116 salía con el piso negro y sin la cámara que encuadra (2 ene)."""
+
+    def test_en_un_cuarto_no_se_viaja(self):
+        for deporte in ("ciclismo", "atletismo", "natacion"):
+            for lugar in lab3d.SETS:
+                self.assertFalse(lab3d.viaja({"tipo": "icono", "dibujo": {"lugar": lugar}}, deporte), (deporte, lugar))
+
+    def test_en_la_carretera_si(self):
+        self.assertTrue(lab3d.viaja({"tipo": "icono", "dibujo": {"lugar": "carretera"}}, "ciclismo"))
+        self.assertTrue(lab3d.viaja({"tipo": "numero"}, "natacion"))
+        self.assertFalse(lab3d.viaja({"tipo": "icono", "dibujo": {"lugar": "estadio"}}, "futbol"))
 
 
 if __name__ == "__main__":

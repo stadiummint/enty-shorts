@@ -94,7 +94,8 @@ def componer(arte: Image.Image, titulo: str, vertical: bool, numero: str | None 
     return im.convert("RGB")
 
 
-BAJA = 0.17                              # cuánto baja el cuadro del video para dejarle su lugar al título (partes del alto)
+BAJA = 0.11                              # cuánto baja el cuadro del video para dejarle su lugar al título (partes del alto): la
+                                         # escena ya empieza debajo de los subtítulos (lab3d.HUECO_SUBTITULOS)
 
 
 def nombre_arte(slug: str) -> str:
@@ -102,22 +103,19 @@ def nombre_arte(slug: str) -> str:
     return f"{slug}_portada.jpg"
 
 
-def arte_del_video(mudo: Path, out: Path, segundo: float = 1.2) -> bool:
-    """El arte de la miniatura de un Short en 3D es un cuadro de su primera escena, sin letras ni marca y un poco más abajo:
-    el título va arriba y tapaba la cara. Así la miniatura enseña el mismo video que se abre."""
-    import subprocess
+def arte_del_video(cuadro: Path, out: Path) -> bool:
+    """El arte de la miniatura de un Short en 3D es un cuadro de su primera escena (`graficos.render_video` lo guarda sin
+    subtítulos ni marca), un poco más abajo: el título va arriba y tapaba la cara. Así la miniatura enseña el mismo video que
+    se abre."""
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out.with_suffix(".cuadro.png")
-        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", str(segundo), "-i", str(mudo), "-frames:v", "1", str(tmp)], check=True)
-        im = Image.open(tmp).convert("RGB")
+        im = Image.open(cuadro).convert("RGB")
         W, H = im.size
         baja = int(H * BAJA)
         lienzo = Image.new("RGB", (W, H))
         lienzo.paste(im.crop((0, 0, W, 8)).resize((W, baja + 2)), (0, 0))
         lienzo.paste(im, (0, baja))
         lienzo.save(out, format="JPEG", quality=95)
-        tmp.unlink(missing_ok=True)
         return True
     except Exception as exc:  # noqa: BLE001 — la miniatura nunca detiene un video
         print(f"   (sin arte 3D de la miniatura: {str(exc)[:160]})", flush=True)

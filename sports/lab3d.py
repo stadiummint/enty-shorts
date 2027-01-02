@@ -56,6 +56,13 @@ CON_NOMBRE = {"cuauhtemina", "panenka", "chilena", "maroma"}       # las jugadas
 ESTILOS = {"", "crol", "pecho", "espalda", "mariposa"}         # cómo se nada (sports/alberca_lab3d.py); "" es el crol de siempre
 
 
+def viaja(v: dict, deporte: str) -> bool:
+    """¿La escena se filma siguiendo a quien corre, pedalea o nada? En un cuarto, ante una bandera o con un objeto, no: el piso
+    que se mueve salía encima del suelo del taller, negro, y la escena se quedaba sin la cámara que encuadra (116, 2 ene)."""
+    from . import tiempos
+    return tiempos.es_travelling(v, deporte) and (v.get("dibujo") or {}).get("lugar") not in SETS
+
+
 PATRONES = {"", "rayas", "aros", "mitades", "franja_pecho"}      # los dibujos de playera que sabe pintar sets_lab3d._tela_camiseta
 
 
@@ -525,11 +532,36 @@ ASIENTO_ENTERO = 0.25
 MAX_ARRIBA_VACIO = 0.30              # hasta dónde puede bajar lo primero que se ve (cabeza, número u objeto), del alto del cuadro
 
 
-def arriba_vacio(altos: list) -> float:
+MAX_CON_SUBTITULOS = 0.345           # y en el cuadro ya corrido, donde los subtítulos llenan esa franja: poco más abajo de ellos
+
+
+def arriba_vacio(altos: list, tope: float = MAX_ARRIBA_VACIO) -> float:
     """`altos`, en cada cuadro medido, dónde empieza lo primero que la escena enseña (0 = la orilla de arriba). Regresa el peor
-    si en más de media toma queda más abajo de `MAX_ARRIBA_VACIO`; 0 si pasa."""
-    mal = [a for a in altos if a > MAX_ARRIBA_VACIO]
+    si en más de media toma queda más abajo de `tope`; 0 si pasa."""
+    mal = [a for a in altos if a > tope]
     return max(mal) if 2 * len(mal) > len(altos) else 0.0
+
+
+# Los subtítulos que siguen la voz van arriba (regla de SM, 18 dic), también en 3D. El 2 de enero los primeros cuatro Shorts en
+# 3D salieron sin ellos, y arriba tampoco había lugar: ahí van la cabeza y el número. Cada toma deja libre esa franja
+SUBT_Y = 240                         # dónde empiezan, en puntos: debajo de la marca
+HUECO_SUBTITULOS = 0.225             # hasta dónde llegan sus dos renglones, del alto del cuadro
+LEJOS_MINIMO = 0.62                  # lo más que se aleja una toma por dejarles lugar
+
+
+def hueco(alto: float, bajos: list, medio: bool) -> tuple:
+    """Cuánto se aleja y cuánto baja el cuadro de una toma para que lo primero que se ve (`alto`, de 0 a 1 desde arriba) quede
+    debajo de los subtítulos. `bajos` son (dónde acaba algo, hasta dónde puede llegar); `medio`, si el cuadro corta a alguien:
+    entonces la orilla de abajo no se mueve y el corte pasa por el mismo lugar. Regresa (k, baja): un punto en `y` queda en
+    0.5 + k * (y - 0.5) + baja. La cámara no cambia de lugar: lo que tapa a qué, tampoco."""
+    if alto >= HUECO_SUBTITULOS:
+        return 1.0, 0.0
+    if medio:
+        k = max(LEJOS_MINIMO, (1 - HUECO_SUBTITULOS) / (1 - alto))
+        return k, 0.5 * (1 - k)
+    k = min([1.0] + [(max(tope, b) - HUECO_SUBTITULOS) / (b - alto) for b, tope in bajos if b > alto])
+    k = max(LEJOS_MINIMO, k)
+    return k, HUECO_SUBTITULOS - 0.5 - k * (alto - 0.5)
 
 
 def vacias(altos: list) -> int:

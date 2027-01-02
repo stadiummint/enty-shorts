@@ -887,8 +887,13 @@ def completo_en_3d(guion: dict, durs: list[float]) -> bool:
     return True
 
 
-def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es") -> list[bool]:
-    """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido)."""
+ARTE_S = 1.2          # de qué segundo sale el cuadro de la miniatura
+
+
+def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es", arte: Path | None = None) -> list[bool]:
+    """Arma el video mudo. Regresa, por escena, si salió en 3D (para sincronizar los efectos de sonido). Los Shorts en 3D llevan
+    sus subtítulos; `arte` guarda un cuadro de la primera escena sin ellos, para la miniatura."""
+    from . import ilustrado
     deporte = guion.get("deporte", "general")
     en_3d = []
     total_frames = sum(int(round(d * C.FPS)) for d in durs)
@@ -932,6 +937,13 @@ def render_video(guion: dict, durs: list[float], out: Path, idioma: str = "es") 
             if e3d is None:   # las chispas son del estilo 2D; sobre una escena 3D solo ensucian la imagen
                 out_f = canvas.copy()
                 particulas(out_f, t_abs + t, 18)
+            if lab3d.ACTIVO:
+                if arte is not None and idx == 0 and f == min(frames - 1, int(ARTE_S * C.FPS)):
+                    out_f.convert("RGB").save(arte)
+                out_f = out_f.convert("RGB")       # una copia: la transición usa el cuadro sin subtítulos
+                inicio = 0.3 if idx == 0 else 0.0
+                ilustrado.subtitulos(out_f, sc.get(f"narration_{idioma}", ""), t, max(0.5, dur - C.SCENE_PAD_S - inicio), inicio,
+                                     lab3d.SUBT_Y)
             proc.stdin.write(out_f.convert("RGB").tobytes())
             done += 1
         prev_last = last
