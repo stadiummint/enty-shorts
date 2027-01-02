@@ -1361,6 +1361,132 @@
     "laboratorio": {
       "prueba": "afirma",
       "brazo": "control"
-    }
+    },
+    "miniatura_en": "2027-01-02T06:25:23Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-los-nadadores-usan-dos-gorros",
+    "title_es": "¿Por qué los nadadores usan dos gorros? 🏊",
+    "deporte": "natacion",
+    "tema": "ciencia",
+    "youtube_id": "Bw_Lrzqv2UA",
+    "publicar_en": "2027-01-02T13:00:00Z",
+    "segundos": 26.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d",
+    "miniatura_en": "2027-01-02T12:25:42Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-los-ultimos-partidos-son-a-la-misma-hora",
+    "title_es": "¿Por qué los últimos partidos del grupo son a la misma hora? ⚽",
+    "deporte": "futbol",
+    "tema": "reglas",
+    "youtube_id": "DimH8Gx5kzU",
+    "publicar_en": "2027-01-02T15:00:00Z",
+    "segundos": 26.0,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "estilo": "3d",
+    "miniatura_en": "2027-01-02T14:25:28Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "el-campo-de-golf-que-cierra-los-domingos",
+    "title_es": "¿Por qué el campo de golf más famoso cierra los domingos? ⛳",
+    "deporte": "golf",
+    "tema": "tradiciones",
+    "youtube_id": "BmC8tkY1Mt0",
+    "publicar_en": "2027-01-02T17:00:00Z",
+    "segundos": 29.3,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "las-senas-en-la-espalda-del-voleibol-de-playa",
+    "title_es": "¿Qué significan las señas en la espalda del voleibol de playa? 🏐",
+    "deporte": "voleibol",
+    "tema": "curiosidades",
+    "youtube_id": "Z7o9n04Xufs",
+    "publicar_en": "2027-01-02T21:00:00Z",
+    "segundos": 26.2,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-el-hockey-tiene-tres-tiempos",
+    "title_es": "¿Por qué el hockey tiene tres tiempos y no dos? 🏒",
+    "deporte": "hockey",
+    "tema": "reglas",
+    "youtube_id": "iE8t0nBAPl0",
+    "publicar_en": "2027-01-02T23:00:00Z",
+    "segundos": 28.4,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-argentina-jugo-de-amarillo",
+    "title_es": "¿Por qué Argentina jugó de amarillo en un Mundial? ⚽",
+    "deporte": "futbol",
+    "tema": "historia",
+    "youtube_id": "Xq6poQyCIt8",
+    "publicar_en": "2027-01-03T01:00:00Z",
+    "segundos": 34.7,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "control"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "por-que-merckx-vino-a-mexico-por-el-record-de-la-hora",
+    "title_es": "¿Por qué Merckx fue a México por el récord de la hora? 🚴",
+    "deporte": "ciclismo",
+    "tema": "récords",
+    "youtube_id": "fC2x8Vfte3g",
+    "publicar_en": "2027-01-03T03:00:00Z",
+    "segundos": 29.8,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "que-hay-en-la-bolsita-blanca-del-pitcher",
+    "title_es": "¿Qué hay en la bolsita blanca del pitcher? ⚾",
+    "deporte": "beisbol",
+    "tema": "curiosidades",
+    "youtube_id": "hdA0qCYbp6w",
+    "publicar_en": "2027-01-03T07:00:00Z",
+    "segundos": 26.9,
+    "laboratorio": {
+      "prueba": "afirma",
+      "brazo": "variante"
+    },
+    "estilo": "3d"
   }
 ]

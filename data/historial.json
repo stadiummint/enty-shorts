@@ -338,7 +338,9 @@
     "description_es": "¿Tu peque se frustra cuando algo no le sale a la primera? Nubi aprende a intentarlo otra vez, con calma y con ayuda de sus amigos. Un cuento corto sobre la perseverancia.",
     "publicar_en": "2026-12-20T17:00:00Z",
     "segundos": 34.2,
-    "en_lista": true
+    "en_lista": true,
+    "instagram_id": "18656638927060454",
+    "atrasado_en": "2027-01-02T13:03:11Z"
   },
   {
     "date": "2026-12-20",
@@ -826,10 +828,11 @@
     "description_es": "¿Qué hacen cuando llueve y no se puede salir? Kiki se aburre hasta que Tito le enseña a escuchar la música de la lluvia. Un cuento para los días en casa.",
     "publicar_en": "2026-12-25T15:00:00Z",
     "segundos": 36.1,
-    "miniatura_en": "2026-12-25T14:25:28Z",
+    "miniatura_en": "2027-01-02T12:40:32Z",
     "miniatura_429_en": "2026-12-25T14:25:28Z",
     "en_lista": true,
-    "instagram_id": "17992599230882421"
+    "instagram_id": "17992599230882421",
+    "miniatura_puesta": true
   },
   {
     "date": "2026-12-25",
@@ -1711,5 +1714,95 @@
     "facebook_id": "1541821761378982",
     "instagram_id": "18126630593075729",
     "en_lista": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "la-curita-de-lumi",
+    "title_es": "¡Ay! Lumi se pegó en la cabeza 🩹",
+    "theme": "dejarse poner una curita",
+    "setting": "el bosque",
+    "moral_es": "una curación da menos miedo con un amigo al lado",
+    "youtube_id": "GHjJfR7820g",
+    "description_es": "¿Tu peque se asusta cuando toca curar un golpecito? Lumi tampoco quería, hasta que Enty le enseñó a soplar. Un cuento sobre ser valiente con compañía.",
+    "publicar_en": "2027-01-02T13:00:00Z",
+    "segundos": 36.5,
+    "miniatura_en": "2027-01-02T12:26:05Z",
+    "miniatura_puesta": true,
+    "instagram_id": "18197644759360205",
+    "en_lista": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "quien-cuida-la-noche",
+    "title_es": "¿Quién cuida la noche, Enty? 🌙",
+    "theme": "sentirse seguro al dormir",
+    "setting": "la nieve de noche",
+    "moral_es": "mientras duermes, siempre hay alguien que te cuida",
+    "youtube_id": "ADhO3tp7FIE",
+    "description_es": "¿Tu peque pregunta quién lo cuida mientras duerme? Enty también quería saberlo. Un cuento tranquilo para la hora de dormir, con la luna, las estrellas y muchos amigos.",
+    "publicar_en": "2027-01-02T15:00:00Z",
+    "segundos": 42.3,
+    "miniatura_en": "2027-01-02T14:25:52Z",
+    "miniatura_puesta": true
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "adios-playa",
+    "title_es": "¡Kiki no se quiere ir de la playa! 🏖️",
+    "theme": "despedirse de un lugar divertido",
+    "setting": "la playa al atardecer",
+    "moral_es": "es más fácil irse cuando dices adiós",
+    "youtube_id": "SWpZ6y236OU",
+    "description_es": "¿Tu peque llora cuando hay que irse del parque o de la playa? Kiki pidió cinco minutos más, y otros cinco. Un cuento con un truquito para despedirse sin lágrimas.",
+    "publicar_en": "2027-01-02T17:00:00Z",
+    "segundos": 32.5
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "el-amigo-invisible-de-tito",
+    "title_es": "¡Tito habla con alguien invisible! 🍓",
+    "theme": "amigo imaginario",
+    "setting": "el huerto",
+    "moral_es": "con imaginación, siempre cabe un amigo más",
+    "youtube_id": "pigGvnWb0hQ",
+    "description_es": "¿Tu peque tiene un amigo imaginario? Tito también, y se llama Pipo. Un cuento divertido sobre jugar con la imaginación y respetar los juegos de los demás.",
+    "publicar_en": "2027-01-02T21:00:00Z",
+    "segundos": 39.8
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "adivina-sin-mirar",
+    "title_es": "¡Enty adivina sin mirar! 👃",
+    "theme": "descubrir con los sentidos",
+    "setting": "la cueva",
+    "moral_es": "también se descubre con la nariz, las manos y los oídos",
+    "youtube_id": "6TKBId82gcY",
+    "description_es": "¿Jugamos a los cinco sentidos? Enty cierra los ojos y descubre cosas con la nariz, las manos y los oídos. Un cuento para jugar a adivinar en familia.",
+    "publicar_en": "2027-01-02T23:00:00Z",
+    "segundos": 41.9
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "cloti-se-muda",
+    "title_es": "La ranita se muda, Lumi 🐸💛",
+    "theme": "cuando un amigo se muda",
+    "setting": "el estanque al atardecer",
+    "moral_es": "un amigo que se muda sigue siendo tu amigo",
+    "youtube_id": "7zi6uc4WjgY",
+    "description_es": "¿Un amiguito de tu peque se cambió de casa o de escuela? Lumi se despide de la ranita Cloti y encuentra cómo seguir cerca. Un cuento tierno sobre la amistad.",
+    "publicar_en": "2027-01-03T01:00:00Z",
+    "segundos": 36.5
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "tito-quiere-volar",
+    "title_es": "¡Tito quiere volar como Kiki! 🐌",
+    "theme": "querer ser como otro",
+    "setting": "la colina",
+    "moral_es": "lo que tú tienes, alguien más lo admira",
+    "youtube_id": "pEfibWX1zQY",
+    "description_es": "¿Tu peque quiere hacer lo mismo que los demás? Tito sueña con volar y Kiki sueña con otra cosa. Un cuento con risas para querernos como somos.",
+    "publicar_en": "2027-01-03T03:00:00Z",
+    "segundos": 36.0
   }
 ]
