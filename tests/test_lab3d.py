@@ -942,7 +942,7 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(publico_lab3d.revisar(publico_lab3d.sin_sede(True, festejo=True), True), [])
         fuente = (ROOT / "sports" / "escena_lab3d.py").read_text(encoding="utf-8")
         preparar = fuente.split("\ndef preparar(")[1].split("\ndef ")[0]
-        self.assertIn('FESTEJO[0] = plan.get("accion") == "festejar"', preparar)
+        self.assertIn('FESTEJO[0] = plan.get("accion") in ("festejar", "maroma")', preparar)
         self.assertIn('sedes_lab3d.telon(plan["sede"], plan.get("noche"), FESTEJO[0])', preparar)
         control = fuente.split("\ndef revisar_escena(")[1].split("\ndef ")[0]
         self.assertIn("for regla, medida in U.revisar(U.ULTIMO, FESTEJO[0]):", control)     # el control mide lo que se pintó
@@ -1169,6 +1169,49 @@ class Laboratorio(unittest.TestCase):
         self.assertIn("campo peloton", falta("futbol", lugar="estadio", peloton=True))
         self.assertEqual(len(_constantes("ciclismo_lab3d.py", "PELOTON")[0]), 5)
         self.assertGreaterEqual(len(_constantes("reparto_lab3d.py", "ORDEN")[0]), 5)     # nadie se repite en el pelotón
+
+    def test_el_velodromo_es_de_madera_y_sus_bicis_no_llevan_frenos(self):
+        # 1 ene, 148 y 116: salían en una carretera de campo, con palancas de freno y siempre la misma carrera
+        for d in ({"velodromo": True}, {"velodromo": "aire_libre", "solo": True}, {"velodromo": True, "peloton": True}):
+            self.assertEqual(lab3d.faltantes({"lugar": "carretera", **d}, "ciclismo"), [])
+        self.assertIn("campo velodromo", lab3d.faltantes({"lugar": "pista", "velodromo": True}, "atletismo"))
+        self.assertIn("campo velodromo", lab3d.faltantes({"lugar": "carretera", "accion": "senalar", "velodromo": True}, "ciclismo"))
+        self.assertIn("campo solo", lab3d.faltantes({"lugar": "carretera", "solo": True, "peloton": True}, "ciclismo"))
+        for voz, que in (("¿por qué las bicis de velódromo no tienen frenos?", "sin_frenos"), ("si la rueda gira, los pedales también.", "pedales"),
+                         ("para bajar la velocidad, aguantan con las piernas el empuje de los pedales.", "piernas"), ("todos ruedan muy pegados.", None)):
+            self.assertEqual(lab3d.velodromo(voz), que)
+        plan = lab3d.plan_3d({"narration_es": "Si la rueda gira, los pedales también.", "dibujo": {"lugar": "carretera", "velodromo": True}}, 2, "ciclismo")
+        self.assertEqual(plan["aparato"], "pedales")
+        self.assertNotIn("aparato", lab3d.plan_3d({"narration_es": "Si la rueda gira, los pedales también.", "dibujo": {"lugar": "carretera"}}, 2, "ciclismo"))
+        codigo = (ROOT / "sports" / "velodromo_lab3d.py").read_text(encoding="utf-8")
+        self.assertNotIn('"freno"', codigo)
+        self.assertIn("V.RELACION", (ROOT / "sports" / "ciclismo_lab3d.py").read_text(encoding="utf-8"))      # piñón fijo: el pedal va con la rueda
+
+    def test_la_madera_del_velodromo_se_repite_sin_costura(self):
+        # el módulo importa Blender: aquí solo se corre la función que pinta el piso
+        import random
+        arbol = ast.parse((ROOT / "sports" / "velodromo_lab3d.py").read_text(encoding="utf-8"))
+        quiero = {"METRO", "ORILLA", "DENTRO", "madera"}
+        nodos = [n for n in arbol.body if getattr(n, "name", "") in quiero
+                 or isinstance(n, ast.Assign) and (getattr(n.targets[0], "id", "") in quiero or isinstance(n.targets[0], ast.Tuple) and n.targets[0].elts[0].id == "NEGRA")]
+        m = {"random": random, "math": math}
+        exec(compile(ast.Module(nodos, []), "velodromo", "exec"), m)
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            m["madera"](Path(t) / "piso.png")
+            im = Image.open(Path(t) / "piso.png").convert("RGB")
+        W, H = im.size
+        a, b = m["DENTRO"]
+
+        def tono(y):
+            return im.getpixel((W // 2, int(H - (y - a) * H / (b - a))))
+        r, g, az = tono(m["ROJA"])
+        self.assertTrue(r > 2 * g and r > 2 * az)
+        self.assertLess(max(tono(m["NEGRA"])), 70)
+        self.assertGreater(tono(m["AZUL"])[2], 2 * tono(m["AZUL"])[0])
+        madera = range(0, int(H * 0.5), 3)
+        salto = sum(abs(im.getpixel((0, y))[0] - im.getpixel((W - 1, y))[0]) for y in madera) / len(madera)
+        self.assertLess(salto, 12)                       # el mosaico se repite a lo largo: la orilla derecha sigue en la izquierda
 
     def test_en_el_hielo_se_juega_con_palo_disco_y_patines(self):
         # 163: los jugadores bateaban al aire con las manos vacías y los pies hundidos en el hielo

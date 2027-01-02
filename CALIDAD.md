@@ -83,7 +83,7 @@ Pedido de SM (21 dic): seguir mejorando el 3D sin ponerlo en los videos, para da
 `sports/tenis_lab3d.py` (la raqueta y la pelota a su tamaño, botarla y pegarle), `sports/actuacion_lab3d.py` (manos que agarran, gestos, caras y parpadeo) y `sports/reparto_lab3d.py` (quién actúa a quién) y
 `sports/sedes_lab3d.py` (los estadios y lugares reales de `data/sports/sedes.json`; `python -m sports.sedes_lab3d hoja.jpg` los pinta todos), `sports/lanzar_lab3d.py` (el pitcher, el pase y la jabalina),
 `sports/lluvia_lab3d.py` (la cancha con lodo, la lluvia y el zapato de tacos), `sports/alberca_lab3d.py` (la alberca con fondo y los cuatro estilos de nado), `sports/trofeos_lab3d.py` (las copas
-de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (quien patina con el disco, su uniforme y sus patines, el portero y quienes limpian el hielo), `sports/hielo_lab3d.py` (de qué está hecha la pista: el concreto sin pintar, la pintura, el disco negro sobre el blanco y la máquina que alisa), `sports/jugadas_lab3d.py` (la Cuauhtemiña, la Panenka y la chilena, a su velocidad y en cámara lenta), `sports/publico_lab3d.py` (el público de las tribunas: a quién sienta, cómo lo viste y
+de verdad, la bandera de mesa y la imprenta con su periódico), `sports/hockey_lab3d.py` (quien patina con el disco, su uniforme y sus patines, el portero y quienes limpian el hielo), `sports/hielo_lab3d.py` (de qué está hecha la pista: el concreto sin pintar, la pintura, el disco negro sobre el blanco y la máquina que alisa), `sports/jugadas_lab3d.py` (la Cuauhtemiña, la Panenka, la chilena y la maroma, a su velocidad y en cámara lenta), `sports/velodromo_lab3d.py` (la pista de madera con su peralte y sus líneas, la bici fija y sus tomas de cerca), `sports/publico_lab3d.py` (el público de las tribunas: a quién sienta, cómo lo viste y
 las reglas que lo miden), `sports/suelo_lab3d.py` (el grano de la arcilla y del pasto y las rayas gastadas) y
 `sports/fichas_lab3d.py` (las personas y uniformes reales de `data/sports/reparto.json`: piel, cara, peinado, barba, lentes, gorro y ropa sobre el actor Snow) hacen que cada escena 3D actúe su `dibujo` (el mismo campo del 2D): la
 pregunta con el objeto del guion en una columna, el objeto grande que gira, la bandera de tela que ondea con el
@@ -149,7 +149,7 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 
 | Fechas | Qué se hace | Está listo cuando |
 |---|---|---|
-| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335; esa noche la revisión diaria sumó al dibujo `pintura_ojos` y `canasta_duraznos` y quedó en 98.8%, 331 de 335; 29 dic: de 98.6% a 100%, 345 de 345; 30 dic: de 98.6% a 100%, 355 de 355; 31 dic: de 98.9% a 100%, 365 de 365) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
+| 25 dic al 2 ene | Lo que falta para que el 3D muestre lo mismo que el 2D, en el orden que da el medidor | `python -m sports.lab3d --cola` da 100% (26 dic: de 69.7% a 84.5%, 262 de 310 escenas; 27 dic: de 86.2% a 94.8%, 308 de 325; 28 dic: de 91.6% a 99.4%, 333 de 335; esa noche la revisión diaria sumó al dibujo `pintura_ojos` y `canasta_duraznos` y quedó en 98.8%, 331 de 335; 29 dic: de 98.6% a 100%, 345 de 345; 30 dic: de 98.6% a 100%, 355 de 355; 31 dic: de 98.9% a 100%, 365 de 365; 1 ene: de 97.3% a 100%, 375 de 375) y `--revisar --cola` da 0. Los guiones nuevos lo bajan: se vuelve a subir el mismo día |
 | 3 al 9 ene | Que cada deporte se juegue como ya se juega el fútbol: tomas con corte, manos y objeto que se tocan, uniforme completo. Orden: básquet, béisbol, tenis, atletismo, natación y los demás según cuántos guiones tengan en la cola | cada deporte de la cola tiene su jugada, y un video de prueba completo de tres deportes que no sean fútbol pasa la crítica |
 | 10 al 14 ene | Ensayo de un día entero: 7 Shorts en 3D con `sports-prueba-3d.yml`, que no publica, fuera de la madrugada. Se mide cuánto tardan y cuántos pedazos fallan, y se prepara el flujo diario para que un Short que falle en 3D salga en 2D a su hora | los 7 salen completos y caben entre la 1:00 y las 6:15 AM junto con los largos |
 | 15 y 16 ene | SM ve los videos del ensayo. Con su visto bueno, el pull request que enciende el 3D se fusiona antes de las 12:30 AM del 17 de enero | SM lo aprueba |
@@ -261,6 +261,10 @@ para llegando a esa fecha darle con todo a los 3D». El canal empezó el 17 de d
 | La máquina del hielo no existía en 3D: salía el festejo viejo con «ENTY SPORTS» | 166 escena 4, 31 dic | `accion: maquina` (`hielo_lab3d.alisar`), sin marca, con quien la maneja, el agua que deja y su vapor |
 | Pies enterrados en el pasto al quedar sentado o tirado, y la mano de un rival dentro del cuerpo | 129 escena 1, 118 escena 2 y 149 escena 2, en la primera vuelta, 31 dic | los vieron `PIE_BAJO_EL_PISO` y `CUERPOS_SE_ATRAVIESAN`; `jugadas_lab3d._hundidos` apoya los talones |
 | Las franjas claras y negras de los balcones del Azteca rayaban la cabeza de quien cobraba el tiro, desde cualquier cámara | 165 escena 1, control del 31 dic (`LINEA_EN_COYUNTURA`) | `sedes_lab3d._estadio`: de día el canto del balcón va a media luz y su hueco no es negro |
+| El Short de las bicis de velódromo salía en una carretera de campo, y las bicis «sin frenos» traían sus palancas de freno | 148, las cinco escenas, y 116 (`velodromo`, `solo`), 1 ene | `sports/velodromo_lab3d.py`: madera que sube en el peralte, líneas negra, roja y azul a su medida, barda y público, bajo techo o con cielo; manubrio de pista sin palancas, rueda lenticular y cadena. `solo` quita a los demás. Prueba en `tests/test_lab3d.py` |
+| La voz explica «si la rueda gira, los pedales también» y «aguantan con las piernas», y se veía la misma carrera | 148 escenas 0, 2 y 3, 1 ene | `lab3d.velodromo` lee la voz (`aparato`: `sin_frenos`, `pedales`, `piernas`): toma de cerca del manubrio, de la cadena y de las piernas. Los pedales van amarrados a la rueda (`RELACION`) y al frenar bajan de velocidad juntos |
+| En el pelotón, a quien va adelante lo cortaba la orilla del cuadro | 148 escena 1, 1 ene | en el velódromo la toma abierta se aleja y caben los cinco (en la carretera sigue igual) |
+| «Festejaba con una maroma» y nadie daba la maroma: pensaba junto a un «?» o hacía dominadas | 176 escenas 0 y 3, 1 ene | `jugadas_lab3d.maroma`: se agacha, gira hacia atrás encogido, cae con las rodillas dobladas y levanta el puño, con el balón en la red; luego se repite en cámara lenta y de perfil |
 | La mano que presenta el dato tocaba el número, junto a la bandera y junto a la barra | 171 escena 3 y 168 escena 3, control del 31 dic (`MANO_TOCA_NUMERO`) | el número se corre un poco en `_bandera`; en `_comparacion` quien señala va más lejos y dobla el brazo (`senalar(estira=)`) |
 
 ## Reglas de Enty Stories (Shorts de cuentos)
@@ -625,10 +629,13 @@ se muerde o se carga no va en la mano («La fresa de un bocado»); «38 camiseta
 - Sports 2D: falta el mar abierto (con olas, sin carriles) para historias de natación en el mar.
 - Stories, «El hongo paraguas» (19 dic): la voz dice que Tito se mete bajo un hongo grande y el hongo «grande» mide menos
   que Tito; nadie queda debajo. Falta un hongo del tamaño de un paraguas cuando un personaje se refugia bajo él.
-- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (31 dic, 100%, 365 de 365; 97.8% desde que el 2D tiene
-  `velodromo` y `solo`, que el 3D todavía no dibuja: 116 y 148). Los guiones
+- La escena tiene que mostrar lo que dice la voz: el laboratorio 3D ya lo hace en toda la cola (1 ene, 100%, 375 de 375). Los guiones
   nuevos lo bajan: lo que falte cada día lo dice `python -m sports.lab3d --cola`. Todavía sin dibujo si un guion lo pide: el casco de
   americano, trapear y «trabajar» fuera del hielo.
+- Laboratorio 3D, de la crítica del 1 ene, sin corregir: en la bandera de noche (176 escena 2) el cielo sale vacío, el «1976» queda a la altura de
+  las piernas y quien la señala va pegado a la orilla y toca el asta; la voz habla de una gimnasta y solo se ve la medalla (176 escena 1); en el
+  velódromo todos ruedan en la recta: no hay curva ni nadie que se caiga al frenar; quien va adelante en un `peloton` de carretera sigue cortado; quien
+  habla de pie (`accion: senalar`) junto a la pista no tiene velódromo y cuenta como faltante.
 - Laboratorio 3D, de la crítica del 31 dic, sin corregir: al presentar el balón muy cerca de la cara los ojos se cruzan y el balón tapa el
   dorsal (149 escenas 0 y 4); la `melena` vista desde atrás parece un gorro tejido (118 escena 2); la cola de caballo se levanta al manejar la
   máquina (166 escena 4); la `rabona` sigue sin jugada en 3D (ningún guion de la cola la pide).
