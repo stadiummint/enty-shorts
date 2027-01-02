@@ -868,6 +868,34 @@ python -m enty.calidad --cola
 | `tests/test_estudio.py` | dos que vuelan se enciman; un lugar sin fondo en capas; un trazo del elenco distinto al de `cast.py`; que si la imagen nueva falla el video salga con la anterior | revisión del 24 dic, antes de publicar: Nubi tapaba media cara de Kiki (23 pares en los cuentos escritos) | `estudio._aire_libre()` los separa a los lados |
 | `tests/test_stories.py` | lluvia con sol brillante; colores que un objeto no pinta | revisión del 21 dic: en «Nubi dice lo que siente» llovía con sol y cielo azul; en el largo de frutas las manzanas «roja, verde, amarilla» salían las tres rojas | `sin_sol()`: con lluvia, cielo gris (`"sol": true` lo deja); manzana, hoja, flor, regalo y cometa aceptan color y `dibujos.valido()` rechaza los demás. 22 dic: «la roja es la grande» y las dos pelotas azules; la pelota ya acepta color y la prueba revisa que todo dibujo que lo acepta cambie de verdad |
 
+## Reglas del 3D de Stories (en prueba, no se publica todavía)
+
+SM, 1 ene: «empecemos el 3D en stories también», «igual de exigente que en el de sports no quiero ni un solo fallo». El 3D de los Shorts de
+Stories vive en `enty/tresd/` y sale de la misma puesta en escena del 2D (`enty/estudio.py`): mismos lugares, tamaños, movimientos y cámara.
+Está **apagado** (`ENTY_3D=0`): se enciende cuando SM apruebe la muestra. Con él encendido, si a un cuento le falta un solo pedazo 3D, ese video
+sale con la imagen 2D de siempre y a su hora.
+
+```bash
+python -m enty.tresd.calidad --cola       # con Python 3.13 y bpy==5.2.6; unos 2 a 3 minutos, el PR lo corre solo
+```
+
+Arma cada escena en Blender sin renderizarla y, en cuatro momentos, lanza rayos desde la cámara para saber qué se ve de verdad.
+
+| Regla | Qué mide | Visto en | Corrección |
+|---|---|---|---|
+| `PERSONAJE_CORTADO` | una parte del cuerpo, las alas o los brazos a menos de 8 px de la orilla | 1 ene, en la cola: 26 casos; en 3D los brazos y las alas ocupan más que en el dibujo | `plano._acomoda()` los mete al cuadro con las medidas de cada modelo (`BULTO`) |
+| `CARA_TAPADA`, `PERSONAJE_TAPADO` | se ve menos de 96% de ojos y boca, o de 72% del cuerpo | 186: Lumi se metía dentro de Enty | quien vuela junto a otro pasa por delante; quien camina hacia otro se detiene antes de taparle la cara |
+| `PERSONAJES_ENCIMADOS` | dos cuerpos se cruzan a la misma profundidad | 186 | lo mismo |
+| `SOL_TAPA_PERSONAJE`, `SOL_TAPA_OBJETO`, `MARCA_TAPA_PERSONAJE` | igual que en 2D, con el modelo | 187: las antenas de Lumi en el sol | baja a quien vuela demasiado alto |
+| `PERSONAJE_HUNDIDO`, `PERSONAJE_FLOTA`, `OBJETO_FLOTA` | los pies y los objetos del suelo tocan el piso | Tito estaba 30 cm bajo el pasto en todas sus escenas | todos pisan el mismo piso |
+| `OBJETO_TAPADO`, `OBJETO_CORTADO`, `OBJETO_CHICO`, `OBJETO_VACIO` | lo que nombra la voz se ve: 62% a la vista (40% en el agua), dentro del cuadro y de 46 px o más | la concha del fondo del estanque quedaba detrás de la orilla; flores y calabazas de adorno tapaban pies y fresas | la concha va más atrás; `lugares._tapa()` no pone adornos delante de nadie ni del estanque |
+| `SIN_CARA`, `NO_SE_ARMA` | falta la cara, un modelo o la escena no se puede armar | | |
+| `trozos._apagado()`, `trozos.listo()` | un cuadro negro o liso, un pedazo con cuadros de menos o voces distintas a las medidas | | el pedazo se repite una vez; si no sale, el video va en 2D |
+| `tests/test_stories_3d.py` | la cámara 3D encuadra lo mismo que la 2D; todo objeto de los cuentos tiene modelo; los pedazos cubren cada cuadro; sin pedazos sale en 2D; la prueba no publica | | |
+
+Corregido al construirlo, mirando cuadros fijos: ojos cerrados que dejaban ver la pupila; quien habla triste parecía sonreír; estrellas dentro del
+hueco de la luna; el resplandor de Lumi cortado por el piso; las sombras de la cueva no se veían (les faltaba su círculo de luz).
+
 ## Programación (qué corre y a qué hora)
 
 Los horarios de GitHub están en un solo archivo, `salud/programa.py`, y el Reloj de Enty (`reloj.yml`) es el único
