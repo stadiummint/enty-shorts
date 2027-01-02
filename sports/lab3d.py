@@ -347,7 +347,7 @@ PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americ
              "bolsa_brea": "pelota_beisbol", "mano_unas": "guante_beisbol", "mascara_catcher": "guante_beisbol", "bate": "pelota_beisbol",
              "bates_madera_aluminio": "pelota_beisbol", "gorros_natacion": "goggles", "balon_tricolor": "balon_basquet",
              "lata_pelotas": "pelota_tenis", "guantes_portero": "balon", "zapato_tacos": "balon_cafe", "tarjeta_amarilla": "silbato",
-             "palo_hockey": "disco", "sena_uno": "balon_voleibol", "sena_dos": "balon_voleibol"}
+             "palo_hockey": "disco", "sena_uno": "", "sena_dos": ""}                # una seña con la mano no se cambia por un balón: la escena va sin objeto
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
