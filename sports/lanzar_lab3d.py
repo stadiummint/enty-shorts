@@ -11,9 +11,11 @@ import bpy
 from mathutils import Matrix, Vector
 
 import sports.personaje3d as P
+from sports import manos_lab3d
 from sports import modelos_lab3d as M
 
 E = None                              # el módulo escena3d que corre (lo pone escena_lab3d.escena)
+cuerpo = None                         # las medidas de quien actúa a cada muñeco (lo pone escena_lab3d: `cuerpo(p)`)
 QUE = {"beisbol": "pelota_beisbol", "americano": "balon_americano", "atletismo": "jabalina"}      # si el guion no dice qué
 RADIO = {"pelota_beisbol": 0.05, "balon_americano": 0.085, "jabalina": 0.016}                      # lo que rodea la mano, en partes de la escala
 RUMBO = 0.98                          # hacia la derecha del cuadro y un poco a la cámara: se le ve la cara
@@ -28,6 +30,14 @@ _CLAVES = [(-1.30, (-0.07, -0.33, 0.28), (0.09, -0.33, 0.28), 0, 2, 3, 6, 3, 6),
            (0.20, (0.02, -0.46, 0.34), (0.30, 0.02, 0.18), 44, 27, 34, 38, -26, 34),
            (0.48, (0.12, -0.36, 0.06), (0.30, 0.04, 0.12), 40, 26, 28, 34, -8, 40),
            (1.05, (-0.30, -0.10, 0.02), (0.30, -0.12, 0.05), 0, 4, 4, 9, 2, 9)]
+
+_POLO = (-0.7, 0.35, -0.5)            # hacia dónde va el codo del brazo que lanza, visto desde el torso
+# por dónde va la mano que lanza una pelota (segundos respecto a la salida, y la mano vista desde el torso). De la espera
+# sube por delante del hombro hasta junto a la cabeza. Con las claves de arriba iba derecho de la barriga a atrás del hombro y
+# pasaba pegada a él: el codo se cerraba a 16 grados y en ese cuadro el brazo daba la vuelta (control del 29 dic)
+_QUE_LANZA = [(-1.30, (-0.07, -0.33, 0.28)), (-0.80, (-0.12, -0.26, 0.34)), (-0.58, (-0.33, -0.17, 0.55)), (-0.40, (-0.43, 0.02, 0.70)),
+              (-0.17, (-0.40, 0.08, 0.74)), (0.00, (-0.30, -0.26, 0.84)), (0.20, (0.02, -0.46, 0.34)), (0.48, (0.12, -0.36, 0.06)),
+              (1.05, (-0.30, -0.10, 0.02))]
 
 # la jabalina se lleva arriba del hombro desde el principio, y el paso es de carrera: sin levantar la rodilla como el pitcher
 _CON_JABALINA = [(-1.30, (-0.35, -0.02, 0.60), (0.27, -0.30, 0.22), -8, 1, 5, 8, 0, 8), (-0.80, (-0.38, 0.06, 0.60), (0.30, -0.36, 0.34), -30, -2, 30, 40, -2, 12),
@@ -71,11 +81,10 @@ def jabalina(largo: float, pos=(0, 0, 0)):
     return o
 
 
-def _palma(brazo: Vector, frente: Vector, arriba: Vector, adentro: Vector, plana: bool) -> Vector:
-    """Hacia dónde ve la palma según el antebrazo: con el brazo arriba, al frente; con las manos juntas, hacia adentro. La
-    jabalina se lleva con la palma hacia arriba (`plana`)."""
+def _palma(brazo: Vector, frente: Vector, arriba: Vector) -> Vector:
+    """Hacia dónde ve la palma que lleva la jabalina, según el antebrazo: hacia arriba, y con el brazo en alto, al frente."""
     k = abs(brazo.dot(arriba))
-    ref = (arriba if plana else frente) * (1 - k) + frente * k + adentro * (0.0 if plana else 0.9 * max(0.0, brazo.dot(frente)))
+    ref = arriba * (1 - k) + frente * k
     return (ref - brazo * ref.dot(brazo)).normalized()
 
 
@@ -93,10 +102,12 @@ def lanzar(plan: dict, deporte: str, frames: int, fps: int, cifra, objeto3d) -> 
     for f in range(1, frames + 1):
         t = (f - 1) / fps - sale
         der, izq, gira, inc, cl, rl, cr_, rr = P._curva(_CON_JABALINA if plana else _CLAVES, t)
+        if not plana:                                                       # la pelota sube por delante del hombro
+            der = Vector(manos_lab3d.curva(_QUE_LANZA, t)[0])
         vivo = _suave((-1.0 - t) / 0.3) + _suave((t - 0.9) / 0.4)          # antes y después respira y mira a la cámara
         aire = math.sin(2 * math.pi * 0.45 * t)
         der, izq = der + Vector((0, 0, 0.03 * aire * vivo)), izq + Vector((0, 0, 0.03 * aire * vivo))   # con 0.012 quedaba quieto
-        pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=(-0.7, 0.35, -0.5))
+        pr, (hr, cr) = P._brazo_hacia(s, -1, der * s, pr, polo=_POLO)
         pl, (hl, cdl) = P._brazo_hacia(s, 1, izq * s, pl, polo=(0.7, 0.3, -0.6))
         poses[f] = dict(mira=RUMBO, inclina=inc, gira=gira, cabeza=-0.45 * inc - 2, cabeza_gira=-0.8 * gira - 38 * vivo, eul_hombro_r=hr,
                         eul_codo_r=cr, eul_hombro_l=hl, eul_codo_l=cdl, pierna_l=cl, rodilla_l=rl, tobillo_l=rl - cl, pierna_r=cr_, rodilla_r=rr,
@@ -115,29 +126,51 @@ def lanzar(plan: dict, deporte: str, frames: int, fps: int, cifra, objeto3d) -> 
     tira = Vector((math.cos(0.18), -math.sin(0.18), 0.0))                   # hacia dónde va, en el piso
     sube = math.radians(34 if plana else 13 if que == "balon_americano" else 2)
     eje = (tira * math.cos(sube) + Vector((0, 0, 1)) * math.sin(sube)).normalized()
-    ruta, centros = {}, {}
+    # lo que lanza va en su mano (lista del 28 dic, 4; control del 29 dic): el brazo ya está puesto y la mano sale de él, con
+    # el antebrazo girado y la muñeca doblada lo que dan (`manos_lab3d.mano_al_lanzar`; la jabalina, con la palma hacia donde
+    # iba, hasta donde el antebrazo gira). Quien actúa copia los rumbos del brazo y lo que lleva se va con su mano: por eso se
+    # pone desde aquí donde va a caer su puño, con sus medidas (`cuerpo`). Antes la mano iba a buscar la pelota, que se dejaba
+    # donde el muñeco tenía la suya: con otro brazo la muñeca se doblaba hasta 100 grados de más y al soltar no la alcanzaba
+    quien = cuerpo(p)
+    hx, hy, hz = quien["hombro"]
+    r_puno = r * (0.8 if que == "balon_americano" else 1.0)
+    ruta, brazos = {}, {}
     for f in range(1, f_sale + 1):
         sc.frame_set(f)
         bpy.context.view_layer.update()
         codo, mano, hombro = (p.j[k].matrix_world.translation.copy() for k in ("codo_r", "mano_r", "hombro_r"))
         m = p.torso.matrix_world.to_3x3().normalized()
-        brazo = (mano - codo).normalized()
-        n = _palma(brazo, m @ Vector((0, -1, 0)), Vector((0, 0, 1)), m @ Vector((1, 0, 0)), plana)
-        v = mano + n * (r * 0.7) - hombro
-        c = hombro + v * min(1.0, 0.44 * s / v.length)
-        ruta[f] = (c, Matrix((brazo, n, brazo.cross(n))).transposed())
+        suyo = p.torso.matrix_world @ (Vector((-hx, hy, hz)) * s)            # el hombro derecho de quien actúa
+        # su brazo, con los rumbos del muñeco; con la mano abajo (antes de armar el tiro), abierto lo que piden sus hombros
+        # y a plomo respecto a la cadera (el muñeco solo se queda con su brazo como va, y la pelota, en su mano)
+        alto, ante = (Vector(v) for v in manos_lab3d.con_sus_hombros(
+            tuple(suyo), tuple(hombro), tuple(mano), tuple(codo - hombro), tuple(mano - codo), (quien["brazo"] + quien["antebrazo"]) * s,
+            "r", tuple(p.raiz.matrix_world.to_3x3().normalized() @ Vector((0, 0, 1))), tuple(m @ Vector((1, 0, 0))),
+            a_plomo=quien["a_plomo"]))
+        if plana:
+            n = _palma(ante, m @ Vector((0, -1, 0)), Vector((0, 0, 1)))
+            cabe = manos_lab3d.acomodar(tuple(alto), tuple(ante), tuple(ante), tuple(n), "r", manos_lab3d.EMPUNA)
+            dedos, palma = cabe["dedos"], cabe["palma"]
+        else:
+            dedos, palma = manos_lab3d.mano_con(tuple(alto), tuple(ante), "r", *manos_lab3d.mano_al_lanzar((f - 1) / fps - sale))
+        muneca = manos_lab3d.brazo_con(tuple(suyo), tuple(alto), tuple(ante), quien["brazo"] * s, quien["antebrazo"] * s)
+        c = manos_lab3d.llevado(muneca, dedos, palma, manos_lab3d.PALMA * quien["nudillo"] * s, quien["palma"] * s, r_puno)
+        dedos, palma = Vector(dedos), Vector(palma)
+        ruta[f] = (Vector(c), Matrix((dedos, palma, dedos.cross(palma))).transposed())
+        brazos[f] = (alto, ante)
     sc.frame_set(1)
-    p.agarres = [{"ruta": ruta, "r": r * (0.8 if que == "balon_americano" else 1.0), "manos": {"r": ((0, -1, 0), (1, 0, 0))}, "polos": {"r": (-0.7, 0.35, -0.5)},
-                  "dedos": "manubrio" if plana else "agarra"}]
     p.gestos = [(1, frames, {"l": "relajada"})]
     p.soltar = (min(frames, f_sale + 2), frames)
     p.guante_puesto = que == "pelota_beisbol"
     p.cara_actor = "amable"
     # lo que se lanza: en la mano y luego con la gravedad del mundo
     o = jabalina(1.55 * s) if plana else objeto3d(que, (0, 0, 0), 2 * r)
+    p.agarres = [{"ruta": ruta, "r": r_puno, "manos": {"r": ((0, -1, 0), (1, 0, 0))}, "brazos": {"r": brazos}, "lleva": o.name,
+                  "dedos": "manubrio" if plana else "agarra"}]
     if que == "balon_americano":
         o.rotation_mode = "XYZ"
     o["en_mano"], o["sin_choque"] = "lanza", 1
+    o["en_mano_hasta"] = f_sale                                 # después va volando: ya no cuenta para el encuadre
     o.rotation_mode = "QUATERNION"
     largo = Vector((1, 0, 0))
     vel = eje * (11.5 if plana else 13.0 if que == "balon_americano" else 17.0)

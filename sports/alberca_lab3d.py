@@ -437,7 +437,7 @@ def _otro_estilo(p, f: int, pos, mira: float, fase: float, cual: str) -> None:
     for lado, sx, des in (("r", -1, 0.0), ("l", 1, 0.5 if cual == "espalda" else 0.0)):
         d = _por(_MANOS[cual], v + des) * s
         mano = Vector((sx * (0.22 * s + d.x), d.y, 0.47 * s + d.z))
-        polo = {"pecho": (sx, 0.25, -0.1), "mariposa": (sx, 0.55, 0.0), "espalda": (sx, 0.8, -0.3)}[cual]
+        polo = {"pecho": (sx, 0.25, -0.1), "mariposa": (sx, 0.9, 0.0), "espalda": (sx, 0.8, -0.3)}[cual]
         polo = (polo[0], polo[1], polo[2] - 0.8 * _suave((0.12 - d.z / s) / 0.4))        # atrás, el codo mira a los pies
         previo[lado], (a[f"eul_hombro_{lado}"], a[f"eul_codo_{lado}"]) = P._brazo_hacia(s, sx, mano, previo.get(lado), polo=polo)
     x, y, z = pos
@@ -463,7 +463,7 @@ def _otro_estilo(p, f: int, pos, mira: float, fase: float, cual: str) -> None:
                  tobillo_l=-30, tobillo_r=-30, gira=tuerce, cabeza=9, cabeza_gira=-0.9 * tuerce, acostado=-84)
         z += -0.01 * s
     a["mira"] = mira
-    p.pose(f, pos=Vector((x, y, z)), **a)
+    p.pose(f, pos=Vector((x, y, z)), suelto_l=True, suelto_r=True, **a)       # sus brazos no van a ningún punto (ver `_nadar`)
 
 
 TERCERO = (1.95, 1.75)                # la x de quien va en medio, al empezar y al acabar: adelante de los otros dos y sin rozarlos
@@ -525,7 +525,17 @@ def _entradas(cual: str, dur: float, fase0: float) -> list:
 
 def _nadar(frames: int, fps: int, estilos: tuple = ()) -> None:
     """El crol de escena3d con el cuerpo a ras del agua: al actor las piernas le salían al aire. `estilos` dice cómo nada cada
-    quien, en orden (la protagonista, el rival y, si son tres, el del carril de en medio); sin él, todos van de crol."""
+    quien, en orden (la protagonista, el rival y, si son tres, el del carril de en medio); sin él, todos van de crol.
+
+    Los brazos de quien nada van sueltos (`suelto_l`, `suelto_r`: no van a ningún punto), en los cuatro estilos: quien lo
+    actúa bracea con los rumbos del muñeco desde su propio hombro (actuacion_lab3d.con_sus_rumbos). Producción manda su
+    muñeca a donde va la del muñeco, y a la nadadora, de brazo más corto y hombros más angostos, le queda fuera de su
+    alcance casi toda la brazada: nadaba con el brazo estirado y el codo trabado (5 grados donde el del muñeco dobla de 53 a
+    97), el codo se le doblaba 50 grados en un cuadro cuando por fin la alcanzaba, y ese brazo estirado giraba sobre sí
+    mismo hasta 66 grados en un cuadro (HOMBRO_A_GIROS; medido el 30 dic en la 110, escena 1; lista de SM, 5, 153 y L21).
+    Tampoco cuando las dos manos van juntas al frente (`nada`): en pecho, al deslizar, la mano se le paraba en seco al llegar
+    a lo que mide su brazo (12 y 21 mm de quiebre en un cuadro; 154, escena 2). Van de su lado, sin encimarse
+    (`manos_lab3d.sin_cruzar`)."""
     crol, agua, entradas = P.brazada, E._agua_del_nadador, E.T.entradas_mano
 
     def de(quien: int) -> str:
@@ -543,13 +553,14 @@ def _nadar(frames: int, fps: int, estilos: tuple = ()) -> None:
 
     def plano(p, f, pos, mira, fase):
         pose = p.pose
-
+        p.nada = True                                    # va siempre con sus rumbos, también con las manos juntas al frente
         cual = de(int(p.raiz.name.removesuffix("_raiz")[-1]))
         if cual != "crol":
             _otro_estilo(p, f, pos, mira, fase, cual)
             return
 
         def baja(f, **a):
+            a["suelto_l"] = a["suelto_r"] = True
             a["acostado"] = a["acostado"] - 7.0
             a["rodilla_l"], a["rodilla_r"] = 0.55 * a["rodilla_l"], 0.55 * a["rodilla_r"]
             a["cabeza"] = a["cabeza"] - 7.0
