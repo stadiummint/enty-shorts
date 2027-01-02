@@ -37,6 +37,7 @@ from sports import piernas_lab3d
 from sports import pies_lab3d
 from sports import alberca_lab3d as W
 from sports import trofeos_lab3d as T
+from sports import utiles_lab3d
 from sports import hielo_lab3d as HI
 from sports import hockey_lab3d as H
 from sports import jugadas_lab3d as J
@@ -896,6 +897,9 @@ def objeto3d(nombre: str, pos, alto: float):
         if nombre == "balon_cafe":
             o.data.materials.clear()
             o.data.materials.append(M.cuero(E))
+        if nombre == "balon_tricolor":         # el de la ABA
+            o.data.materials.clear()
+            o.data.materials.append(utiles_lab3d.tricolor())
         if nombre in ("balon_azteca", "balon_tango"):
             o.data.materials.clear()
             o.data.materials.append(E.material(f"m_futbol_{nombre}", rough=0.4, imagen=F.texturas_triadas(E.TEX, nombre == "balon_azteca")))
@@ -939,6 +943,8 @@ def objeto3d(nombre: str, pos, alto: float):
         return M.objeto(nombre, pos, alto)
     if nombre in T.OBJETOS:
         return T.objeto(nombre, pos, alto)
+    if nombre in utiles_lab3d.OBJETOS:
+        return utiles_lab3d.objeto(nombre, pos, alto)
     if nombre == "periodico":
         return T.periodico(pos, alto, PINTADO.get("portada"))
     if nombre.startswith("bandera_"):
@@ -947,7 +953,7 @@ def objeto3d(nombre: str, pos, alto: float):
 
 
 # de canto no se reconocen (el balón de americano, de punta, parecía un barril): se mecen de frente en vez de girar
-PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", "raqueta", "jabalina", "periodico", "bota_oro", "jarra_clarete", *M.OBJETOS}
+PLANOS = {"cronometro", "medalla", "silbato", "balon_americano", "guantes_boxeo", "goggles", "home", "canasta", "camiseta_amarilla", "camiseta_lunares", "raqueta", "jabalina", "periodico", "bota_oro", "jarra_clarete", *M.OBJETOS, *utiles_lab3d.PLANOS}
 # cuánto hay del centro a la base, en partes de `alto` (lo demás mide `alto` de arriba a abajo)
 MEDIO = {"silbato": 0.3, "balon_americano": 0.33, "guantes_boxeo": 0.48, "goggles": 0.23, "camiseta_amarilla": 0.4, "camiseta_lunares": 0.4, "jabalina": 0.45, **M.MEDIO}
 
@@ -4045,7 +4051,7 @@ def _bandera(plan, frames, fps):
 
 # cuánto mide de ancho lo que se enseña con las dos manos, en partes de `alto`: las manos van en sus orillas, no encima
 ANCHO = {"cronometro": 0.84, "periodico": 0.77, "camiseta_amarilla": 0.62, "camiseta_lunares": 0.62}
-ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "raqueta": 2.0, "jabalina": 2.7, **M.CHICO, **T.CHICO, "periodico": 1.5}      # en la columna que comparte cuadro con una persona
+ALTO_CHICO = {"balon_americano": 1.25, "guantes_boxeo": 1.15, "goggles": 1.05, "raqueta": 2.0, "jabalina": 2.7, **M.CHICO, **T.CHICO, **utiles_lab3d.CHICO, "periodico": 1.5}      # en la columna que comparte cuadro con una persona
 
 
 # las que caben en una mano: del tamaño de la cabeza no se creía que fueran pelotas de verdad (crítica del 25 dic, 080)
@@ -4099,7 +4105,7 @@ def _objeto(plan, deporte, frames, fps):
     pedestal(0.0, 0.0, base, 1.05)
     if nombre in ("balon_americano", "guantes_boxeo"):
         alto = 2.3 if nombre == "guantes_boxeo" else 2.4
-    alto = {**M.GRANDE, **T.GRANDE}.get(nombre, alto)
+    alto = {**M.GRANDE, **T.GRANDE, **utiles_lab3d.GRANDE}.get(nombre, alto)
     o, centro = sobre(nombre or "medalla", 0.0, 0.0, base, alto)
     if o is None:
         return None
@@ -4632,7 +4638,7 @@ def _imprenta(plan, frames, fps):
     return {**PLANO_MEDIO, "ancho": 1.4, "toma": 4, "mira_z": max(3.0, (1.35 + arriba) / 2), "puntos": _marco(-1.25, 1.25, 1.35, 4.75, -0.9)}
 
 
-GRANDES = {"balon": 0.3, "balon_cafe": 0.3, "balon_azteca": 0.3, "balon_tango": 0.3, "balon_voleibol": 0.29, "balon_basquet": 0.33}     # balones de dos manos, de su tamaño
+GRANDES = {"balon": 0.3, "balon_cafe": 0.3, "balon_azteca": 0.3, "balon_tango": 0.3, "balon_voleibol": 0.29, "balon_basquet": 0.33, "balon_tricolor": 0.33}     # balones de dos manos, de su tamaño
 
 
 def _marco_presenta(plan, fps):

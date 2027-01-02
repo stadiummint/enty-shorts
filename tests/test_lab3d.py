@@ -1342,13 +1342,15 @@ class Laboratorio(unittest.TestCase):
             self.assertEqual(list(Path(d).iterdir()), [])
 
     def test_los_modelos_nuevos_cuentan_como_listos(self):
-        """Cada objeto de modelos_lab3d está en OBJETOS y tiene sus dos tamaños: si falta uno, la escena sale sin él."""
-        nombres, chico, grande = _constantes("modelos_lab3d.py", "OBJETOS", "CHICO", "GRANDE")
-        self.assertLessEqual(nombres, lab3d.OBJETOS)
-        self.assertEqual(nombres, set(chico))
-        self.assertEqual(nombres, set(grande))
-        for n in nombres:
-            self.assertEqual(lab3d.faltantes({"lugar": "pregunta", "accion": "pensar", "objeto": n}, "general"), [])
+        """Cada objeto de modelos_lab3d y utiles_lab3d está en OBJETOS y tiene sus dos tamaños: si falta uno, la escena sale sin él."""
+        for archivo in ("modelos_lab3d.py", "utiles_lab3d.py"):
+            nombres, chico, grande = _constantes(archivo, "OBJETOS", "CHICO", "GRANDE")
+            self.assertLessEqual(nombres, lab3d.OBJETOS)
+            self.assertEqual(nombres, set(chico))
+            self.assertEqual(nombres, set(grande))
+            for n in nombres:
+                self.assertNotIn(n, lab3d.PARECIDOS)
+                self.assertEqual(lab3d.faltantes({"lugar": "pregunta", "accion": "pensar", "objeto": n}, "general"), [])
 
     def test_la_playa_es_un_lugar_con_su_red(self):
         plan = {"lugar": "playa", "accion": "senalar", "cifra": {"valor": "1996"}}

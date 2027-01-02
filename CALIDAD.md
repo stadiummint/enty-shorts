@@ -718,6 +718,10 @@ profesional»), corrige lo que salga y avanza la etapa del calendario en la que 
   bajaron los personajes o si trae algo que el 3D no sabe mostrar (`lab3d.le_falta`). El historial guarda `estilo` (`3d` o `2d`) para compararlos.
 - **Regresar al 2D:** en `sports-diario.yml`, `SPORTS_ESTILO: "ilustrado"` y quitar `ENTY_3D_LAB`.
 - **Guiones nuevos:** el medidor (`python -m sports.lab3d --cola`) tiene que volver a 100 % el mismo día en que se escriben, o ese Short sale en 2D.
+- **Lo que el 2D aprendió el 1 de enero y al 3D le falta** (pull request 105). Ya están en 3D los gorros de natación, las señas del voleibol, la
+  bolsa de brea, las uñas del cátcher y el balón tricolor (`sports/utiles_lab3d.py`). Faltan, en el orden en que salen: la línea azul del maratón
+  (`linea`, guion 127) y el árbitro que señala (`arbitro`, 132), los dos el 4 de enero; luego `bate` y `bates_madera_aluminio` (136), `zapato_tacos`
+  (143), `lata_pelotas` (150), `mascara_catcher` (157), `guantes_portero` (161), `tarjeta_amarilla` (171) y `palo_hockey` (180). El que llegue sin su modelo sale en 2D.
 - **Laboratorio de arranque:** las dos mitades salen en 3D, así que se siguen comparando entre sí. El «?» gigante solo sale si la voz pregunta, igual
   que en el 2D (`plan_3d`, campo `signo`).
 - **Miniatura:** es un cuadro de la primera escena del propio video (`portada.arte_del_video`), que queda junto al video en el release; si no está, va la 2D.

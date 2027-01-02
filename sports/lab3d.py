@@ -330,23 +330,23 @@ def _falta_elenco(plan: dict, deporte: str) -> list[str]:
 
 
 # objetos que ya tienen modelo 3D (los balones y pelotas son los de cada deporte, con su textura)
-BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", "balon_tango": "futbol", "balon_basquet": "basquet", "balon_voleibol": "voleibol",
+BALONES = {"balon": "futbol", "balon_cafe": "futbol", "balon_azteca": "futbol", "balon_tango": "futbol", "balon_basquet": "basquet", "balon_tricolor": "basquet", "balon_voleibol": "voleibol",
            "balon_americano": "americano", "pelota_beisbol": "beisbol", "pelota_tenis": "tenis",
            "pelota_tenis_blanca": "tenis", "pelota_tenis_negra": "tenis", "pelota_golf": "golf", "disco": "hockey"}
 OBJETOS = set(BALONES) | {"trofeo", "medalla", "cronometro", "antorcha", "silbato", "guantes_boxeo", "goggles", "home", "canasta",
                           "camiseta_amarilla", "camiseta_lunares",
                           "perro_salchicha", "garrocha", "cinturon", "guante_beisbol", "guante_ambidiestro", "canasta_duraznos", "raqueta", "jabalina",     # tenis_lab3d y modelos_lab3d
-                          "copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro", "periodico"}      # trofeos_lab3d
+                          "copa_mundial", "jules_rimet", "jarra_clarete", "copa_hockey", "bota_oro", "periodico",      # trofeos_lab3d
+                          "bolsa_brea", "gorros_natacion", "sena_uno", "sena_dos", "mano_unas"}      # utiles_lab3d
 # objetos del 2D sin modelo 3D que mientras tanto salen con el más parecido (siguen contando como faltantes): sin esto
 # la escena caía en la jugada vieja, con las manos dentro de la pelota (BALON_ATRAVIESA en el tee, 21 dic)
 PARECIDOS = {"tee": "pelota_golf", "monton_arena": "pelota_golf", "trofeo_americano": "trofeo",
              "balon_1930": "balon_cafe", "medalla_1968": "medalla",
              "banderitas": "goggles", "canasta_sin_red": "canasta",
              # los de sports/utiles.py (1 ene)
-             "bolsa_brea": "pelota_beisbol", "mano_unas": "guante_beisbol", "mascara_catcher": "guante_beisbol", "bate": "pelota_beisbol",
-             "bates_madera_aluminio": "pelota_beisbol", "gorros_natacion": "goggles", "balon_tricolor": "balon_basquet",
-             "lata_pelotas": "pelota_tenis", "guantes_portero": "balon", "zapato_tacos": "balon_cafe", "tarjeta_amarilla": "silbato",
-             "palo_hockey": "disco", "sena_uno": "balon_voleibol", "sena_dos": "balon_voleibol"}
+             "mascara_catcher": "guante_beisbol", "bate": "pelota_beisbol",
+             "bates_madera_aluminio": "pelota_beisbol", "lata_pelotas": "pelota_tenis", "guantes_portero": "balon", "zapato_tacos": "balon_cafe", "tarjeta_amarilla": "silbato",
+             "palo_hockey": "disco"}
 # playeras del campo `camiseta`, en color lineal (los mismos nombres que ilustrado.CAMISETAS)
 PLAYERAS = {"verde": (0.06, 0.6, 0.2), "rojo": (0.75, 0.05, 0.05), "azul": (0.05, 0.25, 0.8), "amarillo": (1.0, 0.62, 0.05),
             "blanco": (0.95, 0.95, 0.95), "morado": (0.3, 0.1, 0.62), "naranja": (1.0, 0.3, 0.03)}
